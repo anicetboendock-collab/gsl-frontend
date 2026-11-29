@@ -68,3 +68,8 @@ backend/celerybeat-schedule*
 
 # Comptes de test avec mots de passe (document interne, jamais versionne)
 docs/livrables/comptes-de-test-gcl.*
+
+# Outillage local Claude (ne jamais commiter)
+.claude/
+instruictions.md
+CLAUDE.md
