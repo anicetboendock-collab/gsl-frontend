@@ -1,0 +1,32 @@
+---
+# Variables du DEVELOPPEMENT (machine virtuelle locale). Donnees d'essai.
+gcl_env: dev
+gcl_domain: gcl.test
+
+gcl_connect_via: public
+ansible_user: gcladmin
+ansible_host: "{{ public_ip }}"
+ssh_allowed_sources: []
+
+# Administrateurs : playbooks/group_vars/all/admins.yml (liste commune).
+
+gcl_registry: ghcr.io/organisation-du-commanditaire
+# Version construite par la CI (le serveur ne construit pas les images).
+gcl_version: "A_DEFINIR_AU_DEPLOIEMENT"
+gcl_verify_image_signatures: false
+
+# Certificat auto-signe : pas de domaine public en developpement.
+compose_tls_mode: selfsigned
+letsencrypt_email: ""
+
+compose_gunicorn_workers: 2
+compose_celery_concurrency: 1
+compose_ussd_simulator_enabled: true
+compose_storage_endpoint: http://s3:8333
+compose_storage_region: us-east-1
+compose_storage_bucket: gcl-documents-dev
+
+smtp_host: localhost
+smtp_port: 1025
+smtp_user: ""
+smtp_from: "GCL Dev <no-reply@gcl.test>"

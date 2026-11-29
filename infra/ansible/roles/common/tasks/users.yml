@@ -1,0 +1,39 @@
+---
+- name: Groupe des administrateurs
+  ansible.builtin.group:
+    name: gcl-admins
+    state: present
+
+- name: Comptes nominatifs (sans mot de passe utilisable)
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    comment: "{{ item.comment | default(item.name) }}"
+    groups: [gcl-admins]
+    append: true
+    shell: /bin/bash
+    password: "!"
+    update_password: on_create
+  loop: "{{ admin_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Cles SSH autorisees (liste exclusive)
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_keys | join('\n') }}"
+    exclusive: true
+  loop: "{{ admin_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Elevation de privileges des administrateurs (comptes sans mot de passe)
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/10-gcl-admins
+    owner: root
+    group: root
+    mode: "0440"
+    content: |
+      # Gere par Ansible (role common). Chaque commande est journalisee.
+      Defaults:%gcl-admins log_subcmds, logfile=/var/log/sudo-gcl.log
+      %gcl-admins ALL=(ALL:ALL) NOPASSWD: ALL
+    validate: /usr/sbin/visudo -cf %s

@@ -1,0 +1,41 @@
+---
+- name: Repertoires d'Alloy
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  loop:
+    - /etc/gcl-alloy
+    - /var/lib/gcl-alloy
+
+- name: Configuration d'Alloy (journal systemd, Nginx, PostgreSQL, pgBackRest)
+  ansible.builtin.template:
+    src: config.alloy.j2
+    dest: /etc/gcl-alloy/config.alloy
+    owner: root
+    group: root
+    mode: "0640"
+  register: exporters_alloy_conf
+
+- name: Conteneur Alloy
+  community.docker.docker_container:
+    name: gcl-alloy
+    image: "{{ exporters_alloy_image }}"
+    restart_policy: always
+    network_mode: host
+    command:
+      - run
+      - --server.http.listen-addr=127.0.0.1:12345
+      - --storage.path=/var/lib/alloy
+      - /etc/alloy/config.alloy
+    mounts:
+      - { type: bind, source: /etc/gcl-alloy/config.alloy, target: /etc/alloy/config.alloy, read_only: true }
+      - { type: bind, source: /var/lib/gcl-alloy, target: /var/lib/alloy }
+      - { type: bind, source: /var/log, target: /var/log, read_only: true }
+      - { type: bind, source: /etc/machine-id, target: /etc/machine-id, read_only: true }
+    security_opts: ["no-new-privileges:true"]
+    recreate: "{{ exporters_alloy_conf is changed }}"
+    state: started
+  when: inventory_hostname in groups.get('app_nodes', []) + groups.get('monitoring', [])

@@ -1,0 +1,67 @@
+---
+# Le role reel de chaque noeud est lu sur le serveur, jamais deduit de
+# l'inventaire : apres une bascule, le primaire est B meme si l'inventaire
+# nomme A dans pg_bootstrap_primary.
+- name: Les deux noeuds de base doivent etre dans la meme execution (pas de --limit partiel)
+  ansible.builtin.assert:
+    that: groups['db_nodes'] | difference(ansible_play_hosts_all) | length == 0
+    fail_msg: >-
+      Le role postgresql doit voir TOUS les noeuds de base pour determiner le
+      primaire reel ; un --limit partiel pourrait initialiser un second primaire.
+  run_once: true
+
+- name: Marqueur d'initialisation GCL du cluster
+  ansible.builtin.stat:
+    path: "/var/lib/postgresql/.gcl-{{ pg_version }}-{{ pg_cluster }}-initialized"
+  register: pg_marker
+
+- name: Etat du serveur local (primaire, replica ou arrete)
+  ansible.builtin.command: psql -p {{ pg_port }} -tAXc "select pg_is_in_recovery()"
+  become: true
+  become_user: postgres
+  register: pg_recovery
+  changed_when: false
+  failed_when: false
+
+- name: Memoriser l'etat du noeud
+  ansible.builtin.set_fact:
+    pg_gcl_initialized: "{{ pg_marker.stat.exists | bool }}"
+    pg_node_state: "{{ 'down' if pg_recovery.rc != 0 else ('replica' if pg_recovery.stdout | trim == 't' else 'primary') }}"
+
+# Seuls comptent les clusters initialises par ce role (marqueur) : le cluster
+# vide cree automatiquement par le paquet Debian n'est jamais un "primaire".
+- name: Calculer le primaire courant de l'environnement
+  ansible.builtin.set_fact:
+    pg_initialized_primaries: >-
+      {{ groups['db_nodes'] | map('extract', hostvars)
+         | selectattr('pg_gcl_initialized', 'defined') | selectattr('pg_gcl_initialized')
+         | selectattr('pg_node_state', 'equalto', 'primary')
+         | map(attribute='inventory_hostname') | list }}
+    pg_any_initialized: >-
+      {{ groups['db_nodes'] | map('extract', hostvars)
+         | selectattr('pg_gcl_initialized', 'defined') | selectattr('pg_gcl_initialized')
+         | list | length > 0 }}
+
+- name: Refuser tout etat a deux primaires (split brain)
+  ansible.builtin.assert:
+    that: pg_initialized_primaries | length <= 1
+    fail_msg: >-
+      DEUX primaires PostgreSQL actifs : {{ pg_initialized_primaries | join(', ') }}.
+      Arreter immediatement l'ecriture (mode maintenance), identifier le bon noeud,
+      puis suivre la procedure "Bascule" du README. Aucune action automatique.
+
+- name: Refuser de continuer si le cluster est initialise mais sans primaire joignable
+  ansible.builtin.assert:
+    that: pg_initialized_primaries | length == 1 or not (pg_any_initialized | bool)
+    fail_msg: >-
+      Aucun primaire PostgreSQL en service alors que le cluster est initialise.
+      Utiliser playbooks/failover-postgres.yml (promotion du replica) ou
+      playbooks/restore-postgres.yml ; ce role ne choisit jamais seul un primaire.
+
+- name: Primaire courant
+  ansible.builtin.set_fact:
+    pg_current_primary: "{{ pg_initialized_primaries | first | default(pg_bootstrap_primary) }}"
+
+- name: Afficher le role retenu
+  ansible.builtin.debug:
+    msg: "{{ inventory_hostname }} : etat={{ pg_node_state }}, initialise={{ pg_gcl_initialized }}, primaire courant={{ pg_current_primary }}"

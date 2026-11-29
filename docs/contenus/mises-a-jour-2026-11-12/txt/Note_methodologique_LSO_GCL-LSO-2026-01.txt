@@ -1,0 +1,507 @@
+   INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                    GÉNÉRATION CONTENU LOCAL
+
+    Note méthodologique de la Licence Sociale d’Opérer (LSO)
+Ce que mesure la LSO · Critères et indicateurs · Clauses éliminatoires · Classes et décisions · Référence GCL-
+                            LSO-2026-01 · Version de travail, novembre 2026
+
+
+
+
+                  Vérifier la version officielle : generationcontenulocal.cd/ressources/GCL-LSO-2026-01
+
+Fiche du document
+Intitulé                                                      Note méthodologique de la Licence Sociale
+                                                              d’Opérer (LSO)
+Référence                                                     GCL-LSO-2026-01
+Émetteur                                                      Incubateur Génération Contenu Local (IGCL-
+                                                              ASBL), Boulevard Sendwe n° 5058, Kalamu,
+                                                              Kinshasa
+Statut                                                        Version de travail, à valider par le Conseil
+                                                              d’Administration de l’Incubateur
+Public                                                        Entreprises donneuses d’ordres et leurs sites
+                                                              d’exploitation ; communautés riveraines ;
+                                                              MPME et fournisseurs locaux ; autorités locales
+                                                              et coutumières ; évaluateurs et membres du
+                                                              Comité d’évaluation LSO ; partenaires du
+                                                              Programme ; public
+Documents associés                                            Score GCL et Label Génération Contenu Local
+                                                              des donneurs d’ordres ; note méthodologique de
+                                                              l’Indice de Valeur Partagée (IVP) ; procédure de
+                                                              criblage social et environnemental appliquée par
+                                                              le Programme ; page « Index public des
+                                                              Licences Sociales d’Opérer » de la plateforme
+Comment citer ce document                                     Incubateur Génération Contenu Local, Note
+                                                              méthodologique de la Licence Sociale d’Opérer,
+                                                              GCL-LSO-2026-01, Kinshasa, 2026.
+Propriété                                                     Contenu propriété de Génération Contenu Local
+
+
+Lecture des encadrés
+La note utilise trois types d’encadrés. Les encadrés bleus rappellent un cadre légal vérifié. Les
+encadrés ambre présentent un outil méthodologique propre au Programme, qui n’est pas un
+instrument de l’État. Les encadrés rouges signalent un point à valider : une proposition faite par la
+rédaction, sur laquelle l’Incubateur n’a pas encore tranché.
+
+
+                    Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 1
+1. Ce qu’est la Licence Sociale d’Opérer
+1.1 Une licence que la loi ne délivre pas
+Une entreprise peut détenir tous les permis exigés par la loi et pourtant ne pas être acceptée par les
+populations qui vivent autour de ses installations. Les routes bloquées, les conflits, les sabotages et les
+arrêts de production le rappellent régulièrement. À l’inverse, une entreprise que les communautés
+jugent loyale, utile et à l’écoute travaille dans la paix et la durée.
+Les chercheurs et les praticiens appellent Licence Sociale d’Opérer cette acceptation, que nul ne
+signe mais que chacun constate. Elle ne se décrète pas : elle se mérite, se mesure et peut se perdre. Les
+travaux de référence la décrivent comme une échelle qui va du rejet à l’acceptation, puis à
+l’approbation, et enfin à la confiance pleine, selon que l’entreprise est perçue comme légitime,
+crédible et digne de confiance.
+
+1.2 Pourquoi le Programme la mesure
+La loi n° 26/018 relative au contenu local et la loi n° 26/017 relative à la sous-traitance veulent que la
+richesse créée au Congo profite aux Congolais. Or les premiers à attendre ce partage sont les
+communautés qui vivent là où cette richesse est produite. La LSO mesure, de manière indépendante et
+vérifiable, si une entreprise a gagné la confiance de son environnement humain, et sur quels
+points elle doit progresser.
+Elle sert à trois publics :
+   •     aux entreprises, qui disposent d’un diagnostic indépendant de leurs relations avec les
+         communautés et d’un signal crédible à présenter à leurs clients, à leurs financeurs et à leurs
+         partenaires ;
+   •     aux communautés, aux MPME et aux autorités locales, dont la voix est entendue par une
+         enquête indépendante et dont les engagements obtenus sont suivis ;
+   •     au public et aux partenaires, qui peuvent vérifier les décisions dans l’index public.
+ Outil du Programme
+ La Licence Sociale d’Opérer est un outil méthodologique propre au Programme Génération
+ Contenu Local. Elle n’est ni une autorisation administrative, ni une certification, ni un agrément.
+ Elle ne remplace aucun permis, aucune étude d’impact exigée par la loi, ni aucune décision de
+ l’ARSP ou d’une autre autorité publique. Elle est attestée par une attestation LSO délivrée par
+ l’Incubateur, en format numérique. Comme tous les documents officiels du Programme, elle porte
+ un QR code et un code-barres, une signature et un sceau électroniques, et peut être vérifiée en ligne.
+
+1.3 Ce qui la distingue des autres outils du Programme
+ Outil                                  Ce qu’il mesure                          Qui est évalué
+ Score GCL et Label                     L’engagement du donneur                  Entreprise donneuse d’ordres
+ Génération Contenu Local               d’ordres dans le contenu local :
+                                        achats, sous-traitance, emploi,
+                                        partenariats
+ Indice de Valeur Partagée              La part de la valeur créée par           MPME
+ (IVP)                                  une MPME qui revient au
+                                        Congo et aux Congolais
+ Licence Sociale d’Opérer               L’acceptation de l’entreprise            Site d’exploitation d’une
+ (LSO)                                  par son environnement                    entreprise
+                                        humain : retombées locales,
+                                        dialogue, respect des
+                                        engagements, gestion des
+
+                     Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 2
+ Outil                                  Ce qu’il mesure                          Qui est évalué
+                                        plaintes et des impacts,
+                                        confiance des parties
+                                        prenantes
+
+Pour éviter de demander deux fois les mêmes informations, les données d’emploi et d’achats déjà
+vérifiées pour le Score GCL sont reprises dans la LSO.
+
+
+2. Le champ de la LSO
+2.1 Qui peut être évalué
+La LSO s’adresse aux entreprises dont l’activité a une empreinte territoriale : mines et carrières,
+hydrocarbures, énergie, agro-industrie et plantations, forêts, grandes infrastructures, industries
+implantées hors des centres urbains, et toute entreprise qui en fait la demande. L’évaluation est
+volontaire : elle est demandée par l’entreprise.
+
+2.2 L’unité d’évaluation : le site
+La confiance se gagne localement. La LSO est donc évaluée site par site : une concession, une usine,
+une plantation, un chantier. Une entreprise qui exploite plusieurs sites reçoit une décision pour
+chacun. L’index public peut afficher, pour information, la liste des sites d’une même entreprise et
+leurs classes, mais il ne calcule pas de moyenne.
+
+2.3 Les parties prenantes prises en compte
+  •       les communautés riveraines : villages, quartiers et populations de la zone d’influence du
+          site, y compris les populations autochtones lorsqu’elles sont présentes ;
+  •       les travailleurs du site, y compris ceux des sous-traitants ;
+  •       les MPME et fournisseurs locaux ;
+  •       les autorités locales et coutumières ;
+  •       les organisations de la société civile présentes dans la zone.
+
+
+3. Ce que mesure la LSO : cinq piliers
+La LSO est notée sur 100 points, répartis en cinq piliers de 20 points. Chaque pilier compte quatre
+indicateurs notés de 0 à 5.
+
+ Pilier                                 Question posée                           Points
+ 1. Retombées locales                   La présence de l’entreprise              20
+                                        profite-t-elle réellement aux
+                                        Congolais et à la zone
+                                        d’implantation ?
+ 2. Dialogue et équité                  Les communautés sont-elles               20
+                                        informées, consultées et
+                                        associées aux décisions qui les
+                                        touchent ?
+ 3. Respect des engagements             L’entreprise fait-elle ce qu’elle        20
+                                        a promis ?
+ 4. Plaintes et impacts                 Les dommages sont-ils                    20
+                                        prévenus, réparés et les plaintes
+
+                     Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 3
+ Pilier                               Question posée                           Points
+                                      traitées ?
+ 5. Confiance des parties             Que pensent, en toute                    20
+ prenantes                            indépendance, ceux qui vivent
+                                      et travaillent autour du site ?
+ Total                                                                         100
+
+Les quatre premiers piliers reposent sur des faits vérifiés : documents, données, visites. Le cinquième
+repose sur une enquête de perception indépendante. La LSO combine ainsi ce que l’entreprise fait
+et ce que les gens en pensent : une entreprise peut avoir de bons chiffres et avoir perdu la confiance,
+ou l’inverse. Les deux comptent.
+
+3.1 Pilier 1 — Retombées locales (20 points)
+ N°                         Indicateur                     Ce qui est vérifié             Preuves
+ 1.1                        Emploi local                   Part des emplois du            Registres du personnel
+                                                           site occupés par des           ; déclarations
+                                                           Congolais et par des           sociales ; données
+                                                           résidents de la zone           vérifiées du Score
+                                                           d’implantation, y              GCL
+                                                           compris aux postes
+                                                           d’encadrement et de
+                                                           maîtrise
+ 1.2                        Achats et sous-                Part des achats et des         Registre des achats ;
+                            traitance locaux               contrats confiés à des         contrats ; données
+                                                           MPME congolaises et            vérifiées du Score
+                                                           à des entreprises de la        GCL
+                                                           zone ; délais de
+                                                           paiement des
+                                                           fournisseurs locaux
+ 1.3                        Formation et transfert         Formation des                  Plans et attestations de
+                            de compétences                 travailleurs et des            formation ;
+                                                           fournisseurs locaux ;          conventions
+                                                           montée en
+                                                           qualification ;
+                                                           partenariats avec les
+                                                           universités et les
+                                                           centres de formation
+ 1.4                        Investissements                Réalisations choisies          Visites des réalisations
+                            communautaires utiles          avec les communautés,          ; procès-verbaux de
+                                                           en service et                  choix et de réception
+                                                           entretenues (eau,
+                                                           santé, école, routes,
+                                                           électricité, activités
+                                                           génératrices de
+                                                           revenus)
+
+3.2 Pilier 2 — Dialogue et équité (20 points)
+ N°                         Indicateur                     Ce qui est vérifié             Preuves
+ 2.1                        Identification et              Cartographie à jour            Cartographie ;
+                            consultation des               des parties prenantes ;        comptes rendus de
+                            parties prenantes              consultation préalable         consultation
+
+                   Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 4
+ N°                     Indicateur                      Ce qui est vérifié             Preuves
+                                                        avant toute décision
+                                                        importante pour la
+                                                        zone (extension,
+                                                        déplacement,
+                                                        fermeture)
+ 2.2                    Dialogue permanent              Instance de dialogue           Statuts ou règles de
+                                                        régulière (comité local        l’instance ; comptes
+                                                        ou cadre de                    rendus
+                                                        concertation), avec des
+                                                        représentants choisis
+                                                        par les communautés
+                                                        et des comptes rendus
+                                                        diffusés
+ 2.3                    Information accessible          Information sur                Supports
+                                                        l’activité, les impacts        d’information ;
+                                                        et les engagements,            affichages ; émissions
+                                                        donnée dans les                radio
+                                                        langues locales, sous
+                                                        des formes
+                                                        compréhensibles et à
+                                                        temps
+ 2.4                    Inclusion                       Participation effective        Listes de
+                                                        des femmes, des                participation ; comptes
+                                                        jeunes, des personnes          rendus ; entretiens
+                                                        vulnérables et, le cas
+                                                        échéant, des peuples
+                                                        autochtones, selon le
+                                                        principe du
+                                                        consentement libre,
+                                                        préalable et éclairé
+                                                        lorsqu’il s’applique
+
+3.3 Pilier 3 — Respect des engagements (20 points)
+ N°                     Indicateur                      Ce qui est vérifié             Preuves
+ 3.1                    Engagements                     Engagements écrits             Copies des
+                        formalisés                      envers les                     engagements
+                                                        communautés (cahier
+                                                        des charges social
+                                                        lorsque la
+                                                        réglementation
+                                                        sectorielle le prévoit,
+                                                        accords, conventions),
+                                                        avec calendrier,
+                                                        budget et responsables
+ 3.2                    Taux d’exécution                Part des engagements           Rapports d’exécution ;
+                                                        exécutés dans les              visites ; pièces
+                                                        délais, vérifiée               comptables
+                                                        physiquement et
+                                                        financièrement
+ 3.3                    Suivi participatif              Association des                Comptes rendus des
+
+                Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 5
+ N°                      Indicateur                      Ce qui est vérifié             Preuves
+                                                         communautés au suivi           comités de suivi
+                                                         de l’exécution
+ 3.4                     Transparence des                Publication des                Rapports publiés ;
+                         contributions                   montants engagés et            affichages
+                                                         dépensés au profit des
+                                                         communautés
+
+3.4 Pilier 4 — Plaintes et impacts (20 points)
+ N°                      Indicateur                      Ce qui est vérifié             Preuves
+ 4.1                     Mécanisme de plaintes           Mécanisme accessible,          Procédure ;
+                                                         gratuit, connu des             affichages ; entretiens
+                                                         communautés,
+                                                         utilisable sans crainte
+                                                         de représailles, avec
+                                                         possibilité de recours
+ 4.2                     Traitement des                  Registre tenu ; délais         Registre des plaintes ;
+                         plaintes                        de réponse ; part des          échantillon de dossiers
+                                                         plaintes résolues ;
+                                                         réparations accordées
+ 4.3                     Maîtrise des impacts            Prévention et                  Études et plans de
+                         environnementaux et             réparation des impacts         gestion ; résultats de
+                         sociaux                         sur l’eau, les terres,         suivi ; dossiers
+                                                         l’air, le bruit, les           d’indemnisation
+                                                         moyens de subsistance
+                                                         ; déplacement et
+                                                         indemnisation des
+                                                         populations selon les
+                                                         règles applicables
+ 4.4                     Santé et sécurité des           Sécurité routière et des       Plans de sécurité ;
+                         communautés                     installations ; conduite       registre des incidents ;
+                                                         des agents de sécurité         formation des agents
+                                                         respectueuse des droits
+                                                         humains
+
+3.5 Pilier 5 — Confiance des parties prenantes (20 points)
+ N°                      Indicateur                      Ce qui est mesuré              Source
+ 5.1                     Acceptation par les             Degré d’acceptation de Enquête de perception
+                         communautés                     l’entreprise et de son indépendante
+                         riveraines                      activité
+ 5.2                     Crédibilité                     Sentiment que                  Enquête de perception
+                                                         l’entreprise tient             indépendante
+                                                         parole et dit la vérité
+ 5.3                     Équité perçue                   Sentiment que les              Enquête de perception
+                                                         avantages et les               indépendante
+                                                         charges de l’activité
+                                                         sont équitablement
+                                                         partagés
+ 5.4                     Avis des autres parties         Avis des travailleurs,         Entretiens et
+                         prenantes                       des MPME et                    questionnaires
+
+                 Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 6
+ N°                         Indicateur                      Ce qui est mesuré              Source
+                                                            fournisseurs locaux,           indépendants
+                                                            des autorités locales et
+                                                            coutumières
+
+
+4. Comment les indicateurs sont notés
+4.1 L’échelle de 0 à 5
+ Note                                                       Signification
+ 0                                                          Absent : rien n’existe, ou aucune preuve n’est
+                                                            fournie
+ 1                                                          Embryonnaire : des intentions ou des actions
+                                                            ponctuelles, sans organisation
+ 2                                                          Partiel : un dispositif existe mais il est
+                                                            incomplet, peu connu ou peu appliqué
+ 3                                                          Conforme : le dispositif existe, il est appliqué et
+                                                            prouvé
+ 4                                                          Solide : le dispositif est appliqué, suivi et
+                                                            amélioré, et ses résultats sont mesurés
+ 5                                                          Exemplaire : résultats remarquables, reconnus
+                                                            par les parties prenantes et pouvant servir de
+                                                            référence
+
+Un indicateur sans preuve est noté 0. Les grilles détaillées de notation de chaque indicateur, avec les
+seuils chiffrés propres à chaque secteur, figurent dans le guide de l’évaluateur LSO.
+
+4.2 L’enquête de perception
+L’enquête du pilier 5 est conduite par une équipe indépendante de l’entreprise, rémunérée par
+l’Incubateur. Elle respecte les règles suivantes :
+     •   un échantillon représentatif des communautés riveraines, tiré au hasard dans les villages et
+         quartiers de la zone d’influence, avec une répartition équilibrée entre femmes et hommes,
+         jeunes et adultes ;
+     •   des questionnaires administrés dans les langues locales, par des enquêteurs formés, hors de
+         la présence de tout représentant de l’entreprise ;
+     •   le consentement des personnes interrogées et l’anonymat des réponses ;
+     •   des questions identiques d’un site à l’autre, pour permettre les comparaisons, complétées
+         d’entretiens ouverts.
+ Point à valider
+ La rédaction propose un échantillon d’au moins 400 personnes par site pour les communautés
+ riveraines, ce qui donne une marge d’erreur d’environ 5 points à un niveau de confiance de 95 %, et
+ au moins 30 entretiens avec les autres parties prenantes (travailleurs, MPME, autorités). Pour les
+ très petites zones, l’échantillon est adapté et justifié.
+
+
+5. Les clauses éliminatoires
+Certains faits sont incompatibles avec toute Licence Sociale d’Opérer, quelle que soit la note obtenue.
+Si l’un d’eux est établi, le site est classé D — Rejet, sans calcul de note.
+                    Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 7
+  1.      Une atteinte grave aux droits humains imputable à l’entreprise, à ses sous-traitants ou à ses
+          agents de sécurité, qui n’a été ni reconnue ni réparée.
+  2.      Le travail des enfants sur le site ou chez ses sous-traitants directs.
+  3.      Un déplacement de populations sans indemnisation conforme aux règles applicables.
+  4.      Le recours au prête-nom pour satisfaire aux obligations de contenu local ou de sous-
+          traitance.
+  5.      L’entrave à l’évaluation : refus d’accès au site, pressions sur les personnes interrogées,
+          documents falsifiés.
+ Outil du Programme
+ Une clause éliminatoire est retenue sur la base de faits établis et vérifiés, après que l’entreprise a été
+ entendue dans le cadre de la procédure contradictoire. Elle ne vaut pas jugement : le Programme ne
+ se prononce pas sur une responsabilité pénale ou civile, qui relève des juridictions.
+
+
+6. Les classes et les décisions
+La note sur 100 utilise le barème commun du Programme, à quatre classes. Chaque classe
+correspond à un degré de la Licence Sociale d’Opérer.
+
+ Classe                      Note                            Degré de la LSO                Décision
+ A — Exemplaire              85 et plus                      Confiance et                   LSO attestée
+                                                             approbation
+ B — Conformité              60 à 84                         Acceptation                    LSO attestée, avec un
+ conditionnelle                                                                             plan d’amélioration
+                                                                                            suivi
+ C — Risque élevé            35 à 59                         Acceptation fragile            LSO non attestée ;
+                                                                                            plan d’action et
+                                                                                            nouvelle évaluation
+ D — Non conforme            Moins de 35, ou clause          Rejet                          LSO non attestée
+                             éliminatoire
+
+Règle d’équilibre. Un site ne peut pas être classé A si l’un des cinq piliers obtient moins de 10 points
+sur 20, ni être classé B si l’un des piliers obtient moins de 6 points sur 20. Une très bonne note sur les
+retombées ne peut pas compenser l’absence de dialogue ou une confiance effondrée.
+
+
+7. La procédure
+  1.      La demande. L’entreprise demande l’évaluation d’un site sur la plateforme et s’engage à
+          donner accès aux documents, au site et aux parties prenantes.
+  2.      La collecte et la vérification. Les évaluateurs examinent les pièces, visitent le site et les
+          réalisations, et consultent les registres.
+  3.      L’enquête de perception. L’équipe indépendante conduit l’enquête et les entretiens.
+  4.      La notation. Les évaluateurs notent les vingt indicateurs, vérifient les clauses éliminatoires et
+          calculent la classe.
+  5.      Le projet de décision. Il est notifié à l’entreprise avec ses motifs, indicateur par indicateur.
+  6.      La contradiction. L’entreprise dispose de 30 jours pour présenter ses observations et
+          produire des pièces nouvelles.
+  7.      La décision. Le Comité d’évaluation LSO rend une décision motivée, qui tient compte des
+          observations reçues.
+
+
+                     Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 8
+  8.      La publication. Lorsque la LSO est attestée (classes A et B), la décision est inscrite à l’index
+          public, avec la classe, la date, la période de validité, la synthèse des résultats par pilier et le
+          lien vers la page de vérification. Le détail des notes par indicateur est communiqué à
+          l’entreprise.
+Les décisions C et D ne sont pas publiées. Elles restent consultables par l’entreprise dans son
+tableau de bord, avec le détail des notes, les motifs et le plan d’action. Une LSO non attestée est un
+diagnostic pour progresser, non une sanction publique. Lorsqu’un site dont l’attestation est publiée est
+réévalué en classe C ou D, ou fait l’objet d’une clause éliminatoire, l’attestation publiée est retirée,
+sans publication de la nouvelle classe ni des notes.
+Indépendance. Les évaluateurs et les membres du Comité déclarent tout conflit d’intérêts. Lorsque
+GCL Group SAS détient ou envisage une participation liée à l’entreprise évaluée, l’évaluation est
+confiée à une équipe distincte, et ce lien est déclaré dans la décision.
+
+
+8. La validité, le suivi et le retrait
+  •       L’attestation LSO est valable deux ans, avec un suivi annuel : mise à jour des données des
+          piliers 1 à 4 et enquête allégée.
+  •       Un événement grave (conflit, accident, atteinte aux droits humains, plainte collective) peut
+          entraîner une réévaluation anticipée.
+  •       L’attestation est retirée si une clause éliminatoire est établie ou si l’entreprise fait un usage
+          trompeur de l’attestation. Le retrait est inscrit à l’index public.
+  •       La décision peut faire l’objet d’un recours dans les quinze jours ouvrables suivant sa
+          notification, examiné par des membres qui n’ont pas participé à la première décision.
+
+
+9. Le calendrier
+Les premières évaluations sont conduites en 2027 et au premier semestre 2028. Le premier index
+public est publié le 30 juin 2028, deuxième anniversaire de la loi n° 26/018 relative au contenu local.
+Ce délai permet de réunir des données vérifiables sur une période suffisante, de former les évaluateurs
+et les enquêteurs, de tester la méthode sur des sites pilotes et d’achever, pour chaque site, la procédure
+contradictoire. Le Programme ne publiera que des décisions établies selon les règles de l’art.
+
+ Point à valider
+ Restent à fixer par l’Incubateur : la composition du Comité d’évaluation LSO (la rédaction
+ propose un président issu de l’Incubateur, deux personnalités indépendantes reconnues pour leur
+ expertise sociale et environnementale, un représentant de la société civile et un juriste, sans
+ représentant de l’entreprise évaluée) ; la prise en charge du coût des évaluations (la rédaction
+ propose l’Incubateur, comme pour les autres auditeurs du Programme, pour garantir
+ l’indépendance) ; la liste des sites pilotes de 2027 ; la rédaction du guide de l’évaluateur LSO,
+ avec les seuils chiffrés par secteur.
+
+
+Annexe A — Récapitulatif des vingt indicateurs
+ Pilier                                                       Indicateurs (0 à 5 points chacun)
+ 1. Retombées locales                                         1.1 Emploi local ; 1.2 Achats et sous-traitance
+                                                              locaux ; 1.3 Formation et transfert de
+                                                              compétences ; 1.4 Investissements
+                                                              communautaires utiles
+ 2. Dialogue et équité                                        2.1 Identification et consultation des parties
+
+                      Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 9
+ Pilier                                                    Indicateurs (0 à 5 points chacun)
+                                                           prenantes ; 2.2 Dialogue permanent ; 2.3
+                                                           Information accessible ; 2.4 Inclusion
+ 3. Respect des engagements                                3.1 Engagements formalisés ; 3.2 Taux
+                                                           d’exécution ; 3.3 Suivi participatif ; 3.4
+                                                           Transparence des contributions
+ 4. Plaintes et impacts                                    4.1 Mécanisme de plaintes ; 4.2 Traitement des
+                                                           plaintes ; 4.3 Maîtrise des impacts
+                                                           environnementaux et sociaux ; 4.4 Santé et
+                                                           sécurité des communautés
+ 5. Confiance des parties prenantes                        5.1 Acceptation ; 5.2 Crédibilité ; 5.3 Équité
+                                                           perçue ; 5.4 Avis des autres parties prenantes
+
+
+Annexe B — Bibliographie et références
+Textes juridiques
+République Démocratique du Congo, Loi n° 26/018 du 30 juin 2026 relative au contenu local,
+Journal officiel de la République Démocratique du Congo, numéro spécial du 8 juillet 2026.
+République Démocratique du Congo, Loi n° 26/017 du 30 juin 2026 modifiant la loi relative à la sous-
+traitance dans le secteur privé, Journal officiel de la République Démocratique du Congo, numéro
+spécial du 8 juillet 2026.
+
+La Licence Sociale d’Opérer
+Ian Thomson et Robert G. Boutilier, « Social license to operate », dans Peter Darling (dir.), SME
+Mining Engineering Handbook, 3e édition, Littleton, Society for Mining, Metallurgy and Exploration,
+2011, p. 1779-1796.
+Kieren Moffat et Airong Zhang, « The paths to social licence to operate: An integrative model
+explaining community acceptance of mining », Resources Policy, vol. 39, 2014, p. 61-70.
+Jason Prno et D. Scott Slocombe, « Exploring the origins of “social license to operate” in the mining
+sector: Perspectives from governance and sustainability theories », Resources Policy, vol. 37, n° 3,
+2012, p. 346-357.
+
+Normes et référentiels internationaux
+Nations unies, Principes directeurs relatifs aux entreprises et aux droits de l’homme, Genève et New
+York, Haut-Commissariat aux droits de l’homme, 2011, notamment le principe 31 (critères
+d’efficacité des mécanismes de réclamation).
+Société financière internationale, Normes de performance en matière de durabilité environnementale
+et sociale, Washington, 2012, notamment les normes 1, 4, 5 et 7.
+OCDE, Guide OCDE sur le devoir de diligence pour un engagement constructif des parties prenantes
+dans le secteur extractif, Paris, Éditions OCDE, 2017.
+Organisation internationale de normalisation, ISO 26000:2010. Lignes directrices relatives à la
+responsabilité sociétale, Genève, 2010.
+Global Reporting Initiative, GRI 413 : Communautés locales, Amsterdam, 2016.
+
+
+                   Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 10
+Principes volontaires sur la sécurité et les droits de l’homme, 2000.
+
+
+
+
+                   Note méthodologique de la Licence Sociale d’Opérer — GCL-LSO-2026-01 — page 11
+

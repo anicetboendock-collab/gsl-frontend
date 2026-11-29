@@ -1,0 +1,504 @@
+                                                                                GCL-SITE-2026-11-RIT · 1
+
+
+
+
+  INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+
+  Note au développeur : Réserve des
+  ingénieurs et documents du Guichet
+  Brevets
+  Spécification fonctionnelle du module de la Réserve des ingénieurs du
+  transfert technologique sur la plateforme GCL — emplacement, appel à
+  candidatures, recommandation des PME, TOEFL et documents du Guichet
+  Brevets Clé en Main
+
+  Référence GCL-SITE-2026-11-RIT · Novembre 2026
+
+
+
+
+                    Code QR de test
+                    Ce code doit ouvrir la page de la Réserve. Il sert de test avant le 30 novembre 2026 :
+                    tous les documents de la Réserve portent un code QR vers cette même page.
+                    generationcontenulocal.cd/reserve-ingenieurs
+
+
+
+
+PRIORITÉ ET ÉCHÉANCE
+Priorité haute. Les inscriptions à la Réserve ouvrent le 30 novembre 2026, jour du lancement.
+Le minimum attendu à cette date : inscription, fiche FE-GCL-INGENIEUR-2026, téléversement
+des pièces et tableau de bord de l’ingénieur. Les fonctions de recherche et de mobilisation
+suivent selon le calendrier du dernier chapitre.
+                                                                                   GCL-SITE-2026-11-RIT · 2
+
+
+
+
+ Élément                    Information
+
+ Référence                  GCL-SITE-2026-11-RIT
+
+ Documents de               Réserve : note de cadrage (GCL-RIT-2026-01), appel à candidatures
+ référence                  (GCL-RIT-2026-02), modèle de lettre de la PME (GCL-RIT-2026-03).
+                            Guichet Brevets : Pack Bienvenue (GCL-GBC-2026-01), Welcome Pack
+                            (GCL-GBC-2026-01-EN), versions courtes, synthèses arabe et chinoise,
+                            note « Le transfert de technologie expliqué » (GCL-GBC-2026-04)
+
+ Modules liés               Guichet Brevets Clé en Main (profil Détenteur de brevet, fiches
+                            technologie) ; profils MPME ; QR codes par canal
+
+ Contact                    Responsable du Guichet Brevets : brevets@generationcontenulocal.cd
+
+
+
+CHAPITRE 1
+
+L’emplacement sur le site
+L’appel à candidatures est présent à trois endroits, chacun avec un rôle précis. Le dépôt du
+dossier ne se fait qu’à un seul endroit : la page de la Réserve.
+
+ Emplacement                        Contenu                                 Rôle
+
+ Page « Réserve des ingénieurs      Texte de l’annexe A ; bouton « Je       Page principale ; seul point
+ du transfert technologique »,      candidate » ; liens vers les trois      de dépôt des dossiers
+ adresse /reserve-ingenieurs,       documents
+ dans la rubrique du Guichet
+ Brevets Clé en Main
+
+ Page « Appels d’offres » :         Annonce courte : titre, public, date    Visibilité ; cette sous-
+ nouvelle sous-rubrique «           d’ouverture, première vague au 31       rubrique accueillera aussi
+ Appels à candidatures », à côté    janvier 2027, lien vers la page de la   Elle Fournit, le Mémoire-
+ de « Jobs, carrières et stages »   Réserve                                 projet d’entreprise et les
+ et « Appels d’offres »                                                     prochains appels
+
+ Rubrique « Ressources »            Note de cadrage et appel en PDF ;       Téléchargement ; chaque
+                                    modèle de lettre de recommandation      document porte son code
+                                    en Word et en PDF                       QR et son code-barres,
+                                                                            comme les autres
+                                                                            documents
+                                                                            téléchargeables
+                                                                               GCL-SITE-2026-11-RIT · 3
+
+
+
+
+ Emplacement                      Contenu                               Rôle
+
+ Page d’accueil                   Bandeau « Nouveau — Réserve des       Lancement
+                                  ingénieurs : candidatez » du 30
+                                  novembre 2026 au 31 janvier 2027
+
+1.1. Les codes QR
+Tous les documents de la Réserve portent un code QR vers la page de la Réserve. Chacun a
+son code de canal, pour que la plateforme compte les visites et les inscriptions venues de
+chaque document.
+
+ Document                                   Adresse codée dans le QR
+
+ Note de cadrage (GCL-RIT-2026-01)          generationcontenulocal.cd/reserve-ingenieurs?canal=NC-
+                                            RIT
+
+ Appel à candidatures (GCL-RIT-2026-02)     generationcontenulocal.cd/reserve-ingenieurs?canal=AP-
+                                            RIT
+
+ Modèle de lettre de recommandation         generationcontenulocal.cd/reserve-ingenieurs?canal=LT-
+ (GCL-RIT-2026-03)                          RIT
+
+ Présente note (test)                       generationcontenulocal.cd/reserve-ingenieurs?
+                                            canal=DEV-RIT
+  • La page doit répondre à l’adresse /reserve-ingenieurs dès la mise en ligne, avec ou
+    sans paramètre.
+  • Les adresses doivent rester valides dans la durée : les documents imprimés ne peuvent
+    pas être corrigés. En cas de changement d’adresse, prévoir une redirection
+    permanente.
+
+
+CHAPITRE 2
+
+Les documents du Guichet Brevets Clé en Main
+La Réserve fait partie du Guichet Brevets Clé en Main. Les documents du guichet sont publiés
+sur la page du guichet, à l’adresse /guichet-brevets, dont la page de la Réserve est une sous-
+page. Ils sont aussi repris dans « Ressources ».
+                                                                                 GCL-SITE-2026-11-RIT · 4
+
+
+
+
+2.1. La page du guichet
+ Élément                  Contenu
+
+ Titre et accroche        Guichet Brevets Clé en Main — « Produire au Congo ce que le Congo
+                          achète ailleurs. » ; objectif public : 100 brevets
+
+ Bouton principal         « Je dépose ma technologie » : création du compte avec le profil «
+                          Détenteur de brevet / technologie » (fiche FE-GCL-BREVET-2026) ;
+                          inscription gratuite
+
+ Bouton secondaire        « Rejoindre la Réserve des ingénieurs » : lien vers /reserve-ingenieurs
+
+ Bloc « Documents »       Les documents du tableau ci-dessous, présentés par langue avec des
+                          onglets Français, English, ‫العربية‬, 中文
+
+ Bloc « Comprendre »      Lien vers la note « Le transfert de technologie expliqué » : « Investisseur
+                          ou détenteur de technologie ? »
+
+ Contact                  brevets@generationcontenulocal.cd
+
+ Langues                  Page en français et en anglais (sélecteur de langue) ; synthèses
+                          téléchargeables en arabe et en chinois
+
+2.2. Les documents à publier
+ Document                  Référence          Langue et           Emplacement               Canal du
+                                              format                                        QR
+
+ Pack Bienvenue —          GCL-GBC-           Français · PDF,     Guichet (onglet           PB-FR
+ Détenteurs de             2026-01            59 p.               Français) ;
+ technologies et de                                               Ressources
+ brevets
+
+ Pack Bienvenue —          —                  Français · PDF,     Guichet (onglet           PBC-FR
+ version courte                               10 p.,              Français) ;
+                                              imprimable          Ressources ; à
+                                                                  imprimer pour les
+                                                                  événements
+
+ Welcome Pack —            GCL-GBC-           Anglais · PDF,      Guichet (onglet           PB-EN
+ Technology and patent     2026-01-EN         58 p.               English) ;
+ holders                                                          Ressources
+
+ Welcome Pack — short      —                  Anglais · PDF,      Guichet (onglet           PBC-EN
+ version                                      10 p.,              English) ;
+                                              imprimable          Ressources
+                                                                            GCL-SITE-2026-11-RIT · 5
+
+
+
+
+ Document                 Référence       Langue et         Emplacement                Canal du
+                                          format                                       QR
+
+ Synthèse du Pack         —               Arabe · PDF, 4    Guichet (onglet ‫)العربية‬   SY-AR
+ Bienvenue en arabe                       p.                ; Ressources
+
+ Synthèse du Pack         —               Chinois · PDF,    Guichet (onglet 中文)        SY-ZH
+ Bienvenue en chinois                     4 p.              ; Ressources
+
+ Le transfert de          GCL-GBC-        Français · PDF,   Guichet (bloc «            TT-FR
+ technologie expliqué     2026-04         13 p.             Comprendre ») ;
+                                                            Ressources
+
+2.3. Les codes QR des documents du guichet
+ • Chaque document porte en première page un code QR vers
+   generationcontenulocal.cd/guichet-brevets?canal= suivi du code de la dernière
+   colonne. Les versions courtes et les synthèses le portent aussi dans leur appel à
+   l’action.
+ • La plateforme enregistre le paramètre canal pour compter les visites et les inscriptions
+   de détenteurs venues de chaque document et de chaque langue. Ces chiffres
+   apparaissent dans le tableau de bord de l’administrateur.
+ • Comme pour la Réserve, la page doit répondre à /guichet-brevets avec ou sans
+   paramètre, et l’adresse doit rester valide dans la durée ; en cas de changement, prévoir
+   une redirection permanente.
+ • Les documents téléchargeables portent aussi leur code-barres, selon la règle commune
+   de la rubrique « Ressources ».
+
+2.4. Mise à jour des documents
+ • Les fichiers sont remplacés sans changer leur adresse de téléchargement ; l’ancienne
+   version est archivée dans l’espace administrateur.
+ • La date de la dernière mise à jour s’affiche sous chaque document.
+
+
+CHAPITRE 3
+
+Le profil et l’inscription
+ • Nouveau profil à l’inscription : « Ingénieur — Réserve du transfert », accessible par le
+   bouton « Je candidate » de la page de la Réserve.
+                                                                                GCL-SITE-2026-11-RIT · 6
+
+
+
+
+  • Formulaire en ligne reprenant la fiche FE-GCL-INGENIEUR-2026 (annexe A de la note
+    de cadrage), en plusieurs étapes enregistrables.
+  • Listes déroulantes pour les secteurs (10), les fonctions (7), les langues et niveaux, les
+    provinces (26) et la situation (employé, indépendant, sans emploi, diaspora).
+  • Téléversement des pièces en PDF, 10 Mo au plus par fichier : pièce d’identité,
+    diplôme le plus élevé, CV, références d’employeurs, lettre de recommandation de la
+    PME (obligatoire) ; passeport facultatif.
+  • Aucun relevé TOEFL n’est demandé à l’inscription. Le champ « Niveau d’anglais
+    déclaré » (débutant, intermédiaire, avancé, courant) est seulement déclaratif.
+  • Déclaration d’engagement à signer en ligne : formation assidue, 24 mois de service au
+    Congo après le retour, cinq techniciens à former, confidentialité, et remise d’un TOEFL
+    iBT conforme avant le départ.
+
+3.1. La recommandation de la PME
+ Champ                                        Règle
+
+ Raison sociale, RCCM, identification         Obligatoires ; format contrôlé
+ nationale, numéro d’impôt
+
+ Nom et fonction du dirigeant signataire ;    Obligatoires ; servent à la confirmation
+ téléphone ; courriel
+
+ Lien avec le candidat                        Liste : salarié, ancien salarié, stagiaire, prestataire,
+                                              sous-traitant, partenaire
+
+ Disposition à étudier un rattachement        Oui ou non
+ comme entreprise d’accueil
+
+ Lettre signée et cachetée                    PDF obligatoire ; sans lettre, le dossier ne peut pas
+                                              être soumis
+  • Fiche PME unique : si la PME existe déjà dans la base (même RCCM), le dossier y est
+    rattaché ; sinon, une fiche PME est créée. Le compteur de recommandations par PME
+    est visible par l’agent.
+  • Alerte automatique à l’agent lorsqu’une PME dépasse un nombre inhabituel de
+    recommandations, et lorsque le nom du candidat correspond au nom du dirigeant ou
+    d’un associé déclaré de la PME.
+  • Confirmation : l’agent appelle la PME, puis coche « Recommandation confirmée » ou
+    « Recommandation non confirmée » avec un motif. La confirmation est obligatoire pour
+    passer au statut « Vérifié ».
+                                                                                 GCL-SITE-2026-11-RIT · 7
+
+
+
+
+ • Liste des PME exclues : une PME dont une recommandation est jugée fausse ou de
+   complaisance est marquée « exclue » ; ses nouvelles recommandations sont bloquées
+   et l’exclusion s’applique à tous les parcours du Programme.
+ • Consentement explicite au traitement des données (case non pré-cochée) et
+   déclaration d’exactitude, horodatés.
+ • Enregistrement du paramètre ?canal= de l’adresse d’inscription, comme pour les
+   autres profils.
+
+
+CHAPITRE 4
+
+Les statuts et le circuit de validation
+Statut            Déclenché par                               Effet
+
+Inscrit           Validation du formulaire                    Accusé de réception automatique ;
+                                                              visible dans la base interne
+
+Vérifié           Agent de vérification, après contrôle des   Profil anonymisé visible par le
+                  diplômes et de l’expérience et              responsable du guichet
+                  confirmation de la recommandation de
+                  la PME
+
+Qualifié          Agent, après entretien technique devant     Profil proposable aux entreprises et aux
+                  le jury sectoriel (résultats saisis)        détenteurs
+
+Mobilisable       Ingénieur (passeport valide,                Apparaît dans les recherches de
+                  disponibilité) puis contrôle de l’agent     mobilisation
+
+En mission        Responsable du guichet, après remise        Suivi de la formation ; rappels de
+                  et vérification du relevé TOEFL iBT et      rapport
+                  signature de l’engagement (annexe B
+                  de la note de cadrage)
+
+Référent          Responsable du guichet, après rapport       Badge Référent ; attestation numérique
+                  et restitution                              avec QR code de vérification
+
+Suspendu ou       Coordination, en cas de fraude ou de        Profil masqué ; motif enregistré ;
+exclu             manquement                                  notification à l’intéressé
+ • Volume à prévoir : 100 000 inscrits et 10 000 qualifiés d’ici fin 2028. La base, les
+   recherches et le stockage des pièces doivent être dimensionnés en conséquence
+   (pagination, index, stockage objet, traitement par lots des vérifications).
+                                                                           GCL-SITE-2026-11-RIT · 8
+
+
+
+
+ • Chaque changement de statut est journalisé (qui, quand, pourquoi) et notifié à
+   l’ingénieur par courriel et dans son tableau de bord.
+ • Un ingénieur peut être rattaché à une entreprise (MPME ou société commune) :
+   champ obligatoire pour passer au statut « En mission ». La PME qui l’a recommandé
+   est proposée en premier si elle a déclaré être disposée à l’accueillir.
+
+4.1. Le TOEFL au moment de la mobilisation
+ • Quand un membre est retenu pour une formation, son tableau de bord affiche une
+   tâche « Remettre votre relevé TOEFL iBT » avec la date limite fixée par le
+   responsable du guichet.
+ • Champs : date du test, numéro d’inscription ETS, score global sur l’échelle 1–6 ou, pour
+   un test passé avant le 21 janvier 2026, sur l’échelle 0–120 ; relevé officiel en PDF.
+ • Contrôles automatiques : score global ≥ 4,0 sur 6 ou ≥ 80 sur 120 ; date du test de
+   moins de deux ans à la date de départ prévue. Sinon, message clair au membre.
+ • L’agent vérifie l’authenticité du relevé auprès d’ETS et coche « TOEFL vérifié ». Sans
+   cette coche, le statut « En mission » est bloqué.
+ • Si le relevé n’est pas remis à la date limite, la place est proposée au membre suivant de
+   la liste restreinte ; le membre reste « Mobilisable » pour une prochaine opportunité.
+
+
+CHAPITRE 5
+
+La recherche et la mobilisation
+ • Écran de recherche réservé au responsable du guichet et aux agents habilités : filtres
+   par secteur, fonction, statut, province, langue, disponibilité, sexe, diplômés du Mémoire-
+   projet ou du NMVF, diaspora.
+ • Liste restreinte : sélection de profils et envoi à l’entreprise et au détenteur d’une liste
+   anonymisée (formation, expérience, secteur, langues, niveau).
+ • Levée d’anonymat seulement après accord de l’ingénieur, recueilli par notification
+   dans son tableau de bord.
+ • Lien entre une fiche technologie du Guichet Brevets et les ingénieurs présélectionnés
+   pour ce transfert.
+ • Génération du modèle d’engagement (annexe B) prérempli, à signer électroniquement
+   par les trois parties.
+                                                                                  GCL-SITE-2026-11-RIT · 9
+
+
+
+
+CHAPITRE 6
+
+Les tableaux de bord
+Tableau de bord              Contenu
+
+Ingénieur                    Statut et étapes restantes ; pièces ; état de la recommandation de la
+                             PME ; tâche TOEFL au moment de la mobilisation ; opportunités de
+                             son secteur ; demandes de présentation à accepter ; rapport de
+                             formation à déposer ; attestation de Référent ; bouton « Parler à
+                             quelqu’un » vers la cellule d’écoute
+
+Responsable du guichet       Effectifs par statut, secteur, province et sexe ; recherches ; listes
+                             restreintes ; missions en cours ; rapports attendus
+
+Agent de vérification        File des dossiers à vérifier, filtrable par établissement et par province ;
+                             import par lots des confirmations de diplômes envoyées par les
+                             universités ; saisie des résultats d’entretien ; confirmations des
+                             recommandations des PME ; alertes sur les PME ; relevés TOEFL à
+                             vérifier au moment des mobilisations ; motifs de refus
+
+Entreprise (MPME ou          Listes restreintes reçues ; ingénieurs rattachés ; suivi des missions
+société commune)
+
+Administrateur               Indicateurs de la note de cadrage (chapitre 9) ; exports ; journal des
+                             actions
+
+
+
+CHAPITRE 7
+
+La protection des données
+ • Accès aux pièces (diplômes, passeports) limité aux agents de vérification et au
+   responsable du guichet ; aucun accès pour les entreprises et les détenteurs.
+ • Profils présentés à l’extérieur anonymisés par défaut.
+ • Droits de l’ingénieur dans son tableau de bord : consulter, corriger, exporter, demander
+   la suppression de ses données.
+ • Conservation : profils inactifs depuis trois ans archivés puis supprimés, sauf obligation
+   légale, selon le registre des traitements du Programme.
+ • Conformité à la Politique de protection des données et de sécurité informatique (GCL-
+   PDS-2026-01) : chiffrement des pièces, journalisation des accès, sauvegardes.
+                                                                        GCL-SITE-2026-11-RIT · 10
+
+
+
+
+CHAPITRE 8
+
+Les livrables et le calendrier
+Échéance           Livrable
+
+30 novembre 2026   Page du guichet /guichet-brevets avec ses documents en quatre langues ;
+                   page de la Réserve et adresse /reserve-ingenieurs ; sous-rubrique «
+                   Appels à candidatures » ; documents dans « Ressources » ; bandeau
+                   d’accueil ; profil, formulaire avec recommandation de la PME,
+                   téléversement, consentement, accusé de réception, tableau de bord de
+                   l’ingénieur
+
+15 janvier 2027    Circuit de vérification et de qualification ; confirmation des
+                   recommandations, fiches PME et alertes ; tableau de bord de l’agent ;
+                   notifications
+
+15 mars 2027       Recherche, listes restreintes anonymisées, levée d’anonymat, lien avec les
+                   fiches technologie, tâche TOEFL et contrôles, modèle d’engagement
+
+30 juin 2027       Attestation de Référent ; indicateurs et exports ; tableau de bord des
+                   entreprises
+                                                                             GCL-SITE-2026-11-RIT · 11
+
+
+
+
+ANNEXE A
+
+Texte de la page « Réserve des ingénieurs »
+Titre
+Réserve des ingénieurs du transfert technologique
+
+Sous-titre
+Ingénieurs, techniciens et spécialistes congolais : préparez-vous à maîtriser les technologies qui
+arrivent au Congo.
+
+Texte principal
+Les lois de 2026 sur le contenu local et la sous-traitance, et les partenariats signés par la RDC,
+prévoient des transferts de technologies. Mais une technologie ne se transfère pas à un pays :
+elle se transfère à des ingénieurs. La Réserve recense, vérifie et prépare dès aujourd’hui les
+ingénieurs congolais qui partiront se former chez les détenteurs de technologies, puis les
+mettront en œuvre dans des entreprises congolaises.
+
+Encadré « Les conditions »
+  • Être de nationalité congolaise, au pays ou dans la diaspora.
+  • Être diplômé dans une discipline technique ou scientifique.
+  • Être recommandé par une PME congolaise (modèle de lettre à télécharger).
+  • Maîtriser le français et s’engager à présenter un TOEFL iBT d’au moins 4,0 sur 6
+    avant le départ en formation. Aucun score n’est demandé à l’inscription : préparez-vous
+    dès maintenant.
+  • Accepter les engagements : 24 mois de service au Congo après la formation, cinq
+    techniciens à former à son tour.
+Encadré « Dates »
+Ouverture : 30 novembre 2026. Première vague : dossiers complets reçus avant le 31 janvier
+2027. Appel ouvert en continu. Candidature gratuite, uniquement en ligne.
+
+Boutons
+« Je candidate » (création du compte, profil Ingénieur — Réserve du transfert) · « Télécharger
+l’appel à candidatures » (PDF) · « Télécharger le modèle de lettre de la PME » (Word) · « Lire la
+note de cadrage » (PDF)
+
+Mention de bas de page
+Personne n’est autorisé à demander de l’argent au nom du Programme. Une recommandation
+fausse ou achetée entraîne le rejet de la candidature et l’exclusion de la PME.
+                                                                                       GCL-SITE-2026-11-RIT · 12
+
+
+
+
+ANNEXE B
+
+Fichiers joints à publier
+Tous les fichiers ci-dessous sont joints à la présente note, dans le dossier compressé «
+Dossier_Developpeur_Reserve_Guichet_Brevets_GCL.zip ». Ils sont à publier tels quels, aux
+emplacements indiqués au chapitre 2 et au chapitre 1.
+
+ Dossier                        Fichier                                                       Format à
+                                                                                              publier
+
+ 01_Reserve_Ingenieurs          Appel_Candidatures_Reserve_Ingenieurs_GCL-RIT-                PDF
+                                2026-02
+
+ 01_Reserve_Ingenieurs          Reserve_Ingenieurs_Transfert_Technologique_GCL                PDF
+                                (note de cadrage GCL-RIT-2026-01)
+
+ 01_Reserve_Ingenieurs          Modele_Lettre_Recommandation_PME_Reserve_Inge                 Word et PDF
+                                nieurs_GCL-RIT-2026-03
+
+ 02_Guichet_Brevets             Pack_Bienvenue_Detenteurs_Technologies_Brevets_               PDF
+                                GCL (GCL-GBC-2026-01)
+
+ 02_Guichet_Brevets             Pack_Bienvenue_Brevets_GCL_Version_Courte                     PDF
+
+ 02_Guichet_Brevets             Welcome_Pack_Technology_Patent_Holders_GCL                    PDF
+                                (GCL-GBC-2026-01-EN)
+
+ 02_Guichet_Brevets             Welcome_Pack_Patents_GCL_Short_Version                        PDF
+
+ 02_Guichet_Brevets             Pack_Bienvenue_Synthese_Arabe_GCL                             PDF
+
+ 02_Guichet_Brevets             Pack_Bienvenue_Synthese_Chinois_GCL                           PDF
+
+ 02_Guichet_Brevets             Note_Transfert_Technologie_Investisseur_Detenteur_            PDF
+                                GCL (GCL-GBC-2026-04)
+
+Les fichiers Word des notes et des packs restent à usage interne : seuls les formats indiqués ci-dessus sont
+publiés.
+

@@ -1,0 +1,24 @@
+---
+- name: Parametres noyau (reseau, durcissement, Redis)
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    sysctl_file: /etc/sysctl.d/60-gcl.conf
+    reload: true
+  loop: "{{ common_sysctl | dict2items }}"
+  vars:
+    common_sysctl:
+      net.ipv4.tcp_syncookies: 1
+      net.ipv4.conf.all.rp_filter: 2
+      net.ipv4.conf.all.accept_redirects: 0
+      net.ipv4.conf.all.send_redirects: 0
+      net.ipv4.conf.all.accept_source_route: 0
+      net.ipv6.conf.all.accept_redirects: 0
+      net.core.somaxconn: 4096
+      kernel.kptr_restrict: 2
+      kernel.dmesg_restrict: 1
+      fs.protected_hardlinks: 1
+      fs.protected_symlinks: 1
+      vm.swappiness: 10
+      # Recommande par Redis (sauvegardes en arriere-plan par fork).
+      vm.overcommit_memory: 1

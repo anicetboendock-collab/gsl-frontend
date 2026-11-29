@@ -1,0 +1,48 @@
+---
+# Pare-feu au moindre privilege (dossier, tableau 8). Une table nftables
+# DEDIEE ("inet gcl_filter") : on ne vide jamais tout le jeu de regles, ce qui
+# effacerait celles de Docker (recette, supervision) et de GlobaLeaks.
+# Chaque role ajoute ses ouvertures dans /etc/nftables.d/*.nft (fichiers
+# prefixes par l'environnement : un hote partage entre deux inventaires,
+# comme la recette qui porte le 3e Sentinel de la preproduction, cumule les
+# regles des deux sans que l'un efface l'autre).
+- name: Repertoire des fragments de pare-feu
+  ansible.builtin.file:
+    path: /etc/nftables.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Fragment de base (SSH) propre a l'environnement
+  ansible.builtin.template:
+    src: nft-input-ssh.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-00-ssh.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables
+
+- name: Fragment neutre de la chaine forward (garantit un fichier a inclure)
+  ansible.builtin.copy:
+    dest: /etc/nftables.d/forward-00-base.nft
+    owner: root
+    group: root
+    mode: "0640"
+    content: "# Gere par Ansible (role common) : aucune regle de transit par defaut.\n"
+  notify: Recharger nftables
+
+- name: Configuration nftables principale
+  ansible.builtin.template:
+    src: nftables.conf.j2
+    dest: /etc/nftables.conf
+    owner: root
+    group: root
+    mode: "0750"
+  notify: Recharger nftables
+
+- name: Service nftables actif au demarrage
+  ansible.builtin.systemd_service:
+    name: nftables
+    enabled: true
+    state: started

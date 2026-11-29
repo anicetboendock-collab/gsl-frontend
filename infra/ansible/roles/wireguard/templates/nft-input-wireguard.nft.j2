@@ -1,0 +1,6 @@
+# Gere par Ansible (role wireguard, environnement {{ gcl_env }}).
+{% set peers = groups['wireguard_mesh'] | reject('equalto', inventory_hostname) | map('extract', hostvars, 'public_ip') | list %}
+# Poignees de main WireGuard : uniquement depuis les autres noeuds du maillage.
+ip saddr { {{ peers | join(', ') }} } udp dport {{ wg_port }} accept
+# SSH par le tunnel (noeuds du maillage et postes d'administration relayes).
+iifname "{{ wg_interface }}" ip saddr { {{ ([wg_network] + ([wg_admin_network] if wg_admin_network | length > 0 else [])) | join(', ') }} } tcp dport 22 accept

@@ -1,0 +1,679 @@
+          PLATEFORME GÉNÉRATION CONTENU LOCAL — CAHIER DES CHARGES FONCTIONNEL
+
+
+                MODULE « SUJETS ET VALIDATION EN LIGNE »
+              Donneurs d'ordre, institutions, MPME, start-up et étudiants-chercheurs
+
+              Catalogue des 445 sujets, validation en ligne, manifestations d'intérêt, candidatures et
+                                               suivi par l'Incubateur
+
+
+
+
+ Référence                           GCL-SPEC-VAL-2026-01
+
+ Version                             1.0 — novembre 2026
+
+ Éditeur                             Incubateur Génération Contenu Local (IGCL-ASBL)
+
+ Destinataire                        Équipe de développement de la plateforme GCL
+
+ Documents liés                      Recueil des 170 sujets ; Lot 5 détaillé ; Recueil complémentaire des 275 sujets ;
+                                     Dossier de validation GCL-VAL-CDC-2026-01 ; fiche d'enregistrement FE-GCL-
+                                     DONNEUR-ORDRES-2026
+
+ Fichiers de données joints          sujets_GCL_445.json et sujets_GCL_445.csv (catalogue complet, à importer)
+
+
+
+
+Page 1 / 20
+1. Objet et principes
+
+Le Programme ne peut pas rencontrer physiquement toutes les entreprises et toutes les institutions du
+pays. La validation des cahiers des charges du mémoire-projet d'entreprise se fera donc en ligne, sur la
+plateforme GCL, dans les tableaux de bord des utilisateurs. Les ateliers de validation et les envois par
+courrier restent possibles, mais en complément.
+Le module « Sujets et validation en ligne » doit permettre :
+    1. aux donneurs d'ordre et aux institutions de proposer eux-mêmes leurs sujets, puisqu'ils connaissent
+       le mieux leurs besoins, ou de déposer une simple problématique (fonction déjà disponible), et de
+       valider les sujets que le Programme a identifiés pour leur secteur ;
+    2. aux MPME et aux start-up de consulter les sujets, de signaler qu'elles sont capables de les réaliser et
+       de candidater dès qu'un sujet est ouvert ;
+    3. aux étudiants-chercheurs de consulter les sujets, de suivre ceux qui les intéressent et de candidater
+       dès leur ouverture ;
+    4. à l'Incubateur de vérifier les validations, de mettre à jour les cahiers, de faire statuer le comité
+       technique, d'engager l'apport et de suivre l'ensemble.
+Le module applique la règle adoptée par le Programme : tout sujet est financé et ouvert dès sa validation
+par une entreprise ou une institution. L'Incubateur apporte alors 20 000 USD pour un sujet léger, 30 000
+USD pour un sujet moyen et 50 000 USD pour un sujet lourd.
+
+1.1 Le catalogue à importer
+ Recueil                                                  Sujets    Léger         Moyen         Lourd
+
+ Recueil des 170 sujets (dont les 20 du Lot 5 détaillé)   170       13            115           42
+
+ Recueil complémentaire, par province                     275       184           88            3
+
+ Total                                                    445       197           203           45
+
+
+
+Les fichiers joints contiennent, pour chaque sujet, tous les champs du cahier des charges (annexe A). Le code
+du sujet (par exemple MPE-MIN-01 ou le code du recueil complémentaire) est l'identifiant unique et ne
+change jamais.
+
+1.2 Principes de conception
+    • Simplicité : une entreprise doit pouvoir valider un sujet en moins de dix minutes, depuis un
+      téléphone.
+    • Faible débit : pages légères, cahier téléchargeable en PDF, formulaire enregistré automatiquement
+      en brouillon.
+
+
+
+
+Page 2 / 20
+    • Confidentialité : les volumes, les prix et les conditions d'achat communiqués par les entreprises ne
+      sont visibles que par l'Incubateur ; ils ne sont publiés que sous forme agrégée.
+    • Traçabilité : chaque validation, chaque modification de cahier et chaque décision est horodatée et
+      conservée dans le journal d'audit.
+    • Transparence : le statut de chaque sujet est visible de tous, en temps réel.
+
+
+
+
+Page 3 / 20
+2. Profils et droits
+
+ Profil                   Voir le        Valider un sujet    Déposer une        Manifester son     Candidater
+                          catalogue                          problématique      intérêt
+
+ Visiteur non connecté    Oui (fiche     Non                 Non                Non                Non
+                          publique)
+
+ Entreprise donneuse      Oui            Oui (compte         Oui, ou proposer   —                  —
+ d'ordre                                 vérifié)            son sujet
+
+ Institution              Oui            Oui (compte         Oui, ou proposer   —                  —
+                                         vérifié)            son sujet
+
+ MPME et start-up         Oui            Non                 Non                Oui                Oui (sujets
+                                                                                                   moyens et
+                                                                                                   lourds ; accueil
+                                                                                                   pour les sujets
+                                                                                                   légers)
+
+ Étudiant-chercheur,      Oui            Non                 Non                Oui (liste         Oui (moins de 40
+ chercheur                                                                      d'attente)         ans)
+ indépendant
+
+ Encadreur, laboratoire   Oui            Non                 Non                Oui (proposer      —
+                                                                                d'encadrer ou
+                                                                                d'accueillir les
+                                                                                essais)
+
+ Incubateur (back-        Oui            Vérifie et statue   Instruit           Consulte           Instruit
+ office)
+
+
+
+Une entreprise ou une institution ne peut pas valider un sujet pour lequel elle, une société de son groupe ou
+l'un de ses dirigeants est candidat comme porteur. Le formulaire de validation contient une déclaration
+d'absence de conflit d'intérêts.
+Seul un compte vérifié peut valider : l'Incubateur contrôle l'identité de l'entreprise ou de l'institution (fiche
+FE-GCL-DONNEUR-ORDRES-2026, RCCM ou acte de création, adresse électronique professionnelle) et la
+fonction de la personne qui valide. Une validation déposée par un compte en cours de vérification est
+conservée et ne compte qu'après vérification.
+
+
+
+
+Page 4 / 20
+3. Statuts d'un sujet
+
+Chaque sujet a un statut de validation et un statut d'ouverture. Le libellé affiché est celui que voit
+l'utilisateur.
+ Code                Libellé affiché                 Signification                                     Déclencheur
+
+ A_VALIDER           Financé et ouvert dès sa        Statut initial de tous les sujets importés.       Import
+                     validation — à valider
+
+ PROPOSE_ENTREPRI    Sujet proposé par une           Sujet soumis par son auteur ; l'Incubateur        Proposition en ligne
+ SE                  entreprise ou une institution   vérifie sa recevabilité. S'il est recevable, il
+                     — en revue                      est validé par son auteur.
+
+ VALIDATION_RECUE    Validation reçue — en           Une entreprise ou une institution a validé        Validation en ligne
+                     vérification                    ; l'Incubateur vérifie le compte et la
+                                                     réponse.
+
+ A_MODIFIER          Validé avec modifications —     Le besoin est confirmé ; l'Incubateur             Validation avec
+                     cahier en cours de mise à       corrige le cahier, puis le valideur confirme      modifications
+                     jour                            la nouvelle version.
+
+ VALIDE              Validé par une entreprise ou    Au moins une validation vérifiée, cahier à        Vérification ou
+                     une institution                 jour.                                             confirmation de la
+                                                                                                       nouvelle version
+
+ VALIDE_PROGRAM      Validé par le Programme         Aucune réponse dans le délai ; le comité          Décision du comité
+ ME                                                  technique a validé sur preuves (plafond           technique
+                                                     de 20 % des sujets financés).
+
+ NON_CONFIRME        Non confirmé                    Toutes les entreprises et institutions            Décision du comité
+                                                     consultées ont répondu que le besoin              technique
+                                                     n'existe pas, et le comité technique n'a
+                                                     pas validé.
+
+ OUVERT              Financé et ouvert aux           Apport de l'Incubateur engagé ; les               Engagement de
+                     candidatures                    candidatures sont reçues.                         l'apport
+
+ OUVERTURE_PROG      Validé — ouverture prévue       Sujet validé alors que l'enveloppe de             Engagement
+ RAMMEE              sur l'exercice suivant          l'exercice est atteinte ; il est ouvert en        impossible faute de
+                                                     priorité au début de l'exercice suivant, ou       ressources
+                                                     plus tôt grâce à un cofinancement.
+
+ ATTRIBUE            Attribué                        Lauréat ou porteur retenu, convention             Décision d'attribution
+                                                     signée.
+
+ EN_COURS /          En cours / Terminé              Suivi par le responsable du suivi du              Module de suivi
+ TERMINE                                             mémoire-projet.                                   existant
+
+
+
+Une seule validation vérifiée suffit pour qu'un sujet soit validé. Une réponse « Non confirmé » d'une
+entreprise ne ferme pas le sujet : il reste ouvert à la validation des autres entreprises et institutions du
+secteur jusqu'à la décision du comité technique.
+
+
+
+
+Page 5 / 20
+4. Tableau de bord des donneurs d'ordre et des institutions
+
+4.1 Rubrique « Sujets à valider »
+    • Liste des sujets proposés selon le secteur, le guichet et la province déclarés dans la fiche
+      d'enregistrement ; l'utilisateur peut élargir à tout le catalogue.
+    • Filtres : guichet, filière, province, niveau (léger, moyen, lourd), nature (étude, prototype ou pilote),
+      statut, mot-clé.
+    • Fiche du sujet : titre, problématique ou verrou, spécifications, livrable, critères TRL, protocole d'essai,
+      profil des candidats, porteurs admis, niveau et apport de l'Incubateur, statut ; bouton de
+      téléchargement du cahier en PDF.
+    • Indicateurs visibles sur la fiche : nombre d'entreprises ou d'institutions ayant déjà validé (sans leur
+      nom, sauf accord), nombre de MPME et de start-up qui se déclarent capables de réaliser le sujet,
+      nombre d'étudiants-chercheurs intéressés.
+    • Boutons : [Valider ce sujet] ; [Proposer des modifications] ; [Ce besoin n'existe pas chez nous] ;
+      [Télécharger le cahier] ; et, en tête de rubrique, [Proposer mon propre sujet].
+
+4.2 Formulaire de validation en ligne
+Le formulaire reprend le questionnaire du dossier GCL-VAL-CDC-2026-01, en six blocs. Les questions
+marquées d'un astérisque sont obligatoires ; les autres peuvent être complétées plus tard.
+ Bloc                    Questions                                                        Type de champ
+
+ A. Le besoin            1* Le problème existe-t-il ? 2. Comment y répondez-vous          Choix unique ; texte ; liste de
+                         aujourd'hui ? 3. Coût annuel (fourchette)                        fourchettes
+
+ B. Les spécifications   4* Les spécifications correspondent-elles ? 5. Modifications à   Choix unique ; texte structuré ;
+                         apporter 6. Normes et certifications exigées                     texte
+
+ C. Le marché            7. Volume annuel 8. Prix d'achat actuel 9. Prix maximal pour     Nombres et fourchettes
+                         un produit local 10. Délais                                      (confidentiels)
+
+ D. L'accès au marché    11. Agrément des fournisseurs 12. Conditions de paiement         Texte ; choix ; choix multiple
+                         13. Principal frein
+
+ E. L'engagement         14. Essais sur site, données, tuteur, lettre d'intérêt,          Cases à cocher ; liste (nom,
+                         parrainage ou cofinancement, co-incubation, commande             province, contact)
+                         d'essai 15. MPME ou start-up capables de réaliser le sujet
+
+ F. L'avis global        * Validé / Validé avec modifications / Non confirmé ;            Choix unique ; case à cocher ;
+                         déclaration d'absence de conflit d'intérêts ; nom et fonction    texte
+                         du signataire
+
+
+
+    • Validation groupée : une entreprise qui examine plusieurs sujets de son secteur peut donner son avis
+      global sur chacun dans un seul tableau, puis compléter les détails sujet par sujet.
+
+
+
+
+Page 6 / 20
+    • Lettre d'intérêt en ligne : si la case « signer une lettre d'intérêt » est cochée, la plateforme génère la
+      lettre (sans engagement d'achat) à partir des réponses ; la personne habilitée la signe
+      électroniquement (nom, fonction, case de confirmation, code reçu par courriel ou SMS).
+    • Accusé de réception : à l'envoi, l'utilisateur reçoit un accusé (écran, courriel) avec le numéro de la
+      validation et la suite de la procédure.
+    • Anonymat : l'entreprise choisit si son nom peut apparaître sur la fiche publique du sujet (« validé par
+      la société X ») ou seulement son secteur (« validé par une société minière du Lualaba »).
+
+4.3 Rubrique « Proposer un sujet ou déposer une problématique »
+C'est l'entreprise ou l'institution qui connaît le mieux son besoin. Elle peut donc soumettre elle-même son
+sujet, et pas seulement valider ceux que le Programme a identifiés. La rubrique offre deux voies, au choix de
+l'utilisateur :
+    • Voie 1 — « Je rédige mon sujet » : un formulaire guidé reprend les rubriques d'un cahier des charges :
+      intitulé, problématique ou verrou, produit ou service acheté aujourd'hui et son origine, spécifications
+      et normes exigées, livrable attendu, volume et prix (confidentiels), province, disciplines souhaitées,
+      engagements proposés (essais, tuteur, lettre d'intérêt, cofinancement, co-incubation). Des exemples
+      tirés du catalogue et une aide en ligne accompagnent chaque champ ; seuls l'intitulé, la
+      problématique et le livrable sont obligatoires.
+    • Voie 2 — « Je décris mon problème » : la fonction de dépôt de verrous déjà disponible ; l'Incubateur
+      rédige le cahier des charges à partir du verrou, dans un délai indicatif de quinze jours ouvrés, et le
+      déposant le valide en ligne.
+Dans les deux voies :
+    1. dès la saisie, la plateforme affiche les sujets du catalogue les plus proches (mots-clés, guichet,
+       province) : si l'un d'eux correspond déjà au besoin, l'entreprise peut le valider directement ou le
+       compléter plutôt que de créer un doublon ;
+    2. après l'envoi, la plateforme invite aussi l'entreprise à valider les sujets que le Programme propose
+       dans son secteur : « Ces sujets ont été identifiés pour votre secteur ; correspondent-ils aussi à vos
+       besoins ? » ;
+    3. pour un sujet rédigé par l'entreprise (voie 1), l'Incubateur effectue seulement une revue de
+       recevabilité sous dix jours ouvrés : clarté, faisabilité dans le cadre d'un mémoire-projet, niveau
+       d'investissement, guichet, profil des candidats et porteurs admis. Il ne modifie pas le fond du besoin ;
+       s'il propose des ajustements, l'entreprise les accepte ou les refuse en ligne ;
+    4. un sujet proposé par une entreprise ou une institution et déclaré recevable est validé par son auteur :
+       il est financé et ouvert selon la procédure normale d'engagement de l'apport, avec la mention « sujet
+       proposé par une entreprise » (ou « par une institution ») ;
+    5. le dépôt anonyme reste possible (identité déclarée au seul Programme), selon la charte de
+       confidentialité des verrous ; la règle sur les conflits d'intérêts s'applique aussi aux sujets proposés.
+
+
+
+
+Page 7 / 20
+4.4 Rubrique « Mes validations et mes sujets »
+    • Historique des validations, statut de chaque sujet, versions successives du cahier, lettres d'intérêt
+      signées.
+    • Pour les sujets ouverts ou attribués : porteurs retenus, avancement, invitations aux essais et aux
+      sessions du Jury Spécial.
+
+
+
+
+Page 8 / 20
+5. Tableau de bord des MPME et des start-up
+
+5.1 Rubrique « Sujets pour votre entreprise »
+    • Par défaut, la liste affiche les sujets ouverts aux entreprises : sujets moyens (mixtes, en binôme avec
+      un jeune chercheur) et sujets lourds (ouverts en priorité aux entreprises), filtrés selon le secteur et la
+      province de l'entreprise ; les sujets légers apparaissent avec la mention « entreprise d'accueil ».
+    • Mêmes filtres et même fiche que pour les donneurs d'ordre ; les informations confidentielles des
+      valideurs (volumes, prix) ne sont jamais affichées, seulement les indications agrégées publiées par
+      l'Incubateur.
+    • Le statut est affiché clairement : « à valider » ou « financé et ouvert ».
+
+5.2 Avant la validation : [Nous pouvons réaliser ce sujet]
+Une MPME ou une start-up peut signaler, avant même la validation, qu'elle a la capacité de réaliser un
+sujet : courte description de ses équipements, de son personnel et de ses références, et pièces facultatives.
+Ce signal est utile aux valideurs : la fiche du sujet indique aux donneurs d'ordre combien d'entreprises
+capables se sont déclarées ; avec l'accord de la MPME, l'Incubateur peut leur transmettre son profil. Quand
+le sujet est ouvert, l'entreprise est prévenue en premier.
+
+5.3 Après l'ouverture : [Candidater]
+ Champ                      Contenu                                                Règle
+
+ Identité de l'entreprise   Repris du profil (RCCM, capital, siège,                Société à capitaux congolais (Loi n°
+                            établissements)                                        26/017, art. 3, pt 24) ; implantation
+                                                                                   dans la province pour un sujet
+                                                                                   provincial
+
+ Capacité technique         Équipements, personnel, références ou                  Obligatoire
+                            commandes
+
+ Jeune chercheur associé    Invitation envoyée au compte d'un étudiant-            Obligatoire ; moins de 40 ans à la date
+                            chercheur, d'un doctorant ou d'un post-doctorant,      du dépôt (contrôle automatique)
+                            qui accepte en ligne
+
+ Programme de travail       Étapes, livrables, calendrier, laboratoire d'essai     Obligatoire
+
+ Participation de           Montant proposé, en numéraire ou en nature ;           Facultatif ; n'entre ni dans l'éligibilité
+ l'entreprise               capacité de trésorerie déclarée                        ni dans la sélection
+
+ Pièces jointes             États financiers ou relevés bancaires (facultatifs),   Confidentielles
+                            références
+
+
+
+Pour garantir que la participation financière n'est pas une condition, le champ « Participation de l'entreprise
+» et les pièces de trésorerie sont masqués au Jury Spécial et aux évaluateurs jusqu'à la décision de sélection
+
+
+
+
+Page 9 / 20
+; ils ne sont visibles que du responsable du suivi, qui les utilise pour préparer la convention. Le formulaire
+l'indique à l'entreprise : « Ce champ est facultatif. Il n'est pas pris en compte dans la sélection. »
+
+5.4 Mise en relation
+    • Trouver un jeune chercheur : la MPME voit les étudiants-chercheurs qui suivent le sujet (profil
+      résumé, sans coordonnées) et peut leur envoyer une invitation par la messagerie de la plateforme.
+    • Sujets légers : bouton [Proposer d'accueillir le projet] : l'entreprise se déclare entreprise d'accueil ;
+      l'étudiant retenu peut la choisir.
+
+
+
+
+Page 10 / 20
+6. Tableau de bord des étudiants-chercheurs, des encadreurs et des
+laboratoires
+
+    • Catalogue : tous les sujets, avec un filtre « ouverts aux étudiants-chercheurs » (sujets légers et
+      moyens) et un filtre par discipline et par niveau d'études, à partir du profil des candidats de chaque
+      cahier.
+    • [Suivre ce sujet] : inscription sur la liste d'attente ; l'étudiant est prévenu dès que le sujet est validé et
+      ouvert.
+    • [Candidater] : disponible seulement pour un sujet ouvert ; l'âge est contrôlé automatiquement
+      (moins de 40 ans à la date du dépôt de la candidature) ; le niveau d'études doit correspondre au profil
+      du cahier (master ou dernière année d'ingénieur, doctorat, post-doctorat, chercheur indépendant).
+    • Invitations des entreprises : l'étudiant voit et accepte ou refuse les invitations des MPME et des start-
+      up à former un binôme.
+    • Encadreurs et laboratoires : boutons [Proposer d'encadrer] et [Proposer d'accueillir les essais], qui
+      alimentent la liste des encadreurs et des laboratoires disponibles pour chaque sujet.
+
+
+
+
+Page 11 / 20
+7. Back-office de l'Incubateur
+
+7.1 Gestion du catalogue
+    • Import initial des fichiers joints ; ajout de sujets issus des problématiques déposées ; aucune
+      suppression : un sujet abandonné passe au statut « non confirmé ».
+    • Versions des cahiers : chaque modification crée une nouvelle version (1.0, 1.1…), avec l'historique
+      des changements ; le valideur est invité à confirmer la nouvelle version ; sans réponse sous sept jours,
+      la version est réputée acceptée.
+
+7.2 Campagnes d'invitation
+    • Envoi par courriel et SMS d'invitations à valider, ciblées par guichet, secteur et province, aux comptes
+      enregistrés et aux contacts importés (fédérations, chambres, régies, administrations).
+    • Lien direct vers le sujet ou vers la liste des sujets du secteur ; relances automatiques à J+7 et J+14.
+
+7.3 Vérification des validations
+    • File des validations reçues ; contrôle du compte, de la fonction du signataire et de la déclaration de
+      conflit d'intérêts ; délai cible : cinq jours ouvrés.
+    • Actions : [Confirmer la validation] ; [Demander une précision] ; [Rejeter, avec motif].
+    • Revue de recevabilité des sujets proposés par les entreprises et les institutions : sous dix jours
+      ouvrés ; contrôle de la clarté, de la faisabilité dans le cadre d'un mémoire-projet, du niveau, du
+      guichet, du profil des candidats et des porteurs admis ; proposition d'ajustements soumise à l'accord
+      de l'auteur ; attribution d'un code dans la série du guichet.
+
+7.4 Comité technique
+    • File des sujets sans validation à l'issue du délai de consultation (paramètre, 60 jours par défaut après
+      la première invitation).
+    • Dépôt des preuves (données d'importation, avis d'experts, étude de marché), décision motivée,
+      procès-verbal généré.
+    • Plafond de 20 % : la plateforme calcule en permanence la part des sujets « validés par le Programme
+      » parmi les sujets financés et bloque toute nouvelle décision qui dépasserait ce plafond.
+
+7.5 Engagement de l'apport
+    • À la validation, la plateforme propose l'engagement de l'apport (20 000, 30 000 ou 50 000 USD) sur
+      l'enveloppe de l'exercice ; le gestionnaire financier confirme ; le sujet passe à « financé et ouvert ».
+    • Si l'enveloppe est atteinte, le sujet passe à « ouverture prévue sur l'exercice suivant » et entre dans
+      une file d'attente classée par date de validation ; un cofinancement enregistré permet de l'ouvrir plus
+      tôt.
+
+
+
+
+Page 12 / 20
+    • L'engagement est relié à la solution comptable de l'Incubateur, intégrée à la plateforme ; les
+      montants engagés apparaissent dans les tableaux de bord de transparence des partenaires
+      financiers.
+
+7.6 Suivi et indicateurs
+    • Tableau de suivi en ligne, qui remplace le classeur Excel de transition : un sujet par ligne, filtres, export
+      Excel et CSV.
+    • Indicateurs : sujets par statut, par guichet et par province ; taux de réponse des invitations ; part
+      validée par le Programme ; apport engagé et apport restant ; nombre de MPME et de start-up
+      déclarées capables ; nombre de lettres d'intérêt ; sujets portés par des entreprises ; participation
+      convenue des entreprises.
+    • Les indicateurs agrégés (sans données confidentielles) alimentent le tableau de bord des institutions
+      et des partenaires financiers.
+
+7.7 Journal d'audit
+Toute action (validation, modification de cahier, décision, engagement, changement de statut) est
+enregistrée avec la date, l'heure, l'auteur et la valeur avant et après. Le journal ne peut pas être modifié.
+
+
+
+
+Page 13 / 20
+8. Notifications
+
+ Événement                                  Destinataires                                   Canal
+
+ Nouveau sujet dans le secteur ou la        Donneurs d'ordre et institutions du secteur     Tableau de bord,
+ province                                                                                   courriel
+
+ Invitation et relances à valider           Donneurs d'ordre et institutions ciblés         Courriel, SMS
+
+ Validation reçue ; validation vérifiée     Valideur ; responsable du suivi                 Tableau de bord,
+                                                                                            courriel
+
+ Sujet proposé par une entreprise : reçu,   Auteur du sujet ; responsable du suivi          Tableau de bord,
+ ajustements proposés, déclaré recevable                                                    courriel
+
+ Nouvelle version du cahier à confirmer     Valideur                                        Tableau de bord,
+                                                                                            courriel
+
+ Sujet financé et ouvert                    MPME et start-up déclarées capables,            Tableau de bord,
+                                            étudiants sur liste d'attente, encadreurs et    courriel, SMS
+                                            laboratoires intéressés, valideur
+
+ Ouverture prévue sur l'exercice suivant    Valideur, entreprises et étudiants intéressés   Tableau de bord,
+                                                                                            courriel
+
+ Invitation à former un binôme              Étudiant-chercheur invité                       Tableau de bord,
+                                                                                            courriel
+
+ Sujet sans réponse au terme du délai       Comité technique                                Back-office
+
+ Plafond de 20 % presque atteint (18 %)     Coordonnateur de l'Incubateur                   Back-office, courriel
+
+
+
+
+Page 14 / 20
+9. Textes d'interface
+
+Les textes suivants s'ajoutent aux messages d'accueil existants des tableaux de bord. Ils sont rédigés au
+vouvoiement.
+
+9.1 Tableau de bord des entreprises donneuses d'ordre et des institutions
+
+   Validez les sujets de votre secteur
+   Nous avons transformé les produits et services que vous importez en sujets de recherche. Chaque sujet
+   est financé et ouvert dès qu'une entreprise ou une institution confirme le besoin. En dix minutes, vous
+   pouvez valider un sujet, corriger ses spécifications ou nous dire que ce besoin n'existe pas chez vous. C'est
+   vous qui connaissez le mieux vos besoins : vous pouvez aussi proposer votre propre sujet. Vos volumes et
+   vos prix restent confidentiels.
+   [Voir les sujets à valider] [Proposer mon sujet] [Décrire un problème]
+
+
+
+9.2 Tableau de bord des MPME et des start-up
+
+   Des sujets pour votre entreprise
+   Vous avez déjà les équipements et les compétences pour répondre à un cahier des charges ? Signalez-le
+   dès maintenant : les entreprises acheteuses le verront, et vous serez prévenu en premier à l'ouverture du
+   sujet. Les sujets moyens et lourds peuvent être portés par une MPME ou une start-up, avec au moins un
+   jeune chercheur associé. Votre participation financière est facultative et ne compte pas dans la sélection.
+   [Voir les sujets] [Nous pouvons réaliser ce sujet]
+
+
+
+9.3 Tableau de bord des étudiants-chercheurs
+
+   Choisissez votre sujet
+   445 sujets répondent à des besoins réels des entreprises et des institutions congolaises. Suivez ceux qui
+   vous intéressent : vous serez prévenu dès qu'un sujet est validé, financé et ouvert. Vous pouvez
+   candidater si vous avez moins de 40 ans à la date du dépôt de votre candidature.
+   [Explorer les sujets]
+
+
+
+9.4 Courriel d'invitation à valider
+
+   Objet : [Nom de l'entreprise], ces sujets correspondent à vos achats — votre avis en dix minutes
+   Madame, Monsieur,
+   L'Incubateur Génération Contenu Local finance des étudiants-chercheurs, des MPME et des start-up
+
+
+
+
+Page 15 / 20
+   congolaises pour qu'ils développent des produits et des services aujourd'hui importés. Les sujets ci-
+   dessous correspondent à votre secteur. Chacun est financé et ouvert dès qu'une entreprise ou une
+   institution confirme le besoin.
+   [Liste des sujets avec lien direct]
+   Votre avis, en ligne, nous permettra de corriger les spécifications et d'orienter les travaux vers des
+   solutions que vous pourrez acheter. Vos réponses restent confidentielles.
+   [Valider en ligne]
+   L'équipe de l'Incubateur Génération Contenu Local
+
+
+
+9.5 Messages de confirmation
+    • Après une validation : « Merci. Votre validation n° {numéro} a bien été reçue. Nous la vérifions sous
+      cinq jours ouvrés ; vous serez informé de l'ouverture du sujet. »
+    • Après une manifestation d'intérêt d'une MPME : « Votre entreprise figure parmi celles qui peuvent
+      réaliser ce sujet. Vous serez prévenu dès son ouverture. »
+    • Sujet ouvert : « Bonne nouvelle : le sujet {code} — {titre} est financé et ouvert. Les candidatures sont
+      reçues jusqu'au {date}. »
+
+
+
+
+Page 16 / 20
+10. Données, sécurité et performance
+
+    • Données confidentielles : réponses des blocs C et D, pièces de trésorerie, identité des valideurs qui
+      ont demandé l'anonymat ; accès réservé au responsable du suivi, au comité technique et au
+      coordonnateur de l'Incubateur.
+    • Données personnelles : traitées conformément à la politique de protection des données du
+      Programme (protection.donnees@generationcontenulocal.cd) ; l'Incubateur Génération Contenu
+      Local est responsable du traitement.
+    • Sécurité : connexion sécurisée (HTTPS), droits par profil, journalisation des accès, sauvegardes
+      quotidiennes, code à usage unique pour la signature des lettres d'intérêt.
+    • Performance : fiche d'un sujet affichée en moins de 3 secondes sur une connexion mobile 3G ;
+      formulaire utilisable sur un écran de téléphone ; brouillon enregistré automatiquement.
+    • Modèle de données minimal : Sujet ; Version du cahier ; Invitation ; Validation (réponses, signataire,
+      statut de vérification) ; Lettre d'intérêt ; Manifestation d'intérêt ; Candidature ; Décision du comité
+      technique ; Engagement de l'apport ; Journal d'audit.
+
+
+
+
+Page 17 / 20
+11. Ordre de réalisation et recette
+
+11.1 Ordre de réalisation
+ Lot             Contenu                                                                      Priorité
+
+ Lot 1           Import du catalogue ; fiches publiques ; rubrique « Sujets à valider » ;     À livrer en premier, avant
+                 formulaire de validation ; proposition de sujets par les entreprises et      l'ouverture des candidatures
+                 les institutions, et lien avec le dépôt de problématiques ; vérification
+                 des validations et revue de recevabilité ; statuts ; notifications de base
+
+ Lot 2           Rubrique MPME et start-up (manifestation d'intérêt, candidature,             Ensuite
+                 champ de participation masqué) ; rubrique étudiants (liste d'attente,
+                 candidature, contrôle de l'âge) ; mise en relation
+
+ Lot 3           Comité technique et plafond de 20 % ; engagement de l'apport relié à         Ensuite
+                 la comptabilité ; indicateurs et exports ; campagnes d'invitation
+
+
+
+Le calendrier de chaque lot est fixé avec l'équipe de développement, en cohérence avec la finalisation de la
+plateforme en cours.
+
+11.2 Scénarios de recette
+    1. Le catalogue importé compte 445 sujets ; chaque fiche affiche tous les champs de son cahier et le PDF
+       se télécharge.
+    2. Un visiteur non connecté voit la fiche publique mais aucun bouton de validation ni aucune donnée
+       confidentielle.
+    3. Une société minière vérifiée valide un sujet depuis un téléphone ; le sujet passe à « validation reçue »,
+       puis à « validé » après vérification ; elle reçoit l'accusé de réception.
+    4. Une validation déposée par un compte non vérifié n'est pas comptée tant que le compte n'est pas
+       vérifié.
+    5. Une validation « avec modifications » produit une version 1.1 du cahier ; le valideur la confirme ; le
+       sujet passe à « validé ».
+    6. Un donneur d'ordre déclare qu'une société de son groupe est candidate comme porteur du sujet : la
+       plateforme refuse sa validation (conflit d'intérêts).
+    7. À la validation, l'apport est engagé si l'enveloppe le permet ; sinon le sujet passe à « ouverture prévue
+       sur l'exercice suivant » et entre dans la file d'attente.
+    8. À l'ouverture, les MPME déclarées capables et les étudiants sur liste d'attente reçoivent la
+       notification.
+    9. Un candidat âgé de 40 ans ou plus à la date du dépôt ne peut pas candidater ; un candidat de 39 ans le
+       peut.
+
+
+
+
+Page 18 / 20
+    10. Le champ « Participation de l'entreprise » n'est pas visible depuis un compte de membre du Jury
+        Spécial.
+    11. Le comité technique ne peut pas valider un sujet si cela porte la part « validée par le Programme » au-
+        delà de 20 % des sujets financés.
+    12. Une entreprise rédige elle-même son sujet : la plateforme lui montre les sujets proches, puis l'invite à
+        valider les sujets de son secteur ; après la revue de recevabilité, le sujet est validé par son auteur et
+        suit l'engagement de l'apport.
+    13. Un verrou déposé est rapproché d'un sujet existant, ou transformé en nouveau cahier que le
+        déposant valide en ligne.
+    14. Chaque action de ces scénarios apparaît dans le journal d'audit.
+
+
+
+
+Page 19 / 20
+Annexe A. Champs des fichiers de données joints
+
+Les fichiers sujets_GCL_445.json (UTF-8) et sujets_GCL_445.csv (UTF-8, séparateur point-virgule)
+contiennent les mêmes données.
+ Champ                                      Contenu
+
+ code                                       Identifiant unique du sujet
+
+ titre                                      Intitulé du sujet
+
+ recueil                                    Recueil des 170 sujets, ou Recueil complémentaire (275 sujets)
+
+ cahier_detaille_lot5                       Vrai si le sujet dispose aussi d'un cahier détaillé dans le Lot 5 (à joindre en
+                                            PDF à la fiche)
+
+ filiere                                    Filière (recueil des 151 sujets)
+
+ guichet, guichet_nom                       Code et nom du guichet de rattachement (12 guichets, ou TRANSVERSAL)
+
+ province                                   Province du sujet, ou « Toutes provinces »
+
+ nature                                     « prototype ou pilote » ou « étude »
+
+ niveau                                     léger, moyen ou lourd
+
+ apport_incubateur_usd                      20000, 30000 ou 50000
+
+ porteurs_code, porteurs_admis              ETUDIANTS, MIXTE ou ENTREPRISES_PRIORITAIRES, et le texte affiché
+
+ statut_validation, statut_financement      A_VALIDER ; FINANCE_ET_OUVERT_DES_VALIDATION (valeurs initiales)
+
+ verrou, specifications, criteres_trl,      Rubriques des cahiers du recueil des 151 sujets
+ nomenclature_bom, protocole_essai
+
+ problematique, livrable, methode_terrain   Rubriques des cahiers du recueil complémentaire
+
+ profil_candidats                           Disciplines, niveau d'études et condition d'âge
+
+
+
+Fait à Kinshasa, le 2 novembre 2026.
+Pour l'Incubateur Génération Contenu Local
+
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d'administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+
+
+
+Page 20 / 20
+

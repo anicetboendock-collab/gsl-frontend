@@ -1,0 +1,314 @@
+                                                                                  GCL-SITE-2026-11-BAR · 1
+
+
+
+
+   CONTENU DE PAGE DU SITE · RÉFÉRENCE GCL-SITE-2026-11-BAR · VERSION DU 14 NOVEMBRE
+   2026
+
+
+   Baromètre citoyen de l’acceptabilité
+   Les entreprises s’installent près de chez vous, en ville comme en
+   campagne. Votre avis compte.
+
+
+
+  INSTRUCTIONS POUR LE DÉVELOPPEUR
+  1. Créer une rubrique « Baromètre citoyen de l’acceptabilité » qui regroupe trois entrées :
+  Faire entendre votre voix (le formulaire actuel « Déposer une doléance », renommé), Donner
+  votre avis (l’enquête) et Les résultats.
+  2. Sur le formulaire, appliquer les changements de la section 3 : étiquette, titre, sous-titre, noms
+  des champs et liste des catégories.
+  3. Les encadrés gris « Note pour l’intégration » ne sont pas à publier.
+
+
+
+1 · PAGE D’ACCUEIL DE LA RUBRIQUE
+
+Votre voix pèse
+Une mine, une usine, un chantier, une plantation, un supermarché ou un grand magasin
+s’installe près de chez vous. Elle utilise vos routes, votre eau, vos terres, votre quartier.
+Elle promet des emplois, de bons salaires, des achats auprès des entreprises et des
+producteurs locaux, des écoles, des forages. Ces promesses sont-elles tenues ? Vous
+êtes les mieux placés pour le dire.
+La loi sur le contenu local reconnaît que la richesse produite au Congo doit profiter
+d’abord aux Congolais, à commencer par ceux qui vivent à côté des sites. Le Baromètre
+citoyen de l’acceptabilité vous donne un moyen simple, gratuit et sûr de dire ce que vous
+vivez.
+« Une entreprise peut avoir tous ses permis. Sans la confiance de ses voisins,
+                  elle n’a pas de licence sociale d’opérer. »
+                                                                                   GCL-SITE-2026-11-BAR · 2
+
+
+
+
+Ce que votre voix change
+  • Elle est entendue. Chaque signalement est enregistré, transmis à l’entreprise
+    concernée et suivi jusqu’à sa réponse.
+  • Elle est comptée. Vos signalements et vos avis alimentent les indicateurs du
+    Baromètre, publiés par entreprise et par province.
+  • Elle a des conséquences. Ces indicateurs entrent dans l’Index public des Licences
+    Sociales d’Opérer, qui classe les entreprises selon la confiance qu’elles inspirent aux
+    communautés. La première édition de l’Index sera dévoilée le 30 juin 2028.
+  • Elle récompense aussi les bonnes pratiques. Une entreprise qui tient parole mérite
+    d’être saluée. Dites-le aussi.
+
+
+ Trois façons d’agir
+
+ Faire entendre votre voix   Signalez une mauvaise pratique, une promesse non tenue ou un
+                             problème vécu près d’un site, ou saluez une bonne pratique. Vous
+                             recevez un code de suivi.
+
+ Donner votre avis           Répondez en quelques minutes à l’enquête du Baromètre sur les
+                             entreprises installées dans votre territoire.
+
+ Les résultats               Consultez les indicateurs publiés par entreprise et par province, puis
+                             l’Index des Licences Sociales d’Opérer.
+
+
+
+2 · CE QUE VOUS POUVEZ SIGNALER
+
+Ne restez pas silencieux
+Vous pouvez signaler tout comportement d’une entreprise installée dans votre territoire qui
+va contre la loi, contre ses engagements ou contre la dignité des habitants. Par exemple :
+
+ Catégorie                   Exemples
+
+ Emploi local                Les postes sont confiés à des personnes venues d’ailleurs alors que des
+                             habitants qualifiés sont disponibles ; recrutements contre paiement ;
+                             discrimination à l’embauche
+
+ Salaires et conditions de   Salaires impayés ou payés avec retard ; salaires trop bas pour le travail
+ travail                     fourni ; écarts injustifiés entre travailleurs congolais et étrangers pour un
+                             même poste ; heures supplémentaires non payées ; travail sans contrat
+                             ni protection
+                                                                                    GCL-SITE-2026-11-BAR · 3
+
+
+
+
+ Catégorie                      Exemples
+
+ Sous-traitance et achats       Les marchés réservés aux entreprises congolaises sont attribués à des
+ locaux                         entreprises étrangères ; factures des MPME locales payées avec de
+                                longs retards ; un supermarché qui importe des produits que les
+                                producteurs et les entreprises du pays peuvent fournir
+
+ Prête-nom                      Une entreprise présentée comme congolaise est en réalité contrôlée et
+                                exploitée par des étrangers
+
+ Engagements envers la          Écoles, forages, routes ou centres de santé promis et jamais réalisés ;
+ communauté                     cahier des charges non respecté
+
+ Environnement et santé         Rivières polluées, poussières, bruit, déchets, champs détruits
+
+ Terres et ressources           Occupation de terres sans accord ni compensation ; accès à l’eau ou aux
+                                champs coupé
+
+ Sécurité et respect des        Accidents, comportements violents ou humiliants, atteintes aux droits des
+ personnes                      habitants
+
+ Bonne pratique à saluer        Une entreprise qui paie de bons salaires, à temps ; qui recrute localement
+                                ; qui achète auprès des MPME et des producteurs du pays ; qui tient ses
+                                engagements et écoute les habitants
+
+ Autre                          Toute autre situation qui touche votre communauté
+
+
+
+  CORRUPTION OU PEUR DE REPRÉSAILLES ?
+  Pour signaler un fait de corruption, ou si vous craignez des représailles, utilisez le canal
+  d’alerte éthique sécurisé plutôt que ce formulaire. Votre identité y est encore mieux
+  protégée.
+
+
+
+3 · LE FORMULAIRE
+
+Faire entendre votre voix
+Textes à afficher sur le formulaire (remplacent les textes actuels) :
+
+ Élément            Texte actuel                              Nouveau texte
+
+ Étiquette          Communautés riveraines                    Baromètre citoyen
+
+ Titre              Déposer une doléance                      Faire entendre votre voix
+                                                                               GCL-SITE-2026-11-BAR · 4
+
+
+
+
+ Élément          Texte actuel                           Nouveau texte
+
+ Sous-titre       Sans créer de compte. Vous recevez     Sans créer de compte, gratuitement. Vous
+                  un code de suivi ; la concession       recevez un code de suivi. Le Programme
+                  concernée doit accuser réception et    transmet votre message à l’entreprise
+                  motiver sa réponse, sous le contrôle   concernée, lui demande une réponse et suit
+                  du régulateur.                         le dossier. Les réponses des entreprises
+                                                         comptent dans leur Licence sociale
+                                                         d’opérer.
+
+ Champ 1          Concession concernée                   Entreprise ou site concerné
+
+ Champ 2          Chefferie / village                    Province, ville ou territoire, commune,
+                                                         quartier, chefferie ou village
+
+ Champ 3          Catégorie                              Catégorie (liste de la section 2)
+
+ Champ 4          Description                            Que s’est-il passé ? Décrivez les faits :
+                                                         quoi, où, quand, qui est touché. Joignez
+                                                         une photo si vous le pouvez.
+
+ Lien             Suivre ma doléance                     Suivre mon dossier
+
+
+Texte de l’encadré latéral (à garder, légèrement complété) :
+
+  Vos coordonnées sont facultatives et chiffrées : elles ne sont jamais affichées, ni à
+  l’entreprise ni publiquement.
+  Pour un signalement de corruption, ou si vous craignez des représailles, utilisez le canal
+  d’alerte éthique sécurisé plutôt que ce formulaire.
+  Vous avez déjà un code ? Suivre mon dossier
+
+
+
+4 · CE QUI SE PASSE ENSUITE
+
+Le parcours de votre signalement
+1. Vous déposez votre signalement, avec ou sans vos coordonnées. Vous recevez
+aussitôt un code de suivi : gardez-le.
+2. Le Programme l’examine pour s’assurer qu’il concerne bien une entreprise et des faits
+précis.
+                                                                                     GCL-SITE-2026-11-BAR · 5
+
+
+
+
+3. Il le transmet à l’entreprise concernée, sans jamais révéler votre identité, et lui
+demande une réponse motivée.
+4. Vous suivez votre dossier à tout moment avec votre code : réception, transmission,
+réponse de l’entreprise, clôture.
+5. Votre signalement est compté dans les indicateurs du Baromètre, avec la manière dont
+l’entreprise y a répondu.
+
+
+  CE QUE LE PROGRAMME EST, ET CE QU’IL N’EST PAS
+  Le Programme Génération Contenu Local est une initiative privée d’intérêt public. Il n’est ni
+  un tribunal, ni une administration, ni un régulateur : il ne sanctionne pas les entreprises.
+  Son rôle est de faire entendre votre voix, de demander des réponses, de suivre les
+  dossiers et de publier des résultats qui pèsent sur la réputation des entreprises et sur leur
+  licence sociale d’opérer.
+
+
+
+5 · L’ENQUÊTE
+
+Donner votre avis
+Une fois par an au moins, le Programme interroge les habitants des villes et des territoires
+où opèrent les grandes entreprises. Quelques minutes suffisent pour dire, par exemple :
+  • si l’entreprise recrute des habitants de la zone ;
+  • si elle paie des salaires justes, et à temps ;
+  • si elle achète auprès des entreprises et des producteurs locaux, ou si elle vend leurs
+    produits ;
+  • si elle tient les engagements pris envers la communauté ;
+  • si elle écoute les habitants et répond à leurs préoccupations ;
+  • si sa présence améliore ou dégrade la vie dans votre territoire.
+Pourquoi l’enquête est importante : beaucoup de gens n’écrivent que lorsqu’ils sont
+mécontents, et d’autres n’osent pas écrire du tout. En interrogeant aussi ceux qui ne se
+plaignent pas, l’enquête donne une image juste et équilibrée de la confiance que les
+habitants accordent à chaque entreprise.
+
+  NOTE POUR L’INTÉGRATION (NE PAS PUBLIER)
+  Tant que l’enquête n’est pas ouverte, afficher sur l’entrée « Donner votre avis » : « La première
+  enquête du Baromètre sera bientôt ouverte. Inscrivez-vous pour être prévenu. »
+                                                                                    GCL-SITE-2026-11-BAR · 6
+
+
+
+
+6 · LES RÉSULTATS
+
+Ce qui est publié
+  • Les indicateurs du Baromètre, par entreprise et par province : nombre de
+    signalements et catégories, délai moyen de réponse des entreprises, part des dossiers
+    résolus, résultats de l’enquête.
+  • L’Index public des Licences Sociales d’Opérer, dont la première édition sera
+    dévoilée le 30 juin 2028, lors du Local Content Share Award — Trophées du Contenu
+    Local.
+Les signalements individuels et l’identité des personnes ne sont jamais publiés. Seuls des
+résultats d’ensemble le sont.
+
+  NOTE POUR L’INTÉGRATION (NE PAS PUBLIER)
+  Tant qu’aucun résultat n’est disponible, afficher : « Les premiers résultats du Baromètre seront publiés
+  ici. La première édition de l’Index des Licences Sociales d’Opérer sera dévoilée le 30 juin 2028. »
+
+
+
+7 · NOS ENGAGEMENTS, VOS ENGAGEMENTS
+
+Des règles claires
+ Le Programme s’engage à                               Vous vous engagez à
+
+ Protéger votre identité : vos coordonnées sont        Décrire des faits réels et précis, de bonne foi
+ facultatives, chiffrées, jamais communiquées à
+ l’entreprise
+
+ Transmettre chaque signalement recevable et en        Ne pas accuser sans raison ni chercher à nuire à
+ suivre la réponse                                     quelqu’un
+
+ Traiter toutes les entreprises de la même manière,    Ne pas utiliser le formulaire pour des conflits
+ sans favoritisme                                      personnels ou politiques
+
+ Rester neutre sur le plan politique                   Respecter les personnes, y compris les employés
+                                                       des entreprises
+
+ Ne jamais demander d’argent : le Baromètre est        Signaler toute personne qui demande de l’argent
+ entièrement gratuit                                   au nom du Programme
+                                                                                 GCL-SITE-2026-11-BAR · 7
+
+
+
+
+ GRATUIT, TOUJOURS
+ Déposer un signalement, suivre son dossier et répondre à l’enquête sont gratuits. Personne
+ n’est autorisé à demander de l’argent au nom du Programme. Si quelqu’un vous le propose,
+ refusez et signalez-le au +243 82 999 0005.
+
+
+
+8 · QUESTIONS FRÉQUENTES
+
+Questions fréquentes
+Question                              Réponse
+
+L’entreprise saura-t-elle que c’est   Non. Vos coordonnées sont facultatives et ne sont jamais
+moi ?                                 communiquées à l’entreprise. Si vous craignez des représailles,
+                                      utilisez le canal d’alerte éthique.
+
+Faut-il créer un compte ?             Non. Vous recevez un code de suivi, qui suffit pour suivre votre
+                                      dossier.
+
+Mon signalement va-t-il               Le Programme ne sanctionne pas. Mais votre signalement et la
+sanctionner l’entreprise ?            réponse de l’entreprise comptent dans les indicateurs du
+                                      Baromètre et dans l’Index des Licences Sociales d’Opérer, qui
+                                      sont publics.
+
+Je ne suis pas sûr des détails.       Oui. Dites ce que vous savez, en précisant ce que vous avez vu
+Puis-je quand même écrire ?           vous-même et ce que vous avez entendu dire.
+
+Puis-je aussi dire du bien d’une      Oui, et c’est important. Une entreprise qui paie bien et à temps,
+entreprise ?                          qui recrute et achète localement, mérite d’être saluée. Choisissez
+                                      la catégorie « Bonne pratique à saluer ».
+
+Les supermarchés et les               Oui. Toute grande entreprise installée près de chez vous est
+commerces en ville sont-ils           concernée, en ville comme en campagne : supermarchés,
+concernés ?                           grands magasins, usines, mines, chantiers, plantations.
+
+Est-ce payant ?                       Non. Tout est gratuit.
+
+
+
+  Le contenu local se construit aussi avec vous. Faites entendre votre voix.
+

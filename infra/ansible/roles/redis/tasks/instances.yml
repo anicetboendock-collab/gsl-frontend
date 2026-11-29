@@ -1,0 +1,46 @@
+---
+- name: Repertoires de donnees des instances
+  ansible.builtin.file:
+    path: "/var/lib/redis/gcl-{{ item.name }}"
+    state: directory
+    owner: redis
+    group: redis
+    mode: "0750"
+  loop: "{{ redis_instances }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+# Fichier cree UNE SEULE FOIS (force: false) : Sentinel le reecrit lors des
+# bascules (replicaof). Le re-generer ferait perdre l'etat de replication.
+# Modifier un parametre ensuite : redis-cli CONFIG SET puis CONFIG REWRITE.
+- name: Configuration initiale des instances
+  ansible.builtin.template:
+    src: redis-instance.conf.j2
+    dest: "/etc/redis/gcl-{{ item.name }}.conf"
+    owner: redis
+    group: redis
+    mode: "0640"
+    force: false
+  loop: "{{ redis_instances }}"
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true
+
+- name: Unite systemd des instances
+  ansible.builtin.template:
+    src: gcl-redis@.service.j2
+    dest: /etc/systemd/system/gcl-redis@.service
+    owner: root
+    group: root
+    mode: "0644"
+  register: redis_unit
+
+- name: Demarrer les instances
+  ansible.builtin.systemd_service:
+    name: "gcl-redis@{{ item.name }}"
+    enabled: true
+    state: started
+    daemon_reload: "{{ redis_unit is changed }}"
+  loop: "{{ redis_instances }}"
+  loop_control:
+    label: "{{ item.name }}"

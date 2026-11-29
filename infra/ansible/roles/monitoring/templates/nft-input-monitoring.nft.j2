@@ -1,0 +1,6 @@
+# Gere par Ansible (role monitoring, environnement {{ gcl_env }}).
+iifname "{{ wg_interface }}" ip saddr {{ wg_network }} tcp dport 3100 accept
+{% if wg_admin_network | default('') | length > 0 %}
+# Grafana, depuis les postes d'administration (tunnel du bastion).
+iifname "{{ wg_admin_interface }}" ip saddr {{ wg_admin_network }} tcp dport 3000 accept
+{% endif %}

@@ -1,0 +1,9 @@
+---
+# Le portail de signalement est HORS du maillage WireGuard (MoU section 14.1 :
+# instance, base et cles separees). On l'administre en rebond SSH par le
+# bastion ; son pare-feu n'accepte SSH que depuis l'IP publique du bastion.
+ansible_ssh_common_args: >-
+  {{ '' if gcl_connect_via == 'public'
+     else '-o ProxyJump=' ~ ansible_user ~ '@' ~ hostvars[groups['bastion'][0]]['wg_ip'] }}
+ssh_allowed_sources: "{{ [hostvars[groups['bastion'][0]]['public_ip']] }}"
+globaleaks_hostname: signalement.generationcontenulocal.cd

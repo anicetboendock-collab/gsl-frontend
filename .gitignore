@@ -1,0 +1,70 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+dist/
+
+# env
+.env
+.env*.local
+!.env.example
+
+# testing
+coverage/
+playwright-report/
+playwright-report-visual/
+test-results/
+blob-report/
+
+# prisma
+prisma/dev.db
+prisma/dev.db-journal
+
+# logs
+*.log
+npm-debug.log*
+logs/
+
+# misc
+.DS_Store
+*.pem
+.vercel
+.turbo
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# SBOM : regenere a chaque build CI (voir .github/workflows/ci.yml), pas de
+# valeur a versionner (deja publie comme artefact de build).
+docs/security/sbom.json
+
+# secrets
+*.key
+*.crt
+docker/secrets/*.txt
+docker/nginx/certs/*
+!docker/nginx/certs/.gitkeep
+docker/.env
+
+# Redis local snapshot
+dump.rdb
+
+# Backend Django
+backend/.env
+backend/.venv/
+backend/keys/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Etat local du planificateur Celery beat
+backend/celerybeat-schedule*
+
+# Comptes de test avec mots de passe (document interne, jamais versionne)
+docs/livrables/comptes-de-test-gcl.*

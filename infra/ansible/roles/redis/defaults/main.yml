@@ -1,0 +1,23 @@
+---
+# Redis + Sentinel (dossier, tableau 11 : bascule Redis automatique < 30 s,
+# quorum de 2 sur A, B et le temoin). Deux instances distinctes :
+#   cache   : cache applicatif, limitation de debit, etat de session (REDIS_URL)
+#   broker  : files Celery (CELERY_BROKER_URL), persistance AOF
+# L'application ne parle jamais a Sentinel : HAProxy, sur chaque noeud
+# applicatif, expose 127.0.0.1:6379 et :6380 et suit le maitre courant (sonde
+# "role:master"), ce qui evite toute modification du code.
+redis_instances:
+  - name: cache
+    port: 6379
+    maxmemory: 768mb
+    appendonly: "yes"
+  - name: broker
+    port: 6380
+    maxmemory: 384mb
+    appendonly: "yes"
+redis_sentinel_port: 26379
+redis_sentinel_quorum: 2
+redis_down_after_ms: 5000
+redis_failover_timeout_ms: 20000
+# Maitre initial (premier deploiement uniquement ; ensuite Sentinel decide).
+redis_bootstrap_master: "{{ pg_bootstrap_primary | default(groups['redis_nodes'] | first) }}"

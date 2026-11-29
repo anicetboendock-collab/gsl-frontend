@@ -1,0 +1,70 @@
+---
+# =============================================================================
+# Variables non sensibles de la PREPRODUCTION (secrets : vault.yml).
+# Donnees : copie hebdomadaire ANONYMISEE de la production (tableau 5).
+# =============================================================================
+gcl_env: preprod
+gcl_domain: preprod.generationcontenulocal.cd
+gcl_domain_aliases: []
+
+gcl_connect_via: wireguard
+ansible_user: gcladmin
+# Rebond par le bastion de production (IP WireGuard d'administration).
+gcl_bastion_jump: gcladmin@10.40.0.3
+ansible_host: "{{ public_ip if gcl_connect_via == 'public' else wg_ip }}"
+ansible_ssh_common_args: "{{ '' if gcl_connect_via == 'public' else '-o ProxyJump=' ~ gcl_bastion_jump }}"
+# SSH public uniquement depuis l'IP publique du bastion de production.
+ssh_allowed_sources:
+  - 203.0.113.13
+
+# Administrateurs : playbooks/group_vars/all/admins.yml (liste commune).
+
+wg_interface: wg-preprod
+wg_port: 51821
+wg_network: 10.41.0.0/24
+wg_admin_peers: []
+
+# IP additionnelle basculable (tableau 9 : 2,39 $/mois), declaree sur les deux
+# noeuds ; l'API OVHcloud decide lequel la recoit.
+gcl_entrypoint_mode: failover_ip
+failover_ip: 198.51.100.50
+failover_ip_initial_host: gcl-preprod-a
+ovh_lb_source_ranges: []
+edge_proxy_protocol: false
+tls_mode: letsencrypt
+letsencrypt_email: exploitation@generationcontenulocal.cd
+waf_mode: DetectionOnly
+
+gcl_registry: ghcr.io/organisation-du-commanditaire
+gcl_version: "A_DEFINIR_AU_DEPLOIEMENT"
+gcl_verify_image_signatures: true
+gcl_cosign_identity_regexp: "^https://github.com/organisation-du-commanditaire/glc/"
+
+# VPS-2 : 4 vCores, 8 Go.
+gunicorn_workers: 5
+celery_concurrency: 2
+celery_beat_host: gcl-preprod-a
+
+pg_bootstrap_primary: gcl-preprod-a
+pg_shared_buffers: 1GB
+pg_effective_cache_size: 4GB
+pg_work_mem: 8MB
+pg_maintenance_work_mem: 128MB
+pg_max_connections: 100
+
+storage_endpoint: https://s3.gra.io.cloud.ovh.net
+storage_region: gra
+storage_bucket: gcl-documents-preprod
+backup_s3_endpoint: s3.de.io.cloud.ovh.net
+backup_s3_region: de
+backup_s3_bucket: gcl-backups-preprod
+replica_s3_bucket: ""
+
+alert_email_to: exploitation@generationcontenulocal.cd
+smtp_host: smtp.postmarkapp.com
+smtp_port: 587
+smtp_user: A_COMPLETER
+smtp_from: "GCL Preprod <no-reply@generationcontenulocal.cd>"
+
+ussd_simulator_enabled: true
+log_level: info

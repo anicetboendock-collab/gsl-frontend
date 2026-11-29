@@ -1,0 +1,22 @@
+# Fichier d'exclusion propre a api.Dockerfile (BuildKit le prefere au
+# .dockerignore racine). Liste blanche : seul le backend et la configuration
+# Gunicorn entrent dans le contexte de construction.
+*
+!backend/
+!infra/docker/gunicorn.conf.py
+
+# Jamais dans une image : secrets, environnements locaux, caches, tests.
+backend/.env
+backend/.env.*
+backend/keys/
+backend/.venv/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/.coverage
+backend/htmlcov/
+backend/**/tests/
+backend/conftest.py
+backend/requirements-dev.txt
+backend/**/*.pem

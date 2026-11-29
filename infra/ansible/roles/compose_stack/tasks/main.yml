@@ -1,0 +1,132 @@
+---
+- name: Exiger une version explicite
+  ansible.builtin.assert:
+    that: gcl_version is defined and gcl_version | length > 0 and gcl_version != 'A_DEFINIR_AU_DEPLOIEMENT'
+    fail_msg: "Indiquer la version : -e gcl_version=<empreinte Git> (ou 'local' pour construire sur place)."
+    quiet: true
+
+- name: Repertoires de la pile
+  ansible.builtin.file:
+    path: "{{ compose_dir }}/{{ item.path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "", mode: "0750" }
+    - { path: nginx, mode: "0755" }
+    - { path: secrets, mode: "0700" }
+    - { path: certs, mode: "0755" }
+    - { path: acme, mode: "0755" }
+
+- name: Definition des services et configuration Nginx (depuis le depot)
+  ansible.builtin.copy:
+    src: "{{ compose_source_dir }}/{{ item }}"
+    dest: "{{ compose_dir }}/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - compose.yml
+    - nginx/recette.conf
+
+- name: Environnement de la pile
+  ansible.builtin.template:
+    src: compose.env.j2
+    dest: "{{ compose_dir }}/recette.env"
+    owner: root
+    group: root
+    mode: "0600"
+
+- name: Secrets (fichiers montes en /run/secrets)
+  ansible.builtin.copy:
+    dest: "{{ compose_dir }}/secrets/{{ item.name }}"
+    content: "{{ item.value }}"
+    owner: root
+    group: root
+    mode: "0444"
+  loop:
+    - { name: django_secret_key.txt, value: "{{ vault_django_secret_key }}" }
+    - { name: postgres_password.txt, value: "{{ vault_postgres_app_password }}" }
+    - { name: database_url.txt, value: "postgres://gcl_app:{{ vault_postgres_app_password }}@postgres:5432/gcl" }
+    - { name: jwt_private.pem, value: "{{ vault_jwt_private_key }}" }
+    - { name: jwt_public.pem, value: "{{ vault_jwt_public_key }}" }
+    - { name: file_encryption_key.txt, value: "{{ vault_file_encryption_key }}" }
+    - { name: audit_log_signing_key.txt, value: "{{ vault_audit_log_signing_key }}" }
+    - { name: altcha_hmac_key.txt, value: "{{ vault_altcha_hmac_key }}" }
+    - { name: ussd_msisdn_hash_key.txt, value: "{{ vault_ussd_msisdn_hash_key }}" }
+    - { name: ussd_callback_secret.txt, value: "{{ vault_ussd_callback_secret }}" }
+    - { name: storage_access_key_id.txt, value: "{{ vault_storage_access_key_id }}" }
+    - { name: storage_secret_access_key.txt, value: "{{ vault_storage_secret_access_key }}" }
+    - { name: smtp_password.txt, value: "{{ vault_smtp_password }}" }
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true
+
+- name: Certificat provisoire auto-signe (Nginx doit pouvoir demarrer)
+  ansible.builtin.command: >-
+    openssl req -x509 -nodes -newkey rsa:2048 -days 365 -subj "/CN={{ gcl_domain }}"
+    -keyout {{ compose_dir }}/certs/privkey.pem -out {{ compose_dir }}/certs/fullchain.pem
+  args:
+    creates: "{{ compose_dir }}/certs/fullchain.pem"
+
+- name: Telecharger les images de la version {{ gcl_version }}
+  ansible.builtin.command: docker compose --project-directory {{ compose_dir }} --env-file {{ compose_dir }}/recette.env --profile tools pull --quiet
+  changed_when: true
+  when: gcl_version != 'local'
+
+- name: Demarrer les services de donnees
+  ansible.builtin.command: docker compose --project-directory {{ compose_dir }} --env-file {{ compose_dir }}/recette.env up -d --wait postgres redis s3
+  changed_when: true
+
+- name: Creer le bucket local des pieces s'il n'existe pas (SeaweedFS)
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --project-directory
+      - "{{ compose_dir }}"
+      - --env-file
+      - "{{ compose_dir }}/recette.env"
+      - run
+      - --rm
+      - migrate
+      - python
+      - -c
+      - |
+        import django
+        django.setup()
+        from django.conf import settings
+        from core.storage import _s3
+        client = _s3()
+        try:
+            client.head_bucket(Bucket=settings.STORAGE_BUCKET)
+        except Exception:
+            client.create_bucket(Bucket=settings.STORAGE_BUCKET)
+            print("bucket cree")
+  register: compose_bucket
+  changed_when: "'bucket cree' in compose_bucket.stdout"
+  when: compose_storage_endpoint is search('://s3:')
+
+- name: Migrations et referentiels
+  ansible.builtin.command: docker compose --project-directory {{ compose_dir }} --env-file {{ compose_dir }}/recette.env run --rm migrate
+  changed_when: true
+
+- name: Demarrer ou mettre a jour la pile
+  ansible.builtin.command: docker compose --project-directory {{ compose_dir }} --env-file {{ compose_dir }}/recette.env up -d --remove-orphans
+  changed_when: true
+
+- name: Ouvertures du pare-feu (HTTP/HTTPS)
+  ansible.builtin.copy:
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-40-compose.nft"
+    owner: root
+    group: root
+    mode: "0640"
+    content: |
+      # Gere par Ansible (role compose_stack)
+      tcp dport { 80, 443 } accept
+  notify: Recharger nftables (compose)
+
+- name: Certificat Let's Encrypt
+  ansible.builtin.import_tasks: letsencrypt.yml
+  when: compose_tls_mode == 'letsencrypt'

@@ -1,0 +1,26 @@
+# Fichier d'exclusion propre a web.Dockerfile (BuildKit le prefere au
+# .dockerignore racine). Le front n'a besoin ni du backend, ni de l'infra.
+.git
+.github
+.husky
+.next
+node_modules
+backend
+infra
+docker
+docs
+mobile
+tests
+test-results
+playwright-report
+playwright-report-visual
+coverage
+scripts/tmp-*
+*.log
+.env
+.env.*
+!.env.example
+dump.rdb
+*.pem
+*.key
+tsconfig.tsbuildinfo

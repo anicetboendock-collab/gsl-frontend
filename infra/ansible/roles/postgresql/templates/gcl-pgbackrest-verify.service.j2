@@ -1,0 +1,16 @@
+# Gere par Ansible (role postgresql).
+# Verification hebdomadaire du depot (sommes de controle de chaque fichier
+# sauvegarde et de chaque segment WAL archive, dossier tableau 7).
+[Unit]
+Description=Verification du depot pgBackRest
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+# Sur le replica uniquement (evite de verifier deux fois le meme depot).
+ExecCondition=/bin/sh -c 'test "$(psql -p {{ pg_port }} -tAXc "select pg_is_in_recovery()")" = "t"'
+ExecStart=/usr/bin/pgbackrest --stanza={{ pgbackrest_stanza }} verify
+ExecStartPost=/usr/bin/pgbackrest --stanza={{ pgbackrest_stanza }} check
+Nice=10

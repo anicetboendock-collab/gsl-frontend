@@ -1,0 +1,318 @@
+# =============================================================================
+# GCL - environnement de RECETTE tout-en-un (un seul hote, VPS-2 du dossier
+# d'hebergement, tableau 9). Egalement utilise en developpement local.
+#
+# Ce fichier est depose sur l'hote par Ansible (role compose_stack) avec
+# recette.env et secrets/ ; il peut aussi etre lance a la main :
+#
+#   cp recette.env.example recette.env        # puis completer
+#   ../scripts/gen-compose-secrets.sh secrets  # genere secrets/*.txt et *.pem
+#   docker compose --env-file recette.env up -d --build
+#   docker compose --env-file recette.env run --rm migrate
+#
+# Segmentation reseau :
+#   edge : nginx <-> web, api          (seul nginx publie des ports)
+#   data : api, worker, beat, migrate <-> postgres, redis, clamav, s3
+#          (reseau "internal" : aucune sortie Internet, jamais nginx)
+# Les donnees persistantes sont dans des VOLUMES NOMMES Docker, jamais dans un
+# repertoire du depot : un redeploiement (qui ne recopie que compose.yml, la
+# conf Nginx et les secrets) ne peut pas les ecraser.
+# =============================================================================
+
+---
+name: gcl-${GCL_ENV:-recette}
+
+networks:
+  edge: {}
+  data:
+    internal: true
+  egress: {}
+
+volumes:
+  postgres-data: {}
+  redis-data: {}
+  clamav-db: {}
+  s3-data: {}
+  web-cache: {}
+
+secrets:
+  django_secret_key:
+    file: ./secrets/django_secret_key.txt
+  database_url:
+    file: ./secrets/database_url.txt
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+  jwt_private_key:
+    file: ./secrets/jwt_private.pem
+  jwt_public_key:
+    file: ./secrets/jwt_public.pem
+  file_encryption_key:
+    file: ./secrets/file_encryption_key.txt
+  audit_log_signing_key:
+    file: ./secrets/audit_log_signing_key.txt
+  altcha_hmac_key:
+    file: ./secrets/altcha_hmac_key.txt
+  ussd_msisdn_hash_key:
+    file: ./secrets/ussd_msisdn_hash_key.txt
+  ussd_callback_secret:
+    file: ./secrets/ussd_callback_secret.txt
+  storage_access_key_id:
+    file: ./secrets/storage_access_key_id.txt
+  storage_secret_access_key:
+    file: ./secrets/storage_secret_access_key.txt
+  smtp_password:
+    file: ./secrets/smtp_password.txt
+
+x-django-env: &django-env
+  DJANGO_DEBUG: "false"
+  DJANGO_SECRET_KEY_FILE: /run/secrets/django_secret_key
+  # "api" : nom d'hote utilise par le front pour ses appels serveur.
+  DJANGO_ALLOWED_HOSTS: ${GCL_DOMAIN:?GCL_DOMAIN manquant},api,localhost,127.0.0.1
+  APP_URL: https://${GCL_DOMAIN}
+  DATABASE_URL_FILE: /run/secrets/database_url
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  JWT_PRIVATE_KEY_FILE: /run/secrets/jwt_private_key
+  JWT_PUBLIC_KEY_FILE: /run/secrets/jwt_public_key
+  COOKIE_SECURE: "true"
+  FILE_ENCRYPTION_KEY_FILE: /run/secrets/file_encryption_key
+  AUDIT_LOG_SIGNING_KEY_FILE: /run/secrets/audit_log_signing_key
+  ALTCHA_HMAC_KEY_FILE: /run/secrets/altcha_hmac_key
+  USSD_MSISDN_HASH_KEY_FILE: /run/secrets/ussd_msisdn_hash_key
+  USSD_CALLBACK_SECRET_FILE: /run/secrets/ussd_callback_secret
+  USSD_SIMULATOR_ENABLED: ${USSD_SIMULATOR_ENABLED:-true}
+  STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:-http://s3:8333}
+  STORAGE_REGION: ${STORAGE_REGION:-us-east-1}
+  STORAGE_BUCKET: ${STORAGE_BUCKET:-gcl-documents-recette}
+  STORAGE_ACCESS_KEY_ID_FILE: /run/secrets/storage_access_key_id
+  STORAGE_SECRET_ACCESS_KEY_FILE: /run/secrets/storage_secret_access_key
+  STORAGE_FORCE_PATH_STYLE: "true"
+  ANTIVIRUS_BACKEND: clamd
+  CLAMD_HOST: clamav
+  CLAMD_PORT: "3310"
+  SMTP_HOST: ${SMTP_HOST:-localhost}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_SECURE: ${SMTP_SECURE:-true}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+  SMTP_FROM: ${SMTP_FROM:-GCL Recette <no-reply@generationcontenulocal.cd>}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+x-django-secrets: &django-secrets
+  - django_secret_key
+  - database_url
+  - jwt_private_key
+  - jwt_public_key
+  - file_encryption_key
+  - audit_log_signing_key
+  - altcha_hmac_key
+  - ussd_msisdn_hash_key
+  - ussd_callback_secret
+  - storage_access_key_id
+  - storage_secret_access_key
+  - smtp_password
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "20m"
+      max-file: "5"
+
+services:
+  # --- Point d'entree : TLS, WAF leger (limitation de debit), routage -------
+  nginx:
+    image: nginx:1.31.2-trixie
+    restart: unless-stopped
+    networks: [edge]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/recette.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./acme:/var/www/acme:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/80"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # --- Front Next.js (SSR) ------------------------------------------------------
+  web:
+    <<: *hardening
+    image: ${GCL_REGISTRY:-ghcr.io/gcl}/gcl-web:${GCL_VERSION:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        API_INTERNAL_URL: http://api:8000
+        APP_URL: https://${GCL_DOMAIN}
+    networks: [edge]
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      COOKIE_SECURE: "true"
+      APP_URL: https://${GCL_DOMAIN}
+    secrets: [jwt_public_key]
+    # La cle publique (non secrete) est lue depuis le fichier monte plutot que
+    # recopiee dans l'environnement : une seule source lors d'une rotation.
+    command: ["sh", "-c", "JWT_PUBLIC_KEY=\"$$(cat /run/secrets/jwt_public_key)\" exec node server.js"]
+    volumes:
+      - web-cache:/app/.next/cache
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # --- API Django + Gunicorn ------------------------------------------------------
+  api:
+    <<: *hardening
+    image: ${GCL_REGISTRY:-ghcr.io/gcl}/gcl-api:${GCL_VERSION:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+      target: api
+    networks: [edge, data]
+    environment:
+      <<: *django-env
+      GUNICORN_BIND: 0.0.0.0:8000
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-3}
+      # Nginx et le front parlent a l'API par le reseau Docker "edge".
+      GUNICORN_FORWARDED_ALLOW_IPS: "*"
+    secrets: *django-secrets
+    tmpfs:
+      - /tmp
+      - /dev/shm
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # --- Worker Celery ------------------------------------------------------------
+  worker:
+    <<: *hardening
+    image: ${GCL_REGISTRY:-ghcr.io/gcl}/gcl-worker:${GCL_VERSION:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+      target: worker
+    hostname: worker-recette
+    networks: [data, egress]
+    environment:
+      <<: *django-env
+      CELERY_CONCURRENCY: ${CELERY_CONCURRENCY:-2}
+    secrets: *django-secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # --- Planificateur Celery (une seule instance par environnement) ------------
+  beat:
+    <<: *hardening
+    image: ${GCL_REGISTRY:-ghcr.io/gcl}/gcl-worker:${GCL_VERSION:-local}
+    networks: [data]
+    environment: *django-env
+    secrets: *django-secrets
+    command: ["celery", "-A", "config", "beat", "--loglevel=INFO", "--schedule", "/tmp/celerybeat-schedule"]
+    # La sonde de l'image "worker" (inspect ping) ne s'applique pas a beat.
+    healthcheck:
+      disable: true
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # --- Migrations (job ponctuel : `docker compose run --rm migrate`) ----------
+  migrate:
+    image: ${GCL_REGISTRY:-ghcr.io/gcl}/gcl-migrate:${GCL_VERSION:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+      target: migrate
+    profiles: ["tools"]
+    networks: [data]
+    environment: *django-env
+    secrets: *django-secrets
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # --- PostgreSQL 17 (sommes de controle des pages activees) ----------------
+  postgres:
+    image: postgres:17.11-trixie
+    restart: unless-stopped
+    networks: [data]
+    environment:
+      POSTGRES_DB: gcl
+      POSTGRES_USER: gcl_app
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --data-checksums
+    secrets: [postgres_password]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gcl_app -d gcl"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # --- Redis (recette : instance unique, sans Sentinel) ------------------------
+  redis:
+    image: redis:8.6.7-trixie
+    restart: unless-stopped
+    networks: [data]
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction", "--protected-mode", "no"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # --- Antivirus clamd (MoU tableau 15) ---------------------------------------
+  clamav:
+    image: clamav/clamav:1.4.6-debian13-slim
+    restart: unless-stopped
+    # freshclam doit joindre le miroir des signatures : reseau "egress".
+    networks: [data, egress]
+    environment:
+      CLAMD_CONF_StreamMaxLength: 60M
+      CLAMD_CONF_MaxFileSize: 60M
+      CLAMD_CONF_MaxScanSize: 120M
+    volumes:
+      - clamav-db:/var/lib/clamav
+    # L'image fournit sa propre sonde (clamdcheck) ; le premier chargement des
+    # signatures prend 1 a 3 minutes.
+
+  # --- Stockage objet S3 local de recette -------------------------------------
+  # MinIO n'est pas retenu : son edition communautaire est archivee (dossier
+  # d'hebergement, partie V) et ses images ne sont plus publiees. En recette,
+  # SeaweedFS (Apache 2.0) fournit l'API S3 ; en preproduction et production, le
+  # stockage est l'Object Storage OVHcloud (STORAGE_ENDPOINT dans recette.env
+  # permet aussi de pointer la recette vers un bucket OVHcloud).
+  s3:
+    image: chrislusf/seaweedfs:4.48
+    restart: unless-stopped
+    networks: [data]
+    command: ["server", "-dir=/data", "-s3", "-s3.port=8333", "-master.volumeSizeLimitMB=1024"]
+    volumes:
+      - s3-data:/data

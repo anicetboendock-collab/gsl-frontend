@@ -1,0 +1,1031 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+       Grille d’évaluation et d’attestation du niveau de maturité
+ Niveau de maturité de la solution · Registre des preuves · Attestation GCL de niveau de maturité · Référence
+                           GCL-TRL-2026-01 · Version de travail, novembre 2026
+
+
+
+
+Vérifier la version officielle : generationcontenulocal.cd/ressources/GCL-TRL-2026-01
+
+ Fiche du document
+ Intitulé                                                      Grille d’évaluation et d’attestation du niveau de
+                                                               maturité
+ Référence                                                     GCL-TRL-2026-01
+ Émetteur                                                      Incubateur Génération Contenu Local (IGCL-
+                                                               ASBL), Boulevard Sendwe n° 5058, Kalamu,
+                                                               Kinshasa
+ Statut                                                        Version de travail, à valider par le Conseil
+                                                               d’Administration de l’Incubateur
+ Public                                                        Étudiants-chercheurs, encadreurs scientifiques
+                                                               et laboratoires (Triade d’Innovation) ;
+                                                               responsable du suivi du Mémoire-projet
+                                                               d’entreprise ; membres du Comité technique de
+                                                               maturité et du Jury Spécial ; MPME et start-up
+                                                               porteuses de sujets ; entreprises donneuses
+                                                               d’ordres et institutions ; détenteurs de brevets du
+                                                               Guichet Brevets Clé en Main ; partenaires
+                                                               financiers
+ Documents associés                                            Référentiel du parcours Mémoire-projet
+                                                               d’entreprise (GCL-REF-MPE-2026-01),
+                                                               notamment ses sections 9.1, 10 et 13 ; Manuel
+                                                               du mémoire-projet d’entreprise (GCL-MPE-
+                                                               2026-02) ; Note technique du modèle
+                                                               économique du Programme ; TDR et cahiers des
+                                                               charges des sujets ; fiche d’enregistrement FE-
+                                                               GCL-BREVET-2026
+ Comment citer ce document                                     Incubateur Génération Contenu Local, Grille
+                                                               d’évaluation et d’attestation du niveau de
+                                                               maturité, GCL-TRL-2026-01, Kinshasa, 2026.
+ Propriété                                                     Contenu propriété de Génération Contenu Local
+
+
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 1
+ Lecture des encadrés
+ La grille utilise trois types d’encadrés. Les encadrés bleus rappellent un cadre légal vérifié. Les
+ encadrés ambre présentent un outil méthodologique propre au Programme, qui n’est pas un
+ instrument de l’État. Les encadrés rouges signalent un point à valider : une proposition faite par la
+ rédaction, sur laquelle l’Incubateur n’a pas encore tranché.
+
+
+Préambule
+Pourquoi cette grille
+Le Programme Génération Contenu Local finance la recherche congolaise pour qu’elle produise ici ce
+que nous achetons ailleurs. Entre l’idée d’un étudiant-chercheur et l’entreprise qui livre un produit à
+un donneur d’ordres, il y a un long chemin. Ce chemin se mesure : c’est le niveau de maturité de la
+solution.
+Le Référentiel du parcours Mémoire-projet d’entreprise fixe le principe : la maturité des solutions est
+suivie sur l’échelle TRL (Technology Readiness Level) de 1 à 9 ; le Mémoire-projet couvre
+principalement les niveaux 1 à 7 ; la validation en conditions réelles de marché (niveaux 7 à 9) relève
+de l’exécution commerciale et des sites de validation du Programme ; le Bootcamp industriel NMVF
+n’intervient qu’après le niveau 9. La Note technique du modèle économique, de son côté, utilise le
+niveau TRL des procédés transférés dans ses équations, avec une évaluation à 0, 6, 12, 24 et 36 mois.
+Mais un niveau TRL ne vaut que par la manière dont il est établi. Si chacun déclare le niveau qui
+l’arrange, l’échelle perd toute valeur : le jury ne peut plus comparer les projets, l’entreprise ne peut
+plus croire ce qu’on lui présente, le bailleur ne peut plus suivre l’effet de son argent. La présente grille
+répond à trois questions :
+  1.    Que faut-il avoir démontré pour atteindre chaque niveau ?
+  2.    Quelles preuves faut-il fournir, et comment sont-elles enregistrées et conservées ?
+  3.    Qui vérifie, quand, et comment le niveau est-il attesté ?
+
+Le principe directeur
+Pas de niveau sans preuve. Un niveau de maturité n’est jamais déclaré : il est démontré, vérifié par
+une personne qui n’en est pas l’auteur, enregistré dans le registre des preuves et attesté par
+l’Incubateur.
+
+Le champ de la grille
+La grille s’applique à quatre situations :
+
+ Situation                               Niveaux concernés                           Usage de la grille
+ Mémoire-projet d’entreprise             1à7                                         Niveau de départ à J0 ; suivi
+ (Triade d’Innovation)                                                               aux jalons J1, J2 et J3 ;
+                                                                                     maturité présentée au Jury
+                                                                                     Spécial de passage (J3) et de
+                                                                                     sortie (J7)
+ Sujets portés par une MPME,             1à9                                         Même procédure, avec
+ une start-up ou en co-                                                              l’entreprise porteuse ou le
+ incubation                                                                          donneur d’ordres comme
+                                                                                     source de preuves en
+                                                                                     environnement réel
+ Validation en conditions                6à9                                         Lots pilotes, essais chez le
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 2
+ Situation                               Niveaux concernés                           Usage de la grille
+ réelles et sites de validation du                                                   client, premières livraisons ;
+ Programme                                                                           passage vers une zone
+                                                                                     économique spéciale ou vers le
+                                                                                     marché
+ Guichet Brevets Clé en Main et          Vérification du niveau 9                    Vérification à l’entrée ; suivi
+ transfert de technologie                revendiqué ; puis suivi de la               du procédé transféré à 0, 6, 12,
+                                         maturité locale                             24 et 36 mois
+
+Pour les sujets non technologiques (services, organisation, sciences sociales et humaines), la grille
+propose une échelle de maturité adaptée (section 5), que le TDR du sujet peut préciser.
+
+Ce que la grille n’est pas
+ Outil du Programme
+ La Grille d’évaluation et d’attestation du niveau de maturité est une méthodologie propre au
+ Programme. Elle s’inspire des définitions internationales de l’échelle TRL, notamment celles de la
+ NASA, de la Commission européenne et de la norme ISO 16290. Elle n’est ni une norme nationale,
+ ni un instrument de l’État. L’Attestation GCL de niveau de maturité qu’elle permet de délivrer
+ n’est ni une certification, ni une homologation, ni une autorisation réglementaire : elle atteste
+ que l’Incubateur a vérifié, selon sa méthode, les preuves d’un niveau de maturité, à une date
+ donnée, pour une configuration donnée. Elle ne remplace aucune autorisation exigée par la loi
+ (normes de qualité, autorisation de mise sur le marché des produits de santé, agréments sectoriels,
+ etc.).
+
+
+Partie I — Les principes
+
+1. Les règles d’évaluation
+1.1 Sept règles
+  1.    La preuve avant la déclaration. Chaque critère d’un niveau doit être appuyé par au moins
+        une preuve enregistrée. Une affirmation sans preuve vaut zéro.
+  2.    La règle du niveau complet. Le niveau atteint est le plus haut niveau dont tous les critères
+        sont remplis. On ne fait pas de moyenne : un projet qui remplit la moitié des critères du
+        niveau 5 et tous ceux du niveau 4 est au niveau 4.
+  3.    L’environnement explicite. Tout niveau est attesté pour un environnement précis :
+        laboratoire, environnement simulé, environnement réel congolais. Un procédé qui fonctionne
+        ailleurs n’est pas, pour autant, mûr au Congo (section 11.4).
+  4.    La configuration figée. Le niveau s’applique à une version précise de la solution, identifiée
+        par sa référence (plan, version, lot). Toute modification importante de conception impose une
+        nouvelle évaluation.
+  5.    L’indépendance de la vérification. Celui qui a produit la preuve n’est jamais celui qui la
+        vérifie. L’auto-évaluation de la Triade est obligatoire, mais elle n’est jamais suffisante.
+  6.    La proportionnalité. Les exigences de preuve sont les mêmes pour tous les sujets, mais leur
+        volume s’adapte au niveau du sujet (léger, moyen, lourd) défini dans le TDR.
+  7.    L’honnêteté sur l’échec. Un essai qui échoue est aussi une preuve, et il doit être enregistré.
+        Le Programme n’accepte que les échecs sur lesquels on peut reconstruire, et l’on ne
+        reconstruit que sur des résultats honnêtement enregistrés.
+
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 3
+1.2 Le cadre de référence
+ Cadre légal
+ Le volet recherche du Programme, dont relève le Mémoire-projet d’entreprise et la Triade
+ d’Innovation, a pour base légale exclusive la Loi n° 26/031 du 6 août 2026 relative aux principes
+ fondamentaux de la recherche scientifique, technologique et de l’innovation. Les débouchés
+ économiques des solutions arrivées à maturité s’inscrivent dans la Loi n° 26/018 du 30 juin 2026
+ relative au contenu local et dans la Loi n° 26/017 du 30 juin 2026 modifiant la loi relative à la
+ sous-traitance dans le secteur privé. Aucune de ces lois ne définit d’échelle de maturité
+ technologique : l’échelle utilisée ici relève de la méthodologie du Programme.
+
+L’échelle TRL a été conçue à la NASA dans les années 1970 et formalisée par John C. Mankins en
+1995 en neuf niveaux. Elle a été reprise par de nombreuses administrations, notamment le
+département de la Défense et le département de l’Énergie des États-Unis, puis par la Commission
+européenne dans le programme Horizon 2020 (2014). La norme internationale ISO 16290:2013 en a
+fixé les définitions et les critères d’évaluation pour les systèmes spatiaux. Le Programme reprend ces
+neuf niveaux et leur sens général, en les adaptant à la réalité des laboratoires, des entreprises et des
+marchés congolais.
+
+
+2. Les définitions
+Solution. Produit, procédé, équipement, logiciel, service ou méthode issu du sujet de recherche.
+Configuration. Version précise de la solution évaluée, identifiée par une référence (version de plan,
+de formulation, de logiciel ou de protocole).
+Environnement de laboratoire. Conditions contrôlées d’un laboratoire universitaire ou d’un centre
+de recherche.
+Environnement simulé (ou représentatif). Conditions qui reproduisent, de manière documentée, les
+contraintes principales de l’usage réel : matières premières locales, température, humidité, tension
+électrique, poussière, cadence, qualité de l’eau, conditions de transport.
+Environnement réel. Site de l’utilisateur final ou du donneur d’ordres, en République Démocratique
+du Congo, dans les conditions normales d’exploitation.
+Preuve. Élément vérifiable qui établit qu’un critère est rempli : rapport d’essai, données brutes,
+photographie, vidéo, procès-verbal, bon de livraison, attestation d’un tiers.
+Registre des preuves. Ensemble des fiches de preuve d’un projet, tenu sur la plateforme du
+Programme.
+Dossier de maturité. Ensemble formé par l’auto-évaluation de la Triade, les preuves du registre et la
+fiche de maturité, soumis à vérification.
+
+
+Partie II — L’échelle
+
+3. Les neuf niveaux de maturité
+3.1 Vue d’ensemble
+ Niveau                      Intitulé GCL                     Question clé                     Environnement
+ TRL 1                       Principes de base                Sur quels principes              Bibliothèque,
+                             observés                         scientifiques la
+
+                  Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 4
+ Niveau                      Intitulé GCL                     Question clé                     Environnement
+                                                              solution repose-t-elle ?         laboratoire
+ TRL 2                       Concept formulé                  Comment ces                      Bureau d’études,
+                                                              principes peuvent-ils            laboratoire
+                                                              répondre au besoin du
+                                                              cahier des charges ?
+ TRL 3                       Preuve de concept                La fonction essentielle          Laboratoire
+                             expérimentale                    a-t-elle été démontrée
+                                                              par une expérience ?
+ TRL 4                       Validation des                   Les éléments                     Laboratoire
+                             éléments en                      assemblés
+                             laboratoire                      fonctionnent-ils
+                                                              ensemble en
+                                                              laboratoire ?
+ TRL 5                       Validation en                    La maquette                      Environnement simulé
+                             environnement                    fonctionne-t-elle dans
+                             représentatif                    des conditions proches
+                                                              de l’usage réel
+                                                              congolais ?
+ TRL 6                       Démonstration du                 Un prototype proche              Environnement simulé
+                             prototype en                     du produit final a-t-il          ou site pilote
+                             environnement                    atteint les
+                             représentatif                    performances
+                                                              exigées ?
+ TRL 7                       Démonstration en                 Le prototype a-t-il              Environnement réel
+                             environnement réel               fonctionné chez
+                                                              l’utilisateur, en
+                                                              conditions réelles ?
+ TRL 8                       Système complet                  La solution, dans sa             Environnement réel
+                             qualifié                         version de série, a-t-
+                                                              elle passé les essais de
+                                                              qualification et de
+                                                              recette ?
+ TRL 9                       Système éprouvé en               La solution est-elle             Exploitation
+                             exploitation                     livrée, utilisée et payée        commerciale
+                                                              par des clients, de
+                                                              manière répétée ?
+
+3.2 Les critères et les preuves de chaque niveau
+Pour chaque niveau, le tableau donne les critères de sortie (tous doivent être remplis) et les preuves
+minimales attendues. Le TDR du sujet peut ajouter des critères propres au sujet ; il ne peut pas en
+retirer.
+
+TRL 1 — Principes de base observés
+ Critères de sortie                                           Preuves minimales
+ Les principes scientifiques ou techniques sur                Revue de l’état de l’art avec références
+ lesquels repose la solution sont identifiés
+ Le lien entre ces principes et le besoin exprimé             Note de lien besoin-principe, validée par
+ dans le cahier des charges est établi                        l’encadreur
+
+                  Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 5
+ Critères de sortie                                           Preuves minimales
+ Les connaissances disponibles et les lacunes                 Liste des questions de recherche
+ sont décrites
+
+TRL 2 — Concept formulé
+ Critères de sortie                                           Preuves minimales
+ Un concept de solution est décrit (schéma,                   Note de concept avec schémas
+ principe de fonctionnement, formulation)
+ Les performances visées sont chiffrées à partir              Tableau des performances cibles
+ du cahier des charges
+ Les solutions existantes, importées ou locales,              Analyse comparative ; premier calcul de coût
+ sont comparées                                               indicatif
+ Les risques techniques principaux et la stratégie            Fiche des risques ; protocole de recherche
+ d’essai sont identifiés                                      (livrable J1)
+ Une recherche d’antériorité de base a été faite              Note d’antériorité (bases de brevets publiques)
+
+TRL 3 — Preuve de concept expérimentale
+ Critères de sortie                                           Preuves minimales
+ La fonction essentielle a été démontrée par une              Rapport d’essai avec données brutes
+ expérience ou par un modèle validé
+ Les résultats sont comparés aux prévisions et                Tableau prévu / obtenu
+ aux performances cibles
+ L’expérience a été répétée au moins trois fois,              Journal de laboratoire ; série de mesures
+ ou sa répétabilité est justifiée
+ Les essais négatifs sont enregistrés                         Fiches de preuve des essais non concluants
+
+TRL 4 — Validation des éléments en laboratoire
+ Critères de sortie                                           Preuves minimales
+ Les éléments principaux de la solution sont                  Photographies et vidéo datées ; liste des
+ réalisés et assemblés en une maquette de                     éléments
+ laboratoire
+ La maquette remplit les fonctions principales en             Rapport d’essai de la maquette
+ laboratoire
+ Les écarts aux performances cibles sont mesurés              Analyse des écarts
+ et expliqués
+ Les matières premières, composants ou intrants               Liste des intrants avec origine (locale ou
+ disponibles localement sont identifiés                       importée)
+ Le premier coût de revient de la maquette est                Fiche de coût
+ connu
+
+TRL 5 — Validation en environnement représentatif
+ Critères de sortie                                           Preuves minimales
+ Les conditions de l’usage réel en RDC sont                   Description de l’environnement d’essai
+ décrites et reproduites (environnement simulé
+ documenté)
+ La maquette ou le premier prototype fonctionne               Rapport d’essai en environnement simulé
+ dans ces conditions
+
+                  Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 6
+ Critères de sortie                                           Preuves minimales
+ Les essais utilisent, autant que possible, des               Fiches de lot des intrants
+ intrants locaux
+ Le donneur d’ordres ou l’institution qui a validé            Avis écrit de l’entreprise ou de l’institution
+ le sujet a examiné les résultats
+ La propriété intellectuelle est protégée ou sa               Note de propriété intellectuelle
+ stratégie est définie
+
+TRL 6 — Démonstration du prototype en environnement représentatif
+ Critères de sortie                                           Preuves minimales
+ Un prototype proche du produit final (forme,                 Plans de la configuration ; photographies ; vidéo
+ dimensions, fonctions) est réalisé                           de fonctionnement
+ Le prototype atteint les performances exigées                Rapport d’essai ; idéalement, essai réalisé ou
+ par le cahier des charges en environnement                   observé par un tiers (laboratoire extérieur,
+ représentatif ou sur un site pilote                          organisme de contrôle, donneur d’ordres)
+ Les exigences de sécurité, de santé et                       Analyse des risques ; liste des normes et
+ d’environnement sont identifiées                             autorisations applicables
+ Pour les sujets industriels, le dossier technique            DTI provisoire : plans, nomenclature chiffrée,
+ d’industrialisation (DTI) est engagé                         premières fiches de fabrication
+ Un coût de revient prévisionnel en série est                 Fiche de coût prévisionnel ; calcul TCO
+ estimé                                                       indicatif comparé au produit importé
+
+TRL 7 — Démonstration en environnement réel
+ Critères de sortie                                           Preuves minimales
+ Le prototype a fonctionné chez l’utilisateur final           Procès-verbal d’essai sur site signé par
+ ou le donneur d’ordres, en conditions normales               l’utilisateur
+ d’exploitation, pendant une durée fixée dans le
+ TDR
+ Les performances mesurées en conditions                      Données d’exploitation ; rapport d’essai
+ réelles sont conformes au cahier des charges
+ Les défaillances survenues sont analysées et                 Registre des incidents ; fiches de correction
+ corrigées
+ L’utilisateur a donné un avis écrit sur l’usage              Avis de l’utilisateur
+ Pour les sujets industriels, le DTI est complet              DTI complet ; liste des fournisseurs et sous-
+ pour la fabrication d’un lot pilote                          traitants
+
+TRL 8 — Système complet qualifié
+ Critères de sortie                                           Preuves minimales
+ La version de série est fabriquée selon le DTI,              Fiches de fabrication du lot ; rapport de contrôle
+ en lot pilote                                                qualité
+ La solution a passé les essais de qualification ou           Procès-verbal de recette du donneur d’ordres
+ de recette du client
+ Les autorisations, normes ou agréments exigés                Copies des autorisations ou des demandes
+ par la loi sont obtenus ou en cours, avec un
+ calendrier
+ La documentation d’utilisation et de                         Notice ; plan de maintenance
+ maintenance est disponible
+
+                  Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 7
+ Critères de sortie                                            Preuves minimales
+ Les capacités de production et la chaîne                      Plan de production ; contrats ou devis
+ d’approvisionnement sont démontrées                           fournisseurs
+
+TRL 9 — Système éprouvé en exploitation
+ Critères de sortie                                            Preuves minimales
+ La solution est livrée à des clients et facturée              Bons de commande, bons de livraison, factures
+ Elle est utilisée en exploitation de manière                  Données d’exploitation sur au moins une
+ répétée, pendant une durée significative                      période fixée dans le TDR
+ La qualité est maîtrisée sur plusieurs lots                   Rapports de contrôle qualité de plusieurs lots ;
+                                                               taux de retour
+ Le service après-vente et la maintenance                      Registre des interventions
+ fonctionnent
+
+
+ Point à valider
+ Les durées minimales d’essai en environnement réel (TRL 7) et d’exploitation (TRL 9), le nombre
+ minimal de lots et de clients pour le TRL 9 sont à fixer par l’Incubateur. La rédaction propose, sauf
+ disposition contraire du TDR : 30 jours d’essai continu ou 100 cycles d’utilisation pour le TRL 7 ;
+ au moins trois livraisons facturées à au moins deux clients, sur six mois, pour le TRL 9.
+
+
+4. Des exemples pour se repérer
+Les exemples ci-dessous sont des illustrations. Chaque sujet relève du guichet sectoriel auquel il est
+rattaché et de son propre cahier des charges.
+
+ Type de solution             TRL 3                            TRL 5                            TRL 7
+ Transformation               Formulation testée en            Production d’essai sur           Lots produits et
+ agroalimentaire (par         petite quantité ;                matériel pilote, avec            consommés chez un
+ exemple, farine              analyses                         matières premières               client institutionnel ;
+ enrichie à partir de         nutritionnelles de               locales et conditions            analyses de conformité
+ produits locaux)             laboratoire                      de stockage réelles              ; avis des utilisateurs
+ Matériau de                  Éprouvettes testées en           Briques produites et             Mur ou bâtiment pilote
+ construction (par            compression                      testées en                       construit et suivi sur
+ exemple, brique ou                                            vieillissement accéléré          un chantier réel
+ liant à base de                                               (humidité, chaleur)
+ matériaux locaux)
+ Équipement électrique        Montage de principe              Prototype testé sous             Équipement installé et
+ ou énergétique               sur banc                         les variations de                exploité sur un site
+                                                               tension et la                    client
+                                                               température
+                                                               rencontrées en RDC
+ Pièce de rechange ou         Matériau et procédé              Pièce testée sur banc            Pièce montée et suivie
+ consommable                  validés sur échantillon          reproduisant les                 sur la machine du
+ industriel                                                    contraintes d’usage              donneur d’ordres
+ Logiciel ou solution         Algorithme démontré              Application testée sur           Application utilisée
+ numérique                    sur des données de test          des données réelles              par l’entreprise cliente
+                                                               anonymisées, dans les            dans ses opérations
+                                                               conditions de réseau
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 8
+ Type de solution             TRL 3                            TRL 5                            TRL 7
+                                                               locales                          courantes
+ Produit de santé ou de       Principe démontré en             Essais de performance            Démonstration
+ diagnostic                   laboratoire                      selon les protocoles             encadrée par les
+                                                               exigés                           autorisations exigées
+                                                                                                par la loi
+
+
+ Point à valider
+ Pour les produits de santé, la progression au-delà du TRL 5 suppose des essais et des autorisations
+ encadrés par les autorités sanitaires compétentes. Le niveau de maturité attesté par le Programme ne
+ vaut en aucun cas autorisation. Les règles propres à ces sujets sont à préciser avec la coordination
+ d’IS-Santé GCL et l’autorité de réglementation pharmaceutique.
+
+
+5. Les sujets non technologiques
+Pour les sujets de services, d’organisation et de sciences sociales et humaines, l’échelle TRL ne
+convient pas toujours. La grille propose une échelle de maturité des solutions non technologiques
+(NMS), en neuf niveaux, construite sur la même logique : on avance de l’idée vers l’usage réel et
+répété.
+
+ Niveau                                  Intitulé                                    Preuves minimales
+ NMS 1                                   Problème documenté                          Revue de littérature ; données
+                                                                                     décrivant le problème
+ NMS 2                                   Concept de solution formulé                 Note de concept ; public visé ;
+                                                                                     résultats attendus
+ NMS 3                                   Hypothèses testées auprès des               Entretiens, questionnaires ou
+                                         usagers                                     groupes de discussion, avec
+                                                                                     synthèse
+ NMS 4                                   Prototype de service ou d’outil             Maquette, guide, procédure ou
+                                         réalisé                                     outil ; revue par l’encadreur
+ NMS 5                                   Test à petite échelle                       Rapport de test auprès d’un
+                                                                                     petit groupe d’usagers
+ NMS 6                                   Pilote en contexte représentatif            Rapport de pilote ; indicateurs
+                                                                                     de résultat
+ NMS 7                                   Pilote chez un client ou une                Procès-verbal de pilote signé
+                                         institution                                 par l’institution ; avis des
+                                                                                     usagers
+ NMS 8                                   Adoption par un premier client              Contrat, convention ou
+                                                                                     décision d’adoption
+ NMS 9                                   Usage courant et reproduit                  Usage par plusieurs clients ou
+                                                                                     institutions ; données
+                                                                                     d’utilisation
+
+Pour les sujets du guichet spécial Sciences sociales et humaines, financés par l’Incubateur lui-même,
+le TDR peut remplacer les niveaux 8 et 9 par l’usage effectif des résultats par une institution publique,
+une entreprise ou une organisation.
+
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 9
+6. La fiche de maturité
+La fiche de maturité est le document de synthèse exigé parmi les livrables du jalon J3 par le
+Référentiel. Elle est générée sur la plateforme à partir du registre des preuves. Elle comporte :
+  1.    l’identification du projet, de la configuration évaluée et de l’environnement ;
+  2.    le niveau de départ (attesté à J0) et le niveau visé (fixé dans le TDR) ;
+  3.    le niveau atteint, critère par critère, avec la référence des preuves ;
+  4.    trois indicateurs complémentaires, qui ne modifient pas le niveau TRL mais éclairent le jury :
+           –     la maturité de fabrication : état du DTI, disponibilité des intrants locaux, capacité à
+                 produire en série ;
+           –     la maturité commerciale : existence d’un client, prix cible, coût de revient,
+                 comparaison TCO avec le produit importé ;
+           –     la maturité réglementaire : normes et autorisations applicables, et leur état ;
+  5.    les risques restants et le plan pour atteindre le niveau suivant.
+ Outil du Programme
+ Les trois indicateurs complémentaires sont notés de 1 (faible) à 4 (élevé). Ils s’inspirent notamment
+ de l’échelle des niveaux de maturité de fabrication (Manufacturing Readiness Levels) utilisée par le
+ département de la Défense des États-Unis, mais ils sont simplifiés et propres au Programme.
+
+
+Partie III — Le registre des preuves
+
+7. Les principes du registre
+Chaque projet dispose, sur la plateforme du Programme, d’un registre des preuves. Il est ouvert à J0,
+en même temps que le compte du projet. Toute preuve invoquée dans un dossier de maturité doit y
+figurer. Une preuve qui n’est pas au registre n’existe pas pour l’évaluation.
+Le registre sert à la fois à l’évaluation, au suivi des versements, à la protection de la propriété
+intellectuelle (il date les résultats) et à la transparence envers les partenaires qui financent
+l’Incubateur.
+
+7.1 Les types de preuves et leur valeur
+ Type de preuve                          Exemples                                    Valeur probante
+ Essai réalisé ou observé par un         Rapport d’un laboratoire                    Forte
+ tiers indépendant                       extérieur ou d’un organisme de
+                                         contrôle ; procès-verbal de
+                                         recette du donneur d’ordres
+ Document commercial ou                  Bon de commande, bon de                     Forte
+ contractuel                             livraison, facture, contrat
+ Données brutes horodatées               Fichiers de mesures, journaux               Moyenne à forte
+                                         d’instruments, enregistrements
+ Rapport d’essai interne signé           Rapport d’essai, journal de                 Moyenne
+ par l’encadreur ou le                   laboratoire visé
+ laboratoire
+ Photographie ou vidéo datée et          Vidéo de fonctionnement du                  Moyenne
+ géolocalisée                            prototype ; photographies d’un
+                                         chantier pilote
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 10
+ Type de preuve                          Exemples                                    Valeur probante
+ Avis écrit d’un utilisateur ou          Lettre, courriel officiel, procès-          Moyenne
+ d’une entreprise                        verbal
+ Document produit par l’équipe           Note, présentation, calcul                  Faible
+ seule, sans visa
+
+Règle de valeur. À partir du TRL 6, au moins une preuve de valeur probante forte est exigée pour le
+critère de performance principal. À partir du TRL 7, l’essai en environnement réel doit être attesté par
+l’utilisateur.
+
+7.2 La fiche de preuve
+Chaque preuve est enregistrée sous la forme d’une fiche normalisée :
+
+ Rubrique                                                      Contenu
+ Code de la preuve                                             GCL-TRL-[code du sujet]-P[numéro d’ordre],
+                                                               attribué automatiquement par la plateforme
+ Intitulé                                                      Description courte de la preuve
+ Type                                                          Selon le tableau 7.1
+ Critère et niveau visés                                       Le ou les critères de la grille que la preuve
+                                                               appuie
+ Configuration                                                 Référence de la version de la solution concernée
+ Date et lieu                                                  Date de production de la preuve ; lieu de
+                                                               l’essai ; coordonnées géographiques pour les
+                                                               photographies et vidéos
+ Auteur                                                        Personne ou organisme qui a produit la preuve
+ Vérificateur                                                  Personne qui a vérifié la preuve (jamais
+                                                               l’auteur) ; date et résultat de la vérification
+ Fichiers                                                      Fichiers déposés ; empreinte numérique calculée
+                                                               par la plateforme à leur dépôt
+ Confidentialité                                               Niveau d’accès : Triade et Incubateur ; jury ;
+                                                               partenaires ; public
+ Observations                                                  Conditions particulières, limites, résultats
+                                                               négatifs
+
+7.3 Les règles de tenue
+  •     Dépôt au fil de l’eau. Les preuves sont déposées au moment où elles sont produites, et non à
+        la veille d’un jalon. La plateforme garde la date de dépôt.
+  •     Données brutes conservées. Les données brutes des essais sont déposées avec les rapports
+        qui les exploitent.
+  •     Aucune suppression. Une preuve déposée ne peut pas être supprimée. Une erreur est
+        corrigée par une nouvelle fiche qui annule la précédente, en expliquant pourquoi.
+  •     Résultats négatifs enregistrés. Les essais non concluants sont enregistrés comme les autres.
+  •     Confidentialité et propriété intellectuelle. Les preuves qui révèlent un résultat brevetable
+        restent confidentielles jusqu’au dépôt de la demande de brevet. Les membres du Comité
+        technique et du jury qui y ont accès signent un engagement de confidentialité.
+  •     Données personnelles. Les preuves qui contiennent des données personnelles (entretiens,
+        photographies de personnes, données de santé) sont anonymisées ou déposées avec le
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 11
+        consentement des personnes, conformément à la politique de protection des données du
+        Programme (protection.donnees@generationcontenulocal.cd).
+ Point à valider
+ La durée de conservation du registre est à fixer. La rédaction propose dix ans après la sortie du
+ parcours, pour couvrir la durée de vie des droits de propriété intellectuelle en cours de dépôt et les
+ besoins d’audit des partenaires.
+
+7.4 L’intégrité des preuves
+La falsification, la fabrication ou la modification non déclarée d’une preuve est une faute grave
+d’intégrité scientifique. Elle entraîne le retrait de l’attestation concernée et l’examen du dossier selon
+les règles d’intégrité du Référentiel (section 17), qui peuvent aller jusqu’à la suspension des
+versements et l’arrêt du parcours. La faute est examinée de manière contradictoire : la personne
+concernée est entendue avant toute décision.
+
+
+Partie IV — La procédure d’évaluation
+
+8. Les acteurs
+ Acteur                                                        Rôle dans l’évaluation
+ Étudiant-chercheur et Triade d’Innovation                     Produisent les preuves, tiennent le registre,
+                                                               réalisent l’auto-évaluation
+ Encadreur scientifique                                        Vise les rapports d’essai internes ; vérifie l’auto-
+                                                               évaluation avant sa soumission
+ Laboratoire ou centre de recherche                            Atteste les essais réalisés dans ses installations
+ Entreprise ou institution qui a validé le sujet               Fournit les conditions d’essai réel ; signe les
+                                                               procès-verbaux d’essai sur site et de recette ;
+                                                               donne son avis
+ Responsable du suivi du Mémoire-projet                        Vérifie la complétude du dossier ; organise
+ d’entreprise                                                  l’évaluation ; relie l’évaluation aux versements
+ Comité technique de maturité                                  Vérifie les preuves ; visite le projet ; rend un
+                                                               avis motivé sur le niveau
+ Incubateur                                                    Décide du niveau retenu et délivre l’attestation
+ Jury Spécial                                                  Prend en compte le niveau attesté dans sa grille
+                                                               (critère de maturité)
+
+
+ Point à valider
+ Composition proposée du Comité technique de maturité : un expert technique du domaine,
+ extérieur à l’université du candidat et à l’entreprise concernée (rapporteur) ; un représentant de
+ l’Incubateur (président) ; un expert du guichet sectoriel concerné ; pour les niveaux 7 et au-delà, un
+ expert de la production ou de la qualité. L’encadreur peut être entendu, sans prendre part à la
+ décision. Les membres déclarent tout conflit d’intérêts. Pour les projets dans lesquels GCL Group
+ SAS détient ou envisage une participation, l’évaluation est confiée à une équipe distincte. Les
+ experts extérieurs sont rémunérés par l’Incubateur.
+
+
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 12
+9. Le calendrier
+9.1 Dans le Mémoire-projet d’entreprise
+ Moment                        Jalon du Référentiel             Objet de l’évaluation            Forme
+ Admission                     J0                               Niveau de départ,                Vérification
+                                                                confirmé à partir du             documentaire
+                                                                TDR et de l’état des
+                                                                travaux existants
+ Fin du cadrage (mois          J1                               Confirmation du                  Vérification
+ 3)                                                             niveau de départ ; plan          documentaire
+                                                                de progression
+                                                                jusqu’au niveau visé
+ Rapport intermédiaire         J2                               Niveau intermédiaire ;           Vérification
+ (mois 8)                                                       en général, preuve de            documentaire ; visite
+                                                                concept (TRL 3) ou               si le niveau 4 ou plus
+                                                                au-delà                          est revendiqué
+ Fin de la première            J3                               Niveau atteint par               Évaluation complète
+ année (mois 12)                                                rapport au niveau                avec visite et
+                                                                visé ; fiche de maturité         démonstration
+                                                                présentée au Jury
+                                                                Spécial de passage
+ Structuration de              J6                               Mise à jour du niveau,           Vérification
+ l’entreprise                                                   notamment après les              documentaire ; visite
+                                                                essais chez l’entreprise         si un niveau supérieur
+                                                                                                 est revendiqué
+ Jury de sortie                J7                               Niveau présenté au               Attestation en cours de
+                                                                Jury Spécial de sortie           validité
+                                                                (critère « Maturité et
+                                                                faisabilité industrielle
+                                                                ou commerciale »)
+
+9.2 La progression attendue
+Le niveau visé à la fin de la première année est fixé dans le TDR du sujet, avec le niveau de départ. À
+défaut, la grille retient les repères suivants :
+
+                               Niveau de départ
+ Niveau du sujet               habituel                         Niveau visé à J3                 Niveau visé à J7
+ Léger (20 000 USD)            TRL 2 à 3                        TRL 5 à 6                        TRL 6 à 7
+ Moyen (30 000 USD)            TRL 2 à 3                        TRL 4 à 5                        TRL 6
+ Lourd (50 000 USD)            TRL 1 à 3                        TRL 4                            TRL 5 à 6, avec relais
+                                                                                                 par une MPME
+                                                                                                 porteuse, une co-
+                                                                                                 incubation ou le
+                                                                                                 guichet Co-Research
+                                                                                                 & Tech Transfer
+
+
+ Point à valider
+ Ces repères sont une proposition de la rédaction. Ils traduisent une progression minimale de deux
+
+                    Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 13
+ Point à valider
+ niveaux pendant la première année. Ils doivent être confirmés par l’Incubateur, puis repris à
+ l’identique dans le Manuel du mémoire-projet (GCL-MPE-2026-02), dans les TDR et sur la
+ plateforme.
+
+9.3 Dans la validation en conditions réelles
+Pour les solutions qui passent par les sites de validation du Programme ou par des lots pilotes chez un
+donneur d’ordres, une évaluation est organisée à chaque revendication des niveaux 7, 8 et 9.
+L’attestation du TRL 9 marque la fin de la validation technique ; c’est seulement à ce stade que la
+solution peut être proposée au Bootcamp industriel NMVF.
+
+9.4 Dans le Guichet Brevets Clé en Main et le transfert de technologie
+Le Guichet Brevets Clé en Main met en relation des détenteurs de brevets étrangers dont la
+technologie est éprouvée (TRL 9) avec des MPME congolaises qui la produiront localement. Deux
+évaluations distinctes s’appliquent.
+À l’entrée : la vérification du TRL 9 revendiqué. Le détenteur du brevet fournit, avec sa fiche
+d’enregistrement FE-GCL-BREVET-2026, les preuves de l’exploitation commerciale de sa
+technologie dans son pays ou ailleurs : références de clients, volumes vendus, durée d’exploitation,
+certificats et autorisations obtenus. Le Comité technique vérifie ces preuves selon les critères du TRL
+9.
+Pendant le transfert : la maturité locale. Une technologie mûre ailleurs n’est pas encore mûre au
+Congo. Elle doit fonctionner avec les matières premières, l’énergie, le climat, les compétences et les
+fournisseurs disponibles en RDC. Le niveau de maturité du procédé transféré dans son
+environnement congolais est donc évalué à part, sur la même grille, aux mois 0, 6, 12, 24 et 36 du
+transfert. C’est ce niveau qui alimente la variable T de la Note technique du modèle économique (T =
+TRL / 9).
+
+ Outil du Programme
+ La distinction entre le niveau d’origine de la technologie et son niveau local est propre au
+ Programme. Elle évite de confondre une technologie éprouvée à l’étranger avec une production
+ réellement maîtrisée au Congo, qui est l’objectif du contenu local.
+
+
+10. Le déroulement d’une évaluation
+  1.    La demande. La Triade, l’entreprise porteuse ou le détenteur de brevet soumet sa demande
+        sur la plateforme, en indiquant le niveau revendiqué et la configuration concernée.
+  2.    L’auto-évaluation. Le demandeur remplit la fiche d’auto-évaluation (annexe A) : pour
+        chaque critère du niveau revendiqué et des niveaux inférieurs, il indique les preuves du
+        registre qui l’appuient. Dans le Mémoire-projet, l’encadreur la vise avant soumission.
+  3.    Le contrôle de complétude. Le responsable du suivi vérifie, sous cinq jours ouvrables, que
+        chaque critère est appuyé par au moins une preuve. Un dossier incomplet est renvoyé avec la
+        liste des manques.
+  4.    La vérification des preuves. Le rapporteur du Comité technique examine les preuves,
+        demande au besoin des précisions et des données complémentaires.
+  5.    La visite et la démonstration. À partir du TRL 4 revendiqué, et toujours à J3, le Comité
+        assiste à une démonstration de la solution, au laboratoire ou sur site. À partir du TRL 7, la
+        visite a lieu dans l’environnement réel, en présence de l’utilisateur. La démonstration peut
+        être faite à distance par vidéo en direct lorsque le déplacement est impossible ; le Comité le
+        mentionne dans son avis.
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 14
+  6.      L’avis du Comité. Le Comité établit un procès-verbal (annexe D) avec le niveau confirmé, la
+          note de robustesse du dossier (section 11) et ses recommandations.
+  7.      La décision et l’attestation. L’Incubateur arrête le niveau retenu et, si les conditions sont
+          réunies, délivre l’Attestation GCL de niveau de maturité (section 13).
+  8.      L’inscription au registre. La décision, le procès-verbal et l’attestation sont versés au registre
+          du projet.
+ Point à valider
+ Délais proposés par la rédaction : cinq jours ouvrables pour le contrôle de complétude ; vingt jours
+ ouvrables entre la demande complète et la décision ; quinze jours ouvrables pour un recours.
+
+
+11. La notation de la robustesse du dossier
+Le niveau TRL dit jusqu’où la solution est allée. La note de robustesse dit avec quelle solidité ce
+niveau est établi. Deux projets au même niveau peuvent présenter des dossiers très différents : l’un
+appuyé sur des essais indépendants et répétés, l’autre sur un seul essai interne. La note de robustesse
+est calculée sur 100 points et utilise le barème commun du Programme.
+
+ Critère                                  Ce qui est évalué                           Points
+ Complétude                               Chaque critère du niveau                    30
+                                          revendiqué et des niveaux
+                                          inférieurs est appuyé par des
+                                          preuves du registre
+ Valeur probante et                       Part des preuves de valeur forte            25
+ indépendance                             ; intervention de tiers
+                                          indépendants
+ Répétabilité et reproductibilité         Nombre d’essais ; constance                 20
+                                          des résultats ; essais réalisés
+                                          par d’autres que l’équipe
+ Représentativité de                      Fidélité de l’environnement                 15
+ l’environnement                          d’essai aux conditions réelles
+                                          congolaises ; usage d’intrants
+                                          locaux
+ Traçabilité                              Dépôt au fil de l’eau ; données             10
+                                          brutes ; configuration identifiée
+                                          ; résultats négatifs enregistrés
+ Total                                                                                100
+
+
+ Classe                                   Note                                        Conséquence
+ A — Exemplaire                           85 et plus                                  Niveau confirmé ; attestation
+                                                                                      délivrée
+ B — Conformité                           60 à 84                                     Niveau confirmé ; attestation
+ conditionnelle                                                                       délivrée, avec des
+                                                                                      recommandations
+ C — Risque élevé                         35 à 59                                     Niveau non attesté ; le niveau
+                                                                                      inférieur peut être attesté s’il
+                                                                                      est solidement établi ; dossier
+                                                                                      complété sous 30 jours ou
+                                                                                      nouvelle évaluation
+
+                    Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 15
+ Classe                                  Note                                        Conséquence
+ D — Non conforme                        Moins de 35                                 Niveau non attesté ; analyse du
+                                                                                     dossier et plan de travail révisé
+
+
+ Outil du Programme
+ La note de robustesse est un outil du Programme. Elle suit le barème commun à quatre classes
+ (paliers 35, 60 et 85) utilisé dans toutes les grilles GCL. Comme pour les autres attestations du
+ Programme, l’Attestation GCL de niveau de maturité n’est délivrée qu’aux dossiers classés A ou B.
+
+
+12. Les décisions possibles et le lien avec les autres outils
+12.1 Les quatre décisions
+ Décision                                                      Situation
+ Niveau confirmé                                               Tous les critères du niveau revendiqué sont
+                                                               remplis ; dossier classé A ou B
+ Niveau inférieur retenu                                       Les critères du niveau revendiqué ne sont pas
+                                                               tous remplis ; le niveau inférieur est solidement
+                                                               établi
+ Ajournement                                                   Les preuves sont insuffisantes pour conclure ; le
+                                                               demandeur dispose de 30 jours pour compléter
+                                                               son dossier
+ Non-attestation                                               Le dossier est classé D, ou des doutes sérieux
+                                                               existent sur l’intégrité des preuves
+
+12.2 Le lien avec le Jury Spécial
+Le niveau attesté alimente directement le critère « Maturité atteinte et fiabilité du prototype ou du
+démonstrateur » de la grille du jury de passage (J3), noté sur 20 points, et le critère « Maturité et
+faisabilité industrielle ou commerciale » du jury de sortie (J7), également sur 20 points. Pour que les
+jurys notent de la même manière, la grille propose la correspondance suivante :
+
+ Situation au regard du niveau visé dans le
+ TDR                                                           Points sur 20
+ Niveau visé atteint ou dépassé, dossier classé A              17 à 20
+ Niveau visé atteint, dossier classé B                         12 à 16
+ Un niveau en dessous du niveau visé                           6 à 11
+ Deux niveaux ou plus en dessous du niveau visé                0à5
+
+Le jury reste libre de sa note à l’intérieur de chaque fourchette. Il ne peut pas attribuer une note
+correspondant à un niveau non attesté.
+
+12.3 Le lien avec les versements
+Les versements de la bourse restent déclenchés par la validation des livrables des jalons, comme le
+prévoit le Référentiel. La grille n’ajoute pas de condition nouvelle : elle précise comment sont vérifiés
+les livrables qui portent sur la maturité (preuve de concept à J2, prototype ou démonstrateur et fiche
+de maturité à J3).
+
+ Point à valider
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 16
+ Le Programme doit décider si l’attestation du niveau visé à J3 est une condition du versement de la
+ tranche 4 (en plus de l’avis favorable du Jury Spécial de passage), ou seulement un élément du
+ dossier du jury. La rédaction recommande la seconde option, pour ne pas créer deux décisions
+ concurrentes sur le même jalon.
+
+12.4 Le lien avec la Note technique
+Pour les procédés transférés, le niveau local attesté aux mois 0, 6, 12, 24 et 36 est la seule valeur
+utilisée pour la variable T (T = TRL / 9) de la Note technique du modèle économique. Une valeur non
+attestée n’est pas prise en compte.
+
+
+Partie V — L’attestation
+
+13. L’Attestation GCL de niveau de maturité
+13.1 Ce qu’elle contient
+L’attestation est délivrée par l’Incubateur via la plateforme, en format numérique, avec vérification en
+ligne. Comme tous les documents officiels du Programme, elle porte un QR code et un code-barres,
+une signature et un sceau électroniques. Elle mentionne :
+  •     le numéro d’attestation et la date de délivrance ;
+  •     le projet, le sujet et son code, l’équipe ou l’entreprise ;
+  •     la solution et la configuration évaluée ;
+  •     le niveau attesté (TRL ou NMS) et l’environnement dans lequel il a été démontré ;
+  •     la classe de robustesse du dossier (A ou B) ;
+  •     la référence du procès-verbal du Comité et des preuves principales du registre ;
+  •     la mention obligatoire décrite ci-dessous.
+
+13.2 La mention obligatoire
+Toute attestation, et toute reprise de l’attestation dans un document public, une présentation ou une
+offre commerciale, porte la mention suivante :
+      « Niveau de maturité attesté par l’Incubateur Génération Contenu Local selon sa méthode
+      GCL-TRL-2026-01, pour la configuration et l’environnement indiqués. Cette attestation
+      n’est ni une certification, ni une homologation, ni une autorisation réglementaire. »
+
+13.3 La validité
+  •     L’attestation est valable pour la configuration indiquée. Toute modification importante de
+        la solution impose une nouvelle évaluation.
+  •     Pour le jury de sortie, l’attestation présentée doit dater de moins de douze mois.
+  •     Une attestation peut être retirée en cas de preuve falsifiée, d’erreur grave découverte après
+        délivrance ou d’usage trompeur de l’attestation. Le retrait est inscrit sur la page de
+        vérification en ligne.
+ Point à valider
+ La rédaction propose de ne pas fixer de durée de validité générale, puisque l’attestation décrit un
+ état démontré à une date donnée, et de limiter à douze mois l’ancienneté acceptée pour le jury de
+ sortie et pour les dossiers présentés aux partenaires. L’Incubateur peut préférer la règle des autres
+ attestations du Programme (deux ans avec suivi annuel).
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 17
+13.4 L’usage de l’attestation
+L’attestation peut être présentée à un donneur d’ordres, à un investisseur, à un bailleur ou à un
+partenaire, avec la mention obligatoire. Elle ne doit jamais être présentée comme une certification de
+l’État, comme la preuve qu’un produit respecte une norme, ni comme une autorisation de mise sur le
+marché. Un usage trompeur entraîne le retrait de l’attestation.
+
+
+14. Les recours et la révision de la grille
+14.1 Les recours
+Le demandeur peut contester une décision dans les quinze jours ouvrables suivant sa notification, par
+une demande motivée déposée sur la plateforme. Le recours est examiné par un comité composé de
+membres qui n’ont pas participé à la première évaluation. Le demandeur peut présenter des preuves
+nouvelles ; dans ce cas, il s’agit d’une nouvelle évaluation et non d’un recours.
+
+14.2 Les conflits d’intérêts et la confidentialité
+Les membres du Comité technique, du comité de recours et du jury déclarent tout lien avec le projet,
+l’équipe, l’université, l’entreprise ou le détenteur de brevet concernés, et se retirent des évaluations où
+un conflit existe. Ils s’engagent à la confidentialité des preuves et des résultats.
+
+14.3 La révision de la grille
+La grille est revue chaque année par l’Incubateur, à partir des évaluations réalisées, des recours, des
+avis des jurys et des retours des entreprises. Toute modification est publiée avec un nouveau numéro
+de version. Les évaluations en cours restent conduites selon la version en vigueur à la date de la
+demande.
+
+
+Annexe A — Fiche d’auto-évaluation
+ Rubrique                                                       À remplir par le demandeur
+ Projet et code du sujet
+ Solution et configuration évaluée
+ Niveau de départ attesté (J0)
+ Niveau visé (TDR)
+ Niveau revendiqué
+ Environnement de démonstration                                 Laboratoire / environnement simulé /
+                                                                environnement réel (préciser le lieu)
+ Pour chaque critère du niveau revendiqué et des                Critère ; codes des preuves du registre ;
+ niveaux inférieurs                                             observations
+ Critères non remplis                                           Liste et explication
+ Essais non concluants                                          Codes des preuves correspondantes
+ Risques restants
+ Plan pour le niveau suivant
+ Visa de l’encadreur (Mémoire-projet)                           Nom, date, signature électronique
+
+
+
+
+                    Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 18
+Annexe B — Modèle de fiche de preuve
+Rubrique                                                       Exemple
+Code de la preuve                                              GCL-TRL-[code du sujet]-P014
+Intitulé                                                       Essai de résistance à la compression de 12
+                                                               briques, lot 3
+Type                                                           Rapport d’essai d’un laboratoire extérieur
+Critère et niveau visés                                        TRL 5 — fonctionnement en conditions
+                                                               représentatives
+Configuration                                                  Formulation F3, version 1.2
+Date et lieu                                                   Date de l’essai ; laboratoire et ville
+Auteur                                                         Laboratoire extérieur (nom)
+Vérificateur                                                   Rapporteur du Comité technique (nom) ; date ; «
+                                                               conforme »
+Fichiers                                                       Rapport signé (PDF) ; fichier des mesures brutes
+                                                               ; empreinte numérique
+Confidentialité                                                Triade, Incubateur et jury
+Observations                                                   Deux briques hors tolérance, analysées dans la
+                                                               preuve P015
+
+
+Annexe C — Modèle de fiche de maturité (J3)
+Rubrique                                                       Contenu
+Identification                                                 Projet ; sujet ; guichet ; équipe ; entreprise ou
+                                                               institution qui a validé le sujet
+Configuration et environnement                                 Référence de la version ; lieu et conditions des
+                                                               essais
+Niveaux                                                        Départ (J0) ; visé (TDR) ; atteint
+Détail par critère                                             Critère ; rempli ou non ; codes des preuves
+Note de robustesse                                             Note sur 100 et classe
+Maturité de fabrication (1 à 4)                                État du DTI ; intrants locaux ; capacité de
+                                                               production
+Maturité commerciale (1 à 4)                                   Client ; prix cible ; coût de revient ;
+                                                               comparaison TCO
+Maturité réglementaire (1 à 4)                                 Normes et autorisations applicables ; état
+Risques restants
+Plan pour le niveau suivant                                    Activités ; partenaires ; calendrier ; coût
+
+
+Annexe D — Modèle de procès-verbal du Comité technique de maturité
+Rubrique                                                       Contenu
+Références                                                     Numéro du procès-verbal ; projet ; date de la
+                                                               demande ; date de la visite
+Composition                                                    Membres présents ; déclarations d’absence de
+                                                               conflit d’intérêts
+
+
+                   Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 19
+ Rubrique                                                     Contenu
+ Niveau revendiqué et configuration
+ Preuves examinées                                            Liste des codes ; demandes de compléments
+ Visite et démonstration                                      Lieu ; forme (sur place ou à distance) ;
+                                                              observations
+ Vérification des critères                                    Pour chaque critère : rempli, partiellement
+                                                              rempli ou non rempli, avec motivation
+ Note de robustesse                                           Détail des cinq critères ; total ; classe
+ Avis                                                         Niveau confirmé / niveau inférieur retenu /
+                                                              ajournement / non-attestation
+ Recommandations
+ Signatures                                                   Président ; rapporteur ; membres
+
+
+Annexe E — Glossaire
+Attestation GCL de niveau de maturité. Document numérique délivré par l’Incubateur, qui atteste
+qu’un niveau de maturité a été vérifié selon la présente grille. Ce n’est ni une certification, ni une
+homologation, ni une autorisation réglementaire.
+Comité technique de maturité. Comité qui vérifie les preuves et rend un avis motivé sur le niveau de
+maturité.
+Configuration. Version précise de la solution évaluée.
+DTI. Dossier technique d’industrialisation : plans, nomenclatures chiffrées et fiches de fabrication,
+exigé des sujets industriels.
+Fiche de maturité. Synthèse de la maturité du projet, livrable du jalon J3.
+Niveau d’origine / niveau local. Pour une technologie transférée, niveau de maturité dans son pays
+d’origine et niveau de maturité dans l’environnement congolais.
+NMS. Niveau de maturité des solutions non technologiques, sur une échelle de 1 à 9.
+Note de robustesse. Note sur 100 qui mesure la solidité des preuves d’un niveau de maturité.
+Registre des preuves. Ensemble des fiches de preuve d’un projet, tenu sur la plateforme.
+TRL. Technology Readiness Level, niveau de maturité technologique, sur une échelle de 1 à 9.
+
+
+Annexe F — Bibliographie et références
+Textes juridiques
+République Démocratique du Congo, Loi n° 26/031 du 6 août 2026 relative aux principes
+fondamentaux de la recherche scientifique, technologique et de l’innovation, Journal officiel de la
+République Démocratique du Congo.
+République Démocratique du Congo, Loi n° 26/018 du 30 juin 2026 relative au contenu local,
+Journal officiel de la République Démocratique du Congo, numéro spécial du 8 juillet 2026.
+
+
+
+                  Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 20
+République Démocratique du Congo, Loi n° 26/017 du 30 juin 2026 modifiant la loi relative à la sous-
+traitance dans le secteur privé, Journal officiel de la République Démocratique du Congo, numéro
+spécial du 8 juillet 2026.
+
+Documents du Programme
+Incubateur Génération Contenu Local, Référentiel du parcours Mémoire-projet d’entreprise, GCL-
+REF-MPE-2026-01, Kinshasa, 2026.
+Incubateur Génération Contenu Local, Manuel du mémoire-projet d’entreprise, GCL-MPE-2026-02,
+Kinshasa, 2026.
+Programme Génération Contenu Local, Note technique du modèle économique du Programme,
+Kinshasa, 2026.
+
+L’échelle TRL et l’évaluation de la maturité
+John C. Mankins, Technology Readiness Levels. A White Paper, Washington, NASA, Office of Space
+Access and Technology, 6 avril 1995.
+John C. Mankins, « Technology readiness assessments: A retrospective », Acta Astronautica, vol. 65,
+n° 9-10, 2009, p. 1216-1223.
+Organisation internationale de normalisation, ISO 16290:2013. Systèmes spatiaux — Définition des
+niveaux de maturité de la technologie (NMT) et de leurs critères d’évaluation, Genève, ISO, 2013.
+Commission européenne, Horizon 2020 Work Programme 2014-2015. General Annexes, annexe G, «
+Technology readiness levels (TRL) », Bruxelles, 2014.
+EARTO, The TRL Scale as a Research & Innovation Policy Tool. EARTO Recommendations,
+Bruxelles, 30 avril 2014.
+United States Government Accountability Office, Technology Readiness Assessment Guide. Best
+Practices for Evaluating the Readiness of Technology for Use in Acquisition Programs and Projects,
+GAO-20-48G, Washington, janvier 2020.
+United States Department of Energy, Technology Readiness Assessment Guide, DOE G 413.3-4A,
+Washington, 2011.
+United States Department of Defense, Manufacturing Readiness Level (MRL) Deskbook, OSD
+Manufacturing Technology Program, Washington, 2020.
+Mihály Héder, « From NASA to EU: the evolution of the TRL scale in Public Sector Innovation »,
+The Innovation Journal, vol. 22, n° 2, 2017.
+Alison Olechowski, Steven D. Eppinger et Nitin Joglekar, « Technology readiness levels at 40: a
+study of state-of-the-art use, challenges, and opportunities », Proceedings of PICMET ’15, Portland,
+2015.
+Brian Sauser, Dinesh Verma, Jose Ramirez-Marquez et Ryan Gove, « From TRL to SRL: The
+concept of systems readiness levels », Conference on Systems Engineering Research, Los Angeles,
+2006.
+
+Recherche, innovation et mesure
+OCDE, Manuel de Frascati 2015. Lignes directrices pour le recueil et la communication des données
+sur la recherche et le développement expérimental, Paris, Éditions OCDE, 2016.
+
+
+
+                 Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 21
+OCDE et Eurostat, Manuel d’Oslo 2018. Lignes directrices pour le recueil, la communication et
+l’utilisation des données sur l’innovation, 4e édition, Paris, Éditions OCDE, 2019.
+
+
+
+
+                 Grille d’évaluation et d’attestation du niveau de maturité — GCL-TRL-2026-01 — page 22
+

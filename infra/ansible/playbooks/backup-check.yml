@@ -1,0 +1,49 @@
+---
+# =============================================================================
+# Etat des sauvegardes a la demande (et avant toute operation risquee) :
+#
+#   ansible-playbook -i inventories/<env>/hosts.yml playbooks/backup-check.yml [-e verify=true]
+#
+# Affiche l'inventaire pgBackRest, verifie l'archivage (check) et, avec
+# verify=true, controle les sommes de chaque fichier du depot (long).
+# =============================================================================
+- name: Etat des sauvegardes PostgreSQL
+  hosts: db_nodes
+  gather_facts: false
+  tasks:
+    - name: Role du noeud
+      ansible.builtin.command: psql -tAXc "select pg_is_in_recovery()"
+      become: true
+      become_user: postgres
+      register: bc_state
+      changed_when: false
+      failed_when: false
+
+    - name: Inventaire du depot
+      ansible.builtin.command: pgbackrest --stanza=gcl info
+      become: true
+      become_user: postgres
+      register: bc_info
+      changed_when: false
+      run_once: true
+
+    - name: Afficher l'inventaire
+      ansible.builtin.debug:
+        msg: "{{ bc_info.stdout_lines }}"
+      run_once: true
+
+    - name: Verifier l'archivage continu (primaire)
+      ansible.builtin.command: pgbackrest --stanza=gcl check
+      become: true
+      become_user: postgres
+      changed_when: false
+      when: bc_state.stdout | default('') | trim == 'f'
+
+    - name: Verification complete du depot (optionnelle, longue)
+      ansible.builtin.command: pgbackrest --stanza=gcl verify
+      become: true
+      become_user: postgres
+      changed_when: false
+      when:
+        - verify | default(false) | bool
+        - bc_state.stdout | default('') | trim == 'f'

@@ -1,0 +1,674 @@
+                                                                             GCL-SITE-2026-11-DOC · Projet v1.0 · 1
+
+
+
+
+   INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+   Note au développeur — Module « Documents » de
+   la plateforme
+   Référence GCL-SITE-2026-11-DOC · Projet version 1.0 · Novembre 2026
+
+   Espaces et droits d’accès · Fiche de chaque document · Cycle de vie et versions · Adresses et QR
+   codes de vérification · Filigranes · Accusés de lecture · Sécurité et journaux · Chargement initial ·
+   Tests de recette
+
+
+
+
+Fiche de contrôle du document
+Élément                       Information
+
+Référence                     GCL-SITE-2026-11-DOC
+
+Destinataire                  Développeur de la plateforme generationcontenulocal.cd
+
+Émetteur                      Coordination Générale, avec le Secrétariat Général, F4 et le pôle
+                              communication
+
+Base                          Politique d’archivage et de références (niveaux de confidentialité,
+                              références, versions, durées) ; politique de protection des données (accès,
+                              journaux, double authentification) ; registre documentaire au 15 novembre
+                              2026 ; décisions sur les classeurs (QR code, 90 jours, dix ans, 10 Mo) ;
+                              décision du 12 novembre 2026 sur les montants
+
+Échéance                      Espace des administrateurs opérationnel au 1er décembre 2026 ; module
+                              complet avant la fin de janvier 2027
+                                                                      GCL-SITE-2026-11-DOC · Projet v1.0 · 2
+
+
+
+
+  CE QUE NOUS DEMANDONS EN UNE PAGE
+  1. Un module « Documents » qui range chaque document dans un ou plusieurs espaces selon
+  son niveau de confidentialité, et n’en montre que ce que le profil connecté a le droit de voir.
+  2. Une fiche par document, identifiée par sa référence (GCL-…), avec toutes ses versions.
+  3. Un cycle de vie (brouillon, projet, adopté, remplacé, abrogé), piloté par le Secrétaire Général.
+  4. Une adresse stable par référence, qui affiche toujours la version en vigueur, et un QR code
+  de vérification sur chaque PDF.
+  5. Des filigranes (« PROJET » ; nom du lecteur pour les documents réservés), des accusés de
+  lecture pour certains documents, et un journal de toutes les actions.
+  6. Le chargement initial de 28 documents et une recette avant le 1er décembre 2026 pour
+  l’espace des administrateurs.
+
+
+
+CHAPITRE 1
+
+Le contexte
+L’Incubateur a rédigé en novembre 2026 un ensemble de documents internes : manuels,
+procédures, politiques, chartes, plan de travail et budget. Le Conseil d’Administration les
+adoptera en deux séances (décembre 2026, janvier 2027), puis ils seront diffusés à des publics
+différents : le grand public, les bénéficiaires, les partenaires, le personnel, les administrateurs. La
+plateforme, qui ouvre le 20 novembre 2026, doit devenir le lieu unique où ces documents sont
+consultés, dans leur version en vigueur, par les seules personnes autorisées.
+  • Les documents sont produits en Word (source) et en PDF (diffusion) ; la plateforme
+    diffuse le PDF.
+  • Leur nombre augmentera : formulaires, notes méthodologiques, rapports, conventions,
+    procès-verbaux.
+  • Le module sert aussi de preuve : on doit pouvoir dire, à une date donnée, quelle
+    version était en vigueur et qui l’a consultée.
+                                                                    GCL-SITE-2026-11-DOC · Projet v1.0 · 3
+
+
+
+
+CHAPITRE 2
+
+Les espaces
+ Espace                  Contenu                                          Accès
+
+ Site public — «         Documents de niveau public et résumés            Sans connexion
+ Ressources »            publics
+
+ Espace bénéficiaires    Documents utiles à chaque profil (MPME,          Usagers connectés, selon
+                         étudiant, citoyen, communauté) :                 leur profil
+                         procédures, règlements, guides
+
+ Espace partenaires      PTBA, manuels, rapports, documents de            Partenaires connectés,
+                         gouvernance                                      selon leur convention
+
+ Intranet                Documents internes, formulaires,                 Personnel, volontaires,
+                         bibliothèque de la charte graphique              Pionniers, antennes, selon
+                                                                          leur profil
+
+ Espace réservé          Documents confidentiels et strictement           Personnes nommément
+                         confidentiels                                    désignées, par document
+
+ Espace des              Projets soumis au Conseil, dossiers de           Administrateurs et
+ administrateurs         séance, procès-verbaux                           Secrétariat Général
+
+ Back-office             Création des fiches, dépôt des versions,         Secrétariat Général ; F4
+ documentaire            statuts, droits, registre                        pour les droits ; pôle
+                                                                          communication pour les
+                                                                          pages publiques
+
+Un même document peut figurer dans plusieurs espaces (par exemple le code d’éthique : site
+public et intranet). Le fichier est stocké une seule fois ; les espaces sont des vues.
+                                                                         GCL-SITE-2026-11-DOC · Projet v1.0 · 4
+
+
+
+
+CHAPITRE 3
+
+Les niveaux de confidentialité et les profils
+3.1. Les niveaux
+ Niveau                    Règle technique
+
+ Public                    Visible sans connexion ; téléchargeable ; indexable par les moteurs de
+                           recherche
+
+ Interne                   Connexion obligatoire ; profils autorisés seulement ; téléchargement
+                           autorisé avec journal
+
+ Confidentiel              Profils et personnes autorisés ; double authentification ; téléchargement
+                           avec filigrane nominatif
+
+ Strictement               Personnes nommément désignées ; double authentification ; consultation
+ confidentiel              en ligne seulement, sans téléchargement ni impression, filigrane nominatif à
+                           l’écran ; chaque ouverture journalisée
+
+3.2. La matrice des profils
+ Profil                         Public     Interne         Confidenti        Strict.          Back-office
+                                                           el                conf.
+
+ Visiteur                       Oui        —               —                 —                —
+
+ Usager (MPME, étudiant,        Oui        Selon profil    —                 —                —
+ citoyen, communauté)
+
+ Partenaire                     Oui        Selon           Selon             —                —
+                                           convention      convention
+
+ Pionnier, volontaire,          Oui        Selon profil    —                 —                —
+ stagiaire
+
+ Agent                          Oui        Oui             Si autorisé       Si désigné       —
+
+ Direction (CG, VC, SG, TG)     Oui        Oui             Oui               Si désigné       —
+
+ Administrateur                 Oui        Oui             Oui               Si désigné       —
+
+ Secrétariat Général            Oui        Oui             Oui               Oui              Tout
+ (gestionnaire)
+
+ Pôle communication             Oui        Oui             —                 —                Pages
+                                                                                              publiques
+                                                                        GCL-SITE-2026-11-DOC · Projet v1.0 · 5
+
+
+
+
+ Profil                           Public    Interne         Confidenti       Strict.         Back-office
+                                                            el               conf.
+
+ F4 (administrateur               Oui       Paramétrag      Paramétrag       Aucun           Droits
+ technique)                                 e               e                accès au
+                                                                             contenu
+
+ Audit interne, Référent          Oui       Oui             Oui              Sur             Journaux
+ données                                    (lecture)       (lecture)        décision
+
+Les droits se règlent par profil, puis peuvent être complétés ou restreints document par
+document (liste nominative). F4 ne doit pas pouvoir lire les documents strictement confidentiels,
+même s’il administre les droits.
+
+
+
+CHAPITRE 4
+
+L’arborescence
+Le classement reprend le plan de classement de la politique d’archivage. Dans chaque espace,
+l’usager voit les rubriques qui contiennent au moins un document accessible.
+
+ Rubrique                          Exemples
+
+ 01 Gouvernance                    Statuts, règlement intérieur, organigramme, code d’éthique, chartes,
+                                   règlement des jurys
+
+ 02 Finances et comptabilité       PTBA, manuel de procédures, politique des dons, Foi et Prospérité,
+                                   fonds de mise à niveau
+
+ 03 Ressources humaines            Manuel RH, livret d’accueil, formulaires RH
+
+ 04 Achats                         Manuel des achats, dossiers d’appel d’offres publiés
+
+ 05 Programme                      Attestation et Label, Baromètre, Mémoire-projet, référentiels et
+                                   modèles
+
+ 06 Partenariats                   Conventions (espace partenaires ou réservé)
+
+ 07 Communication                  Charte graphique, bibliothèque de fichiers, plan de crise (réservé)
+
+ 08 Juridique                      Politique des données, avis
+
+ 09 Systèmes d’information         Notes techniques, dont la présente note
+
+ 10 Suivi-évaluation et risques    Manuel de suivi-évaluation, sauvegardes, registre des risques
+                                   (réservé), rapports
+                                                                    GCL-SITE-2026-11-DOC · Projet v1.0 · 6
+
+
+
+
+Sur le site public, la page « Ressources » présente les documents par thème plutôt que par
+numéro : « Nos règles et engagements », « Obtenir l’Attestation et le Label », « Le Baromètre
+citoyen », « Le Mémoire-projet », « Le fonds de mise à niveau », « Fournisseurs et appels
+d’offres », « Notes méthodologiques », « Rapports ».
+
+
+
+CHAPITRE 5
+
+La fiche document
+Chaque document est une fiche ; chaque fiche a une ou plusieurs versions ; chaque version a
+un ou plusieurs fichiers.
+
+ Champ                      Type              Règle
+
+ reference                  Texte, unique     Format de la politique d’archivage (chapitre 4) ; jamais
+                                              réutilisée ; non modifiable après création
+
+ titre                      Texte             Titre officiel
+
+ famille                    Liste             Document de référence, procédure, charte, référentiel,
+                                              plan annuel, contenu du site, appel, note, formulaire,
+                                              procès-verbal, délibération, convention
+
+ rubrique                   Liste             01 à 10
+
+ niveau                     Liste             Public, interne, confidentiel, strictement confidentiel
+
+ espaces                    Liste multiple    Site public, bénéficiaires, partenaires, intranet,
+                                              réservé, administrateurs
+
+ profils / personnes        Listes            Complément ou restriction des droits par défaut
+ autorisés
+
+ proprietaire               Fonction          Fonction responsable (ex. « Trésorier Général »), pas
+                                              une personne
+
+ instance_adoption          Liste             Assemblée générale, Conseil d’Administration,
+                                              Coordination Générale
+
+ resume_public              Texte court       Affiché sur le site pour les documents publics
+
+ mots_cles                  Liste             Pour la recherche
+
+ prochaine_revision         Date              Alerte au propriétaire et au Secrétariat Général 30
+                                              jours avant
+                                                                              GCL-SITE-2026-11-DOC · Projet v1.0 · 7
+
+
+
+
+ Champ                            Type                   Règle
+
+ lecture_obligatoire              Oui/non + profils      Déclenche l’accusé de lecture (chapitre 10)
+
+5.1. Les champs de chaque version
+ Champ                              Règle
+
+ version                            Format X.Y (ou « Projet » pour un document sans numéro) ; croissante
+
+ statut                             Brouillon, projet, adopté, remplacé, abrogé (chapitre 6)
+
+ date_adoption ;                    Date ; référence GCL/CA/DEL/AAAA/NN ou procès-verbal
+ deliberation
+
+ date_entree_vigueur                Peut différer de la date d’adoption
+
+ remplace                           Version précédente (lien)
+
+ fichier_pdf                        Obligatoire ; PDF (PDF/A conseillé) ; 10 Mo au plus par défaut, 40 Mo
+                                    pour les documents illustrés sur décision du Secrétariat Général
+
+ fichier_source                     Word ; accessible au seul propriétaire et au Secrétariat Général
+
+ empreinte                          SHA-256 du PDF diffusé, calculée au dépôt ; sert au QR code
+
+ pages ; taille                     Calculés au dépôt
+
+ notes_de_version                   Résumé des changements
+
+5.2. Les formats de référence à valider
+ GCL-[CODE]-[AAAA]-[NN]              ex. GCL-ETH-2026-01, GCL-DSP-2026-01
+ GCL-PROC-[OBJET]-[AAAA]-[NN]            ex. GCL-PROC-BAR-2026-01
+ GCL-CH-[OBJET]-[AAAA]-[NN]            ex. GCL-CH-PMIN-2026-01
+ GCL-[CODE]-[ANNÉE VISÉE]-[NN]            ex. GCL-PTBA-2027-01
+ GCL-SITE-[AAAA]-[MM]-[OBJET]            ex. GCL-SITE-2026-11-BAR
+ GCL-AC-[OBJET]-[AAAA] ; GCL-AO-[AAAA]-[NN]
+ GCL/[INSTANCE]/PV/[AAAA]/[NN] ; GCL/CA/DEL/[AAAA]/[NN] ; GCL/[ÉMETTEUR]/[AAAA]/[NNN]
+ Expression de contrôle indicative : ^GCL[-/][A-Z0-9]+([-/][A-Z0-9]+)*$
+                                                                                       GCL-SITE-2026-11-DOC · Projet v1.0 · 8
+
+
+
+
+CHAPITRE 6
+
+Le cycle de vie
+ Statut            Qui le donne                      Visibilité                              Effets
+
+ Brouillon         Propriétaire ou                   Propriétaire et Secrétariat             Aucun
+                   Secrétariat Général               Général
+
+ Projet            Secrétariat Général               Espace des administrateurs              Filigrane « PROJET » sur
+                                                     (et relecteurs désignés)                chaque page
+
+ Adopté            Secrétariat Général, en           Espaces prévus par la fiche             Retrait du filigrane ; version
+                   saisissant la date et la                                                  précédente passée à «
+                   délibération                                                              remplacé » ; notifications ;
+                                                                                             accusés de lecture
+                                                                                             relancés si prévu
+
+ Remplacé          Automatique                       Secrétariat Général, audit,             Plus affiché dans les
+                                                     Référent ; lien « une version           espaces ; conservé
+                                                     plus récente existe »
+
+ Abrogé            Secrétariat Général,              Idem                                    Retiré des espaces ; la
+                   avec la délibération                                                      référence reste réservée
+  • Un seul document « adopté » par référence à un instant donné.
+  • Un fichier publié n’est jamais écrasé : toute correction, même d’une coquille, est une
+    nouvelle version (X.Y+1).
+  • La suppression physique n’est possible qu’après l’échéance de conservation de la
+    politique d’archivage (dix ans en règle générale), par une procédure de destruction
+    journalisée.
+
+
+CHAPITRE 7
+
+Les adresses et le QR code de vérification
+7.1. Les adresses
+ /documents/{reference}                   → fiche et version en vigueur
+ /documents/{reference}/v/{version}          → une version précise (droits vérifiés)
+ /documents/{reference}/pdf                → PDF de la version en vigueur
+ /verifier/{reference}/{version}/{code}     → page de vérification (publique)
+ /ressources                      → page publique des documents
+                                                                    GCL-SITE-2026-11-DOC · Projet v1.0 · 9
+
+
+
+
+Les adresses ne révèlent jamais le contenu d’un document non public : un visiteur qui ouvre la
+fiche d’un document interne voit seulement « Document réservé — connectez-vous ».
+
+7.2. Le QR code
+  • Au passage au statut « projet » ou « adopté », la plateforme ajoute au PDF un petit QR
+    code (en bas de la première page, ou dans la marge) qui pointe vers
+    /verifier/{reference}/{version}/{code}, où {code} est formé des 10 premiers caractères de
+    l’empreinte SHA-256.
+  • La page de vérification répond, sans connexion et sans montrer le contenu : «
+    Document authentique — version en vigueur » ; « Document authentique — remplacé
+    par la version X.Y du … » ; ou « Document non reconnu — ne vous y fiez pas et
+    signalez-le à ethique@generationcontenulocal.cd ».
+  • Le même mécanisme sert ensuite aux documents officiels délivrés aux
+    bénéficiaires (Attestation GCL, Label, conventions de bourse, reçus) et aux classeurs
+    téléchargeables (QR code et code-barres, tolérance de 90 jours pour une ancienne
+    version).
+
+
+CHAPITRE 8
+
+Les filigranes
+ Cas                          Filigrane                                    Où
+
+ Statut « projet »            « PROJET — non adopté » en diagonale,        Chaque page du PDF
+                              gris clair                                   diffusé
+
+ Document confidentiel        « Nom Prénom — date et heure —               Bas de chaque page
+ téléchargé                   confidentiel »
+
+ Document strictement         « Nom Prénom — date et heure » répété en     À l’écran seulement ; pas
+ confidentiel                 diagonale                                    de téléchargement
+
+Les filigranes sont ajoutés à la volée sur une copie : le fichier déposé reste intact et son
+empreinte inchangée.
+                                                                   GCL-SITE-2026-11-DOC · Projet v1.0 · 10
+
+
+
+
+CHAPITRE 9
+
+La recherche et les notifications
+  • Recherche plein texte dans les titres, résumés, mots-clés et, pour les profils autorisés,
+    dans le texte des PDF ; les résultats ne montrent que les documents accessibles.
+  • Filtres : rubrique, famille, statut, date d’adoption.
+  • Notification (plateforme et courriel) aux profils concernés lors de l’adoption d’une
+    nouvelle version, avec les notes de version.
+  • Alerte au propriétaire et au Secrétariat Général 30 jours avant la date de révision.
+
+
+CHAPITRE 10
+
+Les accusés de lecture
+Certains documents doivent être lus et acceptés par des profils donnés. La plateforme affiche un
+bouton « J’ai lu et j’accepte » et enregistre la personne, la date, l’heure et la version.
+
+ Document                              Profils                                Échéance
+
+ Livret d’accueil                      Tout nouvel arrivant                   Première semaine
+
+ Code d’éthique                        Tous                                   À l’arrivée ; à chaque
+                                                                              nouvelle version
+
+ Engagement de confidentialité et      Tous les comptes du personnel,         Avant l’ouverture des
+ d’usage des outils (PDS-01)           des volontaires et des prestataires    accès
+
+ Charte d’engagement du Corps des      Pionniers                              Intégration du 30 janvier
+ Pionniers                                                                    2027
+
+ Charte de protection des mineurs      Personnes au contact de mineurs        Avant toute activité
+
+ Manuel de procédures                  Signataires, Finances, animateurs      À l’arrivée ; à chaque
+                                                                              nouvelle version
+
+ Charte des antennes                   Équipes des antennes                   À l’arrivée
+
+Un tableau de bord montre au Secrétariat Général qui n’a pas encore accusé lecture ; une
+relance automatique part après sept jours. Pour PDS-01, l’absence d’accusé bloque l’ouverture
+des accès.
+                                                                  GCL-SITE-2026-11-DOC · Projet v1.0 · 11
+
+
+
+
+CHAPITRE 11
+
+La sécurité et les journaux
+  • Les règles de la politique de protection des données s’appliquent : comptes nominatifs,
+    double authentification pour le personnel et obligatoire pour les niveaux confidentiel et
+    strictement confidentiel, HTTPS partout, stockage chiffré.
+  • Journal de chaque action : création, dépôt, changement de statut, modification des
+    droits, consultation et téléchargement des documents non publics, accusés de lecture.
+    Conservation un an, protégé contre la modification ; accessible à F4, au Référent
+    protection des données et à l’audit interne.
+  • Alerte en cas de téléchargements massifs ou de consultation d’un document
+    strictement confidentiel hors des heures de travail.
+  • Les fichiers ne sont jamais servis par une adresse publique directe (pas de lien
+    permanent vers le stockage) ; chaque accès passe par le contrôle des droits et des
+    liens à durée limitée.
+  • Sauvegardes selon la règle 3-2-1 de la politique de protection des données ;
+    restauration testée.
+  • Les documents publics ne doivent contenir aucune donnée personnelle : le Référent
+    protection des données valide chaque document avant son passage au niveau public.
+
+
+CHAPITRE 12
+
+Le chargement initial
+Les documents sont remis au développeur par le Secrétariat Général en Word et en PDF, avec
+ce tableau. Avant l’adoption, ils sont chargés au statut « projet » dans l’espace des
+administrateurs ; les espaces de destination ne s’ouvrent qu’au passage au statut « adopté ».
+
+ Référence            Document                 Versi    Niveau              Espaces après
+                                               on                           adoption
+
+ GCL-STA-2026-01      Statuts modifiés         Projet   Interne             Administrateurs ; puis
+                                                                            partenaires et intranet
+
+ GCL-ROI-2026-02      Règlement intérieur      2.1      Interne             Administrateurs ; puis
+                      révisé                                                partenaires et intranet
+
+ GCL-ORG-2026-01      Organigramme et fiches   3        Interne             Administrateurs ; puis
+                      de poste                                              partenaires et intranet
+                                                                GCL-SITE-2026-11-DOC · Projet v1.0 · 12
+
+
+
+
+Référence          Document                   Versi   Niveau              Espaces après
+                                              on                          adoption
+
+GCL-ETH-2026-01    Code d’éthique             1.0     Public              Administrateurs ; puis
+                                                                          site public et intranet
+
+GCL-CH-PIO-2026-   Charte du Corps des        1.0     Public              Administrateurs ; puis
+01                 Pionniers                                              site public et intranet
+
+GCL-CH-PMIN-       Charte de protection des   1.0     Public              Administrateurs ; puis
+2026-01            mineurs                                                site public et intranet
+
+GCL-RJC-2026-01    Règlement des jurys et     2.0     Public              Administrateurs ; puis
+                   des comités                                            site public et intranet
+
+GCL-ANT-2026-01    Charte des antennes        2.0     Interne             Administrateurs ; puis
+                   provinciales                                           intranet
+
+GCL-GDR-2026-01    Guide de doctrine et de    1.0     Interne             Intranet
+                   rédaction
+
+GCL-DCA-2026-01    Dossier du Conseil         1.0     Strictement         Espace réservé :
+                   d’Administration                   confidentiel        administrateurs
+
+GCL-PTBA-2027-     PTBA 2027                  2.0     Confidentiel        Administrateurs ; puis
+01                                                                        partenaires
+
+GCL-MP-AFC-        Manuel de procédures       2.0     Interne             Administrateurs ; puis
+2026-01                                                                   partenaires et intranet
+
+GCL-DSP-2026-01    Politique d’acceptation    2.0     Interne             Administrateurs ; puis
+                   des dons                           (résumé             partenaires, intranet ;
+                                                      public)             résumé sur le site
+
+GCL-PROC-FP-       Procédure Foi et           2.0     Interne             Administrateurs ; puis
+2026-01            Prospérité                                             intranet et communautés
+
+GCL-PROC-FMN-      Règlement du fonds de      2.0     Public              Administrateurs ; puis
+2026-01            mise à niveau                                          site public et intranet
+
+GCL-MRH-2026-01    Manuel des ressources      2.0     Interne             Administrateurs ; puis
+                   humaines                                               intranet
+
+GCL-LAP-2026-01    Livret d’accueil           1.0     Interne             Intranet (accusé de
+                                                                          lecture)
+                                                                    GCL-SITE-2026-11-DOC · Projet v1.0 · 13
+
+
+
+
+ Référence            Document                    Versi   Niveau              Espaces après
+                                                  on                          adoption
+
+ GCL-MAA-2026-01      Manuel des achats           2.0     Interne (extrait    Administrateurs ; puis
+                                                          public)             intranet ; extrait sur la
+                                                                              page « Appels d’offres »
+
+ GCL-PROC-ATL-        Procédures de               2.0     Public              Administrateurs ; puis
+ 2026-01              l’Attestation et du Label                               site public et intranet
+
+ GCL-PROC-BAR-        Procédure du Baromètre      2.0     Public              Administrateurs ; puis
+ 2026-01                                                                      site public et intranet
+
+ GCL-MSE-2026-01      Manuel de suivi-            2.0     Interne             Administrateurs ; puis
+                      évaluation                                              partenaires et intranet
+
+ GCL-RSK-2026-01      Registre des risques et     2.0     Confidentiel        Administrateurs ; puis
+                      plan de continuité                                      direction
+
+ GCL-COM-CRI-         Plan de communication       2.0     Confidentiel        Administrateurs ; puis
+ 2026-01              de crise                                                cellule de crise
+
+ GCL-SES-2026-01      Manuel des                  2.0     Interne             Administrateurs ; puis
+                      sauvegardes                                             partenaires et intranet
+
+ GCL-ARC-2026-01      Politique d’archivage       2.0     Interne             Administrateurs ; puis
+                                                                              intranet
+
+ GCL-PDS-2026-01      Politique des données et    2.0     Interne             Administrateurs ; puis
+                      de sécurité                         (politique de       intranet ; politique de
+                                                          confidentialité     confidentialité sur le site
+                                                          publique)
+
+ GCL-CG-2026-01       Charte graphique et         2.0     Interne             Administrateurs ; puis
+                      fichiers                                                intranet et bibliothèque
+                                                                              du pôle communication
+
+ GCL-REF-MPE-         Référentiel du Mémoire-     —       Public              Site public et intranet
+ 2026-01              projet
+
+Les documents externes (lettres, notes, dossier de presse, kit Foi et Prospérité) et les versions
+remplacées sont chargés ensuite par le Secrétariat Général, au statut « remplacé » pour les
+anciennes versions, à partir du registre documentaire.
+
+Les formulaires des procédures (FIN, RH, ACH, FP, FMN, ATL, BAR, RSK, CRI, ARC, SES,
+PDS, DSP, ANT, RJC) sont destinés à devenir des circuits de validation de la plateforme ; ils
+font l’objet d’une note séparée. En attendant, leurs modèles sont disponibles dans l’intranet.
+                                                                       GCL-SITE-2026-11-DOC · Projet v1.0 · 14
+
+
+
+
+CHAPITRE 13
+
+Le calendrier
+ Date                           Livrable
+
+ 20 novembre 2026               Ouverture de la plateforme (déjà prévue)
+
+ 25 novembre 2026               Retour du développeur sur la note : faisabilité, choix techniques,
+                                chiffrage, questions
+
+ 1er décembre 2026              Espace des administrateurs opérationnel ; comptes des administrateurs
+                                avec double authentification ; chargement des 28 documents au statut «
+                                projet » ; filigrane « PROJET » ; journal
+
+ 5 décembre 2026                Convocation de la séance 1 : dossier du Conseil consultable en ligne
+
+ Après la séance 1              Passage au statut « adopté » des documents de la séance 1 ; intranet et
+ (décembre 2026)                espace partenaires ; QR code de vérification ; accusés de lecture
+
+ Janvier 2027                   Page « Ressources » du site ; espace bénéficiaires ; documents de la
+                                séance 2
+
+ Fin janvier 2027               Module complet ; recette finale ; formation du Secrétariat Général
+
+
+
+CHAPITRE 14
+
+La recette
+Avant chaque mise en production, le Secrétariat Général et F4 vérifient au moins les points
+suivants, avec des comptes de test pour chaque profil.
+
+ N°     Test                                             Résultat attendu
+
+ 1      Un visiteur ouvre /documents/GCL-PTBA-           « Document réservé — connectez-vous » ;
+        2027-01                                          aucun titre de chapitre, aucun montant
+
+ 2      Un usager MPME cherche « budget »                Aucun résultat confidentiel
+
+ 3      Un administrateur ouvre le dossier du            Lecture à l’écran avec son nom en filigrane ; pas
+        Conseil                                          de bouton de téléchargement
+
+ 4      F4 tente d’ouvrir le dossier du Conseil          Refus ; tentative journalisée
+                                                                      GCL-SITE-2026-11-DOC · Projet v1.0 · 15
+
+
+
+
+ N°    Test                                            Résultat attendu
+
+ 5     Dépôt d’une version 2.1 du manuel des           La 2.0 passe à « remplacé » ; /documents/GCL-
+       achats et adoption                              MAA-2026-01 affiche la 2.1 ; notification
+                                                       envoyée
+
+ 6     Scan du QR code d’un PDF de la version 2.0      « Document authentique — remplacé par la
+       remplacée                                       version 2.1 du … »
+
+ 7     Scan d’un QR code modifié                       « Document non reconnu » et lien vers
+                                                       ethique@generationcontenulocal.cd
+
+ 8     Téléchargement d’un document confidentiel       Filigrane nominatif ; ligne au journal
+
+ 9     Document en statut « projet »                   Filigrane « PROJET » sur chaque page ;
+                                                       invisible hors de l’espace des administrateurs
+
+ 10    Nouvel agent sans PDS-01 accepté                Accès bloqués jusqu’à l’accusé de lecture
+
+ 11    Tentative de réutiliser une référence abrogée   Refus
+
+ 12    Consultation sur téléphone en connexion         Fiche lisible ; PDF accessible ; temps d’affichage
+       lente                                           acceptable
+
+
+
+CHAPITRE 15
+
+Les questions au développeur
+  • La plateforme actuelle permet-elle ces fonctions, ou faut-il un module dédié ? Avec
+    quels outils pour les filigranes et le QR code (bibliothèque PDF côté serveur) ?
+  • Où sont hébergés les fichiers et leurs sauvegardes (pays, prestataire) ? Ces
+    informations sont nécessaires au registre des traitements et aux transferts hors de la
+    RDC.
+  • Quel chiffrage et quel calendrier pour les trois étapes (1er décembre, après la séance
+    1, fin janvier) ?
+  • Quelles mesures garantissent que l’administrateur technique ne lit pas les documents
+    strictement confidentiels ?
+  • Comment la recherche plein texte respecte-t-elle les droits d’accès ?
+Contacts : Secrétariat Général (contenus et registre) ; F4 (technique et droits) ; pôle
+communication (pages publiques) ; Référent protection des données (données personnelles). —
+Pour la Coordination Générale.
+

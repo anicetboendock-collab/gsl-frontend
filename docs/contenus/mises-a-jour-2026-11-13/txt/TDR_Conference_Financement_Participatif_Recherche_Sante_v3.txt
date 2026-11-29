@@ -1,0 +1,243 @@
+                         TERMES DE RÉFÉRENCE (TDR)
+      Conférence Nationale du Financement Participatif de la Recherche en Santé
+   Sortir de la dépendance : financer notre souveraineté sanitaire par la recherche et le contenu local
+                              Édition inaugurale · Lubumbashi, février 2028
+
+
+
+
+1. Contexte et justification
+L'Afrique représente 15 à 18 % de la population mondiale et supporte environ 25 % de la charge
+mondiale de morbidité — mais ne produit que 1 à 2 % des résultats mondiaux de la recherche
+scientifique et ne concentre qu'environ 1 % de la capacité de recherche au niveau mondial. Ce
+déséquilibre n'est pas qu'une question de moyens : il traduit une dépendance structurelle aux
+agendas et aux cycles de financement fixés hors du continent, y compris pour des maladies qui
+touchent l'Afrique en premier lieu.
+Le risque concret de cette dépendance a été illustré en 2021, lorsque des chercheurs du Kenya,
+du Nigeria et de Tanzanie ont dénoncé publiquement l'exclusion totale des institutions
+africaines d'une subvention de 30 millions USD accordée par l'Initiative Présidentielle
+américaine contre le Paludisme (PMI) à une organisation non africaine, pour un projet portant
+pourtant sur l'utilisation des données de lutte contre le paludisme en Afrique. Ce précédent
+illustre exactement ce que la Campagne IS-Santé GCL cherche à éviter : que la recherche sur les
+maladies qui déciment nos populations continue d'être pilotée, financée et priorisée depuis
+l'extérieur.
+Le cas le plus frappant, et le signal d'alarme le plus direct pour la RDC, reste cependant celui
+d'Ebola. Le virus a été identifié pour la première fois en 1976 à Yambuku, dans le nord de
+l'actuel territoire congolais — la maladie porte le nom d'une rivière congolaise. Il aura pourtant
+fallu attendre 2019, soit 43 ans plus tard, pour qu'un premier vaccin (Ervebo, du laboratoire
+américain Merck) obtienne une autorisation de mise sur le marché — conçu, produit et
+homologué entièrement à l'étranger. Lors de la deuxième plus grave épidémie d'Ebola de
+l'histoire, déclarée en RDC en août 2018 dans les Kivu et l'Ituri (plus de 2 100 morts), Médecins
+Sans Frontières a publiquement accusé l'OMS de rationner l'accès à ce vaccin dans le pays
+même où la maladie avait été découverte près d'un demi-siècle plus tôt. À ce jour, il n'existe
+toujours aucun traitement curatif homologué contre Ebola, et les deux seuls vaccins disponibles
+au monde restent la propriété de laboratoires étrangers (Merck aux États-Unis, Janssen/J&J aux
+Pays-Bas/Belgique). Ce précédent illustre, mieux qu'aucun autre, qu'identifier une maladie sur
+son sol ne suffit pas : sans capacité de financement et de production locale de la recherche, un
+pays reste dépendant des priorités, des calendriers et des stocks disponibles décidés ailleurs — y
+compris pour une maladie qui porte son nom.
+Le contexte de 2026 rend cette question plus urgente encore. Selon le Fonds Monétaire
+International, l'aide extérieure à l'Afrique subsaharienne connaît des
+réductions significatives, les bailleurs bilatéraux révisant à la baisse leurs cycles de
+programmation pluriannuels tandis que les institutions multilatérales, habituellement
+amortisseurs de chocs pour la région, font elles-mêmes face à leurs propres coupes budgétaires.
+Un système de recherche en santé construit presque exclusivement sur ces financements devient
+donc, par construction, un système vulnérable.
+Le continent n'est pourtant pas sans dynamique positive : la production scientifique africaine a
+été multipliée par près de dix entre 2003 et 2022 (de 13 470 à 128 076 publications par an), et la
+part des publications africaines dans la production scientifique mondiale est passée de 1,2 % à
+4,5 % sur la même période. Mais cette croissance reste largement financée et orientée par des
+partenariats internationaux, avec un recul relatif des revues et priorités de recherche proprement
+nationales — un signal que produire plus de recherche ne suffit pas si son financement et son
+agenda restent définis ailleurs.
+La Campagne IS-Santé GCL, en mobilisant le financement participatif citoyen (Mobile Money,
+diaspora, RSE) pour financer la Triade d'Innovation (étudiant-chercheur / encadreur
+académique / laboratoire), démontre qu'une alternative est possible en République
+Démocratique du Congo — mais elle reste, à ce stade, une initiative isolée. La Conférence
+Nationale du Financement Participatif de la Recherche en Santé se donne pour mission de
+généraliser cette prise de conscience : sensibiliser chercheurs, institutions, opérateurs
+technologiques, mécènes et décideurs publics à des modèles de financement de la recherche qui
+ne dépendent pas de l'aide extérieure, et positionner la RDC comme un contributeur actif à ce
+débat continental plutôt qu'un simple récepteur de ses conclusions.
+La Conférence s'appuie sur l'expérience opérationnelle de la Campagne IS-Santé GCL comme
+étude de cas de référence, sans en être l'événement de lancement : c'est un rendez-vous annuel
+autonome, dont le calendrier n'est pas lié aux cycles de collecte de la campagne, afin de lui
+donner une vocation de plateforme de référence durable plutôt que d'outil de communication
+ponctuel.
+
+  RÉFÉRENCES DOCUMENTAIRES
+  SciDev.Net / Nature Africa (2023-2024) : dépendance de l'Afrique aux financements extérieurs de la
+  recherche, part de la production scientifique mondiale.
+  SGCI Africa, Financement de la recherche en Afrique — points forts de la Masterclass (2025) :
+  évolution des publications scientifiques africaines 2003-2022 ; cas de la subvention PMI-PATH de 30
+  M USD (2021).
+  OMS, Fiche d'information Maladie à virus Ebola (2025) ; École de Guerre Économique, « La guerre
+  des vaccins : le cas du virus Ebola en RDC » (2019) : chronologie et dépendance vaccinale.
+  OMS Afrique (2022-2023) et Cairn.info, « Fonds d'impact sanitaire » : corrélation entre
+  investissement R&D pharmaceutique et pouvoir d'achat des populations touchées ; sous-financement
+  chronique des maladies tropicales négligées (plus d'1 milliard de personnes touchées dans le monde).
+  Fonds Monétaire International, Regional Economic Outlook Afrique subsaharienne (avril 2026) :
+  réductions de l'aide extérieure et de ses cycles de programmation.
+  BASE LÉGALE VÉRIFIÉE
+  Loi n° 26/031 du 6 août 2026 (promulguée le 10 août 2026) portant principes fondamentaux relatifs à
+  la recherche scientifique, technologique et à l'innovation en RDC — cadre légal central de la
+  Conférence.
+  Loi n° 26/017 du 30 juin 2026 relative à la sous-traitance et Loi n° 26/018 du 30 juin 2026 relative au
+  contenu local — pertinentes pour le volet incubation de PME issues de la recherche.
+
+
+
+2. Objectifs
+2.1 Objectif global
+Sensibiliser les acteurs de la recherche en santé en RDC — et, par extension, en Afrique —
+aux modèles de financement participatif et endogène de la recherche, afin de réduire
+structurellement la dépendance aux financements extérieurs.
+
+2.2 Objectifs spécifiques
+      Faire connaître et documenter des modèles de financement participatif de la recherche
+       en santé, en RDC comme ailleurs en Afrique et dans le monde.
+      Créer un espace de rencontre annuel entre chercheurs, universités, opérateurs Mobile
+       Money/fintech, mécènes, diaspora et décideurs publics.
+      Mettre en lumière et primer des projets de recherche en santé portés par des équipes
+       congolaises, via le Pitch Day et les Prix.
+      Positionner la RDC comme pionnière régionale sur le financement participatif de la
+       recherche en santé, en accueillant des observateurs internationaux dès l'édition
+       inaugurale.
+      Relier la recherche en santé au contenu local : faire en sorte que les résultats de la
+       recherche congolaise débouchent sur des produits, des tests de diagnostic, des
+       médicaments et des services fabriqués ou fournis par des entreprises congolaises, dans
+       l'esprit de la Loi n° 26/018 du 30 juin 2026 relative au contenu local.
+      Alimenter, par les rencontres et partenariats noués, le pipeline de projets éligibles à la
+       Triade d'Innovation et à la Campagne IS-Santé GCL, sans que la Conférence ne s'y
+       substitue.
+      Valoriser le potentiel de la recherche locale congolaise et africaine comme alternative
+       concrète à une logique mondiale d'investissement pharmaceutique où le financement
+       de la R&D suit structurellement le pouvoir d'achat des populations concernées plutôt
+       que la charge de morbidité — logique qui a historiquement
+          délaissé les maladies tropicales négligées touchant plus d'un milliard de personnes
+          dans le monde. Inviter la population congolaise à s'approprier directement son destin
+          sanitaire, plutôt que de le laisser dépendre des priorités commerciales des
+          multinationales pharmaceutiques et des lobbies qui les portent.
+
+3. Portée et public cible
+Portée : édition inaugurale ancrée en République Démocratique du Congo, avec invitation
+d'observateurs et intervenants internationaux (institutions panafricaines de santé publique,
+universités et initiatives homologues d'autres pays africains), sans co-organisation formelle à
+ce stade.
+Public cible :
+      Chercheurs, doctorants et encadreurs académiques des facultés de médecine et
+       sciences (UNIKIN, UNILU, UEA Bukavu, autres).
+     Institutions publiques de santé (Ministère de la Santé, INSP, PNLP, INRB, ARSP).
+     Opérateurs Mobile Money et acteurs fintech.
+     Fondations, mécènes, diaspora congolaise et africaine.
+     Investisseurs à impact et partenaires techniques et financiers.
+     Médias, société civile et élus.
+     Observateurs et intervenants internationaux (institutions panafricaines, homologues
+       d'autres pays).
+4. Format et programme
+         La Conférence reprend le format éprouvé en 4 jours déjà utilisé pour la Conférence «
+          Foi et Prospérité » du programme GCL : Grande Plénière, Ateliers/Rencontres B2B,
+          Pitch Day, Clôture.
+ Jour          Séquence                    Contenu
+
+ Jour 1        Grande Plénière             Discours officiels, état des lieux de la dépendance au financement
+               d'ouverture                 extérieur de la recherche en santé, lancement du thème annuel,
+                                           keynote internationale (invité observateur).
+
+ Jour 2        Ateliers thématiques &      Sessions parallèles sur les modules thématiques (voir ci-dessous) ;
+               Rencontres B2B              rencontres de maillage entre chercheurs, porteurs de projets,
+                                           mécènes, opérateurs Mobile Money et investisseurs à impact.
+
+ Jour 3        Pitch Day                   Présentation de projets de recherche en santé par des équipes
+                                           universitaires et des porteurs de PME devant un jury ; sélection
+                                           pour financement participatif prioritaire ou mise en avant sur la
+                                           plateforme GCL.
+
+ Jour 4        Clôture & Remise des Prix   Cérémonie de clôture, remise des Prix (4 catégories), signature
+                                           d'engagements de partenariat, feuille de route vers l'édition
+                                           suivante.
+5. Modules thématiques
+      Modèles internationaux de financement participatif de la recherche en santé (études de
+       cas Afrique et monde).
+      Cadre légal et régulatoire congolais de la recherche et de l'innovation (Loi n° 26/031 et
+       lois connexes).
+      Mobile Money, USSD et technologies de collecte citoyenne.
+      Gouvernance, transparence et audit en livre ouvert (Open-Book Costing) des fonds de
+       recherche participatifs.
+      Mobilisation de la diaspora et mécénat scientifique.
+      Partenariats université-industrie et incubation de PME issues de la recherche (Triade
+       d'Innovation).
+      Contenu local en santé : de la recherche congolaise à la production locale de tests, de
+       médicaments et d'équipements par des entreprises congolaises (Loi n° 26/018 relative
+       au contenu local).
+      Étude de cas IS-Santé GCL : paludisme, choléra, maladies liées à l'eau,
+       l'assainissement et l'hygiène, santé mentale.
+      Étude de cas Ebola : 1976-2019, un demi-siècle de dépendance vaccinale — les leçons
+       pour la souveraineté sanitaire congolaise.
+      Investissement à impact et passage à l'échelle des innovations en santé publique.
+
+6. Prix et distinctions
+      Prix de l'Innovation en Financement Participatif de la Santé.
+      Prix du Meilleur Projet de Recherche en Santé Financé Localement.
+      Prix Diaspora Engagée.
+      Prix Jeune Chercheur.
+  OUTIL / MONTAGE PRIVÉ GCL — non un statut légal établi
+  Les Prix ci-dessus sont des distinctions propres à la Conférence GCL, sans équivalence avec une
+  reconnaissance académique ou étatique officielle — à présenter comme telles dans toute
+  communication publique.
+
+
+
+7. Gouvernance et organisation
+L'organisation de la Conférence est portée par IGCL-ASBL, en s'appuyant sur les cellules
+déjà existantes de la Campagne IS-Santé GCL (Communication & Mobilisation, Partenariats)
+pour la logistique et la mobilisation, sans mobiliser la Coordination Nationale de la campagne
+elle-même — cohérent avec le principe d'autonomie de calendrier retenu pour la Conférence .
+   À VÉRIFIER / À TRANCHER AVANT DIFFUSION
+   Comité d'organisation à constituer : il reste à désigner un responsable dédié de la Conférence, distinct
+   du Coordonnateur National de la Campagne IS-Santé GCL, ainsi qu'un comité scientifique chargé de
+   la sélection des projets du Pitch Day et du jury des Prix.
+   Date et lieu de l'édition inaugurale fixés le 12 novembre 2026 : février 2028, à Lubumbashi. Les jours
+   exacts et la salle restent à préciser, en dehors des pics opérationnels de la campagne (phases de
+   collecte intensive).
+
+
+
+8. Budget prévisionnel
+Aucun montant n'est encore arrêté à ce stade ; la structure ci-dessous sert de base de travail pour le chiffrage.
+
+ Poste budgétaire                                                                     Montant
+
+ Logistique & location de salle (4 jours)                                             à chiffrer
+
+ Communication, production & diffusion (médias, streaming)                            à chiffrer
+
+ Prise en charge intervenants & invités observateurs internationaux                   à chiffrer
+
+ Prix, trophées & dotations (4 catégories)                                            à chiffrer
+
+ Administration, sécurité & imprévus                                                  à chiffrer
+
+
+
+
+9. Résultats attendus
+        Un nombre significatif de participants mobilisés dès l'édition inaugurale (chercheurs,
+         institutions, partenaires) — cible chiffrée à définir.
+        Un pipeline documenté de projets de recherche en santé présentés au Pitch Day, dont
+         une partie alimentera la Triade d'Innovation et la Campagne IS-Santé GCL.
+        Une couverture médiatique nationale et une première visibilité internationale, via les
+         observateurs invités.
+        Un rendez-vous annuel installé, avec engagement d'une deuxième édition avant même
+         la clôture de la première.
+        Une appropriation populaire visible de la souveraineté sanitaire congolaise —
+         mobilisation citoyenne directe (dons, relais communautaires, couverture médiatique)
+         autour de projets de recherche locaux — comme contre-modèle concret à la
+         dépendance historique vis-à-vis des laboratoires pharmaceutiques et des bailleurs
+         extérieurs.
+10. Périodicité
+     La Conférence est conçue comme un événement annuel récurrent et autonome,
+      indépendant du calendrier propre de la Campagne IS-Santé GCL. Chaque édition
+      pourra faire évoluer son thème annuel tout en conservant le format en 4 jours et les
+      modules structurants ci-dessus.
+

@@ -1,0 +1,82 @@
+---
+- name: Le noeud est-il deja un replica ?
+  ansible.builtin.stat:
+    path: "{{ pg_data_dir }}/standby.signal"
+  register: pg_standby_signal
+
+# pg_force_replica_rebuild : utilise apres une restauration a un instant
+# donne, ou le replica, en avance sur l'historique restaure, ne peut plus suivre.
+- name: Construction du replica (uniquement sur un noeud vierge ou sur autorisation)
+  when: (not pg_standby_signal.stat.exists) or (pg_force_replica_rebuild | default(false) | bool)
+  block:
+    - name: Compter les bases utilisateur presentes localement
+      ansible.builtin.command: >-
+        psql -p {{ pg_port }} -tAXc
+        "select count(*) from pg_database where datname not in ('postgres','template0','template1')"
+      become: true
+      become_user: postgres
+      register: pg_local_dbs
+      changed_when: false
+      failed_when: false
+
+    - name: Garde-fou - ne jamais ecraser un cluster contenant des donnees
+      ansible.builtin.assert:
+        that:
+          - (not pg_gcl_initialized | bool) or (pg_allow_replica_reinit | bool)
+          - (pg_local_dbs.rc != 0) or (pg_local_dbs.stdout | trim | int == 0) or (pg_allow_replica_reinit | bool)
+        fail_msg: >-
+          {{ inventory_hostname }} contient un cluster initialise ou des bases
+          ({{ pg_local_dbs.stdout | default('?') | trim }}) et n'est pas replica. C'est
+          typiquement l'ancien primaire apres une bascule : utiliser
+          playbooks/rejoin-postgres.yml (pg_rewind). Pour forcer une reconstruction
+          complete : -e pg_allow_replica_reinit=true (donnees DEPLACEES, pas supprimees).
+
+    - name: Arreter le cluster local
+      ansible.builtin.systemd_service:
+        name: "{{ pg_service }}"
+        state: stopped
+
+    - name: Mettre de cote l'ancien repertoire de donnees (jamais de suppression)
+      ansible.builtin.command: >-
+        mv {{ pg_data_dir }} {{ pg_data_dir }}.pre-replica-{{ ansible_facts['date_time']['iso8601_basic_short'] }}
+      args:
+        removes: "{{ pg_data_dir }}"
+      changed_when: true
+
+    - name: Copie initiale depuis le primaire {{ pg_current_primary }}
+      ansible.builtin.command: >-
+        /usr/lib/postgresql/{{ pg_version }}/bin/pg_basebackup
+        -h {{ hostvars[pg_current_primary].wg_ip }} -p {{ pg_port }}
+        -U {{ pg_replication_user }} -D {{ pg_data_dir }}
+        -X stream -S slot_{{ inventory_hostname | regex_replace('[^a-z0-9]', '_') }}
+        -R --checkpoint=fast
+      args:
+        creates: "{{ pg_data_dir }}/PG_VERSION"
+      become: true
+      become_user: postgres
+      changed_when: true
+
+- name: PostgreSQL (replica) actif au demarrage
+  ansible.builtin.systemd_service:
+    name: "{{ pg_service }}"
+    enabled: true
+    state: started
+
+- name: Attendre la replication en flux
+  ansible.builtin.command: psql -p {{ pg_port }} -tAXc "select status from pg_stat_wal_receiver"
+  become: true
+  become_user: postgres
+  register: pg_receiver
+  until: pg_receiver.stdout | trim == 'streaming'
+  retries: 30
+  delay: 10
+  changed_when: false
+
+- name: Marquer le cluster comme initialise par GCL
+  ansible.builtin.copy:
+    dest: "/var/lib/postgresql/.gcl-{{ pg_version }}-{{ pg_cluster }}-initialized"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+    content: "initialise comme replica le {{ ansible_facts['date_time']['iso8601'] }}\n"
+    force: false

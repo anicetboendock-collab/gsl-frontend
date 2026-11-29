@@ -1,0 +1,11 @@
+---
+# Exporteurs Prometheus (paquets Debian) et agent de journaux Grafana Alloy.
+# Tous n'ecoutent que sur l'IP WireGuard ; seul le noeud de supervision peut
+# les interroger (pare-feu).
+#
+# Promtail n'est pas utilise : Grafana l'a declare en fin de vie (LTS jusqu'en
+# fevrier 2026, fin de vie le 2 mars 2026) au profit d'Alloy, qui le remplace
+# pour l'envoi des journaux a Loki.
+exporters_alloy_image: grafana/alloy:v1.20.1
+exporters_loki_url: "http://{{ hostvars[groups['monitoring'] | first].wg_ip }}:3100/loki/api/v1/push"
+exporters_systemd_units: "(postgresql@.*|gcl-.*|nginx|pgbouncer|haproxy|clamav-daemon|docker|wg-quick@.*)\\.service"

@@ -1,0 +1,710 @@
+                                                                                           GCL-RIT-2026-01 · 1
+
+
+
+
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+
+    Réserve des ingénieurs du transfert
+    technologique
+    Constituer à l’avance les compétences congolaises capables d’acquérir, de
+    maîtriser et de diffuser les technologies transférées — note de cadrage
+
+    Référence GCL-RIT-2026-01 · Novembre 2026
+
+
+
+
+                        Candidater à la Réserve
+                        Scannez ce code pour ouvrir la page de la Réserve sur la plateforme et déposer votre
+                        candidature en ligne. Inscriptions ouvertes à partir du 30 novembre 2026.
+                        generationcontenulocal.cd/reserve-ingenieurs
+
+
+
+
+CHAPITRE 1
+
+Contexte et justification
+  EN UNE PHRASE
+  La République Démocratique du Congo signe aujourd’hui des accords qui promettent un transfert
+  de technologies. L’histoire industrielle est sans ambiguïté : une technologie ne se transfère
+  pas à un pays, elle se transfère à des ingénieurs. Si ces ingénieurs ne sont pas identifiés,
+  vérifiés et prêts à partir le jour où l’accord s’applique, les clauses de transfert restent lettre morte.
+  La Réserve existe pour que ce jour-là, le Congo soit prêt.
+
+
+1.1. Une fenêtre historique s’ouvre pour le Congo
+Depuis le 30 juin 2026, la loi n° 26/018 sur le contenu local et la loi n° 26/017 sur la sous-
+traitance obligent les entreprises qui opèrent au Congo à acheter, embaucher et sous-traiter
+congolais d’abord. Ces lois créent la demande. Il reste à créer l’offre : des entreprises et des
+compétences congolaises capables de fabriquer ce que l’on importait.
+
+Au même moment, l’État multiplie les partenariats qui comportent des engagements de transfert :
+                                                                                  GCL-RIT-2026-01 · 2
+
+
+
+
+  • L’Accord de partenariat stratégique RDC–États-Unis, signé le 4 décembre 2025 à
+    Washington, porte sur les minerais critiques, les infrastructures, l’énergie et le
+    développement économique. Il prévoit notamment la formation d’ingénieurs, de cadres
+    et de gestionnaires congolais, ainsi qu’un transfert de technologies et de compétences
+    [1][2]. Une Task Force de suivi a été instituée en septembre 2026, et les deux parties
+    ont fait le point à Paris le 5 novembre 2026 [3][4].
+  • L’accord-cadre sur la transformation locale des diamants, approuvé par le Conseil
+    des ministres du 29 mai 2026, crée la société commune ADEX RDC S.A. et prévoit le
+    transfert de technologies et le renforcement des capacités locales [5].
+  • L’initiative régionale sur les batteries : la CEA et Afreximbank ont signé en avril 2023
+    un accord-cadre pour une zone économique spéciale transfrontalière RDC–Zambie
+    dédiée aux précurseurs de batteries [6]. Le Centre africain d’excellence pour la
+    recherche et l’innovation sur les batteries, lancé à Lubumbashi en avril 2022, a pour
+    mission de former les techniciens de la future usine [7].
+Le Ministre des Mines l’a résumé ainsi : « Nous devons investir massivement dans l’éducation,
+former des ingénieurs, créer des centres d’excellence, développer la recherche et entrer
+pleinement dans l’économie du savoir et de la propriété intellectuelle » [8].
+
+1.2. Ce que la recherche enseigne : sans capacité d’absorption, pas de transfert
+Les travaux de référence sur le transfert de technologie convergent sur un point : ce qui décide
+du succès n’est pas la technologie elle-même, mais la capacité du receveur à l’apprendre.
+  • La capacité d’absorption. Cohen et Levinthal ont montré qu’une organisation ne peut
+    reconnaître, assimiler et exploiter un savoir extérieur qu’à proportion des
+    connaissances qu’elle possède déjà [9]. Une entreprise sans ingénieurs formés ne peut
+    pas absorber une technologie, même offerte.
+  • Les capacités technologiques. Sanjaya Lall a établi que l’industrialisation repose sur
+    des capacités d’investissement, de production et de liaison, construites par
+    l’apprentissage et non simplement achetées avec les machines [10].
+  • De l’imitation à l’innovation. Linsu Kim a décrit comment la Corée a d’abord « acquis,
+    assimilé puis amélioré » des technologies étrangères, grâce à des équipes d’ingénieurs
+    constituées à l’avance et soumises à des objectifs exigeants [11].
+  • Transférer des documents ne suffit pas. L’analyse du cas ferroviaire chinois
+    distingue l’acquisition de savoirs (brevets, plans techniques) de la formation des
+    équipes qui doivent les exploiter. La seconde est la plus difficile, et la plus décisive [12].
+                                                                                         GCL-RIT-2026-01 · 3
+
+
+
+
+1.3. Les pays qui ont réussi ont tous préparé leurs ingénieurs
+ Pays et secteur        Ce qui a été fait                                       Leçon pour le Congo
+
+ Corée du Sud —         Une étude fondée sur des entretiens avec les            Le transfert va vite quand
+ acier (POSCO, à        ingénieurs japonais du projet conclut que la            des ingénieurs qualifiés
+ partir de 1968)        compétence des ingénieurs coréens issus des             attendent la technologie.
+                        universités a été nécessaire pour un transfert
+                        rapide et réussi [13]. POSCO est devenu l’un des
+                        premiers aciéristes mondiaux [14].
+
+ Chine — trains à       La Chine a exigé le transfert de technologie en         Le pays d’accueil négocie
+ grande vitesse         contrepartie de l’accès à son marché, selon la          la formation de ses
+ (2004–2010)            logique « introduire, digérer, absorber, ré-innover     ingénieurs dans l’accord
+                        » [12]. Siemens a notamment formé 1 000                 lui-même.
+                        ingénieurs de son partenaire CNR [15].
+
+ Maroc — automobile     L’État a confié à Renault la gestion de l’Institut de   On forme pour une
+ (depuis 2011)          formation aux métiers de l’industrie automobile de      entreprise et un poste
+                        Tanger Med, adossé à l’usine [16]. L’institut a         précis, pas dans
+                        formé et inséré plus de 6 500 jeunes dans l’usine       l’abstrait.
+                        dès ses trois premières années [17].
+
+1.4. Le déficit de compétences : un risque réel pour le Congo
+  • L’Afrique subsaharienne aurait besoin d’environ 2,5 millions d’ingénieurs
+    supplémentaires pour relever ses défis de développement [18][19].
+  • L’Afrique comptait en 2020 environ 336 chercheurs par million d’habitants, contre 2
+    888 pour l’Europe et l’Asie centrale [19].
+  • Selon la CNUCED, les scores de compétences des pays les moins avancés, dont la
+    RDC, sont en moyenne inférieurs à la moitié de ceux des autres pays en
+    développement [20].
+  • Dès 2021, la filière congolaise des batteries a été décrite comme confrontée à une
+    pénurie de compétences, au point que la Faculté polytechnique de Lubumbashi
+    appelait à rendre ces spécialités plus attractives pour les jeunes [21].
+Le risque est concret : quand une usine ou un projet arrive et que les compétences locales ne
+sont pas prêtes, les postes techniques sont confiés à des expatriés. La technologie reste alors
+une « boîte noire » que les Congolais font fonctionner sans la maîtriser, et la valeur ajoutée
+repart avec ceux qui la maîtrisent.
+                                                                                     GCL-RIT-2026-01 · 4
+
+
+
+
+1.5. Le cadre international encourage ce transfert
+  • Accord de l’OMC sur les ADPIC, article 66.2 : les pays développés membres doivent
+    offrir des incitations à leurs entreprises pour promouvoir le transfert de technologie vers
+    les pays les moins avancés, dont la RDC.
+  • Objectifs de développement durable : l’ODD 9 (industrie, innovation et infrastructure)
+    et les cibles 17.6 à 17.8 sur le transfert de technologies et le renforcement des
+    capacités, appuyées par la Banque de technologies des Nations unies pour les pays les
+    moins avancés.
+  • Agenda 2063 de l’Union africaine et sa stratégie pour la science, la technologie et
+    l’innovation, qui font du capital humain scientifique et technique un pilier de la
+    transformation du continent.
+  • Zone de libre-échange continentale africaine (ZLECAf) : un marché continental qui
+    récompense les pays capables de produire, donc de maîtriser les technologies.
+Ces engagements offrent au Congo des arguments et des leviers. Encore faut-il pouvoir
+présenter, le moment venu, des ingénieurs prêts à être formés.
+
+1.6. Pourquoi agir maintenant
+  • Les accords sont déjà signés et leurs calendriers courent. L’Accord de partenariat
+    stratégique avec les États-Unis fixe par exemple un délai maximal de douze mois pour
+    aligner certaines dispositions du cadre juridique congolais [3]. Les premiers projets
+    n’attendront pas que le pays forme ses équipes.
+  • Constituer une équipe technique prend des mois : recenser, vérifier les diplômes,
+    évaluer les langues, obtenir les passeports. Ce travail doit être fait avant l’opportunité,
+    pas après.
+  • Le Congo a les talents, dans ses universités, ses instituts supérieurs, ses entreprises
+    et sa diaspora. Ils sont dispersés, inconnus des détenteurs de technologies et rarement
+    rattachés à un projet industriel.
+  • Les détenteurs de technologies choisissent les pays qui sont prêts. Pouvoir leur
+    dire « nos ingénieurs sont identifiés, vérifiés et disponibles » est un avantage décisif
+    dans la négociation.
+
+1.7. La réponse : la Réserve des ingénieurs du transfert technologique
+ Ce que montrent les faits                        Ce que fait la Réserve
+
+ Le transfert échoue sans capacité d’absorption   Elle recense et qualifie à l’avance les ingénieurs et
+ [9][10]                                          techniciens capables d’apprendre la technologie
+                                                                                                      GCL-RIT-2026-01 · 5
+
+
+
+
+ Ce que montrent les faits                                     Ce que fait la Réserve
+
+ Les pays qui ont réussi ont préparé leurs                     Elle tient prêts des profils vérifiés, classés par
+ ingénieurs avant l’arrivée de la technologie                  secteur et par fonction, mobilisables en quelques
+ [11][13]                                                      semaines
+
+ La formation doit être rattachée à une                        Règle d’or : on forme pour une entreprise, pas
+ entreprise et à un poste [16][17]                             pour un individu
+
+ La formation des équipes doit être négociée                   Elle donne au Programme et à l’État une liste
+ dans l’accord [12][15]                                        concrète d’ingénieurs à inscrire dans les
+                                                               conventions de transfert
+
+ Un ingénieur formé doit en former d’autres                    Chaque Référent forme au moins cinq techniciens
+ pour que le savoir se diffuse                                 congolais à son retour
+
+1.8. Références
+[1] « Accord RDC-Rwanda : Kinshasa mise sur un triptyque sécuritaire, économique et stratégique », AllAfrica, 4
+décembre 2025.
+
+[2] « Accord minier RDC–USA : Washington à l’assaut des minerais stratégiques de la RDC », Actualite.cd, 21 mai
+2026.
+
+[3] « RDC/USA : Kinshasa institue une Task Force pour faire entrer le pacte minier dans sa phase d’exécution »,
+capmad.com, septembre 2026.
+
+[4] « Partenariat RDC–États-Unis : 9 mois après, Kinshasa et Washington font le point à Paris », Afrik.com, novembre
+2026.
+
+[5] « Mines : un accord-cadre pour la transformation locale des diamants signé à Kinshasa », Agence congolaise de
+presse ; APA News, 2026.
+
+[6] « La CEA et Afreximbank signent un accord-cadre pour établir des zones économiques spéciales pour la production
+de batteries et de véhicules électriques en RDC et en Zambie », CEA, 7 avril 2023.
+
+[7] « RDC : création d’un centre de recherche sur les batteries électriques, avant une usine », Le360 Afrique, 22 avril
+2022 ; CEA, « Centre of Excellence for Advanced Battery Research in DRC officially launched », 22 avril 2022.
+
+[8] « RDC–USA : “Nous n’avons rien vendu et nous ne vendrons rien pour rien” », Actualite.cd, 12 février 2026.
+
+[9] W. M. Cohen et D. A. Levinthal, « Absorptive Capacity: A New Perspective on Learning and Innovation »,
+Administrative Science Quarterly, vol. 35, n° 1, 1990, p. 128–152.
+
+[10] S. Lall, « Technological Capabilities and Industrialization », World Development, vol. 20, n° 2, 1992, p. 165–186.
+
+[11] L. Kim, Imitation to Innovation: The Dynamics of Korea’s Technological Learning, Harvard Business School Press,
+1997.
+
+[12] C. E. Barrett, « Chinese High Speed Rail Leapfrog Development », China Brief, vol. 14, n° 13, The Jamestown
+Foundation, 2014.
+                                                                                                     GCL-RIT-2026-01 · 6
+
+
+
+
+[13] Étude sur le transfert de technologie de la sidérurgie japonaise vers l’aciérie de Pohang (POSCO) et le rôle des
+ingénieurs coréens diplômés des universités, Journal of International Development Studies (Japon), vol. 25, n° 1-2,
+2016, p. 193–207.
+
+[14] M. Breen, « Men of steel: the founding history of POSCO », The Korea Times, 6 février 2011.
+
+[15] Gateway House (Indian Council on Global Relations), analyse du transfert de technologie ferroviaire à grande
+vitesse en Chine.
+
+[16] Agence française de développement, « Accompagner la formation professionnelle dans le secteur automobile »
+(Maroc, réseau IFMIA).
+
+[17] « Métiers de l’automobile au Maroc : création d’un Bac professionnel », Wandaloo, 20 juin 2014.
+
+[18] Banque mondiale, « Empowering Africa’s future: Prioritizing STEM skills for youth and economic prosperity », blog
+Éducation ; UNESCO, Engineering: Issues, Challenges and Opportunities for Development, 2010.
+
+[19] Nations unies, Bureau du Conseiller spécial pour l’Afrique (OSAA), fiche d’information sur les STEM, décembre
+2025.
+
+[20] CNUCED, Technology and Innovation Report 2025 — Inclusive Artificial Intelligence for Development, 2025 (indice
+de préparation aux technologies de pointe).
+
+[21] « The DRC Faces a Skills Shortage in its Quest to Manufacture Electric Vehicle Batteries in the Congo », AllAfrica,
+6 décembre 2021.
+                                                                                      GCL-RIT-2026-01 · 7
+
+
+
+
+CHAPITRE 2
+
+Pourquoi une Réserve d’ingénieurs
+  L’ESSENTIEL
+  Pour acquérir une technologie, il faut des ingénieurs capables de l’apprendre. La Réserve
+  recense, vérifie et prépare dès maintenant des ingénieurs et techniciens congolais, pour qu’ils
+  puissent partir se former chez un détenteur de technologie dès qu’une opportunité se présente.
+  Règle d’or : on forme pour une entreprise, pas pour un individu. Chaque formation est
+  rattachée à une MPME ou à une société commune qui emploiera l’ingénieur pour mettre la
+  technologie en œuvre.
+
+ Élément                    Information
+
+ Référence                  GCL-RIT-2026-01
+
+ Dispositif                 Réserve des ingénieurs du transfert technologique (« la Réserve »),
+                            rattachée au Guichet Brevets Clé en Main
+
+ Formulaire                 Fiche d’enregistrement FE-GCL-INGENIEUR-2026 (annexe A)
+
+ Textes liés                Pack Bienvenue (GCL-GBC-2026-01) ; Le transfert de technologie expliqué
+                            (GCL-GBC-2026-04) ; Politique de protection des données (GCL-PDS-
+                            2026-01) ; Référentiel du Mémoire-projet d’entreprise
+
+ Ouverture des              30 novembre 2026, jour du lancement du Programme
+ inscriptions
+
+La plupart des transferts de technologie qui échouent n’échouent pas à cause du détenteur, mais
+parce que le pays d’accueil n’a pas les compétences pour absorber le savoir. Sans ingénieurs
+capables d’apprendre, une technologie importée reste une boîte noire.
+  • Une capacité d’absorption préparée : quand une technologie arrive, les ingénieurs
+    sont déjà identifiés, vérifiés et prêts à partir.
+  • Un argument décisif pour les détenteurs : le Programme peut leur dire « nos
+    ingénieurs sont prêts à se former chez vous ». Peu de pays peuvent l’affirmer.
+  • Un gain de temps : la constitution d’une équipe technique, qui prend souvent des
+    mois, est réduite à quelques semaines.
+  • Une valorisation des compétences congolaises, y compris celles de la diaspora et
+    des diplômés du Mémoire-projet d’entreprise.
+                                                                                         GCL-RIT-2026-01 · 8
+
+
+
+
+ OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+ La Réserve est un dispositif propre au Programme. Elle ne délivre ni diplôme ni titre
+ professionnel réglementé : elle atteste seulement de la vérification du dossier et de la préparation
+ de l’ingénieur.
+
+
+
+CHAPITRE 3
+
+Qui peut rejoindre la Réserve
+Profil                      Exemples
+
+Ingénieurs                  Ingénieurs civils et de conception : mécanique, électromécanique,
+                            électricité, métallurgie, mines, chimie, génie des procédés, informatique
+                            industrielle
+
+Techniciens supérieurs      Gradués et ingénieurs techniciens en maintenance, électricité, mécanique,
+                            chimie, agronomie, bois, pharmacie
+
+Spécialistes                Pharmaciens, biologistes, entomologistes, agronomes, ingénieurs
+                            forestiers, spécialistes de la qualité et des laboratoires
+
+Diplômés du                 Lauréats du Mémoire-projet d’entreprise et résidents du NMVF
+Programme
+
+Diaspora                    Ingénieurs congolais installés à l’étranger, prêts à revenir pour un projet
+ • Les femmes ingénieures et techniciennes sont activement encouragées, en
+   cohérence avec le Bootcamp Elle Fournit.
+ • Les candidats de toutes les provinces sont admis ; la Réserve suit sa répartition
+   province par province.
+ • Chaque candidat est recommandé par une PME congolaise qui le connaît et
+   s’intéresse à ses compétences. Une PME ne peut recommander ni son dirigeant, ni ses
+   associés, ni un membre de leur famille. L’appel à candidatures (GCL-RIT-2026-02) en
+   précise les règles et le modèle de lettre.
+                                                                                          GCL-RIT-2026-01 · 9
+
+
+
+
+CHAPITRE 4
+
+Les cinq niveaux de la Réserve
+ Niveau               Condition                                       Ce que cela permet
+
+ 1. Inscrit           Fiche FE-GCL-INGENIEUR-2026                     Figurer dans la base ; recevoir les
+                      complétée, avec la lettre de                    informations du Programme
+                      recommandation d’une PME congolaise
+
+ 2. Vérifié           Diplômes contrôlés auprès des                   Être présenté aux MPME et aux
+                      établissements ; expérience confirmée par       détenteurs
+                      les employeurs
+
+ 3. Qualifié          Entretien technique réussi ; niveau             Être proposé pour une formation
+                      d’anglais déclaré ; autres langues selon le     chez un détenteur
+                      pays du détenteur
+
+ 4. Mobilisable       Passeport valide ; disponibilité déclarée ;     Partir dans les délais d’une
+                      dossier administratif à jour ; à la veille du   opportunité
+                      départ, relevé TOEFL iBT d’au moins 4,0
+                      sur 6 (niveau B2), vérifié auprès d’ETS
+
+ 5. Référent          Formation suivie et restitution réalisée        Former d’autres techniciens ;
+                                                                      encadrer les nouveaux transferts
+
+  CE QU’IL FAUT RETENIR
+  La falsification d’un diplôme ou d’une expérience entraîne l’exclusion définitive de la Réserve et,
+  le cas échéant, un signalement aux autorités compétentes.
+
+
+
+CHAPITRE 5
+
+Le classement par secteur et par fonction
+Chaque membre est classé selon les secteurs prioritaires du Guichet Brevets et selon sa
+fonction, afin de trouver en quelques jours les bons profils pour une technologie donnée.
+                                                                                       GCL-RIT-2026-01 · 10
+
+
+
+
+ Secteurs                                             Fonctions
+
+ Raffinage des minerais ; transformation du           Production ; maintenance ; procédés ; qualité et
+ bois ; batteries et stockage ; appareillage          laboratoire ; automatisme et informatique
+ électrique et hydroélectricité ; équipements         industrielle ; méthodes et industrialisation ;
+ industriels et miniers ; production                  sécurité, santé et environnement
+ pharmaceutique ; chimie et engrais ; agro-
+ industrie et eau ; pêche et aquaculture ;
+ biotechnologies et lutte contre le paludisme
+
+
+
+CHAPITRE 6
+
+La mobilisation quand une opportunité se
+présente
+Lorsqu’un détenteur de technologie s’engage avec une entreprise congolaise, la Réserve est
+mobilisée en cinq étapes.
+
+ Étape               Contenu                                                          Délai indicatif
+
+ 1. Besoin           Le détenteur et l’entreprise congolaise précisent les profils,   Semaine 1
+                     le nombre de personnes et la durée de formation
+
+ 2. Présélection     Le Programme extrait de la Réserve les profils qualifiés et      Semaine 2
+                     mobilisables du secteur et de la fonction
+
+ 3. Choix            L’entreprise congolaise et le détenteur reçoivent les            Semaines 3 et 4
+                     candidats et choisissent
+
+ 4. Engagement       Remise du relevé TOEFL iBT (4,0 sur 6 au moins) ;                Semaine 5
+                     signature de l’engagement de formation et de retour
+                     (annexe B) et de l’accord de confidentialité ; contrat de
+                     travail ou promesse d’embauche
+
+ 5. Départ           Visas, voyage, accueil chez le détenteur ; suivi pendant la      Selon les
+                     formation                                                        formalités
+
+6.1. Les trois règles essentielles
+  • Former pour une entreprise, pas pour un individu. Aucun départ sans rattachement
+    à une MPME ou à une société commune qui emploie l’ingénieur, ou s’engage à
+    l’employer, pour mettre en œuvre la technologie.
+                                                                                        GCL-RIT-2026-01 · 11
+
+
+
+
+ • Revenir et restituer. L’ingénieur s’engage à travailler au Congo sur le projet pendant
+   une durée convenue et à former à son tour d’autres techniciens. Le savoir doit se
+   multiplier.
+ • Protéger le savoir du détenteur. L’ingénieur signe l’accord de confidentialité du projet
+   et respecte la propriété intellectuelle.
+
+
+CHAPITRE 7
+
+Les engagements et les avantages
+L’ingénieur s’engage à                               L’ingénieur bénéficie de
+
+Suivre la formation avec assiduité et en rendre      Une formation chez un détenteur de technologie,
+compte                                               souvent à l’étranger
+
+Travailler au Congo sur le projet pendant la         Un poste dans une entreprise qui met en œuvre la
+durée convenue                                       technologie
+
+Former au moins cinq techniciens congolais à         Le titre de Référent de la Réserve et une
+son retour                                           attestation numérique vérifiable
+
+Contribuer au Dossier technique                      Un réseau d’ingénieurs et un accès prioritaire aux
+d’industrialisation (DTI)                            bootcamps et au NMVF
+
+Respecter la confidentialité et la conduite du       L’accompagnement du Programme, y compris la
+Programme                                            cellule d’écoute
+
+
+
+CHAPITRE 8
+
+Le financement des formations
+Source                          Principe
+
+Convention de licence           La formation est incluse dans le droit d’entrée ou facturée par le
+                                détenteur à l’entreprise congolaise
+
+Programmes de                   Le pays du détenteur finance souvent la formation dans le cadre de sa
+coopération                     coopération avec la RDC
+
+Institutions de financement     Lignes d’assistance technique associées aux prêts pour l’équipement
+
+Entreprise d’accueil            Salaire et frais pendant la formation, selon le contrat de travail
+                                                                                     GCL-RIT-2026-01 · 12
+
+
+
+
+Source                      Principe
+
+Programme                   Appui ponctuel, notamment pour les Partenaires technologiques
+                            fondateurs
+
+
+
+CHAPITRE 9
+
+La protection des données et l’intégrité
+ • Les données des membres sont traitées par l’Incubateur Génération Contenu Local
+   selon sa Politique de protection des données (GCL-PDS-2026-01), avec le
+   consentement écrit de chaque membre.
+ • Les détenteurs et les entreprises ne voient qu’un profil anonymisé (formation,
+   expérience, secteur, langues) jusqu’à ce que le membre accepte d’être présenté.
+ • Les copies de diplômes et de passeports sont accessibles aux seuls agents chargés de
+   la vérification.
+ • Chaque membre peut à tout moment consulter, corriger ou retirer ses données :
+   protection.donnees@generationcontenulocal.cd.
+
+
+CHAPITRE 10
+
+Le calendrier et les indicateurs
+Date                        Étape
+
+30 novembre 2026            Ouverture des inscriptions sur la plateforme
+
+Janvier – mars 2027         Premières vérifications de diplômes ; premières sessions d’entretiens
+                            techniques et d’évaluation des langues
+
+Avril – juin 2027           Premières mobilisations pour les Partenaires technologiques
+                            fondateurs
+
+Juin 2028                   Présentation de la Réserve aux détenteurs lors de la mission d’affaires
+                            du Local Content Share Award
+
+Indicateur                                 Étape au 31 décembre            Cible au 31 décembre
+                                           2027                            2028
+
+Membres inscrits                           30 000                          100 000
+                                                                                 GCL-RIT-2026-01 · 13
+
+
+
+
+ Date                             Étape
+
+ Membres vérifiés                             8 000                     30 000
+
+ Membres qualifiés                            2 000                     10 000
+
+ Part de femmes parmi les qualifiés           30 %                      30 %
+
+ Provinces représentées parmi les qualifiés   26                        26
+
+ Ingénieurs partis en formation               Selon les transferts      Selon les transferts
+                                              signés                    signés
+
+ Techniciens formés par les Référents à       Cinq par Référent         Cinq par Référent
+ leur retour
+
+10.1. Les moyens d’atteindre 10 000 qualifiés
+Qualifier 10 000 ingénieurs en deux ans suppose de vérifier et d’évaluer environ 20 dossiers par
+jour ouvrable. Le Programme s’organise en conséquence :
+  • Vérification des diplômes avec les établissements : conventions avec les universités
+    et instituts supérieurs pour confirmer les diplômes par lots, à partir de leurs registres.
+  • Entretiens techniques décentralisés : jurys sectoriels dans les antennes provinciales
+    et les universités partenaires, avec une grille d’évaluation commune.
+  • L’anglais contrôlé au bon moment : le relevé TOEFL iBT (4,0 sur 6 au moins) n’est
+    exigé qu’à la veille du départ en formation, pour laisser aux membres le temps de se
+    préparer ; son authenticité est vérifiée auprès d’ETS.
+  • Priorisation : les secteurs et les provinces où des transferts sont en préparation sont
+    traités en premier.
+  • Sessions de qualification groupées lors des grands événements du Programme
+    (Campus Tour, bootcamps, Cap Contenu Local).
+                                                                                 GCL-RIT-2026-01 · 14
+
+
+
+
+FORMULAIRE FE-GCL-INGENIEUR-2026
+
+Annexe A — Fiche d’enregistrement à la
+Réserve
+À remplir en ligne sur la plateforme, profil « Ingénieur — Réserve du transfert ». Les pièces
+justificatives sont téléversées au format PDF.
+
+ Rubrique                                À compléter
+
+ Nom, post-nom, prénom                   ………………………………………………………………………
+                                         ………
+
+ Sexe ; date de naissance ;              ………………………………………………………………………
+ nationalité                             ………
+
+ Province de résidence ; ville ;         ………………………………………………………………………
+ adresse                                 ………
+
+ Téléphone ; courriel                    ………………………………………………………………………
+                                         ………
+
+ Diplôme le plus élevé ; discipline ;    ………………………………………………………………………
+ établissement ; année                   ………
+
+ Autres diplômes et certifications       ………………………………………………………………………
+                                         ………
+
+ Expérience professionnelle              ………………………………………………………………………
+ (employeurs, postes, durées,            ………
+ principales réalisations)
+
+ Secteurs de compétence (jusqu’à         ………………………………………………………………………
+ trois, dans la liste de la Réserve)     ………
+
+ Fonctions (production, maintenance,     ………………………………………………………………………
+ procédés, qualité, automatisme,         ………
+ méthodes, sécurité)
+
+ Langues et niveaux (français,           ………………………………………………………………………
+ anglais, autres) ; le relevé TOEFL      ………
+ iBT est demandé seulement avant le
+ départ
+
+ Passeport : oui ou non ; date           ………………………………………………………………………
+ d’expiration                            ………
+                                                          GCL-RIT-2026-01 · 15
+
+
+
+
+Rubrique                               À compléter
+
+Disponibilité pour une formation à     ………………………………………………………………………
+l’étranger (durée maximale             ………
+acceptée)
+
+Situation : employé (entreprise),      ………………………………………………………………………
+indépendant, sans emploi, diaspora     ………
+(pays)
+
+PME qui recommande : raison            ………………………………………………………………………
+sociale, RCCM, numéro d’impôt,         ………
+dirigeant, téléphone
+
+Lauréat du Mémoire-projet              ………………………………………………………………………
+d’entreprise ou du NMVF : oui ou       ………
+non
+
+Pièces jointes : diplômes, CV,         ………………………………………………………………………
+références d’employeurs, pièce         ………
+d’identité, lettre de recommandation
+de la PME
+
+Consentement au traitement des         ………………………………………………………………………
+données et déclaration d’exactitude    ………
+(signature)
+                                                                                         GCL-RIT-2026-01 · 16
+
+
+
+
+ANNEXE B
+
+Modèle d’engagement de formation et de retour
+Entre l’Incubateur Génération Contenu Local (IGCL-ASBL), l’entreprise d’accueil [raison sociale]
+et [nom de l’ingénieur], membre de la Réserve, il est convenu ce qui suit.
+
+ Article                Contenu
+
+ 1. Objet               Formation de l’ingénieur chez [détenteur de la technologie], à [lieu], du [date] au
+                        [date], pour la technologie [intitulé], dans le cadre de la convention de transfert
+                        [référence]
+
+ 2. Rattachement        L’entreprise d’accueil emploie l’ingénieur ou s’engage à l’embaucher au plus
+                        tard à son retour, au poste de [poste], pour mettre en œuvre la technologie
+
+ 3. Prise en charge     Les frais de voyage, de séjour et de formation sont pris en charge par [partie ou
+                        partenaire], selon l’annexe financière
+
+ 4. Assiduité           L’ingénieur suit la formation avec assiduité et transmet un rapport de formation
+                        au Programme et à l’entreprise dans le mois qui suit son retour
+
+ 5. Retour et service   L’ingénieur s’engage à travailler au Congo sur le projet pendant 24 mois au
+                        moins après son retour
+
+ 6. Restitution         L’ingénieur forme au moins cinq techniciens congolais et contribue au Dossier
+                        technique d’industrialisation
+
+ 7. Confidentialité     L’ingénieur respecte l’accord de confidentialité du projet et les droits de
+                        propriété intellectuelle du détenteur
+
+ 8. Manquement          En cas de départ avant le terme de l’article 5 sans motif légitime, l’ingénieur
+                        rembourse une part des frais de formation au prorata de la durée restante,
+                        selon les conditions fixées par la loi
+
+ 9. Différends          Médiation du Programme, puis juridictions compétentes de Kinshasa
+
+Fait à Kinshasa, le [date], en trois exemplaires.
+
+Pour l’Incubateur       Pour l’entreprise d’accueil          L’ingénieur
+                                                                                     GCL-RIT-2026-01 · 17
+
+
+
+
+ANNEXE C
+
+Décisions validées
+Les points ci-dessous ont été validés par le Président du Conseil d’Administration le 19 novembre
+2026. Ils s’appliquent dès l’ouverture des inscriptions.
+
+ N°    Point                                       Décision
+
+ 1     Durée minimale de service après le retour   24 mois, modulables selon la durée et le coût de la
+       (article 5 de l’annexe B)                   formation
+
+ 2     Nombre de techniciens à former par          Cinq au moins
+       Référent (article 6)
+
+ 3     Clause de remboursement (article 8)         Maintenue ; sa rédaction définitive est vérifiée par
+                                                   un juriste au regard du Code du travail avant la
+                                                   première signature
+
+ 4     Moyens de qualification (chapitre « Le      Conventions avec les universités pour la
+       calendrier et les indicateurs »)            vérification des diplômes ; jurys sectoriels
+                                                   provinciaux ; anglais attesté par le TOEFL iBT (4,0
+                                                   sur 6, niveau B2) à la veille du départ
+
+ 5     Appui financier du Programme aux            La règle d’appui et l’enveloppe sont inscrites au
+       formations                                  budget 2027 du Programme
+
+ 6     Équipe de vérification                      Dimensionnée pour traiter environ 20 dossiers par
+                                                   jour ouvrable ; les agents sont désignés par la
+                                                   Coordination Générale
+

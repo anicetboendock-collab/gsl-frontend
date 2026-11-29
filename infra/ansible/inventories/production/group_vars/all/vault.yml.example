@@ -1,0 +1,98 @@
+---
+# =============================================================================
+# MODELE du coffre de secrets (AUCUNE valeur reelle ici).
+#
+# Ne pas remplir ce fichier a la main : generer le vrai coffre avec
+#   ../scripts/gen-secrets.py production > inventories/production/group_vars/all/vault.yml
+#   ansible-vault encrypt inventories/production/group_vars/all/vault.yml
+# puis completer les valeurs "A_COMPLETER" (identifiants fournis par OVHcloud,
+# Postmark, GitHub) avec `ansible-vault edit`.
+#
+# Un vault.yml ne doit JAMAIS etre commite en clair : la CI le verifie.
+# =============================================================================
+
+# --- Django ---------------------------------------------------------------------
+vault_django_secret_key: "GENERE_PAR_gen-secrets.py"
+vault_file_encryption_key: "BASE64_DE_32_OCTETS"          # AES-256-GCM des pieces
+vault_audit_log_signing_key: "BASE64_DE_32_OCTETS"         # chaine du journal d'audit
+vault_altcha_hmac_key: "GENERE"
+vault_ussd_msisdn_hash_key: "GENERE"
+vault_ussd_callback_secret: "A_COMMUNIQUER_A_L_AGREGATEUR_USSD"
+
+# --- Jetons RS256 (MoU tableau 14) : paire RSA 3072 bits --------------------
+vault_jwt_private_key: |
+  -----BEGIN PRIVATE KEY-----
+  GENERE_PAR_gen-secrets.py
+  -----END PRIVATE KEY-----
+vault_jwt_public_key: |
+  -----BEGIN PUBLIC KEY-----
+  GENERE_PAR_gen-secrets.py
+  -----END PUBLIC KEY-----
+
+# --- PostgreSQL -------------------------------------------------------------
+vault_postgres_app_password: "GENERE"
+vault_postgres_replication_password: "GENERE"
+vault_postgres_monitoring_password: "GENERE"
+
+# --- Redis (instances cache et courtier, Sentinel) ----------------------------
+vault_redis_password: "GENERE"
+
+# --- Stockage objet OVHcloud ------------------------------------------------
+# Utilisateur S3 des pieces (droits limites au bucket des pieces).
+vault_storage_access_key_id: "A_COMPLETER"
+vault_storage_secret_access_key: "A_COMPLETER"
+# Utilisateur S3 des sauvegardes (autre utilisateur, autre region).
+vault_backup_s3_access_key_id: "A_COMPLETER"
+vault_backup_s3_secret_access_key: "A_COMPLETER"
+# Chiffrement AES-256 du depot pgBackRest. A CONSERVER HORS LIGNE : sans elle,
+# aucune sauvegarde n'est restaurable.
+vault_pgbackrest_cipher_pass: "GENERE"
+# Autorite interne et certificats TLS du serveur pgBackRest (un par noeud).
+vault_pgbackrest_tls_ca_crt: |
+  -----BEGIN CERTIFICATE-----
+  GENERE
+  -----END CERTIFICATE-----
+vault_pgbackrest_tls:
+  gcl-prod-a:
+    crt: |
+      -----BEGIN CERTIFICATE-----
+      GENERE
+      -----END CERTIFICATE-----
+    key: |
+      -----BEGIN PRIVATE KEY-----
+      GENERE
+      -----END PRIVATE KEY-----
+  gcl-prod-b:
+    crt: "..."
+    key: "..."
+
+# --- WireGuard : une paire de cles par noeud ----------------------------------
+vault_wireguard_keys:
+  gcl-prod-a:
+    private: "GENERE"
+    public: "GENERE"
+  gcl-prod-b:
+    private: "GENERE"
+    public: "GENERE"
+  gcl-prod-witness:
+    private: "GENERE"
+    public: "GENERE"
+    admin_private: "GENERE"   # interface wg-admin du bastion
+    admin_public: "GENERE"
+
+# --- Services tiers ---------------------------------------------------------------
+vault_smtp_password: "A_COMPLETER"
+# Jeton GitHub en LECTURE SEULE sur les paquets (read:packages).
+vault_registry_username: "A_COMPLETER"
+vault_registry_password: "A_COMPLETER"
+vault_grafana_admin_password: "GENERE"
+
+# --- API OVHcloud (IP additionnelle basculable de la preproduction) -----------
+# Cle d'API limitee aux appels /ip/* et /vps/*.
+vault_ovh_application_key: "A_COMPLETER"
+vault_ovh_application_secret: "A_COMPLETER"
+vault_ovh_consumer_key: "A_COMPLETER"
+
+# --- TLS fourni (uniquement si tls_mode: provided) ------------------------------
+vault_tls_fullchain: ""
+vault_tls_privkey: ""

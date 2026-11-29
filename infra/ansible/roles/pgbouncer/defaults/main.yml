@@ -1,0 +1,14 @@
+---
+# PgBouncer local sur chaque noeud applicatif (dossier, section 9) : l'API ne
+# connait que 127.0.0.1:6432 ; lors d'une bascule, seul PgBouncer est
+# redirige vers le nouveau primaire (playbooks/failover-postgres.yml).
+pgbouncer_listen_port: 6432
+# Mode "session" : compatible avec les requetes preparees de psycopg 3 et les
+# connexions persistantes de Django (CONN_MAX_AGE). Le gain attendu ici est la
+# redirection transparente lors d'une bascule, pas la mutualisation.
+pgbouncer_pool_mode: session
+pgbouncer_max_client_conn: 400
+pgbouncer_default_pool_size: 60
+# Primaire vise : vide = detection sur les serveurs (pg_is_in_recovery) ; a
+# forcer seulement pendant une bascule (-e pgbouncer_target_host=gcl-prod-b).
+pgbouncer_target_host: ""

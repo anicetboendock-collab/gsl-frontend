@@ -1,0 +1,45 @@
+---
+# Hote jetable d'exercice de restauration : paquets et configuration
+# pgBackRest "locale" (pg1 seul), sans replication ni archivage.
+- name: Paquets PostgreSQL et pgBackRest
+  ansible.builtin.import_tasks: install.yml
+
+- name: Repertoires pgBackRest
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: "0750"
+  loop:
+    - /etc/pgbackrest
+    - /var/log/pgbackrest
+
+- name: Configuration pgBackRest locale (lecture du depot)
+  ansible.builtin.template:
+    src: pgbackrest-local.conf.j2
+    dest: /etc/pgbackrest/pgbackrest-local.conf
+    owner: postgres
+    group: postgres
+    mode: "0640"
+  no_log: true
+
+- name: Configuration PostgreSQL minimale (pas d'archivage depuis l'hote d'exercice)
+  ansible.builtin.copy:
+    dest: "{{ pg_conf_dir }}/conf.d/10-gcl-drill.conf"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+    content: |
+      # Gere par Ansible (exercice de restauration) : ne JAMAIS archiver vers le
+      # depot de production depuis un hote d'exercice.
+      archive_mode = off
+      restore_command = 'pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf --stanza={{ pgbackrest_stanza }} archive-get %f "%p"'
+      shared_preload_libraries = 'pg_stat_statements'
+
+- name: Configuration par defaut de pgBackRest (utilisee par restore_command)
+  ansible.builtin.file:
+    src: /etc/pgbackrest/pgbackrest-local.conf
+    dest: /etc/pgbackrest.conf
+    state: link
+    force: true

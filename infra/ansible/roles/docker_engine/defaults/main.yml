@@ -1,0 +1,10 @@
+---
+# Moteur Docker des paquets Debian (docker.io, docker-compose v2) : mises a
+# jour de securite suivies par Debian, sans depot tiers.
+docker_packages:
+  - docker.io
+  - docker-compose
+  - docker-cli
+  # Modules community.docker (API Docker via requests).
+  - python3-requests
+docker_registry: "{{ gcl_registry | default('') }}"

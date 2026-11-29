@@ -1,0 +1,5 @@
+# Gere par Ansible (role wireguard) - bastion.
+# Tunnel d'administration : ouvert a tous (postes itinerants), mais seuls les
+# pairs dont la cle publique est declaree peuvent s'y authentifier.
+udp dport {{ wg_admin_port }} accept
+iifname "{{ wg_admin_interface }}" ip saddr {{ wg_admin_network }} tcp dport 22 accept

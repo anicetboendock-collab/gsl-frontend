@@ -1,0 +1,25 @@
+---
+- name: Redemarrer node_exporter
+  ansible.builtin.systemd_service:
+    name: prometheus-node-exporter
+    state: restarted
+
+- name: Redemarrer postgres_exporter
+  ansible.builtin.systemd_service:
+    name: prometheus-postgres-exporter
+    state: restarted
+
+- name: Redemarrer redis_exporter
+  ansible.builtin.systemd_service:
+    name: prometheus-redis-exporter
+    state: restarted
+
+- name: Recharger nftables (exporters)
+  ansible.builtin.command: nft -c -f /etc/nftables.conf
+  changed_when: false
+  notify: Appliquer nftables (exporters)
+
+- name: Appliquer nftables (exporters)
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: reloaded

@@ -1,0 +1,28 @@
+# Gere par Ansible (role edge_nginx) - niveau http.
+server_tokens off;
+
+# Limitation de debit (MoU tableau 15). Code 429, et non 503 : le 503 est
+# reserve a la page de maintenance.
+limit_req_zone $binary_remote_addr zone=gcl_general:20m rate=20r/s;
+limit_req_zone $binary_remote_addr zone=gcl_auth:10m rate=5r/m;
+limit_conn_zone $binary_remote_addr zone=gcl_perip:20m;
+limit_req_status 429;
+limit_conn_status 429;
+
+{% if edge_proxy_protocol | bool %}
+# IP reelle des usagers transmise par le Load Balancer (PROXY protocol).
+{% for range in ovh_lb_source_ranges %}
+set_real_ip_from {{ range }};
+{% endfor %}
+real_ip_header proxy_protocol;
+{% endif %}
+
+log_format gcl_json escape=json '{"time":"$time_iso8601","remote_addr":"$remote_addr",'
+    '"method":"$request_method","uri":"$uri","status":$status,"bytes":$body_bytes_sent,'
+    '"request_time":$request_time,"upstream_time":"$upstream_response_time",'
+    '"upstream":"$upstream_addr","user_agent":"$http_user_agent","request_id":"$request_id"}';
+
+{% if waf_enabled | bool %}
+modsecurity on;
+modsecurity_rules_file /etc/nginx/modsec/main.conf;
+{% endif %}

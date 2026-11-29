@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculateur TCO — Génération Contenu Local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F3864; --navy-2:#2F5597; --copper:#B4652F; --copper-2:#D9965F; --copper-3:#EBC29B;
+  --malachite:#2E7D5B; --alert:#C00000;
+  --bg:#F4F6F9; --surface:#FFFFFF; --line:#D5DBE4; --ink:#1B2433; --muted:#5B6678; --field:#F8FAFC;
+  --chip:#E8EDF5;
+  --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#8FB0E8; --navy-2:#A9C2EE; --copper:#E08A4C; --copper-2:#C4733A; --copper-3:#8E5228;
+    --malachite:#5BBF91; --alert:#FF6B6B;
+    --bg:#10151E; --surface:#18202C; --line:#2C3747; --ink:#E6EBF2; --muted:#9AA6B8; --field:#1F2836; --chip:#243045;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#8FB0E8; --navy-2:#A9C2EE; --copper:#E08A4C; --copper-2:#C4733A; --copper-3:#8E5228;
+  --malachite:#5BBF91; --alert:#FF6B6B;
+  --bg:#10151E; --surface:#18202C; --line:#2C3747; --ink:#E6EBF2; --muted:#9AA6B8; --field:#1F2836; --chip:#243045;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 56px}
+h1,h2,h3{font-family:var(--cond);font-weight:600;letter-spacing:.01em;margin:0}
+button{font:500 15px var(--sans);cursor:pointer}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+
+/* En-tête */
+.top{background:var(--navy);color:#fff;margin-bottom:28px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top{background:#152238}}
+:root[data-theme="dark"] .top{background:#152238}
+.top .wrap{padding-top:28px;padding-bottom:26px;display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:end}
+.brand{font:600 14px var(--sans);opacity:.8;margin-bottom:6px}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.02;font-weight:700}
+.top p{margin:10px 0 0;max-width:62ch;opacity:.86;font-size:15.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:6px;padding:9px 14px}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.solid{background:#fff;color:#1F3864;border-color:#fff}
+.btn.solid:hover{background:#E8EDF5}
+
+/* Blocs */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:22px}
+.panel h2{font-size:24px;margin-bottom:4px}
+.panel .lead{color:var(--muted);margin:0 0 16px;font-size:15px;max-width:75ch}
+.grid-set{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 18px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--muted);font-weight:500}
+input,select{font:500 15.5px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+input[type=number]{font-family:var(--cond);font-size:17px;text-align:right}
+input:hover,select:hover{border-color:var(--navy-2)}
+.hint{font-size:12.5px;color:var(--muted);font-weight:400}
+
+/* Matrice des offres */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.mx{border-collapse:collapse;width:100%;min-width:760px}
+.mx th,.mx td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mx thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+.mx thead th:first-child{text-align:left}
+.mx .offer-head{display:flex;flex-direction:column;gap:6px;min-width:190px}
+.mx .offer-tag{font:700 22px var(--cond);color:var(--navy)}
+.mx th.param{text-align:left;font-weight:500;font-size:14.5px;width:34%}
+.mx th.param small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.mx tr.grp td{background:var(--chip);font:600 16px var(--cond);color:var(--navy);padding:8px 10px;letter-spacing:.02em}
+.unit{font-size:12.5px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.cellf{display:flex;align-items:center;gap:4px}
+
+/* Résultats */
+.verdict{font:600 clamp(22px,2.6vw,30px)/1.2 var(--cond);margin:0 0 6px;max-width:48ch}
+.verdict-sub{color:var(--muted);margin:0 0 20px;max-width:80ch}
+.tip-chart{margin:8px 0 6px}
+.tip-row{display:grid;grid-template-columns:200px 1fr 140px;gap:14px;align-items:center;margin-bottom:14px}
+.tip-name{font:600 18px/1.15 var(--cond)}
+.tip-name small{display:block;font:400 13px var(--sans);color:var(--muted)}
+.tip-bar{display:flex;height:34px;border-radius:4px;overflow:hidden;background:var(--chip)}
+.tip-bar span{display:block;height:100%}
+.tip-val{font:700 22px var(--cond);text-align:right}
+.tip-val small{display:block;font:400 13px var(--sans);color:var(--muted)}
+.tip-row.best .tip-val{color:var(--malachite)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;color:var(--muted);margin:10px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.callout{border-left:4px solid var(--copper);padding:10px 14px;background:color-mix(in srgb,var(--copper) 9%,transparent);margin:16px 0 0;border-radius:0 6px 6px 0;max-width:90ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{display:block;font:700 28px/1.1 var(--cond)}
+.kpi span{color:var(--muted);font-size:14px}
+
+table.bd{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+.bd th,.bd td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.bd th:first-child,.bd td:first-child{text-align:left}
+.bd thead th{font:600 16px var(--cond);color:var(--navy);border-bottom:2px solid var(--navy)}
+.bd td{font-variant-numeric:tabular-nums}
+.bd tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.bd tr.eval td{color:var(--navy);font-weight:600}
+.bd .neg{color:var(--malachite)}
+
+.cum svg{width:100%;height:auto;display:block}
+.note{font-size:14px;color:var(--muted);max-width:90ch}
+.note p{margin:0 0 8px}
+.disclaimer{border:1px solid #BF8F00;background:color-mix(in srgb,#FFF2CC 70%,transparent);color:#5C4600;border-radius:8px;padding:12px 16px;font-size:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .disclaimer{background:#2E2814;color:#E9D79A;border-color:#7A6420}}
+:root[data-theme="dark"] .disclaimer{background:#2E2814;color:#E9D79A;border-color:#7A6420}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:8px;color:var(--muted)}
+.status{font-size:13px;color:var(--muted);min-height:1.2em;margin-top:6px}
+
+@media (max-width:760px){
+  .top .wrap{grid-template-columns:1fr}
+  .actions{justify-content:flex-start}
+  .tip-row{grid-template-columns:1fr;gap:6px}
+  .tip-val{text-align:left}
+}
+@media (prefers-reduced-motion: no-preference){
+  .tip-bar span{transition:flex-basis .45s ease}
+}
+@media print{
+  :root{padding:0}
+  body{background:#fff}
+  .actions,.no-print{display:none!important}
+  .panel{break-inside:avoid;border-color:#bbb}
+  .top{background:#1F3864!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tip-bar span,.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  input,select{border:none;background:transparent;padding:2px}
+}
+.gcl-logo{height:76px;width:auto;display:block}
+.rcol{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+@media (max-width:900px){.rcol{align-items:flex-start}}
+.gcl-logo-doc{height:58px;width:auto;display:block;margin:0 0 8px auto}
+@media (max-width:640px){.gcl-logo{height:58px}}
+</style>
+</head>
+<body>
+<!--GCL:moteur-->
+<script>
+/* Moteur commun des calculateurs TCO — Génération Contenu Local.
+   Source unique : src/moteur.js, recopiée dans chaque outil par build.py.
+   Contient : paramètres financiers communs (actualisation, inflation, devise),
+   traçabilité (auteur, empreinte SHA-256, fichier d'hypothèses) et export CSV. */
+(function(){
+"use strict";
+const TOOL="do", VERSION="2026.10";
+const TOOLNAME={do:"Calculateur TCO — donneur d'ordre",pme:"Argumentaire TCO — PME",etu:"Calculateur de viabilité — étudiants-chercheurs"}[TOOL]||TOOL;
+const MODENAME={equip:"Équipement",intrant:"Intrant ou fourniture récurrente",service:"Service ou consultance",imp:"PME importatrice",etu:"Fiche de viabilité"};
+const TABS={equip:"tabEquip",intrant:"tabIntr",service:"tabServ",imp:"tabImp"};
+const PANES={equip:"modeEquip",intrant:"modeIntrant",service:"modeService",imp:"modeImport"};
+const PAY={USD:"en USD",CDF_fixe:"en CDF à prix fixe",CDF_indexe:"en CDF indexé sur l'USD"};
+const REG={};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let fin=Object.assign({r:12,g:4,gl:4,pay:"USD",dep:15,fx:0},store.get("gcl-fin")||{});
+if(fin.gl===undefined)fin.gl=fin.g;
+let who=Object.assign({auteur:"",org:""},store.get("gcl-who")||{});
+const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0;};
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0});
+const mode=()=>TOOL==="etu"?"etu":(window.__mode||"equip");
+
+/* ---------- SHA-256 (implémentation autonome, sans dépendance) ---------- */
+function sha256(str){
+  const b=new TextEncoder().encode(str), K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=b.length, nb=((l+9+63)>>6)<<6, m=new Uint8Array(nb); m.set(b); m[l]=0x80;
+  const bits=l*8; for(let i=0;i<8;i++) m[nb-1-i]=Math.floor(bits/Math.pow(2,8*i))&255;
+  const w=new Uint32Array(64), rotr=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<nb;o+=64){
+    for(let i=0;i<16;i++) w[i]=(m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];
+    for(let i=16;i<64;i++){const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3),s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+const canon=v=>Array.isArray(v)?"["+v.map(canon).join(",")+"]":(v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}":JSON.stringify(v===undefined?null:v));
+const payload=m=>{const r=REG[m];return {outil:TOOL,version:VERSION,onglet:m,auteur:who.auteur,organisation:who.org,finances:fin,hypotheses:r?JSON.parse(JSON.stringify(r.get())):null};};
+const fingerprint=m=>sha256(canon(payload(m)));
+const fmtHash=h=>h.slice(0,16).match(/.{4}/g).join(" ");
+
+/* ---------- Calculs financiers communs ---------- */
+const F=()=>({r:n(fin.r)/100,g:n(fin.g)/100,gi:n(fin.g)/100,gl:n(fin.gl)/100,pay:fin.pay,dep:n(fin.dep)/100,fx:n(fin.fx)});
+// Valeur actualisée d'un montant annuel (en dollars d'aujourd'hui), indexé sur l'inflation, versé en fin d'année t = 1..années (dernière année au prorata).
+function pv(perYear,years,g){const f=F();const gg=g===undefined?f.g:g;let s=0;for(let t=1;t<=Math.ceil(years-1e-9);t++){const w=Math.min(1,years-(t-1));s+=perYear*w*Math.pow(1+gg,t-1)/Math.pow(1+f.r,t);}return s;}
+// Même chose, versements en début d'année t = 0..années−1 (prestations payées à l'avance).
+function pv0(perYear,years,g){const f=F();const gg=g===undefined?f.g:g;let s=0;for(let t=0;t<Math.ceil(years-1e-9);t++){const w=Math.min(1,years-t);s+=perYear*w*Math.pow(1+gg,t)/Math.pow(1+f.r,t);}return s;}
+// Perte, en valeur actualisée, d'une entreprise payée en CDF à prix fixe quand le franc se déprécie face à l'USD.
+function cdfLoss(revPerYear,years){const f=F();if(f.pay!=="CDF_fixe"||f.dep<=0)return 0;let s=0;for(let t=1;t<=Math.ceil(years-1e-9);t++){const w=Math.min(1,years-(t-1));s+=revPerYear*w*(1-Math.pow(1+f.dep,-t))/Math.pow(1+f.r,t);}return s;}
+function finNote(){const f=F();return `Paramètres financiers communs à tous les onglets : actualisation ${nf.format(f.r*100)} % par an, inflation des coûts importés ${nf.format(f.gi*100)} % et des coûts locaux ${nf.format(f.gl*100)} % par an, offre locale payée ${PAY[f.pay]||f.pay}${f.pay==="CDF_fixe"?`, dépréciation attendue du CDF ${nf.format(f.dep*100)} % par an`:""}.`;}
+function cdfAdvice(loss,rev){if(loss<=0)return "";return `<p style="max-width:80ch"><strong>⚠ Risque de change pour le fournisseur local.</strong> Payé en francs congolais à prix fixe, il perdrait environ <strong>${nf.format(Math.round(loss))} USD</strong> en valeur actualisée sur la durée du contrat (${nf.format(rev>0?loss/rev*100:0)} % du chiffre d'affaires actualisé), si le CDF se déprécie de ${nf.format(F().dep*100)} % par an. Prévoyez une clause d'indexation sur l'USD ou une facturation en USD.</p>`;}
+
+/* ---------- Enregistrement des onglets ---------- */
+function register(m,api){REG[m]=api;}
+function rerender(){Object.values(REG).forEach(r=>{try{r.render&&r.render();}catch(e){}});schedule();}
+
+/* ---------- Hypothèses lisibles pour le CSV ---------- */
+function labelOf(el){
+  const a=el.getAttribute("aria-label"); if(a) return a;
+  const lab=el.closest("label");
+  if(lab){const c=lab.cloneNode(true);c.querySelectorAll("span,input,select,small").forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g," ").trim();if(t)return t;}
+  const tr=el.closest("tr"); if(tr&&tr.querySelector("th")) return tr.querySelector("th").childNodes[0].textContent.trim();
+  return el.id;
+}
+function hypRows(m){
+  const root=m==="etu"?document.querySelector(".steps"):document.getElementById(PANES[m]);
+  if(!root) return [];
+  return [...root.querySelectorAll("input,select")].filter(el=>el.type!=="file"&&el.type!=="button"&&!el.closest(".irep,#resBody,#doc")).map(el=>[labelOf(el),el.value,""]);
+}
+function csvCell(v){if(typeof v==="number")v=String(Math.round(v*100)/100).replace(".",",");else if(/^-?\d+(\.\d+)?$/.test(String(v)))v=String(v).replace(".",",");v=String(v??"");return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function exportCsv(){
+  const m=mode(),r=REG[m],h=fingerprint(m),d=new Date();
+  const f=F();
+  let rows=[["Outil",TOOLNAME],["Version",VERSION],["Onglet",MODENAME[m]||m],["Saisi par",who.auteur||"(non renseigné)"],["Organisation",who.org||""],["Établi le",d.toLocaleString("fr-FR")],["Empreinte SHA-256",h],[],
+    ["HYPOTHÈSES","Valeur",""],...hypRows(m),[],
+    ["PARAMÈTRES FINANCIERS COMMUNS","",""],["Taux d'actualisation",f.r*100,"% par an"],["Inflation des coûts importés",f.gi*100,"% par an"],["Inflation des coûts locaux",f.gl*100,"% par an"],["Paiement de l'offre locale",PAY[f.pay]||f.pay,""],["Dépréciation attendue du CDF",f.dep*100,"% par an"],["Taux de change saisi",f.fx||"",f.fx?"CDF pour 1 USD":""],[],
+    ["RÉSULTATS","Valeur","Unité"]];
+  try{rows=rows.concat(r&&r.rows?r.rows():[]);}catch(e){}
+  rows.push([],["Résultats indicatifs, établis à partir des hypothèses ci-dessus. Outil méthodologique du Programme Génération Contenu Local."]);
+  const txt="﻿"+rows.map(x=>x.map(csvCell).join(";")).join("\r\n");
+  download(txt,`GCL_${TOOL}_${m}_${d.toISOString().slice(0,10)}.csv`,"text/csv;charset=utf-8");
+  status("Fichier CSV exporté.");
+}
+function download(text,name,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+
+/* ---------- Fichier d'hypothèses ---------- */
+function saveFile(){
+  const m=mode(); if(!REG[m]){status("Cet onglet ne peut pas encore être enregistré.");return;}
+  if(!who.auteur){status("⚠ Indiquez votre nom dans « Saisi par » avant d'enregistrer : il fait partie de l'empreinte.");document.getElementById("gclAut").focus();return;}
+  const p=payload(m), h=sha256(canon(p)), d=new Date();
+  const file=Object.assign({},p,{etabli_le:d.toISOString(),empreinte:h,note:"Toute modification d'une hypothèse change l'empreinte. Rechargez ce fichier dans le même outil pour la vérifier."});
+  download(JSON.stringify(file,null,2),`GCL_hypotheses_${TOOL}_${m}_${d.toISOString().slice(0,10)}.json`,"application/json");
+  status(`Hypothèses enregistrées. Empreinte : ${fmtHash(h)}.`);
+}
+function loadFile(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let o; try{o=JSON.parse(rd.result);}catch(e){status("⚠ Ce fichier n'est pas un fichier d'hypothèses valide.");return;}
+    if(o.outil!==TOOL){status(`⚠ Ce fichier vient d'un autre outil (${esc(o.outil)}). Ouvrez-le dans l'outil correspondant.`);return;}
+    const p={outil:o.outil,version:o.version,onglet:o.onglet,auteur:o.auteur,organisation:o.organisation,finances:o.finances,hypotheses:o.hypotheses};
+    const ok=sha256(canon(p))===o.empreinte;
+    if(TABS[o.onglet]&&document.getElementById(TABS[o.onglet]))document.getElementById(TABS[o.onglet]).click();
+    who={auteur:o.auteur||"",org:o.organisation||""};store.set("gcl-who",who);
+    if(o.finances){fin=Object.assign(fin,o.finances);store.set("gcl-fin",fin);}
+    fillPanel();syncEquip();
+    if(REG[o.onglet])REG[o.onglet].set(o.hypotheses);
+    rerender();
+    status(ok?`✓ Empreinte vérifiée : le fichier n'a pas été modifié depuis son enregistrement le ${new Date(o.etabli_le).toLocaleString("fr-FR")} par ${esc(o.auteur)}.`
+             :`⚠ Empreinte non conforme : ce fichier a été modifié après son enregistrement. Les hypothèses ont été chargées, mais elles ne peuvent pas être considérées comme authentiques.`, !ok);
+  };
+  rd.readAsText(file);
+}
+
+/* ---------- Interface ---------- */
+let msgT=null;
+function status(t,warn){const el=document.getElementById("gclMsg");if(!el)return;el.innerHTML=t;el.style.color=warn?"var(--alert)":"";clearTimeout(msgT);if(!warn)msgT=setTimeout(()=>{el.textContent="";},9000);}
+let hT=null;
+function schedule(){clearTimeout(hT);hT=setTimeout(updateTrace,250);}
+function updateTrace(){
+  const el=document.getElementById("gclTrace"); if(!el)return;
+  const m=mode(); if(!REG[m]){el.textContent="";return;}
+  el.innerHTML=`<strong>Traçabilité</strong> — ${esc(TOOLNAME)}, version ${VERSION} (usage indicatif), onglet « ${esc(MODENAME[m]||m)} » · hypothèses saisies par ${who.auteur?esc(who.auteur):"<em>nom non renseigné</em>"}${who.org?" ("+esc(who.org)+")":""} · empreinte SHA-256 : <code>${fmtHash(fingerprint(m))}</code> · ${esc(finNote())}`;
+}
+function fillPanel(){
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v??"";};
+  set("gclAut",who.auteur);set("gclOrg",who.org);set("gclR",fin.r);set("gclG",fin.g);set("gclGL",fin.gl);set("gclPay",fin.pay);set("gclDep",fin.dep);set("gclFx",fin.fx||"");
+  const d=document.getElementById("gclDepW"); if(d)d.hidden=fin.pay!=="CDF_fixe";
+  conv();
+}
+function conv(){const o=document.getElementById("gclConvOut");if(!o)return;const fx=n(fin.fx),u=n(document.getElementById("gclConvIn").value);o.textContent=fx>0?`${nf.format(u)} USD = ${nf.format(u*fx)} CDF · ${nf.format(u)} CDF = ${new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(u/fx)} USD`:"Saisissez le taux du jour pour convertir.";}
+function syncEquip(){["s_taux","s_infl"].forEach((id,i)=>{const e=document.getElementById(id);if(e&&String(e.value)!==String(i?fin.g:fin.r)){e.value=i?fin.g:fin.r;e.dispatchEvent(new Event("input",{bubbles:true}));}});}
+function build(){
+  const css=document.createElement("style");
+  css.textContent=`.gcl-tp{margin-top:22px}.gcl-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;align-items:end}
+.gcl-g label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--muted);font-weight:500}.gcl-g .h{font-size:12.5px;font-weight:400}
+.gcl-tp h3{font-size:19px;margin:18px 0 8px}#gclMsg{min-height:1.3em;margin-top:10px;font-size:14px;max-width:96ch}
+.gcl-trace{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin:22px 0 10px;padding-top:10px;max-width:120ch;line-height:1.5}
+.gcl-trace code{font-size:12.5px;background:var(--chip,#eef);padding:1px 5px;border-radius:4px}
+@media print{.gcl-tp{display:none!important}.gcl-trace{display:block!important;color:#333}}
+#bCsv{display:none!important}
+.gcl-indic{border:1px solid var(--copper,#B4652F);border-left-width:6px;border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:14px;line-height:1.45;background:var(--surface,#fff)}
+@media print{.gcl-indic{display:block!important;font-size:11px}}`;
+  document.head.appendChild(css);
+  // Boutons d'en-tête
+  const bp=document.getElementById("bPrint");
+  if(bp){const mk=(id,t)=>{const b=document.createElement("button");b.className="btn";b.type="button";b.id=id;b.textContent=t;bp.parentNode.insertBefore(b,bp);return b;};
+    mk("gclSave","Enregistrer").addEventListener("click",saveFile);
+    mk("gclLoad","Charger").addEventListener("click",()=>document.getElementById("gclFile").click());
+    mk("gclCsv","Exporter en CSV").addEventListener("click",exportCsv);}
+  const main=document.querySelector("main");
+  const ban=document.createElement("div");ban.className="gcl-indic";
+  ban.innerHTML=`<strong>⚠ Version ${VERSION} — usage à titre indicatif.</strong> Les formules et les repères sont en attente de revue indépendante et de calibrage sur des données réelles. Les résultats ne constituent ni une attestation, ni un avis juridique ou fiscal, et ne peuvent fonder seuls une décision. Voir la note méthodologique.`;
+  main.insertBefore(ban,main.firstChild);
+  const sec=document.createElement("section");
+  sec.className="panel gcl-tp no-print";
+  sec.innerHTML=`<h2>Traçabilité, paramètres financiers et devise</h2>
+<p class="lead" style="max-width:96ch">Ces réglages valent pour tous les onglets, afin que les résultats restent comparables. Le nom de la personne qui saisit et une empreinte numérique des hypothèses figurent sur le rapport imprimé et dans les fichiers enregistrés : toute modification d'un chiffre change l'empreinte.</p>
+<div class="gcl-g">
+ <label>Saisi par<input id="gclAut" type="text" placeholder="Nom et prénom"></label>
+ <label>Organisation et fonction<input id="gclOrg" type="text" placeholder="Ex. : PME X, directeur commercial"></label>
+ <label>Taux d'actualisation <span class="h">% par an, coût de l'argent</span><input id="gclR" type="number" min="0" max="80" step="0.5"></label>
+ <label>Inflation des coûts importés <span class="h">% par an, en USD</span><input id="gclG" type="number" min="0" max="80" step="0.5"></label>
+ <label>Inflation des coûts locaux <span class="h">% par an, en USD ; peut différer de celle des coûts importés</span><input id="gclGL" type="number" min="0" max="80" step="0.5"></label>
+ <label>Paiement de l'offre locale<select id="gclPay"><option value="USD">En USD</option><option value="CDF_fixe">En CDF à prix fixe</option><option value="CDF_indexe">En CDF indexé sur l'USD</option></select></label>
+ <label id="gclDepW">Dépréciation attendue du CDF <span class="h">% par an face à l'USD, hypothèse à justifier</span><input id="gclDep" type="number" min="0" max="200" step="1"></label>
+</div>
+<h3>Convertisseur</h3>
+<div class="gcl-g">
+ <label>Taux de change du jour <span class="h">CDF pour 1 USD, à relever auprès de la BCC</span><input id="gclFx" type="number" min="0" step="1"></label>
+ <label>Montant à convertir<input id="gclConvIn" type="number" min="0" step="1" value="1000"></label>
+ <label style="grid-column:span 2"><span class="h">Résultat</span><span id="gclConvOut" style="font-size:15px;color:var(--ink)"></span></label>
+</div>
+<input id="gclFile" type="file" accept=".json,application/json" hidden>
+<div id="gclMsg" aria-live="polite"></div>`;
+  main.appendChild(sec);
+  const tr=document.createElement("div");tr.id="gclTrace";tr.className="gcl-trace";main.appendChild(tr);
+  const on=(id,fn,ev)=>document.getElementById(id).addEventListener(ev||"input",e=>fn(e.target.value));
+  on("gclAut",v=>{who.auteur=v;store.set("gcl-who",who);schedule();});
+  on("gclOrg",v=>{who.org=v;store.set("gcl-who",who);schedule();});
+  const fset=(k,v)=>{fin[k]=v;store.set("gcl-fin",fin);fillPanel();if(k==="r"||k==="g")syncEquip();rerender();};
+  on("gclR",v=>fset("r",n(v)));on("gclG",v=>fset("g",n(v)));on("gclGL",v=>fset("gl",n(v)));on("gclPay",v=>fset("pay",v),"change");on("gclDep",v=>fset("dep",n(v)));on("gclFx",v=>fset("fx",n(v)));
+  on("gclConvIn",conv);
+  document.getElementById("gclFile").addEventListener("change",e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";});
+  // Taux de l'onglet Équipement : il reste synchronisé avec les paramètres communs
+  ["s_taux","s_infl"].forEach((id,i)=>{const e=document.getElementById(id);if(!e)return;
+    if(e.value!==""){fin[i?"g":"r"]=n(e.value);store.set("gcl-fin",fin);}
+    e.addEventListener("input",()=>{const k=i?"g":"r";if(n(e.value)!==n(fin[k])){fin[k]=n(e.value);store.set("gcl-fin",fin);fillPanel();rerender();}});});
+  fillPanel();
+  document.addEventListener("input",schedule);document.addEventListener("change",schedule);document.addEventListener("click",schedule);
+  rerender();
+}
+window.GCL={VERSION,register,rerender,pv,pv0,cdfLoss,cdfAdvice,finNote,fin:F,sha256,refresh:schedule};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else setTimeout(build,0);
+})();
+
+</script>
+<!--/GCL:moteur-->
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="brand">Génération Contenu Local</div>
+      <h1>Calculateur du coût complet de possession (TCO)</h1>
+      <p>Comparez jusqu'à trois offres sur toute la durée de vie d'un équipement ou d'un contrat : achat, importation, maintenance, arrêts de production, stock immobilisé et risque de non-conformité.</p>
+    </div>
+    <div class="rcol">
+      <img class="gcl-logo" src="data:image/png;base64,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" alt="Logo Génération Contenu Local">
+      <div class="actions">
+        <button class="btn" id="bExample" type="button">Charger l'exemple</button>
+        <button class="btn" id="bReset" type="button">Tout effacer</button>
+        <button class="btn" id="bCsv" type="button" hidden>Exporter en CSV</button>
+        <button class="btn solid" id="bPrint" type="button">Imprimer le rapport</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="modes" role="tablist" aria-label="Type d'achat">
+  <button type="button" role="tab" id="tabEquip" aria-selected="true">Équipement<small>coût sur le cycle de vie</small></button>
+  <button type="button" role="tab" id="tabIntr" aria-selected="false">Intrant ou fourniture récurrente<small>formule du Livre Blanc, filtre TCO et courbe d'apprentissage</small></button>
+  <button type="button" role="tab" id="tabServ" aria-selected="false">Service ou consultance<small>mobilisation, séjour, fiscalité, délais et dépendance</small></button>
+</div>
+<div id="modeEquip">
+
+  <section class="panel" aria-labelledby="h-ctx">
+    <h2 id="h-ctx">Cadre de l'analyse</h2>
+    <p class="lead">Ces paramètres s'appliquent à toutes les offres. Les coûts annuels sont actualisés au taux indiqué et indexés sur l'inflation.</p>
+    <div class="grid-set">
+      <label class="f" style="grid-column:span 2">Objet de l'achat
+        <input id="s_objet" type="text" placeholder="Ex. : pompe de process 250 kW — usine de Kolwezi">
+      </label>
+      <label class="f">Filière
+        <select id="s_filiere">
+          <option>Mines & métallurgie</option><option>Hydrocarbures</option><option>Télécoms & numérique</option>
+          <option>Banques, assurances & fintech</option><option>BTP & infrastructures</option><option>Énergie, eau & services publics</option>
+          <option>Transport, logistique & ports</option><option>Agro-industrie & distribution</option><option>Santé & pharmacie</option>
+        </select>
+      </label>
+      <label class="f">Client / donneur d'ordres
+        <input id="s_client" type="text" placeholder="Nom de l'entreprise">
+      </label>
+      <label class="f">Durée d'analyse <span class="hint">en années</span>
+        <input id="s_horizon" type="number" min="1" max="30" step="1">
+      </label>
+      <label class="f">Taux d'actualisation <span class="hint">% par an</span>
+        <input id="s_taux" type="number" min="0" max="60" step="0.5">
+      </label>
+      <label class="f">Inflation des coûts <span class="hint">% par an</span>
+        <input id="s_infl" type="number" min="0" max="60" step="0.5">
+      </label>
+      <label class="f">Coût d'une heure d'arrêt <span class="hint">USD, production perdue</span>
+        <input id="s_arret" type="number" min="0" step="50">
+      </label>
+      <label class="f">Coût d'une semaine d'attente de l'équipement <span class="hint">USD, solution provisoire ou production perdue</span>
+        <input id="s_attente" type="number" min="0" step="500">
+      </label>
+      <label class="f">Coefficient de bonification IVP <span class="hint">% (grille IVP : 20 % ; préférence GCL, base légale à confirmer)</span>
+        <input id="s_coef" type="number" min="0" max="100" step="1">
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-off">
+    <h2 id="h-off">Les offres à comparer</h2>
+    <p class="lead">Laissez le prix d'achat à zéro pour ignorer une colonne. Tous les montants sont en dollars américains, hors taxes récupérables.</p>
+    <div class="scroll">
+      <table class="mx" id="matrix"></table>
+    </div>
+    <div class="status" id="saveStatus" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-res" id="results">
+    <h2 id="h-res" class="no-print" style="position:absolute;left:-9999px">Résultats</h2>
+    <div id="resBody"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-meth">
+    <h2 id="h-meth">Méthode de calcul</h2>
+    <div class="note">
+      <p><strong>TCO actualisé</strong> = coûts initiaux + somme, sur la durée d'analyse, des coûts annuels indexés sur l'inflation et actualisés − valeur résiduelle actualisée.</p>
+      <p><strong>Coûts initiaux</strong> : prix d'achat, fret, droits et taxes d'importation non récupérables (en % du prix), frais de dédouanement, installation et mise en service, formation des équipes.</p>
+      <p><strong>Coût des arrêts</strong> = nombre de pannes par an × (délai d'intervention du service après-vente + durée de réparation) × coût d'une heure d'arrêt. C'est souvent là que se joue l'avantage d'un fournisseur implanté localement.</p>
+      <p><strong>Stock immobilisé</strong> = pièces de rechange annuelles × délai d'approvisionnement ÷ 365 × taux d'actualisation : le coût de l'argent bloqué dans le stock de sécurité.</p>
+      <p><strong>Risque de non-conformité</strong> = probabilité estimée × montant estimé des sanctions ou surcoûts (requalification de contrat, remplacement du prestataire, retards). Ces deux valeurs sont des hypothèses à fixer par le client ; l'outil ne présume d'aucun barème légal.</p>
+      <p><strong>TCO évalué IVP</strong> = TCO × (1 − IVP/100 × coefficient). Cet abattement sert uniquement à comparer les offres, conformément à la grille IVP-PME : le montant contractuel reste le prix réel.</p>
+      <p><strong>Valeur locale</strong> = TCO hors valeur résiduelle × part des dépenses réalisées en RDC.</p>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    Outil méthodologique privé du Programme Génération Contenu Local. Les résultats dépendent entièrement des hypothèses saisies et ne constituent ni une attestation de conformité ni un avis juridique ou financier. Les données de l'exemple sont fictives.
+  </div>
+</div>
+<style>
+.modes{display:flex;gap:6px;margin:-12px 0 22px;flex-wrap:wrap}
+.modes button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font:600 16px var(--cond);letter-spacing:.01em}
+.modes button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .modes button[aria-selected="true"]{color:#10151E}}
+:root[data-theme="dark"] .modes button[aria-selected="true"]{color:#10151E}
+.modes small{display:block;font:400 12.5px var(--sans);opacity:.8}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 18px;align-items:end}
+.ig label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--muted);font-weight:500}
+.ig .rng{font-size:12.5px;color:var(--muted);font-weight:400}
+.irep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin-bottom:22px}
+.irep h3{font-size:22px;margin:22px 0 8px}
+.irep .big{font:700 clamp(24px,3vw,36px)/1.1 var(--cond);margin:0 0 8px;max-width:34ch}
+.irep .ok{color:var(--malachite)} .irep .ko{color:var(--alert)}
+.formula{font:500 19px var(--cond);background:var(--chip);border-radius:6px;padding:10px 14px;margin:8px 0 12px;overflow-x:auto;white-space:nowrap}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.trio div{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.trio b{display:block;font:700 26px/1.1 var(--cond)}
+.trio span{font-size:13.5px;color:var(--muted)}
+.lc svg{width:100%;height:auto;display:block}
+.mini{font-size:13.5px;color:var(--muted);max-width:92ch}
+.btn-ghost{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:6px;padding:8px 12px;font:500 14px var(--sans);cursor:pointer}
+@media print{ .modes{display:none!important} }
+</style>
+
+<!--GCL:intrant-->
+<div id="modeIntrant" hidden>
+  <section class="panel">
+    <h2>Intrant ou fourniture récurrente</h2>
+    <p class="lead">Formule du Livre Blanc GCL (chapitre 9 bis) : le prix local se compare au coût total de l'importé rendu site, jamais à son prix FOB. Pour rester honnête, l'outil compte aussi les risques propres à une offre locale nouvelle, et affiche une fourchette plutôt qu'un chiffre unique.</p>
+    <div class="ig">
+      <label style="grid-column:span 2">Intrant<input id="i_nom" type="text" placeholder="Ex. : réactif de flottation"></label>
+      <label>Unité<input id="i_unite" type="text" placeholder="tonne, pièce, litre…"></label>
+      <label>Prix FOB de l'importé <span class="rng">USD par unité</span><input id="i_fob" type="number" min="0" step="10"></label>
+      <label>Prix local rendu site <span class="rng">USD par unité, offre de la PME</span><input id="i_ploc" type="number" min="0" step="10"></label>
+    </div>
+    <h3 style="font-family:var(--cond);font-size:19px;margin:20px 0 8px">Surcoûts de l'importation, en % du prix FOB</h3>
+    <div class="ig" id="i_fgrid"></div>
+    <p style="margin:12px 0 4px"><span class="mini">Calculer f₂ selon la bande tarifaire du produit :</span>
+      <button class="btn-ghost" type="button" data-f2="5">droit 5 %</button> <button class="btn-ghost" type="button" data-f2="10">droit 10 %</button> <button class="btn-ghost" type="button" data-f2="20">droit 20 %</button></p>
+    <p class="mini" style="margin:0 0 8px;max-width:96ch">Composantes publiées (PwC, Tax Summaries RDC) : droit de douane selon la bande tarifaire (5, 10 ou 20 % de la valeur CAF), redevance administrative 2 %, OCC 1,5 %, OGEFREM 0,58 % et FPI 2 % de la valeur CAF, inspection 1,5 % de la valeur FOB. La TVA de 16 % n'est pas comptée si elle est récupérée. Taux à vérifier pour chaque produit auprès de la DGDA.</p>
+    <h3 style="font-family:var(--cond);font-size:19px;margin:20px 0 4px">Fret en dollars par unité <span style="font-weight:400;font-size:15px">— recommandé pour les produits lourds ou bon marché</span></h3>
+    <p class="mini" style="margin:0 0 8px">Le fret dépend du poids et du volume, pas de la valeur. Pour la chaux, l'acide, le ciment ou le soufre, il peut dépasser 50 % du prix FOB : saisissez-le ici, il remplace alors la ligne correspondante en %. Laissez 0 pour garder le pourcentage.</p>
+    <p class="mini" style="margin:0 0 8px;max-width:96ch">Repères publics, non institutionnels, à confirmer par des cotations de transitaires : depuis Kolwezi, environ 90 à 120 € par tonne par le rail de Lobito (environ 8 jours) et 150 à 200 € par tonne par la route vers Durban ou Dar es Salaam (lobitocorridor.com, 2026). Temps moyen de passage à Kasumbalesa supérieur à 100 heures (TradeMark Africa, juin 2026).</p>
+    <div class="ig">
+      <label>Fret international et assurance <span class="rng">USD par unité</span><input id="i_fu1" type="number" min="0" step="5"></label>
+      <label>Fret corridor jusqu'au site <span class="rng">USD par unité</span><input id="i_fu3" type="number" min="0" step="5"></label>
+    </div>
+    <h3 style="font-family:var(--cond);font-size:19px;margin:20px 0 4px">Risques de l'offre locale, en % du prix local</h3>
+    <p class="mini" style="margin:0 0 8px">Un acheteur prudent applique une décote à un fournisseur qu'il ne connaît pas encore. Les compter rend l'analyse crédible. Ils diminuent avec l'historique de livraisons, une certification ou une garantie de bonne exécution.</p>
+    <div class="ig" id="i_rgrid"></div>
+    <div class="ig" style="margin-top:14px">
+      <label>Incertitude sur les surcoûts et les risques <span class="rng">± % ; 25 % par défaut, 10 % si les chiffres sont vérifiés</span><input id="i_u" type="number" min="0" max="100" step="5"></label>
+    </div>
+    <p style="margin:12px 0 0"><button class="btn-ghost" type="button" id="i_mid">Utiliser le milieu des fourchettes de référence</button>
+    <span class="mini" style="margin-left:8px">À remplacer par les valeurs réelles dès qu'elles sont connues.</span></p>
+    <h3 style="font-family:var(--cond);font-size:19px;margin:22px 0 8px">Courbe d'apprentissage et commande ferme</h3>
+    <div class="ig">
+      <label>Volume déjà produit par la PME <span class="rng">unités cumulées (minimum 1)</span><input id="i_q0" type="number" min="1" step="1"></label>
+      <label>Taux d'apprentissage <span class="rng">% (85 % en industrie de série ; 90 % est plus prudent pour une petite PME)</span><input id="i_r" type="number" min="50" max="99" step="1"></label>
+      <label>Volume garanti par la commande ferme <span class="rng">unités par mois</span><input id="i_vm" type="number" min="0" step="1"></label>
+      <label>Durée de la commande ferme <span class="rng">mois</span><input id="i_dur" type="number" min="1" max="120" step="1"></label>
+    </div>
+    <div class="status" id="i_status" aria-live="polite"></div>
+  </section>
+  <section class="irep doc" id="i_res" aria-live="polite"></section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const F=[
+ {k:"f1",label:"Fret international et assurance",lo:10,hi:15},
+ {k:"f2",label:"Droits, taxes et redevances non récupérables",lo:15,hi:20,note:"DDI, DGDA, OCC, OGEFREM ; TVA seulement si non récupérée"},
+ {k:"f3",label:"Fret corridor jusqu'au site",lo:8,hi:12},
+ {k:"f4",label:"Stock tampon : entreposage et manutention",lo:4,hi:6,note:"coût physique du stock uniquement"},
+ {k:"f5",label:"Argent immobilisé dans ce stock",lo:3,hi:5,note:"coût financier du même stock, sans le compter deux fois"},
+ {k:"f6",label:"Ruptures restantes malgré le stock",lo:2,hi:4,note:"production perdue quand le stock ne suffit pas"},
+ {k:"f7",label:"Pertes, avaries et attentes aux frontières",lo:1,hi:3,src:"repère indicatif GCL",note:"casse, vol, surestaries ; passage moyen à Kasumbalesa supérieur à 100 heures (TradeMark Africa, 2026)"},
+ {k:"f8",label:"Contrôle qualité et lots refusés",lo:1,hi:2,src:"repère indicatif GCL",note:"inspection avant expédition et à l'arrivée, réexpéditions"},
+ {k:"f9",label:"Argent versé avant l'expédition",lo:1,hi:3,src:"repère indicatif GCL",note:"acompte au fournisseur, distinct du stock"},
+ {k:"f10",label:"Risque de change",lo:0,hi:3,src:"repère indicatif GCL",note:"0 si le prix est fixé en USD ou en CDF"},
+];
+const R=[
+ {k:"r1",src:"repère indicatif GCL",label:"Retards de livraison",lo:1,hi:4,note:"production perdue ou dépannage par import"},
+ {k:"r2",src:"repère indicatif GCL",label:"Qualité irrégulière et lots refusés",lo:1,hi:3,note:"contrôles supplémentaires chez l'acheteur"},
+ {k:"r3",src:"repère indicatif GCL",label:"Capacité insuffisante",lo:0,hi:3,note:"part du besoin à compléter par import en urgence"},
+ {k:"r4",src:"repère indicatif GCL",label:"Défaillance du fournisseur",lo:1,hi:4,note:"faillite ou abandon : requalification d'un autre fournisseur"},
+];
+const KEY="gcl-tco-intrant-v1";
+const blank=()=>({nom:"",unite:"",fob:0,ploc:0,f1:0,f2:0,f3:0,f4:0,f5:0,f6:0,f7:0,f8:0,f9:0,f10:0,fu1:0,fu3:0,r1:0,r2:0,r3:0,r4:0,u:25,q0:1,r:90,vm:0,dur:36});
+const EX={nom:"Réactif de flottation (exemple fictif)",unite:"tonne",fob:2400,ploc:5200,f1:12.5,f2:17.5,f3:10,f4:5,f5:4,f6:3,f7:2,f8:1.5,f9:2,f10:1,fu1:0,fu3:0,r1:2,r2:1.5,r3:1,r4:2,u:25,q0:50,r:85,vm:25,dur:36};
+let s=(()=>{try{const x=localStorage.getItem(KEY);return x?Object.assign(blank(),JSON.parse(x)):null;}catch(e){return null;}})()||blank();
+const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}), nf1=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1}), nf2=new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0;};
+const e=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>nf.format(Math.round(v))+" USD";
+let tm=null;
+function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(s));document.getElementById("i_status").textContent="Brouillon enregistré dans ce navigateur.";}catch(err){}},400);}
+
+const lab=(f,pre,unit)=>`<label>${f.label} <span class="rng">${f.src||(pre==="i_r"?"repère indicatif GCL":"repère Livre Blanc")} : ${f.lo} à ${f.hi} %${f.note?" — "+f.note:""}</span><input id="${pre}${f.k}" type="number" min="0" max="200" step="0.5"></label>`;
+document.getElementById("i_fgrid").innerHTML=F.map(f=>lab(f,"i_")).join("");
+document.getElementById("i_rgrid").innerHTML=R.map(f=>lab(f,"i_")).join("");
+const IDS=["nom","unite","fob","ploc",...F.map(f=>f.k),"fu1","fu3",...R.map(f=>f.k),"u","q0","r","vm","dur"];
+const TXT=["nom","unite"];
+function fill(){IDS.forEach(k=>document.getElementById("i_"+k).value=s[k]??"");}
+IDS.forEach(k=>document.getElementById("i_"+k).addEventListener("input",ev=>{s[k]=TXT.includes(k)?ev.target.value:n(ev.target.value);save();render();}));
+// f2 calculé à partir des composantes publiées des droits et taxes (valeur CAF ≈ FOB × (1 + fret international))
+document.querySelectorAll("#modeIntrant [data-f2]").forEach(b=>b.addEventListener("click",()=>{const fob=n(s.fob),fi=n(s.fu1)>0&&fob>0?n(s.fu1)/fob:n(s.f1)/100;s.f2=Math.round(((n(b.dataset.f2)+6.08)*(1+fi)+1.5)*10)/10;fill();save();render();}));
+document.getElementById("i_mid").addEventListener("click",()=>{F.forEach(f=>s[f.k]=(f.lo+f.hi)/2);R.forEach(f=>s[f.k]=(f.lo+f.hi)/2);fill();save();render();});
+
+// Surcoûts de l'importé, avec le fret en USD par unité s'il est renseigné
+let LBL="TCO de l'importé";
+function importCost(fob,k){ // k = facteur multiplicatif appliqué aux surcoûts (1 = médian)
+  let pct=0,abs=0;
+  F.forEach(f=>{ if(f.k==="f1"&&n(s.fu1)>0) abs+=n(s.fu1); else if(f.k==="f3"&&n(s.fu3)>0) abs+=n(s.fu3); else pct+=n(s[f.k]); });
+  return fob*(1+pct/100*k)+abs*k;
+}
+
+function render(){
+  const out=document.getElementById("i_res");
+  ROWS=[];
+  const u=s.unite?(" / "+e(s.unite)):" / unité";
+  const fob=n(s.fob),pl=n(s.ploc);
+  if(fob<=0||pl<=0){out.innerHTML='<div class="empty">Saisissez le prix FOB de l\'importé et le prix local rendu site pour appliquer le filtre TCO, ou chargez l\'exemple.</div>';return;}
+  const un=Math.min(n(s.u),100)/100;
+  const tco=importCost(fob,1), sf=tco/fob-1;
+  const sr=R.reduce((a,f)=>a+n(s[f.k]),0)/100;
+  const tloc=pl*(1+sr);
+  const tcoLo=importCost(fob,1-un), tcoHi=importCost(fob,1+un), tlocLo=pl*(1+sr*(1-un)), tlocHi=pl*(1+sr*(1+un));
+  const pass=tloc<=tco, worst=tlocHi<=tcoLo, best=tlocLo<=tcoHi;
+  const ceil=tco/(1+sr); // prix local maximal acceptable
+  const vsFob=(pl/fob-1)*100;
+  let h=`<p class="mini" style="margin:0 0 4px">${e(s.nom||"Intrant")} — filtre TCO du Jury Souverain</p>`;
+  h+=`<div class="formula">TCO<sub>import</sub> = P<sub>FOB</sub> × (1 + Σ f<sub>i</sub>) = ${money(fob)} × (1 + ${nf2.format(sf)}) = <strong>${money(tco)}${u}</strong></div>`;
+  h+=`<div class="formula">TCO<sub>local</sub> = P<sub>local</sub> × (1 + Σ r<sub>i</sub>) = ${money(pl)} × (1 + ${nf2.format(sr)}) = <strong>${money(tloc)}${u}</strong></div>`;
+  if(pass&&worst) h+=`<p class="big ok">Filtre satisfait, et le résultat est robuste : même dans le cas le moins favorable, l'offre locale reste moins chère.</p>`;
+  else if(pass) h+=`<p class="big ok">Filtre satisfait dans le cas médian, mais le résultat est fragile.</p><p style="max-width:80ch">Avec une incertitude de ± ${nf.format(un*100)} %, l'offre locale pourrait coûter plus cher que l'importé si les surcoûts d'importation sont au bas de la fourchette et les risques locaux au haut. Faites vérifier les chiffres par l'acheteur ou un transitaire avant de vous engager.</p>`;
+  else h+=`<p class="big ko">Filtre non satisfait aujourd'hui : l'offre locale dépasse le TCO de l'importé de ${money(tloc-tco)}${u}.</p>${best?`<p style="max-width:80ch">Dans le cas le plus favorable de la fourchette, le filtre serait satisfait : le résultat dépend des chiffres réels, à faire confirmer.</p>`:""}`;
+  if(pass&&vsFob>0) h+=`<p style="max-width:80ch">Le prix local est supérieur de ${nf.format(vsFob)} % au prix FOB affiché, mais inférieur au coût réel de l'importé rendu site, une fois les risques de l'offre locale comptés. C'est pourquoi le prix FOB ne doit jamais servir de référence.</p>`;
+  h+=`<div class="trio"><div><b>${money(tcoLo)} – ${money(tcoHi)}</b><span>coût réel de l'importé${u} (médian ${money(tco)})</span></div><div><b class="${pass?"ok":"ko"}">${money(tlocLo)} – ${money(tlocHi)}</b><span>coût réel de l'offre locale${u} (médian ${money(tloc)})</span></div><div><b>${money(ceil)}</b><span>prix local maximal acceptable${u}</span></div></div>`;
+  const g4=n(s.f4)+n(s.f5)+n(s.f6)+n(s.f9);
+  if(g4>18) h+=`<p class="mini" style="max-width:80ch">⚠ Stock, argent immobilisé, ruptures et acompte totalisent ${nf1.format(g4)} % du FOB, au-dessus des repères. Vérifiez qu'un même coût n'est pas compté deux fois : le stock tampon sert justement à éviter les ruptures.</p>`;
+  if(n(s.fu1)>0||n(s.fu3)>0) h+=`<p class="mini" style="max-width:80ch">Fret saisi en dollars par unité : ${n(s.fu1)>0?"international "+money(n(s.fu1))+" ("+nf.format(n(s.fu1)/fob*100)+" % du FOB)":""}${n(s.fu1)>0&&n(s.fu3)>0?" ; ":""}${n(s.fu3)>0?"corridor "+money(n(s.fu3))+" ("+nf.format(n(s.fu3)/fob*100)+" % du FOB)":""}.</p>`;
+
+  ROWS=[["TCO de l'importé (médian)",tco,"USD/unité"],["TCO de l'importé — bas",tcoLo,"USD/unité"],["TCO de l'importé — haut",tcoHi,"USD/unité"],["TCO de l'offre locale (médian)",tloc,"USD/unité"],["TCO de l'offre locale — bas",tlocLo,"USD/unité"],["TCO de l'offre locale — haut",tlocHi,"USD/unité"],["Prix local maximal acceptable",ceil,"USD/unité"],["Filtre TCO satisfait",pass?"oui":"non",""],["Résultat robuste",pass&&worst?"oui":"non",""]];
+  // Sur la durée de la commande ferme : actualisation et devise communes à tous les onglets
+  {const vm0=n(s.vm),yrs=Math.max(1,Math.round(n(s.dur)))/12;
+   if(vm0>0){const vy=vm0*12,d=tco-tloc,v=GCL.pv(vy*tco,yrs,GCL.fin().gi)-GCL.pv(vy*tloc,yrs,GCL.fin().gl),raw=vy*d*yrs,rev=GCL.pv(vy*pl,yrs),loss=GCL.cdfLoss(vy*pl,yrs);
+    h+=`<h3>Sur la durée de la commande ferme (${nf1.format(yrs)} an${yrs>1?"s":""}, au prix actuel)</h3><div class="trio"><div><b class="${v>=0?"ok":"ko"}">${money(v)}</b><span>${v>=0?"économie":"surcoût"} actualisé pour l'acheteur</span></div><div><b>${money(raw)}</b><span>même montant, non actualisé</span></div>${loss>0?`<div><b class="ko">${money(loss)}</b><span>perte de change actualisée pour la PME payée en CDF fixe</span></div>`:""}</div>`;
+    h+=GCL.cdfAdvice(loss,rev)+`<p class="mini" style="max-width:80ch">${GCL.finNote()} L'effet de la courbe d'apprentissage n'est pas inclus ici : il est traité ci-dessous.</p>`;
+    ROWS.push(["Économie actualisée pour l'acheteur sur la commande ferme",v,"USD"],["Même montant non actualisé",raw,"USD"],["Perte de change actualisée de la PME (CDF fixe)",loss,"USD"]);}}
+  // Courbe d'apprentissage : le coût de production doit passer sous le prix local maximal acceptable
+  const r=n(s.r)/100, q0=Math.max(1,n(s.q0)), vm=n(s.vm), dur=Math.max(1,Math.round(n(s.dur)));
+  LBL=pass?"TCO de l'importé":"prix local maximal acceptable";
+  h+=`<h3>Courbe d'apprentissage (loi de Wright)</h3>`;
+  if(!(r>0&&r<1)){ h+=`<p class="mini">Indiquez un taux d'apprentissage inférieur à 100 % pour calculer le volume de rupture.</p>`; out.innerHTML=h; return; }
+  const b=-Math.log2(r), C1=pl*Math.pow(q0,b);
+  const C=q=>C1*Math.pow(q,-b);
+  h+=`<div class="formula">C(Q) = C<sub>1</sub> × Q<sup>−b</sup> avec b = −log<sub>2</sub>(${nf2.format(r)}) = ${nf2.format(b)} ; C<sub>1</sub> = ${money(C1)} (déduit du prix actuel à ${nf.format(q0)} unités)</div>`;
+  if(pass){
+    const qEnd=q0+vm*dur;
+    h+=`<p style="max-width:80ch">La PME est déjà compétitive. Si la commande ferme porte sur ${nf.format(vm*dur)} unités, son coût unitaire pourrait descendre vers ${money(C(Math.max(qEnd,q0)))}${u} en fin de contrat, ce qui renforce la marge de sécurité.</p>`;
+    h+=`<div class="lc">${chart(C,q0,Math.max(qEnd,q0*2),tco,fob,null,qEnd)}</div>`;
+  } else {
+    const qs=Math.pow(C1/ceil,1/b);
+    const need=qs-q0, vol=vm*dur;
+    const learn = C1/(1-b)*(Math.pow(qs,1-b)-Math.pow(q0,1-b)) - ceil*(qs-q0);
+    h+=`<div class="formula">Q* = (C<sub>1</sub> / P<sub>max</sub>)<sup>1/b</sup> = <strong>${nf.format(Math.ceil(qs))} unités cumulées</strong>, avec P<sub>max</sub> = TCO<sub>import</sub> ÷ (1 + Σ r<sub>i</sub>) = ${money(ceil)}</div>`;
+    h+=`<div class="trio"><div><b>${nf.format(Math.ceil(need))}</b><span>unités encore à produire pour atteindre Q*</span></div>`;
+    if(vm>0){
+      const m=Math.ceil(need/vm);
+      h+=`<div><b class="${m<=dur?"ok":"ko"}">${m<=dur?"Mois "+nf.format(m):"Non atteint"}</b><span>${m<=dur?`compétitivité atteinte pendant la commande ferme de ${nf.format(dur)} mois`:`en ${nf.format(dur)} mois, la commande ferme ne suffit pas`}</span></div>`;
+    } else h+=`<div><b>—</b><span>Indiquez le volume mensuel de la commande ferme</span></div>`;
+    h+=`<div><b>${money(learn)}</b><span>coût total de l'apprentissage : surcoût cumulé jusqu'à Q*</span></div></div>`;
+    if(vm>0){
+      const m=Math.ceil(need/vm);
+      if(m<=dur) h+=`<p style="max-width:80ch"><strong>La commande ferme ne supprime pas l'écart de coût initial ; elle finance le chemin qui y met fin.</strong> Avec ${nf.format(vm)} unités par mois, la PME atteint le prix maximal acceptable vers le mois ${nf.format(m)}. Ce résultat suppose que l'apprentissage se produise réellement : prévoyez un point de contrôle à mi-parcours.</p>`;
+      else h+=`<p style="max-width:80ch">Avec ces paramètres, la commande ferme ne suffit pas. Il faudrait garantir environ <strong>${nf.format(Math.ceil(need/dur))} unités par mois</strong> sur ${nf.format(dur)} mois, ou réduire le coût de départ (procédé, échelle, intrants locaux).</p>`;
+    }
+    if(vm>0){const mid=Math.max(1,Math.round(dur/2));h+=`<p class="mini" style="max-width:80ch"><strong>Point de contrôle à mi-parcours (mois ${nf.format(mid)})</strong> : le coût unitaire attendu est d'environ ${money(C(q0+vm*mid))}${u}. S'il dépasse ce niveau de plus de 10 %, l'apprentissage est plus lent que prévu : revoyez le plan de production ou le volume de la commande ferme.</p>`;}
+    h+=`<div class="lc">${chart(C,q0,Math.max(qs*1.25,q0+vol),ceil,fob,qs,q0+vol)}</div>`;
+  }
+  h+=`<p class="mini" style="margin-top:12px">Hypothèses : le prix local suit l'évolution du coût unitaire de production ; un taux d'apprentissage de 85 % est courant en industrie de série, 90 % est plus prudent pour une petite PME ; la loi de Wright ignore les investissements par paliers (nouvelle ligne, nouveau four). Les risques de l'offre locale et les facteurs f7 à f10 sont des repères indicatifs GCL. La règle P<sub>local</sub> ≤ TCO<sub>import</sub> est une doctrine du Livre Blanc GCL, non une norme légale. Résultats indicatifs, sans valeur d'attestation.</p>`;
+  out.innerHTML=h;
+}
+
+function chart(C,q0,qmax,tco,fob,qs,qEnd){
+  const W=900,H=300,L=96,R=24,T=18,B=40, n0=Math.max(1,q0);
+  const ymax=Math.max(C(n0),tco)*1.08, ymin=Math.min(fob,C(qmax))*0.9;
+  const X=q=>L+(W-L-R)*(q-n0)/(qmax-n0||1), Y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coût unitaire local selon le volume cumulé produit">`;
+  for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--muted)" font-family="Barlow,Arial">${nf.format(Math.round(v))}</text>`;}
+  for(let k=0;k<=5;k++){const q=n0+(qmax-n0)*k/5;s+=`<text x="${X(q)}" y="${H-16}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Barlow,Arial">${nf.format(Math.round(q))}</text>`;}
+  s+=`<text x="${(L+W-R)/2}" y="${H-2}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Barlow,Arial">volume cumulé produit (unités)</text>`;
+  if(qEnd&&qEnd>n0&&qEnd<=qmax){s+=`<rect x="${X(n0)}" y="${T}" width="${X(qEnd)-X(n0)}" height="${H-T-B}" fill="var(--malachite)" opacity=".08"/><text x="${X(qEnd)-6}" y="${T+14}" text-anchor="end" font-size="12" fill="var(--malachite)" font-family="Barlow,Arial">période de la commande ferme</text>`;}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(tco)}" y2="${Y(tco)}" stroke="var(--copper)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="${W-R}" y="${Y(tco)-6}" text-anchor="end" font-size="13" fill="var(--copper)" font-family="Barlow,Arial" font-weight="600">${LBL}</text>`;
+  if(fob>=ymin){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(fob)}" y2="${Y(fob)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${W-R}" y="${Y(fob)-6}" text-anchor="end" font-size="12" fill="var(--muted)" font-family="Barlow,Arial">prix FOB affiché</text>`;}
+  let pts=[];for(let i=0;i<=80;i++){const q=n0+(qmax-n0)*i/80;pts.push(`${X(q).toFixed(1)},${Y(C(q)).toFixed(1)}`);}
+  s+=`<polyline points="${pts.join(" ")}" fill="none" stroke="var(--malachite)" stroke-width="3.5" stroke-linejoin="round"/>`;
+  s+=`<text x="${X(n0)+8}" y="${Y(C(n0))+16}" font-size="13" fill="var(--malachite)" font-family="Barlow,Arial" font-weight="600">coût local</text>`;
+  if(qs&&qs<=qmax){s+=`<line x1="${X(qs)}" x2="${X(qs)}" y1="${T}" y2="${H-B}" stroke="var(--navy)" stroke-width="1.5"/><circle cx="${X(qs)}" cy="${Y(tco)}" r="5" fill="var(--navy)"/><text x="${X(qs)+6}" y="${H-B-8}" font-size="13" fill="var(--navy)" font-family="Barlow,Arial" font-weight="600">Q* = ${nf.format(Math.ceil(qs))}</text>`;}
+  return s+'</svg>';
+}
+
+let ROWS=[];
+GCL.register("intrant",{get:()=>s,set:o=>{s=Object.assign(blank(),o||{});fill();save();render();},rows:()=>ROWS,render:()=>render()});
+window.GCLIntrant={example(){s=Object.assign(blank(),EX);fill();save();render();},reset(){s=blank();fill();save();render();}};
+fill();render();
+})();
+</script>
+<!--/GCL:intrant-->
+
+
+<!--GCL:service-->
+<div id="modeService" hidden>
+  <section class="panel">
+    <h2>Service, maintenance ou consultance</h2>
+    <p class="lead">Comparez deux offres de service sur leur coût complet pour l'entreprise, et non sur le seul tarif journalier. Un prestataire non-résident ne paie ni fret ni douane, mais il génère d'autres coûts : mobilisation, séjour, formalités, fiscalité non récupérable, délais d'arrivée, supervision et dépendance après son départ.</p>
+    <div class="ig">
+      <label style="grid-column:span 2">Objet de la prestation<input id="sv_objet" type="text" placeholder="Ex. : audit de maintenance des broyeurs — Kolwezi"></label>
+      <label>Nature de la prestation<select id="sv_nature">
+        <option>Consultance, étude ou audit</option><option>Service technique ou maintenance</option><option>Ingénierie ou assistance technique</option>
+        <option>Formation</option><option>Prestation récurrente (gardiennage, restauration, nettoyage, transport)</option><option>Numérique et logiciels</option></select></label>
+      <label>Client / donneur d'ordres<input id="sv_client" type="text" placeholder="Nom de l'entreprise"></label>
+      <label>Coût d'une heure d'arrêt <span class="rng">USD, production perdue</span><input id="sv_arret" type="number" min="0" step="50"></label>
+      <label>Coût d'une semaine d'attente <span class="rng">USD, travaux ou décisions retardés</span><input id="sv_attente" type="number" min="0" step="500"></label>
+      <label>Coût d'une journée du personnel interne <span class="rng">USD, temps passé à encadrer le prestataire</span><input id="sv_interne" type="number" min="0" step="10"></label>
+      <label>Nombre de livrables <span class="rng">rapports, interventions ou lots attendus</span><input id="sv_livr" type="number" min="1" step="1"></label>
+      <label>Coefficient de bonification IVP <span class="rng">% (grille IVP : 20 % ; préférence GCL, base légale à confirmer)</span><input id="sv_coef" type="number" min="0" max="100" step="1"></label>
+      <label>Durée du contrat <span class="rng">années ; 1 pour une mission ponctuelle, davantage pour une prestation récurrente</span><input id="sv_ans" type="number" min="0" max="20" step="1"></label>
+      <label>Incertitude sur les coûts cachés <span class="rng">± % ; 25 % par défaut, 10 % si les chiffres sont vérifiés</span><input id="sv_u" type="number" min="0" max="100" step="5"></label>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Les deux offres</h2>
+    <p class="lead">Montants en dollars américains, hors taxes récupérables. Laissez les honoraires à zéro pour ignorer une colonne.</p>
+    <div class="scroll"><table class="mx" id="sv_matrix"></table></div>
+    <div class="status" id="sv_status" aria-live="polite"></div>
+  </section>
+  <section class="irep doc" id="sv_res" aria-live="polite"></section>
+  <section class="panel">
+    <h2>Méthode de calcul</h2>
+    <div class="note">
+      <p><strong>TCO<sub>service</sub> = H × (1 + Σ g<sub>i</sub>) + M</strong>, où H est le montant des honoraires (jours-homme × tarif journalier + forfait).</p>
+      <p><strong>Facteurs g<sub>i</sub></strong>, proportionnels aux honoraires : retenue fiscale sur prestataire non-résident prise en charge par le client (calculée en brut : H × t / (1 − t)), frais bancaires de transfert, risque de change, reprises et corrections des livrables, coût de l'acompte (acompte × taux d'actualisation × durée entre paiement et livraison).</p>
+      <p><strong>Coûts fixes M</strong> : mobilisation (allers-retours × billet et transport jusqu'au site, visas et permis par intervenant), séjour (jours sur site × hébergement et per diem, sécurité et assurances), attente (délai de mobilisation × coût d'une semaine d'attente), arrêts (interventions urgentes × délai d'arrivée × coût d'une heure d'arrêt), supervision interne, missions de rappel après le départ du prestataire, risque de non-conformité contenu local (probabilité × coût).</p>
+      <p><strong>Coût par livrable</strong> = TCO ÷ nombre de livrables : c'est la bonne unité de comparaison en consultance, plutôt que le tarif journalier.</p>
+      <p><strong>TCO évalué IVP</strong> = TCO × (1 − IVP/100 × coefficient), pour comparer les offres uniquement ; le montant contractuel reste le prix réel. <strong>Valeur locale</strong> = TCO × part des dépenses réalisées en RDC.</p>
+      <p><strong>Conformité.</strong> Les activités relevant de la sous-traitance sont réservées aux entreprises éligibles au sens de la législation sur la sous-traitance ; en cas de doute, l'avis de l'ARSP fait foi. La retenue sur les services rendus par des non-résidents est de 14 % du montant brut (PwC, Tax Summaries, revu le 21 avril 2026) ; les conventions avec la Belgique et l'Afrique du Sud exonèrent en général les prestataires résidents de ces pays. Le calcul en brut, quand le client prend la retenue à sa charge, reste à confirmer auprès de la DGI.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const PME=false;
+const HEADS=["Offre A","Offre B"], NAMES=["Prestataire A","Prestataire B"];
+const P=[
+ {grp:"Identification"},
+ {k:"nom",label:"Nom du prestataire",type:"text"},
+ {k:"origine",label:"Implantation",type:"select",opts:["Prestataire local (RDC)","Prestataire étranger avec équipe en RDC","Prestataire étranger non-résident"]},
+ {k:"ivp",label:"Score IVP-PME",sub:"sur 100, issu de la grille IVP",unit:"/100",step:1,max:100},
+ {k:"local",label:"Part des dépenses réalisées en RDC",unit:"%",step:5,max:100},
+ {grp:"Honoraires"},
+ {k:"jh",label:"Jours-homme facturés",unit:"j",step:1},
+ {k:"tj",label:"Tarif journalier",unit:"USD/j",step:50},
+ {k:"forfait",label:"Forfait ou frais fixes facturés",sub:"logiciels, licences, matériel refacturé",unit:"USD",step:500},
+ {grp:"Mobilisation et séjour"},
+ {k:"interv",label:"Intervenants mobilisés",unit:"pers.",step:1},
+ {k:"voy",label:"Allers-retours au total",sub:"toutes personnes et rotations confondues",unit:"nb",step:1},
+ {k:"billet",label:"Billet aller-retour",sub:"par voyage",unit:"USD",step:100},
+ {k:"tloc",label:"Transport jusqu'au site",sub:"par voyage : vol intérieur, route, escorte",unit:"USD",step:50},
+ {k:"visa",label:"Visas, permis de travail, autorisations",sub:"par intervenant",unit:"USD",step:50},
+ {k:"jsite",label:"Jours-personne sur site",unit:"j",step:1},
+ {k:"sejour",label:"Hébergement et per diem",sub:"par jour et par personne",unit:"USD/j",step:10},
+ {k:"secu",label:"Sécurité et assurances",sub:"total de la mission",unit:"USD",step:500},
+ {grp:"Fiscalité et paiement"},
+ {k:"ret",label:"Retenue sur prestataire non-résident",sub:"14 % du montant brut (PwC, Tax Summaries, revu en avril 2026) ; 0 pour un prestataire établi en RDC, ou résident de Belgique ou d'Afrique du Sud si la convention fiscale l'exonère",unit:"%",step:0.5,max:50},
+ {k:"brut",label:"Retenue prise en charge par le client",sub:"« Oui » si le contrat prévoit des honoraires nets de retenue",type:"select",opts:["Oui","Non"]},
+ {k:"fb",label:"Frais bancaires de transfert",sub:"en % des honoraires",unit:"%",step:0.5,max:20},
+ {k:"chg",label:"Risque de change",sub:"0 si honoraires en USD ou en CDF fixe",unit:"%",step:0.5,max:50},
+ {k:"ac",label:"Acompte à la signature",sub:"en % des honoraires",unit:"%",step:5,max:100},
+ {grp:"Délais et disponibilité"},
+ {k:"delai",label:"Délai de mobilisation",sub:"de la commande à l'arrivée sur site",unit:"sem.",step:1},
+ {k:"duree",label:"Durée de la mission",unit:"sem.",step:1},
+ {k:"urg",label:"Interventions urgentes prévisibles",sub:"pendant le contrat",unit:"nb",step:1},
+ {k:"arrh",label:"Délai d'arrivée en urgence",sub:"de l'appel à la présence sur site",unit:"h",step:1},
+ {grp:"Qualité, dépendance et conformité"},
+ {k:"sup",label:"Supervision par le personnel interne",sub:"accompagnement, interprétariat, accès au site",unit:"j",step:1},
+ {k:"rep",label:"Reprises et corrections des livrables",sub:"en % des honoraires",unit:"%",step:1,max:100},
+ {k:"rappel",label:"Missions de rappel après la fin du contrat",sub:"savoir-faire non transféré aux équipes locales",unit:"USD",step:1000},
+ {k:"rprob",label:"Probabilité de non-conformité contenu local",unit:"%",step:1,max:100},
+ {k:"rmont",label:"Coût estimé en cas de non-conformité",sub:"sanction, remplacement du prestataire, retard",unit:"USD",step:1000},
+ {k:"dprob",label:"Probabilité de défaillance du prestataire",sub:"à renseigner pour chaque offre : abandon, compétences insuffisantes, livrables inutilisables",unit:"%",step:1,max:100},
+ {k:"dmont",label:"Coût en cas de défaillance",sub:"nouvelle consultation, retard du projet, production perdue",unit:"USD",step:1000},
+];
+const NK=P.filter(p=>p.k&&!p.type).map(p=>p.k);
+const SK=["objet","nature","client","arret","attente","interne","livr","coef","u","ans"], STXT=["objet","nature","client"];
+const CAT=[
+ {k:"hon",label:"Honoraires",c:"var(--navy)"},
+ {k:"fis",label:"Fiscalité et frais financiers",c:"#7A4E9C"},
+ {k:"mob",label:"Mobilisation et séjour",c:"var(--copper)"},
+ {k:"del",label:"Attente et arrêts",c:"var(--alert)"},
+ {k:"qua",label:"Supervision et reprises",c:"var(--copper-2)"},
+ {k:"dep",label:"Dépendance, non-conformité et défaillance",c:"#5D6D7E"},
+];
+const KEY="gcl-tco-service-v1";
+const bo=i=>{const o={nom:"",origine:i===0?"Prestataire local (RDC)":"Prestataire étranger non-résident",brut:"Oui"};NK.forEach(k=>o[k]=0);return o;};
+const blank=()=>({set:{objet:"",nature:"Consultance, étude ou audit",client:"",arret:0,attente:0,interne:0,livr:1,taux:12,coef:20,u:25,ans:1},off:[bo(0),bo(1)]});
+const EX={set:{objet:"Audit et plan de maintenance des broyeurs (exemple fictif)",nature:"Service technique ou maintenance",client:"Exemple",arret:500,attente:3000,interne:150,livr:4,taux:12,coef:20,u:25,ans:1},
+ off:[
+  {nom:PME?"Votre entreprise (exemple)":"Bureau local A",origine:"Prestataire local (RDC)",ivp:85,local:90,jh:40,tj:550,forfait:0,interv:2,voy:4,billet:0,tloc:150,visa:0,jsite:40,sejour:80,secu:500,ret:0,brut:"Non",fb:0.5,chg:0,ac:30,delai:1,duree:6,urg:1,arrh:6,sup:8,rep:10,rappel:0,rprob:0,rmont:0,dprob:10,dmont:15000},
+  {nom:PME?"Concurrent étranger (exemple)":"Cabinet étranger B",origine:"Prestataire étranger non-résident",ivp:0,local:10,jh:40,tj:1200,forfait:0,interv:2,voy:4,billet:1500,tloc:400,visa:900,jsite:40,sejour:250,secu:2000,ret:14,brut:"Oui",fb:1.5,chg:0,ac:30,delai:4,duree:6,urg:1,arrh:48,sup:10,rep:5,rappel:8000,rprob:25,rmont:20000,dprob:3,dmont:30000}
+ ]};
+let st=(()=>{try{const x=localStorage.getItem(KEY);if(!x)return null;const v=JSON.parse(x);const b=blank();return {set:Object.assign(b.set,v.set||{}),off:[0,1].map(i=>Object.assign(bo(i),(v.off||[])[i]||{}))};}catch(e){return null;}})()||blank();
+const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}), nf2=new Intl.NumberFormat("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const n=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:0;};
+const e=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=v=>nf.format(Math.round(v))+" USD";
+let tm=null;
+function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st));document.getElementById("sv_status").textContent="Brouillon enregistré dans ce navigateur.";}catch(err){}},400);}
+
+function build(){
+  let h='<thead><tr><th scope="col">Paramètre</th>';
+  for(let i=0;i<2;i++)h+=`<th scope="col"><div class="offer-head"><span class="offer-tag" style="color:${i?"var(--copper)":"var(--malachite)"}">${HEADS[i]}</span></div></th>`;
+  h+='</tr></thead><tbody>';
+  P.forEach(p=>{
+    if(p.grp){h+=`<tr class="grp"><td colspan="3">${p.grp}</td></tr>`;return;}
+    h+=`<tr><th scope="row" class="param">${p.label}${p.sub?`<small>${p.sub}</small>`:""}</th>`;
+    for(let i=0;i<2;i++){const id=`sv${i}_${p.k}`,a=e(p.label+" — "+HEADS[i]);
+      if(p.type==="text")h+=`<td><input id="${id}" type="text" aria-label="${a}" placeholder="${NAMES[i]}"></td>`;
+      else if(p.type==="select")h+=`<td><select id="${id}" aria-label="${a}">${p.opts.map(o=>`<option>${o}</option>`).join("")}</select></td>`;
+      else h+=`<td><div class="cellf"><input id="${id}" type="number" min="0" ${p.max?`max="${p.max}"`:""} step="${p.step||1}" inputmode="decimal" aria-label="${a}"><span class="unit">${p.unit||""}</span></div></td>`;}
+    h+='</tr>';});
+  document.getElementById("sv_matrix").innerHTML=h+'</tbody>';
+}
+function fill(){
+  SK.forEach(k=>document.getElementById("sv_"+k).value=st.set[k]??"");
+  st.off.forEach((o,i)=>P.forEach(p=>{if(p.k)document.getElementById(`sv${i}_${p.k}`).value=o[p.k]??"";}));
+}
+function wire(){
+  SK.forEach(k=>{const el=document.getElementById("sv_"+k);el.addEventListener(el.tagName==="SELECT"?"change":"input",ev=>{st.set[k]=STXT.includes(k)?ev.target.value:n(ev.target.value);save();render();});});
+  for(let i=0;i<2;i++)P.forEach(p=>{if(!p.k)return;const el=document.getElementById(`sv${i}_${p.k}`);
+    el.addEventListener(p.type==="select"?"change":"input",ev=>{st.off[i][p.k]=p.type?ev.target.value:n(ev.target.value);save();render();});});
+}
+
+function calc(o,S){
+  const H=n(o.jh)*n(o.tj)+n(o.forfait);
+  const t=Math.min(n(o.ret),95)/100;
+  const R=o.brut==="Oui"&&t>0?H*t/(1-t):0;
+  const bank=H*n(o.fb)/100, chg=H*n(o.chg)/100, rew=H*n(o.rep)/100;
+  const acomp=H*n(o.ac)/100*GCL.fin().r*(n(o.delai)+n(o.duree))/52;
+  const mob=n(o.voy)*(n(o.billet)+n(o.tloc))+n(o.interv)*n(o.visa);
+  const sej=n(o.jsite)*n(o.sejour)+n(o.secu);
+  const att=n(o.delai)*n(S.attente);
+  const arr=n(o.urg)*n(o.arrh)*n(S.arret);
+  const sup=n(o.sup)*n(S.interne);
+  const rap=n(o.rappel), rsk=n(o.rprob)/100*n(o.rmont), dfl=n(o.dprob)/100*n(o.dmont);
+  const g=R+bank+chg+rew+acomp, M=mob+sej+att+arr+sup+rap+rsk+dfl, tco=H+g+M;
+  const items=[["Retenue fiscale prise en charge",R],["Frais bancaires",bank],["Risque de change",chg],["Reprises des livrables",rew],["Coût de l'acompte",acomp],
+    ["Billets, transport et formalités",mob],["Hébergement, per diem et sécurité",sej],["Attente de mobilisation",att],["Arrêts en attendant l'intervenant",arr],
+    ["Supervision interne",sup],["Missions de rappel",rap],["Risque de non-conformité",rsk],["Risque de défaillance du prestataire",dfl]];
+  return {H,R,g,M,tco,sg:H>0?g/H:0,mult:H>0?tco/H:0,items,
+    cat:{hon:H,fis:R+bank+chg+acomp,mob:mob+sej,del:att+arr,qua:sup+rew,dep:rap+rsk+dfl},
+    ivpT:tco*(1-n(o.ivp)/100*n(S.coef)/100),loc:tco*n(o.local)/100,unit:tco/Math.max(1,n(S.livr))};
+}
+
+function bars(rs,act){
+  const W=900,L=170,R=20,BH=34,G=22,T=10,H=T+act.length*(BH+G)+10, mx=Math.max(...act.map(i=>rs[i].tco))||1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Décomposition du coût complet par offre">`;
+  act.forEach((i,r)=>{const y=T+r*(BH+G);let x=L;
+    s+=`<text x="${L-10}" y="${y+BH/2+5}" text-anchor="end" font-size="15" font-family="Barlow,Arial" font-weight="600" fill="var(--ink)">${e(HEADS[i])}</text>`;
+    CAT.forEach(c=>{const w=(W-L-R)*rs[i].cat[c.k]/mx;if(w>0){s+=`<rect x="${x}" y="${y}" width="${w}" height="${BH}" fill="${c.c}"><title>${c.label} : ${usd(rs[i].cat[c.k])}</title></rect>`;x+=w;}});
+  });
+  s+='</svg>';
+  s+='<div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin-top:6px">'+CAT.map(c=>`<span><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:${c.c};margin-right:6px;vertical-align:-1px"></i>${c.label}</span>`).join("")+'</div>';
+  return s;
+}
+
+function render(){
+  const out=document.getElementById("sv_res"),S=st.set;
+  ROWS=[];
+  const rs=st.off.map(o=>calc(o,S)), act=[0,1].filter(i=>rs[i].H>0);
+  const nm=i=>e(st.off[i].nom||NAMES[i]);
+  if(!act.length){out.innerHTML='<div class="empty">Saisissez au moins les jours-homme et le tarif journalier d\'une offre, ou chargez l\'exemple.</div>';return;}
+  let h=`<p class="mini" style="margin:0 0 4px">${e(S.objet||"Prestation")} — ${e(S.nature)}${S.client?" — "+e(S.client):""}</p>`;
+  if(act.length===2){
+    const [a,b]=[rs[0],rs[1]], best=a.tco<=b.tco?0:1, oth=1-best, hb=a.H<=b.H?0:1;
+    const gap=rs[oth].tco-rs[best].tco;
+    h+=`<p class="big ok">${nm(best)} : coût complet le plus bas, ${usd(gap)} de moins (${nf.format(gap/rs[oth].tco*100)} %).</p>`;
+    if(hb!==best)h+=`<p style="max-width:80ch">Sur les seuls honoraires, ${nm(hb)} paraît moins cher de ${usd(rs[1-hb].H-rs[hb].H)}. Une fois les coûts cachés comptés, le classement s'inverse : le tarif journalier ne suffit pas pour choisir un prestataire.</p>`;
+    else h+=`<p style="max-width:80ch">${nm(best)} est aussi le moins cher sur les honoraires ; les coûts cachés creusent l'écart.</p>`;
+    const uu=Math.min(n(S.u),100)/100, hb2=r=>r.tco-r.H, bw=rs[best].H+hb2(rs[best])*(1+uu), ow=rs[oth].H+hb2(rs[oth])*(1-uu);
+    h+= bw<=ow ? `<p style="max-width:80ch"><strong>Résultat robuste.</strong> Même si les coûts cachés de ${nm(best)} sont sous-estimés de ${nf.format(uu*100)} % et ceux de l'autre offre surestimés d'autant, le classement ne change pas (${usd(bw)} contre ${usd(ow)}).</p>`
+               : `<p style="max-width:80ch"><strong>Résultat fragile.</strong> Avec une incertitude de ± ${nf.format(uu*100)} % sur les coûts cachés, le classement pourrait s'inverser (${usd(bw)} contre ${usd(ow)} dans le cas le moins favorable). Faites vérifier les hypothèses les plus lourdes avant de décider.</p>`;
+  }
+  act.forEach(i=>{const r=rs[i];
+    h+=`<h3>${HEADS[i]} — ${nm(i)}</h3>`;
+    h+=`<div class="formula">TCO<sub>service</sub> = H × (1 + Σ g<sub>i</sub>) + M = ${usd(r.H)} × (1 + ${nf2.format(r.sg)}) + ${usd(r.M)} = <strong>${usd(r.tco)}</strong></div>`;
+    h+=`<div class="trio"><div><b>${usd(r.tco)}</b><span>coût complet, soit ${nf2.format(r.mult)} fois les honoraires</span></div><div><b>${usd(r.unit)}</b><span>coût par livrable (${nf.format(Math.max(1,n(S.livr)))} livrable${n(S.livr)>1?"s":""})</span></div><div><b>${usd(r.ivpT)}</b><span>TCO évalué IVP (comparaison uniquement)</span></div><div><b>${usd(r.loc)}</b><span>valeur dépensée en RDC</span></div></div>`;
+  });
+  const ans=n(S.ans);
+  act.forEach(i=>{const r=rs[i];ROWS.push([HEADS[i]+" — honoraires",r.H,"USD"],[HEADS[i]+" — facteurs proportionnels (Σg)",r.sg,""],[HEADS[i]+" — coûts fixes (M)",r.M,"USD"],[HEADS[i]+" — TCO",r.tco,"USD"],[HEADS[i]+" — coût par livrable",r.unit,"USD"],[HEADS[i]+" — TCO évalué IVP",r.ivpT,"USD"]);});
+  if(ans>1){
+    h+=`<h3>Sur ${nf.format(ans)} ans de contrat (valeurs actualisées)</h3><div class="trio">`+act.map(i=>{const v=GCL.pv0(rs[i].tco,ans,st.off[i].origine==="Prestataire local (RDC)"?GCL.fin().gl:GCL.fin().gi);ROWS.push([HEADS[i]+` — TCO actualisé sur ${ans} ans`,v,"USD"]);return `<div><b>${usd(v)}</b><span>${e(HEADS[i])} : coût complet actualisé</span></div>`;}).join("")+`</div>`;
+  }
+  {const li=act.find(i=>st.off[i].origine==="Prestataire local (RDC)");
+   if(li!==undefined){const yrs=ans>1?ans:n(st.off[li].duree)/52;
+     if(yrs>0){const revY=ans>1?rs[li].H:rs[li].H/yrs,loss=GCL.cdfLoss(revY,yrs);
+       if(loss>0){h+=GCL.cdfAdvice(loss,GCL.pv(revY,yrs));ROWS.push(["Perte de change actualisée du prestataire local (CDF fixe)",loss,"USD"]);}}}}
+  h+=`<p class="mini" style="max-width:80ch">${GCL.finNote()}</p>`;
+  h+=`<h3>Décomposition du coût complet</h3>`+bars(rs,act);
+  // Coûts cachés principaux
+  const hid=i=>rs[i].items.filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]).slice(0,4);
+  if(act.length===2){
+    const f=st.off[1].origine!=="Prestataire local (RDC)"?1:(st.off[0].origine!=="Prestataire local (RDC)"?0:null);
+    if(f!==null&&hid(f).length){
+      h+=`<h3>${PME?"Argumentaire pour votre client":"Ce que le tarif journalier ne montre pas"}</h3>`;
+      h+=`<p style="max-width:80ch">${PME?`Face à ${nm(f)}, rappelez à votre client que`:`Pour ${nm(f)},`} le coût complet dépasse les honoraires de <strong>${usd(rs[f].tco-rs[f].H)}</strong> (+${nf.format((rs[f].mult-1)*100)} %). Les principaux postes :</p><ul style="max-width:80ch">`+hid(f).map(x=>`<li>${x[0]} : ${usd(x[1])}</li>`).join("")+`</ul>`;
+      if(PME)h+=`<p style="max-width:80ch">Ajoutez à cet argument ce qui ne se chiffre pas facilement : vos équipes restent après la mission, le savoir-faire se transmet au personnel du client et la prestation contribue à sa conformité contenu local.</p>`;
+    }
+  }
+  h+=`<p class="mini" style="margin-top:12px">Résultats indicatifs : ils dépendent entièrement des hypothèses saisies et ne constituent ni une attestation de conformité ni un avis fiscal ou juridique. Taux de retenue et éligibilité à confirmer auprès de la DGI et de l'ARSP.</p>`;
+  out.innerHTML=h;
+}
+
+let ROWS=[];
+GCL.register("service",{get:()=>st,set:o=>{if(o&&typeof o.set==="object"&&Array.isArray(o.off)){const b=blank();st={set:Object.assign(b.set,o.set),off:[0,1].map(i=>Object.assign(bo(i),o.off[i]||{}))};fill();save();render();}},rows:()=>ROWS,render:()=>render()});
+window.GCLService={example(){st=JSON.parse(JSON.stringify(EX));fill();save();render();},reset(){st=blank();fill();save();render();}};
+build();wire();fill();render();
+})();
+</script>
+<!--/GCL:service-->
+
+</main>
+<script>
+(function(){
+  const tabs={equip:"tabEquip",intrant:"tabIntr",service:"tabServ"},panes={equip:"modeEquip",intrant:"modeIntrant",service:"modeService"},csv=document.getElementById("bCsv");
+  let csvWasHidden=csv?csv.hidden:true, cur=null;
+  function set(m){if(!tabs[m])m="equip";
+    if(csv){if(cur==="equip"&&m!=="equip"){csvWasHidden=csv.hidden;csv.hidden=true;}else if(cur!=="equip"&&m==="equip"){csv.hidden=csvWasHidden;}else if(cur===null&&m!=="equip"){csv.hidden=true;}}
+    cur=m;window.__mode=m;
+    for(const k in tabs){document.getElementById(panes[k]).hidden=k!==m;document.getElementById(tabs[k]).setAttribute("aria-selected",String(k===m));}
+    try{localStorage.setItem("gcl-tco-mode",m);}catch(e){}}
+  for(const k in tabs)document.getElementById(tabs[k]).addEventListener("click",()=>set(k));
+  let m="equip";try{m=localStorage.getItem("gcl-tco-mode")||"equip";}catch(e){}
+  set(m);
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+const N_OFF = 3;
+const PARAMS = [
+  {grp:"Identification"},
+  {k:"nom", label:"Nom du fournisseur", type:"text"},
+  {k:"origine", label:"Implantation", type:"select", opts:["Fournisseur local (RDC)","Importateur établi en RDC","Fournisseur étranger"]},
+  {k:"ivp", label:"Score IVP-PME", sub:"sur 100, issu de la grille IVP", unit:"/100", step:1, max:100},
+  {k:"local", label:"Part des dépenses réalisées en RDC", unit:"%", step:5, max:100},
+  {grp:"Coûts initiaux"},
+  {k:"prix", label:"Prix d'achat", unit:"USD", step:1000},
+  {k:"fret", label:"Fret et assurance transport", unit:"USD", step:500},
+  {k:"droits", label:"Droits et taxes d'importation non récupérables", sub:"en % du prix d'achat", unit:"%", step:0.5, max:100},
+  {k:"dedouan", label:"Frais de dédouanement et de transit", unit:"USD", step:500},
+  {k:"pertes", label:"Pertes, avaries et attentes aux frontières", sub:"en % du prix d'achat", unit:"%", step:0.5, max:100},
+  {k:"install", label:"Installation et mise en service", unit:"USD", step:500},
+  {k:"form", label:"Formation des équipes", unit:"USD", step:500},
+  {grp:"Délais et conditions de paiement"},
+  {k:"delai", label:"Délai de livraison et de mise en service", sub:"de la commande au démarrage", unit:"sem.", step:1},
+  {k:"acompte", label:"Acompte versé à la commande", sub:"en % du prix d'achat", unit:"%", step:5, max:100},
+  {k:"change", label:"Risque de change", sub:"marge en % du prix, 0 si prix en USD ou en CDF fixe", unit:"%", step:0.5, max:100},
+  {grp:"Coûts d'exploitation annuels"},
+  {k:"maint", label:"Maintenance préventive et main-d'œuvre", unit:"USD/an", step:500},
+  {k:"pieces", label:"Pièces de rechange", unit:"USD/an", step:500},
+  {k:"energie", label:"Énergie et consommables", unit:"USD/an", step:1000},
+  {k:"garantie", label:"Durée de la garantie", sub:"pièces de rechange couvertes", unit:"ans", step:0.5},
+  {grp:"Disponibilité et service après-vente"},
+  {k:"pannes", label:"Pannes par an", unit:"nb", step:0.5},
+  {k:"sav", label:"Délai d'intervention du SAV", sub:"de l'appel à l'arrivée du technicien", unit:"h", step:1},
+  {k:"rep", label:"Durée moyenne de réparation", unit:"h", step:1},
+  {k:"appro", label:"Délai d'approvisionnement des pièces", unit:"jours", step:1},
+  {grp:"Risque et fin de vie"},
+  {k:"rprob", label:"Probabilité de non-conformité contenu local", sub:"estimation annuelle", unit:"%", step:1, max:100},
+  {k:"rmont", label:"Coût estimé en cas de non-conformité", sub:"sanctions, remplacement, retards", unit:"USD", step:1000},
+  {k:"dprob", label:"Probabilité de défaillance du fournisseur", sub:"sur la durée d'analyse : faillite, capacité insuffisante, livraison non conforme ; à appliquer à toutes les offres", unit:"%", step:1, max:100},
+  {k:"dmont", label:"Coût en cas de défaillance", sub:"remplacement du fournisseur, requalification, production perdue", unit:"USD", step:1000},
+  {k:"vie", label:"Durée de vie de l'équipement", sub:"0 = au moins égale à la durée d'analyse", unit:"ans", step:1},
+  {k:"resid", label:"Valeur résiduelle en fin de période", sub:"en % du prix d'achat", unit:"%", step:1, max:100},
+  {k:"demant", label:"Démantèlement et élimination en fin de vie", unit:"USD", step:500},
+];
+const NUMKEYS = PARAMS.filter(p=>p.k && !p.type).map(p=>p.k);
+const CATS = [
+  {k:"acq",  label:"Prix d'achat", color:"var(--navy)"},
+  {k:"imp",  label:"Importation & mise en service", color:"var(--navy-2)"},
+  {k:"exp",  label:"Maintenance & pièces", color:"var(--copper)"},
+  {k:"ene",  label:"Énergie & consommables", color:"var(--copper-2)"},
+  {k:"arr",  label:"Arrêts de production", color:"var(--alert)"},
+  {k:"stk",  label:"Stock immobilisé", color:"var(--copper-3)"},
+  {k:"rsk",  label:"Risques (non-conformité, change, défaillance)", color:"#7A4E9C"},
+  {k:"att",  label:"Attente de livraison", color:"#B23A3A"},
+  {k:"fin",  label:"Coût de l'acompte", color:"#5D6D7E"},
+  {k:"ren",  label:"Renouvellement de l'équipement", color:"#1A5276"},
+  {k:"fdv",  label:"Démantèlement en fin de vie", color:"#7F8C8D"},
+];
+const OFFER_COLORS = ["var(--malachite)","var(--navy-2)","var(--copper)"];
+
+const blankOffer = () => { const o={nom:"",origine:"Fournisseur local (RDC)"}; NUMKEYS.forEach(k=>o[k]=0); return o; };
+const blankState = () => ({settings:{objet:"",filiere:"Mines & métallurgie",client:"",horizon:7,taux:12,infl:4,arret:0,attente:0,coef:20},
+                          offers:[blankOffer(),blankOffer(),blankOffer()]});
+const EXAMPLE = {
+  settings:{objet:"Pompe de process 250 kW — exemple fictif",filiere:"Mines & métallurgie",client:"Exemple",horizon:7,taux:12,infl:4,arret:800,attente:6000,coef:20},
+  offers:[
+    {nom:"Atelier A",dprob:8,dmont:60000,origine:"Fournisseur local (RDC)",ivp:92,local:65,prix:182000,fret:3000,droits:5,dedouan:0,install:8000,form:3000,maint:14000,pieces:12000,energie:95000,pannes:3,sav:6,rep:10,appro:7,rprob:2,rmont:50000,resid:10,pertes:0,delai:6,acompte:20,change:0,garantie:1,vie:0,demant:5000},
+    {nom:"Importateur B",dprob:5,dmont:60000,origine:"Importateur établi en RDC",ivp:55,local:30,prix:165000,fret:9000,droits:10,dedouan:4500,install:9000,form:4000,maint:16000,pieces:14000,energie:95000,pannes:3,sav:24,rep:10,appro:30,rprob:10,rmont:50000,resid:10,pertes:1,delai:12,acompte:30,change:2,garantie:1,vie:0,demant:5000},
+    {nom:"Fabricant C",dprob:3,dmont:80000,origine:"Fournisseur étranger",ivp:0,local:8,prix:148000,fret:18000,droits:10,dedouan:6000,install:15000,form:9000,maint:21000,pieces:16000,energie:92000,pannes:3,sav:96,rep:12,appro:90,rprob:25,rmont:50000,resid:10,pertes:2,delai:26,acompte:40,change:4,garantie:2,vie:0,demant:8000}
+  ]
+};
+
+const KEY="gcl-tco-v1";
+let state = load() || blankState();
+
+function load(){ try{ const s=localStorage.getItem(KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
+let saveT=null;
+function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.setItem(KEY,JSON.stringify(state)); setStatus("Brouillon enregistré dans ce navigateur."); }catch(e){ setStatus(""); } },400); }
+function setStatus(t){ document.getElementById("saveStatus").textContent=t; }
+
+const fmt = new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0});
+const fmt1 = new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1});
+const fmt2 = new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
+const usd = v => fmt.format(Math.round(v))+" USD";
+const kusd = v => Math.abs(v)>=1e6 ? fmt2.format(v/1e6)+" M USD" : fmt.format(Math.round(v/1000))+" k USD";
+const num = v => { const x=parseFloat(String(v).replace(",",".")); return isFinite(x)?x:0; };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Saisie ---------- */
+function buildMatrix(){
+  const t=document.getElementById("matrix");
+  let h='<thead><tr><th scope="col">Paramètre</th>';
+  for(let i=0;i<N_OFF;i++) h+=`<th scope="col"><div class="offer-head"><span class="offer-tag" style="color:${OFFER_COLORS[i]}">Offre ${i+1}</span></div></th>`;
+  h+='</tr></thead><tbody>';
+  PARAMS.forEach(p=>{
+    if(p.grp){ h+=`<tr class="grp"><td colspan="${N_OFF+1}">${p.grp}</td></tr>`; return; }
+    h+=`<tr><th scope="row" class="param">${p.label}${p.sub?`<small>${p.sub}</small>`:""}</th>`;
+    for(let i=0;i<N_OFF;i++){
+      const id=`o${i}_${p.k}`, aria=`${p.label} — offre ${i+1}`;
+      if(p.type==="text") h+=`<td><input id="${id}" type="text" aria-label="${esc(aria)}" placeholder="Fournisseur ${i+1}"></td>`;
+      else if(p.type==="select") h+=`<td><select id="${id}" aria-label="${esc(aria)}">${p.opts.map(o=>`<option>${o}</option>`).join("")}</select></td>`;
+      else h+=`<td><div class="cellf"><input id="${id}" type="number" min="0" ${p.max?`max="${p.max}"`:""} step="${p.step||1}" inputmode="decimal" aria-label="${esc(aria)}"><span class="unit">${p.unit||""}</span></div></td>`;
+    }
+    h+='</tr>';
+  });
+  t.innerHTML=h+'</tbody>';
+}
+function fillInputs(){
+  const s=state.settings;
+  ["objet","filiere","client","horizon","taux","infl","arret","attente","coef"].forEach(k=>{ document.getElementById("s_"+k).value=s[k]??""; });
+  state.offers.forEach((o,i)=>PARAMS.forEach(p=>{ if(p.k){ const el=document.getElementById(`o${i}_${p.k}`); el.value=(o[p.k]??(p.type?"":0)); } }));
+}
+function bindInputs(){
+  ["objet","filiere","client","horizon","taux","infl","arret","attente","coef"].forEach(k=>{
+    document.getElementById("s_"+k).addEventListener("input",e=>{
+      const txt=["objet","filiere","client"].includes(k);
+      state.settings[k]= txt ? e.target.value : num(e.target.value);
+      update();
+    });
+  });
+  for(let i=0;i<N_OFF;i++) PARAMS.forEach(p=>{
+    if(!p.k) return;
+    document.getElementById(`o${i}_${p.k}`).addEventListener("input",e=>{
+      state.offers[i][p.k] = p.type ? e.target.value : num(e.target.value);
+      update();
+    });
+  });
+}
+
+/* ---------- Calcul ---------- */
+function compute(o,s){
+  const N=Math.max(1,Math.round(num(s.horizon))), r=num(s.taux)/100, g=(o.origine==="Fournisseur local (RDC)"&&window.GCL)?GCL.fin().gl:num(s.infl)/100, hArr=num(s.arret);
+  const prix=num(o.prix);
+  const initImp=num(o.fret)+prix*num(o.droits)/100+num(o.dedouan)+num(o.install)+num(o.form)+prix*num(o.pertes)/100;
+  const c={acq:prix, imp:initImp, exp:0, ene:0, arr:0, stk:0, rsk:prix*num(o.change)/100+num(o.dprob)/100*num(o.dmont), att:num(o.delai)*num(s.attente),
+           fin:prix*num(o.acompte)/100*r*num(o.delai)/52, ren:0, fdv:0};
+  const hoursDown = num(o.pannes)*(num(o.sav)+num(o.rep));
+  const gar=num(o.garantie);
+  const cum=[c.acq+c.imp+c.rsk+c.att+c.fin];
+  const vie=Math.round(num(o.vie));
+  for(let t=1;t<=N;t++){
+    const f=Math.pow(1+g,t-1)/Math.pow(1+r,t);
+    const piecesY = t<=gar ? 0 : num(o.pieces);
+    const yearly = {exp:num(o.maint)+piecesY, ene:num(o.energie), arr:hoursDown*hArr,
+                    stk:num(o.pieces)*num(o.appro)/365*r, rsk:num(o.rprob)/100*num(o.rmont)};
+    let y=0;
+    for(const k in yearly){ const v=yearly[k]*f; c[k]+=v; y+=v; }
+    if(vie>0 && t%vie===0 && t<N){
+      const v=(prix+initImp+num(o.delai)*num(s.attente)+num(o.demant))*Math.pow(1+g,t)/Math.pow(1+r,t);
+      c.ren+=v; y+=v;
+    }
+    cum.push(cum[t-1]+y);
+  }
+  const residPct = num(o.resid)/100;
+  const residual = prix*residPct/Math.pow(1+r,N);
+  c.fdv = num(o.demant)/Math.pow(1+r,N);
+  cum[N]+=c.fdv-residual;
+  const gross = Object.values(c).reduce((a,b)=>a+b,0);
+  const tco = gross - residual;
+  const evalTco = tco*(1 - num(o.ivp)/100*num(s.coef)/100);
+  return {c, residual, gross, tco, evalTco, cum, hoursDown, local:gross*num(o.local)/100, N};
+}
+
+/* ---------- Rendu ---------- */
+function update(){ save(); render(); }
+
+function render(){
+  const s=state.settings, el=document.getElementById("resBody");
+  const act=state.offers.map((o,i)=>({o,i,name:(o.nom||`Offre ${i+1}`).trim()})).filter(x=>num(x.o.prix)>0);
+  document.getElementById("bCsv").disabled = act.length===0;
+  if(act.length===0){
+    el.innerHTML='<div class="empty">Saisissez au moins un prix d\'achat dans le tableau des offres pour afficher la comparaison, ou chargez l\'exemple pour voir le fonctionnement.</div>';
+    return;
+  }
+  act.forEach(x=>x.r=compute(x.o,s));
+  const byTco=[...act].sort((a,b)=>a.r.tco-b.r.tco);
+  const byEval=[...act].sort((a,b)=>a.r.evalTco-b.r.evalTco);
+  const best=byTco[0], bestE=byEval[0];
+  const cheapest=[...act].sort((a,b)=>num(a.o.prix)-num(b.o.prix))[0];
+  const max=Math.max(...act.map(x=>x.r.gross));
+
+  let h='';
+  // Verdict
+  if(act.length>1){
+    const gap=byTco[1].r.tco-best.r.tco;
+    h+=`<p class="verdict">${esc(best.name)} présente le coût complet le plus bas sur ${best.r.N} ans : ${usd(best.r.tco)}, soit ${kusd(gap)} de moins que ${esc(byTco[1].name)}.</p>`;
+    let sub=[];
+    if(cheapest.i!==best.i) sub.push(`L'offre la moins chère à l'achat (${esc(cheapest.name)}) n'est pas la plus économique sur la durée : elle coûte ${kusd(cheapest.r.tco-best.r.tco)} de plus en coût complet.`);
+    if(bestE.i!==best.i) sub.push(`Après bonification IVP, le classement change : ${esc(bestE.name)} arrive en tête.`);
+    else sub.push(`Le classement est confirmé après bonification IVP.`);
+    h+=`<p class="verdict-sub">${sub.join(" ")}</p>`;
+  } else {
+    h+=`<p class="verdict">Coût complet de ${esc(best.name)} sur ${best.r.N} ans : ${usd(best.r.tco)}.</p><p class="verdict-sub">Ajoutez une deuxième offre pour obtenir une comparaison.</p>`;
+  }
+
+  // Graphique principal : la part cachée du coût
+  h+='<div class="tip-chart" role="img" aria-label="Décomposition du coût complet par offre">';
+  act.forEach(x=>{
+    const share=x.r.c.acq/x.r.gross*100;
+    h+=`<div class="tip-row${x===best&&act.length>1?" best":""}"><div class="tip-name">${esc(x.name)}<small>${esc(x.o.origine)}</small></div><div class="tip-bar" style="width:${Math.max(8,x.r.gross/max*100)}%">`;
+    CATS.forEach(cat=>{ const v=x.r.c[cat.k]; if(v>0) h+=`<span style="flex-basis:${v/x.r.gross*100}%;background:${cat.color}" title="${cat.label} : ${usd(v)}"></span>`; });
+    h+=`</div><div class="tip-val">${kusd(x.r.tco)}<small>prix d'achat : ${fmt.format(share)} %</small></div></div>`;
+  });
+  h+='</div><div class="legend">'+CATS.map(c=>`<span><i style="background:${c.color}"></i>${c.label}</span>`).join("")+'</div>';
+  const avgShare = act.reduce((a,x)=>a+x.r.c.acq/x.r.gross,0)/act.length*100;
+  h+=`<p class="callout">En moyenne, le prix d'achat ne représente que <strong>${fmt.format(avgShare)} %</strong> du coût complet. Le reste — exploitation, arrêts, stock, risque — n'apparaît pas sur la facture mais pèse sur le résultat.</p>`;
+
+  // Indicateurs
+  h+='<h3 style="font-size:22px;margin:26px 0 10px">Indicateurs par offre</h3><div class="cards">';
+  act.forEach(x=>{
+    h+=`<div class="kpi" style="border-top:4px solid ${OFFER_COLORS[x.i]}"><span>${esc(x.name)}</span>
+      <b>${kusd(x.r.evalTco)}</b><span>TCO évalué après bonification IVP (${fmt.format(num(x.o.ivp))}/100)</span>
+      <div style="margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px">
+        <span>Heures d'arrêt par an</span><strong>${fmt1.format(x.r.hoursDown)} h</strong>
+        <span>Valeur locale générée</span><strong style="color:var(--malachite)">${kusd(x.r.local)}</strong>
+      </div></div>`;
+  });
+  h+='</div>';
+
+  // Tableau détaillé
+  h+='<h3 style="font-size:22px;margin:26px 0 10px">Décomposition détaillée (valeurs actualisées)</h3><div class="scroll"><table class="bd"><thead><tr><th>Poste de coût</th>'+act.map(x=>`<th>${esc(x.name)}</th>`).join("")+'</tr></thead><tbody>';
+  CATS.forEach(cat=>{ h+=`<tr><td>${cat.label}</td>`+act.map(x=>`<td>${usd(x.r.c[cat.k])}</td>`).join("")+'</tr>'; });
+  h+='<tr><td>Valeur résiduelle</td>'+act.map(x=>`<td class="neg">− ${usd(x.r.residual)}</td>`).join("")+'</tr>';
+  h+='<tr class="tot"><td>TCO actualisé</td>'+act.map(x=>`<td>${usd(x.r.tco)}</td>`).join("")+'</tr>';
+  h+='<tr class="eval"><td>TCO évalué après bonification IVP</td>'+act.map(x=>`<td>${usd(x.r.evalTco)}</td>`).join("")+'</tr>';
+  h+='<tr><td>Valeur locale générée en RDC</td>'+act.map(x=>`<td>${usd(x.r.local)}</td>`).join("")+'</tr>';
+  h+='</tbody></table></div>';
+
+  // Analyse de sensibilité
+  if(act.length>1){
+    const scen=[["Hypothèses de base",{}],["Coût de l'heure d'arrêt divisé par deux",{arret:num(s.arret)*0.5}],["Coût de l'heure d'arrêt augmenté de 50 %",{arret:num(s.arret)*1.5}],
+      ["Taux d'actualisation + 4 points",{taux:num(s.taux)+4}],["Taux d'actualisation − 4 points",{taux:Math.max(0,num(s.taux)-4)}],
+      ["Durée d'analyse − 2 ans",{horizon:Math.max(1,num(s.horizon)-2)}],["Durée d'analyse + 2 ans",{horizon:num(s.horizon)+2}],
+      ["Coût d'attente de l'équipement nul",{attente:0}],["Inflation des coûts importés doublée",{infl:num(s.infl)*2}]];
+    h+='<h3 style="font-size:22px;margin:26px 0 4px">Analyse de sensibilité</h3><p class="note" style="margin:0 0 8px">Le classement résiste-t-il quand on modifie les hypothèses les plus incertaines ? Chaque ligne recalcule le TCO de toutes les offres avec une seule hypothèse modifiée.</p>';
+    h+='<div class="scroll"><table class="bd"><thead><tr><th>Scénario</th><th>Offre la moins coûteuse</th><th>Avance sur la suivante</th><th>Classement inchangé ?</th></tr></thead><tbody>';
+    const base=best.i; const inv=[];
+    scen.forEach(([lab,mod])=>{
+      const ss=Object.assign({},s,mod);
+      const rr=act.map(x=>({x,t:compute(x.o,ss).tco})).sort((a,b)=>a.t-b.t);
+      const same=rr[0].x.i===base; if(!same)inv.push(lab);
+      h+=`<tr><td>${lab}</td><td>${esc(rr[0].x.name)}</td><td>${kusd(rr[1].t-rr[0].t)}</td><td style="color:${same?"var(--malachite)":"var(--alert)"};font-weight:700">${same?"Oui":"Non"}</td></tr>`;
+    });
+    h+='</tbody></table></div>';
+    h+= inv.length? `<p class="note" style="margin:8px 0 0"><strong>Résultat fragile :</strong> le classement s'inverse dans ${inv.length} scénario${inv.length>1?"s":""} (${inv.map(esc).join(" ; ")}). Documentez en priorité ${inv.length>1?"ces hypothèses":"cette hypothèse"} avant de décider.</p>`
+                   : `<p class="note" style="margin:8px 0 0"><strong>Résultat robuste :</strong> le classement est inchangé dans les ${scen.length} scénarios.</p>`;
+  }
+  // Risque de change pour un fournisseur local payé en CDF à prix fixe
+  if(window.GCL&&GCL.fin().pay==="CDF_fixe"){act.filter(x=>x.o.origine==="Fournisseur local (RDC)").forEach(x=>{const rev=num(x.o.maint)+num(x.o.pieces),N=x.r.N,loss=GCL.cdfLoss(rev,N);if(loss>0)h+=`<p class="note"><strong>${esc(x.name)}</strong> : `+GCL.cdfAdvice(loss,GCL.pv(rev,N)).replace(/^<p[^>]*>|<\/p>$/g,"")+` Le calcul porte sur les paiements annuels de maintenance et de pièces.</p>`;});}
+
+  // Courbe cumulée
+  h+='<h3 style="font-size:22px;margin:26px 0 4px">Coût cumulé année après année</h3><p class="note" style="margin:0 0 8px">Le point de croisement des courbes indique l\'année à partir de laquelle une offre plus chère à l\'achat devient plus économique.</p>';
+  h+='<div class="cum">'+cumChart(act)+'</div>';
+  el.innerHTML=h;
+}
+
+function cumChart(act){
+  const W=900,H=300,L=96,R=20,T=16,B=38;
+  const N=act[0].r.N;
+  const all=act.flatMap(x=>x.r.cum); const ymax=Math.max(...all)*1.05, ymin=0;
+  const X=t=>L+(W-L-R)*t/N, Y=v=>T+(H-T-B)*(1-(v-ymin)/(ymax-ymin));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coût cumulé actualisé par année et par offre">`;
+  for(let k=0;k<=4;k++){ const v=ymax*k/4, y=Y(v);
+    s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--muted)" font-family="Barlow,Arial">${kusd(v)}</text>`; }
+  for(let t=0;t<=N;t++){ s+=`<text x="${X(t)}" y="${H-14}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Barlow,Arial">${t===0?"Achat":"An "+t}</text>`; }
+  act.forEach(x=>{
+    const pts=x.r.cum.map((v,t)=>`${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+    s+=`<polyline points="${pts}" fill="none" stroke="${OFFER_COLORS[x.i]}" stroke-width="3" stroke-linejoin="round"/>`;
+    const lv=x.r.cum[N]; s+=`<circle cx="${X(N)}" cy="${Y(lv)}" r="4" fill="${OFFER_COLORS[x.i]}"/>`;
+  });
+  s+='</svg><div class="legend">'+act.map(x=>`<span><i style="background:${OFFER_COLORS[x.i]}"></i>${esc(x.name)}</span>`).join("")+'</div>';
+  return s;
+}
+
+/* ---------- Export ---------- */
+function csv(){
+  const s=state.settings, act=state.offers.map((o,i)=>({o,name:o.nom||`Offre ${i+1}`})).filter(x=>num(x.o.prix)>0);
+  act.forEach(x=>x.r=compute(x.o,s));
+  const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const rows=[["Calculateur TCO — Génération Contenu Local"],["Objet",s.objet],["Filière",s.filiere],["Client",s.client],
+    ["Durée (ans)",s.horizon],["Taux d'actualisation (%)",s.taux],["Inflation (%)",s.infl],["Coût heure d'arrêt (USD)",s.arret],["Coût semaine d'attente (USD)",s.attente],["Coefficient IVP (%)",s.coef],[],
+    ["Poste (USD actualisés)",...act.map(x=>x.name)]];
+  CATS.forEach(c=>rows.push([c.label,...act.map(x=>Math.round(x.r.c[c.k]))]));
+  rows.push(["Valeur résiduelle",...act.map(x=>-Math.round(x.r.residual))]);
+  rows.push(["TCO actualisé",...act.map(x=>Math.round(x.r.tco))]);
+  rows.push(["TCO évalué après bonification IVP",...act.map(x=>Math.round(x.r.evalTco))]);
+  rows.push(["Valeur locale générée en RDC",...act.map(x=>Math.round(x.r.local))]);
+  rows.push([]); rows.push(["Hypothèses saisies"]);
+  PARAMS.filter(p=>p.k).forEach(p=>rows.push([p.label+(p.unit?` (${p.unit})`:""),...act.map(x=>x.o[p.k])]));
+  return "\uFEFF"+rows.map(r=>r.map(q).join(";")).join("\r\n");
+}
+
+/* ---------- Actions ---------- */
+document.getElementById("bExample").addEventListener("click",()=>{if(window.__mode==="service"){GCLService.example();return;}if(window.__mode==="intrant"){GCLIntrant.example();return;} state=JSON.parse(JSON.stringify(EXAMPLE)); fillInputs(); update(); });
+document.getElementById("bReset").addEventListener("click",()=>{if(window.__mode==="service"){if(confirm("Effacer toutes les saisies ?"))GCLService.reset();return;}if(window.__mode==="intrant"){if(confirm("Effacer toutes les saisies ?"))GCLIntrant.reset();return;} if(confirm("Effacer toutes les saisies ?")){ state=blankState(); fillInputs(); update(); } });
+document.getElementById("bPrint").addEventListener("click",()=>window.print());
+GCL.register("equip",{get:()=>state,set:o=>{if(o&&typeof o.settings==="object"&&Array.isArray(o.offers)){state=o;fillInputs();update();}},render:()=>render(),
+  rows:()=>{const out=[];state.offers.forEach((o,i)=>{if(num(o.prix)<=0)return;const r=compute(o,state.settings),nm=(o.nom||`Offre ${i+1}`).trim();
+    out.push([nm+" — TCO actualisé",r.tco,"USD"],[nm+" — TCO évalué IVP",r.evalTco,"USD"],[nm+" — valeur dépensée en RDC",r.local,"USD"],[nm+" — heures d'arrêt par an",r.hoursDown,"h"]);});return out;}});
+
+buildMatrix(); fillInputs(); bindInputs(); render();
+
+// Export CSV si la plateforme le permet
+(async()=>{
+  try{
+    if(!window.claude || typeof window.claude.use!=="function") return;
+    const dl=await window.claude.use("downloads");
+    if(!dl) return;
+    const b=document.getElementById("bCsv"); b.hidden=false;
+    b.addEventListener("click",async()=>{
+      try{ await dl.save({filename:"TCO_GCL_"+(state.settings.objet||"analyse").replace(/[^\w\-]+/g,"_").slice(0,40)+".csv",data:csv()}); setStatus("Export CSV enregistré."); }
+      catch(e){ if(e&&e.code==="declined") return; setStatus("L'export CSV n'est pas disponible ici. Utilisez « Imprimer le rapport »."); }
+    });
+  }catch(e){}
+})();
+})();
+</script>
+</body>
+</html>

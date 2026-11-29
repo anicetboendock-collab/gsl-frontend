@@ -1,0 +1,520 @@
+   INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                    GÉNÉRATION CONTENU LOCAL
+
+       Spécification de la page « Index public des Licences Sociales
+                                d’Opérer »
+Contenus · États de la page · Données · Règles de publication · Vérification des attestations · Tests de recette ·
+                       Référence GCL-LSO-2026-01-DEV · Version 1, novembre 2026
+
+Fiche du document
+Intitulé                                                    Spécification de la page « Index public des
+                                                            Licences Sociales d’Opérer »
+Référence                                                   GCL-LSO-2026-01-DEV
+Destinataire                                                Équipe de développement de la plateforme du
+                                                            Programme
+Émetteur                                                    Incubateur Génération Contenu Local (IGCL-
+                                                            ASBL)
+Document de référence                                       Note méthodologique de la Licence Sociale
+                                                            d’Opérer (GCL-LSO-2026-01), à joindre en
+                                                            téléchargement sur la page
+Objet                                                       Remplacer les textes actuels de la page, mettre
+                                                            en place l’état « avant publication » jusqu’au 30
+                                                            juin 2028, puis l’index, les fiches de décision et
+                                                            la vérification des attestations
+Propriété                                                   Contenu propriété de Génération Contenu Local
+
+
+Lecture des encadrés
+Les encadrés ambre rappellent une règle propre au Programme, à respecter strictement dans
+l’interface.
+
+
+1. Ce qui est demandé
+  1.     Remplacer les textes de la page actuelle par ceux de la section 3, sans les modifier.
+  2.     Afficher l’état « avant publication » jusqu’au 30 juin 2028 : présentation de la LSO, de la
+         méthode et de la rigueur du travail, sans aucune décision.
+  3.     Préparer l’index qui s’affichera à partir du 30 juin 2028 : liste des décisions, recherche,
+         filtres et fiche de chaque décision.
+  4.     Mettre en place la vérification des attestations par numéro et par QR code.
+  5.     Garantir par le système qu’aucune décision n’est publiée avant la fin de la procédure
+         contradictoire.
+
+
+2. Deux corrections obligatoires sur la page actuelle
+Règle du Programme
+Ne jamais écrire « régulateur ». Le Programme est une initiative privée ; il n’est pas une autorité
+de l’État et ne doit pas être confondu avec l’ARSP. Les décisions sont rendues par le Comité
+d’évaluation LSO du Programme. Ne jamais écrire « certificat » ni « certification ». Le
+
+                          Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 1
+ Règle du Programme
+ Programme délivre une attestation LSO. Ces deux règles s’appliquent à tous les textes, libellés,
+ infobulles, courriels, métadonnées et documents générés (PDF, CSV).
+
+
+ Texte actuel                                             Texte à afficher
+ Décisions LSO rendues par le régulateur                  Décisions LSO rendues par le Comité
+                                                          d’évaluation du Programme
+ page de vérification du certificat                       page de vérification de l’attestation
+ Index non publié                                         Premier index : 30 juin 2028
+ La publication de l’index public n’a pas encore          Texte de l’encadré d’état (section 3.2)
+ été activée par la Coordination Générale du
+ programme.
+
+
+3. Les contenus de la page
+Les textes ci-dessous sont définitifs. Les indications entre crochets sont destinées au développeur et ne
+s’affichent pas.
+
+3.1 En-tête (dans les deux états)
+[Titre H1] Index public des Licences Sociales d’Opérer
+[Chapeau] Décisions LSO rendues par le Comité d’évaluation du Programme et publiées après un
+délai de contradiction de 30 jours. Chaque ligne renvoie à la page de vérification de l’attestation.
+
+3.2 Encadré d’état (état « avant publication » uniquement)
+[Titre H2] Premier index : 30 juin 2028
+L’index public sera ouvert le 30 juin 2028, jour du deuxième anniversaire de la loi n° 26/018 relative
+au contenu local.
+D’ici là, les évaluations sont en cours. Aucune décision ne sera publiée avant d’avoir été instruite,
+vérifiée et soumise à la contradiction.
+[Bouton] Être averti de la publication (ouvre le formulaire de la section 7)
+
+3.3 Section « Pourquoi le 30 juin 2028 » (état « avant publication » uniquement)
+[H2] Pourquoi le 30 juin 2028
+Une décision publique engage la réputation d’une entreprise, la confiance des communautés et la
+crédibilité du Programme. Elle ne se prend pas à la hâte.
+Nous prenons le temps nécessaire pour réunir des données vérifiables sur une période suffisante, pour
+les contrôler sur pièces et sur le terrain, et pour entendre chaque entreprise avant toute décision. Le
+premier index ne publiera que des résultats établis selon les règles de l’art. Nous préférons publier
+plus tard des décisions solides que publier tôt des décisions fragiles.
+
+3.4 Section « Ce que mesure la LSO » (dans les deux états)
+[H2] Ce que mesure la LSO
+
+
+                        Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 2
+Une entreprise peut détenir tous ses permis et ne pas être acceptée par les populations qui vivent
+autour de ses installations. La Licence Sociale d’Opérer mesure cette acceptation : elle dit si une
+entreprise a gagné la confiance de son environnement humain, et où elle doit progresser.
+Elle est évaluée site par site (concession, usine, plantation, chantier), sur 100 points, répartis en cinq
+piliers de 20 points :
+[Tableau à deux colonnes : Pilier | La question posée]
+
+ Pilier                                                     La question posée
+ 1. Retombées locales                                       La présence de l’entreprise profite-t-elle
+                                                            réellement aux Congolais et à la zone
+                                                            d’implantation : emplois, achats aux MPME
+                                                            locales, formation, réalisations utiles ?
+ 2. Dialogue et équité                                      Les communautés sont-elles informées dans
+                                                            leurs langues, consultées avant les décisions qui
+                                                            les touchent et représentées dans une instance de
+                                                            dialogue permanente ? Les femmes, les jeunes
+                                                            et les plus vulnérables y ont-ils leur place ?
+ 3. Respect des engagements                                 L’entreprise fait-elle ce qu’elle a promis, dans
+                                                            les délais, avec un suivi auquel les
+                                                            communautés sont associées et des montants
+                                                            publiés ?
+ 4. Plaintes et impacts                                     Chacun peut-il se plaindre sans crainte et obtenir
+                                                            réparation ? Les impacts sur l’eau, les terres,
+                                                            l’air et la sécurité sont-ils prévenus et réparés ?
+ 5. Confiance des parties prenantes                         Que pensent, en toute indépendance, les
+                                                            riverains, les travailleurs, les fournisseurs locaux
+                                                            et les autorités locales et coutumières ?
+
+Les quatre premiers piliers reposent sur des faits vérifiés : documents, données et visites du site. Le
+cinquième repose sur une enquête de perception indépendante, menée dans les langues locales, hors
+de la présence de l’entreprise, auprès d’un échantillon représentatif de la population.
+Pas de compensation. Une très bonne note sur un pilier ne peut pas cacher un échec sur un autre : un
+pilier trop faible empêche d’atteindre les classes A ou B.
+Des clauses éliminatoires. Une atteinte grave aux droits humains non réparée, le travail des enfants,
+un déplacement de populations sans indemnisation, le recours au prête-nom ou l’entrave à
+l’évaluation excluent toute LSO, quelle que soit la note.
+[H3] Quatre degrés de la LSO
+[Tableau]
+
+ Classe                      Note                           Degré                         Décision
+ A                           85 et plus                     Confiance et                  LSO attestée
+                                                            approbation
+ B                           60 à 84                        Acceptation                   LSO attestée, avec un
+                                                                                          plan d’amélioration
+                                                                                          suivi
+ C                           35 à 59                        Acceptation fragile           LSO non attestée ;
+                                                                                          plan d’action et
+
+                          Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 3
+ Classe                      Note                           Degré                         Décision
+                                                                                          nouvelle évaluation
+ D                           Moins de 35                    Rejet                         LSO non attestée
+
+L’attestation LSO est valable deux ans, avec un suivi chaque année. Un événement grave peut
+entraîner une réévaluation anticipée.
+[Lien de téléchargement] Télécharger la note méthodologique de la LSO (GCL-LSO-2026-01)
+(fichier PDF fourni par l’Incubateur)
+
+3.5 Section « Comment une décision LSO est établie » (dans les deux états)
+[H2] Comment une décision LSO est établie
+[Liste numérotée]
+  1.      Le dossier. L’entreprise transmet ses données et ses pièces justificatives par la plateforme.
+  2.      La vérification. Chaque donnée est contrôlée sur pièces et, si nécessaire, sur le terrain, auprès
+          de l’entreprise et des communautés concernées.
+  3.      L’évaluation. Des évaluateurs indépendants, sans lien avec l’entreprise évaluée, appliquent la
+          méthode publiée du Programme.
+  4.      Le projet de décision. Il est notifié à l’entreprise, avec ses motifs.
+  5.      La contradiction. L’entreprise dispose de 30 jours pour présenter ses observations et
+          produire des pièces nouvelles.
+  6.      La décision. Le Comité d’évaluation rend une décision motivée, qui tient compte des
+          observations reçues.
+  7.      La publication. Lorsque la LSO est attestée (classes A et B), la décision est inscrite à l’index,
+          avec un lien vers sa page de vérification. Les décisions des classes C et D ne sont pas publiées
+          : elles sont communiquées à l’entreprise, avec son plan d’action, dans son tableau de bord.
+
+3.6 Section « Notre engagement de rigueur » (dans les deux états)
+[H2] Notre engagement de rigueur
+[Liste à puces]
+  •       Une méthode connue de tous. La méthode d’évaluation est publiée avant la première
+          évaluation. Elle s’applique de la même manière à toutes les entreprises, quels que soient leur
+          taille, leur secteur ou leur province.
+  •       Des preuves traçables. Chaque résultat repose sur des pièces identifiées et conservées, qui
+          peuvent être examinées en cas de contestation.
+  •       L’indépendance des évaluateurs. Les évaluateurs déclarent tout conflit d’intérêts et se
+          retirent des dossiers où un conflit existe.
+  •       Le droit de réponse. Aucune décision n’est publiée sans que l’entreprise ait pu présenter ses
+          observations.
+  •       Des corrections publiques. Toute erreur constatée après publication est corrigée, datée et
+          signalée à l’index.
+  •       Des décisions vérifiables. Chaque décision porte un QR code et un numéro qui renvoient à sa
+          page de vérification en ligne.
+
+3.7 Section « Vérifier une attestation LSO » (dans les deux états)
+[H2] Vérifier une attestation LSO
+
+
+                          Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 4
+Scannez le QR code de l’attestation ou saisissez son numéro pour vérifier son authenticité, sa date et
+sa validité.
+[Champ] Numéro de l’attestation — [Bouton] Vérifier
+[État « avant publication » uniquement, sous le champ :] La vérification en ligne sera disponible à
+l’ouverture de l’index.
+
+3.8 Mention de bas de page (dans les deux états)
+La Licence Sociale d’Opérer est un outil méthodologique propre au Programme Génération Contenu
+Local. Elle n’est ni une autorisation administrative, ni une certification, et elle ne remplace aucune
+décision de l’ARSP ni d’une autre autorité publique. Génération Contenu Local est une initiative
+portée par l’Incubateur Génération Contenu Local.
+
+
+4. Les deux états de la page
+ État                                Période                                  Ce qui s’affiche
+ Avant publication                   Jusqu’à l’activation de l’index          En-tête (3.1) ; encadré d’état
+                                                                              (3.2) ; Pourquoi le 30 juin 2028
+                                                                              (3.3) ; Ce que mesure la LSO
+                                                                              (3.4) ; Comment une décision
+                                                                              est établie (3.5) ; Notre
+                                                                              engagement de rigueur (3.6) ;
+                                                                              Vérifier une attestation (3.7),
+                                                                              champ désactivé ; mention
+                                                                              (3.8)
+ Index publié                        À partir de l’activation                 En-tête (3.1) ; index des
+                                                                              décisions (section 5) ; Vérifier
+                                                                              une attestation (3.7), champ
+                                                                              actif ; Ce que mesure la LSO
+                                                                              (3.4) ; Comment une décision
+                                                                              est établie (3.5) ; Notre
+                                                                              engagement de rigueur (3.6) ;
+                                                                              mention (3.8)
+
+L’activation.
+  •     Un paramètre index_lso_publie (booléen, faux par défaut) commande l’état de la page.
+  •     Il ne peut passer à vrai qu’à partir du 30 juin 2028 à 00 h 00, heure de Kinshasa (UTC+1).
+        Avant cette date, le bouton d’activation est grisé dans l’administration et l’API refuse la
+        modification.
+  •     L’activation est faite par un compte du rôle Coordination Générale, avec une double
+        validation : un deuxième compte de ce rôle confirme. L’action est journalisée (auteur,
+        confirmateur, date et heure).
+  •     Une fois l’index activé, il ne peut être désactivé que par la même double validation, avec un
+        motif obligatoire.
+
+
+
+
+                        Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 5
+5. L’index des décisions (état « index publié »)
+5.1 Les données d’une décision
+ Champ                       Type                           Public                        Remarque
+ numero_dossier              Texte                          Non                           Référence interne de
+                                                                                          chaque dossier
+                                                                                          d’évaluation, quelle
+                                                                                          que soit la classe
+ numero_attestation          Texte                          Oui                           Attribué uniquement
+                                                                                          aux décisions A et B.
+                                                                                          Format GCL-LSO-
+                                                                                          AAAA-NNNNN
+                                                                                          (année de la décision,
+                                                                                          numéro séquentiel sur
+                                                                                          5 chiffres) ; unique ;
+                                                                                          attribué par le système,
+                                                                                          jamais saisi
+ entreprise                  Texte                          Oui                           Raison sociale
+ site                        Texte                          Oui                           Nom du site évalué
+ province                    Liste                          Oui                           Les 26 provinces
+ secteur                     Liste                          Oui                           Mines et carrières ;
+                                                                                          hydrocarbures ;
+                                                                                          énergie ; agro-
+                                                                                          industrie et plantations
+                                                                                          ; forêts ;
+                                                                                          infrastructures ;
+                                                                                          industrie ; autre
+ classe                      Liste                          Oui                           A, B, C ou D
+ degre                       Calculé                        Oui                           Déduit de la classe : A
+                                                                                          Confiance et
+                                                                                          approbation ; B
+                                                                                          Acceptation ; C
+                                                                                          Acceptation fragile ; D
+                                                                                          Rejet
+ decision                    Calculé                        Oui                           A ou B : « LSO
+                                                                                          attestée » ; C ou D : «
+                                                                                          LSO non attestée »
+ clause_eliminatoire         Booléen                        Non                           Si vrai, la classe est
+                                                                                          forcément D ; la
+                                                                                          décision n’est pas
+                                                                                          publiée
+ note_totale                 Entier 0 à 100                 Oui (A et B)
+ notes_piliers               5 entiers 0 à 20               Oui (synthèse)                Somme = note totale ;
+                                                                                          contrôle à
+                                                                                          l’enregistrement
+ notes_indicateurs           20 entiers 0 à 5               Non                           Communiquées à
+                                                                                          l’entreprise
+                                                                                          uniquement
+ date_notification_proj      Date                           Non                           Date à laquelle le
+
+                          Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 6
+ Champ                       Type                           Public                        Remarque
+ et                                                                                       projet de décision a été
+                                                                                          notifié
+ date_decision               Date                           Oui                           Date de la décision
+                                                                                          motivée du Comité
+ date_publication            Date et heure                  Oui                           Fixée par le système à
+                                                                                          la publication
+ date_fin_validite           Calculé                        Oui                           Date de décision + 2
+                                                                                          ans, pour les classes A
+                                                                                          et B
+ statut                      Liste                          Oui                           En vigueur ; expirée ;
+                                                                                          en réévaluation ;
+                                                                                          retirée ; remplacée
+                                                                                          (statuts d’une
+                                                                                          attestation publiée)
+ decision_pdf                Fichier                        Oui                           Synthèse publique de
+                                                                                          la décision, générée
+                                                                                          par la plateforme
+ lien_gcl_group              Booléen                        Oui (mention)                 Si vrai, afficher : «
+                                                                                          Lien déclaré avec
+                                                                                          GCL Group SAS —
+                                                                                          évaluation confiée à
+                                                                                          une équipe distincte »
+ historique                  Journal                        Oui                           Corrections, retraits,
+                                                                                          réévaluations, avec
+                                                                                          dates et motifs
+
+5.2 Les règles de publication (contrôlées par le système)
+ Règle du Programme
+ Aucune décision ne peut être publiée avant la fin de la procédure contradictoire. Le système
+ refuse la publication si l’une de ces conditions n’est pas remplie : (1) l’index est activé ; (2) une
+ date de notification du projet de décision est enregistrée ; (3) au moins 30 jours se sont écoulés
+ depuis cette date ; (4) la décision motivée du Comité est enregistrée et validée ; (5) la somme des
+ notes des piliers est égale à la note totale. Ces contrôles s’appliquent à l’interface et à l’API.
+
+Le cycle d’une décision dans l’administration : brouillon → projet notifié → en contradiction (30
+jours, compte à rebours visible) → décision rendue → publiée. Les retours en arrière sont journalisés.
+Les décisions modifiées après publication :
+  •       Correction d’une erreur : la décision reste en ligne, la valeur corrigée remplace l’ancienne, et
+          une ligne datée est ajoutée à l’historique avec le motif.
+  •       Retrait : statut « retirée », mention visible sur la ligne et sur la page de vérification, avec la
+          date et le motif. La ligne n’est jamais supprimée.
+  •       Réévaluation : statut « en réévaluation » ; la décision en vigueur reste affichée jusqu’à la
+          nouvelle décision, qui la remplace (statut « remplacée » pour l’ancienne, lien vers la
+          nouvelle).
+  •       Expiration : à la date de fin de validité, le statut passe automatiquement à « expirée ».
+ Règle du Programme
+ Seules les décisions des classes A et B (LSO attestée) sont publiées à l’index. Les décisions des
+
+                          Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 7
+ Règle du Programme
+ classes C et D (LSO non attestée), y compris celles qui résultent d’une clause éliminatoire, ne sont
+ jamais publiées : elles restent consultables par l’entreprise dans son tableau de bord, avec le détail
+ des notes, les motifs et le plan d’action. Elles ne reçoivent pas de numéro d’attestation,
+ n’apparaissent ni dans l’index, ni dans l’export CSV, ni dans la page de vérification, ni dans les
+ moteurs de recherche. Le système refuse toute publication d’une décision C ou D.
+
+Le cas d’une attestation déjà publiée. Si un site dont l’attestation est publiée est réévalué et obtient
+la classe C ou D, ou si une clause éliminatoire est établie, l’attestation publiée passe au statut « retirée
+», avec le motif « LSO non attestée à la suite d’une réévaluation » ou « clause éliminatoire ». Ni la
+nouvelle classe ni les notes ne sont publiées. Une attestation arrivée à échéance sans renouvellement
+passe au statut « expirée ».
+
+5.3 L’affichage de l’index
+Le tableau. Une ligne par décision en vigueur, avec les colonnes : numéro d’attestation ; entreprise ;
+site ; province ; secteur ; classe (pastille de couleur) ; décision ; date de décision ; validité ; statut.
+Toute la ligne est cliquable et ouvre la page de vérification.
+Les couleurs des classes. A : vert foncé ; B : vert clair. La couleur est toujours accompagnée de la
+lettre et du libellé : elle ne porte jamais seule l’information.
+La recherche et les filtres.
+  •     une recherche libre sur l’entreprise, le site et le numéro d’attestation ;
+  •     des filtres par province, secteur, classe (A ou B) et statut ;
+  •     par défaut, seules les décisions en vigueur sont affichées ; une case « Afficher aussi les
+        décisions expirées, retirées et remplacées » permet de voir l’historique complet ;
+  •     un tri par date de décision (les plus récentes d’abord, par défaut), par entreprise ou par classe ;
+  •     25 lignes par page.
+Le téléchargement. Un bouton « Télécharger l’index (CSV) » exporte la liste filtrée, avec les seuls
+champs publics, encodée en UTF-8. La date et l’heure d’extraction figurent dans le nom du fichier.
+Le cas « aucun résultat ». Afficher : « Aucune décision ne correspond à votre recherche. »
+
+
+6. La page de vérification d’une attestation
+L’adresse. /lso/verifier/{numero_attestation}. Le QR code de chaque attestation encode cette adresse
+complète.
+Ce qu’elle affiche :
+  •     un bandeau d’état en tête : « Attestation authentique — en vigueur » (vert) ; « Attestation
+        authentique — expirée le [date] » (gris) ; « Attestation retirée le [date] — motif : [motif] »
+        (rouge) ; « Décision remplacée par la décision [numéro] » (gris, avec lien) ;
+  •     les champs publics de la décision (section 5.1), dont la synthèse des cinq piliers sous forme de
+        barres de 0 à 20 ;
+  •     l’historique des corrections, retraits et réévaluations ;
+  •     le bouton « Télécharger la synthèse de la décision (PDF) » ;
+  •     la mention de bas de page (3.8).
+Un numéro inconnu. Afficher : « Aucune attestation LSO ne porte ce numéro. Vérifiez la saisie. Une
+attestation dont le numéro ne figure pas dans cet index n’a pas été délivrée par le Programme. »
+
+                         Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 8
+La protection contre les abus. Limiter la vérification à 30 recherches par minute et par adresse IP.
+Ne jamais révéler l’existence d’un dossier non publié (brouillon ou en contradiction) : un numéro non
+publié reçoit la même réponse qu’un numéro inconnu.
+Le document PDF de synthèse, généré par la plateforme, comprend : le numéro, l’entreprise, le site,
+la classe, le degré, la décision, les dates, la synthèse par pilier, le QR code, le code-barres, la signature
+et le sceau électroniques de l’Incubateur, et la mention de bas de page.
+
+
+7. Le formulaire « Être averti de la publication »
+Les champs : adresse électronique (obligatoire) ; nom (facultatif) ; organisation (facultatif) ; case à
+cocher obligatoire : « J’accepte que l’Incubateur Génération Contenu Local utilise mon adresse
+électronique pour m’informer de la publication de l’index LSO. Je peux me désinscrire à tout
+moment. »
+Le fonctionnement :
+  •     double confirmation : un courriel de confirmation est envoyé et l’inscription n’est valable
+        qu’après un clic sur le lien ;
+  •     à l’activation de l’index, un courriel unique est envoyé aux inscrits confirmés : « L’index
+        public des Licences Sociales d’Opérer est ouvert », avec le lien de la page ;
+  •     chaque courriel contient un lien de désinscription ;
+  •     les adresses ne servent à rien d’autre et ne sont transmises à personne ;
+  •     un lien vers la politique de protection des données et l’adresse
+        protection.donnees@generationcontenulocal.cd figurent sous le formulaire ;
+  •     anti-robot sur le formulaire.
+
+
+8. Les rôles dans l’administration
+ Rôle                                                      Droits
+ Évaluateur LSO                                            Saisir et modifier les données d’évaluation de
+                                                           ses dossiers, à l’état brouillon
+ Secrétariat du Comité d’évaluation LSO                    Enregistrer la date de notification du projet, les
+                                                           observations reçues et la décision motivée
+ Président du Comité d’évaluation LSO                      Valider la décision ; demander la publication
+ Coordination Générale                                     Activer ou désactiver l’index (double validation)
+                                                           ; publier ; retirer une attestation (avec motif)
+ Entreprise évaluée                                        Voir, dans son tableau de bord, son projet de
+                                                           décision, le détail des notes par indicateur, la
+                                                           décision (y compris les décisions C et D, avec
+                                                           leur plan d’action) et ses attestations ; déposer
+                                                           ses observations pendant la contradiction
+
+Toutes les actions sont journalisées (auteur, date, heure, avant et après modification). Le journal est
+consultable par la Coordination Générale et n’est pas modifiable.
+
+
+9. Les exigences générales
+  •     Langue : français. Les libellés doivent pouvoir être traduits plus tard (fichiers de traduction).
+  •     Mobile d’abord : la page doit être lisible sur un téléphone d’entrée de gamme et sur une
+        connexion lente ; le tableau de l’index se transforme en fiches empilées sur petit écran.
+
+                         Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 9
+  •       Légèreté : page « avant publication » de moins de 500 Ko au premier chargement.
+  •       Accessibilité : contrastes suffisants, navigation au clavier, textes alternatifs, informations
+          jamais portées par la seule couleur.
+  •       Dates : format JJ/MM/AAAA ; heures en heure de Kinshasa (UTC+1).
+  •       Référencement : titre de page « Index public des Licences Sociales d’Opérer — Génération
+          Contenu Local » ; description : « Décisions LSO du Programme Génération Contenu Local,
+          publiées après contradiction et vérifiables en ligne. Premier index le 30 juin 2028. » Les pages
+          de vérification de numéros inconnus ne sont pas indexées par les moteurs de recherche.
+
+
+10. Les tests de recette
+ N°                                    Scénario                                Résultat attendu
+ T1                                    Ouvrir la page avant le 30 juin         État « avant publication » ;
+                                       2028                                    encadré « Premier index : 30
+                                                                               juin 2028 » ; aucune décision
+                                                                               affichée
+ T2                                    Rechercher les mots «                   Aucune occurrence, sauf la
+                                       régulateur », « certificat » et «       phrase « ni une certification »
+                                       certification » dans tous les           de la mention de bas de page
+                                       textes, libellés, courriels et
+                                       PDF
+ T3                                    Tenter d’activer l’index avant          Refus
+                                       le 30 juin 2028, par l’interface
+                                       et par l’API
+ T4                                    Activer l’index le 30 juin 2028         Activation en attente de la
+                                       avec un seul compte                     seconde validation
+                                       Coordination Générale
+ T5                                    Publier une décision dont le            Refus, avec le message « Délai
+                                       projet a été notifié il y a 29          de contradiction non écoulé »
+                                       jours
+ T6                                    Publier une décision dont la            Refus
+                                       somme des piliers diffère de la
+                                       note totale
+ T7                                    Enregistrer une clause                  Classe forcée à D ; décision «
+                                       éliminatoire                            LSO non attestée » ; aucune
+                                                                               publication possible ; décision
+                                                                               visible dans le tableau de bord
+                                                                               de l’entreprise
+ T7 bis                                Tenter de publier une décision          Refus ; aucun numéro
+                                       de classe C ou D, par                   d’attestation attribué
+                                       l’interface et par l’API
+ T7 ter                                Réévaluer en classe C un site           Attestation publiée au statut «
+                                       dont l’attestation est publiée          retirée », motif « LSO non
+                                                                               attestée à la suite d’une
+                                                                               réévaluation » ; ni classe ni
+                                                                               notes publiées
+ T8                                    Vérifier un numéro publié et en         Bandeau vert ; données
+                                       vigueur                                 publiques ; PDF téléchargeable
+ T9                                    Vérifier le numéro d’un dossier         Même réponse qu’un numéro
+
+                         Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 10
+ N°                                  Scénario                                Résultat attendu
+                                     en contradiction                        inconnu
+ T10                                 Retirer une attestation                 Statut « retirée » sur la ligne et
+                                                                             sur la page de vérification ;
+                                                                             ligne conservée ; historique
+                                                                             mis à jour
+ T11                                 Atteindre la date de fin de             Statut automatiquement «
+                                     validité                                expirée »
+ T12                                 Scanner le QR code du PDF               Ouverture de la bonne page de
+                                                                             vérification
+ T13                                 S’inscrire aux alertes sans             Refus
+                                     cocher la case de consentement
+ T14                                 Exporter l’index en CSV                 Seuls les champs publics ;
+                                                                             filtres respectés ; UTF-8
+ T15                                 Afficher la page sur un                 Page lisible ; index en fiches
+                                     téléphone en connexion lente            empilées
+
+
+11. Ce que l’Incubateur fournit
+  •     le fichier PDF de la note méthodologique GCL-LSO-2026-01, pour le lien de téléchargement
+        ;
+  •     le modèle graphique de l’attestation et de la synthèse PDF (logo, sceau électronique) ;
+  •     les comptes des rôles Coordination Générale et Comité d’évaluation LSO ;
+  •     les contenus définitifs de la politique de protection des données, si elle doit être mise à jour.
+Pour toute question sur ces spécifications, s’adresser à l’Incubateur avant de développer une solution
+différente. Aucun texte de la section 3 ne doit être modifié sans son accord écrit.
+
+
+
+
+                       Spécification de la page Index LSO — GCL-LSO-2026-01-DEV — page 11
+

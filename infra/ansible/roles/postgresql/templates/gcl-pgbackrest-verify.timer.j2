@@ -1,0 +1,10 @@
+# Gere par Ansible (role postgresql).
+[Unit]
+Description=Verification hebdomadaire du depot pgBackRest
+
+[Timer]
+OnCalendar={{ pgbackrest_verify_calendar }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

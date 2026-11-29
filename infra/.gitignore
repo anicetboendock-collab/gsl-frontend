@@ -1,0 +1,21 @@
+# Collections Ansible installees localement (ansible-galaxy ... -p ./collections)
+ansible/collections/
+
+# Environnement compose : secrets, certificats et configuration locale
+docker/secrets/
+docker/certs/
+docker/acme/
+docker/recette.env
+
+# Fichiers temporaires de generation de secrets (ne doivent jamais etre commites)
+*.plain.yml
+*.pem
+*.key
+*.crt
+
+# Un vault.yml n'est commitable QUE chiffre : la CI (job infra-lint) echoue si
+# un fichier vault.yml ne commence pas par "$ANSIBLE_VAULT;".
+
+# Copies de securite du coffre laissees par rotate-jwt-keys.py (chiffrees)
+*.bak
+ansible/inventories/*/group_vars/all/vault.yml.tmp

@@ -1,0 +1,19 @@
+---
+# =============================================================================
+# Administrateurs de TOUS les environnements (comptes nominatifs, cles SSH
+# PUBLIQUES uniquement). Liste unique : un hote gere par deux inventaires (la
+# recette porte aussi le 3e Sentinel de la preproduction) doit recevoir
+# exactement les memes cles, sinon chaque passage retirerait celles de l'autre.
+#
+# Le role common refuse de s'appliquer tant qu'une cle "REMPLACER" subsiste
+# (un deploiement avec une cle factice verrouillerait les serveurs).
+# =============================================================================
+admin_users:
+  - name: gcladmin
+    comment: Compte d'automatisation Ansible (poste de deploiement)
+    ssh_keys:
+      - "ssh-ed25519 AAAA_REMPLACER_PAR_LA_CLE_DU_POSTE_DE_DEPLOIEMENT gcladmin"
+  # - name: prenom.nom
+  #   comment: Ingenieur d'exploitation
+  #   ssh_keys:
+  #     - "ssh-ed25519 AAAA... prenom.nom@poste"

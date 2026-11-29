@@ -1,0 +1,1053 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+            Référentiel du parcours Mémoire-projet d’entreprise
+  « De l’Université à Chef d’Entreprise : Fini le “J’ai l’Honneur de Solliciter un Emploi” » · Référence GCL-
+                           REF-MPE-2026-01 · Version de travail, novembre 2026
+
+
+
+
+Vérifier la version officielle : generationcontenulocal.cd/ressources/GCL-REF-MPE-2026-01
+
+ Fiche du document
+ Intitulé                                                  Référentiel du parcours Mémoire-projet
+                                                           d’entreprise
+ Référence                                                 GCL-REF-MPE-2026-01
+ Émetteur                                                  Incubateur Génération Contenu Local (IGCL-
+                                                           ASBL), Boulevard Sendwe n° 5058, Kalamu,
+                                                           Kinshasa
+ Statut                                                    Version de travail, à valider par le Conseil
+                                                           d’Administration de l’Incubateur
+ Public                                                    Équipe de l’Incubateur ; étudiants-chercheurs ;
+                                                           encadreurs scientifiques ; laboratoires et centres
+                                                           de recherche ; universités ; entreprises
+                                                           donneuses d’ordres et institutions ; MPME et
+                                                           start-up porteuses de sujets ; membres des
+                                                           jurys ; partenaires financiers
+ Documents associés                                        Manuel du mémoire-projet d’entreprise (GCL-
+                                                           MPE-2026-02) ; Grille d’évaluation et
+                                                           d’attestation du niveau de maturité (GCL-TRL-
+                                                           2026-01) ; Modèle de Dossier technique
+                                                           d’industrialisation (GCL-DTI-2026-01) et son
+                                                           classeur ; Guide de l’étudiant-chercheur ; guide
+                                                           « Les marchés qui vous attendent » ; recueils de
+                                                           cahiers des charges des sujets ; fiches
+                                                           d’enregistrement FE-GCL-ETUDIANT-2026,
+                                                           FE-GCL-ENCADREUR-2026, FE-GCL-
+                                                           LABORATOIRE-2026, FE-GCL-DONNEUR-
+                                                           ORDRES-2026
+ Comment citer ce document                                 Incubateur Génération Contenu Local,
+                                                           Référentiel du parcours Mémoire-projet
+                                                           d’entreprise, GCL-REF-MPE-2026-01,
+                                                           Kinshasa, 2026.
+ Propriété                                                 Contenu propriété de Génération Contenu Local
+
+
+
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 1
+ Lecture des encadrés
+ Le référentiel utilise trois types d’encadrés. Les encadrés bleus rappellent un cadre légal vérifié.
+ Les encadrés ambre présentent un outil méthodologique propre au Programme, qui n’est pas un
+ instrument de l’État. Les encadrés rouges signalent un point à valider : une proposition faite par la
+ rédaction, sur laquelle l’Incubateur n’a pas encore tranché.
+
+
+Préambule
+Pourquoi un référentiel
+Le Mémoire-projet d’entreprise est le cœur de la voie universitaire du Programme Génération
+Contenu Local. Il transforme un travail de fin d’études ou de recherche en projet d’entreprise, à partir
+d’un besoin réel exprimé par une entreprise ou une institution. Il est l’expression la plus directe de la
+finalité du Programme : financer la recherche congolaise pour qu’elle produise ici ce que nous
+achetons ailleurs.
+Plusieurs documents décrivent déjà le parcours : le manuel du mémoire-projet, le Guide de l’étudiant-
+chercheur, le guide « Les marchés qui vous attendent » et les recueils de cahiers des charges. Le
+présent référentiel a une fonction différente : il fixe, en un seul texte, les règles communes que tous
+les acteurs doivent appliquer de la même manière. Il dit qui fait quoi, à quel moment, avec quels
+livrables, selon quels critères et sous quelles conditions. Il sert de base aux conventions, à la
+plateforme, aux grilles des jurys, au suivi financier et à l’évaluation.
+
+Ce que le référentiel couvre
+Le référentiel couvre l’ensemble du parcours, depuis l’origine d’un sujet jusqu’à la sortie de
+l’entreprise créée :
+  1.    le cadre juridique et les principes du parcours ;
+  2.    les acteurs et leurs responsabilités ;
+  3.    la production, la validation et le financement des sujets ;
+  4.    l’éligibilité et la sélection des candidats ;
+  5.    le déroulement du parcours de 24 mois, ses phases, ses jalons et ses livrables ;
+  6.    les compétences visées ;
+  7.    l’évaluation et les décisions de jury ;
+  8.    la propriété intellectuelle, l’éthique et l’accompagnement humain ;
+  9.    le pilotage, les indicateurs et la qualité.
+
+Ce que le référentiel ne remplace pas
+Le référentiel ne remplace ni le manuel du mémoire-projet, qui détaille la méthode de travail, ni les
+cahiers des charges de chaque sujet, qui en fixent le contenu technique, ni les conventions signées, qui
+engagent juridiquement les parties. En cas de divergence entre ces documents, l’ordre de priorité est le
+suivant : la loi ; la convention signée ; le présent référentiel ; le cahier des charges du sujet ; le manuel
+et les guides.
+
+ Point à valider
+ Le présent référentiel a été rédigé à partir des décisions de l’Incubateur connues à ce jour. Il doit
+ être relu en regard du manuel GCL-MPE-2026-02 et du Guide de l’étudiant-chercheur, afin que les
+ délais, les livrables et les règles de bourse soient strictement identiques dans les trois documents.
+
+
+
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 2
+Partie I — Le cadre
+
+1. Finalité et principes
+1.1 La finalité
+Le Mémoire-projet d’entreprise poursuit quatre finalités, indissociables :
+  •     Financer la recherche congolaise. Le parcours met des moyens au service de travaux de
+        recherche appliquée menés dans les universités et laboratoires du pays. C’est la finalité
+        première du Programme, et non une ligne budgétaire accessoire.
+  •     Résoudre de vrais problèmes. Chaque sujet naît d’un besoin réel — un « verrou » technique,
+        un produit importé, un service mal assuré — exprimé ou validé par une entreprise ou une
+        institution.
+  •     Créer des entreprises. Le parcours conduit l’étudiant-chercheur de la recherche à la création
+        d’une entreprise capable de servir ce besoin, en particulier dans les circuits d’achat des
+        grandes entreprises soumises à la loi sur le contenu local.
+  •     Former une génération de bâtisseurs. Le parcours forme des jeunes qui ne cherchent plus
+        seulement un emploi, mais créent du travail pour d’autres.
+
+1.2 Les principes
+  1.    Le besoin d’abord. Aucun sujet n’est ouvert sans un besoin identifié et une validation par
+        une entreprise ou une institution, à l’exception des sujets du guichet spécial Sciences sociales
+        et humaines, financés par l’Incubateur lui-même.
+  2.    Financé dès qu’il est validé. Un sujet est financé et ouvert dès sa validation par une
+        entreprise ou une institution. Il n’y a pas de lancement par vagues.
+  3.    La Triade d’Innovation. Chaque sujet est porté par une triade : l’étudiant-chercheur, son
+        encadreur scientifique et un laboratoire universitaire. Aucun des trois n’est un simple figurant.
+  4.    Le paiement sur livrables. Les bourses sont versées en fonction des livrables validés, et non
+        du seul écoulement du temps.
+  5.    La transparence. Les partenaires qui financent l’Incubateur peuvent suivre, en temps réel,
+        l’utilisation des fonds mis à disposition.
+  6.    L’équité. Les mêmes règles s’appliquent à tous les candidats, toutes les universités et toutes
+        les provinces.
+  7.    L’échec qui construit. L’échec fait partie du parcours ; mais le Programme n’accepte que les
+        échecs sur lesquels on peut reconstruire.
+  8.    La personne entière. Le Programme prend au sérieux la santé mentale, la vie personnelle et
+        la vie spirituelle des étudiants, et met à leur disposition une écoute professionnelle.
+
+
+2. Le cadre juridique
+ Cadre légal
+ Loi n° 26/031 du 6 août 2026 relative aux principes fondamentaux de la recherche scientifique,
+ technologique et de l’innovation, promulguée le 10 août 2026. Elle est la base légale exclusive du
+ volet recherche du Programme, et donc de la Triade d’Innovation et du Mémoire-projet
+ d’entreprise. Elle remplace l’ordonnance de 1982 sur la recherche.
+
+
+ Cadre légal
+ Loi n° 26/018 du 30 juin 2026 relative au contenu local et loi n° 26/017 du 30 juin 2026
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 3
+ Cadre légal
+ modifiant la loi sur la sous-traitance dans le secteur privé, publiées au Journal officiel (numéro
+ spécial) du 8 juillet 2026. Elles fondent les débouchés des entreprises issues du parcours : achats,
+ sous-traitance et participation des Congolais à la valeur créée par les grandes entreprises.
+
+Le Mémoire-projet relève donc de deux registres distincts, qu’il faut toujours citer séparément :
+  •     la recherche (loi n° 26/031), pour la production de connaissances, le travail de la Triade, les
+        laboratoires et la propriété intellectuelle ;
+  •     le marché (lois n° 26/018 et 26/017), pour la création de l’entreprise, son accès aux donneurs
+        d’ordres et sa conformité.
+La création de l’entreprise relève par ailleurs du droit des sociétés applicable en RDC, notamment de
+l’Acte uniforme de l’OHADA relatif au droit des sociétés commerciales et du groupement d’intérêt
+économique, et des formalités du guichet unique de création d’entreprise.
+
+ Point à valider
+ Le référentiel ne cite pas d’article précis des trois lois. Avant diffusion publique, il est recommandé
+ de faire vérifier par un juriste les articles de la loi n° 26/031 relatifs au financement de la recherche,
+ au statut des chercheurs et à la propriété des résultats, afin de pouvoir les citer exactement.
+
+
+3. Les acteurs et leurs responsabilités
+3.1 La Triade d’Innovation
+L’étudiant-chercheur conduit la recherche, produit les livrables, respecte le calendrier et les règles
+du parcours, et porte le projet d’entreprise. Il peut travailler seul ou en binôme ; le binôme est
+recommandé, sans être obligatoire.
+L’encadreur scientifique garantit la qualité scientifique du travail. Il valide le protocole, suit
+l’avancement, co-signe les livrables scientifiques et participe aux jurys de passage en qualité
+d’encadreur, sans voix délibérative sur le travail qu’il encadre. Il est soumis, comme l’étudiant, à une
+obligation de résultats dans son accompagnement.
+Le laboratoire ou centre de recherche met à disposition ses équipements, ses protocoles et son
+personnel technique, selon un plan d’accès convenu. Il garantit la traçabilité des essais et la
+conservation des données.
+
+3.2 Les acteurs économiques
+L’entreprise donneuse d’ordres ou l’institution est à l’origine du besoin. Elle dépose un verrou, ou
+valide un sujet proposé par le Programme, dans son tableau de bord. Elle peut le faire de façon
+anonyme vis-à-vis du public, à condition de déclarer son identité au Programme. Elle peut suivre le
+projet et, si elle le souhaite, le co-incuber : elle co-investit et co-suit alors un projet de la Triade qui
+répond à son propre besoin technique.
+La MPME ou la start-up porteuse peut porter un sujet lorsqu’elle a la capacité de répondre au
+cahier des charges, en particulier dans le secteur productif. Sa participation financière varie selon le
+niveau du sujet et sa trésorerie, mais n’est pas une condition d’accès. Les sujets lourds sont orientés
+vers une MPME porteuse, vers une co-incubation ou vers le guichet Co-Research & Tech Transfer, et
+ne sont pas confiés à un étudiant seul.
+
+
+
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 4
+3.3 L’Incubateur
+ Fonction                                                  Responsabilités dans le parcours
+ Coordonnateur de l’Incubateur                             Pilotage d’ensemble ; arbitrages ; signature des
+                                                           conventions au nom de l’Incubateur
+ Responsable du suivi du Mémoire-projet                    Suivi de chaque étape de la recherche, en
+ d’entreprise                                              relation avec les encadreurs, les entreprises et
+                                                           les laboratoires ; validation de chaque
+                                                           paiement de bourse sur la base des livrables
+ Responsable du suivi-évaluation et de                     Constitution et convocation des jurys ;
+ l’organisation des jurys                                  application des grilles ; consolidation des
+                                                           indicateurs
+ Chefs de projet par guichet                               Production des cahiers des charges ; relation
+                                                           avec les entreprises ; validation des sujets
+ Gestion financière de l’Incubateur                        Exécution des paiements ; comptabilité ;
+                                                           information des partenaires en temps réel
+ Cellule d’écoute                                          Écoute psychologique et sociale des étudiants,
+                                                           encadreurs et laboratoires, 24 heures sur 24
+ Équipe du Bootcamp                                        Organisation du Bootcamp de renforcement des
+                                                           capacités de 30 jours
+
+3.4 Les jurys et les mentors
+Le Jury Spécial se prononce aux jalons de passage et à la sortie du parcours (chapitre 12). Les
+mentors, notamment les volontaires du Corps des Pionniers GCL, peuvent accompagner les porteurs
+quelques heures par semaine, sans se substituer à l’encadreur.
+
+3.5 Matrice des responsabilités
+R = réalise ; V = valide ; C = consulté ; I = informé.
+
+                                                  Laboratoir
+ Activité       Étudiant         Encadreur        e                 Entreprise        Incubateur   Jury
+ Dépôt ou       —                C                C                 R/V               R            —
+ validation
+ du sujet
+ Candidatur     R                C                C                 I                 V            —
+ e
+ Convention     R                R                R                 R                 V            —
+ Protocole      R                V                C                 C                 I            —
+ de
+ recherche
+ Essais et      R                V                R                 I                 I            —
+ données
+ Rapports de    R                V                C                 C                 V            —
+ jalon
+ Paiement       I                I                I                 I                 R/V          —
+ des bourses
+ Jury de        R                C                I                 C                 R            V
+ passage et
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 5
+                                                 Laboratoir
+ Activité        Étudiant       Encadreur        e                 Entreprise        Incubateur   Jury
+ de sortie
+ Plan            R              C                —                 C                 V            V
+ d’affaires et
+ IVP
+ Création de     R              I                —                 C                 C            —
+ l’entreprise
+
+
+Partie II — Les sujets
+
+4. L’origine des sujets
+Un sujet peut naître de quatre sources :
+  1.    Le verrou d’une entreprise. Une entreprise donneuse d’ordres ou une institution dépose
+        dans son tableau de bord un problème technique qu’elle ne parvient pas à résoudre, ou un bien
+        ou service qu’elle achète à l’étranger faute de fournisseur local.
+  2.    La proposition du Programme. Les chefs de projet proposent des sujets, notamment à partir
+        du guide « Les marchés qui vous attendent » ; les entreprises et institutions les voient dans
+        leur tableau de bord et les valident.
+  3.    La MPME ou la start-up. Une MPME ou une start-up capable de répondre au cahier des
+        charges propose un sujet lié à son activité.
+  4.    Le guichet spécial Sciences sociales et humaines. Les sujets de ce guichet sont financés par
+        l’Incubateur lui-même et ne requièrent pas de verrou d’entreprise.
+Les sujets sont rattachés aux douze guichets sectoriels officiels du Programme, qui font foi : MVCS,
+RAIT, GIC, BLAS, DSEC, DFIC, HCRC, ATRC, CEIDA, HGTT, SECE et SMAP. Les
+regroupements par filière des recueils de cahiers des charges ne sont que des thématiques de
+présentation. Les sujets touchant à la défense et à la sécurité sont orientés vers le guichet DSEC, avec
+des dispositions particulières ; les étudiants concernés contactent l’Incubateur ou le ministère de la
+Défense nationale.
+Chaque province dispose de ses propres cahiers des charges, qui tiennent compte de ses réalités
+économiques. Le suivi du parcours se fait province par province, sur les 26 provinces.
+
+
+5. Le TDR du sujet
+5.1 Le principe
+Chaque sujet ouvert fait l’objet de termes de référence (TDR) avec son cahier des charges, d’au
+moins huit pages, disponibles en fichier Word et PDF, et regroupés par volumes. Le TDR est le
+contrat technique du sujet : il dit ce qui doit être cherché, produit et démontré.
+
+5.2 Le contenu obligatoire du TDR
+ Rubrique                                                 Contenu attendu
+ 1. Identification                                        Code du sujet ; intitulé ; guichet de rattachement
+                                                          ; province ; niveau (léger, moyen, lourd) ;
+                                                          montant de la bourse
+
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 6
+ Rubrique                                                  Contenu attendu
+ 2. Origine et validation                                  Entreprise ou institution qui a validé le sujet (ou
+                                                           mention d’anonymat avec identité déclarée au
+                                                           Programme) ; date de validation
+ 3. Contexte et besoin                                     Description du problème ; volumes achetés ou
+                                                           importés ; coût actuel pour l’entreprise ; enjeu
+                                                           de contenu local
+ 4. Objectifs                                              Objectif général et objectifs spécifiques,
+                                                           mesurables
+ 5. Cahier des charges technique                           Performances attendues ; normes et
+                                                           spécifications ; contraintes de coût, de délai, de
+                                                           qualité et d’environnement
+ 6. Niveau de maturité visé                                Niveau de maturité technologique (TRL) de
+                                                           départ et d’arrivée pour la première année
+ 7. Méthode suggérée                                       Pistes méthodologiques, sans enfermer la
+                                                           recherche
+ 8. Moyens                                                 Laboratoires et équipements nécessaires ;
+                                                           données et terrains d’essai disponibles
+ 9. Profil des candidats                                   Disciplines et niveau d’études requis
+ 10. Livrables                                             Livrables de chaque jalon, avec leur format
+ 11. Débouché                                              Marché visé ; clients potentiels ; voie de sortie
+                                                           (zone économique spéciale ou marché)
+ 12. Propriété intellectuelle                              Règles par défaut applicables et possibilité
+                                                           d’ajustement par convention
+ 13. Risques                                               Risques techniques, économiques, sociaux et
+                                                           environnementaux connus
+ 14. Pour les sujets industriels                           Le Dossier technique d’industrialisation (DTI),
+                                                           établi selon le modèle GCL-DTI-2026-01 et
+                                                           intégré au livrable, avec l’état exigé à chaque
+                                                           jalon
+
+
+ Outil du Programme
+ Le Dossier technique d’industrialisation (DTI) est défini par le Modèle GCL-DTI-2026-01 et
+ son classeur GCL-DTI-2026-01-CLS : nomenclature chiffrée, gamme de fabrication, fiches de
+ fabrication, AMDEC, plan de contrôle, coût de revient et autres rubriques. Il connaît trois états :
+ provisoire (TRL 6), complet pour le lot pilote (TRL 7) et de série (TRL 8). La même définition
+ s’applique dans le présent référentiel, le Manuel GCL-MPE-2026-02, les TDR et la plateforme.
+
+5.3 La mention « en attente de financement »
+Les sujets jugés pertinents mais qui dépassent l’enveloppe disponible restent publiés dans le recueil
+avec la mention « en attente de financement ». Ils deviennent ouverts dès qu’un financement est
+trouvé.
+
+
+
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 7
+6. Le classement et le financement des sujets
+6.1 Les trois niveaux
+                                                           Apport de
+                                                           l’Incubateur par
+ Niveau                     Critères indicatifs            sujet                          Porteur
+ Léger                      Recherche                      20 000 USD                     Étudiant-chercheur ou
+                            principalement                                                binôme
+                            documentaire,
+                            logicielle,
+                            organisationnelle ou à
+                            faibles besoins en
+                            essais
+ Moyen                      Essais de laboratoire,         30 000 USD                     Étudiant-chercheur ou
+                            prototypes de petite                                          binôme
+                            taille, matériaux et
+                            consommables
+                            significatifs
+ Lourd                      Équipements                    50 000 USD                     MPME porteuse, co-
+                            importants, essais à                                          incubation ou guichet
+                            échelle pilote,                                               Co-Research & Tech
+                            investissements élevés                                        Transfer ; jamais un
+                                                                                          étudiant seul
+
+6.2 Les règles de financement
+  •      Le montant de la bourse est fixé dans le TDR du sujet et dans la convention.
+  •      Le financement d’un sujet est engagé dès sa validation par une entreprise ou une institution.
+  •      Une entreprise qui co-incube un sujet peut compléter l’apport de l’Incubateur ; la convention
+         en fixe les modalités.
+  •      La participation financière d’une MPME porteuse varie selon le niveau du sujet et sa
+         trésorerie ; elle n’est jamais une condition d’accès.
+  •      Les versements sont faits sur livrables validés (chapitre 10).
+
+
+Partie III — L’éligibilité et la sélection
+
+7. Qui peut candidater
+7.1 Les conditions
+  1.     Le niveau d’études. Le parcours s’ouvre au niveau master. Les doctorants et post-
+         doctorants sont éligibles. Des sujets de niveau licence seront ouverts progressivement.
+  2.     L’âge. Le candidat doit être âgé de moins de 40 ans à la date du dépôt de sa candidature.
+  3.     Le profil. Le candidat doit correspondre au profil (disciplines et niveau) précisé dans le TDR
+         du sujet.
+  4.     L’inscription. Le candidat est inscrit sur la plateforme au moyen de la fiche FE-GCL-
+         ETUDIANT-2026 ; son encadreur (fiche FE-GCL-ENCADREUR-2026) et son laboratoire
+         (fiche FE-GCL-LABORATOIRE-2026) sont également enregistrés.
+  5.     L’engagement de la Triade. L’encadreur et le laboratoire confirment par écrit leur
+         engagement à accompagner le candidat pendant la durée du parcours.
+  6.     Un seul sujet. Un candidat ne peut être retenu que sur un seul sujet à la fois.
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 8
+7.2 Le binôme
+Le binôme d’étudiants est recommandé, car il renforce la capacité de travail et prépare l’association
+au sein de l’entreprise future. Il n’est pas obligatoire. Lorsque deux étudiants forment un binôme,
+leurs rôles respectifs sont précisés dans la convention.
+
+
+8. La candidature et la sélection
+8.1 Le dossier de candidature
+Le dossier, déposé dans le parcours étudiant de la plateforme, comprend au minimum :
+  •       la fiche d’enregistrement complétée ;
+  •       une note d’intention de trois à cinq pages, qui montre la compréhension du besoin et propose
+          une première approche ;
+  •       le curriculum vitae du ou des candidats ;
+  •       les relevés de notes et diplômes ;
+  •       la lettre d’engagement de l’encadreur ;
+  •       l’accord du laboratoire ;
+  •       l’attestation d’inscription universitaire, le cas échéant.
+
+8.2 La grille de sélection
+ Critère                                            Points
+ Compréhension du besoin et du cahier des           25
+ charges
+ Pertinence et réalisme de l’approche               25
+ proposée
+ Adéquation du profil et du parcours                20
+ académique
+ Solidité de la Triade (encadreur et                15
+ laboratoire)
+ Motivation entrepreneuriale et projet              15
+ personnel
+ Total                                              100
+
+8.3 La décision
+Le barème commun du Programme s’applique :
+
+ Classe                                Note                                     Décision
+ A — Exemplaire                        85 et plus                               Retenu
+ B — Conformité                        60 à 84                                  Retenu, éventuellement sous
+ conditionnelle                                                                 conditions
+ C — Risque élevé                      35 à 59                                  Non retenu ; possibilité
+                                                                                d’améliorer le dossier et de
+                                                                                candidater à nouveau
+ D — Non conforme                      Moins de 35                              Non retenu
+
+Lorsque plusieurs candidats sont classés A ou B sur le même sujet, le meilleur classement l’emporte ;
+à égalité, priorité est donnée au binôme, puis à la candidature de la province du sujet.
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 9
+Partie IV — Le parcours de 24 mois
+
+9. Vue d’ensemble
+Le parcours dure 24 mois : une année de recherche, puis une année pour la défense, le bootcamp
+et la transition vers l’entreprise. À la sortie, les projets du secteur productif sont orientés vers les
+zones économiques spéciales ; les projets de services, vers le marché.
+
+ Phase                        Période                        Contenu                       Jalon de fin
+ 0. Admission                 Avant le mois 1                Sélection ; signature         J0 — Convention
+                                                             de la convention ;            signée
+                                                             ouverture du compte
+                                                             du projet sur la
+                                                             plateforme
+ 1. Cadrage                   Mois 1 à 3                     Revue de l’état de l’art      J1 — Protocole validé
+                                                             ; protocole de
+                                                             recherche ; plan de
+                                                             travail ; plan d’accès
+                                                             au laboratoire
+ 2. Recherche et preuve       Mois 4 à 8                     Essais ; collecte et          J2 — Rapport
+ de concept                                                  analyse des données ;         intermédiaire
+                                                             première preuve de
+                                                             concept
+ 3. Prototype et              Mois 9 à 12                    Prototype ou                  J3 — Jury Spécial de
+ validation en                                               démonstrateur ;               passage
+ laboratoire                                                 validation des
+                                                             performances au
+                                                             regard du cahier des
+                                                             charges
+ 4. Rédaction et              Mois 13 à 15                   Finalisation et        J4 — Soutenance
+ défense                                                     soutenance du          académique
+                                                             mémoire ou de la thèse
+                                                             selon les règles de
+                                                             l’université
+ 5. Bootcamp                  Mois 16                        Bootcamp de                   J5 — Attestation de
+                                                             renforcement des              bootcamp
+                                                             capacités de 30 jours,
+                                                             gratuit
+ 6. Structuration de          Mois 17 à 21                   Plan d’affaires ; calcul      J6 — Dossier
+ l’entreprise                                                de l’IVP ; validation         d’entreprise
+                                                             avec l’entreprise ;
+                                                             premiers contacts
+                                                             commerciaux ; choix
+                                                             de la forme juridique
+ 7. Jury de sortie et         Mois 22 à 24                   Jury Spécial de sortie ;      J7 — Sortie du
+ transition                                                  constitution de               parcours
+                                                             l’entreprise ;
+                                                             orientation vers une
+                                                             zone économique
+                                                             spéciale ou vers le
+
+                        Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 10
+ Phase                      Période                        Contenu                       Jalon de fin
+                                                           marché
+
+9.1 La maturité technologique
+Le parcours suit la progression de la maturité technologique des solutions, mesurée sur l’échelle TRL
+(Technology Readiness Level) de 1 à 9. Le Mémoire-projet couvre principalement les niveaux 1 à 7 :
+de l’idée et de la preuve de concept jusqu’au démonstrateur validé. Le jury intervient à l’issue de cette
+progression. La validation en conditions réelles de marché (niveaux 7 à 9) relève de l’exécution
+commerciale et, pour les projets industriels, des sites de validation du Programme. Le Bootcamp
+industriel NMVF n’intervient qu’après le niveau 9.
+Pour les sujets non technologiques (services, organisation, sciences sociales et humaines), le TDR
+définit une échelle de maturité adaptée, sur le modèle de l’échelle NMS de la grille de maturité.
+
+ Outil du Programme
+ L’échelle TRL est utilisée par le Programme comme outil de suivi de la maturité des solutions.
+ Elle est inspirée des définitions internationales (notamment celles utilisées par la NASA et par les
+ programmes de recherche de l’Union européenne). Les critères de chaque niveau, les preuves
+ exigées, le registre des preuves et la procédure d’attestation sont fixés par la Grille d’évaluation et
+ d’attestation du niveau de maturité (GCL-TRL-2026-01). Son usage dans le parcours relève de
+ la méthodologie du Programme.
+
+
+10. Les livrables, les jalons et les versements
+10.1 Les livrables par jalon
+ Jalon                                Livrables                                Validé par
+ J0                                   Convention signée ; plan de              Incubateur
+                                      travail initial ; fiche des risques
+ J1                                   Revue de l’état de l’art ;               Encadreur, puis Incubateur
+                                      protocole de recherche ; plan
+                                      de travail détaillé ; plan d’accès
+                                      au laboratoire ; plan de gestion
+                                      des données
+ J2                                   Rapport intermédiaire ; jeux de          Encadreur, puis Incubateur
+                                      données ; résultats des
+                                      premiers essais ; preuve de
+                                      concept ; mise à jour des
+                                      risques
+ J3                                   Rapport de recherche de                  Jury Spécial
+                                      première année ; prototype ou
+                                      démonstrateur ; fiche de
+                                      maturité ; note de valeur pour
+                                      l’entreprise ; pour les sujets
+                                      industriels, le DTI provisoire
+ J4                                   Mémoire ou thèse soutenu ;               Université ; copie à
+                                      procès-verbal de soutenance              l’Incubateur
+ J5                                   Attestation de participation au          Équipe du Bootcamp
+                                      bootcamp ; projet de modèle
+                                      d’affaires
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 11
+ Jalon                                  Livrables                                Validé par
+ J6                                     Plan d’affaires ; calcul de l’IVP        Incubateur
+                                        ; avis de l’entreprise ou de
+                                        l’institution ; projet de statuts ;
+                                        plan de financement
+ J7                                     Présentation devant le Jury              Jury Spécial
+                                        Spécial de sortie ; preuve de
+                                        constitution de l’entreprise ou
+                                        calendrier de constitution ; plan
+                                        d’orientation
+
+
+ Outil du Programme
+ Le DTI au jalon J3. Pour les sujets industriels, le livrable attendu au jalon J3 est un DTI
+ provisoire, aussi avancé que le niveau de maturité atteint le permet, et au minimum les sections 1 à
+ 3 du modèle (identification, description et spécifications, dossier de définition) et un coût de revient
+ prévisionnel. Le DTI complet n’est exigé qu’au TRL 7, pour la fabrication du lot pilote, et le DTI
+ de série au TRL 8, avec le test du fabricant tiers.
+
+10.2 Les versements
+Les bourses sont versées par tranches, chacune après validation des livrables du jalon correspondant
+par le responsable du suivi du Mémoire-projet d’entreprise. Aucun versement n’est fait sans livrable
+validé.
+
+ Tranche                           Jalon déclencheur                   Part de la bourse
+ 1                                 J0 — Convention signée              20 %
+ 2                                 J1 — Protocole validé               20 %
+ 3                                 J2 — Rapport                        20 %
+                                   intermédiaire validé
+ 4                                 J3 — Jury Spécial de                20 %
+                                   passage favorable
+ 5                                 J6 — Dossier d’entreprise           20 %
+                                   validé
+
+La répartition de la bourse entre les postes. Quel que soit le niveau du sujet (20 000, 30 000 ou 50
+000 USD), la bourse se répartit comme suit :
+
+ Poste                                  Part de la bourse                        Ce qu’il couvre
+ Subsistance de l’étudiant-             35 %                                     Allocation de l’étudiant
+ chercheur                                                                       pendant la durée du parcours
+ Consommables et essais                 30 %                                     Matières, réactifs, composants,
+                                                                                 fabrication des prototypes,
+                                                                                 essais et analyses
+ Accès au laboratoire                   15 %                                     Frais d’usage des installations
+                                                                                 et des équipements du
+                                                                                 laboratoire ou du centre de
+                                                                                 recherche
+ Déplacements et collecte de            10 %                                     Déplacements vers l’entreprise,
+ données                                                                         les sites d’essai et les terrains
+
+                        Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 12
+ Poste                                 Part de la bourse                        Ce qu’il couvre
+                                                                                d’enquête
+ Appui de l’encadreur                  10 %                                     Appui à l’encadrement
+                                                                                scientifique
+ Total                                 100 %
+
+Les dépenses non éligibles sont notamment : les frais d’inscription universitaire ; l’achat
+d’équipements durables non prévus au TDR du sujet ; les dépenses personnelles sans lien avec le
+sujet. Ces règles sont identiques dans la convention, le manuel et la plateforme.
+
+10.3 Les règles de retard
+  •      Un livrable peut être remis avec un retard de 30 jours au plus, sur demande motivée validée
+         par l’encadreur.
+  •      Au-delà, le dossier est examiné par l’Incubateur, qui peut accorder un délai supplémentaire,
+         demander un plan de rattrapage ou suspendre les versements.
+  •      La durée totale du parcours ne peut pas être prolongée de plus de six mois, sauf cas de force
+         majeure dûment justifié.
+
+
+11. Le Bootcamp et la transition
+11.1 Le Bootcamp de renforcement des capacités
+Le Bootcamp de renforcement des capacités dure 30 jours et est gratuit. Il prépare le passage du
+chercheur à l’entrepreneur. Il aborde notamment :
+  •      le modèle d’affaires et la proposition de valeur ;
+  •      la connaissance du client et des procédures d’achat des donneurs d’ordres ;
+  •      la loi sur le contenu local et la loi sur la sous-traitance appliquées à l’entreprise naissante ;
+  •      le calcul des coûts, des prix et de la trésorerie ; le coût total de possession (TCO) des clients ;
+  •      l’IVP et la valeur partagée ;
+  •      la forme juridique, les formalités de création et les obligations fiscales et sociales ;
+  •      la propriété intellectuelle ;
+  •      la présentation devant un jury et devant des investisseurs ;
+  •      l’éthique des affaires et le refus du prête-nom.
+Le Bootcamp de renforcement des capacités est distinct du Bootcamp industriel NMVF, organisé
+tous les deux ans, qui n’intervient qu’après la validation complète des technologies.
+
+11.2 La transition
+À la sortie, deux voies sont possibles :
+  •      le secteur productif : orientation vers une zone économique spéciale, après passage, le cas
+         échéant, par les sites de validation du Programme ;
+  •      les services : entrée directe sur le marché, avec l’appui des guichets sectoriels et du Parcours
+         MPME pour intégrer les circuits fournisseurs des grandes entreprises.
+L’entreprise créée peut ensuite demander l’Attestation GCL, délivrée aux MPME classées A ou B au
+diagnostic IVP-MPME. Elle effectue elle-même son enregistrement auprès de l’ARSP ; le Programme
+ne s’en charge pas.
+
+
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 13
+Partie V — Les compétences et l’évaluation
+
+12. Le référentiel de compétences
+Le parcours vise six blocs de compétences. Pour chacun, le niveau attendu est défini à la fin de la
+première année (J3) et à la sortie du parcours (J7).
+
+ Bloc                         Compétences                    Niveau attendu à J3           Niveau attendu à J7
+ 1. Scientifique et           Formuler un problème           Maîtrise du protocole         Capacité à transférer le
+ technique                    de recherche ;                 et des essais ; résultats     résultat vers un produit
+                              concevoir un protocole         interprétés avec              ou un service
+                              ; conduire des essais ;        rigueur
+                              analyser des données ;
+                              interpréter des
+                              résultats
+ 2. Innovation et             Mesurer la maturité ;          Fiche de maturité             Stratégie de protection
+ propriété intellectuelle     protéger un résultat ;         établie ; recherche           et d’exploitation
+                              connaître l’état de l’art      d’antériorité réalisée        définie
+                              et les brevets existants
+ 3. Économique et             Connaître un marché ;          Note de valeur pour           Plan d’affaires
+ entrepreneuriale             calculer des coûts et          l’entreprise                  complet ; IVP calculé
+                              des prix ; bâtir un
+                              modèle d’affaires ;
+                              calculer l’IVP
+ 4. Juridique et              Appliquer les lois sur         Connaissance des trois        Dossier de création et
+ conformité                   le contenu local, la           lois                          de conformité prêt
+                              sous-traitance et la
+                              recherche ; choisir une
+                              forme juridique ;
+                              respecter les
+                              obligations fiscales et
+                              sociales
+ 5. Gestion de projet         Planifier ; gérer un           Respect du plan et des        Pilotage d’un plan de
+                              budget ; tenir des             jalons                        lancement d’entreprise
+                              délais ; rendre compte
+ 6. Savoir-être et            Intégrité scientifique ;       Comportement                  Leadership d’une
+ éthique                      travail en équipe ;            conforme à la charte          équipe et relations
+                              communication ;                                              avec les clients
+                              persévérance ; éthique
+                              des affaires
+
+
+13. L’évaluation et le Jury Spécial
+13.1 Le barème commun
+Toutes les grilles d’évaluation du parcours utilisent le barème commun du Programme, à quatre
+classes :
+
+ Classe                                 Note                                     Signification
+ A — Exemplaire                         85 et plus                               Le travail dépasse les attentes
+                        Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 14
+ Classe                               Note                                     Signification
+                                                                               du jalon
+ B — Conformité                       60 à 84                                  Le travail répond aux attentes,
+ conditionnelle                                                                avec des améliorations à
+                                                                               apporter
+ C — Risque élevé                     35 à 59                                  Le travail présente des lacunes
+                                                                               importantes
+ D — Non conforme                     Moins de 35                              Le travail ne répond pas aux
+                                                                               attentes
+
+13.2 La grille du jury de passage (J3)
+ Critère                                           Points
+ Qualité scientifique et rigueur de la             25
+ méthode
+ Résultats obtenus au regard du cahier des         25
+ charges
+ Maturité atteinte et fiabilité du prototype       20
+ ou du démonstrateur
+ Valeur pour l’entreprise ou l’institution         15
+ Gestion du projet et respect des jalons           15
+ Total                                             100
+
+13.3 La grille du jury de sortie (J7)
+ Critère                                           Points
+ Solidité du plan d’affaires et réalité du         25
+ marché
+ Valeur partagée et contenu local (IVP)            20
+ Maturité et faisabilité industrielle ou           20
+ commerciale
+ Capacité de l’équipe à diriger l’entreprise       20
+ Conformité juridique, fiscale et éthique          15
+ Total                                             100
+
+13.4 Les décisions du jury
+ Classe                               Jury de passage (J3)                     Jury de sortie (J7)
+ A                                    Passage en deuxième année                Sortie du parcours ; orientation
+                                                                               et appui prioritaire
+ B                                    Passage, avec des                        Sortie, avec un plan
+                                      recommandations à suivre                 d’accompagnement renforcé
+ C                                    Plan de remédiation de trois             Plan de remédiation, puis
+                                      mois au plus, puis nouvel                nouvel examen
+                                      examen
+ D                                    Arrêt du parcours ; analyse de           Arrêt du volet entreprise ;
+                                      l’échec                                  valorisation des résultats de
+                                                                               recherche
+
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 15
+L’échec qui construit. Un arrêt n’est jamais une sanction de la personne. Le jury examine ce qui peut
+être reconstruit : la poursuite du sujet par une autre équipe ou par une MPME porteuse, le dépôt d’un
+nouveau sujet, ou la valorisation des résultats de recherche obtenus.
+
+13.5 La composition du Jury Spécial
+Le Jury Spécial est composé de :
+  •     un représentant de l’Incubateur, qui le préside ;
+  •     un représentant de l’entreprise ou de l’institution qui a validé le sujet ;
+  •     un universitaire indépendant de la discipline, extérieur à l’université du candidat ;
+  •     un expert sectoriel du guichet concerné ;
+  •     pour le jury de sortie (J7), un expert financier.
+L’encadreur assiste au jury sans voix délibérative. Les membres déclarent tout conflit d’intérêts et se
+retirent des délibérations concernées.
+
+
+14. Les outils de mesure du Programme
+ Outil du Programme
+ L’Indice de Valeur Partagée (IVP) mesure la part de la valeur créée par l’entreprise qui revient au
+ Congo et aux Congolais. Sa définition unique est : IVP = (S + F + R + E + P) / CF, où S, F, R et E
+ représentent les composantes de la valeur créée et distribuée localement définies dans la note
+ méthodologique de l’IVP, P les bénéfices revenant à des associés congolais, et CF le dénominateur
+ défini dans cette même note. Le seuil de référence est de 0,65. L’IVP est calculé à J6 et présenté
+ au jury de sortie. Il n’existe qu’une seule définition de l’IVP dans le Programme.
+
+
+ Outil du Programme
+ Les calculateurs de coût total de possession (TCO) permettent de comparer le coût réel d’un
+ produit importé et celui du produit local, en intégrant notamment les pertes et attentes aux
+ frontières, le contrôle qualité et les lots refusés, les acomptes et le risque de change. Ils sont
+ disponibles dans les tableaux de bord de la plateforme et utilisés, à ce stade, à titre indicatif.
+
+
+ Point à valider
+ La signification exacte des composantes S, F, R, E et CF doit être reproduite ici à l’identique de la
+ note méthodologique de l’IVP, pour éviter toute divergence entre documents.
+
+
+Partie VI — Les règles
+
+15. La convention
+Chaque sujet attribué fait l’objet d’une convention signée, avant le premier versement, par :
+  •     l’étudiant-chercheur (et son binôme le cas échéant) ;
+  •     l’encadreur scientifique et l’université ;
+  •     le laboratoire ou centre de recherche ;
+  •     l’entreprise ou l’institution qui a validé le sujet, lorsqu’elle y est partie ;
+  •     l’Incubateur Génération Contenu Local.
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 16
+La convention reprend au minimum : l’objet et le TDR du sujet ; les engagements de chaque partie ; le
+calendrier et les jalons ; le montant de la bourse et les tranches ; les dépenses éligibles ; les règles de
+propriété intellectuelle ; la confidentialité ; la protection des données ; les règles de retard, de
+suspension et d’arrêt ; le règlement des différends.
+
+
+16. La propriété intellectuelle
+  •     Les droits sur les résultats sont fixés par convention, projet par projet, à partir de règles par
+        défaut ajustables.
+  •     L’entreprise qui finance un sujet bénéficie d’un usage préférentiel des résultats qui
+        répondent à son besoin.
+  •     Aucun pourcentage n’est figé à l’avance par le référentiel.
+  •     Les droits moraux des auteurs (étudiant, encadreur) sont toujours respectés.
+  •     Toute publication scientifique est coordonnée avec la protection des résultats : lorsque c’est
+        nécessaire, le dépôt d’une demande de protection précède la publication.
+  •     Les informations confidentielles communiquées par l’entreprise sont protégées par un
+        engagement de confidentialité.
+ Cadre légal
+ Les règles de propriété intellectuelle des conventions doivent respecter la loi n° 26/031 relative à la
+ recherche scientifique, technologique et à l’innovation, ainsi que la législation congolaise sur la
+ propriété industrielle.
+
+
+17. L’éthique, l’intégrité et l’accompagnement humain
+17.1 L’intégrité scientifique
+Le plagiat, la fabrication ou la falsification de données, l’appropriation du travail d’autrui et la
+dissimulation de conflits d’intérêts sont des manquements graves. Ils entraînent la suspension des
+versements et peuvent conduire à l’arrêt du parcours et au remboursement des sommes indûment
+perçues.
+
+17.2 L’éthique des affaires
+L’entreprise issue du parcours doit être dirigée effectivement par ses fondateurs congolais. Le
+montage de prête-nom est exclu. Les fondateurs s’engagent à l’honnêteté fiscale et au respect des
+droits des travailleurs.
+
+17.3 Les données
+Les données personnelles des candidats et des participants sont traitées par l’Incubateur, responsable
+du traitement, uniquement pour les besoins du parcours. Toute demande relative aux données peut
+être adressée à protection.donnees@generationcontenulocal.cd.
+
+17.4 L’accompagnement humain
+Le Programme met à la disposition des étudiants, des encadreurs et des laboratoires une cellule
+d’écoute composée de psychologues, d’assistants sociaux et de conseillers spirituels formés à la santé
+mentale (pasteurs, théologiens et imams), joignable 24 heures sur 24 sur WhatsApp au 0999 900
+057 (+243 999 900 057) et à l’adresse ecoute@generationcontenulocal.cd. Le recours à la cellule est
+confidentiel et n’a aucune incidence sur l’évaluation.
+
+
+
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 17
+Le parcours encourage aussi les jeunes à se construire spirituellement, selon leurs propres
+convictions : la persévérance, l’intégrité et le sens du service, que la plupart des traditions religieuses
+enseignent, sont des ressources précieuses pour traverser les difficultés du chemin.
+
+
+Partie VII — Le pilotage et la qualité
+
+18. Le suivi sur la plateforme
+Le parcours est entièrement suivi sur la plateforme du Programme :
+  •     le tableau de bord de l’étudiant-chercheur : sujet, convention, jalons, livrables, versements,
+        notifications ;
+  •     le tableau de bord de l’encadreur et du laboratoire : projets encadrés, livrables à valider,
+        calendrier ;
+  •     le tableau de bord de l’entreprise ou de l’institution : sujets déposés ou validés,
+        avancement, résultats partagés ;
+  •     les tableaux de bord de l’Incubateur : suivi du Mémoire-projet, suivi-évaluation et jurys,
+        gestion financière, coordination ;
+  •     le tableau de bord des partenaires financiers : suivi en temps réel de l’utilisation des fonds
+        mis à disposition de l’Incubateur.
+Les attestations délivrées au cours du parcours (attestation de bootcamp, attestation de sortie) sont
+numériques, vérifiables en ligne, et portent un code QR, un code-barres, une signature et un sceau
+électroniques.
+
+
+19. Les indicateurs
+ Indicateur                            Définition                               Fréquence
+ Sujets validés                        Nombre de sujets validés par             Trimestrielle
+                                       des entreprises ou institutions,
+                                       par guichet et par province
+ Délai d’ouverture                     Délai entre la validation d’un           Trimestrielle
+                                       sujet et la signature de la
+                                       convention
+ Candidatures                          Nombre de candidatures par               Par appel
+                                       sujet ; part des femmes ;
+                                       répartition par université et par
+                                       province
+ Passage des jalons                    Part des projets qui                     Trimestrielle
+                                       franchissent chaque jalon dans
+                                       les délais
+ Maturité atteinte                     Niveau de maturité moyen                 Annuelle
+                                       atteint à J3
+ Délai de paiement                     Délai entre la validation d’un           Mensuelle
+                                       livrable et le versement de la
+                                       tranche
+ Entreprises créées                    Nombre d’entreprises                     Annuelle
+                                       constituées à la sortie, et dans
+                                       les 12 mois suivants
+
+                       Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 18
+ Indicateur                           Définition                               Fréquence
+ Emplois                              Emplois créés par ces                    Annuelle
+                                      entreprises à 12 et 24 mois
+ IVP                                  IVP moyen des entreprises                Annuelle
+                                      sortantes ; part des entreprises
+                                      au-dessus du seuil de 0,65
+ Contrats                             Contrats obtenus auprès de               Annuelle
+                                      donneurs d’ordres
+ Satisfaction                         Satisfaction des étudiants,              Annuelle
+                                      encadreurs, laboratoires et
+                                      entreprises
+ Recours à l’écoute                   Nombre de sollicitations de la           Semestrielle
+                                      cellule d’écoute (données
+                                      agrégées et anonymes)
+
+Les projections du Programme pour la voie universitaire sont des prévisions, établies sous
+hypothèses, et doivent toujours être présentées comme telles.
+
+
+20. L’assurance qualité et la révision
+  •     Chaque jury fait l’objet d’un procès-verbal, archivé sur la plateforme.
+  •     Un échantillon de livrables est revu chaque année par un relecteur indépendant, pour vérifier
+        l’homogénéité des évaluations entre guichets et entre provinces.
+  •     Les réclamations des participants sont adressées par écrit à l’Incubateur, qui y répond dans un
+        délai de 15 jours.
+  •     Le référentiel est revu chaque année, à partir des indicateurs et du retour d’expérience des
+        cohortes. La prochaine révision est prévue en octobre 2027.
+
+
+Annexe A — Glossaire
+Bootcamp de renforcement des capacités. Formation gratuite de 30 jours qui prépare le passage du
+chercheur à l’entrepreneur.
+Bootcamp industriel NMVF. National Manufacturing Venture Fellowship, programme industriel
+organisé tous les deux ans, qui intervient après la validation complète des technologies.
+Cahier des charges. Partie technique du TDR d’un sujet, qui fixe les performances, normes et
+contraintes attendues.
+Co-incubation. Mécanisme par lequel une entreprise donneuse d’ordres co-investit et co-suit un
+projet de la Triade d’Innovation qui répond à son propre besoin technique.
+DTI. Dossier technique d’industrialisation : ensemble des documents qui permettent de fabriquer le
+produit à l’identique, au coût prévu (modèle GCL-DTI-2026-01). Exigé des sujets industriels :
+provisoire à J3 et au TRL 6, complet au TRL 7, de série au TRL 8.
+Encadreur scientifique. Enseignant-chercheur qui garantit la qualité scientifique du travail de
+l’étudiant-chercheur.
+Guichets sectoriels. Les douze guichets officiels du Programme auxquels chaque sujet est rattaché.
+
+
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 19
+IVP. Indice de Valeur Partagée, outil du Programme qui mesure la part de la valeur créée revenant au
+Congo et aux Congolais.
+Jalon. Étape du parcours marquée par la remise et la validation de livrables.
+Jury Spécial. Jury qui se prononce au passage en deuxième année et à la sortie du parcours.
+TDR. Termes de référence d’un sujet, avec son cahier des charges.
+Triade d’Innovation. L’étudiant-chercheur, son encadreur scientifique et le laboratoire universitaire,
+qui travaillent ensemble sur un même sujet.
+TRL. Niveau de maturité technologique, sur une échelle de 1 à 9, attesté selon la grille GCL-TRL-
+2026-01.
+Verrou. Problème technique ou besoin non satisfait qu’une entreprise ou une institution soumet au
+Programme.
+ZES. Zone économique spéciale.
+
+
+Annexe B — Modèle de sommaire d’un rapport de jalon
+  1.     Identification du projet et du jalon
+  2.     Rappel des objectifs du jalon
+  3.     Travaux réalisés
+  4.     Résultats obtenus, au regard du cahier des charges
+  5.     Écarts par rapport au plan et explications
+  6.     Risques et mesures
+  7.     Utilisation des fonds du jalon
+  8.     Plan de travail du jalon suivant
+  9.     Avis de l’encadreur scientifique
+  10.    Annexes : données, photographies, fiches d’essai
+
+
+Annexe C — Liste de contrôle des pièces du dossier
+ Pièce                                                    J0     J1      J2      J3      J4     J5   J6   J7
+ Convention signée                                        X
+ Protocole de recherche                                          X
+ Plan de gestion des données                                     X
+ Rapport intermédiaire                                                   X
+ Rapport de première année                                                       X
+ Prototype ou démonstrateur                                                      X
+ Procès-verbal de soutenance                                                             X
+ Attestation de bootcamp                                                                        X
+ Plan d’affaires et IVP                                                                              X
+ Preuve de constitution de l’entreprise                                                                   X
+
+
+
+
+                      Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 20
+Annexe D — Bibliographie et références
+Textes juridiques
+  •    République Démocratique du Congo, Loi n° 26/031 du 6 août 2026 relative aux principes
+       fondamentaux de la recherche scientifique, technologique et de l’innovation.
+  •    République Démocratique du Congo, Loi n° 26/018 du 30 juin 2026 relative au contenu local,
+       Journal officiel, numéro spécial, 8 juillet 2026.
+  •    République Démocratique du Congo, Loi n° 26/017 du 30 juin 2026 modifiant la loi relative à
+       la sous-traitance dans le secteur privé, Journal officiel, numéro spécial, 8 juillet 2026.
+  •    OHADA, Acte uniforme relatif au droit des sociétés commerciales et du groupement d’intérêt
+       économique, révisé le 30 janvier 2014.
+
+Documents du Programme
+  •    Incubateur Génération Contenu Local, Manuel du mémoire-projet d’entreprise, GCL-MPE-
+       2026-02.
+  •    Incubateur Génération Contenu Local, Guide de l’étudiant-chercheur.
+  •    Programme Génération Contenu Local, Les marchés qui vous attendent, guide d’orientation
+       de l’étudiant.
+  •    Programme Génération Contenu Local, recueils de cahiers des charges des sujets du
+       mémoire-projet.
+  •    Programme Génération Contenu Local, note méthodologique de l’Indice de Valeur Partagée.
+  •    Incubateur Génération Contenu Local, Grille d’évaluation et d’attestation du niveau de
+       maturité, GCL-TRL-2026-01, Kinshasa, 2026.
+  •    Incubateur Génération Contenu Local, Modèle de Dossier technique d’industrialisation,
+       GCL-DTI-2026-01, et son classeur GCL-DTI-2026-01-CLS, Kinshasa, 2026.
+
+Innovation, recherche et transfert de technologie
+  •    OCDE et Eurostat, Manuel d’Oslo 2018. Lignes directrices pour le recueil, la communication
+       et l’utilisation des données sur l’innovation, 4e édition, Paris, OCDE, 2018.
+  •    OCDE, Manuel de Frascati 2015. Lignes directrices pour le recueil et la communication des
+       données sur la recherche et le développement expérimental, Paris, OCDE, 2015.
+  •    Commission européenne, Horizon 2020 Work Programme 2014-2015, General Annexes,
+       annexe G, « Technology readiness levels (TRL) », 2014.
+  •    John C. Mankins, Technology Readiness Levels. A White Paper, NASA, Office of Space
+       Access and Technology, 1995.
+  •    ISO 56002:2019, Management de l’innovation — Système de management de l’innovation —
+       Lignes directrices, Genève, ISO, 2019.
+  •    Henry Etzkowitz et Loet Leydesdorff, « The dynamics of innovation: from National Systems
+       and “Mode 2” to a Triple Helix of university–industry–government relations », Research
+       Policy, vol. 29, n° 2, 2000.
+  •    Henry Chesbrough, Open Innovation. The New Imperative for Creating and Profiting from
+       Technology, Boston, Harvard Business School Press, 2003.
+  •    Bengt-Åke Lundvall (dir.), National Systems of Innovation. Towards a Theory of Innovation
+       and Interactive Learning, Londres, Pinter, 1992.
+  •    Mariana Mazzucato, The Entrepreneurial State. Debunking Public vs. Private Sector Myths,
+       Londres, Anthem Press, 2013.
+  •    Organisation mondiale de la propriété intellectuelle (OMPI), Inventer l’avenir. Introduction
+       aux brevets à l’intention des petites et moyennes entreprises, Genève, OMPI, collection « La
+       propriété intellectuelle et les entreprises ».
+
+
+
+                    Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 21
+Entrepreneuriat et modèle d’affaires
+  •   Alexander Osterwalder et Yves Pigneur, Business Model Generation, Hoboken, Wiley, 2010.
+  •   Steve Blank, The Four Steps to the Epiphany, 2005 ; Steve Blank et Bob Dorf, The Startup
+      Owner’s Manual, K&S Ranch, 2012.
+  •   Eric Ries, The Lean Startup, New York, Crown Business, 2011.
+  •   Michael E. Porter et Mark R. Kramer, « Creating Shared Value », Harvard Business Review,
+      janvier-février 2011.
+
+Pédagogie et évaluation
+  •   Lorin W. Anderson et David R. Krathwohl (dir.), A Taxonomy for Learning, Teaching, and
+      Assessing. A Revision of Bloom’s Taxonomy of Educational Objectives, New York, Longman,
+      2001.
+  •   Donald L. Kirkpatrick et James D. Kirkpatrick, Evaluating Training Programs. The Four
+      Levels, 3e édition, San Francisco, Berrett-Koehler, 2006.
+
+Contenu local et développement
+  •   CNUCED (Conférence des Nations unies sur le commerce et le développement), Rapport sur
+      le commerce et le développement, éditions successives, Genève, Nations unies.
+  •   Banque mondiale, page pays « République démocratique du Congo », données 2024-2025.
+
+
+
+
+                  Référentiel Mémoire-projet d’entreprise — GCL-REF-MPE-2026-01 — page 22
+

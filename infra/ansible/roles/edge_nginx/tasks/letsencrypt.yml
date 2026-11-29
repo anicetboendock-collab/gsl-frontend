@@ -1,0 +1,43 @@
+---
+# Defi HTTP-01 : le Load Balancer peut envoyer la requete de validation a
+# l'un ou l'autre noeud ; celui qui ne connait pas le jeton la relaie a son pair
+# par le tunnel (voir gcl-site.conf.j2, @acme_peer). Chaque noeud obtient
+# ainsi son propre certificat, sans copie de cle privee entre serveurs.
+- name: Demander le certificat (echoue sans bloquer tant que le DNS n'est pas pret)
+  ansible.builtin.command: >-
+    certbot certonly --webroot -w /var/www/acme --non-interactive --agree-tos
+    --email {{ letsencrypt_email }} --keep-until-expiring --cert-name gcl
+    -d {{ ([gcl_domain] + gcl_domain_aliases) | join(' -d ') }}
+  args:
+    creates: /etc/letsencrypt/live/gcl/fullchain.pem
+  register: edge_certbot
+  failed_when: false
+
+- name: Signaler un echec de certbot
+  ansible.builtin.debug:
+    msg: >-
+      Certificat Let's Encrypt NON obtenu ({{ edge_certbot.stderr | default('') | truncate(300) }}).
+      Le certificat provisoire auto-signe reste en place : verifier que le DNS de
+      {{ gcl_domain }} pointe vers le point d'entree, puis rejouer le role.
+  when: edge_certbot.rc | default(0) != 0
+
+- name: Utiliser le certificat Let's Encrypt s'il existe
+  ansible.builtin.file:
+    src: "/etc/letsencrypt/live/gcl/{{ item }}"
+    dest: "/etc/ssl/gcl/{{ item }}"
+    state: link
+    force: true
+  loop: [fullchain.pem, privkey.pem]
+  when: edge_certbot.rc | default(0) == 0
+  notify: Recharger Nginx
+
+- name: Recharger Nginx a chaque renouvellement
+  ansible.builtin.copy:
+    dest: /etc/letsencrypt/renewal-hooks/deploy/reload-nginx
+    owner: root
+    group: root
+    mode: "0755"
+    content: |
+      #!/bin/sh
+      # Gere par Ansible (role edge_nginx)
+      nginx -t && systemctl reload nginx

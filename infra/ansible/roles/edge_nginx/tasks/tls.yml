@@ -1,0 +1,28 @@
+---
+- name: Certificat fourni (tls_mode provided)
+  ansible.builtin.copy:
+    dest: "/etc/ssl/gcl/{{ item.name }}"
+    content: "{{ item.content }}"
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { name: fullchain.pem, content: "{{ vault_tls_fullchain | default('') }}", mode: "0644" }
+    - { name: privkey.pem, content: "{{ vault_tls_privkey | default('') }}", mode: "0600" }
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true
+  when: tls_mode == 'provided'
+  notify: Recharger Nginx
+
+# Certificat provisoire auto-signe : permet a Nginx de demarrer avant que le
+# DNS pointe vers la plateforme (premier deploiement) ; remplace ensuite par
+# le lien vers le certificat Let's Encrypt.
+- name: Certificat provisoire auto-signe
+  ansible.builtin.command: >-
+    openssl req -x509 -nodes -newkey rsa:2048 -days 30
+    -subj "/CN={{ gcl_domain }}"
+    -keyout /etc/ssl/gcl/privkey.pem -out /etc/ssl/gcl/fullchain.pem
+  args:
+    creates: /etc/ssl/gcl/fullchain.pem
+  when: tls_mode == 'letsencrypt'

@@ -1,0 +1,74 @@
+---
+- name: Installer rclone
+  ansible.builtin.apt:
+    name: rclone
+    state: present
+
+- name: Repertoire de configuration
+  ansible.builtin.file:
+    path: /etc/gcl-rclone
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Acces aux deux buckets (0600 root)
+  ansible.builtin.template:
+    src: rclone.conf.j2
+    dest: /etc/gcl-rclone/rclone.conf
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+
+- name: Script de replique et de controle
+  ansible.builtin.template:
+    src: gcl-object-replica.j2
+    dest: /usr/local/sbin/gcl-object-replica
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Unites systemd
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/{{ item.name }}"
+    owner: root
+    group: root
+    mode: "0644"
+    content: "{{ item.content }}"
+  loop:
+    - name: gcl-object-replica.service
+      content: |
+        # Gere par Ansible (role object_replica)
+        [Unit]
+        Description=Replique des pieces justificatives vers la seconde region
+        After=network-online.target
+        Wants=network-online.target
+
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/local/sbin/gcl-object-replica
+        Nice=10
+    - name: gcl-object-replica.timer
+      content: |
+        # Gere par Ansible (role object_replica)
+        [Unit]
+        Description=Replique nocturne des pieces
+
+        [Timer]
+        OnCalendar={{ object_replica_calendar }}
+        Persistent=true
+        RandomizedDelaySec=15m
+
+        [Install]
+        WantedBy=timers.target
+  loop_control:
+    label: "{{ item.name }}"
+  register: object_replica_units
+
+- name: Activer la minuterie
+  ansible.builtin.systemd_service:
+    name: gcl-object-replica.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ object_replica_units is changed }}"

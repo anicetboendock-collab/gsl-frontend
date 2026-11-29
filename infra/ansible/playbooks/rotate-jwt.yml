@@ -1,0 +1,47 @@
+---
+# =============================================================================
+# ROTATION DE LA PAIRE DE CLES JWT RS256 (MoU tableau 14).
+#
+#   1. ../scripts/rotate-jwt-keys.py production     (nouvelle paire dans le coffre)
+#   2. ansible-playbook -i inventories/production/hosts.yml playbooks/rotate-jwt.yml \
+#        -e confirm=ROTATION-JWT-production
+#
+# Effet : l'application ne connait qu'UNE cle publique (settings.JWT_PUBLIC_KEY) ;
+# tous les jetons en cours deviennent invalides et les usagers doivent se
+# reconnecter. A planifier (annonce aux usagers) ; en cas de compromission de
+# la cle privee, a executer immediatement.
+# Les deux noeuds sont mis a jour ENSEMBLE (pas de deploiement progressif) :
+# sinon un jeton emis par un noeud serait refuse par l'autre.
+# =============================================================================
+- name: Rotation JWT - deploiement des nouvelles cles
+  hosts: app_nodes:compose_hosts
+  gather_facts: false
+  tasks:
+    - name: Confirmation
+      ansible.builtin.assert:
+        that: confirm | default('') == 'ROTATION-JWT-' ~ gcl_env
+        fail_msg: "Usage : -e confirm=ROTATION-JWT-{{ gcl_env }} (tous les usagers seront deconnectes)."
+      run_once: true
+
+    - name: Secrets de l'application (noeuds applicatifs)
+      ansible.builtin.include_role:
+        name: app
+        tasks_from: secrets.yml
+      when: inventory_hostname in groups.get('app_nodes', [])
+
+    - name: Recreer les conteneurs (un fichier monte est lu a la creation)
+      ansible.builtin.command: docker compose --project-directory /opt/gcl/app up -d --force-recreate
+      changed_when: true
+      when: inventory_hostname in groups.get('app_nodes', [])
+
+    - name: Pile compose (recette, developpement)
+      ansible.builtin.include_role:
+        name: compose_stack
+      when: inventory_hostname in groups.get('compose_hosts', [])
+
+    - name: Recreer les conteneurs de la pile compose
+      ansible.builtin.command: >-
+        docker compose --project-directory /opt/gcl/compose --env-file /opt/gcl/compose/recette.env
+        up -d --force-recreate
+      changed_when: true
+      when: inventory_hostname in groups.get('compose_hosts', [])

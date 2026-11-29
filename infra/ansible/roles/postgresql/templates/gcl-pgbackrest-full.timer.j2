@@ -1,0 +1,12 @@
+# Gere par Ansible (role postgresql) - sauvegarde complete hebdomadaire.
+[Unit]
+Description=Sauvegarde complete pgBackRest hebdomadaire
+
+[Timer]
+OnCalendar={{ pgbackrest_full_calendar }}
+RandomizedDelaySec=10m
+Persistent=true
+Unit=gcl-pgbackrest-backup@full.service
+
+[Install]
+WantedBy=timers.target

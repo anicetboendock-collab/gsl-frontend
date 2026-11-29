@@ -1,0 +1,355 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+          Nouveau contenu de la page « Transparence et équité »
+         Note pour l’équipe de développement · Référence GCL-SITE-2026-11-TRA · 12 novembre 2026
+
+ Fiche du document
+ Page concernée                                            /transparence, « Transparence et équité »
+ Objet                                                     Remplacer le contenu actuel par un texte qui
+                                                           montre les règles, les contrôles et les garanties,
+                                                           sans afficher les montants du budget
+ Raison                                                    Les retours reçus montrent que l’affichage du
+                                                           budget prévisionnel (22,6 millions de dollars) et
+                                                           de sa répartition par poste fait croire que le
+                                                           Programme dispose de beaucoup d’argent à
+                                                           distribuer. Il attire des sollicitations
+                                                           individuelles et donne une image fausse : ces
+                                                           montants sont des besoins à financer, pas des
+                                                           fonds disponibles
+ Autres consignes                                          Report de l’ouverture du service Cash-Flow
+                                                           Direct au 31 décembre 2027 (section 5) ; ajout à
+                                                           l’agenda de Cap Contenu Local 2027, du
+                                                           Bootcamp Elle Fournit 2027, de la Conférence
+                                                           Nationale du Financement Participatif de la
+                                                           Recherche en Santé et du Local Content Share
+                                                           Award — Trophées du Contenu Local 2028
+                                                           (section 6)
+ Ce qui ne change pas                                      Les engagements de transparence envers les
+                                                           donateurs et les partenaires, qui continuent de
+                                                           recevoir toute l’information financière
+
+
+ Lecture des encadrés
+ Les encadrés jaunes « Règle du Programme » sont des consignes pour le développeur. Les encadrés
+ rouges « Point à valider » attendent une décision de la Coordination Générale. Les mentions [H1],
+ [H2], [H3] et [Bouton] indiquent la mise en forme ; le reste est le texte à afficher.
+
+
+1. Le principe de la refonte
+Être transparent ne veut pas dire tout afficher au grand public. Le Programme reste transparent de
+trois façons :
+  1.      sur ses règles : comment l’argent est engagé, contrôlé et audité ; comment les bénéficiaires
+          sont choisis ;
+  2.      envers ceux qui financent : les donateurs et les partenaires suivent l’utilisation de leurs
+          fonds en détail dans leur espace sur la plateforme ;
+  3.      sur ses résultats : ce qui a été réalisé, une fois les actions menées et contrôlées.
+
+
+
+                            Page Transparence et équité — GCL-SITE-2026-11-TRA — page 1
+Le budget prévisionnel et sa répartition en montants restent réservés aux donateurs, aux partenaires et
+aux autorités qui en font la demande.
+
+1.1 Ce qui est retiré de la page publique
+ Élément actuel                                           Décision
+ Le total du budget 2027-2028 (22,6 millions de           Retiré
+ dollars)
+ La répartition par poste en dollars et en                Retirée ; remplacée par une description des
+ pourcentages (Parcours PME, Mémoires-projets,            activités, sans montant
+ Bootcamps, gestion, événements, imprévus, IS-
+ Santé)
+ La mention « le budget peut être ajusté selon les        Retirée ; elle n’a plus d’objet
+ financements »
+ La phrase « plus de 70 % vont directement aux            Remplacée par l’engagement de la section 2,
+ bénéficiaires »                                          sans chiffre
+ Toute infographie ou tout graphique du budget            Retiré
+
+1.2 Ce qui est conservé et renforcé
+  •     La description de ce que le Programme finance, sans montant.
+  •     Les garanties de transparence : trois personnes différentes pour engager, approuver et payer,
+        pièces justificatives, audit annuel, comité de suivi trimestriel.
+  •     Les garanties d’équité : gratuité, critères publics, Jury Spécial, déclaration des conflits
+        d’intérêts.
+  •     Les moyens de soutenir le Programme.
+  •     L’avertissement contre les escroqueries, qui devient une rubrique à part entière et bien visible.
+
+
+2. Le nouveau texte de la page
+[H1] Transparence et équité
+[Chapeau] Chaque dollar confié au Programme Génération Contenu Local doit pouvoir être suivi.
+Nos fonds obéissent à des règles publiées, sont suivis par ceux qui nous les confient et sont contrôlés
+chaque année par un auditeur indépendant. Nos opportunités sont gratuites et ouvertes à tous, sur des
+critères publics.
+[H2] Le Programme ne distribue pas d’argent sur demande
+Le Programme n’accorde ni don, ni prêt, ni aide individuelle sur simple demande, par courrier, par
+téléphone ou en personne. Les ressources du Programme ne sont pas une réserve disponible : elles
+sont réunies auprès des partenaires pour des activités précises, décidées à l’avance, et chaque dollar
+est affecté à l’activité pour laquelle il a été donné.
+Le seul moyen de bénéficier du Programme est de participer à ses appels publics : parcours MPME,
+Mémoires-projets des étudiants-chercheurs, bootcamps, Foi et Prospérité. Les candidatures se
+déposent uniquement sur la plateforme, et sont examinées selon des critères publiés.
+[Bouton] Voir les appels ouverts → /agenda
+[H2] À quoi servent les fonds confiés au Programme
+Les fonds réunis auprès des partenaires financent des activités, jamais des personnes choisies hors des
+appels publics :
+
+                           Page Transparence et équité — GCL-SITE-2026-11-TRA — page 2
+  •     l’accompagnement des MPME congolaises : diagnostic, plan de mise à niveau, formations,
+        Attestation GCL et son suivi annuel, préparation au référencement fournisseur, rencontres
+        avec les donneurs d’ordres, outils numériques ;
+  •     les Mémoires-projets d’entreprise des étudiants-chercheurs : tournée des campus, bourses
+        de recherche, frais d’expérimentation et de prototypage, encadrement scientifique et
+        industriel, Jury Spécial, douze guichets sectoriels ;
+  •     les bootcamps : le bootcamp industriel NMVF et les sessions de renforcement de 30 jours
+        pour les lauréats ;
+  •     IS-Santé GCL : la campagne citoyenne pour la souveraineté médicale et les premières
+        recherches congolaises en santé ;
+  •     les événements et la communication : lancement, ateliers, Local Content Share Award —
+        Trophées du Contenu Local, site et plateforme, rencontres dans les universités et avec les
+        MPME ;
+  •     la gestion du Programme : coordination, contrôle financier, audit indépendant, plateforme
+        numérique, évaluation.
+Notre engagement : la plus grande part des ressources va directement aux bénéficiaires des activités.
+Les frais de gestion sont limités, justifiés et audités chaque année.
+[H2] Comment l’argent est contrôlé
+  •     Trois personnes, trois rôles. Chaque dépense est engagée, approuvée et payée par trois
+        personnes différentes, sur pièces justificatives.
+  •     Des fonds affectés. Un don destiné à une activité ne peut pas servir à une autre sans l’accord
+        écrit du donateur.
+  •     Un suivi par les partenaires. Les donateurs et les partenaires suivent sur la plateforme, dans
+        leur espace, l’utilisation des fonds qu’ils ont confiés, selon le protocole de transparence
+        financière.
+  •     Un comité de suivi trimestriel réunit les partenaires pour examiner l’exécution des activités
+        et des dépenses.
+  •     Un audit annuel indépendant contrôle les comptes du Programme.
+  •     Une réserve pour imprévus n’est utilisée que sur justification présentée au comité de suivi
+        des partenaires.
+[H2] Les garanties d’équité
+  •     La gratuité. L’inscription, le parcours MPME, la tournée des campus et les bootcamps sont
+        gratuits pour les bénéficiaires.
+  •     Des critères publics. Les bénéficiaires sont choisis sur des critères publiés à l’avance, par le
+        Jury Spécial, dont les membres déclarent leurs conflits d’intérêts.
+  •     L’égalité d’accès. Toutes les universités et toutes les filières ont accès aux douze guichets
+        sectoriels ; toutes les provinces et toutes les MPME peuvent candidater.
+  •     Personne ne parle au nom du Programme pour demander de l’argent. Ni le personnel, ni
+        les Ambassadeurs, ni les partenaires.
+[H2] Attention aux escroqueries
+Le Programme ne vous demandera jamais d’argent pour vous inscrire, pour être sélectionné, pour
+recevoir une bourse ou un accompagnement, ou pour obtenir une attestation. Il ne vous demandera
+jamais de verser de l’argent sur un compte personnel ou par un transfert mobile à un particulier.
+Si quelqu’un vous promet une aide du Programme contre de l’argent, ou se présente comme son
+représentant pour vous en demander, ne payez pas et signalez-le.
+[Bouton] Signaler une sollicitation suspecte → formulaire de signalement
+                          Page Transparence et équité — GCL-SITE-2026-11-TRA — page 3
+[H2] Ce que les donateurs et partenaires peuvent consulter
+Les donateurs, les partenaires et les autorités de tutelle ont accès, dans leur espace sur la plateforme
+ou sur demande écrite :
+  •     au budget du Programme et à son exécution ;
+  •     au suivi détaillé de l’utilisation de leurs fonds ;
+  •     aux rapports d’activité et aux rapports d’audit ;
+  •     au protocole de transparence financière.
+[Bouton] Accéder à l’espace partenaire → connexion
+[H2] Soutenir le Programme
+  •     Faire un don. Votre don finance une activité de votre choix : bourses de recherche,
+        accompagnement des MPME, bootcamps ou recherche en santé. Vous suivez son utilisation
+        dans votre espace partenaire. Vous pouvez rester anonyme.
+  •     Investir dans une MPME accompagnée. L’entrée au capital d’une MPME congolaise
+        accompagnée est étudiée au cas par cas, avec l’accord de la MPME et dans le respect de la
+        réglementation congolaise. Tout investissement comporte un risque ; cette page ne constitue
+        pas une offre de titres.
+  •     Devenir partenaire. Entreprises, institutions et organisations peuvent soutenir une activité ou
+        un guichet sectoriel.
+Nous remercions nos premiers donateurs, qui ont souhaité rester anonymes.
+[Bouton] Faire un don · [Bouton] Investir dans une MPME · [Bouton] Devenir partenaire
+[H2] Contacts
+Partenariats et dons : Kevin Ngunza. Contacts généraux, adresse à Kinshasa et ligne joignable 24
+heures sur 24 : inchangés.
+
+
+3. Consignes pour le développeur
+ Règle du Programme
+ Suppression. Retirer de la page publique toute la section « Budget 2027-2028 », le total, la
+ répartition en dollars et en pourcentages, et tout graphique associé. Vérifier aussi qu’aucun de ces
+ montants n’apparaît ailleurs dans le site public : accueil, À propos, pages des parcours,
+ métadonnées, textes de partage sur les réseaux sociaux, fichiers téléchargeables.
+ Espace partenaire. Déplacer le budget prévisionnel et sa répartition dans l’espace partenaire,
+ accessible uniquement aux comptes des donateurs, partenaires et autorités validés par la
+ Coordination Générale.
+ Protocole de transparence. Le bouton public « Télécharger le protocole de transparence » est
+ retiré de la page publique. Le protocole est réservé aux partenaires : il n’est téléchargeable que dans
+ l’espace partenaire, après connexion. Son adresse de téléchargement ne doit pas être accessible sans
+ connexion.
+ Signalement. Créer le formulaire « Signaler une sollicitation suspecte » : nom (facultatif),
+ téléphone ou adresse électronique pour être recontacté (facultatif), lieu, date, description de la
+ sollicitation, nom ou numéro utilisé par la personne, pièce jointe (capture d’écran, photo). Les
+ signalements sont transmis à la Coordination Générale. Le signalement anonyme est possible.
+
+
+
+
+                           Page Transparence et équité — GCL-SITE-2026-11-TRA — page 4
+ Règle du Programme
+ Ordre des rubriques. Respecter l’ordre de la section 2 : la rubrique « Le Programme ne distribue
+ pas d’argent sur demande » vient en premier, juste après le chapeau. La rubrique « Attention aux
+ escroqueries » est mise en évidence (fond de couleur ou encadré).
+
+
+4. Décisions de la Coordination Générale
+Les points soumis à validation ont tous été validés le 12 novembre 2026 :
+  1.    Le chiffre de 70 % est retiré de la page publique. Il reste consultable dans l’espace
+        partenaire.
+  2.    Un rapport annuel de résultats est publié chaque année pour le grand public, après l’audit :
+        MPME accompagnées, étudiants-chercheurs, attestations délivrées, emplois créés. Il présente
+        les résultats, pas les montants. Il est publié sur la page « Résultats du Programme »
+        (/resultats).
+  3.    Le protocole de transparence financière est réservé aux partenaires. Il n’en est pas fait de
+        version publique.
+  4.    Les autres documents qui contiennent des montants (Note technique pour les bailleurs,
+        documents de présentation du Programme) ne doivent pas être téléchargeables librement sur
+        le site. Ils sont placés dans l’espace partenaire.
+ Règle du Programme
+ Pour le développeur. Vérifier la page « Ressources à télécharger » (/ressources) et toutes les pages
+ du site : aucun document contenant des montants du budget ne doit y être accessible sans
+ connexion. Les documents concernés sont déplacés dans l’espace partenaire. Ajouter sur la page
+ /resultats l’emplacement du rapport annuel de résultats, avec la mention « Premier rapport publié
+ après l’audit de l’exercice 2027 ».
+
+
+5. La date d’ouverture du service Cash-Flow Direct
+La date d’ouverture du service Cash-Flow Direct (préfinancement et affacturage des commandes des
+MPME) est reportée : le service sera disponible le 31 décembre 2027, et non le 30 juin 2027 comme
+prévu.
+
+ Règle du Programme
+ Pour le développeur. Remplacer la date du 30 juin 2027 par le 31 décembre 2027 partout où
+ l’ouverture du service Cash-Flow Direct est annoncée ou paramétrée : pages du site, plateforme,
+ tableaux de bord des MPME et des donneurs d’ordres, agenda, planning de développement. Sur la
+ page Parcours MPME (/pme), étape 6 « Accédez aux marchés et financez votre croissance »,
+ ajouter après la phrase sur Cash-Flow Direct la mention : « Service disponible à partir du 31
+ décembre 2027. » Tant que le service n’est pas ouvert, aucun formulaire de demande de
+ préfinancement ou d’affacturage ne doit être actif ; afficher à la place : « Le service Cash-Flow
+ Direct ouvrira le 31 décembre 2027. Vous serez informé dès son ouverture. »
+
+
+6. L’agenda : cinq événements à ajouter
+Ajouter à l’agenda (/agenda) :
+
+
+
+
+                          Page Transparence et équité — GCL-SITE-2026-11-TRA — page 5
+ Événement                 Date                           Lieu                           Lien
+ Cap Contenu Local         Mardi 29 décembre              Kinshasa (salle à              Page de l’événement
+ 2027 — « De la loi à      2026, de 8 h 30 à 17 h         préciser)
+ la pratique : ce qui      00
+ change pour les
+ entreprises et les
+ acheteurs publics »,
+ avec l’ARSP et
+ l’ARMP
+ Bootcamp Elle Fournit     Du 8 au 12 mars 2027           Kolwezi, Lualaba               Page de l’événement
+ 2027 (SheSupplies                                        (salle à préciser)
+ Bootcamp) — «
+ Acheteurs publics et
+ privés : ouvrir vos
+ achats aux entreprises
+ de femmes et au
+ contenu local », avec
+ l’ARSP
+ Bootcamp Elle Fournit     Du lundi 29 au                 Kinshasa (salle à              Page de l’événement
+ 2027 — édition de         mercredi 31 mars 2027          préciser)
+ clôture du mois de la
+ femme
+ Conférence Nationale      Février 2028 (jours à          Lubumbashi (salle à            Page IS-Santé GCL
+ du Financement            préciser)                      préciser)
+ Participatif de la
+ Recherche en Santé —
+ édition inaugurale.
+ Thème : « Sortir de la
+ dépendance : financer
+ notre souveraineté
+ sanitaire par la
+ recherche et le contenu
+ local »
+ Local Content Share       30 juin 2028                   Kinshasa (salle à              Page de l’événement
+ Award — Trophées du                                      préciser)
+ Contenu Local 2028,
+ avec le dévoilement du
+ premier Index public
+ des Licences Sociales
+ d’Opérer
+
+6.0 Cap Contenu Local 2027
+Texte de présentation à afficher : À la veille de l’entrée en vigueur de la loi sur le contenu local, le
+Programme Génération Contenu Local réunit décideurs publics et entreprises autour de l’Autorité de
+Régulation de la Sous-traitance dans le Secteur Privé (ARSP) et de l’Autorité de Régulation des
+Marchés Publics (ARMP). Une journée pour savoir ce que la loi change, pour qui, et à partir de quand
+: plan triennal du contenu local, approvisionnement local, marchés publics réservés aux entreprises
+congolaises. Participation gratuite, sur inscription.
+Pour le développeur : ouvrir les inscriptions fin novembre 2026, sur instruction de la Coordination
+Générale. Les noms de l’ARSP et de l’ARMP ne s’affichent qu’après leur accord.
+
+                           Page Transparence et équité — GCL-SITE-2026-11-TRA — page 6
+6.1 Le Bootcamp Elle Fournit 2027
+Texte de présentation à afficher : Du 8 au 12 mars 2027 à Kolwezi, en marge de la Journée
+internationale des droits des femmes, le Programme Génération Contenu Local et l’Autorité de
+Régulation de la Sous-traitance dans le Secteur Privé (ARSP) réunissent les directeurs des opérations,
+des achats et des approvisionnements des entreprises privées, les acheteurs publics et des entreprises
+dirigées par des femmes. Cinq jours d’ateliers et de rencontres d’affaires pour que les femmes
+deviennent fournisseurs des grands acheteurs. Les entreprises de femmes candidatent en ligne, du 20
+novembre 2026 au 5 février 2027 ; la participation est gratuite pour les entreprises sélectionnées.
+Le mois de la femme se clôt à Kinshasa, du 29 au 31 mars 2027, par une seconde édition : bilan de
+Kolwezi, rencontres avec les acheteurs de la capitale, pavillons internationaux et engagements des
+acheteurs.
+Pour le développeur : le nom de l’ARMP ne s’affiche qu’après confirmation de sa participation. Le
+formulaire de candidature comporte la question « Je souhaite participer à : Kolwezi / Kinshasa / les
+deux », qui doit être en place dès l’ouverture du 20 novembre 2026. L’appel aux entreprises de
+femmes s’ouvre le 20 novembre 2026 et se clôt le 5 février 2027 à 23 h 59 ; les candidatures se font
+uniquement en ligne, avec le formulaire « Elle Fournit 2027 » dans l’espace de la candidate (voir le
+formulaire GCL-EF-2027-FC). Publier dans Ressources l’appel à candidatures (/ressources/GCL-EF-
+2027-AC) et le modèle de formulaire (/ressources/GCL-EF-2027-FC).
+
+6.2 La Conférence Nationale du Financement Participatif de la Recherche en Santé
+Texte de présentation à afficher : Un rendez-vous annuel pour faire connaître les modèles de
+financement participatif de la recherche en santé et réduire la dépendance aux financements
+extérieurs. Chercheurs, universités, institutions de santé, opérateurs Mobile Money, mécènes, diaspora
+et décideurs publics s’y retrouvent pendant quatre jours : grande plénière, ateliers et rencontres
+d’affaires, Pitch Day de projets de recherche en santé, remise des Prix. La Conférence relie la
+recherche congolaise en santé au contenu local, pour que ses résultats deviennent des produits et des
+services fabriqués par des entreprises congolaises. Première édition en février 2028, à Lubumbashi.
+
+6.3 Le Local Content Share Award — Trophées du Contenu Local 2028
+Texte de présentation à afficher : Le 30 juin 2028, à Kinshasa, deuxième anniversaire de la loi
+relative au contenu local, le Programme Génération Contenu Local remet le Local Content Share
+Award — Trophées du Contenu Local. Au cours de la cérémonie, le Programme dévoile le premier
+Index public des Licences Sociales d’Opérer. Les modalités de participation seront publiées sur cette
+page.
+
+ Règle du Programme
+ Pour le développeur. Pour les deux événements : tant que les jours exacts ou la salle ne sont pas
+ fixés, afficher la mention « à préciser » et ne pas ouvrir d’inscription. Ne mettre en ligne aucun
+ budget. Les Prix et distinctions sont présentés comme des distinctions propres au Programme, sans
+ équivalence avec une reconnaissance académique ou officielle. Le mot « Forum » ne doit plus
+ apparaître pour l’événement de la recherche en santé : il s’appelle désormais « Conférence
+ Nationale du Financement Participatif de la Recherche en Santé ».
+
+Décisions du 12 novembre 2026 : le Local Content Share Award et les Trophées du Contenu Local
+sont un seul et même événement, présenté sous le nom « Local Content Share Award — Trophées du
+Contenu Local ». Le premier Index public des Licences Sociales d’Opérer est dévoilé pendant sa
+cérémonie, le 30 juin 2028 à Kinshasa. La spécification de la page Index LSO (GCL-LSO-2026-01-
+DEV) a été mise à jour en conséquence : l’index est activé manuellement pendant la cérémonie, sans
+activation automatique à minuit.
+
+
+                          Page Transparence et équité — GCL-SITE-2026-11-TRA — page 7
+Point à valider
+Les salles de Kolwezi pour le Bootcamp Elle Fournit et de Lubumbashi pour la Conférence ; les
+jours exacts de février 2028 pour la Conférence ; la salle de Kinshasa pour le Local Content Share
+Award — Trophées du Contenu Local.
+
+
+
+
+                         Page Transparence et équité — GCL-SITE-2026-11-TRA — page 8
+

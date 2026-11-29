@@ -1,0 +1,950 @@
+                                                                               GCL-ARC-2026-01 · Projet v2.0 · 1
+
+
+
+
+   INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+   Politique d’archivage et de références
+   documentaires
+   Référence GCL-ARC-2026-01 · Projet version 2.0 · Novembre 2026
+
+   Références · Versions · Plan de classement · Confidentialité · Archives numériques et papier ·
+   Conservation · Destruction · Registre documentaire initial — édition développée
+
+
+
+
+Fiche de contrôle du document
+Élément                      Information
+
+Référence                    GCL-ARC-2026-01
+
+Version                      2.0 — refonte développée de la version 1.0, projet soumis au Conseil
+                             d’Administration
+
+Base                         Manuel de procédures ; décisions sur les classeurs (QR code, 90 jours, dix
+                             ans, 10 Mo) ; manuels des achats et des ressources humaines ; procédures
+                             du Baromètre et de Foi et Prospérité ; guide de doctrine ; registre des
+                             risques
+
+Responsable                  Secrétaire Général (registre documentaire et archives) ; Responsable du
+                             pôle P5 (archives numériques) ; pôle juridique (données personnelles)
+
+Formulaires                  ARC-01 à ARC-03 (annexes)
+
+
+
+ EN BREF
+ Chaque document porte une référence unique GCL-…, une version et une date.
+ La plateforme est le dépôt de référence ; le papier original est gardé quand il porte une
+ signature manuscrite.
+ La règle générale est de dix ans de conservation ; les données personnelles sensibles sont
+ gardées moins longtemps.
+ On ne détruit qu’avec un procès-verbal, jamais pendant un litige ou un audit.
+                                                                            GCL-ARC-2026-01 · Projet v2.0 · 2
+
+
+
+
+Sommaire
+Partie                        Chapitres
+
+I. Les fondements             1. Pourquoi · 2. Principes · 3. Champ et définitions
+
+II. Références et versions    4. Format des références · 5. Registre documentaire initial · 6. Cycle de
+                              vie et versions · 7. Noms de fichiers · 8. Courrier · 9. Formulaires et
+                              modèles
+
+III. Classer et protéger      10. Plan de classement · 11. Confidentialité · 12. Archives numériques ·
+                              13. Courriels et messageries · 14. Archives papier
+
+IV. Conserver et détruire     15. Durées · 16. Gel · 17. Destruction · 18. Archives historiques · 19.
+                              Dissolution
+
+V. Faire vivre la politique   20. Rôles · 21. Contrôle · 22. Formation · 23. Mise en place 2027
+
+Annexes                       1. Formulaires ARC-01 à ARC-03 · 2. Codes des émetteurs · 3. Glossaire
+                                                                   GCL-ARC-2026-01 · Projet v2.0 · 3
+
+
+
+
+PARTIE I
+
+Les fondements
+
+CHAPITRE 1
+
+Pourquoi une politique d’archivage
+ • Prouver : une dépense, une décision, une sélection, une attestation n’existent, en cas
+   de contrôle ou de litige, que si l’on peut produire la pièce.
+ • Rendre compte : les partenaires suivent en temps réel l’emploi de leurs fonds ; les
+   auditeurs et les évaluateurs ont besoin de dossiers complets.
+ • Retrouver : un document bien nommé et bien classé se retrouve en quelques
+   secondes ; un document mal classé est perdu.
+ • Protéger : les données des citoyens, des bénéficiaires, des mineurs et du personnel
+   doivent être gardées en sécurité, puis effacées.
+ • Se souvenir : l’histoire du Programme, ses décisions et ses réalisations forment une
+   mémoire utile pour les années à venir.
+ CE QU’IL FAUT RETENIR
+ Prouver, rendre compte, retrouver, protéger, se souvenir.
+
+
+
+CHAPITRE 2
+
+Les principes
+ • Une seule version de référence : la version adoptée, inscrite au registre, fait foi.
+ • Un document, un emplacement : pas de copies dispersées sur des ordinateurs
+   personnels.
+ • Le bon niveau de protection pour chaque document, selon sa confidentialité.
+ • La bonne durée : ni trop court (preuve perdue), ni trop long (données personnelles
+   gardées sans raison).
+ • La traçabilité : on sait qui a créé, modifié, consulté et détruit un document.
+                                                                            GCL-ARC-2026-01 · Projet v2.0 · 4
+
+
+
+
+CHAPITRE 3
+
+Le champ et les définitions
+La politique s’applique à tous les documents produits ou reçus par l’Incubateur et le Programme,
+quel que soit leur support : papier, fichiers, données de la plateforme, courriels et messageries,
+photos et vidéos.
+
+ Âge                       Définition                                             Où
+
+ Archives courantes        Documents utilisés au quotidien pour une affaire en    Plateforme ; bureau du
+                           cours                                                  service
+
+ Archives                  Affaire close, document conservé pour preuve           Plateforme (archives) ;
+ intermédiaires            pendant la durée prévue                                local d’archives
+
+ Archives historiques      Documents conservés sans limite pour la mémoire        Fonds historique
+                           du Programme                                           (chapitre 18)
+
+
+
+PARTIE II
+
+Références et versions
+
+CHAPITRE 4
+
+Le format des références
+ Famille                                Format                            Exemple
+
+ Documents de référence                 GCL-[CODE]-[AAAA]-[NN]            GCL-ETH-2026-01
+ (manuels, règlements, plans,
+ codes)
+
+ Procédures                             GCL-PROC-[OBJET]-[AAAA]-          GCL-PROC-FP-2026-01
+                                        [NN]
+
+ Chartes                                GCL-CH-[OBJET]-[AAAA]-[NN]        GCL-CH-PMIN-2026-01
+
+ Référentiels et modèles                GCL-[CODE]-[AAAA]-[NN]            GCL-REF-MPE-2026-01
+ techniques
+                                                                       GCL-ARC-2026-01 · Projet v2.0 · 5
+
+
+
+
+ Famille                            Format                         Exemple
+
+ Plans annuels                      GCL-[CODE]-[ANNÉE VISÉE]-      GCL-PTBA-2027-01
+                                    [NN]
+
+ Contenus du site                   GCL-SITE-[AAAA]-[MM]-          GCL-SITE-2026-11-BAR
+                                    [OBJET]
+
+ Appels à candidatures              GCL-AC-[OBJET]-[AAAA]          GCL-AC-PIONNIERS-2026
+
+ Appels d’offres et cotations       GCL-AO-[AAAA]-[NN]             GCL-AO-2027-01
+
+ Formulaires des procédures         [PRÉFIXE]-[NN]                 FIN-01 ; RH-03 ; ACH-05
+
+ Formulaires de la plateforme       FE-GCL-[PROFIL]-[AAAA] ;       FE-GCL-PME-2026
+                                    LAB-GCL-[AAAA]
+
+ Courrier sortant                   GCL/[ÉMETTEUR]/[AAAA]/         GCL/PCA/2026/045
+                                    [NNN]
+
+ Procès-verbaux des instances       GCL/[INSTANCE]/PV/[AAAA]/      GCL/CA/PV/2026/04
+                                    [NN]
+
+ Dossiers de bénéficiaires          Identifiant unique de la       —
+                                    plateforme
+
+4.1. Les règles
+  • L’année est celle de la première version (ou l’année visée pour un plan annuel).
+  • Le numéro d’ordre [NN] distingue deux documents de même code créés la même
+    année ; il ne change pas lors d’une révision : c’est la version qui change.
+  • Une référence n’est jamais réutilisée, même pour un document abrogé.
+  • Un nouveau code est attribué par le Secrétaire Général et inscrit au registre avant toute
+    diffusion.
+  • Les préfixes de formulaires en usage : FIN, RH, ACH, SE, FP, FMN, ATL, BAR, RSK,
+    CRI, ARC, SES.
+
+
+CHAPITRE 5
+
+Le registre documentaire initial
+Le registre recense tous les documents de référence. Voici son état initial au 15 novembre 2026 ;
+il est ensuite tenu sur la plateforme par le Secrétaire Général (fiche ARC-01).
+                                                                      GCL-ARC-2026-01 · Projet v2.0 · 6
+
+
+
+
+Domaine      Référence            Document                              Statut           Instance
+                                                                                         d’adoptio
+                                                                                         n
+
+Gouvernanc   GCL-STA-2026-01      Statuts modifiés de l’IGCL-ASBL       Projet           Assemblée
+e            (proposée)                                                                  générale
+
+Gouvernanc   GCL-ROI-2026-02      Règlement intérieur et matrice        Projet v2.1      Assemblée
+e                                 des délégations                                        générale
+
+Gouvernanc   GCL-ORG-2026-01      Organigramme et fiches de poste       Projet v3        Conseil
+e            (proposée)                                                                  d’Administr
+                                                                                         ation
+
+Gouvernanc   GCL-ETH-2026-01      Code d’éthique et politique des       Projet v1.0      Conseil
+e                                 conflits d’intérêts                                    d’Administr
+                                                                                         ation
+
+Gouvernanc   GCL-CH-PIO-2026-01   Charte d’engagement du Corps          Projet v1.0      Conseil
+e                                 des Pionniers                                          d’Administr
+                                                                                         ation
+
+Gouvernanc   GCL-CH-PMIN-2026-    Charte de protection des mineurs      Projet v1.0      Conseil
+e            01                                                                          d’Administr
+                                                                                         ation
+
+Gouvernanc   GCL-GDR-2026-01      Guide de doctrine et de rédaction     v1.0             Coordinati
+e                                                                                        on
+                                                                                         Générale
+
+Finances     GCL-MP-AFC-2026-     Manuel de procédures                  Projet v1.1      Conseil
+             01                   administratives, financières et                        d’Administr
+                                  comptables (formulaires FIN-01                         ation
+                                  à FIN-15)
+
+Finances     GCL-PTBA-2027-01     Plan de travail et budget annuel      Projet v2.0      CA, puis
+                                  2027                                                   Assemblée
+                                                                                         générale
+
+Finances     GCL-PROC-FP-2026-    Procédure de gestion des fonds        Projet v1.0      Conseil
+             01                   Foi et Prospérité                                      d’Administr
+                                                                                         ation
+
+Finances     GCL-PROC-FMN-        Règlement du fonds de mise à          Projet v1.0      Conseil
+             2026-01              niveau des MPME                                        d’Administr
+                                                                                         ation
+                                                                      GCL-ARC-2026-01 · Projet v2.0 · 7
+
+
+
+
+Domaine      Référence           Document                               Statut           Instance
+                                                                                         d’adoptio
+                                                                                         n
+
+Ressources   GCL-MRH-2026-01     Manuel des ressources                  Projet v1.0      Conseil
+humaines                         humaines                                                d’Administr
+                                                                                         ation
+
+Achats       GCL-MAA-2026-01     Manuel des achats et des appels        Projet v1.0      Conseil
+                                 d’offres                                                d’Administr
+                                                                                         ation
+
+Programme    GCL-PROC-ATL-       Procédures de l’Attestation GCL        Projet v1.0      Conseil
+             2026-01             et du Label                                             d’Administr
+                                                                                         ation
+
+Programme    GCL-PROC-BAR-       Procédure des signalements du          Projet v1.0      Conseil
+             2026-01             Baromètre citoyen                                       d’Administr
+                                                                                         ation
+
+Programme    GCL-REF-MPE-2026-   Référentiel du Mémoire-projet          Validé           Coordinati
+             01                  d’entreprise                                            on
+                                                                                         Générale
+
+Programme    GCL-DTI-2026-01 ;   Modèle de DTI ; grille de maturité     Validés          Coordinati
+             GCL-TRL-2026-01     TRL                                                     on
+                                                                                         Générale
+
+Programme    GCL-MM-2026-03 ;    Manuels méthodologiques                Validés          Coordinati
+             GCL-MPE-2026-02                                                             on
+                                                                                         Générale
+
+Pilotage     GCL-MSE-2026-01     Manuel de suivi-évaluation             Projet v2.0      Conseil
+                                                                                         d’Administr
+                                                                                         ation
+
+Pilotage     GCL-RSK-2026-01     Registre des risques et plan de        Projet v2.0      Conseil
+                                 continuité                                              d’Administr
+                                                                                         ation
+
+Pilotage     GCL-COM-CRI-2026-   Plan de communication de crise         Projet v2.0      Conseil
+             01                                                                          d’Administr
+                                                                                         ation
+
+Pilotage     GCL-SES-2026-01     Manuel des sauvegardes                 Projet v2.0      Conseil
+                                 sociales et environnementales                           d’Administr
+                                                                                         ation
+                                                                       GCL-ARC-2026-01 · Projet v2.0 · 8
+
+
+
+
+Domaine      Référence              Document                             Statut           Instance
+                                                                                          d’adoptio
+                                                                                          n
+
+Pilotage     GCL-ARC-2026-01        Politique d’archivage et de          Projet v2.0      Conseil
+                                    références (le présent document)                      d’Administr
+                                                                                          ation
+
+Site         GCL-SITE-2026-11-      Page « Appels d’offres »             Transmis         Coordinati
+             AO                                                          au               on
+                                                                         développeu       Générale
+                                                                         r
+
+Site         GCL-SITE-2026-11-      Page « Baromètre citoyen de          Transmis         Coordinati
+             BAR                    l’acceptabilité »                    au               on
+                                                                         développeu       Générale
+                                                                         r
+
+Site         GCL-SITE-2026-11-      Page « Carrières » (ancienne)        Remplacé         —
+             CAR                                                         par GCL-
+                                                                         SITE-2026-
+                                                                         11-AO
+
+Appels       GCL-AC-PIONNIERS-      Appel à candidatures du Corps        Publié           Coordinati
+             2026                   des Pionniers                                         on
+                                                                                          Générale
+
+Plateforme   FE-GCL-[PROFIL]-       Fiches d’enregistrement et           En service       Coordinati
+             2026 ; LAB-GCL-2026    formulaire de demande de Label                        on
+                                                                                          Générale
+
+ POINT OUVERT
+ Deux documents n’ont pas encore de référence : les statuts modifiés et l’organigramme. Les
+ codes GCL-STA-2026-01 et GCL-ORG-2026-01 sont proposés. Les documents externes (lettres,
+ notes de présentation, dossier de presse) relèvent de la numérotation du courrier ou de la
+ communication.
+                                                                                 GCL-ARC-2026-01 · Projet v2.0 · 9
+
+
+
+
+CHAPITRE 6
+
+Le cycle de vie et les versions
+ Étape              Ce qui se passe                                                      Statut
+
+ Rédaction          Le rédacteur prépare le texte avec la fiche de contrôle              Brouillon
+
+ Revue              Relecture par les services concernés et, pour les références         Brouillon
+                    légales, par le pôle juridique
+
+ Soumission         Envoi à l’instance compétente                                        Projet
+
+ Adoption           Décision de l’instance ; date et procès-verbal inscrits au           Adopté
+                    registre
+
+ Diffusion          Publication sur la plateforme (et sur le site si public) ;           Adopté
+                    information des personnes concernées
+
+ Révision           Nouvelle version selon la règle X.Y                                  Projet, puis adopté
+
+ Fin                Remplacement par une nouvelle version ou abrogation                  Remplacé ou
+                                                                                         abrogé
+
+6.1. La numérotation des versions
+  • Y augmente pour une correction ou un ajustement mineur (1.0 → 1.1) : coquille, mise à
+    jour d’une adresse, d’un montant indicatif.
+  • X augmente pour une refonte ou un changement de fond (1.1 → 2.0) : nouvelle règle,
+    nouveau seuil, nouvelle organisation.
+  • La fiche de contrôle de la première page indique ce que change chaque version.
+
+6.2. Qui adopte quoi
+ Type de document                                               Instance
+
+ Statuts ; règlement intérieur                                  Assemblée générale
+
+ Budget annuel                                                  Conseil d’Administration (arrêté), puis
+                                                                Assemblée générale (validation)
+
+ Manuels, codes, chartes, règlements de fonds,                  Conseil d’Administration
+ procédures qui fixent des droits ou des seuils
+
+ Guides, modèles, formulaires, contenus du site,                Coordination Générale, dans le cadre des
+ appels                                                         documents adoptés
+                                                                    GCL-ARC-2026-01 · Projet v2.0 · 10
+
+
+
+
+CHAPITRE 7
+
+Le nom des fichiers
+  • Format : Titre_Court_IGCL_vX-Y.extension, sans accents ni espaces (exemple :
+    Manuel_Ressources_Humaines_IGCL_v1-0.pdf).
+  • Les dossiers de bénéficiaires : [Identifiant]_[Type de pièce]_[AAAA-MM-
+    JJ].extension.
+  • Le pack du développeur du site porte la date et l’heure :
+    Pack_Developpeur_Site_GCL_AAAA-MM-JJ_HHhMM.zip.
+  • Chaque document de référence est conservé en deux formats : la source modifiable
+    (.docx, .xlsx) et la version de diffusion figée (PDF).
+  • On n’utilise jamais « final », « définitif » ou « nouveau » dans un nom de fichier : c’est la
+    version qui l’indique.
+
+
+CHAPITRE 8
+
+Le courrier
+8.1. Le courrier arrivé
+  • Tout courrier reçu (papier ou courriel adressé à une adresse officielle) est enregistré par
+    le Secrétariat Général dans le registre du courrier : numéro d’ordre, date, expéditeur,
+    objet, destinataire interne, suite.
+  • Il est numérisé et rattaché au dossier concerné ; l’original papier est classé.
+  • Le délai de réponse visé est de 15 jours, sauf délai légal ou contractuel.
+
+8.2. Le courrier sortant
+  • Chaque lettre porte une référence GCL/[ÉMETTEUR]/[AAAA]/[NNN] (codes des
+    émetteurs en annexe 2).
+  • Elle est signée selon la matrice des délégations du règlement intérieur ; une copie
+    signée est classée.
+  • Les pièces jointes sont listées dans la lettre.
+                                                                         GCL-ARC-2026-01 · Projet v2.0 · 11
+
+
+
+
+CHAPITRE 9
+
+Les formulaires et les modèles
+  • Chaque formulaire porte son code et la référence du document qui l’institue.
+  • La version en service est celle publiée sur la plateforme ; les anciennes versions sont
+    retirées.
+  • Les classeurs téléchargeables portent un QR code et un code-barres ; les exemplaires
+    d’une ancienne version sont acceptés 90 jours après la publication de la nouvelle.
+
+
+PARTIE III
+
+Classer et protéger
+
+CHAPITRE 10
+
+Le plan de classement
+Le même plan de classement sert sur la plateforme, dans les dossiers partagés et dans le local
+d’archives.
+
+ Rubrique                        Contenu
+
+ 01 Gouvernance                  Statuts, procès-verbaux de l’AG et du CA, registres des membres et
+                                 des délégations, règlement intérieur, comité d’éthique
+
+ 02 Finances et comptabilité     Budgets, pièces comptables, états financiers, banques, registre des
+                                 donateurs, audits
+
+ 03 Ressources humaines          Dossiers du personnel, recrutements, paie, formation, stagiaires,
+                                 Pionniers
+
+ 04 Achats                       Plans de passation, dossiers d’achat, contrats, fichier des
+                                 fournisseurs
+
+ 05 Programme                    Un sous-dossier par activité (A1 à F5, D1 à D9) : dossiers des
+                                 bénéficiaires, sélections, attestations, labels, bourses, fonds
+
+ 06 Partenariats                 Conventions, rapports aux partenaires, correspondance
+                                                                         GCL-ARC-2026-01 · Projet v2.0 · 12
+
+
+
+
+Rubrique                          Contenu
+
+07 Communication                  Communiqués, contenus du site, photos et vidéos, revue de presse,
+                                  crises
+
+08 Juridique                      Personnalité juridique, contentieux, protection des données, avis
+
+09 Systèmes d’information         Plateforme, sauvegardes, journaux, sécurité
+
+10 Suivi-évaluation et risques    Rapports, données de suivi, évaluations, registre des risques,
+                                  incidents
+
+
+
+CHAPITRE 11
+
+La confidentialité
+Niveau                Exemples                                            Accès
+
+Public                Contenus du site, appels publiés, rapport annuel    Tous
+                      de résultats, notes méthodologiques
+
+Interne               Manuels, procédures, plans de travail, comptes      Personnel, Pionniers selon
+                      rendus de coordination                              leur mission, administrateurs
+
+Confidentiel          Dossiers d’achat en cours, rapports d’audit des     Personnes qui en ont besoin
+                      entreprises, budgets détaillés, conventions,        pour leur fonction
+                      dossiers des bénéficiaires
+
+Strictement           Coordonnées des auteurs de signalements,            Personnes nommément
+confidentiel          dossiers de la cellule d’écoute, signalements       désignées ; accès journalisé
+                      éthiques, dossiers du personnel, registre de la
+                      propriété réelle, données des mineurs
+                                                                        GCL-ARC-2026-01 · Projet v2.0 · 13
+
+
+
+
+11.1. Les règles de manipulation
+                 Interne                 Confidentiel                    Strictement confidentiel
+
+ Marquage        Facultatif              « Confidentiel » en tête        « Strictement confidentiel »
+                                                                         en tête et sur chaque page
+
+ Stockage        Plateforme              Plateforme, accès par profil    Plateforme, chiffré, accès
+                                                                         nominatif
+
+ Transmission    Messagerie officielle   Messagerie officielle,          Lien sécurisé de la
+                                         destinataires limités           plateforme seulement ;
+                                                                         jamais par messagerie
+                                                                         personnelle
+
+ Impression      Libre                   Limitée                         Seulement si
+                                                                         indispensable ; récupération
+                                                                         immédiate
+
+ Destruction     Corbeille               Broyage                         Broyage ou effacement
+                                                                         certifié ; procès-verbal
+
+
+
+CHAPITRE 12
+
+Les archives numériques
+ • La plateforme est le dépôt de référence ; chaque dossier y a un emplacement unique,
+   selon le plan de classement.
+ • Chaque document porte au minimum : référence, titre, version, date, auteur, niveau de
+   confidentialité, durée de conservation.
+ • Les versions figées sont conservées en PDF/A, format conçu pour la conservation
+   longue.
+ • Les documents officiels délivrés (Attestation, Label, certificats, attestations de stage)
+   portent un QR code, un code-barres, une signature et un sceau électroniques ; leur
+   empreinte numérique est conservée pour vérifier qu’ils n’ont pas été modifiés.
+ • Taille maximale d’un fichier déposé : 10 Mo.
+ • Sauvegardes : trois copies, sur deux supports, dont une hors du siège ; restauration
+   testée chaque trimestre (plan de continuité).
+ • Les formats sont vérifiés tous les cinq ans ; les fichiers dans un format devenu illisible
+   sont convertis.
+                                                                 GCL-ARC-2026-01 · Projet v2.0 · 14
+
+
+
+
+CHAPITRE 13
+
+Les courriels et les messageries
+ • Le travail se fait avec les adresses officielles @generationcontenulocal.cd ; aucune
+   adresse personnelle pour les affaires du Programme.
+ • Un courriel qui contient une décision, un engagement ou une pièce est enregistré dans
+   le dossier concerné.
+ • Les groupes WhatsApp servent à l’information et à la coordination ; une décision prise
+   dans un groupe est confirmée par écrit dans le canal officiel pour être valable.
+ • Aucun document strictement confidentiel n’est partagé par WhatsApp ou une
+   messagerie personnelle.
+ • À son départ, un membre du personnel remet ses dossiers ; sa boîte est conservée
+   trois mois puis archivée selon les durées.
+
+
+CHAPITRE 14
+
+Les archives papier
+ • Les originaux signés à la main (statuts, procès-verbaux, contrats, conventions, pièces
+   comptables) sont numérisés et conservés dans un local fermé, sec, protégé du feu et
+   de l’humidité, à l’écart des canalisations.
+ • Ils sont rangés en boîtes numérotées, avec un bordereau de versement (ARC-02).
+ • Un registre note chaque consultation ou sortie ; un original ne quitte le siège qu’avec
+   l’accord du Secrétaire Général.
+ • Chaque antenne verse ses originaux au siège chaque trimestre.
+
+
+PARTIE IV
+
+Conserver et détruire
+                                                                      GCL-ARC-2026-01 · Projet v2.0 · 15
+
+
+
+
+CHAPITRE 15
+
+Les durées de conservation
+Documents                                             Durée                  Point de départ
+
+Statuts, procès-verbaux de l’AG et du CA, registres   Permanente             —
+des membres et des délégations
+
+Conventions avec les partenaires et le                Permanente             —
+Gouvernement
+
+Documents de référence adoptés (toutes versions)      Permanente             —
+
+Pièces comptables, états financiers, registre des     10 ans                 Clôture de l’exercice
+donateurs, rapprochements
+
+Rapports d’audit                                      10 ans                 Remise du rapport
+
+Dossiers d’achat et d’appels d’offres                 10 ans                 Fin du contrat
+
+Dossiers d’Attestation, de Label et classeurs         10 ans                 Clôture du dossier
+
+Dossiers du Mémoire-projet, des bourses et du         10 ans                 Clôture du dossier
+fonds de mise à niveau
+
+Fonds Foi et Prospérité : procès-verbaux,             10 ans                 Clôture du compte
+répartitions, pièces de dépenses                                             cogéré
+
+Dossiers du personnel                                 10 ans                 Départ du salarié
+
+Bulletins de paie (double)                            10 ans                 Émission
+
+Candidatures non retenues                             2 ans                  Fin du recrutement
+
+Dossiers des Pionniers                                5 ans                  Fin de l’engagement
+
+Dossiers des stagiaires                               5 ans                  Fin du stage
+
+Signalements du Baromètre (données identifiantes)     5 ans, puis            Clôture du dossier
+                                                      anonymisation
+
+Signalements éthiques et enquêtes                     5 ans                  Clôture du dossier
+
+Autorisations parentales et données des mineurs       5 ans                  Fin de l’activité
+
+Notes de la cellule d’écoute                          2 ans                  Dernier contact
+
+Registre des plaintes et incidents (sauvegardes)      10 ans                 Clôture
+                                                                          GCL-ARC-2026-01 · Projet v2.0 · 16
+
+
+
+
+ Documents                                               Durée                   Point de départ
+
+ Courrier arrivé et départ                               10 ans                  Enregistrement
+
+ Courriels courants                                      3 ans                   Envoi
+
+ Journaux d’accès de la plateforme                       1 an                    Enregistrement
+
+ Photos et vidéos d’événements                           Sélection               Événement
+                                                         historique ; le reste
+                                                         5 ans
+
+Une durée plus longue imposée par la loi ou par la convention d’un partenaire l’emporte.
+
+  POINT OUVERT
+  Le pôle juridique vérifie les durées légales de conservation des pièces comptables (SYCEBNL),
+  des dossiers du personnel (Code du travail) et des documents fiscaux et sociaux ; les durées ci-
+  dessus s’alignent sur la règle des dix ans déjà fixée et sont allongées si la loi l’exige.
+
+
+
+CHAPITRE 16
+
+Le gel
+Les documents liés à un litige, une enquête, un audit, une réclamation ou une demande d’une
+autorité sont gelés : ils ne peuvent être ni modifiés ni détruits, même si leur durée est expirée,
+jusqu’à la levée du gel par le pôle juridique. Le gel est inscrit au registre.
+                                                                            GCL-ARC-2026-01 · Projet v2.0 · 17
+
+
+
+
+CHAPITRE 17
+
+La destruction
+ Étap    Acteur                  Action                                               Délai
+ e
+
+ 1       Responsable du          Liste des documents arrivés au terme de leur         Chaque année, en
+         dossier                 durée de conservation                                janvier
+
+ 2       Pôle juridique          Vérification : aucun gel, aucune obligation          15 jours
+                                 contraire
+
+ 3       Secrétaire Général      Autorisation de destruction ; sélection              —
+                                 éventuelle pour les archives historiques
+
+ 4       F5 ou F4                Destruction sécurisée (broyage ; effacement          —
+                                 certifié des données et des sauvegardes)
+
+ 5       Secrétaire Général et   Procès-verbal d’élimination ARC-03 ; mise à          Le jour même
+         témoin                  jour du registre
+
+
+
+CHAPITRE 18
+
+Les archives historiques
+Certains documents sont conservés sans limite pour la mémoire du Programme : les documents
+fondateurs, les décisions des instances, les rapports annuels, les évaluations, les principaux
+contenus publics, une sélection de photos, de vidéos et d’articles de presse, et les histoires de
+bénéficiaires recueillies avec leur accord. Le Secrétaire Général les sélectionne lors de chaque
+opération de destruction.
+
+
+
+CHAPITRE 19
+
+La dissolution
+En cas de dissolution de l’Association, les archives permanentes et historiques sont remises à
+l’organisme désigné par l’Assemblée générale conformément aux statuts ; les données
+personnelles sont détruites ou rendues anonymes, sauf obligation légale contraire.
+                                                                        GCL-ARC-2026-01 · Projet v2.0 · 18
+
+
+
+
+PARTIE V
+
+Faire vivre la politique
+
+CHAPITRE 20
+
+Les rôles
+Acteur                             Rôle
+
+Secrétaire Général                 Tient le registre documentaire et le registre du courrier ; attribue
+                                   les références ; organise les archives papier ; autorise les
+                                   destructions
+
+Responsable du pôle P5             Organise les archives numériques, les sauvegardes, les accès
+                                   et la conservation des formats
+
+Pôle juridique                     Fixe les gels ; vérifie les durées légales ; veille à la protection
+                                   des données
+
+Correspondant archives de          Veille au bon classement dans son domaine ; prépare les
+chaque Vice-Coordination et pôle   versements et les listes de destruction
+
+Chaque membre du personnel         Nomme, classe et protège les documents qu’il produit
+
+
+
+CHAPITRE 21
+
+Le contrôle
+ • L’audit interne vérifie chaque année, par sondage, le classement, la confidentialité, les
+   durées et les destructions.
+ • Le registre documentaire est revu chaque semestre par le Secrétaire Général :
+   documents à réviser, références manquantes.
+                                                                           GCL-ARC-2026-01 · Projet v2.0 · 19
+
+
+
+
+CHAPITRE 22
+
+La formation
+  • Une demi-heure à l’intégration de chaque membre du personnel : références,
+    nommage, classement, confidentialité.
+  • Une formation des correspondants archives lors de la mise en place.
+
+
+CHAPITRE 23
+
+La mise en place en 2027
+ Période                    Étape
+
+ Décembre 2026              Adoption ; attribution des références manquantes (statuts, organigramme)
+
+ Janvier 2027               Registre documentaire et registre du courrier sur la plateforme ; plan de
+                            classement paramétré ; désignation des correspondants
+
+ Février-mars 2027          Reprise des documents existants dans le plan de classement ; numérisation
+                            des originaux ; aménagement du local d’archives
+
+ Janvier 2028               Première opération annuelle de tri et de destruction
+
+
+
+  POINTS À VALIDER PAR LE CONSEIL D’ADMINISTRATION
+  Les durées de conservation (sous réserve de vérification juridique).
+  Les codes proposés pour les statuts (GCL-STA-2026-01) et l’organigramme (GCL-ORG-2026-
+  01).
+  Le plan de classement.
+
+
+Adoptée par le Conseil d’Administration en sa séance du ……/……/2026.
+
+Fait à Kinshasa, le ……/……/2026
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+                                                            GCL-ARC-2026-01 · Projet v2.0 · 20
+
+
+
+
+FORMULAIRE ARC-01
+
+Fiche du registre documentaire
+ Rubrique                                     À compléter
+
+ Référence et titre                           ………………………………………………………………………
+                                              ………
+
+ Version et statut                            ………………………………………………………………………
+                                              ………
+
+ Date et instance d’adoption                  ………………………………………………………………………
+                                              ………
+
+ Responsable                                  ………………………………………………………………………
+                                              ………
+
+ Classification                               ………………………………………………………………………
+                                              ………
+
+ Durée de conservation                        ………………………………………………………………………
+                                              ………
+
+ Emplacement (plateforme ; archives           ………………………………………………………………………
+ papier)                                      ………
+
+ Ce que change cette version                  ………………………………………………………………………
+                                              ………
+
+
+Enregistré par le Secrétaire Général (date)
+                                                                        GCL-ARC-2026-01 · Projet v2.0 · 21
+
+
+
+
+FORMULAIRE ARC-02
+
+Bordereau de versement aux archives
+ Rubrique                                À compléter
+
+ Service ou antenne qui verse            ………………………………………………………………………
+                                         ………………………………………………
+
+ Numéro de boîte et intitulé             ………………………………………………………………………
+                                         ………………………………………………
+
+ Contenu (dossiers, période)             ………………………………………………………………………
+                                         ………………………………………………
+
+ Classification                          ………………………………………………………………………
+                                         ………………………………………………
+
+ Durée de conservation et date de fin    ………………………………………………………………………
+                                         ………………………………………………
+
+ Version numérique (emplacement)         ………………………………………………………………………
+                                         ………………………………………………
+
+
+Remis par (nom, date)     Reçu par le Secrétariat Général (nom, date)
+                                                               GCL-ARC-2026-01 · Projet v2.0 · 22
+
+
+
+
+FORMULAIRE ARC-03
+
+Procès-verbal d’élimination
+ Rubrique                                  À compléter
+
+ Documents éliminés (références,           ………………………………………………………………………
+ boîtes, période)                          ………………………………………………
+
+ Durée de conservation expirée le          ………………………………………………………………………
+                                           ………………………………………………
+
+ Vérification du pôle juridique (date) ;   ………………………………………………………………………
+ absence de gel                            ………………………………………………
+
+ Mode de destruction (papier ;             ………………………………………………………………………
+ données ; sauvegardes)                    ………………………………………………
+
+ Documents sélectionnés pour les           ………………………………………………………………………
+ archives historiques                      ………………………………………………
+
+ Date et lieu                              ………………………………………………………………………
+                                           ………………………………………………
+
+
+Secrétaire Général      Témoin        Responsable du dossier
+                                                            GCL-ARC-2026-01 · Projet v2.0 · 23
+
+
+
+
+ANNEXE 2
+
+Codes des émetteurs du courrier
+Code             Émetteur
+
+PCA              Président du Conseil d’Administration
+
+CA               Conseil d’Administration
+
+AG               Assemblée générale
+
+CG               Coordonnateur Général
+
+VC1 à VC5        Vice-Coordinations
+
+SG               Secrétariat Général
+
+TG               Trésorerie Générale
+
+P1 à P5          Pôles
+
+JUR              Pôle juridique
+
+ECO              Économiste en chef
+
+ANT-[PROVINCE]   Antennes provinciales (par exemple ANT-LUA pour le Lualaba)
+                                                                     GCL-ARC-2026-01 · Projet v2.0 · 24
+
+
+
+
+ANNEXE 3
+
+Glossaire
+Terme                         Définition
+
+Archives courantes,           Les trois âges d’un document, de son usage quotidien à sa
+intermédiaires, historiques   conservation pour la mémoire
+
+Empreinte numérique           Code calculé à partir d’un fichier, qui change si le fichier est
+                              modifié
+
+Gel                           Interdiction de modifier ou de détruire un document lié à un litige,
+                              une enquête ou un audit
+
+PDF/A                         Version du format PDF conçue pour la conservation de longue
+                              durée
+
+Plan de classement            Organisation commune des dossiers par rubriques
+
+Registre documentaire         Liste officielle des documents de référence, avec leur version et
+                              leur statut
+

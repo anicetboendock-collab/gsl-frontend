@@ -1,0 +1,15 @@
+---
+# Replique nocturne des pieces justificatives vers un bucket de la SECONDE
+# region (dossier, tableau 7 : "Replique des pieces avec empreintes").
+#
+# `rclone copy` et JAMAIS `rclone sync` : une suppression (erreur humaine,
+# rancongiciel, bogue) dans le bucket de production ne se propage pas a la
+# replique. Les pieces sont traitees comme une base de donnees : on ajoute,
+# on verifie, on ne supprime jamais automatiquement.
+object_replica_calendar: "*-*-* 02:30:00"
+object_replica_source_endpoint: "{{ storage_endpoint }}"
+object_replica_source_region: "{{ storage_region }}"
+object_replica_source_bucket: "{{ storage_bucket }}"
+object_replica_dest_endpoint: "https://{{ backup_s3_endpoint }}"
+object_replica_dest_region: "{{ backup_s3_region }}"
+object_replica_dest_bucket: "{{ replica_s3_bucket }}"

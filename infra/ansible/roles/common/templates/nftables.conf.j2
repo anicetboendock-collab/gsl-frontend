@@ -1,0 +1,33 @@
+#!/usr/sbin/nft -f
+# Gere par Ansible (role common). Ne pas modifier a la main.
+# Table dediee : les regles de Docker et de GlobaLeaks (autres tables) sont
+# preservees ; seule cette table est remplacee a chaque rechargement.
+
+table inet gcl_filter
+delete table inet gcl_filter
+
+table inet gcl_filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        ct state established,related accept
+        ct state invalid drop
+        iif "lo" accept
+        ip protocol icmp icmp type { echo-request, destination-unreachable, time-exceeded } limit rate 20/second accept
+        meta l4proto ipv6-icmp accept
+
+        # Ouvertures deposees par chaque role (SSH, WireGuard, HTTP(S),
+        # PostgreSQL, Redis, exporteurs...), toujours restreintes a leur source.
+        include "/etc/nftables.d/input-*.nft"
+
+        limit rate 10/minute log prefix "gcl-drop: " level info
+        counter drop
+    }
+
+    chain forward {
+        # Politique "accept" : Docker gere ses propres chaines de transit ; les
+        # seules regles ici concernent le tunnel d'administration du bastion.
+        type filter hook forward priority filter; policy accept;
+        include "/etc/nftables.d/forward-*.nft"
+    }
+}

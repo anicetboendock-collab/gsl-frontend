@@ -1,0 +1,375 @@
+      INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                       GÉNÉRATION CONTENU LOCAL
+
+             Note de corrections du site de test du Programme
+Revue du 12 novembre 2026, version 2 · Site examiné : 143-244-171-146.sslip.io · Référence GCL-SITE-2026-
+                         11-COR · À l’attention de l’équipe de développement
+
+ Fiche du document
+ Objet                                                    Aligner le site sur les décisions validées par
+                                                          l’Incubateur et sur les documents de référence
+                                                          du Programme
+ Pages examinées                                          Accueil, À propos, Foi et Prospérité, Étudiants-
+                                                          chercheurs, Guichets, Gouvernance,
+                                                          Transparence, Agenda, Vérifier une attestation
+ Page non lue                                             Ressources : la page n’a pas pu être ouverte lors
+                                                          de la revue ; à vérifier par l’équipe
+ Règle générale                                           Les textes « attendus » de cette note sont
+                                                          définitifs. Ils ne sont pas reformulés sans
+                                                          l’accord écrit de l’Incubateur
+
+
+ Lecture des encadrés
+ Les encadrés ambre rappellent une règle propre au Programme. Les encadrés rouges signalent un
+ point à valider par l’Incubateur avant mise en ligne.
+
+
+1. Récapitulatif des corrections
+ N°                        Page                           Correction                     Priorité
+ 1                         Gouvernance                    Remplacer « Conseil            Haute
+                                                          d’orientation
+                                                          stratégique » et «
+                                                          Direction générale »
+                                                          par Conseil
+                                                          d’Administration et
+                                                          Coordination
+                                                          Générale
+ 2                         Gouvernance                    Remplacer la                   Haute
+                                                          composition du Jury
+                                                          Spécial par la
+                                                          composition validée
+ 3                         Gouvernance,                   Supprimer « certifie »         Haute
+                           Transparence                   et « certification »
+ 4                         Étudiants-chercheurs           Corriger le niveau de          Haute
+                                                          maturité (TRL) et
+                                                          ajouter le DTI
+ 5                         Étudiants-chercheurs           Afficher le barème des         Haute
+                                                          bourses et le
+                                                          financement dès
+
+                           Note de corrections du site — GCL-SITE-2026-11-COR — page 1
+N°   Page                           Correction                     Priorité
+                                    validation
+6    Étudiants-chercheurs           Corriger le niveau             Haute
+                                    d’études
+7    Étudiants-chercheurs           Ajouter le guichet             Moyenne
+                                    DSEC à la liste (11
+                                    codes affichés sur 12)
+8    Foi et Prospérité              Corriger l’orientation         Haute
+                                    des boutons
+                                    d’inscription selon le
+                                    volet
+9    Foi et Prospérité              Retirer la mention «           Haute
+                                    (devise à valider) »
+10   Foi et Prospérité              Ajouter les rubriques          Moyenne
+                                    sur les dons, la levée
+                                    de fonds, la
+                                    Conférence et le Prix
+                                    du Bon Berger, avec la
+                                    désignation du
+                                    responsable religieux
+                                    par les fidèles
+11   Agenda                         Ajouter la Conférence          Moyenne
+                                    Foi et Prospérité 2027
+                                    et les dates des levées
+                                    de fonds
+12   À propos                       Ajouter les                    Moyenne
+                                    téléchargements (Note
+                                    technique, Manifeste)
+                                    et l’héritage de
+                                    YouthConnekt RDC
+13   Tout le site                   Écrire « MPME »                Moyenne
+                                    partout (« Parcours
+                                    MPME », « Grille
+                                    IVP-MPME »)
+14   Nouvelles pages                Index public des LSO,          Selon spécifications
+                                    vérification des
+                                    classeurs, ressource
+                                    GCL-LSO-2026-01
+15   Tout le site                   Vérifier à l’écran les  Basse
+                                    défauts de mise en
+                                    forme signalés (section
+                                    8)
+16   Tout le site                   Ne rien publier ni             Haute
+                                    solliciter aucun don
+                                    avant la bascule sur
+                                    generationcontenuloca
+                                    l.cd
+
+
+
+
+     Note de corrections du site — GCL-SITE-2026-11-COR — page 2
+2. Gouvernance
+2.1 Les organes
+ Règle du Programme
+ Les noms des organes sont, sur tout le site et dans tous les documents : Conseil d’Administration
+ (de l’Incubateur Génération Contenu Local) et Coordination Générale (du Programme). Ces noms
+ sont déjà utilisés par les spécifications de l’index LSO et du contrôle des classeurs (rôles
+ d’administration, activation de l’index, paramètres).
+
+
+ Texte actuel                                             Texte attendu
+ Conseil d’orientation stratégique — Fixe les             Conseil d’Administration — Organe de
+ grandes orientations, valide les décisions               l’Incubateur Génération Contenu Local. Fixe les
+ structurantes, contrôle l’impact                         grandes orientations du Programme, valide les
+                                                          décisions structurantes et le budget, contrôle la
+                                                          gestion et l’impact.
+ Direction générale — Pilote le Programme au              Coordination Générale — Pilote le
+ quotidien et met en œuvre la stratégie validée           Programme au quotidien, met en œuvre les
+                                                          orientations du Conseil d’Administration et
+                                                          coordonne les directions.
+ Direction administrative et financière ; Direction       Sans changement, avec la mention : « placée
+ technologique et numérique                               sous l’autorité de la Coordination Générale ».
+
+Mettre à jour aussi, le cas échéant, l’organigramme, les rôles de l’administration de la plateforme et
+toutes les pages qui citent ces organes.
+
+2.2 Le Jury Spécial
+ Texte actuel                                             Texte attendu
+ Composition : le référent scientifique, un               Le Jury Spécial est composé d’un représentant
+ représentant de l’entreprise partenaire (voix            de l’Incubateur, qui le préside ; d’un
+ délibérative), des investisseurs ou associés             représentant de l’entreprise ou de
+ potentiels, des représentants des régulateurs, un        l’institution qui a validé le sujet ; d’un
+ représentant du Programme.                               universitaire indépendant de la discipline,
+                                                          extérieur à l’université du candidat ; d’un expert
+                                                          sectoriel du guichet concerné ; et, pour le jury
+                                                          de sortie, d’un expert financier. L’encadreur
+                                                          assiste au jury sans voix délibérative. Les
+                                                          membres déclarent tout conflit d’intérêts et se
+                                                          retirent des délibérations concernées.
+
+Source : Référentiel du parcours Mémoire-projet d’entreprise (GCL-REF-MPE-2026-01), section
+13.5. Les représentants des régulateurs ne siègent pas au Jury Spécial.
+
+2.3 Le mot « certification »
+ Règle du Programme
+ Le Programme ne « certifie » rien. Il délivre des attestations et fait vérifier des résultats.
+
+
+ Page                                Texte actuel                             Texte attendu
+ Gouvernance                         Un cabinet indépendant certifie          La réalité et la qualité des
+                                     la réalité et la qualité des             résultats sont vérifiées par le
+
+                           Note de corrections du site — GCL-SITE-2026-11-COR — page 3
+ Page                                Texte actuel                             Texte attendu
+                                     résultats.                               Comité technique de maturité,
+                                                                              avec des experts indépendants,
+                                                                              selon la grille GCL-TRL-2026-
+                                                                              01.
+ Transparence                        certification indépendante des           vérification indépendante des
+                                     résultats                                résultats
+
+
+3. Étudiants-chercheurs
+3.1 La maturité et le DTI
+ Texte actuel                                             Texte attendu
+ Au moins TRL 5 à la fin de la première année ;           La maturité de votre solution est suivie sur
+ TRL 6 pour les lots pilotes en deuxième année.           l’échelle TRL de 1 à 9, selon la grille
+                                                          d’évaluation et d’attestation du niveau de
+                                                          maturité du Programme (GCL-TRL-2026-01).
+                                                          Le niveau visé à la fin de la première année est
+                                                          fixé par le TDR de chaque sujet ; à titre de
+                                                          repère : TRL 5 à 6 pour un sujet léger, 4 à 5
+                                                          pour un sujet moyen, 4 pour un sujet lourd.
+                                                          Chaque niveau est démontré par des preuves
+                                                          enregistrées sur la plateforme et attesté par
+                                                          l’Incubateur.
+ (absent)                                                 Pour les sujets industriels, vous établissez un
+                                                          Dossier technique d’industrialisation (DTI) :
+                                                          nomenclature chiffrée, gamme de fabrication,
+                                                          AMDEC, plan de contrôle et coût de revient. Il
+                                                          est provisoire à la fin de la première année et
+                                                          complet au TRL 7, pour la fabrication du lot
+                                                          pilote. Le modèle et son classeur sont
+                                                          disponibles dans votre tableau de bord.
+
+3.2 Les bourses et le financement des sujets
+ Texte actuel                                             Texte attendu
+ Le montant de l’allocation varie selon le sujet et       Chaque sujet est doté d’une bourse fixée selon
+ est fixé dans la convention.                             son niveau d’investissement : 20 000 USD (sujet
+                                                          léger), 30 000 USD (sujet moyen) ou 50 000
+                                                          USD (sujet lourd). Elle est versée en cinq
+                                                          tranches de 20 %, sur validation des livrables
+                                                          de chaque jalon. Les sujets sont financés et
+                                                          ouverts dès leur validation par une entreprise
+                                                          ou une institution.
+
+3.3 Le niveau d’études
+ Texte actuel                                             Texte attendu
+ Minimum : Licence (Bac+3), selon le projet.              Le parcours s’adresse d’abord aux étudiants de
+                                                          niveau master ; les doctorants et post-
+                                                          doctorants sont éligibles. Des sujets de niveau
+                                                          licence seront ouverts progressivement. Chaque
+                                                          sujet précise le profil attendu (disciplines,
+
+                           Note de corrections du site — GCL-SITE-2026-11-COR — page 4
+ Texte actuel                                             Texte attendu
+                                                          niveau d’études). Condition commune : être âgé
+                                                          de moins de 40 ans à la date du dépôt de la
+                                                          candidature.
+
+3.4 La liste des guichets
+La page annonce 12 guichets mais n’en affiche que 11 codes. Ajouter GCL-DSEC — Défense,
+sécurité et ingénierie tactique, avec la mention : « Pour les sujets de ce guichet, contactez
+l’Incubateur ou le Ministère de la Défense nationale pour les dispositions particulières. »
+
+
+4. Foi et Prospérité
+4.1 L’orientation des boutons
+Les boutons « Je suis fidèle, je m’inscris » et « Je représente une communauté » mènent tous deux au
+parcours du Dimanche. Prévoir un choix du volet avant l’inscription :
+  •     Dimanche du Contenu Local (Églises qui célèbrent le dimanche) ;
+  •     Vendredi du Contenu Local (mosquées) ;
+  •     Sabbat du Contenu Local (communautés adventistes).
+Le volet choisi est enregistré dans le profil du fidèle ou de la communauté.
+
+4.2 La devise
+ Point à valider
+ La devise « Pour tous les croyants : la foi au lieu de culte, le travail toute la semaine » est affichée
+ avec la mention « (devise à valider) ». En attendant la décision de l’Incubateur, retirer la mention
+ entre parenthèses ; si la devise n’est pas retenue, la remplacer par le thème « Croire et bâtir ».
+
+4.3 Les rubriques à ajouter
+[H2] Comment fonctionne le financement ?
+Les fidèles d’une communauté financent, par leurs dons, les projets des membres de leur propre
+communauté. Le fidèle bénéficiaire reçoit un don : il ne rembourse rien. Les dons sont versés sur un
+compte cogéré par le bénéficiaire et l’Incubateur, qui rend compte à la communauté. L’Incubateur
+n’apporte pas d’argent : il apporte l’étude du projet et l’accompagnement pendant deux ans.
+[H2] Les levées de fonds 2027
+Une fois par trimestre, le même jour dans toutes les communautés partenaires de chaque volet :
+
+ Trimestre                 Dimanche                       Vendredi                       Sabbat
+ 1er trimestre             28 mars 2027                   26 mars 2027                   27 mars 2027
+ 2e trimestre              27 juin 2027                   25 juin 2027                   26 juin 2027
+ 3e trimestre              26 septembre 2027              24 septembre 2027              25 septembre 2027
+ 4e trimestre              19 décembre 2027               17 décembre 2027               18 décembre 2027
+
+[H2] La Conférence Foi et Prospérité 2027
+
+
+
+
+                           Note de corrections du site — GCL-SITE-2026-11-COR — page 5
+Du 22 au 25 novembre 2027 à Kinshasa, sur le thème « Croire et bâtir : les communautés de foi,
+moteur du contenu local et de la prospérité partagée ». Sur invitation, avec inscription obligatoire sur
+la plateforme. Candidatures, toutes catégories, jusqu’au 30 juillet 2027.
+[H2] Le Prix du Bon Berger
+Il distingue chaque année le responsable de communauté qui a le plus aidé ses fidèles à sortir de la
+pauvreté par le travail et l’entreprise. Il est remis lors de la Conférence. Il ne comporte aucune
+récompense en argent.
+En 2027, la note repose sur le nombre de fidèles inscrits et confirmés par leur communauté (80 %) et
+sur la désignation du responsable religieux par ses propres fidèles (20 %).
+[H3] Fidèles : désignez votre responsable religieux
+Si vous êtes inscrit sur la plateforme et confirmé par votre communauté, vous pouvez désigner le
+responsable religieux de votre communauté au regard de son implication dans le projet et de l’impact
+qu’il a eu dans votre vie. Vous répondez à trois questions courtes. Chaque fidèle ne désigne qu’une
+fois. Votre désignation est confidentielle : votre responsable ne sait pas qui l’a désigné ni ce que vous
+avez écrit. Désignations ouvertes jusqu’au 30 juillet 2027.
+[Bouton] Désigner mon responsable religieux → espace du fidèle sur la plateforme (connexion
+requise)
+[H3] Responsables religieux : pas de campagne
+Aucune consigne en chaire ou en assemblée, aucun cadeau, aucune pression pour obtenir des
+désignations. Toute campagne entraîne l’exclusion du Prix pour l’édition en cours.
+
+ Règle du Programme
+ Pour le développeur. Le formulaire de désignation n’est accessible qu’aux fidèles confirmés, une
+ seule fois par fidèle, et ne propose que le responsable de la communauté qui a confirmé le fidèle.
+ Les trois réponses sont obligatoires. Le responsable religieux ne voit, dans son tableau de bord et
+ seulement après le 30 juillet 2027, que le nombre de désignations reçues, jamais leurs auteurs ni
+ leur contenu. Le Comité du Prix accède aux témoignages. Le formulaire se ferme automatiquement
+ le 30 juillet 2027 à 23 h 59, heure de Kinshasa. Les règles complètes figurent dans les termes de
+ référence du Prix (section 5.3).
+
+
+5. Agenda
+Ajouter :
+
+ Événement                  Date                           Lieu                           Lien
+ Conférence Foi et          Du 22 au 25 novembre           Kinshasa (salle à              /foi-et-prosperite
+ Prospérité 2027 — «        2027                           préciser)
+ Croire et bâtir »
+ Clôture des                30 juillet 2027                En ligne                       /foi-et-prosperite
+ candidatures pour la
+ Conférence, toutes
+ catégories
+ Clôture des                30 juillet 2027                Espace du fidèle sur la        /foi-et-prosperite
+ désignations des                                          plateforme
+ responsables religieux
+ par les fidèles, Prix du
+
+                            Note de corrections du site — GCL-SITE-2026-11-COR — page 6
+ Événement                  Date                           Lieu                           Lien
+ Bon Berger 2027
+ Levées de fonds Foi et     Selon le tableau de la         Communautés                    /foi-et-prosperite
+ Prospérité 2027            section 4.3                    partenaires
+
+
+ Point à valider
+ La date du lancement officiel du Programme, citée sans date dans la rubrique sponsoring, est à
+ communiquer par l’Incubateur avant d’être affichée.
+
+
+6. À propos
+Téléchargements à ajouter, en un clic :
+  •     la Note technique du modèle économique du Programme ;
+  •     le Manifeste des Transformateurs et Pionniers Industriels (avec un lien vers la page où il
+        peut être signé).
+Les fichiers PDF sont fournis par l’Incubateur.
+Rubrique « Notre histoire » à ajouter :
+      Génération Contenu Local est né de l’expérience de YouthConnekt RDC. Les animateurs
+      du Programme sont issus de cette initiative en faveur de la jeunesse. Lorsque
+      YouthConnekt RDC a cessé ses activités, l’Incubateur Génération Contenu Local a été créé
+      pour préserver et prolonger ses acquis : ses réseaux, ses méthodes et son engagement pour
+      l’emploi des jeunes Congolais.
+Phrase à ajouter dans « Ce en quoi nous croyons » :
+      Le Programme est une initiative privée d’intérêt public. Il observe une stricte neutralité
+      politique et ne parle au nom d’aucun parti ni d’aucune autorité.
+
+
+7. Les nouvelles pages déjà spécifiées
+ Page                                 Adresse                                  Document de référence
+ Index public des Licences            À intégrer dans le menu « Le             GCL-LSO-2026-01-DEV
+ Sociales d’Opérer                    Programme » ou «
+                                      Transparence »
+ Note méthodologique LSO              /ressources/GCL-LSO-2026-01              GCL-LSO-2026-01
+                                      (adresse contenue dans le QR
+                                      code du document)
+ Vérification des classeurs           /verifier/classeur/{identifiant}         GCL-CLS-2026-01-DEV
+ Vérification des attestations        /lso/verifier/{numéro}                   GCL-LSO-2026-01-DEV
+ LSO
+
+La page « Vérifier une attestation » existante précise les types de documents vérifiables : Attestation
+GCL des MPME, Label Génération Contenu Local, Attestation GCL de niveau de maturité,
+attestation LSO, exemplaires de classeurs.
+
+
+
+
+                            Note de corrections du site — GCL-SITE-2026-11-COR — page 7
+8. Les points de forme à vérifier à l’écran
+Les défauts suivants ont été relevés dans le code des pages. Certains peuvent venir de libellés destinés
+aux petits écrans et ne pas être visibles ; ils sont à vérifier sur ordinateur et sur téléphone :
+  •     numérotation doublée dans les listes (« 1. 1. », « 1. 01 ») ;
+  •     libellés de colonnes collés aux valeurs dans les tableaux (« Part36,3 % », « RôleFixe… ») ;
+  •     phrase de portage répétée deux fois en pied de page ;
+  •     intitulés différents entre le menu et le pied de page (« Événements » et « Agenda des
+        événements », « Ressources » et « Ressources à télécharger ») : en choisir un ;
+  •     lien « Gérer les cookies » sans destination ;
+  •     titre de section « Trouver un besoin d’acheteur par secteur * Tous les guichets » à corriger.
+
+
+9. Ce qui est conforme
+  •     Les 12 guichets sectoriels, avec leurs codes officiels.
+  •     Le budget prévisionnel 2027-2028 : 22,6 millions USD, avec une répartition cohérente.
+  •     La page « Vérifier une attestation », qui emploie le mot « attestation ».
+  •     L’affirmation que le Programme n’est pas une administration et ne délivre ni agrément ni
+        autorisation.
+  •     L’annonce claire de la gratuité, et l’avertissement que nul n’est autorisé à demander de
+        l’argent au nom du Programme.
+
+
+
+
+                           Note de corrections du site — GCL-SITE-2026-11-COR — page 8
+

@@ -1,0 +1,288 @@
+                      PROGRAMME GÉNÉRATION CONTENU LOCAL — SITE WEB ET PLATEFORME
+
+      Pack développeur — mises à jour du 22 au 30 octobre 2026
+                                Lisez-moi · version du 30 octobre 2026, 12 h 06
+
+1. Objet du pack
+Ce pack ne contient que les fichiers créés ou modifiés entre le 22 et le 30 octobre 2026. Seuls les fichiers
+inchangés depuis le 16 octobre (les deux logos et le modèle D2 de convention d'accueil en laboratoire) n'y
+figurent pas. Il contient aussi le module « Foi et Prospérité » complet.
+
+    ◆ MODE D'EMPLOI
+    Remplacez dans le site chaque fichier existant par le fichier de même chemin fourni ici.
+    Ajoutez les nouveaux fichiers dans les dossiers indiqués (section 4).
+    Supprimez les deux fichiers remplacés (section 5).
+    Le dossier complet développeur version 7.5 (fichier 01_…) est la référence : toutes les pages et tous les
+    contenus y sont à jour. Il remplace le dossier version 3.2.
+
+
+
+2. Principales mises à jour
+    • Terminologie : « PME » devient « MPME » (micro, petites et moyennes entreprises) dans tous les
+      contenus ; les citations des lois gardent « PME ». Les start-up deviennent une catégorie de
+      bénéficiaires à part entière ; le tableau de bord devient « MPME et start-up ».
+    • Signature : les documents sont signés « Henrys ZAWADI ZAGABE, Président du Conseil
+      d'administration ».
+    • Page À propos : cadre légal (articles des Lois n° 26/017 et 26/018 exploités), PNSD 2024-2028, Plan
+      directeur d'industrialisation, accords de coopération en transfert de technologie, contribution au
+      programme présidentiel « Debout Jeunes Congolais » (complément, non concurrent), contribution
+      aux ODD.
+    • Tableaux de bord : messages « Vos outils » (sigle, utilité, qui voit quoi, qui fait quoi) ; messages de
+      bienvenue des étudiants, encadreurs et laboratoires (obligation de résultats, moyens mis à
+      disposition, cellule d'écoute en santé mentale) ; rubrique Cash-Flow Direct.
+    • Mesure d'impact : Dispositif de mesure d'impact (GCL-DMI-2026-01) et ses sept classeurs (suivi
+      d'impact, baromètres fournisseurs et citoyen, indice d'intégrité, questionnaire des salariés, registre
+      des plaintes, fiche environnement-qualité) ; suivi des 26 provinces ; cible ODD par indicateur.
+    • Recherche : manuel du mémoire-projet d'entreprise version 3.1 (parcours de 24 mois), grille TRL et
+      dossier technique d'industrialisation (DTI).
+
+
+
+
+Page 1 / 6
+    • Outils et modèles : Pack Maturité 2027 (IIAC, ISF), Grille IVP-MPME version 4, modèles de
+      l'Attestation GCL et du Label, Registre de la propriété réelle, formulaires Cash-Flow Direct, RSE, fiche
+      Particuliers.
+    • Chartes et politiques : Collège des Parrains, intégrité académique, tuteurs en entreprise,
+      anticorruption, environnement, tolérance zéro, règlement de propriété intellectuelle.
+    • Infographies, graphiques, calculateurs et TDR des 12 guichets mis à jour ; les images des documents
+      (figures, schémas, couvertures de parties) affichent aussi « MPME ».
+
+3. Module « Foi et Prospérité »
+Le dossier Module_Foi_et_Prosperite contient la spécification fonctionnelle, le modèle de données (SQL),
+l'API, les écrans et tableaux de bord, les contenus des pages du site, les tests d'acceptation, le Kit et
+l'assistant plan d'affaires. Le sous-dossier docs contient les documents du projet en Word et en PDF : volets
+chrétien, musulman et Sabbat, TDR, Charte de l'Ambassadeur, Kit commun, guides mensuels et livret
+illustré. Mise à jour du 30 octobre : MPME, projets de start-up admis (champ « catégorie d'entreprise » dans
+la base et l'API).
+
+4. Fichiers nouveaux (78)
+ Dossier                                 Fichiers
+
+ Annexes/Attestation_GCL/Modele          Attestation_GCL_PME_Specimen.pdf
+                                         Attestation_GCL_PME_Specimen.png
+                                         Attestation_GCL_PME_Specimen.svg
+                                         Attestation_GCL_Sceau_Classe_A.png
+                                         Attestation_GCL_Sceau_Classe_A.svg
+                                         Attestation_GCL_Sceau_Classe_B.png
+                                         Attestation_GCL_Sceau_Classe_B.svg
+                                         Attestation_GCL_Sceau_QR_Classe_A.png
+                                         Attestation_GCL_Sceau_QR_Classe_A.svg
+                                         Attestation_GCL_Sceau_QR_Classe_B.png
+                                         Attestation_GCL_Sceau_QR_Classe_B.svg
+
+ Annexes/Calculateurs_TCO                GCL_Guide_Utilisation_Calculateurs_TCO_GCL-GUT-2026-01.pdf
+
+ Annexes/Cash_Flow_Direct                Formulaire_Adhesion_Donneur_Ordre_CashFlowDirect_CFD-DO-2026.docx
+                                         Formulaire_Adhesion_Donneur_Ordre_CashFlowDirect_CFD-DO-2026.pdf
+                                         Formulaire_Demande_Prefinancement_CashFlowDirect_PME_CFD-PME-
+                                         2026.docx
+                                         Formulaire_Demande_Prefinancement_CashFlowDirect_PME_CFD-PME-
+                                         2026.pdf
+                                         Manuel_Operationnel_Responsable_CashFlowDirect_MOP-CFD-2026-
+                                         01.docx
+                                         Manuel_Operationnel_Responsable_CashFlowDirect_MOP-CFD-2026-
+                                         01.pdf
+
+
+
+
+Page 2 / 6
+ Dossier                             Fichiers
+
+ Annexes/Classeurs                   Classeur_IIAC_GCL-IIAC-2026-01.xlsx
+                                     Classeur_ISF_GCL-ISF-2026-01.xlsx
+                                     Grille_IVP_PME_GENERATION_CONTENU_LOCAL_v4.xlsx
+
+ Annexes/Dispositif_Mesure_Impact    Barometre_Citoyen_Acceptabilite_Communautaire_GCL-IAC-2026-01.xlsx
+                                     Barometre_Fournisseurs_GCL-BDF-2026-01.xlsx
+                                     Classeur_Suivi_Impact_GCL-SIM-2026-01.xlsx
+                                     Fiche_Environnement_Qualite_PME_GCL-FEQ-2026-01.xlsx
+                                     Indice_Integrite_Transparence_GCL-IIT-2026-01.xlsx
+                                     Questionnaire_Salaries_PME_GCL-QSP-2026-01.xlsx
+                                     Registre_Unique_Plaintes_GCL-RUP-2026-01.xlsx
+
+ Annexes/Graphiques                  Emplois_horizon_2052.png
+                                     Projection_PME_Emplois_2027-2031.png
+
+ Annexes/Institutions                Lettre_Plaidoyer_Institutions_Contenu_Local.pdf
+                                     syn.pdf
+
+ Annexes/Label                       Formulaire_Demande_Label_Generation_Contenu_Local_LAB-GCL-
+                                     2026.docx
+                                     Formulaire_Demande_Label_Generation_Contenu_Local_LAB-GCL-
+                                     2026.pdf
+
+ Annexes/Label/Modele                Label_GCL_Certificat_Specimen.pdf
+                                     Label_GCL_Certificat_Specimen.png
+                                     Label_GCL_Certificat_Specimen.svg
+                                     Label_GCL_Sceau_Classe_A.png
+                                     Label_GCL_Sceau_Classe_A.svg
+                                     Label_GCL_Sceau_Classe_B.png
+                                     Label_GCL_Sceau_Classe_B.svg
+                                     Label_GCL_Sceau_QR_Classe_A.png
+                                     Label_GCL_Sceau_QR_Classe_A.svg
+                                     Label_GCL_Sceau_QR_Classe_B.png
+                                     Label_GCL_Sceau_QR_Classe_B.svg
+
+ Annexes/Modeles_a_telecharger       Modele_Dossier_Technique_Industrialisation_GCL-DTI-2026-01.docx
+
+ Annexes/Outils_TRL_DTI              Classeur_DTI_Nomenclature_AMDEC_Controle_GCL-DTI-2026-01.xlsx
+                                     Grille_Evaluation_Certification_TRL_GCL-TRL-2026-01.xlsx
+
+ Annexes/Pack_Maturite_2027          Pack_Maturite_2027_GCL-PM-2027-01.pdf
+
+ Annexes/Particuliers                Fiche_Inscription_Particuliers_FE-GCL-PARTICULIER-2026.docx
+                                     Fiche_Inscription_Particuliers_FE-GCL-PARTICULIER-2026.pdf
+
+ Annexes/RSE                         Modele_Convention_Tripartite_RSE_GCL-RSE-CONV-2026-01.docx
+                                     Modele_Convention_Tripartite_RSE_GCL-RSE-CONV-2026-01.pdf
+                                     Votre_budget_RSE_au_service_du_contenu_local_GCL-RSE-2026-01.pdf
+
+ Annexes/Registre_Propriete_Reelle   Reglement_Registre_GCL_Propriete_Reelle_PME_GCL-RPR-2026-01.docx
+                                     Reglement_Registre_GCL_Propriete_Reelle_PME_GCL-RPR-2026-01.pdf
+
+
+
+
+Page 3 / 6
+ Dossier                            Fichiers
+
+ Annexes/Ressources_a_publier       Brochure_De_l_auditoire_a_l_usine_GCL-BRO-2026-01.pdf
+                                    Charte_College_Parrains_GCL-CHA-PAR-2026-06.pdf
+                                    Charte_Integrite_Academique_GCL-CHA-ACAD-2026-03.pdf
+                                    Charte_Tuteurs_Entreprise_GCL-CHA-TUT-2026-04.pdf
+                                    Dispositif_Mesure_Impact_GCL-DMI-2026-01.pdf
+                                    Fiche_A_quoi_servent_nos_documents_GCL.pdf
+                                    GCL_Guide_Conformite_Entreprise_2026_v3.1_GCL-GCE-2026-03.pdf
+                                    GCL_Guide_Utilisation_Calculateurs_TCO_GCL-GUT-2026-01.pdf
+                                    Manuel_Audit_Diagnostic_PME_GCL-AUD-PME-2026-01.pdf
+                                    Manuel_Methodologie_GCL_Memoire_Projet_Entreprise_v3.1_GCL-MPE-
+                                    2026-02.pdf
+                                    Manuel_Referent_Scientifique_GCL_v2_GCL-MRS-2026-02.pdf
+                                    Note_Methodologique_Emplois_2052_GCL-NM-EMP-2026-01.pdf
+                                    Note_Methodologique_IIAC_GCL-IIAC-2026-01.pdf
+                                    Note_Methodologique_ISF_GCL-ISF-2026-01.pdf
+                                    Politique_Anticorruption_GCL-POL-COR-2026-05.pdf
+                                    Politique_Engagement_Environnemental_GCL-POL-ENV-2026-01.pdf
+                                    Politique_Tolerance_Zero_Harcelement_GCL-POL-ETH-2026-02.pdf
+                                    Reglement_Cadre_Propriete_Intellectuelle_GCL-PI-2026-01.pdf
+                                    Synthese_Plan_Strategique_GCL_2027-2031_GCL-PS-2026-01-S.pdf
+                                    Votre_budget_RSE_au_service_du_contenu_local_GCL-RSE-2026-01.pdf
+
+ Annexes/Tableaux_de_bord           Messages_Tableaux_de_Bord_Vos_Outils.docx
+                                    Messages_Tableaux_de_Bord_Vos_Outils.pdf
+
+
+
+5. Fichiers modifiés (63) et remplacés
+ Dossier                            Fichiers
+
+ Annexes/Calculateurs_TCO           Note_Methodologique_Calculateurs_TCO_GCL_v2026.10.docx
+                                    Sources_calculateurs_TCO_GCL.zip
+                                    argumentaire_tco_pme_gcl.html
+                                    calculateur_tco_gcl.html
+                                    viabilite_chercheurs_gcl.html
+
+ Annexes/Classeurs                  IVP_Plan_Conformite_Contenu_Local.xlsx
+
+ Annexes/Graphiques                 budget.png
+                                    progress.png
+
+ Annexes/Guides_Etudiants           Guide_Etudiant-Chercheur_GCL_Regles_de_participation.docx
+                                    Les_Marches_qui_vous_attendent_Guide_Etudiant-Chercheur_GCL.docx
+                                    Les_Marches_qui_vous_attendent_Guide_Etudiant-Chercheur_GCL.pdf
+                                    Les_Obstacles_qui_vous_attendent_Guide_Etudiant-Chercheur_GCL.docx
+                                    Les_Obstacles_qui_vous_attendent_Guide_Etudiant-Chercheur_GCL.pdf
+
+
+
+
+Page 4 / 6
+ Dossier                         Fichiers
+
+ Annexes/Infographie             Infographic_GCL_Offer_EN.png
+                                 Infographic_GCL_Offer_EN.svg
+                                 Infographic_GCL_Offer_EN_Mobile.png
+                                 Infographic_GCL_Offer_EN_Mobile.svg
+                                 Infographic_SME_Pathway_GCL_EN.png
+                                 Infographic_SME_Pathway_GCL_EN.svg
+                                 Infographic_SME_Pathway_GCL_EN_Mobile.png
+                                 Infographic_SME_Pathway_GCL_EN_Mobile.svg
+                                 Infographic_Student_Journey_GCL_EN.png
+                                 Infographic_Student_Journey_GCL_EN.svg
+                                 Infographic_Student_Journey_GCL_EN_Mobile.png
+                                 Infographic_Student_Journey_GCL_EN_Mobile.svg
+                                 Infographie_Offre_GCL.png
+                                 Infographie_Offre_GCL.svg
+                                 Infographie_Offre_GCL_Mobile.png
+                                 Infographie_Offre_GCL_Mobile.svg
+                                 Infographie_Parcours_Etudiant_GCL.png
+                                 Infographie_Parcours_Etudiant_GCL.svg
+                                 Infographie_Parcours_Etudiant_GCL_Mobile.png
+                                 Infographie_Parcours_Etudiant_GCL_Mobile.svg
+                                 Infographie_Parcours_PME_GCL.png
+                                 Infographie_Parcours_PME_GCL.svg
+                                 Infographie_Parcours_PME_GCL_Mobile.png
+                                 Infographie_Parcours_PME_GCL_Mobile.svg
+
+ Annexes/Modeles_a_telecharger   Modele_D1_Plan_de_recherche_GCL.docx
+
+
+
+
+Page 5 / 6
+ Dossier                                      Fichiers
+
+ Annexes/TDR_Guichets                         TDR-GCL-ATRC-2026.docx
+                                              TDR-GCL-ATRC-2026.pdf
+                                              TDR-GCL-BLAS-2026.docx
+                                              TDR-GCL-BLAS-2026.pdf
+                                              TDR-GCL-CEIDA-2026.docx
+                                              TDR-GCL-CEIDA-2026.pdf
+                                              TDR-GCL-DFIC-2026.docx
+                                              TDR-GCL-DFIC-2026.pdf
+                                              TDR-GCL-DSEC-2026.docx
+                                              TDR-GCL-DSEC-2026.pdf
+                                              TDR-GCL-GIC-2026.docx
+                                              TDR-GCL-GIC-2026.pdf
+                                              TDR-GCL-HCRC-2026.docx
+                                              TDR-GCL-HCRC-2026.pdf
+                                              TDR-GCL-HGTT-2026.docx
+                                              TDR-GCL-HGTT-2026.pdf
+                                              TDR-GCL-MVCS-2026.docx
+                                              TDR-GCL-MVCS-2026.pdf
+                                              TDR-GCL-RAIT-2026.docx
+                                              TDR-GCL-RAIT-2026.pdf
+                                              TDR-GCL-SECE-2026.docx
+                                              TDR-GCL-SECE-2026.pdf
+                                              TDR-GCL-SMAP-2026.docx
+                                              TDR-GCL-SMAP-2026.pdf
+
+ Annexes/Transparence                         Protocole_Transparence_Financiere_GCL_PTF-2026.docx
+
+
+
+ Fichier à supprimer                                         Remplacé par
+
+ 00_Dossier_Complet_Developpeur_v3.2.docx                    01_Dossier_Complet_Developpeur_v7.5_2026-10-
+                                                             30_11h48.docx
+
+ Annexes/Classeurs/                                          Annexes/Classeurs/
+ Grille_IVP_PME_GENERATION_CONTENU_LOCAL_v3.xlsx             Grille_IVP_PME_GENERATION_CONTENU_LOCAL_v4.xlsx
+
+
+
+Les noms de fichiers et les codes de référence déjà publiés (par exemple GCL-AUD-PME-2026-01) sont conservés pour ne
+pas casser les liens et la vérification des documents.
+                                                                                     Kinshasa, le 30 octobre 2026
+                                                                     Pour l'Incubateur Génération Contenu Local
+
+                                                                                        Henrys ZAWADI ZAGABE
+                                                                            Président du Conseil d'administration
+
+
+
+
+Page 6 / 6
+

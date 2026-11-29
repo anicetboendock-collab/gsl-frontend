@@ -1,0 +1,64 @@
+# Gere par Ansible (role monitoring) - {{ gcl_env }} / {{ inventory_hostname }}
+name: gcl-monitoring
+
+x-common: &common
+  network_mode: host
+  restart: always
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  prometheus:
+    <<: *common
+    image: {{ monitoring_images.prometheus }}
+    user: "65534:65534"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time={{ monitoring_prometheus_retention }}
+      - --storage.tsdb.retention.size={{ monitoring_prometheus_retention_size }}
+      - --web.listen-address=127.0.0.1:9090
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./rules:/etc/prometheus/rules:ro
+      - {{ monitoring_data_dir }}/prometheus:/prometheus
+
+  alertmanager:
+    <<: *common
+    image: {{ monitoring_images.alertmanager }}
+    user: "65534:65534"
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.listen-address=127.0.0.1:9093
+      - --cluster.listen-address=
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - {{ monitoring_data_dir }}/alertmanager:/alertmanager
+
+  loki:
+    <<: *common
+    image: {{ monitoring_images.loki }}
+    user: "10001:10001"
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./loki.yml:/etc/loki/loki.yml:ro
+      - {{ monitoring_data_dir }}/loki:/loki
+
+  grafana:
+    <<: *common
+    image: {{ monitoring_images.grafana }}
+    user: "472:472"
+    env_file: [grafana.env]
+    volumes:
+      - ./grafana-provisioning:/etc/grafana/provisioning:ro
+      - {{ monitoring_data_dir }}/grafana:/var/lib/grafana
+
+  blackbox:
+    <<: *common
+    image: {{ monitoring_images.blackbox }}
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+      - --web.listen-address=127.0.0.1:9115
+    volumes:
+      - ./blackbox.yml:/etc/blackbox/blackbox.yml:ro

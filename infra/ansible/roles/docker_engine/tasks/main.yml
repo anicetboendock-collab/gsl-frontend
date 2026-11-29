@@ -1,0 +1,38 @@
+---
+- name: Installer Docker
+  ansible.builtin.apt:
+    name: "{{ docker_packages }}"
+    state: present
+
+- name: Configuration du demon (journaux bornes, pas de privilege supplementaire)
+  ansible.builtin.copy:
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: "0644"
+    content: "{{ docker_daemon | to_nice_json }}\n"
+  vars:
+    docker_daemon:
+      log-driver: journald
+      live-restore: true
+      no-new-privileges: true
+      userland-proxy: false
+      icc: false
+  notify: Redemarrer Docker
+
+- name: Docker actif
+  ansible.builtin.systemd_service:
+    name: docker
+    enabled: true
+    state: started
+
+- name: Authentification au registre d'images (jeton en lecture seule)
+  community.docker.docker_login:
+    registry_url: "{{ docker_registry.split('/')[0] }}"
+    username: "{{ vault_registry_username }}"
+    password: "{{ vault_registry_password }}"
+  no_log: true
+  when:
+    - docker_registry | length > 0
+    - vault_registry_username is defined
+    - vault_registry_username != 'A_COMPLETER'

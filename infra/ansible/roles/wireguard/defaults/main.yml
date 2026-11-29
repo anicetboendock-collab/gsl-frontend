@@ -1,0 +1,15 @@
+---
+# Maillage WireGuard chiffre entre les VPS (dossier, tableaux 8 et 12) : il
+# remplace le reseau prive vRack, absent de l'offre VPS. PostgreSQL, Redis,
+# Sentinel, pgBackRest et les exporteurs n'ecoutent que sur ce tunnel.
+wg_interface: wg-prod
+wg_port: 51820
+wg_network: 10.40.0.0/24
+wg_mtu: 1420
+wg_keepalive: 25
+
+# Tunnel d'administration (postes des ingenieurs -> bastion).
+wg_admin_interface: wg-admin
+wg_admin_port: 51830
+wg_admin_network: ""
+wg_admin_peers: []

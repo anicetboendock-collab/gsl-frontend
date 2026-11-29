@@ -1,0 +1,2512 @@
+                                                                               GCL-PDS-2026-01 · Projet v2.0 · 1
+
+
+
+
+  INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+  Politique de protection des données personnelles et
+  de sécurité informatique
+  Référence GCL-PDS-2026-01 · Projet version 2.0 · Novembre 2026
+
+  Principes · Registre des traitements · Droits des personnes · Partage et sous-traitance · Sécurité des
+  comptes, des postes, de la plateforme et des paiements · Incidents et violations · Formation et contrôle
+  — édition développée
+
+
+
+
+Fiche de contrôle du document
+Élément                     Information
+
+Référence                   GCL-PDS-2026-01
+
+Version                     2.0 — édition développée, projet soumis au Conseil d’Administration
+
+Base                        Ordonnance-loi n° 23/010 du 13 mars 2023 portant Code du numérique ;
+                            code d’éthique ; règlement intérieur révisé v2.1 ; politique d’archivage et de
+                            références ; registre des risques et plan de continuité (R08, scénario S2) ;
+                            plan de communication de crise ; procédure du Baromètre ; charte de
+                            protection des mineurs ; manuels des ressources humaines et des achats ;
+                            livret d’accueil
+
+Responsables                Coordonnateur Général (responsable des traitements au nom de
+                            l’Incubateur) ; Référent protection des données (pôle juridique) ; Chef de
+                            projet informatique F4 (sécurité technique)
+
+Contact                     protection.donnees@generationcontenulocal.cd
+
+Formulaires                 PDS-01 à PDS-07 (annexes) ; liste de contrôle de sécurité de la plateforme
+                                                                              GCL-PDS-2026-01 · Projet v2.0 · 2
+
+
+
+
+ CE QUE LE PROGRAMME A DÉJÀ PROMIS AU PUBLIC
+ « Vos coordonnées ne sont jamais communiquées à l’entreprise » (Baromètre) → chapitres 7, 13
+ et 16.
+ « Pour toute question sur vos données : protection.donnees@generationcontenulocal.cd » →
+ chapitres 11 et 12.
+ « Les rapports publics ne contiennent ni noms ni montants par bénéficiaire » → chapitre 18.
+ « Les données personnelles sont limitées au nécessaire et conservées selon la politique
+ d’archivage » → chapitres 4, 9 et 10.
+ « La plateforme est gratuite et sécurisée » → partie V.
+
+
+
+Sommaire
+Partie                     Chapitres
+
+I. Le cadre                1. Objet et champ · 2. Cadre légal · 3. Définitions · 4. Les huit principes · 5.
+                           Rôles et responsabilités
+
+II. Les données du         6. Registre des traitements · 7. Données sensibles et à haut risque · 8.
+Programme                  Bases légales et consentement · 9. Information des personnes · 10.
+                           Collecte et qualité
+
+III. Les droits des        11. Les droits · 12. Traitement des demandes · 13. Cas particuliers
+personnes
+
+IV. Partager et publier    14. Accès internes · 15. Prestataires · 16. Partenaires, entreprises, autorités
+                           et GCL Group SAS · 17. Transferts hors de la RDC · 18. Publication et
+                           communication
+
+V. La sécurité             19. Organisation · 20. Inventaire et classification · 21. Identités et accès ·
+informatique               22. Mots de passe · 23. Postes et téléphones · 24. Messageries et réseaux
+                           sociaux · 25. La plateforme · 26. Sauvegardes · 27. Réseau, locaux,
+                           antennes · 28. Paiements et mobile money · 29. Journaux et surveillance
+
+VI. Les incidents          30. Reconnaître et signaler · 31. Gérer un incident · 32. Évaluer la gravité et
+                           notifier
+
+VII. Faire vivre la        33. Analyse d’impact · 34. Formation · 35. Contrôle et indicateurs · 36.
+politique                  Manquements · 37. Mise en place · 38. Points à valider
+
+Annexes                    PDS-01 à PDS-07 · Liste de contrôle de la plateforme · Règles d’or pour
+                           chaque utilisateur
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 3
+
+
+
+
+PARTIE I
+
+Le cadre
+
+CHAPITRE 1
+
+Objet et champ d’application
+Le Programme Génération Contenu Local recueille chaque jour des informations sur des
+personnes : dirigeants de MPME, étudiants et boursiers, citoyens qui signalent une mauvaise
+pratique, fidèles qui contribuent aux levées Foi et Prospérité, jeunes du Corps des Pionniers,
+personnes qui appellent la cellule d’écoute, membres du personnel, candidats, fournisseurs.
+Certaines de ces informations, si elles étaient divulguées, pourraient exposer une personne à des
+représailles, à une fraude ou à une humiliation. La présente politique fixe la manière dont
+l’Incubateur les protège, et la manière dont il protège les outils informatiques qui les contiennent.
+
+1.1. Ce que couvre la politique
+  • Toutes les données personnelles traitées par l’Incubateur et par le Programme, quel
+    que soit leur support : plateforme, fichiers, messagerie, téléphones, papier, photos et
+    vidéos, enregistrements.
+  • Tous les systèmes d’information : la plateforme numérique ouverte le 20 novembre
+    2026, le site public, la messagerie officielle, les postes de travail et téléphones, le
+    réseau du siège et des antennes, les comptes de réseaux sociaux, la solution
+    comptable, les outils de paiement.
+  • Toutes les personnes qui ont accès à ces données ou à ces outils : administrateurs,
+    membres de la Coordination Générale, salariés, volontaires experts, bénévoles,
+    Pionniers, stagiaires, relais des antennes, prestataires et leurs employés.
+
+1.2. Ce qu’elle ne couvre pas
+  • Les données propres à GCL Group SAS et à Cash-Flow Direct, société distincte qui
+    adopte sa propre politique ; seules les conditions de partage entre l’Incubateur et elle
+    sont fixées ici (chapitre 16).
+  • Les données des entreprises qui ne concernent pas des personnes (chiffre d’affaires,
+    effectifs globaux) : elles relèvent de la confidentialité des affaires, traitée par la politique
+    d’archivage, mais les mesures de sécurité de la partie V s’y appliquent aussi.
+                                                                          GCL-PDS-2026-01 · Projet v2.0 · 4
+
+
+
+
+1.3. Comment la lire
+Les parties I à IV disent quelles données le Programme peut traiter et à quelles conditions ;
+elles s’adressent surtout aux responsables d’activités et au pôle juridique. La partie V dit
+comment les outils sont protégés ; elle s’adresse à F4 et à chaque utilisateur. La partie VI dit
+quoi faire quand quelque chose tourne mal. Chaque utilisateur doit au minimum connaître les
+règles d’or de l’annexe finale et signer le formulaire PDS-01.
+
+
+
+CHAPITRE 2
+
+Le cadre légal
+  OBLIGATION LÉGALE
+  L’ordonnance-loi n° 23/010 du 13 mars 2023 portant Code du numérique (Journal officiel,
+  numéro spécial du 11 avril 2023) consacre, dans son titre relatif aux données à caractère
+  personnel, les principes de traitement, les droits des personnes, les obligations des responsables
+  de traitement et des sous-traitants, ainsi qu’un régime de déclaration et d’autorisation
+  préalables auprès de l’Autorité de protection des données (APD). Il comporte aussi des
+  dispositions sur la cybersécurité et la cybercriminalité.
+  L’ordonnance-loi n° 23/008 du 10 mars 2023 autorise la ratification de la Convention de l’Union
+  africaine sur la cybersécurité et la protection des données à caractère personnel (Convention de
+  Malabo).
+
+
+2.1. Les autres textes à respecter
+  • Le Code du travail et ses mesures d’application, pour les données du personnel
+    (dossier individuel, paie, santé au travail).
+  • Les lois n° 26/017 et n° 26/018 du 30 juin 2026 sur le contenu local, qui fondent la
+    mission du Programme et les informations que les entreprises communiquent ; elles ne
+    dispensent jamais de protéger les personnes citées dans ces informations.
+  • La loi n° 26/031 du 6 août 2026, base exclusive du volet recherche et développement,
+    pour les données des chercheurs et des détenteurs de brevets.
+  • Les conventions des partenaires et bailleurs, qui imposent parfois des règles plus
+    strictes, par exemple le Règlement général sur la protection des données (RGPD) de
+    l’Union européenne lorsque des données sont échangées avec un partenaire européen.
+  • Les textes internes : code d’éthique (confidentialité et respect), règlement intérieur
+    révisé, charte de protection des mineurs, politique d’archivage (durées et niveaux de
+    confidentialité).
+                                                                               GCL-PDS-2026-01 · Projet v2.0 · 5
+
+
+
+
+2.2. La règle de conduite
+Lorsque plusieurs règles s’appliquent, l’Incubateur retient la plus protectrice pour les
+personnes. Lorsqu’une loi l’oblige à communiquer une donnée (réquisition judiciaire, contrôle
+fiscal), il le fait dans les limites strictes de cette obligation (chapitre 13).
+
+  POINT OUVERT
+  Les fonctions de l’Autorité de protection des données ont été confiées à titre transitoire à
+  l’autorité de régulation du secteur, en attendant l’installation de l’APD ; cette attribution est
+  discutée par la doctrine. Le pôle juridique vérifie quelle autorité reçoit aujourd’hui les
+  déclarations et les notifications, et lesquels des traitements du chapitre 6 exigent une
+  déclaration ou une autorisation préalable (en particulier T04 propriété réelle, T07 Baromètre,
+  T08 cellule d’écoute, T09 Foi et Prospérité, T10 mineurs).
+  Il vérifie aussi les délais légaux de réponse aux demandes des personnes et de notification des
+  violations ; les délais de la présente politique (un mois ; 72 heures) sont des délais internes,
+  raccourcis si la loi l’exige.
+  Il vérifie enfin le régime des transferts hors de la RDC, les conditions du recueil du casier
+  judiciaire et les règles du Code du travail sur la surveillance et les données du personnel.
+
+
+
+CHAPITRE 3
+
+Les définitions
+ Terme                           Sens dans la présente politique
+
+ Donnée personnelle              Toute information qui permet d’identifier une personne, directement
+                                 (nom, photo, numéro de téléphone) ou indirectement (fonction précise
+                                 dans un petit village, combinaison de détails)
+
+ Donnée sensible                 Donnée qui révèle la santé, la religion, les opinions politiques, l’origine
+                                 ethnique, la vie sexuelle, des infractions, ou donnée biométrique ou
+                                 génétique ; elle bénéficie d’une protection renforcée
+
+ Donnée à haut risque            Catégorie propre au Programme : donnée dont la divulgation
+                                 exposerait une personne à des représailles, à une fraude ou à une
+                                 humiliation (auteur d’un signalement, numéro de paiement, mineur,
+                                 bénéficiaire effectif)
+
+ Traitement                      Toute opération sur des données : collecter, enregistrer, consulter,
+                                 modifier, transmettre, publier, archiver, effacer
+                                                                               GCL-PDS-2026-01 · Projet v2.0 · 6
+
+
+
+
+ Terme                           Sens dans la présente politique
+
+ Responsable du traitement       L’Incubateur, qui décide pourquoi et comment les données sont
+                                 traitées ; il agit par le Coordonnateur Général
+
+ Propriétaire du traitement      Le responsable d’activité qui utilise le traitement au quotidien (colonne
+                                 « Propriétaire » du registre)
+
+ Sous-traitant                   Prestataire qui traite des données pour le compte de l’Incubateur :
+                                 développeur, hébergeur, opérateur de paiement, enquêteurs
+
+ Personne concernée              Personne dont les données sont traitées
+
+ Incident de sécurité            Événement qui menace la disponibilité, l’intégrité ou la confidentialité
+                                 d’un système ou d’une donnée
+
+ Violation de données            Incident qui entraîne la perte, la destruction, la modification, la
+                                 divulgation ou l’accès non autorisé à des données personnelles
+
+ Pseudonymisation                Remplacer le nom par un code ; la personne reste identifiable par qui
+                                 détient la table de correspondance
+
+ Anonymisation                   Rendre l’identification impossible, de façon irréversible ; une donnée
+                                 anonymisée n’est plus une donnée personnelle
+
+ Double authentification         Connexion qui exige, en plus du mot de passe, un code reçu ou généré
+                                 sur un appareil personnel
+
+ Référent protection des         Juriste du pôle juridique désigné pour conseiller, contrôler et traiter les
+ données                         demandes ; il joue le rôle de délégué à la protection des données
+
+
+
+CHAPITRE 4
+
+Les huit principes
+Chaque traitement respecte huit principes. Ils prolongent les valeurs du code d’éthique :
+l’intégrité et la transparence envers les personnes, le respect de leur vie privée, l’excellence
+dans la tenue des données.
+
+ Principe               Ce que cela veut dire au Programme                Exemple
+
+ 1. Licéité et          Chaque traitement repose sur une base             On ne récupère pas les
+ loyauté                légale (chapitre 8) ; on ne collecte jamais à     numéros d’un groupe WhatsApp
+                        l’insu des personnes                              pour envoyer une lettre
+                                                                          d’information
+                                                                          GCL-PDS-2026-01 · Projet v2.0 · 7
+
+
+
+
+ Principe              Ce que cela veut dire au Programme             Exemple
+
+ 2. Finalité           Les données servent à l’usage annoncé, pas     Le numéro de paiement d’un
+                       à un autre                                     boursier ne sert qu’aux
+                                                                      versements
+
+ 3. Minimisation       On ne demande que ce qui est nécessaire        Le formulaire du Baromètre ne
+                                                                      demande ni nom ni téléphone
+                                                                      obligatoires
+
+ 4. Exactitude         Les données sont tenues à jour et corrigées    Le dirigeant d’une MPME met à
+                                                                      jour son profil chaque année
+
+ 5. Durée limitée      Les données sont conservées selon la           Les candidatures non retenues
+                       politique d’archivage, puis effacées ou        sont effacées après 2 ans
+                       anonymisées
+
+ 6. Sécurité           Les données sont protégées contre la perte,    Accès nominatif et journalisé au
+                       le vol et la consultation abusive              registre de la propriété réelle
+
+ 7. Transparence       Les personnes savent qui traite leurs          Mention d’information sous
+                       données, pourquoi, et comment exercer          chaque formulaire
+                       leurs droits
+
+ 8. Responsabilité     L’Incubateur peut prouver qu’il respecte ces   Registre des traitements,
+                       règles                                         analyses d’impact, registre des
+                                                                      incidents
+
+  CE QU’IL FAUT RETENIR
+  En cas de doute, une question suffit : « Ai-je vraiment besoin de cette information, et la
+  personne serait-elle surprise de l’usage que j’en fais ? » Si la réponse est non, puis oui, on
+  s’abstient et on consulte le Référent.
+
+
+
+CHAPITRE 5
+
+Les rôles et les responsabilités
+5.1. Les instances
+  • Le Conseil d’Administration adopte la politique, désigne le Référent protection des
+    données sur proposition du Coordonnateur Général, reçoit le rapport annuel et est
+    informé sans délai de toute violation grave.
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 8
+
+
+
+
+  • Le Coordonnateur Général est le responsable des traitements au nom de l’Incubateur.
+    Il signe les déclarations auprès de l’autorité, valide les nouveaux traitements et les
+    analyses d’impact, décide des notifications et alloue les moyens.
+  • Le comité d’éthique traite les manquements graves et les signalements reçus à
+    ethique@generationcontenulocal.cd ; le Référent l’informe de toute violation qui révèle
+    une faute.
+
+5.2. Le Référent protection des données
+Le Référent est un juriste du pôle juridique, désigné pour trois ans. Il est indépendant dans
+l’exercice de cette mission : il ne reçoit pas d’instruction sur la manière de traiter une demande ou
+d’évaluer un risque, et ne peut être sanctionné pour l’avoir fait de bonne foi. Il ne peut être en
+même temps responsable de la sécurité technique (F4), pour qu’un contrôle reste possible.
+  • Il tient le registre des traitements et le registre des incidents.
+  • Il relit tout nouveau formulaire de collecte avant sa mise en ligne et rédige les
+    mentions d’information.
+  • Il reçoit et instruit les demandes des personnes à
+    protection.donnees@generationcontenulocal.cd.
+  • Il conduit ou supervise les analyses d’impact et donne un avis écrit.
+  • Il prépare les déclarations et notifications à l’autorité.
+  • Il vérifie les clauses de protection des données des contrats (formulaire PDS-06).
+  • Il organise la formation avec F4 et présente un rapport annuel au Conseil
+    d’Administration.
+
+5.3. Le Chef de projet informatique (F4)
+Rattaché au pôle Logistique et systèmes d’information (P5), il est responsable de la sécurité
+technique : configuration des comptes et des accès, sauvegardes, mises à jour, surveillance,
+relations techniques avec le développeur et l’hébergeur, réponse technique aux incidents. Il
+établit chaque année un plan de sécurité chiffré, intégré au PTBA.
+
+5.4. Les propriétaires de traitements et chaque utilisateur
+  • Chaque responsable d’activité propriétaire d’un traitement (registre du chapitre 6)
+    veille à ce que son équipe respecte la politique, demande l’ouverture et la fermeture
+    des accès, et signale tout nouvel usage des données avant de le mettre en place.
+  • Chaque utilisateur protège ses identifiants, ne consulte que ce dont il a besoin,
+    applique les règles d’or et signale immédiatement tout incident (chapitre 30). Il signe le
+    formulaire PDS-01 à son arrivée.
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 9
+
+
+
+
+5.5. Qui fait quoi
+ Activité                    Décide             Réalise           Conseille ou         Est informé
+                                                                  contrôle
+
+ Nouveau traitement ou       Coordonnateur      Propriétaire      Référent, F4         CA (si haut
+ formulaire                  Général                                                   risque)
+
+ Demande d’une               Référent           Référent,         Pôle juridique       Coordonnateu
+ personne                                       propriétaire                           r Général
+
+ Ouverture ou fermeture      Propriétaire       F4                Référent (revue      —
+ d’accès                                                          trimestrielle)
+
+ Contrat avec un sous-       Coordonnateur      Cellule des       Référent, F4         —
+ traitant                    Général            achats
+
+ Incident de sécurité        Coordonnateur      F4                Référent             CA si grave
+                             Général
+
+ Notification à l’autorité   Coordonnateur      Référent          Pôle                 CA
+ ou aux personnes            Général                              communication
+
+ Plan de sécurité annuel     Coordonnateur      F4                Référent, audit      CA
+                             Général                              interne
+
+  POINT OUVERT
+  La désignation du Référent protection des données par le Conseil d’Administration. Jusqu’à sa
+  désignation, le juriste du pôle juridique en exerce les fonctions et l’adresse
+  protection.donnees@generationcontenulocal.cd est relevée chaque jour ouvrable.
+
+
+
+PARTIE II
+
+Les données du Programme
+
+CHAPITRE 6
+
+Le registre des traitements
+Le registre recense tous les traitements de données personnelles du Programme. Il est tenu par
+le Référent sur la plateforme, mis à jour à chaque nouveau traitement et revu chaque année. Le
+                                                                           GCL-PDS-2026-01 · Projet v2.0 · 10
+
+
+
+
+tableau ci-dessous en est la version initiale ; chaque ligne est complétée dans le registre par la
+base légale, les destinataires, les transferts éventuels et les mesures de sécurité.
+
+ N°      Traitement         Personnes        Données                  Propriétaire        Conservation
+                            concernées       principales
+
+ T01     Comptes de la      Tous les         Nom, courriel,           F4                  3 ans après la
+         plateforme         usagers          téléphone,                                   dernière
+                            (MPME,           organisation, profil,                        connexion
+                            entreprises,     mot de passe chiffré
+                            étudiants,
+                            citoyens,
+                            partenaires)
+
+ T02     Dossiers des       Dirigeants et    Identité du dirigeant,   Département         10 ans après
+         MPME               salariés des     données de               A                   la clôture
+         (diagnostic IVP,   MPME             l’entreprise, états
+         Score GCL,                          financiers, notes et
+         accompagneme                        scores
+         nt)
+
+ T03     Instruction de     Dirigeants,      Pièces du dossier,       Jury Spécial,       10 ans après
+         l’Attestation      actionnaires,    rapports d’audit,        secrétariat         la fin de
+         GCL et du Label    auditeurs        décisions, recours       ATL                 validité
+
+ T04     Registre de la     Bénéficiaires    Identité, nationalité,   Gestionnaire        10 ans après
+         propriété réelle   effectifs des    parts détenues,          du registre         la clôture
+                            entreprises      pièces justificatives
+
+ T05     Mémoire-projet     Étudiants,       Identité, cursus,        Département         10 ans après
+         et bourses         encadreurs,      notes, sujet, numéro     C                   la clôture
+                            universités      de paiement,
+                                             tranches versées
+
+ T06     Fonds de mise      Dirigeants des   Dossier de demande,      Comité du           10 ans après
+         à niveau des       MPME             devis, décisions,        fonds               la clôture
+         MPME               bénéficiaires    versements
+
+ T07     Baromètre          Citoyens         Code de suivi, récit,    Cellule D2          5 ans, puis
+         citoyen de         auteurs de       coordonnées                                  anonymisation
+         l’acceptabilité    signalements ;   facultatives, province
+                            personnes
+                            citées
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 11
+
+
+
+
+N°    Traitement         Personnes          Données                  Propriétaire      Conservation
+                         concernées         principales
+
+T08   Cellule d’écoute   Personnes qui      Prénom ou                Cellule           2 ans après le
+      (0999 900 057)     appellent          pseudonyme,              d’écoute          dernier contact
+                                            situation, orientation
+                                            donnée
+
+T09   Foi et             Fidèles            Nom, communauté,         VC5               10 ans après
+      Prospérité         donateurs,         montants versés,                           la clôture du
+                         responsables       procès-verbaux                             compte cogéré
+                         de
+                         communautés
+
+T10   Corps des          Pionniers,         Identité, âge,           Coordination      5 ans après la
+      Pionniers et       jeunes             établissement,           des Pionniers     fin de l’activité
+      activités avec     participants,      autorisations
+      des mineurs        parents            parentales, photos
+
+T11   Gestion du         Salariés,          Dossier individuel,      Secrétariat       10 ans après
+      personnel et       volontaires,       contrat, paie,           Général,          le départ
+      paie               stagiaires         évaluations, santé au    Finances
+                                            travail
+
+T12   Recrutements       Candidats          CV, lettres, résultats   Secrétariat       2 ans après le
+      (carriere@)                           des épreuves             Général           recrutement
+
+T13   Achats et          Fournisseurs et    Offres, coordonnées,     Cellule des       10 ans après
+      appels d’offres    leurs              références bancaires     achats            la clôture
+                         représentants
+
+T14   Partenaires,       Représentants      Coordonnées,             Pôle              10 ans après
+      donateurs et       et donateurs       conventions, dons        partenariats,     la fin de la
+      sponsors           individuels                                 Finances          relation
+
+T15   Communication,     Journalistes,      Coordonnées,             Pôle              3 ans ; photos
+      presse et lettre   abonnés,           inscriptions, photos     communicatio      5 ans sauf
+      d’information      participants aux   et vidéos                n                 sélection
+                         événements                                                    historique
+
+T16   Canal d’alerte     Auteurs de         Faits, pièces,           Comité            5 ans après la
+      éthique            signalements,      enquête, décision        d’éthique         clôture
+                         personnes
+                         mises en
+                         cause, témoins
+                                                                              GCL-PDS-2026-01 · Projet v2.0 · 12
+
+
+
+
+ N°       Traitement         Personnes           Données                 Propriétaire        Conservation
+                             concernées          principales
+
+ T17      Enquêtes d’avis    Habitants           Réponses au             Économiste          Données
+          et Index LSO       interrogés          questionnaire,          en chef             brutes 5 ans ;
+                                                 localité ; pas de nom                       résultats sans
+                                                                                             limite
+
+ T18      Journaux           Tous les            Adresse IP, date,       F4                  1 an
+          techniques et      usagers             action, compte
+          sécurité
+
+Les durées sont celles de la politique d’archivage ; une durée plus longue imposée par la loi ou par un
+partenaire l’emporte.
+
+6.1. Les traitements à haut risque
+Six traitements sont classés à haut risque, parce qu’une fuite pourrait exposer des personnes à
+des représailles, à des pressions ou à une fraude : T04 registre de la propriété réelle, T07
+Baromètre, T08 cellule d’écoute, T09 Foi et Prospérité, T10 mineurs et T16 canal d’alerte
+éthique. Ils font l’objet d’une analyse d’impact (chapitre 33), d’un accès nominatif et journalisé, et
+du chiffrement des champs sensibles. T05 et T06, qui comportent des numéros de paiement,
+suivent en outre les règles du chapitre 28.
+
+6.2. Faire évoluer le registre
+  • Toute nouvelle collecte, tout nouvel usage de données existantes, tout nouveau
+    prestataire ou tout croisement de deux traitements est déclaré au Référent avant sa
+    mise en place, au moyen d’une fiche courte (finalité, données, personnes, durée,
+    accès).
+  • Le Référent répond sous dix jours ouvrables : accord, accord sous conditions, ou
+    analyse d’impact préalable.
+  • Un traitement qui n’est pas inscrit au registre ne peut pas être mis en production sur
+    la plateforme ; F4 vérifie l’inscription avant toute mise en ligne.
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 13
+
+
+
+
+CHAPITRE 7
+
+Les données sensibles et les données à haut
+risque
+Certaines données ne sont pas seulement personnelles : elles touchent à ce que les gens ont de
+plus intime, ou peuvent les mettre en danger. Le Programme les collecte le moins possible et les
+entoure de protections renforcées.
+
+7.1. La santé
+  • La cellule d’écoute recueille des confidences sur la santé et la détresse. Elle note le
+    minimum : un prénom ou un pseudonyme, la nature de la situation, l’orientation
+    donnée. Les notes sont conservées deux ans après le dernier contact, sur un espace
+    réservé de la plateforme auquel seuls les écoutants nommément désignés ont accès.
+  • Les données de santé au travail du personnel (certificats, aptitudes, accidents) sont
+    tenues à part du dossier individuel, sous enveloppe ou dans un espace réservé,
+    accessibles au seul Secrétaire Général et à la personne concernée.
+
+7.2. La religion : le cas de Foi et Prospérité
+Le simple fait qu’une personne contribue à une levée du Dimanche, du Vendredi ou du Sabbat
+du Contenu Local révèle sa religion. Les listes de donateurs sont donc des données sensibles.
+  • Les listes nominatives de fidèles restent auprès de la communauté ; le Programme ne
+    reçoit que les totaux par levée et les procès-verbaux signés, sauf don individuel qui
+    exige un reçu.
+  • Un reçu individuel n’est établi qu’à la demande du donateur ; il est classé « strictement
+    confidentiel ».
+  • Aucune liste de fidèles ne sert jamais à une sollicitation pour une autre activité, ni n’est
+    transmise à un partenaire, à un sponsor ou à GCL Group SAS.
+  • Les rapports aux communautés donnent des totaux ; ils ne citent un donateur qu’avec
+    son accord écrit.
+
+7.3. Les opinions politiques et l’origine ethnique
+Le Programme est neutre. Il ne collecte jamais l’appartenance politique, l’ethnie ou la tribu d’une
+personne, même pour mesurer la diversité : la province, le territoire, le sexe et la tranche d’âge
+suffisent aux indicateurs du manuel de suivi-évaluation. Un formulaire qui demanderait ces
+informations est refusé par le Référent.
+                                                                   GCL-PDS-2026-01 · Projet v2.0 · 14
+
+
+
+
+7.4. Les mineurs
+  • Les données de mineurs sont collectées avec l’autorisation écrite d’un parent ou
+    tuteur, conformément à la charte de protection des mineurs.
+  • On ne publie jamais le nom complet, l’école et la photo d’un mineur ensemble ; on ne
+    publie jamais de photo d’un mineur identifiable sans autorisation parentale spécifique à
+    la publication.
+  • Les coordonnées des mineurs ne sont accessibles qu’au coordonnateur de l’activité et
+    au point focal Protection de l’enfance.
+  • Un adulte du Programme ne communique avec un mineur que par les canaux officiels,
+    jamais par messagerie personnelle en tête-à-tête.
+
+7.5. Les auteurs de signalements
+  • L’identité et les coordonnées d’un auteur de signalement du Baromètre ou du canal
+    d’alerte éthique sont strictement confidentielles. Elles sont séparées du récit dès la
+    réception, stockées chiffrées, et ne sont visibles que de la cellule nommément
+    désignée.
+  • Elles ne sont jamais communiquées à l’entreprise ou à la personne mise en cause,
+    même sur sa demande, même sous la pression, même par un dirigeant du Programme.
+
+7.6. Les données financières et d’identité
+  • Numéros de paiement (compte bancaire, mobile money) : saisis une seule fois,
+    vérifiés par un second agent, masqués à l’affichage (seuls les quatre derniers chiffres
+    apparaissent), modifiables seulement selon la procédure du chapitre 28.
+  • Pièces d’identité : demandées seulement lorsque c’est indispensable (paiement,
+    propriété réelle, contrat). On note qu’elles ont été vérifiées ; on n’en garde une copie
+    que si la loi ou le partenaire l’exige, et cette copie est marquée « Copie réservée au
+    Programme Génération Contenu Local — [usage] — [date] ».
+  • Bénéficiaires effectifs : le registre de la propriété réelle est consulté seulement par
+    son gestionnaire, le juriste et l’animateur A1, chaque consultation étant journalisée.
+                                                                              GCL-PDS-2026-01 · Projet v2.0 · 15
+
+
+
+
+7.7. Ce que le Programme ne collecte pas
+ Donnée                                        Règle
+
+ Empreintes, reconnaissance faciale et         Interdites ; le contrôle de présence se fait par signature ou
+ autres données biométriques                   par code
+
+ Appartenance politique, ethnie, tribu         Interdites
+
+ Casier judiciaire                             Demandé seulement pour les postes au contact de
+                                               mineurs ou des fonds, au stade final du recrutement ;
+                                               consulté puis restitué, sans copie
+
+ Religion                                      Jamais demandée ; déduite seulement de la participation à
+                                               Foi et Prospérité, avec les protections du point 7.2
+
+ Mots de passe d’un tiers                      Jamais demandés, même par un collègue ou un dirigeant
+
+
+
+CHAPITRE 8
+
+Les bases légales et le consentement
+Un traitement n’est licite que s’il repose sur l’une des bases suivantes. La base est inscrite au
+registre pour chaque traitement ; elle détermine aussi les droits des personnes (par exemple, le
+retrait du consentement n’est possible que si le traitement repose sur le consentement).
+
+ Base                       Quand l’utiliser                          Traitements du Programme
+
+ Consentement               La personne choisit librement ; elle      Lettre d’information, photos et
+                            peut refuser sans perdre un service       témoignages publiés, coordonnées
+                            essentiel                                 facultatives du Baromètre, cellule
+                                                                      d’écoute
+
+ Exécution d’un             Les données sont nécessaires à ce         Dossiers MPME, Attestation, Label,
+ contrat ou d’un            que la personne a demandé                 bourses, fonds de mise à niveau,
+ engagement                                                           contrats de travail, achats
+
+ Obligation légale          Une loi impose le traitement              Paie et déclarations sociales,
+                                                                      comptabilité, propriété réelle,
+                                                                      réquisitions
+
+ Mission d’intérêt          Le traitement sert la mission du          Baromètre, enquêtes d’avis, Index
+ général ou intérêt         Programme sans porter une atteinte        LSO, sécurité informatique et
+ légitime                   excessive aux personnes                   journaux
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 16
+
+
+
+
+8.1. Un consentement valable
+  • Il est libre : le refus n’entraîne aucune conséquence sur l’accès aux services gratuits du
+    Programme.
+  • Il est spécifique : une case par usage (exemple : une case pour la lettre d’information,
+    une autre pour la publication d’un témoignage).
+  • Il est éclairé : la mention d’information est lue avant de cocher.
+  • Il est univoque : une case vide par défaut, cochée par la personne ; jamais de case
+    précochée.
+  • Il est prouvé : la plateforme enregistre la date, la version du texte et le canal ; sur
+    papier, le formulaire signé est classé.
+  • Il est révocable à tout moment, aussi simplement qu’il a été donné : lien de
+    désinscription, message à protection.donnees@generationcontenulocal.cd, ou
+    demande orale à une antenne.
+
+8.2. Les mineurs
+Pour un mineur, le consentement est donné par un parent ou tuteur, et l’accord du mineur est
+recherché dans des mots adaptés à son âge. À sa majorité, le jeune peut retirer les
+consentements donnés pour lui.
+
+8.3. Les personnes peu familières de l’écrit
+Dans les antennes et lors de la saisie assistée, le relais lit la mention d’information dans la
+langue de la personne (français, lingala, swahili, kikongo ou tshiluba) et coche la case seulement
+après son accord oral, en le mentionnant sur la fiche.
+
+
+
+CHAPITRE 9
+
+L’information des personnes
+Toute personne dont le Programme collecte les données est informée, au moment de la collecte,
+de ce qui va en être fait. L’information est courte, claire, et disponible dans les langues nationales
+pour les publics des antennes.
+
+9.1. Ce que dit une mention d’information
+  • Qui traite les données : l’Incubateur Génération Contenu Local, pour le Programme.
+  • Pourquoi : la finalité, en une phrase.
+  • Ce qui est obligatoire et ce qui est facultatif, et la conséquence d’un refus.
+  • Qui y aura accès, y compris les prestataires et les partenaires éventuels.
+                                                                          GCL-PDS-2026-01 · Projet v2.0 · 17
+
+
+
+
+  • Combien de temps elles sont gardées.
+  • Les droits de la personne et l’adresse protection.donnees@generationcontenulocal.cd.
+  • Le droit de saisir l’autorité de protection des données.
+
+9.2. Où l’information est donnée
+ Support                             Forme
+
+ Formulaires de la plateforme        Mention courte sous le bouton d’envoi, avec un lien vers la
+                                     politique de confidentialité complète
+
+ Politique de confidentialité du     Page publique, tenue à jour par le Référent, qui reprend le registre
+ site                                en langage simple
+
+ Formulaires papier et fiches de     Mention imprimée au bas de la fiche, lue à voix haute si
+ saisie assistée                     nécessaire
+
+ Événements, Conférences,            Affiche à l’entrée sur les photos et vidéos ; zone sans photo
+ bootcamps                           signalée
+
+ Cellule d’écoute                    Message d’accueil enregistré ou phrase dite par l’écoutant au
+                                     début de l’appel
+
+ Recrutements                        Mention dans chaque appel à candidatures publié à carriere@
+
+ Personnel et volontaires            Livret d’accueil, règlement intérieur, formulaire PDS-01
+
+Le formulaire PDS-07 propose les textes types à reprendre.
+
+
+
+CHAPITRE 10
+
+La collecte et la qualité des données
+10.1. La relecture des formulaires
+Aucun formulaire de collecte, en ligne ou sur papier, n’est diffusé sans avoir été relu par le
+Référent. Il vérifie que chaque champ est nécessaire, distingue l’obligatoire du facultatif, ajoute la
+mention d’information et vérifie la durée de conservation. F4 vérifie que les champs sensibles
+sont chiffrés et que les droits d’accès sont correctement paramétrés.
+
+10.2. Des règles de collecte
+  • Pas de champ « commentaires » libre quand une liste fermée suffit : les champs libres
+    attirent des confidences qu’on n’a pas demandées.
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 18
+
+
+
+
+  • Pas de collecte « au cas où » : une donnée qui n’a pas d’usage défini aujourd’hui n’est
+    pas demandée.
+  • Pas de photo de pièce d’identité par messagerie : les pièces sont déposées sur la
+    plateforme ou présentées physiquement.
+  • Pas de tableur personnel : les données restent sur la plateforme ; une extraction est
+    exceptionnelle, autorisée par le propriétaire, effacée après usage (chapitre 14).
+
+10.3. La qualité
+  • Les usagers corrigent eux-mêmes leur profil ; le Programme les invite chaque année à
+    le vérifier.
+  • Les données qui fondent une décision (Score GCL, IVP, éligibilité à une bourse) sont
+    vérifiées par un second agent avant la décision.
+  • Une erreur découverte est corrigée partout où la donnée a été copiée, et la personne
+    en est informée si elle a pu en subir une conséquence.
+
+
+PARTIE III
+
+Les droits des personnes
+
+CHAPITRE 11
+
+Les droits
+Toute personne dont le Programme traite les données dispose des droits suivants. Elle les
+exerce gratuitement, sans avoir à se justifier, sauf pour le droit d’opposition.
+
+ Droit                 Ce que la personne peut obtenir              Limites
+
+ Accès                 Savoir si le Programme traite ses données,   On ne révèle jamais les
+                       en recevoir une copie et connaître leur      données d’un tiers, en
+                       usage, leurs destinataires et leur durée     particulier l’auteur d’un
+                                                                    signalement
+
+ Rectification         Faire corriger une donnée inexacte ou        Les décisions déjà rendues ne
+                       compléter une donnée incomplète              sont pas réécrites ; la correction
+                                                                    y est annexée
+                                                                         GCL-PDS-2026-01 · Projet v2.0 · 19
+
+
+
+
+ Droit                 Ce que la personne peut obtenir                Limites
+
+ Effacement            Faire effacer ses données lorsqu’elles ne      Les données soumises à une
+                       sont plus nécessaires, que le consentement     obligation de conservation
+                       est retiré ou que le traitement est illicite   (comptabilité, Attestation, paie)
+                                                                      sont gardées jusqu’au terme,
+                                                                      avec un accès restreint
+
+ Opposition            S’opposer à un traitement fondé sur la         Le Programme peut poursuivre
+                       mission ou l’intérêt légitime, pour des        s’il justifie d’un motif impérieux ;
+                       raisons tenant à sa situation                  opposition toujours possible à la
+                                                                      prospection
+
+ Limitation            Faire geler temporairement l’usage de ses      Les données gelées sont
+                       données pendant l’examen d’une                 conservées mais non utilisées
+                       contestation
+
+ Retrait du            Retirer à tout moment un consentement          Sans effet sur ce qui a été fait
+ consentement          donné                                          avant le retrait (une brochure
+                                                                      déjà imprimée)
+
+ Explication d’une     Obtenir une intervention humaine et une        Voir point 11.1
+ décision              explication lorsque un score calculé par la
+ automatisée           plateforme fonde une décision
+
+ Réclamation           Saisir l’autorité de protection des données    Sans préjudice des recours
+                                                                      internes
+
+11.1. Les scores calculés par la plateforme
+La plateforme calcule l’IVP, le Score GCL et la note de la grille IVP-MPME v4. Ces calculs sont
+des aides à la décision. Aucune décision qui affecte une personne ou une MPME — Attestation,
+Label, bourse, accès au fonds de mise à niveau, sélection à un bootcamp — n’est prise
+uniquement sur la base d’un score automatique :
+  • un agent vérifie les données d’entrée et le résultat avant toute décision ;
+  • le dirigeant de la MPME peut voir le détail de son score par pilier dans son tableau de
+    bord ;
+  • il peut demander une explication et contester les données qui ont servi au calcul ; la
+    contestation suit les procédures de recours de l’Attestation et du Label ou du fonds ;
+  • la méthode de calcul est publiée dans les notes méthodologiques de l’Économiste en
+    chef.
+                                                                            GCL-PDS-2026-01 · Projet v2.0 · 20
+
+
+
+
+CHAPITRE 12
+
+Le traitement des demandes
+Les demandes sont adressées à protection.donnees@generationcontenulocal.cd, par courrier au
+siège (Boulevard Sendwe n° 5058, Kalamu, Kinshasa), à une antenne provinciale, ou depuis le
+tableau de bord de la plateforme. Une demande orale reçue par un agent est retranscrite sur le
+formulaire PDS-02 et transmise le jour même au Référent.
+
+ Étap   Acteur                Action                                                 Délai
+ e
+
+ 1      Agent qui reçoit      Enregistre la demande au registre des                  Jour même
+                              demandes ; transmet au Référent
+
+ 2      Référent              Accuse réception ; indique le délai de réponse         3 jours ouvrables
+
+ 3      Référent              Vérifie l’identité du demandeur de façon               5 jours ouvrables
+                              proportionnée (connexion à son compte,
+                              question sur son dossier, pièce présentée à
+                              une antenne sans copie)
+
+ 4      Référent et           Recherche les données dans tous les                    20 jours
+        propriétaire          traitements ; retire les données de tiers ;
+                              prépare la réponse
+
+ 5      Référent              Répond par écrit : données communiquées,               Un mois après
+                              correction faite, effacement réalisé ou refus          réception
+                              motivé avec les voies de recours
+
+ 6      Référent              Clôt la demande au registre ; informe les              À la réponse
+                              destinataires des données corrigées ou
+                              effacées
+  • Le délai d’un mois peut être prolongé de deux mois pour une demande complexe ou
+    nombreuse ; la personne en est informée avant la fin du premier mois, avec les raisons.
+  • Une demande manifestement abusive (répétitive, sans objet) peut être refusée, par
+    décision motivée du Référent.
+  • La copie des données est remise sous une forme lisible : extraction de la plateforme en
+    PDF, ou impression remise en main propre à l’antenne.
+                                                                         GCL-PDS-2026-01 · Projet v2.0 · 21
+
+
+
+
+12.1. Le registre des demandes
+Le Référent tient un registre des demandes : date, type de droit, traitement concerné, réponse,
+délai. Le nombre de demandes et le respect des délais figurent dans le rapport annuel (chapitre
+35).
+
+
+
+CHAPITRE 13
+
+Les cas particuliers
+13.1. L’entreprise qui veut connaître l’auteur d’un signalement
+Une entreprise visée par un signalement du Baromètre peut demander à exercer son droit
+d’accès sur les données qui la concernent. Elle reçoit le contenu anonymisé du signalement, tel
+qu’il lui a été transmis, et la réponse qui a été faite. Elle ne reçoit jamais l’identité, les
+coordonnées, le code de suivi ou tout élément qui permettrait d’identifier l’auteur. La même règle
+s’applique à une personne mise en cause par une alerte éthique.
+
+13.2. La demande d’effacement d’un dossier soumis à conservation
+Un dirigeant de MPME qui retire sa candidature à l’Attestation peut demander l’effacement de
+son dossier. Les pièces que le Programme doit conserver (décision rendue, pièces comptables
+d’un versement) sont gardées jusqu’au terme fixé par la politique d’archivage, dans un espace
+d’archive fermé ; les autres sont effacées. La réponse indique précisément ce qui est effacé et ce
+qui est conservé, et pourquoi.
+
+13.3. Les demandes concernant un mineur
+Elles sont présentées par un parent ou tuteur, qui justifie de sa qualité. Si le mineur a une
+maturité suffisante, son avis est recueilli ; s’il s’agit de données recueillies dans le cadre d’une
+protection de l’enfance (confidence à un animateur), le point focal Protection de l’enfance est
+consulté avant toute communication.
+
+13.4. Les demandes des autorités
+Une demande de la police, de la justice, d’une administration fiscale ou d’un service public n’est
+satisfaite que si elle est écrite, émane d’une autorité compétente et se fonde sur un texte. Elle
+est transmise immédiatement au pôle juridique.
+                                                                          GCL-PDS-2026-01 · Projet v2.0 · 22
+
+
+
+
+ Étap    Acteur                 Action                                             Délai
+ e
+
+ 1       Agent qui reçoit       Ne remet rien sur-le-champ ; demande l’écrit ;     Immédiat
+                                transmet au pôle juridique
+
+ 2       Pôle juridique         Vérifie la compétence de l’autorité, le            2 jours ouvrables
+                                fondement et l’étendue de la demande
+
+ 3       Coordonnateur          Autorise la remise des seules données              Selon le délai fixé
+         Général                demandées et obligatoires                          par l’autorité
+
+ 4       Pôle juridique         Remet contre récépissé ; inscrit au registre des   À la remise
+                                réquisitions
+  • Les données d’un auteur de signalement ne sont remises que sur décision d’un
+    magistrat ; le pôle juridique fait valoir la protection due aux lanceurs d’alerte et en
+    informe le Président du Conseil d’Administration.
+  • Les demandes informelles (appel d’un agent de l’État, visite sans écrit, demande d’un
+    responsable politique) sont refusées poliment et consignées.
+
+13.5. Les personnes décédées
+Les héritiers peuvent obtenir les informations nécessaires au règlement de la succession
+(bourses restant dues, sommes à reverser) et faire clôturer les comptes. Les autres données sont
+traitées avec la même discrétion que du vivant de la personne.
+
+13.6. Le membre du personnel
+Un salarié, un volontaire ou un stagiaire peut consulter son dossier individuel auprès du
+Secrétaire Général. Les notes d’évaluation et les décisions disciplinaires lui sont accessibles ; les
+éléments d’une enquête éthique en cours ne le sont qu’à son issue et sans révéler l’auteur du
+signalement.
+
+
+
+PARTIE IV
+
+Partager et publier
+                                                                          GCL-PDS-2026-01 · Projet v2.0 · 23
+
+
+
+
+CHAPITRE 14
+
+Les accès internes
+Au sein même du Programme, les données ne circulent pas librement. Chacun n’accède qu’à ce
+dont il a besoin pour sa fonction (principe du besoin d’en connaître).
+
+14.1. Les profils d’accès
+ Profil                  Accès                                     Exemples
+
+ Usager externe          Ses propres données et ses dossiers       Dirigeant de MPME, étudiant, citoyen
+                                                                   avec un compte
+
+ Agent                   Les dossiers des activités qui lui sont   Animateur A2 pour les MPME qu’il
+                         confiées                                  accompagne
+
+ Responsable             Tous les dossiers de son activité ;       Animateur D2 pour le Baromètre
+ d’activité              tableaux de bord
+
+ Accès nominatif         Un traitement à haut risque, accès        Écoutants, cellule de traitement du
+ spécial                 journalisé                                Baromètre, gestionnaire du registre
+                                                                   de propriété réelle
+
+ Direction               Tableaux de bord et indicateurs           Coordonnateur Général, Vice-
+                         agrégés ; dossiers individuels            Coordonnateurs
+                         seulement sur besoin motivé
+
+ Administrateur          Paramétrage ; pas de consultation         F4, prestataire de la plateforme
+ technique               des contenus sans motif enregistré
+
+ Contrôle                Accès en lecture, limité à la mission,    Audit interne, Référent, commissaire
+                         journalisé                                aux comptes
+
+14.2. Les règles
+  • Un dirigeant, même membre du Conseil d’Administration, n’obtient pas l’accès à un
+    dossier individuel du seul fait de son rang ; il en fait la demande motivée au propriétaire
+    du traitement.
+  • Aucune intervention d’un dirigeant n’est permise dans les dossiers du Baromètre ou du
+    canal d’alerte, conformément aux procédures correspondantes.
+  • Les extractions (export d’une liste vers un tableur) sont autorisées par le propriétaire,
+    enregistrées, limitées aux champs nécessaires, stockées dans l’espace partagé de
+    l’activité et effacées après usage. Elles ne sont jamais faites pour des données à haut
+    risque sans l’accord du Référent.
+                                                                    GCL-PDS-2026-01 · Projet v2.0 · 24
+
+
+
+
+  • Les impressions de données confidentielles sont récupérées immédiatement et
+    détruites au broyeur après usage.
+  • Les droits sont revus chaque trimestre (chapitre 21).
+
+
+CHAPITRE 15
+
+Les prestataires et sous-traitants
+Le Programme confie des données à des prestataires : le développeur et l’hébergeur de la
+plateforme, l’opérateur de messagerie, les opérateurs de paiement et de mobile money, les
+cabinets d’audit des entreprises, les enquêteurs des enquêtes d’avis, les imprimeurs, les
+traducteurs. L’Incubateur reste responsable de ce qu’ils en font.
+
+15.1. Le choix du prestataire
+  • Les dossiers d’appel d’offres et de consultation qui portent sur un traitement de
+    données comportent un critère de sécurité et de protection des données, évalué
+    avec l’appui de F4 et du Référent, conformément au manuel des achats.
+  • Le prestataire décrit ses mesures : chiffrement, contrôle des accès, sauvegardes,
+    localisation des serveurs, sous-traitants qu’il utilise, gestion des incidents.
+
+15.2. Le contrat
+Tout contrat qui confie des données comporte la clause type du formulaire PDS-06. Elle prévoit
+notamment que le prestataire :
+  • n’agit que sur instruction écrite de l’Incubateur et n’utilise pas les données pour son
+    propre compte ;
+  • impose la confidentialité à ses employés ;
+  • met en œuvre les mesures de sécurité convenues ;
+  • ne recourt à un autre sous-traitant qu’avec l’accord écrit de l’Incubateur ;
+  • aide l’Incubateur à répondre aux demandes des personnes ;
+  • signale toute violation dans les 24 heures de sa découverte ;
+  • restitue ou efface les données à la fin du contrat, avec une attestation, et permet la
+    réversibilité (récupération complète des données dans un format ouvert) ;
+  • accepte les contrôles et les audits de l’Incubateur.
+                                                                       GCL-PDS-2026-01 · Projet v2.0 · 25
+
+
+
+
+15.3. Le suivi
+  • F4 tient la liste des prestataires ayant accès aux données ou aux systèmes, avec les
+    accès accordés.
+  • Les accès des prestataires sont nominatifs, limités dans le temps et fermés à la fin de
+    l’intervention.
+  • Le Référent contrôle chaque année les prestataires des traitements à haut risque
+    (questionnaire, preuves, visite si nécessaire).
+
+
+CHAPITRE 16
+
+Le partage avec les partenaires, les
+entreprises, les autorités et GCL Group SAS
+16.1. La règle générale
+En dehors des sous-traitants, le Programme ne transmet pas de données personnelles à des
+tiers, sauf dans quatre cas : la personne l’a demandé ou accepté ; c’est nécessaire au service
+qu’elle a demandé et elle en a été informée ; une loi l’impose ; ou il s’agit de données agrégées
+et anonymes. Il ne vend, ne loue et n’échange jamais de données.
+
+ Destinataire             Ce qui peut être transmis                  Ce qui ne l’est jamais
+
+ Partenaires et           Indicateurs agrégés ; histoires de         Données du Baromètre, de la
+ bailleurs                bénéficiaires avec leur accord ; listes    cellule d’écoute, du canal
+                          nominatives seulement si la convention     d’alerte, de Foi et Prospérité
+                          l’exige pour un contrôle, et sous
+                          engagement de confidentialité
+
+ Sponsors                 Nombre de participants, indicateurs        Toute liste de participants ou de
+                          d’audience                                 contacts
+
+ Entreprises              Liste des MPME attestées ou labellisées    Scores détaillés, états
+ donneuses d’ordre        publiée ; coordonnées professionnelles     financiers, auteurs de
+                          d’une MPME qui a accepté d’être            signalements
+                          présentée
+
+ Universités              Résultats d’un étudiant dans le Mémoire-   Numéros de paiement
+                          projet, avec son accord à l’inscription
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 26
+
+
+
+
+ Destinataire             Ce qui peut être transmis                 Ce qui ne l’est jamais
+
+ Autorités publiques      Données agrégées pour le suivi du         Données des signalements
+                          contenu local ; données individuelles     sans décision d’un magistrat
+                          seulement sur fondement légal (chapitre
+                          13.4)
+
+ Communautés              Totaux des levées, comptes rendus         Données d’autres communautés
+ religieuses (Foi et      d’usage
+ Prospérité)
+
+16.2. GCL Group SAS et Cash-Flow Direct
+GCL Group SAS est une société distincte de l’Incubateur. Cash-Flow Direct, qui ouvrira le 31
+décembre 2027, pourra proposer aux MPME accompagnées par le Programme des services
+financiers. Pour éviter tout conflit d’intérêts et toute captation de données :
+  • aucune base de données du Programme n’est partagée ou interconnectée avec GCL
+    Group SAS sans une convention de partage approuvée par le Conseil
+    d’Administration, après analyse d’impact ;
+  • les données d’une MPME ne sont transmises à Cash-Flow Direct qu’à la demande
+    expresse et écrite de son dirigeant, pour un service précis, après qu’il a été informé
+    qu’un refus ne change rien à son accompagnement par le Programme ;
+  • les données du Baromètre, de la cellule d’écoute, du canal d’alerte, de Foi et
+    Prospérité, des boursiers et des mineurs ne sont jamais transmises à GCL Group
+    SAS ;
+  • les personnels de GCL Group SAS n’ont aucun accès à la plateforme du Programme
+    en dehors du profil d’usager externe ;
+  • les flux éventuels sont inscrits au registre et contrôlés chaque année par le Référent,
+    qui en rend compte au Conseil d’Administration.
+
+16.3. Les données publiques des entreprises
+Le Programme publie la liste des MPME attestées et labellisées, les résultats agrégés du
+Baromètre et l’Index LSO. Les noms des dirigeants n’y figurent qu’avec leur accord ; les résultats
+par entreprise suivent les règles de publication de la procédure du Baromètre (seuils et droit de
+réponse).
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 27
+
+
+
+
+CHAPITRE 17
+
+Les transferts hors de la RDC
+Une donnée est « transférée » lorsqu’elle est hébergée ou consultée hors du territoire national :
+serveurs d’un hébergeur à l’étranger, messagerie en nuage, partenaire étranger, consultant en
+mission à distance.
+  • Chaque transfert est inscrit au registre : pays, destinataire, garanties.
+  • Il n’a lieu que si le pays assure un niveau de protection suffisant ou si des garanties
+    contractuelles sont prévues (clause PDS-06 complétée), et dans le respect des
+    formalités prévues par le Code du numérique.
+  • Les données à haut risque sont hébergées, de préférence, dans un environnement
+    dont l’Incubateur maîtrise les clés de chiffrement ; leur transfert à un partenaire étranger
+    est exclu, sauf données anonymisées.
+  • Pour la plateforme, le contrat d’hébergement précise la localisation des serveurs, des
+    sauvegardes et des équipes d’assistance.
+  POINT OUVERT
+  Le pôle juridique vérifie le régime des transferts prévu par le Code du numérique (pays reconnus,
+  autorisation éventuelle), et la localisation actuelle des serveurs de la plateforme et de la
+  messagerie, pour inscrire les transferts au registre avant le 31 janvier 2027.
+
+
+
+CHAPITRE 18
+
+La publication et la communication
+Le Programme communique beaucoup : rapports, Conférences, réseaux sociaux, histoires de
+bénéficiaires. Cette communication respecte les personnes qu’elle montre.
+
+18.1. Les rapports et les statistiques
+  • Les rapports publics présentent des totaux, par objectif, par province et par sexe, sans
+    noms ni montants par bénéficiaire, conformément au manuel de suivi-évaluation.
+  • Règle des petits nombres : aucune case d’un tableau publié ne porte sur moins de
+    cinq personnes ; en dessous, les catégories sont regroupées. Exemple : on n’écrit pas
+    « une boursière du territoire de Kabare » si elle est la seule.
+  • Les cartes ne localisent jamais un signalement ou un bénéficiaire individuel à une
+    échelle qui permettrait de le reconnaître.
+                                                                       GCL-PDS-2026-01 · Projet v2.0 · 28
+
+
+
+
+18.2. Les photos, les vidéos et les témoignages
+  • Les participants aux événements sont informés par affichage ; ceux qui ne veulent pas
+    être photographiés reçoivent un signe distinctif (badge de couleur) et une zone sans
+    photo est prévue.
+  • Un gros plan ou un témoignage nominatif n’est publié qu’avec un accord écrit
+    spécifique (formulaire PDS-07).
+  • Les règles de la charte de protection des mineurs s’appliquent à toute image de mineur.
+  • On ne publie jamais une image qui montre une personne dans une situation de
+    détresse, de pauvreté humiliante ou de conflit, même avec son accord, si elle peut lui
+    nuire.
+  • Une personne qui demande le retrait d’une photo publiée l’obtient dans les 48 heures
+    sur les comptes du Programme.
+
+18.3. Les réseaux sociaux et les commentaires
+Les commentaires qui révèlent des données personnelles (numéro de téléphone, adresse,
+accusation nominative) sont masqués, conformément à la règle de modération affichée. Les
+messages privés reçus sur les réseaux sociaux qui contiennent un signalement sont orientés
+vers le formulaire du Baromètre ou vers protection.donnees@generationcontenulocal.cd, puis
+effacés de la messagerie du réseau.
+
+  CE QU’IL FAUT RETENIR
+  Avant de publier, trois questions : la personne a-t-elle accepté ? peut-on la reconnaître ? cela
+  peut-il lui nuire ? Un doute sur l’une d’elles suffit pour ne pas publier.
+
+
+
+PARTIE V
+
+La sécurité informatique
+
+CHAPITRE 19
+
+L’organisation de la sécurité
+La sécurité informatique protège trois choses : la disponibilité (la plateforme fonctionne quand
+les usagers en ont besoin), l’intégrité (les données ne sont pas modifiées à tort, un numéro de
+paiement n’est pas changé par un fraudeur) et la confidentialité (seules les personnes
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 29
+
+
+
+
+autorisées voient les données). Le registre des risques classe la cyberattaque ou la fuite de
+données (R08) parmi les risques majeurs du Programme.
+
+19.1. Les rôles
+  • F4, Chef de projet informatique, conduit la sécurité au quotidien et établit le plan de
+    sécurité annuel.
+  • Le Responsable du pôle P5 veille aux moyens matériels (équipements, onduleurs,
+    locaux techniques) et à l’inventaire.
+  • Le prestataire de la plateforme applique les exigences de sécurité de son contrat et
+    de la liste de contrôle annexée.
+  • Un prestataire de sécurité indépendant, distinct du développeur, réalise les tests
+    d’intrusion et peut être appelé en cas d’incident grave.
+  • Le Référent contrôle, et l’audit interne vérifie chaque année l’application de la partie
+    V.
+
+19.2. Le plan de sécurité annuel
+Le plan fixe, pour l’année, les mesures à mettre en place, leur coût, leur responsable et leur
+échéance. Il reprend les actions du registre des risques (R08) : double authentification pour tous
+les comptes du personnel (février 2027), formation à l’hameçonnage (mars 2027), test d’intrusion
+indépendant (septembre 2027). Il est inscrit au PTBA sur la ligne des systèmes d’information.
+
+19.3. Le principe de défense en profondeur
+Aucune mesure n’est suffisante seule. Le Programme superpose plusieurs protections, pour
+qu’une faille sur l’une ne suffise pas à compromettre les données : un mot de passe solide et une
+double authentification ; un pare-feu et des mises à jour ; un accès limité et un journal ; une
+sauvegarde et une copie hors ligne.
+
+
+
+CHAPITRE 20
+
+L’inventaire et la classification
+On ne protège bien que ce que l’on connaît. F4 tient l’inventaire des actifs informatiques, mis à
+jour à chaque entrée ou sortie et vérifié chaque semestre avec l’inventaire du pôle P5.
+                                                                              GCL-PDS-2026-01 · Projet v2.0 · 30
+
+
+
+
+ Catégorie              Exemples                                         Informations tenues
+
+ Matériel               Postes fixes et portables, téléphones de         Numéro d’inventaire, utilisateur,
+                        service, serveurs locaux, imprimantes,           lieu, chiffrement, date d’achat, état
+                        routeurs, disques de sauvegarde
+
+ Logiciels et           Plateforme, messagerie, solution                 Fournisseur, licence, échéance,
+ services               comptable, suite bureautique, antivirus,         administrateur
+                        gestionnaire de mots de passe
+
+ Comptes et             Comptes du personnel, comptes                    Titulaire, droits, double
+ identités              d’administration, comptes de réseaux             authentification, dernière revue
+                        sociaux, comptes chez les opérateurs de
+                        paiement
+
+ Noms de domaine        generationcontenulocal.cd et ses                 Registraire, échéance de
+ et adresses            adresses fonctionnelles                          renouvellement, contacts
+
+ Données                Les traitements du registre (chapitre 6)         Niveau de confidentialité,
+                                                                         propriétaire, lieu de stockage
+
+20.1. Les niveaux de confidentialité
+Les niveaux sont ceux de la politique d’archivage : public, interne, confidentiel et strictement
+confidentiel. Chaque traitement du registre est classé ; les mesures techniques suivent le
+niveau.
+
+ Mesure                 Interne                 Confidentiel                    Strictement confidentiel
+
+ Accès                  Personnel               Par profil                      Nominatif, journalisé
+
+ Chiffrement au         Disque des postes       Base de données                 Champs chiffrés en plus de
+ repos                                                                          la base
+
+ Transmission           Messagerie officielle   Messagerie officielle,          Lien sécurisé de la
+                                                destinataires limités           plateforme, à durée limitée
+
+ Extraction             Libre pour l’usage      Autorisée par le                Interdite sauf accord du
+                        professionnel           propriétaire                    Référent
+
+ Appareil personnel     Autorisé (chapitre      Consultation seulement          Interdit
+                        23)
+
+20.2. Les noms de domaine
+Le nom de domaine du Programme est un actif vital : s’il expire, le site et toutes les adresses
+officielles tombent, et un tiers pourrait le racheter. Il est enregistré au nom de l’Incubateur,
+                                                                               GCL-PDS-2026-01 · Projet v2.0 · 31
+
+
+
+
+jamais au nom d’une personne ou d’un prestataire, renouvelé pour plusieurs années avec
+renouvellement automatique, et son échéance est suivie par F4 et par le Secrétaire Général.
+
+
+
+CHAPITRE 21
+
+Les identités et les accès
+21.1. Un compte par personne
+  • Chaque utilisateur dispose d’un compte nominatif. Les comptes partagés sont interdits,
+    sauf pour les comptes de réseaux sociaux et les adresses fonctionnelles (presse@,
+    carriere@…), dont les accès sont gérés par le gestionnaire de mots de passe avec une
+    liste nominative des personnes habilitées.
+  • Les droits sont accordés selon le moindre privilège : le minimum nécessaire à la
+    fonction, pour la durée nécessaire.
+  • Les comptes d’administration sont distincts des comptes de travail courants ; on ne lit
+    pas sa messagerie avec un compte administrateur.
+
+21.2. L’arrivée, le changement de poste et le départ
+ Événement               Qui demande                         Délai pour F4           Point de contrôle
+
+ Arrivée                 Secrétariat Général, avec le        Le premier jour         PDS-01 signé avant la
+                         profil validé par le propriétaire                           remise des identifiants
+                         (formulaire PDS-05)
+
+ Changement de           Ancien et nouveau                   2 jours ouvrables       Les anciens droits sont
+ poste                   responsables                                                retirés avant l’ouverture
+                                                                                     des nouveaux
+
+ Départ prévu            Secrétariat Général                 Le dernier jour, à      Restitution du matériel ;
+                                                             l’heure de départ       transfert des dossiers ;
+                                                                                     boîte conservée trois
+                                                                                     mois
+
+ Départ immédiat ou      Coordonnateur Général               Dans l’heure            Changement des mots
+ faute                                                                               de passe partagés
+                                                                                     connus de la personne
+
+ Fin de mission d’un     Responsable de la mission           Le dernier jour         Accès créés avec une
+ volontaire, stagiaire                                                               date de fin automatique
+ ou prestataire
+                                                                       GCL-PDS-2026-01 · Projet v2.0 · 32
+
+
+
+
+21.3. La revue des accès
+Chaque trimestre, F4 extrait la liste des comptes et des droits ; chaque propriétaire de traitement
+confirme ou retire les accès de son activité dans les dix jours ; le Référent contrôle les
+traitements à haut risque. Un compte inactif depuis 90 jours est suspendu. Le résultat de la
+revue est consigné.
+
+
+
+CHAPITRE 22
+
+Les mots de passe et l’authentification
+22.1. Les règles
+  • Une phrase de passe d’au moins douze caractères, facile à retenir et difficile à
+    deviner (exemple de forme : quatre mots sans lien et un chiffre), plutôt qu’un mot court
+    et compliqué.
+  • Un mot de passe différent pour chaque service ; jamais le mot de passe professionnel
+    sur un site personnel.
+  • Les mots de passe sont conservés dans le gestionnaire de mots de passe fourni par
+    le Programme ; ni carnet, ni fichier, ni note dans le téléphone.
+  • On ne communique jamais son mot de passe, ni à un collègue, ni à un dirigeant, ni à
+    F4, ni à un prestataire. F4 n’en a jamais besoin.
+  • On change son mot de passe immédiatement en cas de doute, et on prévient F4.
+  • Les mots de passe par défaut des équipements (routeurs, imprimantes, caméras) sont
+    changés à l’installation.
+
+22.2. La double authentification
+La double authentification est obligatoire pour tous les comptes du personnel sur la plateforme,
+la messagerie, les comptes de réseaux sociaux, la solution comptable et les comptes chez les
+opérateurs de paiement, au plus tard en février 2027. Elle est obligatoire dès l’ouverture pour les
+accès nominatifs spéciaux et les comptes d’administration. On privilégie une application
+d’authentification au code par SMS, plus exposé au détournement de la carte SIM.
+
+22.3. Les usagers de la plateforme
+Pour les usagers externes, la plateforme impose une longueur minimale, bloque temporairement
+le compte après plusieurs échecs, propose la double authentification et l’impose aux comptes
+d’entreprise qui reçoivent des signalements. La réinitialisation du mot de passe se fait par lien à
+usage unique ; un agent du Programme ne réinitialise jamais un mot de passe sur simple appel
+téléphonique.
+                                                                     GCL-PDS-2026-01 · Projet v2.0 · 33
+
+
+
+
+CHAPITRE 23
+
+Les postes de travail et les téléphones
+23.1. Le matériel du Programme
+  • Le disque de chaque poste portable est chiffré ; un portable perdu ne livre pas ses
+    données.
+  • L’écran se verrouille automatiquement après cinq minutes d’inactivité ; on le verrouille
+    soi-même dès qu’on quitte son poste.
+  • Un antivirus à jour est installé ; les mises à jour du système et des logiciels sont
+    appliquées dans la semaine, et dans les 48 heures pour une faille critique.
+  • Les utilisateurs n’ont pas de droits d’administration sur leur poste ; F4 installe les
+    logiciels autorisés.
+  • Les clés USB inconnues ne sont jamais branchées ; les échanges de fichiers passent
+    par l’espace partagé de la plateforme.
+  • Les postes et téléphones de service sont restitués au départ ; ils sont effacés avant
+    réattribution.
+
+23.2. Les appareils personnels
+Beaucoup de collaborateurs, de volontaires et de Pionniers utilisent leur propre téléphone. C’est
+permis, à des conditions :
+  • l’appareil est protégé par un code de verrouillage et son système est à jour ;
+  • la messagerie officielle et la plateforme y sont utilisées par leurs applications ou leur
+    site, avec double authentification ;
+  • aucune donnée strictement confidentielle n’est téléchargée sur l’appareil ;
+  • les pièces reçues (photos de documents, listes) sont effacées de la galerie et des
+    téléchargements après usage ;
+  • en cas de perte ou de vol, l’utilisateur prévient F4 dans les deux heures, qui ferme les
+    sessions à distance.
+
+23.3. Le travail hors du bureau
+  • On ne travaille pas sur des données confidentielles dans un lieu public où l’écran peut
+    être vu.
+  • On évite les réseaux Wi-Fi publics ; à défaut, on utilise le partage de connexion de son
+    téléphone.
+                                                                     GCL-PDS-2026-01 · Projet v2.0 · 34
+
+
+
+
+  • On ne laisse jamais un portable dans un véhicule.
+
+
+CHAPITRE 24
+
+Les messageries et les réseaux sociaux
+24.1. La messagerie officielle
+  • Le travail du Programme se fait avec l’adresse @generationcontenulocal.cd. L’usage
+    d’une adresse personnelle pour le travail est interdit, parce que le Programme ne peut
+    ni la protéger ni la récupérer au départ de la personne.
+  • Les pièces confidentielles sont partagées par lien de la plateforme plutôt qu’en pièce
+    jointe.
+  • Les envois groupés à des personnes extérieures se font en copie cachée, pour ne pas
+    révéler les adresses des uns aux autres.
+
+24.2. WhatsApp et les messageries instantanées
+WhatsApp est l’outil quotidien de beaucoup d’équipes et des communautés. Il est utile, mais il
+n’est pas un lieu de stockage.
+  • On n’y échange aucune donnée strictement confidentielle : identité d’un auteur de
+    signalement, numéro de paiement, pièce d’identité, données d’un mineur, confidence
+    de la cellule d’écoute.
+  • Les décisions prises sur WhatsApp sont confirmées par écrit sur la messagerie
+    officielle ou la plateforme, comme le prévoit le livret d’accueil.
+  • Les groupes de travail sont créés par un agent du Programme, qui en reste
+    administrateur ; les membres qui quittent le Programme ou l’activité sont retirés le jour
+    même.
+  • La sauvegarde automatique des conversations professionnelles vers un compte
+    personnel est désactivée sur les téléphones de service.
+  • On vérifie toujours, par un appel, une demande inhabituelle reçue par message, même
+    d’un numéro connu (voir chapitre 28).
+
+24.3. L’hameçonnage
+La plupart des attaques commencent par un message qui pousse à cliquer, à ouvrir une pièce
+jointe ou à donner un code. Les signes d’alerte :
+  • l’urgence (« votre compte sera fermé dans une heure ») ;
+  • une demande de code, de mot de passe ou de paiement ;
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 35
+
+
+
+
+  • une adresse d’expéditeur ou un lien qui ressemble à celui du Programme sans être
+    identique ;
+  • un message d’un dirigeant qui demande un service inhabituel en dehors des circuits.
+Dans le doute, on ne clique pas, on transfère le message à F4, et on vérifie par un autre canal.
+
+24.4. Les comptes de réseaux sociaux
+  • Les comptes du Programme sont la propriété de l’Incubateur : ils sont créés avec une
+    adresse fonctionnelle, jamais avec le compte personnel d’un agent.
+  • Au moins deux administrateurs nommés, avec double authentification ; les accès sont
+    retirés au départ.
+  • Les faux comptes qui usurpent le Programme sont signalés aux plateformes et
+    dénoncés publiquement (« Tout est gratuit »), conformément au plan de communication
+    de crise.
+
+
+CHAPITRE 25
+
+La plateforme numérique
+La plateforme, ouverte le 20 novembre 2026, porte l’essentiel des données du Programme :
+comptes, dossiers des MPME, Attestation et Label, bourses, Baromètre, comptabilité. Sa sécurité
+est la première priorité de F4.
+
+25.1. La sécurité dès la conception
+  • Toute nouvelle fonction est inscrite au registre des traitements et, si elle touche des
+    données à haut risque, fait l’objet d’une analyse d’impact avant son développement.
+  • Les exigences de sécurité de l’annexe « Liste de contrôle » figurent dans le cahier des
+    charges et dans le contrat du développeur.
+  • Les environnements de développement, de test et de production sont séparés ;
+    aucune donnée réelle n’est utilisée en test sans avoir été anonymisée.
+  • Le code est conservé dans un dépôt dont l’Incubateur est propriétaire et auquel il a
+    accès en permanence.
+
+25.2. Les protections techniques
+  • Connexions chiffrées (HTTPS) sur toutes les pages ; certificats renouvelés
+    automatiquement.
+  • Base de données chiffrée ; champs strictement confidentiels chiffrés séparément
+    (coordonnées des auteurs de signalements, numéros de paiement, propriété réelle).
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 36
+
+
+
+
+  • Mots de passe des usagers enregistrés sous forme non réversible (hachage robuste).
+  • Protection contre les attaques courantes du web : injection, scripts malveillants,
+    tentatives massives de connexion, envois automatisés (formulaire du Baromètre
+    protégé contre les robots).
+  • Fichiers déposés contrôlés (type, taille de 10 Mo au plus, analyse antivirus).
+  • Journal des accès et des actions sensibles (chapitre 29).
+
+25.3. La mise en production
+Aucune nouvelle version n’est mise en ligne sans : tests fonctionnels, vérification de la liste de
+contrôle par F4, sauvegarde préalable et plan de retour en arrière. Les mises en ligne
+importantes sont faites en dehors des périodes de forte affluence (dépôts de candidatures,
+Conférences) et annoncées aux usagers.
+
+25.4. Les failles
+ Gravité             Exemple                                         Délai de correction
+
+ Critique            Accès possible aux données d’autres usagers ;   48 heures ; mise hors ligne de
+                     prise de contrôle                               la fonction si nécessaire
+
+ Élevée              Contournement d’un contrôle d’accès limité      7 jours
+
+ Moyenne             Information technique exposée, configuration    30 jours
+                     perfectible
+
+ Faible              Amélioration recommandée                        Prochaine version
+
+Une personne extérieure qui signale de bonne foi une faille à
+protection.donnees@generationcontenulocal.cd est remerciée et informée de sa correction ; le
+Programme ne la poursuit pas, à condition qu’elle n’ait pas exploité la faille ni consulté plus de
+données que nécessaire pour la démontrer.
+
+25.5. Les tests indépendants
+Un test d’intrusion est réalisé par un prestataire indépendant du développeur en septembre
+2027, puis chaque année et après toute refonte majeure. Le rapport est remis au Coordonnateur
+Général et au Référent ; les corrections suivent les délais ci-dessus et sont vérifiées.
+
+  POINT OUVERT
+  La plateforme a ouvert le 20 novembre 2026 avant l’adoption de la présente politique. F4 et le
+  développeur vérifient, avant le 31 décembre 2026, chaque point de la liste de contrôle annexée,
+  et présentent au Coordonnateur Général la liste des écarts et le calendrier de correction.
+                                                                             GCL-PDS-2026-01 · Projet v2.0 · 37
+
+
+
+
+CHAPITRE 26
+
+Les sauvegardes
+Une panne, une erreur ou un rançongiciel peuvent rendre les données inaccessibles. La
+sauvegarde est la dernière protection : elle doit exister, être complète, être hors d’atteinte de
+l’attaquant, et fonctionner quand on en a besoin.
+
+26.1. La règle 3-2-1
+  • Trois copies des données : l’originale et deux sauvegardes.
+  • Sur deux supports différents (par exemple, le stockage de l’hébergeur et un service de
+    sauvegarde distinct).
+  • Dont une hors ligne ou non modifiable, et hors du siège.
+
+26.2. Les fréquences et les objectifs
+ Système                        Fréquence                        Perte maximale       Remise en service
+                                                                 admise               visée
+
+ Plateforme (dossiers,          Quotidienne complète ;           24 heures            24 heures
+ tableaux de bord)              journaux en continu
+
+ Comptabilité                   Toutes les heures                1 heure              72 heures
+
+ Baromètre citoyen              Quotidienne                      24 heures            72 heures
+
+ Site public                    Hebdomadaire et à chaque         24 heures            24 heures ; page
+                                modification                                          statique de secours
+
+ Messagerie                     Selon le service, avec           24 heures            24 heures
+                                rétention des éléments
+                                supprimés
+
+ Postes de travail              Les documents de travail         24 heures            Remplacement du
+                                sont sur l’espace partagé,                            poste
+                                sauvegardé avec la
+                                plateforme
+
+Ces objectifs sont ceux du plan de continuité du registre des risques.
+
+26.3. Les règles
+  • Les sauvegardes sont chiffrées ; les clés sont conservées séparément, dans le
+    gestionnaire de mots de passe et dans une enveloppe scellée au coffre du siège.
+                                                                    GCL-PDS-2026-01 · Projet v2.0 · 38
+
+
+
+
+  • Les durées de conservation des sauvegardes sont fixées pour que les données
+    effacées selon la politique d’archivage disparaissent aussi des sauvegardes dans un
+    délai raisonnable (90 jours au plus).
+  • Une restauration d’essai est réalisée chaque trimestre, sur un environnement de test,
+    et son résultat est consigné ; une sauvegarde jamais restaurée n’est pas une
+    sauvegarde.
+  • Les documents papier essentiels (registres, procès-verbaux signés) sont numérisés et
+    classés selon la politique d’archivage.
+
+
+CHAPITRE 27
+
+Le réseau, les locaux et les antennes
+27.1. Le réseau
+  • Le réseau du siège est protégé par un pare-feu ; le Wi-Fi du personnel est chiffré et
+    séparé du Wi-Fi des visiteurs, qui n’a accès qu’à Internet.
+  • Le mot de passe du Wi-Fi visiteurs est changé chaque mois et après chaque grand
+    événement.
+  • Les équipements réseau sont mis à jour et leurs accès d’administration fermés depuis
+    l’extérieur.
+
+27.2. Les locaux et le matériel
+  • Les équipements techniques (routeur, éventuel serveur local, disques de sauvegarde)
+    sont dans un local ou une armoire fermés à clé.
+  • Les postes sont protégés par des onduleurs ; les coupures d’électricité ne doivent pas
+    corrompre les données.
+  • Les dossiers papier confidentiels sont rangés dans des armoires fermées ; la règle du
+    bureau rangé s’applique en fin de journée.
+  • Les visiteurs sont accompagnés dans les bureaux ; ils n’accèdent pas aux espaces où
+    des écrans affichent des données confidentielles.
+
+27.3. La fin de vie du matériel
+Un ordinateur, un téléphone ou un disque réformé est effacé de façon sécurisée (effacement
+certifié ou destruction physique du support), avec un procès-verbal signé par F4 et le pôle P5,
+avant sa vente, son don ou sa destruction. Les imprimantes et photocopieurs dotés d’un disque
+sont traités de la même manière.
+                                                                   GCL-PDS-2026-01 · Projet v2.0 · 39
+
+
+
+
+27.4. Les antennes provinciales
+  • Les antennes utilisent la plateforme ; elles ne tiennent pas de fichiers locaux de
+    bénéficiaires.
+  • Les fiches papier de saisie assistée sont saisies sur la plateforme sous 72 heures puis
+    détruites, sauf les autorisations signées, envoyées au siège pour archivage.
+  • Chaque antenne désigne un correspondant informatique, formé par F4, qui relaie les
+    règles et signale les incidents.
+  • Lorsque la connexion est mauvaise, les données ne sont pas stockées « en attendant »
+    sur des clés USB ou des téléphones personnels ; on utilise les fonctions hors
+    connexion prévues par la plateforme, ou le papier.
+
+
+CHAPITRE 28
+
+Les paiements et le mobile money
+Le Programme verse des bourses en cinq tranches de 20 %, des aides du fonds de mise à
+niveau, des salaires et des paiements aux fournisseurs, souvent par mobile money. Ces
+paiements attirent la fraude : changement frauduleux d’un numéro de bénéficiaire, faux message
+d’un dirigeant demandant un virement urgent, compte d’opérateur piraté.
+
+28.1. Les règles
+  • Les comptes du Programme chez les banques et les opérateurs de mobile money sont
+    protégés par la double authentification et par une double validation des ordres de
+    paiement, conformément au manuel de procédures.
+  • Les numéros de paiement des bénéficiaires sont saisis par l’agent de l’activité et
+    vérifiés par un second agent (contre la pièce et par un appel au bénéficiaire) avant le
+    premier versement.
+  • Un changement de numéro n’est accepté que sur demande déposée par le
+    bénéficiaire depuis son compte de la plateforme, confirmée par un appel au numéro
+    précédemment enregistré ou par une présentation en personne ; il est validé par le
+    responsable de l’activité. Aucun changement n’est accepté par message, même d’un
+    numéro connu.
+  • Les listes de paiement sont transmises aux Finances par la plateforme, jamais par
+    WhatsApp ou par courriel ordinaire.
+  • Aucun paiement n’est fait sur la seule base d’un message d’un dirigeant : toute
+    demande inhabituelle est vérifiée par un appel au dirigeant sur son numéro connu.
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 40
+
+
+
+
+  • Les rapprochements entre les versements et les listes validées sont faits à chaque
+    tranche par les Finances.
+  CE QU’IL FAUT RETENIR
+  Le Programme ne demande jamais un code de retrait, un code PIN ou un paiement à un
+  bénéficiaire pour débloquer une bourse ou une aide. Ce message figure dans chaque notification
+  de versement.
+
+
+
+CHAPITRE 29
+
+Les journaux et la surveillance
+29.1. Ce qui est journalisé
+  • Les connexions réussies et échouées aux comptes du personnel et d’administration.
+  • Les consultations, modifications et extractions dans les traitements à haut risque.
+  • Les changements de droits d’accès et de paramètres de sécurité.
+  • Les modifications des numéros de paiement et les validations d’ordres de paiement.
+  • Les mises en production et les restaurations.
+
+29.2. L’usage des journaux
+  • Les journaux sont conservés un an, conformément à la politique d’archivage, protégés
+    contre la modification, et accessibles seulement à F4, au Référent et à l’audit interne.
+  • Des alertes automatiques signalent les situations anormales : connexions nombreuses
+    en échec, connexion depuis un pays inhabituel, extraction massive, consultation d’un
+    dossier à haut risque hors des heures de travail.
+  • F4 examine les alertes chaque jour ouvrable et fait une revue mensuelle des journaux
+    des traitements à haut risque avec le Référent.
+
+29.3. La surveillance du personnel
+Les journaux servent à la sécurité, pas à surveiller l’activité quotidienne du personnel. Ils ne sont
+consultés au sujet d’une personne qu’en cas d’incident ou de soupçon de manquement, sur
+décision du Coordonnateur Général, en présence du Référent, et la personne en est informée
+dès que l’enquête le permet. Le Programme ne lit pas les messages professionnels d’un agent
+sans ces garanties, et jamais ses messages personnels.
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 41
+
+
+
+
+PARTIE VI
+
+Les incidents
+
+CHAPITRE 30
+
+Reconnaître et signaler un incident
+Un incident découvert tôt est presque toujours moins grave. Chaque utilisateur a donc
+l’obligation de signaler sans attendre, même en cas de simple doute, même s’il en est lui-
+même la cause. Une erreur signalée de bonne foi n’est jamais sanctionnée ; c’est l’incident caché
+qui l’est.
+
+30.1. Exemples d’incidents à signaler
+ Situation                     Exemple
+
+ Perte ou vol                  Téléphone de service, portable, clé USB, dossier papier perdu dans un
+                               taxi
+
+ Envoi au mauvais              Liste de boursiers envoyée à un groupe WhatsApp ; courriel avec des
+ destinataire                  destinataires visibles
+
+ Accès suspect                 Message « nouvelle connexion » que l’on n’a pas faite ; mot de passe
+                               qui ne fonctionne plus
+
+ Hameçonnage                   On a cliqué sur un lien douteux ou donné un code
+
+ Logiciel malveillant          Fichiers renommés ou illisibles, message de rançon, poste
+                               anormalement lent
+
+ Erreur de droits              On voit des dossiers qu’on ne devrait pas voir
+
+ Publication par erreur        Photo d’un mineur sans autorisation ; tableau publié avec des noms
+
+ Fraude au paiement            Demande de changement de numéro suspecte ; faux message d’un
+                               dirigeant
+
+ Indisponibilité               Plateforme inaccessible ; données disparues
+
+ Divulgation                   Un agent a révélé l’auteur d’un signalement ; un document confidentiel
+                               circule à l’extérieur
+                                                                     GCL-PDS-2026-01 · Projet v2.0 · 42
+
+
+
+
+30.2. Comment signaler
+  • Immédiatement, et au plus tard dans l’heure : par appel à F4, puis par courriel à F4 et
+    à protection.donnees@generationcontenulocal.cd, ou par le bouton « Signaler un
+    incident » de la plateforme.
+  • Si l’incident révèle une faute (vol de données, corruption, divulgation volontaire) :
+    également à ethique@generationcontenulocal.cd.
+  • En dehors des heures de travail : au numéro d’astreinte de F4 communiqué au
+    personnel ; à défaut, au numéro du Programme, +243 82 999 0005.
+
+30.3. Ce qu’il ne faut pas faire
+  • Ne pas éteindre un poste qui affiche un message de rançon : le débrancher du réseau
+    (câble, Wi-Fi) et le laisser allumé.
+  • Ne pas effacer les traces, les messages ou les fichiers suspects.
+  • Ne pas payer une rançon, ne pas répondre à l’attaquant.
+  • Ne pas communiquer à l’extérieur : seul le pôle communication s’exprime, selon le plan
+    de communication de crise.
+  • Ne pas mener sa propre enquête.
+
+
+CHAPITRE 31
+
+Gérer un incident
+La gestion suit six temps. Elle s’articule avec le scénario S2 « Cyberattaque ou fuite de données
+» du plan de continuité et avec le plan de communication de crise.
+                                                                             GCL-PDS-2026-01 · Projet v2.0 · 43
+
+
+
+
+ Étap    Acteur                Action                                                 Délai
+ e
+
+ 1       Utilisateur           Signale (chapitre 30) ; préserve les traces            Dans l’heure
+
+ 2       F4                    Qualifie l’incident ; ouvre la fiche PDS-04 ;          2 heures
+                               prévient le Référent
+
+ 3       F4 et prestataires    Confine : isole les postes, coupe les accès            4 heures
+                               compromis, change les mots de passe, bloque
+                               les paiements concernés, met hors ligne la
+                               fonction défaillante si nécessaire
+
+ 4       Référent et F4        Évalue : quelles données, combien de                   24 heures
+                               personnes, quel risque pour elles (chapitre
+                               32) ; propose le niveau de gravité
+
+ 5       Coordonnateur         Décide des notifications (autorité, personnes,         24 à 72 heures
+         Général               partenaires), active la cellule de continuité ou
+                               de crise pour les niveaux 3 et 4, informe le
+                               Président du CA
+
+ 6       F4                    Corrige la cause, restaure depuis des                  Selon le plan de
+                               sauvegardes saines, renforce les mesures               correction
+
+ 7       Référent              Clôt la fiche ; inscrit au registre des incidents ;    30 jours après la
+                               organise le retour d’expérience                        clôture technique
+
+31.1. Le retour d’expérience
+Pour tout incident de niveau 2 ou plus, une réunion d’une heure réunit F4, le Référent et les
+personnes concernées. Elle ne cherche pas un coupable : elle répond à trois questions — que
+s’est-il passé, pourquoi nos protections n’ont-elles pas suffi, que changeons-nous ? Les
+décisions sont inscrites au plan de sécurité et au registre des risques.
+
+31.2. Le registre des incidents
+Tous les incidents, même mineurs et même sans violation de données, sont inscrits au registre
+tenu par le Référent : date, nature, données et personnes touchées, gravité, mesures,
+notifications, leçons. Le registre est présenté chaque année au Conseil d’Administration et tenu à
+la disposition de l’autorité de protection des données.
+                                                                           GCL-PDS-2026-01 · Projet v2.0 · 44
+
+
+
+
+CHAPITRE 32
+
+Évaluer la gravité et notifier
+ Niveau            Description                    Exemples                          Notification
+
+ 1 — Mineur        Pas de donnée personnelle      Courriel interne envoyé à un      Registre seulement
+                   exposée, ou exposition sans    mauvais collègue puis
+                   risque réel, corrigée          effacé ; portable chiffré perdu
+                   immédiatement
+
+ 2 — Modéré        Données courantes              Liste de participants à un        Personnes
+                   exposées à un nombre           atelier envoyée à un groupe       concernées si utile ;
+                   limité de personnes ; risque   externe                           registre
+                   faible
+
+ 3 — Grave         Données confidentielles ou     Numéros de paiement de            Autorité ; personnes
+                   nombreuses ; risque réel       boursiers exposés ; compte        concernées ;
+                   pour les personnes (fraude,    d’agent piraté                    partenaires si la
+                   pressions)                                                       convention le
+                                                                                    prévoit ; Président
+                                                                                    du CA
+
+ 4 — Critique      Données à haut risque          Identité d’auteurs de             Autorité ; personnes
+                   exposées, ou fuite massive,    signalements révélée ; base       concernées ; CA ;
+                   ou paralysie de la             de données publiée ;              partenaires ;
+                   plateforme                     rançongiciel                      communication
+                                                                                    publique selon le
+                                                                                    plan de crise
+
+32.1. La notification à l’autorité
+Une violation qui présente un risque pour les personnes (niveaux 3 et 4, et niveau 2 si le Référent
+l’estime) est notifiée à l’autorité de protection des données sans retard injustifié, et si possible
+dans les 72 heures après sa découverte, ou dans le délai légal s’il est plus court. Si toutes les
+informations ne sont pas connues, une première notification est faite et complétée ensuite. Elle
+décrit la nature de la violation, les catégories et le nombre approximatif de personnes et de
+données touchées, les conséquences probables et les mesures prises ou envisagées.
+
+32.2. L’information des personnes
+Les personnes sont informées directement lorsque la violation présente un risque élevé pour
+elles. Le message, en termes simples, dit ce qui s’est passé, quelles données sont touchées, ce
+que le Programme a fait, ce que la personne peut faire (se méfier des appels qui citent son
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 45
+
+
+
+
+dossier, changer son mot de passe, signaler toute demande d’argent) et qui contacter
+(protection.donnees@generationcontenulocal.cd). Il est préparé avec le pôle communication, sur
+le modèle du plan de communication de crise.
+  • Pour un auteur de signalement dont l’identité a pu être révélée, le Référent et la
+    cellule D2 prennent contact personnellement, évaluent le risque de représailles et
+    proposent des mesures de protection, conformément à la procédure du Baromètre.
+  • Pour un mineur, les parents sont informés, avec le point focal Protection de l’enfance.
+  CE QU’IL FAUT RETENIR
+  Le Programme ne cache jamais une violation aux personnes qu’elle met en danger. Dire vite et
+  vrai protège les personnes et la confiance ; le silence découvert plus tard détruit les deux.
+
+
+
+PARTIE VII
+
+Faire vivre la politique
+
+CHAPITRE 33
+
+L’analyse d’impact
+Avant de lancer un traitement susceptible de créer un risque élevé pour les personnes, le
+Programme en mesure les risques et décide des protections. L’analyse est courte, mais écrite
+(formulaire PDS-03).
+
+33.1. Quand elle est obligatoire
+  • Pour les six traitements à haut risque du chapitre 6, avant le 31 mars 2027 pour ceux
+    qui fonctionnent déjà.
+  • Pour tout nouveau traitement de données sensibles, de données de mineurs ou de
+    signalements.
+  • Pour tout croisement de bases (exemple : rapprocher le Baromètre et la liste des
+    entreprises labellisées pour l’Index LSO).
+  • Pour tout score nouveau ou modifié qui fonde une décision.
+  • Pour tout partage avec GCL Group SAS ou un transfert durable hors de la RDC.
+
+33.2. Ce qu’elle contient
+  • La description du traitement : finalité, données, personnes, flux, prestataires.
+                                                                          GCL-PDS-2026-01 · Projet v2.0 · 46
+
+
+
+
+ • La vérification des principes : nécessité, minimisation, durée, information, droits.
+ • Les risques pour les personnes : accès illégitime, modification non désirée, disparition ;
+   leur gravité et leur vraisemblance, avec la même échelle de 1 à 5 que le registre des
+   risques.
+ • Les mesures prévues et le risque résiduel.
+ • L’avis écrit du Référent et la décision du Coordonnateur Général ; si le risque résiduel
+   reste élevé, le Conseil d’Administration est saisi et l’autorité consultée si la loi l’exige.
+
+
+CHAPITRE 34
+
+La formation et la sensibilisation
+Public                       Contenu                                             Quand
+
+Tout nouvel arrivant         Règles d’or ; signature de PDS-01 ; mots de         Première semaine
+                             passe et double authentification ; signaler un      (livret d’accueil)
+                             incident
+
+Tout le personnel et les     Rappel annuel ; hameçonnage ; cas réels             Une fois par an ;
+volontaires                  anonymisés du registre des incidents                première session en
+                                                                                 mars 2027
+
+Accès nominatifs             Confidentialité renforcée ; protection des          Avant l’ouverture de
+spéciaux (écoute,            auteurs ; réquisitions                              l’accès, puis chaque
+Baromètre, propriété                                                             année
+réelle, alerte)
+
+Pionniers et relais des      Saisie assistée ; lecture de la mention             À l’intégration (30
+antennes                     d’information ; photos et mineurs ; téléphone       janvier 2027) et à
+                             personnel                                           chaque nouvelle
+                                                                                 promotion
+
+Équipes Finances et          Fraude au changement de numéro ; faux ordre         Une fois par an
+paiements                    d’un dirigeant
+
+Développeurs et              Exigences de la liste de contrôle ; clause PDS-     Au démarrage du
+prestataires                 06                                                  contrat
+
+Dirigeants et                Responsabilités ; ce qu’ils ne doivent pas          Une séance par an au
+administrateurs              demander ; notification                             CA
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 47
+
+
+
+
+  • F4 organise, à partir de 2027, deux exercices d’hameçonnage par an (faux message
+    sans conséquence) ; les résultats sont présentés par équipe, jamais par nom, et suivis
+    d’un rappel.
+
+
+CHAPITRE 35
+
+Le contrôle et les indicateurs
+ Indicateur                                        Cible                            Source
+
+ Personnel ayant signé PDS-01                      100 %                            Secrétariat
+                                                                                    Général
+
+ Comptes du personnel avec double                  100 % en février 2027            F4
+ authentification
+
+ Demandes des personnes traitées dans le délai     100 %                            Registre des
+ d’un mois                                                                          demandes
+
+ Revues trimestrielles des accès réalisées         4 par an                         F4, Référent
+
+ Restaurations d’essai réussies                    4 par an                         F4
+
+ Failles critiques corrigées en 48 heures          100 %                            F4
+
+ Taux de clic aux exercices d’hameçonnage          En baisse à chaque               F4
+                                                   exercice ; moins de 10 %
+                                                   fin 2028
+
+ Violations de niveau 3 ou 4                       0 ; toute violation notifiée     Registre des
+                                                   dans le délai                    incidents
+
+ Formulaires relus par le Référent avant mise en   100 %                            Registre des
+ ligne                                                                              traitements
+
+35.1. Le rapport annuel
+Le Référent présente chaque année au Conseil d’Administration un rapport sur l’application de la
+politique : registre des traitements, demandes, incidents, analyses d’impact, formation,
+indicateurs, prestataires, recommandations. F4 y joint l’état du plan de sécurité. Le rapport est
+intégré au rapport de gestion des risques.
+                                                                              GCL-PDS-2026-01 · Projet v2.0 · 48
+
+
+
+
+35.2. L’audit
+L’audit interne contrôle chaque année un échantillon de traitements (information, durée, accès,
+extractions) et la partie V. Un audit externe de sécurité accompagne le test d’intrusion annuel.
+
+
+
+CHAPITRE 36
+
+Les manquements
+  • Un manquement à la présente politique est une faute, traitée selon le manuel des
+    ressources humaines (personnel), la charte d’engagement (Pionniers), le contrat
+    (prestataires) ou les statuts (administrateurs).
+  • Sont des fautes graves : révéler l’identité d’un auteur de signalement ; consulter,
+    extraire ou transmettre des données sans droit ; vendre ou utiliser des données à des
+    fins personnelles ou politiques ; cacher un incident ; communiquer son mot de passe
+    pour contourner les règles ; modifier un numéro de paiement en dehors de la
+    procédure.
+  • Les faits susceptibles de constituer une infraction au Code du numérique ou au Code
+    pénal sont portés à la connaissance des autorités par le pôle juridique, sur décision du
+    Coordonnateur Général.
+  • Une erreur involontaire, signalée sans délai, donne lieu à un rappel et à une formation,
+    pas à une sanction.
+
+
+CHAPITRE 37
+
+La mise en place
+ Échéance            Étape                                                             Responsable
+
+ Décembre 2026       Adoption par le Conseil d’Administration ; désignation du         CA, Coordonnateur
+                     Référent ; vérification de la plateforme selon la liste de        Général, F4
+                     contrôle ; signature de PDS-01 par le personnel en poste
+
+ Décembre 2026       Publication de la politique de confidentialité du site ;          Référent, F4
+                     mentions d’information sur tous les formulaires en ligne
+
+ Janvier 2027        Registre des traitements complété ; vérification des              Référent, pôle
+                     formalités auprès de l’autorité ; inscription des transferts      juridique
+
+ 30 janvier 2027     Formation des Pionniers à l’intégration                           Référent, F4
+                                                                            GCL-PDS-2026-01 · Projet v2.0 · 49
+
+
+
+
+ Échéance             Étape                                                          Responsable
+
+ Février 2027         Double authentification pour tous les comptes du personnel     F4
+                      ; gestionnaire de mots de passe déployé
+
+ Mars 2027            Formation de tout le personnel à l’hameçonnage ; premier       F4
+                      exercice
+
+ 31 mars 2027         Analyses d’impact des six traitements à haut risque            Référent,
+                                                                                     propriétaires
+
+ Juin 2027            Clause PDS-06 intégrée à tous les contrats en cours ;          Cellule des achats,
+                      contrôle des prestataires à haut risque                        Référent
+
+ Septembre 2027       Test d’intrusion indépendant                                   F4
+
+ Décembre 2027        Premier rapport annuel au CA ; analyse d’impact préalable      Référent
+                      à tout partage avec Cash-Flow Direct
+
+
+
+CHAPITRE 38
+
+Les points à valider
+  POINTS À VALIDER PAR LE CONSEIL D’ADMINISTRATION
+  La désignation du Référent protection des données, indépendant, pour trois ans.
+  Les six traitements à haut risque et leur analyse d’impact avant le 31 mars 2027.
+  Aucune interconnexion avec GCL Group SAS sans convention approuvée par le CA.
+  La règle des petits nombres : aucune case publiée de moins de cinq personnes.
+  Les listes de fidèles gardées par les communautés ; le Programme reçoit les totaux.
+  La double authentification et le budget du plan de sécurité et du test d’intrusion.
+  L’accueil des signalements de failles par des personnes extérieures.
+
+
+Adoptée par le Conseil d’Administration en sa séance du ……/……/2026.
+
+Fait à Kinshasa, le ……/……/2026
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+                                                                     GCL-PDS-2026-01 · Projet v2.0 · 50
+
+
+
+
+FORMULAIRE PDS-01
+
+Engagement de confidentialité et d’usage des
+outils numériques
+À signer par toute personne qui reçoit un accès aux données ou aux outils du Programme :
+administrateurs, salariés, volontaires, Pionniers, stagiaires, relais, prestataires.
+
+ Rubrique                             À compléter
+
+ Nom et prénom                        ………………………………………………………………………
+                                      …………………………………
+
+ Statut et fonction                   ………………………………………………………………………
+                                      …………………………………
+
+ Activité ou antenne                  ………………………………………………………………………
+                                      …………………………………
+
+Je soussigné(e) déclare avoir reçu et compris la politique de protection des données
+personnelles et de sécurité informatique du Programme Génération Contenu Local, et m’engage
+à:
+  • ne consulter que les données nécessaires à ma mission, et ne jamais les utiliser à des
+    fins personnelles, commerciales, religieuses ou politiques ;
+  • ne jamais révéler l’identité d’un auteur de signalement, ni les données de la cellule
+    d’écoute, des mineurs, des fidèles ou des bénéficiaires ;
+  • ne pas communiquer mes mots de passe, utiliser la double authentification et le
+    gestionnaire de mots de passe ;
+  • n’échanger aucune donnée strictement confidentielle par WhatsApp ou par une
+    messagerie personnelle ;
+  • ne jamais modifier un numéro de paiement ou exécuter un paiement en dehors de la
+    procédure ;
+  • signaler immédiatement tout incident, toute perte de matériel et toute demande
+    suspecte ;
+  • restituer le matériel et les documents, et cesser tout accès, à la fin de ma mission.
+Cet engagement demeure après la fin de ma mission. Je sais que tout manquement grave
+constitue une faute et peut engager ma responsabilité.
+
+Fait à ……………, le ……/……/……            Signature      Visa du Secrétariat Général
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 51
+
+
+
+
+FORMULAIRE PDS-02
+
+Demande d’exercice des droits
+Remise à toute personne qui en fait la demande ; peut être remplie par un agent sous la dictée.
+
+ Rubrique                                 À compléter
+
+ Nom, prénom et coordonnées pour          ………………………………………………………………………
+ la réponse                               ………
+
+ Qualité (usager, MPME, étudiant,         ………………………………………………………………………
+ citoyen, fidèle, membre du               ………
+ personnel, parent d’un mineur…)
+
+ Droit exercé : accès / rectification /   ………………………………………………………………………
+ effacement / opposition / limitation /   ………
+ retrait du consentement / explication
+ d’un score
+
+ Activité ou dossier concerné             ………………………………………………………………………
+                                          ………
+
+ Précisions de la demande                 ………………………………………………………………………
+                                          ………
+
+ Vérification de l’identité (moyen        ………………………………………………………………………
+ utilisé, sans copie de pièce)            ………
+
+ Date de réception et numéro au           ………………………………………………………………………
+ registre                                 ………
+
+ Réponse donnée et date                   ………………………………………………………………………
+                                          ………
+
+
+Demandeur       Agent qui reçoit      Référent protection des données
+                                                       GCL-PDS-2026-01 · Projet v2.0 · 52
+
+
+
+
+FORMULAIRE PDS-03
+
+Analyse d’impact sur la protection des
+données
+Rubrique                                 À compléter
+
+Traitement, numéro au registre,          ……………………………………………………………………
+propriétaire
+
+Finalité et base légale                  ……………………………………………………………………
+
+Données collectées ; données             ……………………………………………………………………
+sensibles ou à haut risque
+
+Personnes concernées et nombre           ……………………………………………………………………
+estimé
+
+Flux : qui saisit, qui consulte, à qui   ……………………………………………………………………
+on transmet, prestataires, transferts
+
+Durée de conservation                    ……………………………………………………………………
+
+Information et droits des personnes      ……………………………………………………………………
+
+Risque 1 — accès illégitime : gravité    ……………………………………………………………………
+× vraisemblance
+
+Risque 2 — modification non désirée      ……………………………………………………………………
+: gravité × vraisemblance
+
+Risque 3 — disparition : gravité ×       ……………………………………………………………………
+vraisemblance
+
+Mesures prévues et échéances             ……………………………………………………………………
+
+Risque résiduel                          ……………………………………………………………………
+
+Avis du Référent                         ……………………………………………………………………
+
+Décision du Coordonnateur Général        ……………………………………………………………………
+(saisine du CA si le risque résiduel
+reste élevé)
+                                                                     GCL-PDS-2026-01 · Projet v2.0 · 53
+
+
+
+
+FORMULAIRE PDS-04
+
+Fiche d’incident et de violation de données
+Ouverte par F4 dans les deux heures ; complétée par le Référent.
+
+ Rubrique                                 À compléter
+
+ Numéro d’incident ; date et heure de     ……………………………………………………………………
+ découverte ; personne qui signale
+
+ Description des faits                    ……………………………………………………………………
+
+ Systèmes et traitements touchés          ……………………………………………………………………
+
+ Données touchées (catégories,            ……………………………………………………………………
+ sensibilité) et nombre de personnes
+
+ Mesures de confinement et heure          ……………………………………………………………………
+
+ Niveau de gravité proposé (1 à 4) et     ……………………………………………………………………
+ justification
+
+ Décision de notification à l’autorité    ……………………………………………………………………
+ (date et heure)
+
+ Information des personnes (date,         ……………………………………………………………………
+ moyen, message)
+
+ Information du CA, des partenaires       ……………………………………………………………………
+
+ Cause identifiée et corrections          ……………………………………………………………………
+
+ Retour d’expérience : leçons et          ……………………………………………………………………
+ décisions
+
+ Date de clôture                          ……………………………………………………………………
+
+
+F4      Référent protection des données      Coordonnateur Général
+                                                               GCL-PDS-2026-01 · Projet v2.0 · 54
+
+
+
+
+FORMULAIRE PDS-05
+
+Demande d’ouverture, de modification ou de
+fermeture d’accès
+ Rubrique                                   À compléter
+
+ Nom de l’utilisateur ; statut ; activité   ………………………………………………………………………
+                                            ………
+
+ Type : ouverture / modification /          ………………………………………………………………………
+ fermeture                                  ………
+
+ Outils : plateforme (profil),              ………………………………………………………………………
+ messagerie, comptabilité, réseaux          ………
+ sociaux, paiement, autres
+
+ Traitements à haut risque (accès           ………………………………………………………………………
+ nominatif spécial)                         ………
+
+ Date de début et date de fin prévue        ………………………………………………………………………
+                                            ………
+
+ PDS-01 signé (oui / non) ; formation       ………………………………………………………………………
+ suivie                                     ………
+
+ Exécution par F4 (date et heure)           ………………………………………………………………………
+                                            ………
+
+
+Propriétaire du traitement      Secrétariat Général       F4
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 55
+
+
+
+
+FORMULAIRE PDS-06
+
+Clause type de protection des données pour
+les contrats
+À insérer dans tout contrat ou convention qui confie au cocontractant des données personnelles
+ou un accès aux systèmes du Programme.
+
+Article … — Protection des données personnelles et sécurité
+1. Le Prestataire traite les données personnelles qui lui sont confiées uniquement pour
+l’exécution du présent contrat et sur instruction écrite de l’Incubateur Génération Contenu
+Local (IGCL-ASBL), responsable du traitement. Il ne les utilise pour aucune autre fin. Il garantit la
+confidentialité des données et la fait respecter par les personnes placées sous son autorité, qui
+s’y engagent par écrit.
+
+2. Il met en œuvre les mesures de sécurité décrites en annexe, au minimum : contrôle et
+journalisation des accès, double authentification des comptes d’administration, chiffrement des
+données au repos et en transit, sauvegardes, mises à jour, séparation des environnements.
+
+3. Il ne recourt à un autre sous-traitant qu’avec l’accord écrit préalable de l’Incubateur, et lui
+impose les mêmes obligations. Il indique la localisation des serveurs, des sauvegardes et des
+équipes ; tout transfert hors de la République Démocratique du Congo est soumis à l’accord écrit
+de l’Incubateur.
+
+4. Il aide l’Incubateur à répondre aux demandes des personnes et à réaliser les analyses
+d’impact.
+
+5. Il notifie à l’Incubateur, à protection.donnees@generationcontenulocal.cd, toute violation de
+données dans un délai de 24 heures après sa découverte, avec les informations disponibles, et
+coopère à sa gestion.
+
+6. Au terme du contrat, il restitue l’intégralité des données dans un format ouvert, puis les efface
+de ses systèmes et de ses sauvegardes, et en remet une attestation écrite, sauf obligation légale
+de conservation.
+
+7. Il permet à l’Incubateur ou à un auditeur mandaté de contrôler le respect de la présente
+clause. Tout manquement à la présente clause constitue un manquement grave autorisant la
+résiliation du contrat, sans préjudice de dommages et intérêts.
+
+8. Le Prestataire respecte l’ordonnance-loi n° 23/010 du 13 mars 2023 portant Code du
+numérique et la politique de protection des données du Programme, dont il reconnaît avoir reçu
+copie.
+                                                                        GCL-PDS-2026-01 · Projet v2.0 · 56
+
+
+
+
+FORMULAIRE PDS-07
+
+Mentions d’information et accords types
+A. Mention courte sous un formulaire de la plateforme
+  TEXTE TYPE
+  Les informations recueillies par l’Incubateur Génération Contenu Local servent à [finalité]. Les
+  champs marqués d’un astérisque sont obligatoires ; sans eux, nous ne pouvons pas
+  [conséquence]. Elles sont accessibles à [destinataires] et conservées [durée]. Vous pouvez y
+  accéder, les corriger, demander leur effacement ou vous opposer à leur usage en écrivant à
+  protection.donnees@generationcontenulocal.cd. Vous pouvez aussi saisir l’autorité de protection
+  des données. En savoir plus : politique de confidentialité.
+
+
+B. Formulaire du Baromètre citoyen
+  TEXTE TYPE
+  Vous pouvez faire votre signalement sans donner votre nom. Si vous laissez vos coordonnées,
+  elles ne seront vues que par l’équipe du Baromètre et ne seront jamais communiquées à
+  l’entreprise. Votre récit, sans votre nom, lui sera transmis pour qu’elle réponde. Gardez votre
+  code de suivi. Le Baromètre est entièrement gratuit. Questions sur vos données :
+  protection.donnees@generationcontenulocal.cd.
+
+
+C. Affiche à l’entrée d’un événement
+  TEXTE TYPE
+  Cet événement est photographié et filmé par le Programme Génération Contenu Local pour sa
+  communication. Si vous ne souhaitez pas apparaître, demandez un badge rouge à l’accueil et
+  utilisez la zone sans photo. Aucun gros plan ni témoignage ne sera publié sans votre accord
+  écrit. Pour faire retirer une image : protection.donnees@generationcontenulocal.cd.
+                                                                      GCL-PDS-2026-01 · Projet v2.0 · 57
+
+
+
+
+D. Accord pour une photo en gros plan ou un témoignage
+ Rubrique                               À compléter
+
+ Nom et prénom                          ………………………………………………………………………
+                                        …………………………………
+
+ Ce qui sera publié (photo, vidéo,      ………………………………………………………………………
+ citation, prénom seul ou nom           …………………………………
+ complet)
+
+ Où (site, réseaux, rapport annuel,     ………………………………………………………………………
+ presse, Conférence)                    …………………………………
+
+ Durée (par défaut : 5 ans)             ………………………………………………………………………
+                                        …………………………………
+
+ Pour un mineur : nom du parent ou      ………………………………………………………………………
+ tuteur et accord du jeune              …………………………………
+
+J’accepte librement cette publication, sans contrepartie. Je peux retirer mon accord à tout
+moment à protection.donnees@generationcontenulocal.cd ; l’image sera retirée des comptes du
+Programme sous 48 heures.
+
+Fait à ……………, le ……/……/……             Signature
+
+E. Message d’accueil de la cellule d’écoute
+  TEXTE TYPE
+  Bienvenue à la cellule d’écoute du Programme Génération Contenu Local. Ce que vous nous
+  confiez reste confidentiel. Vous n’êtes pas obligé de donner votre nom. Nous notons seulement
+  ce qui est utile pour vous aider, et nous l’effaçons après deux ans.
+                                                                            GCL-PDS-2026-01 · Projet v2.0 · 58
+
+
+
+
+ANNEXE
+
+Liste de contrôle de sécurité de la plateforme
+Vérifiée par F4 avant chaque mise en production importante et, pour la première fois, avant le 31
+décembre 2026. Chaque ligne est cochée « conforme », « écart » ou « sans objet », avec un
+commentaire.
+
+ Domaine                 Point de contrôle
+
+ Propriété               Nom de domaine, hébergement, dépôt de code et comptes d’administration au
+                         nom de l’Incubateur
+
+ Chiffrement             HTTPS sur toutes les pages ; base de données chiffrée ; champs strictement
+                         confidentiels chiffrés à part
+
+ Authentification        Mots de passe hachés ; blocage après échecs répétés ; double
+                         authentification pour le personnel et les comptes d’entreprise
+
+ Accès                   Profils conformes au chapitre 14 ; accès nominatifs spéciaux journalisés ;
+                         aucun compte partagé
+
+ Formulaires             Mentions d’information ; cases de consentement non cochées ; protection
+                         contre les robots ; contrôle des fichiers (type, 10 Mo, antivirus)
+
+ Code                    Protection contre l’injection et les scripts malveillants ; dépendances à jour ;
+                         aucune clé secrète dans le code
+
+ Environnements          Développement, test et production séparés ; pas de données réelles en test
+
+ Journaux                Journalisation du chapitre 29 ; alertes ; conservation un an ; protection contre
+                         la modification
+
+ Sauvegardes             Règle 3-2-1 ; chiffrement ; restauration d’essai réussie
+
+ Paiements               Numéros masqués ; changement selon le chapitre 28 ; double validation
+
+ Durées                  Effacement ou anonymisation automatique selon la politique d’archivage
+
+ Droits                  Export des données d’un usager ; suppression de compte ; détail des scores
+                         visible
+
+ Continuité              Page statique de secours ; mode dégradé ; contacts du prestataire 24 h/24
+                                                                            GCL-PDS-2026-01 · Projet v2.0 · 59
+
+
+
+
+ANNEXE
+
+Les dix règles d’or pour chaque utilisateur
+ N°        Règle
+
+ 1         Je ne consulte que les données dont j’ai besoin pour ma mission.
+
+ 2         Je ne révèle jamais l’identité d’un auteur de signalement, d’un appelant de la cellule d’écoute
+           ou d’un mineur.
+
+ 3         J’utilise une phrase de passe différente pour chaque service, le gestionnaire de mots de
+           passe et la double authentification.
+
+ 4         Je ne donne jamais mon mot de passe ni un code reçu par SMS, à personne.
+
+ 5         Je travaille avec mon adresse @generationcontenulocal.cd, jamais avec une adresse
+           personnelle.
+
+ 6         Je n’envoie aucune donnée strictement confidentielle par WhatsApp ; je partage par lien de la
+           plateforme.
+
+ 7         Je verrouille mon écran dès que je quitte mon poste et je protège mon téléphone par un code.
+
+ 8         Je vérifie par un appel toute demande inhabituelle de paiement ou de changement de
+           numéro.
+
+ 9         Je ne publie aucune photo ni aucun nom sans accord, et jamais l’image d’un mineur sans
+           autorisation parentale.
+
+ 10        Je signale dans l’heure toute perte, toute erreur, tout message suspect, même si j’en suis la
+           cause.
+
+
+Contacts : F4, Chef de projet informatique · protection.donnees@generationcontenulocal.cd ·
+ethique@generationcontenulocal.cd · Programme : +243 82 999 0005
+

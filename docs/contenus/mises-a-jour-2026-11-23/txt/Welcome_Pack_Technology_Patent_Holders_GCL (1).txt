@@ -1,0 +1,2015 @@
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 1
+
+
+
+
+    GÉNÉRATION CONTENU LOCAL INCUBATOR (IGCL-ASBL)
+
+
+    Welcome Pack
+    Technology and patent holders — Turnkey Patent Desk
+
+    Reference GCL-GBC-2026-01-EN · Draft version 1.0 · November 2026
+
+
+
+
+Producing in Congo what Congo buys elsewhere.
+This pack is for companies, inventors, research centres and technology funds, foreign or from the
+Congolese diaspora, that hold a proven technology and wish to see it produced in the Democratic
+Republic of the Congo with a Congolese partner.
+
+ Item                     Information
+
+ Reference                GCL-GBC-2026-01-EN
+
+ Version                  1.0 — draft submitted for validation by the Programme
+
+ Scheme                   Turnkey Patent Desk (Guichet Brevets Clé en Main / Tech International Desk)
+                          and Co-Research & Tech Transfer desk
+
+ Entry form               Registration form FE-GCL-BREVET-2026 (GCL platform)
+
+ Related documents        Technology Readiness Assessment Grid (GCL-TRL-2026-01);
+                          Industrialisation Technical File (GCL-DTI-2026-01); IVP-MPME Grid; Data
+                          Protection Policy (GCL-PDS-2026-01); Entrepreneurial Approach (GCL-APP-
+                          2026-01)
+
+ Languages                French (reference text) and English. In case of discrepancy, the French
+                          version prevails.
+
+ Registration             generationcontenulocal.cd/inscription
+                                                                          GCL-GBC-2026-01-EN · Draft v1.0 · 2
+
+
+
+
+ONE-PAGE SUMMARY
+
+Congo in 60 seconds
+  THE PROMISE
+  Your proven technology, produced in Congo by a verified Congolese partner, for buyers
+  who must now buy local.
+
+ Three figures
+
+ No. 1 worldwide        The DRC is the world’s largest exporter of cobalt and tin ores, still exported
+                        without full processing
+
+ 29 June 2026           Ban on exporting copper and cobalt concentrates: processing must happen
+                        locally
+
+ 2027                   Expected opening of the Kinshasa Stock Exchange, between June and
+                        December
+
+
+ Three models
+
+ A. Licence             Upfront fee and royalties, with no capital investment
+
+ B. Assignment          Sale of your rights for the Congolese territory
+
+ C. Joint company       A company under Congolese law, able to raise capital on the stock exchange
+
+
+ Three reasons to act
+ now
+
+ Pioneer Offer          Free verification and benefits reserved for the first 20 “Founding Technology
+                        Partners” (Chapter 7)
+
+ Catalogue              Opportunities identified sector by sector (Chapter 6)
+
+ 2028 mission           Business visit to Kinshasa during the Local Content Share Award on 30 June
+                        2028, fully covered by the Programme (Chapter 7)
+
+
+Free registration: generationcontenulocal.cd/inscription ·
+brevets@generationcontenulocal.cd
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 3
+
+
+
+
+Contents
+Part                           Chapters
+
+Congo in 60 seconds ·
+Welcome message
+
+I. Welcome to industrial       1. Who this pack is for · 2. The Programme at a glance · 3. Why
+Congo                          produce in Congo now · 4. The market in figures · 5. A window of
+                               opportunity · 6. The opportunities catalogue · 7. The Pioneer Offer and
+                               the 2028 business mission
+
+II. The Turnkey Patent Desk    8. What the desk does · 9. Entry criteria · 10. Three partnership models
+                               · 11. What the Programme offers you · 12. Financing the plant and the
+                               transfer · 13. A partnership example
+
+III. Your journey, step by     14. Registration · 15. TRL 9 verification · 16. Technology profile and
+step                           matchmaking · 17. Choosing the Congolese partner · 18. Negotiation
+                               and signature · 19. Transfer and local maturity · 20. Production, market
+                               and follow-up
+
+IV. Protecting your            21. The Congolese legal framework · 22. Confidentiality and
+intellectual property in the   Programme rules
+DRC
+
+V. Investing securely          23. Legal guarantees · 24. Getting paid: royalties, foreign exchange
+                               and tax · 25. Risks and how to protect yourself · 26. If the partnership
+                               fails
+
+VI. Rules of engagement        27. Our commitments · 28. Your commitments · 29. Integrity, data and
+                               complaints
+
+VII. Practical information     30. Preparing your visit · 31. Timeline and contacts
+
+Appendices                     A. File checklist · B. Glossary · C. Non-disclosure agreement · D.
+                               Letter of intent · E. Licence term sheet · F. Points to be validated
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 4
+
+
+
+
+WELCOME MESSAGE
+
+Welcome to the Congo that produces
+Dear Sir or Madam,
+
+You hold a technology that has proven itself. It runs in factories, it has customers, and years of
+operation have improved it. In Congo, the same product is often imported — by mining
+companies, telecommunications operators, energy companies, construction sites and the State
+itself.
+
+On 30 June 2026, the Democratic Republic of the Congo adopted a law on local content and a
+revised law on subcontracting. They require large companies to buy, subcontract and hire locally.
+On 6 August 2026, a law on scientific and technological research and innovation completed this
+framework. The need to produce locally has never been greater; the capacity to do so, however,
+is still to be built.
+
+This is where you come in. The Turnkey Patent Desk of the Génération Contenu Local
+Programme connects you with qualified Congolese companies ready to produce your technology
+under licence or within a joint company. We verify, we support, we measure, and we stay with
+you until production is genuinely mastered in Congo.
+
+We are not asking you for philanthropy. We are offering a transparent and fair business
+partnership in which your intellectual property is respected, your technology finds a new market,
+and a Congolese company learns to produce what its country buys elsewhere.
+
+You are most welcome.
+
+Henrys ZAWADI ZAGABE
+Chairman of the Board of Directors
+Génération Contenu Local Incubator (IGCL-ASBL)
+                                                                     GCL-GBC-2026-01-EN · Draft v1.0 · 5
+
+
+
+
+PART I
+
+Welcome to industrial Congo
+
+CHAPTER 1
+
+Who this pack is for
+This pack accompanies your entry into the Turnkey Patent Desk. It explains what the Programme
+can do for you, what it expects from you, and how the transfer of your technology to a Congolese
+company unfolds, step by step.
+
+1.1. Who we welcome
+ Profile                    Examples                           What we are looking for
+
+ Foreign industrial         Manufacturers of equipment,        A new market, a production partner
+ companies                  parts, materials, inputs           in Central Africa
+
+ Inventors and              Holders of a commercially          A licence that adds value to a patent
+ technology SMEs            exploited patent                   already profitable elsewhere
+
+ Universities and           Technology transfer offices,       Exploitation licences and applied
+ research centres           public laboratories                research cooperation
+
+ Congolese diaspora         Engineers, entrepreneurs, patent   A return of skills and investment to
+                            holders living abroad              the home country
+
+ Funds and IP               Patent portfolios, technology      Industrial partners for mature
+ commercialisation firms    funds                              technologies
+
+1.2. What the pack contains
+  • An introduction to the Programme, the reasons to produce in Congo, market figures, the
+    DRC’s international agreements, the future Kinshasa Stock Exchange, the opportunities
+    catalogue, the Pioneer Offer and the 2028 business mission (Part I).
+  • How the desk works, entry criteria, partnership models, financing and a figured example
+    (Part II).
+  • Your journey in seven steps, from registration to production (Part III).
+                                                                   GCL-GBC-2026-01-EN · Draft v1.0 · 6
+
+
+
+
+  • Congolese industrial property rules and the Programme’s confidentiality rules (Part IV).
+  • Legal guarantees, tax on royalties, risks and what happens if the partnership fails (Part
+    V).
+  • Mutual commitments, integrity and data protection (Part VI).
+  • Practical information, timeline and contacts (Part VII), followed by a checklist, a
+    glossary, templates (non-disclosure agreement, letter of intent, term sheet) and the list
+    of points still to be validated (appendices).
+
+1.3. What this pack is not
+  • It is not a contract: each partnership is governed by its own agreement, negotiated and
+    signed by the parties.
+  • It is not legal advice: information on Congolese law is provided for guidance only and
+    does not replace advice from a lawyer or a registered industrial property agent.
+  • It is not a market guarantee: the Programme organises the meeting and supports the
+    transfer, but success depends on the technology, the partner and the market.
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 7
+
+
+
+
+CHAPTER 2
+
+The Génération Contenu Local Programme at a
+glance
+The Génération Contenu Local Programme is a private initiative in the public interest. It
+connects the procurement of large companies, the research of Congolese universities and the
+entrepreneurship of young graduates to build a Congolese industrial base.
+
+2.1. Who runs the Programme
+  • The Génération Contenu Local Incubator (IGCL-ASBL), a not-for-profit association
+    under Congolese law headquartered in Kinshasa, runs the Programme, supports
+    beneficiaries and issues its attestations.
+  • GCL Group SAS, a company in which the Incubator is a shareholder, carries the
+    Programme’s commercial activities, including the equity holdings of the Co-Research &
+    Tech Transfer desk.
+  PROGRAMME TOOL — NOT A STATE INSTRUMENT
+  The Turnkey Patent Desk, the readiness grid, the IVP-MPME Grid, the GCL Attestation and the
+  Génération Contenu Local Label are private methods of the Programme. They are not State
+  instruments and do not replace any administrative authorisation.
+
+
+2.2. Three intervention clusters
+ Cluster                       What it does                           What it brings you
+
+ 1. Acceleration and           IVP-MPME diagnosis, upgrading,         Verified Congolese production
+ qualification of MSMEs        access to finance, GCL Attestation     partners
+
+ 2. Engineering, research      Company thesis-project, Turnkey        The framework of your transfer
+ and technology transfer       Patent Desk, industrial Co-Research,   and researchers to adapt your
+                               TRL grid, DTI                          technology
+
+ 3. Compliance and             Procurement Maturity Pack, supplier    The buyers who need your
+ performance of buyers         listing, Génération Contenu Local      product made in Congo
+                               Label
+
+2.3. Our principles
+  • Evidence rather than declaration: every step relies on verified documents, not on
+    promises.
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 8
+
+
+
+
+  • Separation of roles: whoever supports does not assess; whoever assesses does not
+    decide alone.
+  • Respect for intellectual property, with transparency and fairness: copying a
+    protected technology without right is not local content, it is counterfeiting.
+
+
+CHAPTER 3
+
+Why produce in Congo now
+3.1. A new legal framework
+  LEGAL PROVISION
+  Law No. 26/018 of 30 June 2026 on local content: it promotes the purchase of goods and
+  services from Congolese companies, and the employment and training of Congolese nationals.
+  Law No. 26/017 of 30 June 2026 amending the law on subcontracting in the private sector.
+  Law No. 26/031 of 6 August 2026 on the fundamental principles of scientific and technological
+  research and innovation: the legal basis of the Programme’s research and innovation component.
+
+For a buyer operating in the DRC, a product manufactured in Congo by a Congolese company
+becomes a compliance asset. For you, it is new demand that imports alone will no longer fully
+satisfy.
+
+3.2. A market that imports what it could produce
+  • Large mining, energy, telecommunications and construction companies consume
+    equipment, spare parts, consumables, materials and technical services that are largely
+    imported.
+  • Distance from ports, border delays, batches rejected at quality control and exchange-
+    rate risk make imports costly. The Programme measures these extra costs in its total
+    cost of ownership (TCO) calculation.
+  • The Programme organises demand into 12 sectoral subcontracting desks covering
+    all sectors of the Congolese economy.
+
+3.3. Rooted in international cooperation
+The DRC signs cooperation agreements that include a technology transfer component. The
+Programme prepares Congolese companies to absorb these transfers. It also works towards
+closer ties with international industrial development organisations through the Ministry of Industry.
+                                                                           GCL-GBC-2026-01-EN · Draft v1.0 · 9
+
+
+
+
+3.4. Priority sectors of the desk
+The desk primarily targets sectors where the DRC does not yet design the technology itself but
+can produce it under licence or within a joint company within three to seven years. Technologies
+that Congolese researchers can design themselves are first entrusted to the company thesis-
+project.
+
+ Field                          Examples of technologies sought
+
+ Refining and processing of     Copper and cobalt (cathodes, sulphates, battery precursors); tin
+ mineral raw materials          (cassiterite smelting, refined tin, solders); tantalum and niobium
+                                (coltan); lithium; zinc, germanium, manganese; gold refining; treatment
+                                of effluents and tailings
+
+ Wood processing                Drying, industrial sawing, peeling, plywood and panels, engineered
+                                wood, industrial joinery, residue recovery; legally sourced and
+                                traceable timber only
+
+ Batteries and energy           Battery pack assembly, then cell manufacturing
+ storage
+
+ Energy and electrical          Transformers, cables, medium-voltage switchgear, turbines for small
+ equipment                      hydropower, solar
+
+ Industrial and mining          Pumps, compressors, electric motors, mining machinery parts and
+ equipment                      rebuilds, machine tools
+
+ Pharmaceutical production      Formulation and packaging of medicines, then active ingredients;
+                                vaccines in the medium term
+
+ Chemicals and industrial       Fertilisers, glass, technical plastics, industrial paints, mini-mills and
+ materials                      foundries
+
+ Agro-industry and              Processing and preservation of agricultural products, irrigation, water,
+ environment                    waste treatment
+
+ Fisheries and aquaculture      Cold chain, fish processing, fishing equipment, aquaculture
+
+3.5. Target countries
+The Programme is looking first for technology holders in the following countries, chosen for their
+industrial lead in each sector or for the cooperation agreements they have concluded with the
+DRC. The list is not exhaustive: any holder of a proven technology is welcome.
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 10
+
+
+
+
+Sector                                       Target countries
+
+Mineral refining (copper, cobalt, lithium)   China, United States, Finland, Belgium, Japan, South
+                                             Korea
+
+Tin smelting and refining                    Malaysia, Indonesia, China
+
+Wood processing                              Finland, Malaysia, Brazil, China
+
+Batteries and storage                        China, South Korea, Japan, United States
+
+Electrical equipment and small               India, Turkey, Norway, China
+hydropower
+
+Industrial and mining equipment              South Africa, Australia, Finland, Sweden, China
+
+Pharmaceutical production                    India, Egypt, Morocco, China
+
+Chemicals, fertilisers and materials         Morocco, India, China
+
+Agro-industry, water and environment         Israel, Netherlands, Brazil, United Arab Emirates, Qatar
+
+Fisheries and aquaculture                    Norway, Vietnam, Philippines
+                                                                                       GCL-GBC-2026-01-EN · Draft v1.0 · 11
+
+
+
+
+CHAPTER 4
+
+The market in figures
+A technology holder comes for a market, not for a promise. This chapter brings together the
+public signals showing where demand lies.
+
+4.1. Congo exports raw what it could process
+ Indicator (2023)                   Value                                 What it means for you
+
+ Refined copper                     USD 11.8 billion                      An established copper industry that
+ exported                                                                 consumes parts, reagents and equipment
+
+ Cobalt exported                    USD 2.4 billion; world’s              Potential for processing into sulphates and
+                                    largest exporter                      battery precursors
+
+ Tin ores exported                  USD 458 million; world’s              Tin leaves the country as ore: smelting and
+                                    largest exporter                      refining are still to be built
+
+ Copper ore exported                USD 2.32 billion                      Value still exported before full processing
+
+Source: Observatory of Economic Complexity (OEC), DRC profile, 2023 data.
+
+4.2. Congo imports what its industry consumes
+ Top imported products (2023)                Value                        Lead for the desk
+
+ Delivery trucks                             USD 469 million              Bodies, tippers, trailers, parts and rebuilds
+
+ Refined petroleum                           USD 323 million              Outside the desk’s scope, but a signal of
+                                                                          logistics costs
+
+ Stone and ore processing                    USD 320 million              Wear parts, crushers, screens,
+ machines                                                                 maintenance
+
+ Sulphur                                     USD 292 million              Feedstock for the sulphuric acid used in
+                                                                          hydrometallurgy: more integrated acid
+                                                                          production is a lead
+
+ Iron structures                             USD 278 million              Steel frames, boilermaking, metal
+                                                                          structures
+
+Source: OEC, 2023 data. Main suppliers: China (USD 4.49 billion), Zambia (USD 1.6 billion), South Africa (USD 1.56 billion).
+                                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 12
+
+
+
+
+4.3. A growing local processing policy
+  • By an interministerial order signed on 29 June 2026, the DRC banned exports of
+    copper and cobalt concentrates; exemptions of up to one year may be granted in
+    strategic circumstances.
+  • In the first quarter of 2026, the country exported 696,725 tonnes of copper cathodes
+    against 53,926 tonnes of concentrates: local processing is advancing and calls for
+    equipment, reagents and services.
+  • The 2026 laws on local content and subcontracting add to this policy: buyers operating
+    in the DRC have every interest in finding Congolese suppliers.
+Sources: Reuters, via Times Live and Business Day, 6 August 2026; Arise News.
+
+4.4. Timber: a vast resource, processing still to be built
+  • The DRC holds around 60% of the Congo Basin rainforest.
+  • The Forest Code (Law No. 011/2002 of 29 August 2002) governs logging. In principle,
+    log exports are not authorised, with some exceptions: value must therefore be created
+    by local processing.
+  • The Programme only supports projects using legally sourced and traceable timber, in
+    line with its social and environmental safeguards.
+Sources: Environmental Investigation Agency, report on logging in the DRC, 2024; Law No. 011/2002 on the Forest Code.
+                                                                         GCL-GBC-2026-01-EN · Draft v1.0 · 13
+
+
+
+
+4.5. Market signals by priority sector
+ Sector                     Market signal                                    Typical buyers
+
+ Mineral refining           Ban on concentrate exports; tin and cobalt       Mining companies,
+                            exported raw; imported sulphur                   smelters, traders
+
+ Wood processing            Logs not exportable in principle; local          Construction, joinery,
+                            demand for sawn timber and panels                furniture, export of
+                                                                             processed products
+
+ Batteries and storage      Cobalt and copper available on site; needs       Mines, telecom operators,
+                            of mines and mini-grids                          mini-grids
+
+ Electrical equipment       Electrification, mine connections, small         SNEL, mines, project
+                            hydropower                                       developers
+
+ Industrial and mining      Processing machines and trucks among top         Mines, public works
+ equipment                  imports                                          companies
+
+ Pharmaceutical             Heavy dependence on imported medicines           Pharmacies, hospitals,
+ production                                                                  health programmes
+
+ Chemicals and              Imported sulphur and fertilisers; imported       Mines, agriculture,
+ materials                  metal structures                                 construction
+
+ Agro-industry, fisheries   High food imports for a country with vast        Retail, catering for mining
+                            arable land and large water bodies               sites, households
+
+  POINT TO BE VALIDATED BY THE PROGRAMME
+  Market figures are public data from 2023 and 2026. The Programme will update them every year
+  and prepare, with buyers, a detailed market profile per sector (volumes purchased, specifications,
+  current suppliers).
+                                                                           GCL-GBC-2026-01-EN · Draft v1.0 · 14
+
+
+
+
+CHAPTER 5
+
+A window of opportunity: the DRC at the heart
+of global partnerships
+The DRC has become a sought-after market. Major powers and sovereign funds are signing
+agreements there focused on strategic minerals, infrastructure and local processing. These
+agreements create technology needs that Congolese companies cannot yet meet alone: this is
+precisely the space of the Turnkey Patent Desk.
+
+5.1. A country that attracts investment
+  • The DRC has become the world’s second-largest copper producer, with around 15% of
+    the market; it holds around 70% of the world’s cobalt reserves and accounts for an
+    equivalent share of production.
+  • According to the Government, the Congolese mining sector has attracted on average
+    USD 2 billion of foreign direct investment a year for twenty years.
+Sources: Le360 Afrique; ACP and AllAfrica, November 2025.
+
+5.2. Main agreements and what they open up
+ Partner              Agreement                                           Opportunity for a technology
+                                                                          holder
+
+ United States        Washington Accords for Peace and Prosperity,        Refining, mining equipment,
+                      and the DRC–US Strategic Partnership                energy, logistics; US financing
+                      Agreement signed on 4 December 2025: critical       (the DFC notably finances a USD
+                      minerals, infrastructure, energy, economic          553 million loan for a rail corridor)
+                      development. A DRC–USA Task Force was set
+                      up in September 2026 to follow implementation
+
+ European             Strategic partnership on sustainable critical raw   Local processing, clean
+ Union                materials value chains (memorandum of               technologies, applied research,
+                      understanding of October 2023, Global               European financing
+                      Gateway, Lobito corridor): value-chain
+                      integration, infrastructure funding, responsible
+                      production, research and innovation
+                                                                                 GCL-GBC-2026-01-EN · Draft v1.0 · 15
+
+
+
+
+ Partner               Agreement                                                Opportunity for a technology
+                                                                                holder
+
+ China                 Memorandum on cooperation in geology and                 Refining, by-products,
+                       mineral resources signed in Beijing on 26 March          maintenance; duty-free export of
+                       2026, promoting local processing; duty-free              processed products to China
+                       access to the Chinese market since 1 May 2026;
+                       Musompo special economic zone (Kolwezi)
+                       dedicated to mineral processing
+
+ Qatar                 Letter of intent from Al Mansour Holding,                Agro-industry, fisheries, health,
+                       together with the State of Qatar, for an                 infrastructure
+                       investment of around USD 21 billion (September
+                       2025) in mining, agriculture, fisheries, livestock
+                       and public health
+
+ Israel                Presidential visit on 1 September 2026 to                Agro-industry, water, irrigation,
+                       accelerate the partnership in security,                  environmental technologies
+                       agriculture, energy and technology; planned
+                       memorandum to facilitate agricultural technology
+                       transfer, notably precision irrigation
+
+ United Arab           Comprehensive economic cooperation                       Logistics, agro-industry,
+ Emirates              agreement signed on 2 February 2026, targeting           processing
+                       up to USD 10 billion of Emirati investment by
+                       2030
+
+Sources: AllAfrica (December 2025); Afrik.com (November 2026); Capmad (September 2026); European Commission (October
+2023); ACP and Actualite.cd (March and September 2026); AllAfrica and Le360 (September 2025); ACP and Capmad (January
+and September 2026); Financial Afrik (February 2026).
+
+5.3. The Kinshasa Stock Exchange: a route to financing and exit
+   • Law No. 26/034 of 20 August 2026 on stock markets paves the way for the Kinshasa
+     Stock Exchange. First listings are expected between June and December 2027.
+   • The law creates a Financial Markets Regulatory Authority (ARMF), a central
+     securities depository and settlement banks; the International Finance Corporation
+     (World Bank Group) supports the project.
+   • Securities are expected to trade in both Congolese francs and US dollars.
+   • For you: a joint company created through the desk (Model C) will, once mature, be able
+     to raise capital or organise its shareholders’ exit through a listing, as already provided
+     for in the Co-Research & Tech Transfer desk model.
+Sources: Benin Web TV and Actualite.cd (September 2026); Mining Focus Africa.
+                                                                 GCL-GBC-2026-01-EN · Draft v1.0 · 16
+
+
+
+
+5.4. Why act now
+ • The agreements set local processing and value addition goals: the first technology
+   holders established with a Congolese partner will be best placed to serve the resulting
+   projects.
+ • The 2026 local content and subcontracting laws require buyers to turn to Congolese
+   suppliers.
+ • The Programme helps you link your project to the right cooperation framework and
+   approach the financing that comes with it.
+ POINT TO BE VALIDATED BY THE PROGRAMME
+ These agreements are cooperation frameworks, memoranda of understanding or letters of intent:
+ their implementation is ongoing and some are publicly debated. On their own, they do not
+ guarantee a market or financing. The Programme will update this chapter at each new stage.
+                                                                     GCL-GBC-2026-01-EN · Draft v1.0 · 17
+
+
+
+
+CHAPTER 6
+
+The opportunities catalogue
+These are the opportunities the Programme has identified from public import and export data,
+local processing policies and buyers’ needs. Each entry flags a market where a proven
+technology can replace an import or process a raw material on site.
+
+ No.        Opportunity                  Market signal              Typical buyers       Area
+
+ OPP-01     Sulphuric acid production    USD 292 million of         Copper and           Haut-
+            for hydrometallurgy          sulphur imported in 2023   cobalt mining        Katanga,
+                                                                    companies            Lualaba
+
+ OPP-02     Wear parts for crushers,     USD 320 million of         Mines, quarries      Katanga
+            mills and screens            processing machines                             region,
+                                         imported in 2023                                Kongo
+                                                                                         Central
+
+ OPP-03     Centrifugal and slurry       Imported equipment,        Mines, water,        Katanga
+            pumps                        long lead times            industry             region,
+                                                                                         Kinshasa
+
+ OPP-04     Tipper bodies, trailers,     USD 469 million of         Mines, hauliers,     All provinces
+            truck bodies and rebuilds    trucks imported in 2023    construction
+
+ OPP-05     Steel frames and metal       USD 278 million of iron    Mines,               Kinshasa,
+            structures                   structures imported in     construction,        Katanga
+                                         2023                       energy               region
+
+ OPP-06     Tin smelting and refining;   USD 458 million of tin     Electronics,         Maniema,
+            solders                      ores exported in 2023      industry, export     Tanganyika,
+                                                                                         Kivu
+
+ OPP-07     Cobalt sulphate and          World’s largest cobalt     Battery value        Lualaba
+            battery precursors           exporter; concentrate      chain                (Musompo
+                                         ban                                             SEZ)
+
+ OPP-08     Cables, transformers and     Electrification and mine   SNEL, mines,         All provinces
+            medium-voltage               connections                mini-grids
+            switchgear
+
+ OPP-09     Plywood, panels and          Logs not exportable in     Construction,        Tshopo,
+            engineered wood              principle                  furniture, export    Équateur,
+                                                                                         Mai-Ndombe
+                                                                                     GCL-GBC-2026-01-EN · Draft v1.0 · 18
+
+
+
+
+ No.            Opportunity                        Market signal                   Typical buyers           Area
+
+ OPP-10         Battery packs for telecom          Cobalt and copper               Telecom                  All provinces
+                sites and mini-grids               available; off-grid needs       operators, mini-
+                                                                                   grids
+
+ OPP-11         Precision irrigation and           Agricultural cooperation        Agro-industry,           Kongo
+                water management                   announced with Israel           farms                    Central,
+                                                                                                            Haut-
+                                                                                                            Katanga
+
+ OPP-12         Cold chain and fish                Great lakes and river;          Retail, catering         Tanganyika,
+                processing                         imported fish                   for mining sites         Kinshasa,
+                                                                                                            Kivu
+
+ OPP-13         Blended fertilisers and soil       Imported fertilisers; vast      Agriculture              Kongo
+                amendments                         arable land                                              Central,
+                                                                                                            Kasaï,
+                                                                                                            Katanga
+
+ OPP-14         Formulation and                    Heavy dependence on             Pharmacies,              Kinshasa,
+                packaging of essential             imported medicines              hospitals, health        Lubumbashi
+                medicines                                                          programmes
+
+Sources of figures: OEC, 2023 data; Reuters, August 2026. Other signals result from the Programme’s analysis.
+
+6.1. How this catalogue will evolve
+   • Indicative entries will gradually be replaced by the real technical bottlenecks posted
+     by buyers on the platform, anonymised if the buyer wishes.
+   • Each detailed entry will specify volumes, specifications, current suppliers and
+     purchasing schedule.
+   • Do you recognise your technology in an entry? Register and quote the opportunity
+     code.
+   KEY TAKEAWAYS
+   This catalogue is indicative: it is not a purchase commitment. OPP codes are used on the
+   platform.
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 19
+
+
+
+
+CHAPTER 7
+
+The Pioneer Offer and the 2028 business
+mission
+7.1. Becoming a Founding Technology Partner
+The first 20 holders whose technology is verified at TRL 9 receive the title of Founding
+Technology Partner of the Turnkey Patent Desk. The offer runs from 30 November 2026 to 30
+June 2027, the first anniversary of the local content law.
+
+ Benefit                     Content
+
+ Free verification           TRL 9 verification costs are fully covered by the Programme
+
+ Priority matchmaking        Your technology profile is presented first to attested MSMEs and buyers
+                             in your sector
+
+ Early access                View technical bottlenecks as soon as they are posted, before general
+                             publication
+
+ Visibility                  Presentation at Programme events and on the platform, with the title of
+                             Founding Technology Partner
+
+ 2028 mission                Priority invitation to the business mission and the 2028 Local Content
+                             Share Award ceremony
+
+7.2. The 2028 Local Content Share Award business mission
+The Local Content Share Award — Local Content Trophies will take place on 30 June 2028
+in Kinshasa, where the first public Social Licence to Operate Index will be unveiled. Around this
+ceremony, the Programme is organising a business mission reserved for technology holders.
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 20
+
+
+
+
+Day                          Proposed programme
+
+28 June 2028                 Welcome; market and opportunities briefing; visits to workshops,
+                             laboratories and attested MSMEs in Kinshasa
+
+29 June 2028                 Technology Holders’ Day: business meetings with MSMEs and buyers;
+                             signature of letters of intent
+
+30 June 2028                 Local Content Share Award ceremony, by invitation; unveiling of the first
+                             SLO Index
+
+1 and 2 July 2028 (option)   Extension to Lubumbashi and Kolwezi: mining sites, Musompo special
+                             economic zone, MSMEs of the Katanga region
+ • Participation by invitation, after registration on the platform; limited places, priority to
+   Founding Technology Partners.
+ • The Programme covers the mission costs of invited holders: travel, accommodation
+   and local transport, including the Lubumbashi and Kolwezi extension. It also organises
+   the programme, visits and meetings.
+                                                                       GCL-GBC-2026-01-EN · Draft v1.0 · 21
+
+
+
+
+PART II
+
+The Turnkey Patent Desk
+
+CHAPTER 8
+
+What the desk does
+The Turnkey Patent Desk, also called the Tech International Desk, connects holders of proven
+technologies, at technology readiness level TRL 9, with Congolese micro, small and medium-
+sized enterprises (MSMEs) that will produce them locally.
+
+  PROGRAMME TOOL — NOT A STATE INSTRUMENT
+  The desk is a scheme of the Programme. It is not provided for by law and confers no particular
+  right before the administration. It organises a verified business meeting and technical support.
+
+
+8.1. The problem the desk solves
+ For the technology holder                           For the Congolese company
+
+ Hard to identify a reliable partner in a country    Hard to access a proven technology and negotiate
+ one knows little                                    its licence
+
+ Concern for one’s intellectual property             Lack of technical skills to absorb the technology
+
+ Limited knowledge of local rules and buyers         Limited access to finance and to large companies’
+                                                     markets
+
+ Risk of a failed transfer that would damage         Risk of embarking on a technology unsuited to
+ one’s reputation                                    local conditions
+
+8.2. What the desk does in practice
+  • It verifies that your technology is genuinely proven (TRL 9) and that you hold the rights
+    to it.
+  • It presents your technology to Congolese buyers and MSMEs, in a form that protects
+    your confidential information.
+  • It qualifies candidate Congolese companies through a diagnosis and an audit.
+                                                                            GCL-GBC-2026-01-EN · Draft v1.0 · 22
+
+
+
+
+  • It facilitates the negotiation and drafting of the partnership agreement.
+  • It supports the transfer and measures, at fixed intervals, the level of mastery achieved
+    in Congo.
+  • It opens access to buyers, validation sites and the Programme’s financing schemes.
+
+8.3. Two readiness levels, one essential distinction
+A technology that is mature elsewhere is not yet mature in Congo. It must work with the raw
+materials, energy, climate, skills and suppliers available in the DRC. The Programme therefore
+measures two distinct levels:
+
+ Level                  What it measures                                             When
+
+ Origin level           The maturity of your technology in its country or            On entry into the desk
+                        current markets; TRL 9 required at entry
+
+ Local level            The maturity of the transferred process in its               At months 0, 6, 12, 24
+                        Congolese environment, on the same grid                      and 36 of the transfer
+
+  OUR TARGET
+  100 foreign industrial patents transferred to Congolese companies and produced in Congo.
+  This is a provisional target: it depends on the technologies offered, the partners and the markets.
+
+
+
+  KEY TAKEAWAYS
+  The desk does not buy or resell patents. It organises a verified transfer between you and a
+  Congolese company, then measures the result.
+                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 23
+
+
+
+
+CHAPTER 9
+
+Entry criteria
+9.1. Mandatory conditions
+ Criterion             What is expected                         Evidence
+
+ TRL 9 readiness       Technology commercially exploited, in    Customer references, volumes sold,
+                       its home country or elsewhere            period of operation
+
+ Rights to the         Holding the patent or know-how, or       Patent titles, licence agreements,
+ technology            being authorised to license it           chain of title
+
+ Regulatory            Product compliant with the standards     Certificates, approvals,
+ compliance            and authorisations required in its       authorisations
+                       current markets
+
+ Transferability       Technology that can be learned,          Process description, equipment,
+                       produced and maintained by a             skills and input requirements
+                       Congolese company
+
+ Integrity             No conviction for corruption, fraud or   Sworn statement, checks by the
+                       counterfeiting; compliance with          Programme
+                       international sanctions
+
+9.2. Criteria that strengthen your application
+  • The technology replaces a product currently imported by large companies or the
+    Congolese State.
+  • It can use raw materials or inputs available in the DRC.
+  • It creates skilled jobs and can be maintained by Congolese technicians.
+  • You are ready to train the partner’s staff and assist them during the ramp-up.
+  • A buyer operating in the DRC has already expressed a need for this product, or a
+    matching “technical bottleneck” has been posted on the platform.
+
+9.3. Technologies the desk does not accept
+  • Technologies whose origin or ownership cannot be established, and restricted dual-use
+    goods (except under the specific arrangements of the defence and security desk).
+  • Technologies whose social or environmental impact would conflict with the safeguards
+    applied by the Programme (social and environmental screening under the UNDP SESP
+    procedure).
+                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 24
+
+
+
+
+  • Technologies at prototype or laboratory stage: they belong to other pathways of the
+    Programme, in particular co-research with Congolese universities.
+
+
+CHAPTER 10
+
+Three partnership models
+The desk offers three models. The choice is made case by case, depending on the technology,
+the Congolese partner, the market and your preferences.
+
+10.1. Model A — Licence to an existing Congolese company
+You grant a Congolese MSME the right to manufacture and sell your product in the DRC and,
+where applicable, in other agreed countries.
+  • For you: remuneration through an upfront fee and royalties, without capital investment.
+  • For the partner: access to a proven technology, training and technical assistance.
+  • An existing MSME that chooses a licence without opening its capital pays the
+    Programme a transfer support fee, separate from your royalties: proportional to sales
+    of licensed products, due only from the first sale, time-limited, capped, and reduced in
+    years when the company reaches the reference IVP.
+
+10.2. Model B — Assignment
+You permanently assign your rights to the technology for the agreed territory to the Congolese
+company. This model particularly suits patents nearing the end of their life or technologies you no
+longer exploit in this market.
+
+10.3. Model C — Joint company (Co-Research & Tech Transfer desk)
+A new company under Congolese law is created to produce the technology. It brings together
+Congolese entrepreneurs, where appropriate the technology holder, and GCL Group SAS.
+  • The capital is allocated in accordance with the Congolese regulations in force.
+  • GCL Group SAS holds its stake in its own name. It eventually sells it to the Congolese
+    partners or through a stock-exchange listing.
+  • Where GCL Group SAS holds a stake, this is disclosed to the buyers concerned and
+    the company’s assessment is entrusted to a separate team.
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 25
+
+
+
+
+                       A. Licence                B. Assignment               C. Joint company
+
+You remain owner       Yes                       No, for the assigned        Yes, or contribution to the
+                                                 territory                   company
+
+Your remuneration      Upfront fee and           Assignment price            Dividends, capital gain,
+                       royalties                                             possible royalties
+
+Your commitment        Training, assistance      Transfer of know-how        Governance, training,
+                                                                             assistance
+
+Typical duration       Term of the licence       One-off                     Life of the company
+
+Suitable when          A solid partner already   You are leaving this        No partner can carry
+                       exists                    market                      production alone
+
+PROGRAMME TOOL — NOT A STATE INSTRUMENT
+The desk’s business model has no fixed amount: it depends on the value of the patent and of the
+market. No amount is therefore stated in this pack. Financial terms are negotiated for each
+partnership and written into the agreement.
+                                                                       GCL-GBC-2026-01-EN · Draft v1.0 · 26
+
+
+
+
+CHAPTER 11
+
+What the Programme offers you
+Service                   Content
+
+Targeted visibility       Presentation of your technology to buyers and MSMEs, by sector and by
+                          desk
+
+Verified partners         MSMEs diagnosed on the IVP-MPME Grid, with beneficial ownership checks
+                          and a nominee (front-person) exclusion clause
+
+Link to demand            Technical bottlenecks posted by buyers; possible reserved-market contracts
+                          (Firm Order)
+
+Local adaptation          Congolese researchers and laboratories mobilised through the company
+                          thesis-project to adapt the technology to local inputs
+
+Validation                Access to validation sites and pilot batches at a buyer’s premises (TRL 7 to
+                          9 under local conditions)
+
+Industrialisation         Industrialisation Technical File (DTI); NMVF industrial bootcamp for founders
+                          of industrial companies
+
+Financing                 Guidance towards the Programme’s and its partners’ financing schemes;
+                          Cash-Flow Direct for order pre-financing (opening planned on 31 December
+                          2027)
+
+Institutions              Introductions to the Programme’s focal points in the relevant ministries
+
+Follow-up                 Measurement of local maturity at 0, 6, 12, 24 and 36 months; reports shared
+                          with the parties
+
+ OUR ADVICE
+ The best application is not the one presenting the most advanced technology, but the one
+ meeting the need of an identified Congolese buyer. Before registering, consult the technical
+ bottlenecks published on the platform.
+                                                                   GCL-GBC-2026-01-EN · Draft v1.0 · 27
+
+
+
+
+CHAPTER 12
+
+Financing the plant and the transfer
+A licence is not enough: machines, premises and working capital are needed. This chapter shows
+who can pay for what.
+
+12.1. Who pays for what, in principle
+ Item                         Usually financed by             Remarks
+
+ TRL 9 verification           The holder                      On an accepted quote; covered by
+                                                              the Programme for the 20 Founding
+                                                              Technology Partners
+
+ Licence upfront fee          The Congolese company           May be staggered between signature
+                                                              and commissioning
+
+ Equipment and premises       The Congolese company or the    Equity, loans, leasing, development
+                              joint company                   finance institutions
+
+ Training and assistance      Provided for in the agreement   Included in the upfront fee or
+                                                              invoiced separately
+
+ Adaptation to local inputs   Depends on the topic            A company thesis-project can be
+                                                              mobilised
+
+ Working capital for first    The Congolese company           Cash-Flow Direct from 31 December
+ orders                                                       2027
+
+12.2. Sources of finance to mobilise
+  • Development finance institutions, African and international, financing industry and
+    SMEs (development banks, private-sector finance corporations, export-import banks).
+  • Your country’s export credit agencies: they can finance or guarantee the sale of your
+    equipment to the Congolese company.
+  • Your country’s cooperation programmes: many countries finance technology
+    transfer and training in partner countries. The Programme can help you approach them,
+    including under the cooperation agreements signed by the DRC.
+  • Your in-kind contribution: under Model C, your equipment or know-how may be your
+    capital contribution to the joint company.
+  • Congolese banks and leasing, for standard equipment.
+                                                                  GCL-GBC-2026-01-EN · Draft v1.0 · 28
+
+
+
+
+12.3. What the Programme does
+ • It prepares with the Congolese company a financing file based on the diagnosis, the
+   transfer plan and buyers’ letters of interest.
+ • It presents this file to its financial partners and the institutions concerned.
+ • It points to the Firm Order, which secures an outlet, and to Cash-Flow Direct for order
+   pre-financing.
+ PROGRAMME TOOL — NOT A STATE INSTRUMENT
+ The Programme is not a bank and does not guarantee financing. It makes the project bankable
+ by providing evidence: diagnosis, audit, measured readiness, identified market.
+                                                                          GCL-GBC-2026-01-EN · Draft v1.0 · 29
+
+
+
+
+CHAPTER 13
+
+A partnership example
+The example below is fictitious. Figures are illustrative: they show how a partnership unfolds and
+the order of magnitude, not set conditions.
+
+  THE CASE
+  A foreign manufacturer of centrifugal pumps for the mining industry (patented technology,
+  TRL 9, over ten years of operation) grants a licence to an MSME in Lubumbashi, rated class B
+  on the IVP-MPME Grid, specialising in boilermaking and maintenance.
+  Licence term: seven years. Territory: DRC. Upfront fee: USD 150,000, paid in two instalments.
+  Royalty: 4% of net sales of pumps made under licence.
+
+
+13.1. Timeline
+ Period            Milestone                                                    Local maturity
+
+ Month 0           Signature; first upfront instalment; licence registration    Baseline
+
+ Months 1 to 6     Training; equipment installation; first trials               Measured at month 6
+
+ Months 7 to 12    Pilot batches at two mining companies; second upfront        Measured at month 12
+                   instalment
+
+ Months 13 to      Regular production; first royalties                          Measured at month 24
+ 24
+
+ Months 25 to      Ramp-up; pump casings cast locally                           Measured at month 36
+ 36
+                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 30
+
+
+
+
+13.2. What the holder receives
+ Year                                 Licensed pump sales (USD)         4% royalty (USD)
+
+ Year 1 (after first sale)            1,200,000                         48,000
+
+ Year 2                               2,500,000                         100,000
+
+ Year 3                               4,000,000                         160,000
+
+ Year 4                               5,000,000                         200,000
+
+ Year 5                               5,000,000                         200,000
+
+ Five-year total                      17,700,000                        708,000
+
+With the upfront fee, the holder receives USD 858,000 gross over the period. After the 20%
+withholding tax on royalties applicable in the absence of a tax treaty (see Chapter 24), the holder
+receives about USD 686,400 net, without any capital investment. The holder may also sell the
+MSME the parts it does not yet manufacture.
+
+13.3. What Congo gains
+  • Pumps produced and maintained locally, delivered faster than imports.
+  • Skilled jobs in boilermaking, machining and maintenance.
+  • A growing share of locally made parts, measured by the company’s IVP.
+  PROGRAMME TOOL — NOT A STATE INSTRUMENT
+  The MSME also pays the Programme the transfer support fee described in Chapter 10. It is borne
+  by the MSME and does not reduce the sums the holder receives.
+                                                                           GCL-GBC-2026-01-EN · Draft v1.0 · 31
+
+
+
+
+PART III
+
+Your journey, step by step
+
+CHAPTER 14
+
+Step 1 — Registration
+
+   STEP 1
+
+   Registration and form FE-GCL-BREVET-2026
+   You create your account on the platform and complete the patent holder registration form.
+
+
+
+Registration is online at generationcontenulocal.cd/inscription, choosing the “Patent / technology
+holder” profile.
+
+14.1. Content of the registration form
+ Section                   Information requested
+
+ Identity                  Company or personal name, country, address, legal representative, contact
+                           person
+
+ Technology                Title, non-confidential description, field, target sectoral desk
+
+ Titles                    Patent numbers and countries, filing and expiry dates, status in the DRC
+
+ Readiness                 Claimed TRL and evidence of commercial exploitation
+
+ Production                Equipment, inputs, energy, skills and minimum production volume
+
+ Preferred model           Licence, assignment, joint company, or open to all three
+
+ Commitments               Training, technical assistance, possible exclusivity
+
+ Declarations              Integrity, sanctions, consent to data processing
+                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 32
+
+
+
+
+ Section                 Information requested
+
+ WHAT IS FREE, WHAT YOU PAY FOR
+ Registration on the platform and submission of the form are free of charge.
+ The costs of TRL 9 verification (review of evidence, demonstration, travel of assessors or visit
+ to a reference installation) are borne by the technology holder. You receive a quote before
+ verification starts; it only begins once you have accepted it.
+ Exception: for the 20 Founding Technology Partners, these costs are covered by the
+ Programme (Chapter 7).
+
+
+14.2. What happens next
+ • You receive an acknowledgement of receipt and a file number.
+ • The follow-up officer checks completeness within five working days. An incomplete file
+   is returned with the list of missing documents.
+ • A single point of contact is assigned to you for the whole journey.
+                                                                           GCL-GBC-2026-01-EN · Draft v1.0 · 33
+
+
+
+
+CHAPTER 15
+
+Step 2 — TRL 9 verification
+
+     STEP 2
+
+     Verification of origin readiness
+     The Technical Committee verifies that your technology is genuinely proven.
+
+
+
+The Technical Committee reviews the evidence of commercial exploitation against the TRL 9
+criteria of the Programme’s readiness grid (GCL-TRL-2026-01).
+
+The Technical Committee brings together Programme experts and an independent figure; its
+composition will be published in 2027.
+
+15.1. Evidence expected
+  • Customer references, with their consent to be contacted.
+  • Volumes sold and period of operation of the technology.
+  • Certificates, approvals and authorisations obtained in your markets.
+  • Where available, test reports, quality audits or feedback from operation.
+  • Verification costs are borne by you; they are quoted to you before the review begins.
+    They are covered by the Programme for the 20 Founding Technology Partners.
+  KEY TAKEAWAYS
+  A technology whose TRL 9 has not been verified is not presented to Congolese partners. This
+  rigour also protects your reputation.
+
+
+15.2. The process
+ Step         Actor                          Action
+
+ 1            Follow-up officer              Completeness check within five working days
+
+ 2            Technical Committee            Review of evidence; requests for clarification
+              rapporteur
+
+ 3            Technical Committee            On-site demonstration, visit to a reference installation or
+                                             remote demonstration
+                                                                           GCL-GBC-2026-01-EN · Draft v1.0 · 34
+
+
+
+
+ Step         Actor                          Action
+
+ 4            Technical Committee            Reasoned decision: TRL 9 verified, request for additional
+                                             information or refusal
+
+ 5            Programme                      Written notification; possibility of appeal under the rules of
+                                             juries and committees
+
+
+
+CHAPTER 16
+
+Step 3 — Technology profile and matchmaking
+
+     STEP 3
+
+     Publication and matchmaking
+     Your technology is presented to buyers and MSMEs without disclosing your secrets.
+
+
+
+16.1. The technology profile
+The Programme drafts with you a non-confidential technology profile: the need covered,
+performance, production conditions and preferred model. You approve the profile before any
+circulation.
+
+16.2. Where it is circulated
+  • In the dashboard of MSMEs and start-ups registered on the platform, according to their
+    sector.
+  • In the dashboard of buyers, who can signal their interest or match your technology with
+    their technical bottlenecks.
+  • At the Programme’s events, which are held by invitation.
+
+16.3. Matching with technical bottlenecks
+Buyers post their “technical bottlenecks” on the platform, i.e. needs they cannot meet locally. A
+company may post a bottleneck anonymously, provided it discloses its identity to the Programme.
+The desk matches these bottlenecks with registered technologies.
+
+16.4. Confidential information
+No confidential information is passed to a candidate without a prior signed non-disclosure
+agreement. See Chapter 22.
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 35
+
+
+
+
+CHAPTER 17
+
+Step 4 — Choosing the Congolese partner
+
+  STEP 4
+
+  Partner qualification
+  Candidate companies are diagnosed and checked before any negotiation.
+
+
+
+17.1. How the partner is assessed
+ Item                      What the Programme checks
+
+ IVP-MPME diagnosis        Classification from D to A on five pillars; GCL Attestation for classes A and
+                           B
+
+ Beneficial ownership      Declaration of beneficial owners; nominee (front-person) exclusion clause
+
+ Social                    Social veto in case of serious breaches towards workers
+
+ Technical capacity        Premises, equipment, staff, access to energy and inputs
+
+ Financial capacity        Financial position, capacity to invest and co-finance
+
+ Market access             Letters of interest or existing relationships with buyers
+
+17.2. Your role in the choice
+  • The Programme presents a shortlist of qualified candidates, with their diagnosis.
+  • You meet the candidates, on site or remotely, and visit their facilities.
+  • The final choice is yours, together with the partner. The Programme imposes no
+    partner.
+  • If no candidate is suitable, the Programme may propose the joint company model
+    (Model C).
+                                                                       GCL-GBC-2026-01-EN · Draft v1.0 · 36
+
+
+
+
+CHAPTER 18
+
+Step 5 — Negotiation and signature
+
+  STEP 5
+
+  Partnership agreement
+  The parties negotiate and sign an agreement, then complete the formalities in the DRC.
+
+
+
+18.1. Content of the agreement
+  • Purpose, territory, term and any exclusivity.
+  • Financial terms (upfront fee, royalties, assignment price or equity stake).
+  • Transfer programme: documentation, training, assistance, milestones.
+  • Ownership of improvements developed in Congo.
+  • Quality, confidentiality and compliance obligations.
+  • Follow-up commitments towards the Programme (measurement of local maturity).
+  • Governing law and dispute resolution.
+
+18.2. Formalities in the DRC
+  LEGAL PROVISION
+  Under Law No. 82-001 of 7 January 1982 on industrial property: every voluntary licence contract
+  must be in writing, signed, deposited as an original and registered with the ministry responsible
+  for industrial property (art. 65), within three months of being granted (art. 83). Assignments of
+  rights must be recorded in writing and entered in the register, on pain of invalidity (art. 50).
+
+  • Under the Programme’s rule, patent filing fees in the DRC are borne by the company
+    benefiting from the transfer.
+  • The Programme helps you identify the formalities, but each party remains responsible
+    for its own legal, tax and customs obligations.
+  OUR ADVICE
+  Have the agreement reviewed by counsel familiar with Congolese law. The Programme can
+  direct you to professionals, without exclusive recommendation.
+                                                                           GCL-GBC-2026-01-EN · Draft v1.0 · 37
+
+
+
+
+CHAPTER 19
+
+Step 6 — Transfer and local maturity
+
+  STEP 6
+
+  Supported transfer
+  The technology is learned, adapted and validated under Congolese conditions.
+
+
+
+19.1. Phases of the transfer
+ Phase                    Content                                                 Local maturity
+                                                                                  measurement
+
+ Preparation              Documentation, training plan, equipment orders,         Month 0: baseline
+                          adaptation of inputs
+
+ Installation and         Assembly, commissioning, staff training, first trials   Month 6
+ training
+
+ Validation               Pilot batches, trials at a buyer’s premises, quality    Month 12
+                          control, adjustments
+
+ Ramp-up                  Regular production, integration of local suppliers      Month 24
+
+ Mastery                  Autonomous production, maintenance provided             Month 36
+                          locally
+
+19.2. Tools used
+  • The Programme’s readiness grid measures the local level at each milestone.
+  • The Industrialisation Technical File (DTI) documents the process as actually
+    implemented in Congo.
+  • Validation sites and pilot batches at a buyer’s premises validate levels 7 to 9 under
+    real conditions; student-researchers of the company thesis-project can adapt the
+    process or replace an imported input.
+  KEY TAKEAWAYS
+  It is the local readiness level, not the origin level, that shows whether the transfer has succeeded.
+  It also feeds the Programme’s impact indicators.
+                                                                     GCL-GBC-2026-01-EN · Draft v1.0 · 38
+
+
+
+
+CHAPTER 20
+
+Step 7 — Production, market and follow-up
+
+  STEP 7
+
+  Production and market access
+  The Congolese company produces, sells and improves; the Programme keeps following up.
+
+
+
+ • Supplier listing: the attested company is presented to buyers in the relevant sectoral
+   desk.
+ • Firm Order: where reserved-market contracts are concluded with buyers, localised
+   production may compete for them, under the conditions of the scheme.
+ • Shared value: the Programme measures the share of value retained in Congo with the
+   Shared Value Index (IVP), whose reference threshold is 0.65.
+ • Follow-up: the Programme monitors the company throughout the local maturity
+   measurement period and, with the parties’ consent, publicises the desk’s successes.
+ PROGRAMME TOOL — NOT A STATE INSTRUMENT
+ IVP = (S + F + R + E + P) / CF: wages, purchases from local suppliers, research, taxes and
+ profits accruing to Congolese partners, divided by turnover. Royalties paid abroad are legitimate;
+ they are simply not counted in the value retained in Congo.
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 39
+
+
+
+
+PART IV
+
+Protecting your intellectual property in the DRC
+
+CHAPTER 21
+
+The Congolese legal framework
+A patent only protects the invention in the countries where it has been filed and maintained.
+Before any transfer, check the status of your technology in the DRC.
+
+21.1. Applicable texts
+  LEGAL PROVISION
+  Law No. 82-001 of 7 January 1982 on industrial property.
+  Paris Convention for the Protection of Industrial Property: the DRC has been a party since 31
+  January 1975; an application filed in the DRC may claim the priority of an earlier application filed
+  in another Paris Union country.
+  WTO TRIPS Agreement: the DRC is a member of the World Trade Organization.
+                                                                            GCL-GBC-2026-01-EN · Draft v1.0 · 40
+
+
+
+
+21.2. What you need to know
+ Topic              Rule                                                                   Source
+
+ Filing route       National filing only: the DRC is not party to the Patent               WIPO
+                    Cooperation Treaty (PCT), nor a member of OAPI or ARIPO
+
+ Types of patent    Invention patent, improvement patent and import patent (for            Law 82-001, art.
+                    an invention already patented abroad)                                  5
+
+ Term               Twenty years from filing (fifteen years for drug-related               Art. 36 and 37
+                    inventions); import and improvement patents end with the
+                    main patent
+
+ Agent              A non-Congolese applicant domiciled abroad must elect an               Art. 18
+                    address for service with a Congolese agent
+
+ Licences           Written contract, deposited and registered with the ministry           Art. 65 and 83
+                    within three months
+
+ Third-party        Patents and licences bind third parties only after publication         Art. 60
+ effect
+
+ Assignments        In writing and entered in the register, on pain of invalidity          Art. 50
+
+ Working            The holder must work, or have worked, the invention                    Art. 54 and 64 to
+                    industrially in the DRC within the legal time limits; failing that,    82
+                    non-voluntary licences may be requested
+
+This last point deserves your attention: under Congolese law, a patent that is not worked in the
+country may become subject to non-voluntary licences. A licence or a joint company organised
+through the desk is a way of working your invention in the DRC, within a framework you control.
+
+  POINT TO BE VALIDATED BY THE PROGRAMME
+  The above summary is based on the text of Law No. 82-001 published by WIPO (WIPO Lex) and
+  WIPO information on the DRC’s treaty membership. It must be reviewed by an industrial property
+  lawyer before publication, in particular to check any regulatory changes and the fees in force.
+
+  OUR ADVICE
+  If your technology is not protected in the DRC, anyone may exploit it there. A partnership
+  nonetheless remains valuable: your know-how, processes, brand, training and assistance cannot
+  be copied.
+                                                                   GCL-GBC-2026-01-EN · Draft v1.0 · 41
+
+
+
+
+CHAPTER 22
+
+Confidentiality and Programme rules
+22.1. Before disclosure
+  • A non-disclosure agreement is signed with each candidate before any confidential
+    information is passed on.
+  • You decide the level of information disclosed at each stage: public profile, restricted
+    technical file, full documentation after signature.
+  • Programme staff, Technical Committee members and auditors are bound by
+    confidentiality and declare their conflicts of interest.
+
+22.2. Intellectual property within the Programme
+  • The Programme applies default rules, adjustable by agreement, with no fixed
+    percentage.
+  • Your prior rights remain yours. The agreement specifies the ownership and use of
+    improvements developed in Congo.
+  • Where a Congolese student-researcher or laboratory contributes to adapting the
+    technology, their rights and recognition are set out in the project agreement.
+  • The Programme does not file patents in its own name on your technology.
+
+22.3. Fighting counterfeiting
+The Programme refuses any project that would reproduce a protected technology without right. If
+a company supported by the Programme were to exploit your technology without authorisation,
+you may report it to the Programme’s integrity address; the case is handled under the ethics rules
+and may lead to the company’s exclusion.
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 42
+
+
+
+
+PART V
+
+Investing securely
+
+CHAPTER 23
+
+Legal guarantees
+A foreign investor’s first questions concern the security of the investment and the ability to
+enforce rights. Congolese law offers several guarantees.
+
+23.1. The Investment Code
+  LEGAL PROVISION
+  Law No. 004/2002 of 21 February 2002 on the Investment Code provides a liberal framework:
+  foreign investors operate under the same conditions as local investors, with guarantees for
+  repatriation of profits and protection against expropriation.
+  To benefit from the Code’s incentives, approval must be obtained from the National Agency for
+  Investment Promotion (ANAPI) before the investment is made.
+
+
+23.2. Dispute settlement
+ Instrument                        What it provides
+
+ ICSID Convention (World           Ratified by the DRC on 29 April 1970: international arbitration of
+ Bank)                             disputes between a State and a foreign investor
+
+ OHADA                             The DRC joined the Organisation for the Harmonisation of Business
+                                   Law in Africa (authorising Law No. 10/002 of 11 February 2010):
+                                   company, security-interest and arbitration law shared by seventeen
+                                   States
+
+ New York Convention               The DRC is a party: foreign arbitral awards can be recognised and
+                                   enforced in the DRC
+                                                                  GCL-GBC-2026-01-EN · Draft v1.0 · 43
+
+
+
+
+23.3. Special economic zones
+Law No. 14/022 of 7 July 2014 sets the special economic zone regime. It was amended by
+Ordinance-Law No. 23/021 of 11 September 2023, which now writes into law the tax, quasi-tax
+and customs advantages granted in these zones. Large-scale production arising from the desk
+can locate there; the NMVF validation hub is used for pilot batches.
+
+  OUR ADVICE
+  Have your adviser confirm the most advantageous regime for your project (Investment Code,
+  special economic zone or ordinary law): these regimes cannot always be combined.
+                                                                      GCL-GBC-2026-01-EN · Draft v1.0 · 44
+
+
+
+
+CHAPTER 24
+
+Getting paid: royalties, foreign exchange and
+tax
+24.1. Tax on the sums you receive
+ Payment                      Treatment in the DRC                                   Source
+
+ Royalties (licence, know-    20% withholding tax, charged on the net amount of      PwC Worldwide
+ how)                         royalties. If the Congolese company bears the tax,     Tax Summaries
+                              the effective rate is 25%
+
+ Services (technical          14% withholding tax on services rendered by non-       KPMG, DRC
+ assistance, training         residents                                              fiscal guide
+ invoiced separately)
+
+ Dividends (Model C)          20% withholding tax in principle                       EY, Worldwide
+                                                                                     tax guide
+
+24.2. Tax treaties
+The DRC applies double taxation treaties with Belgium and South Africa, providing reduced
+rates for dividends, interest and royalties. For other countries, Congolese withholding tax applies
+at the standard rate; depending on your country’s legislation, it may give rise to a tax credit.
+
+24.3. Transferring funds abroad
+  • Royalties and licence fees are among the service transactions governed by the foreign
+    exchange regulations of the Central Bank of Congo: they are based on a contract
+    and go through an authorised bank.
+  • The Investment Code guarantees the repatriation of investment profits.
+  • A licence agreement registered with the ministry (Chapter 18) and compliant invoices
+    make transfers easier.
+                                                                                GCL-GBC-2026-01-EN · Draft v1.0 · 45
+
+
+
+
+  POINT TO BE VALIDATED BY THE PROGRAMME
+  The rates and foreign exchange rules summarised here come from international tax guides and
+  must be confirmed by a tax adviser and an authorised bank in the DRC, against the finance law
+  and foreign exchange regulations in force on the date of signature.
+
+  KEY TAKEAWAYS
+  Specify in the agreement who bears the withholding tax, the payment currency and the bank
+  involved. These three points prevent most royalty disputes.
+
+
+
+CHAPTER 25
+
+Risks and how to protect yourself
+The Programme does not hide the risks. It helps identify them and protect against them.
+
+ Risk                  Reality                                         Protection
+
+ Security              The east of the country experiences             The Programme focuses its first actions
+                       conflict; political violence insurance          on Kinshasa, Kongo Central and the
+                       premiums there rose sharply in 2025             Katanga region; case-by-case analysis
+
+ Political risk        Expropriation, currency inconvertibility,       Insurance from the African Trade
+                       breach of contract by a public entity           Insurance Agency (ATI), of which the
+                                                                       DRC is a member; Investment Code
+                                                                       guarantees; ICSID
+
+ Partner failure       Delays, insufficient quality, financial         Prior diagnosis and audit; maturity
+                       difficulties                                    milestones; termination clauses (Chapter
+                                                                       26)
+
+ Counterfeiting        Copying of the technology                       Patent filed in the DRC; non-disclosure
+                                                                       agreement; exclusion of infringing
+                                                                       companies
+
+ Payment               Late royalties, foreign exchange                Audited sales statements; authorised
+                       constraints                                     bank; guarantees in the agreement
+
+ Corruption            Undue solicitations                             Programme integrity rules; confidential
+                                                                       reporting
+
+Sources: ATI, press release on the DRC’s membership; Global Finance Magazine, November 2025.
+                                                                         GCL-GBC-2026-01-EN · Draft v1.0 · 46
+
+
+
+
+CHAPTER 26
+
+If the partnership fails
+A technology holder needs to know how to recover their rights if things go wrong. The
+Programme recommends including the following clauses in every agreement.
+
+26.1. Grounds for termination
+  • Non-payment of royalties after an unanswered formal notice.
+  • Failure to reach local maturity milestones at months 12 and 24, without an accepted
+    recovery plan.
+  • Counterfeiting, unauthorised assignment, breach of confidentiality.
+  • Bankruptcy or loss of the GCL Attestation for fraud or serious breach.
+
+26.2. What happens on termination
+ Measure                  Content
+
+ Return                   Return of all technical documentation, software and trade secrets; certificate
+                          of destruction of copies
+
+ End of exploitation      Licensed manufacturing stops; stock sold off under agreed rules
+
+ Deregistration           Recording of the end of the licence in the ministry’s register
+
+ Non-compete              Ban on exploiting the technology or a copy for an agreed period
+
+ Replacement              The Programme proposes a new shortlist of qualified partners within an
+                          agreed time
+
+26.3. The Programme’s mediation
+Before any termination, the Programme may offer mediation and a recovery plan: extra training,
+adjusted schedule, search for financing. It does not act as judge: the parties’ rights remain those
+of the agreement and its dispute resolution mechanism.
+                                                                       GCL-GBC-2026-01-EN · Draft v1.0 · 47
+
+
+
+
+PART VI
+
+Rules of engagement
+
+CHAPTER 27
+
+Our commitments
+Commitment                What it means for you
+
+Transparency              Criteria, steps and time limits are written down and applied to everyone in
+                          the same way
+
+Neutrality                The Programme favours no country or partner; any stake held by GCL
+                          Group SAS is disclosed
+
+Confidentiality           Your information is circulated only with your consent and under a non-
+                          disclosure agreement
+
+Time limits               Completeness check within five working days; reasoned decisions notified
+                          in writing
+
+Single point of contact   One person follows your file from start to finish
+
+Appeal                    Any decision may be appealed under the Programme’s rules of juries and
+                          committees
+
+No solicitation           No Programme staff member is authorised to ask you for a personal
+                          payment, gift or advantage
+                                                             GCL-GBC-2026-01-EN · Draft v1.0 · 48
+
+
+
+
+CHAPTER 28
+
+Your commitments
+ • Provide accurate and complete information, and report any change (assignment of the
+   patent, litigation, withdrawal of an authorisation).
+ • Only offer technologies to which you hold the rights.
+ • Genuinely train the partner’s staff and transfer the agreed know-how.
+ • Comply with Congolese law, including tax, labour and foreign-exchange rules, and
+   with applicable international sanctions.
+ • Pay no bribe or undue advantage to anyone to obtain a partnership, an authorisation or
+   a contract.
+ • Take part in the local maturity measurements at the planned milestones.
+ • Comply with the Programme’s visual identity guidelines for any mention of the
+   partnership.
+                                                                  GCL-GBC-2026-01-EN · Draft v1.0 · 49
+
+
+
+
+CHAPTER 29
+
+Integrity, data and complaints
+29.1. Reporting a problem
+Any suspicion of corruption, fraud, counterfeiting or conflict of interest can be reported
+confidentially to ethique@generationcontenulocal.cd. No retaliation is tolerated against anyone
+reporting in good faith.
+
+29.2. Your personal data
+The data you provide are processed by the Génération Contenu Local Incubator, as data
+controller, in accordance with its Data Protection and IT Security Policy (GCL-PDS-2026-01). To
+exercise your rights: protection.donnees@generationcontenulocal.cd.
+
+29.3. Complaints and disputes
+  • A complaint about the service is addressed to your point of contact, then, failing a
+    satisfactory answer, to the General Coordination.
+  • A challenge to a Technical Committee decision follows the Programme’s appeal
+    procedure.
+  • Disputes between you and your partner are governed by the agreement binding you.
+    The Programme may offer mediation, without acting as judge.
+                                                              GCL-GBC-2026-01-EN · Draft v1.0 · 50
+
+
+
+
+PART VII
+
+Practical information
+
+CHAPTER 30
+
+Preparing your visit
+30.1. What the Programme arranges
+ • A visit programme: meetings with shortlisted MSMEs, visits to facilities and
+   laboratories, meetings with buyers.
+ • Institutional meetings with the Programme’s focal points in the relevant ministries,
+   where useful.
+ • Support from your single point of contact during your stay in Kinshasa or in the
+   provinces.
+ • The June 2028 business mission, organised around the Local Content Share Award
+   (Chapter 7).
+
+30.2. What remains at your expense
+ • Entry formalities, travel, accommodation and insurance, except for the June 2028
+   business mission, for which the Programme covers invited holders’ travel,
+   accommodation and local transport.
+ • The choice of your legal counsel and industrial property agent.
+
+30.3. Good to know
+ • The official and business language is French. The Programme can arrange English
+   interpretation at meetings.
+ • The economy is largely dollarised; the Congolese franc is the national currency.
+ • Major buyers are based in Kinshasa, Kongo Central (ports) and the Katanga region
+   (Haut-Katanga and Lualaba, for mining). The Programme is opening provincial
+   branches there.
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 51
+
+
+
+
+  OUR ADVICE
+  Before you travel, check your country’s official advice on formalities and security, and contact the
+  relevant DRC embassy for your visa.
+
+
+
+CHAPTER 31
+
+Timeline and contacts
+31.1. Timeline
+ Date                               Milestone
+
+ 20 November 2026                   Platform and registrations open
+
+ 30 November 2026                   Official launch of the Programme, in Kinshasa
+
+ 30 November 2026                   Opening of the call for applications from technology holders (TRL 9)
+                                    and of the call for technical bottlenecks from companies, on launch
+                                    day
+
+ 30 June 2027                       Close of the Pioneer Offer (Founding Technology Partners)
+
+ 31 December 2027                   Planned opening of the Cash-Flow Direct service
+
+ 28 to 30 June 2028                 Technology holders’ business mission and Local Content Share
+                                    Award, in Kinshasa
+
+31.2. Contacts
+ For                                Contact
+
+ Registration                       generationcontenulocal.cd/inscription
+
+ Turnkey Patent Desk                brevets@generationcontenulocal.cd
+
+ Partnerships and technology        Kevin NGUNZA · partenariats@generationcontenulocal.cd · +243 82
+ transfer                           36 74 598
+
+ General information                contact@generationcontenulocal.cd · +243 82 999 0005
+
+ Integrity                          ethique@generationcontenulocal.cd
+
+ Personal data                      protection.donnees@generationcontenulocal.cd
+
+ Headquarters                       Génération Contenu Local Incubator, Boulevard Sendwe No. 5058,
+                                    Kalamu, Kinshasa
+                                                                         GCL-GBC-2026-01-EN · Draft v1.0 · 52
+
+
+
+
+APPENDIX A
+
+File checklist
+       Document
+
+☐      Completed registration form FE-GCL-BREVET-2026
+
+☐      Patent titles (numbers, countries, filing and expiry dates) or description of the know-how
+
+☐      Proof of rights: ownership, licence agreements, chain of title
+
+☐      Customer references with consent to be contacted
+
+☐      Volumes sold and period of operation
+
+☐      Certificates, approvals and authorisations
+
+☐      Non-confidential description of the technology (technology profile)
+
+☐      Production requirements: equipment, inputs, energy, skills, minimum volume
+
+☐      Preferred model and training and assistance commitments
+
+☐      Integrity and sanctions compliance declaration
+
+☐      Status of the technology in the DRC (patent filed or not)
+
+
+
+APPENDIX B
+
+Glossary
+Term                         Definition
+
+TRL                          Technology readiness level, from 1 (principle observed) to 9 (technology
+                             proven in commercial operation), according to the Programme’s grid GCL-
+                             TRL-2026-01
+
+MSME (MPME)                  Micro, small and medium-sized enterprises; start-ups are a beneficiary
+                             category in their own right
+
+Buyer (donneur d’ordre)      Large company or public purchaser that buys goods and services and
+                             awards subcontracts
+
+Technical bottleneck         A technical need that a buyer cannot meet locally
+                                                                  GCL-GBC-2026-01-EN · Draft v1.0 · 53
+
+
+
+
+Term                   Definition
+
+IVP-MPME Grid          The Programme’s diagnostic grid, on five pillars, which classifies MSMEs
+                       from D to A
+
+GCL Attestation        Attestation issued by the Incubator to class A and B MSMEs after an audit
+
+IVP                    Shared Value Index (Indice de valeur partagée): share of value retained in
+                       Congo; reference threshold 0.65
+
+DTI                    Industrialisation Technical File (GCL-DTI-2026-01)
+
+NMVF                   National Manufacturing Venture Fellowship, the Programme’s industrial
+                       bootcamp
+
+Firm Order (Commande   Scheme of reserved-market contracts concluded with buyers
+Ferme)
+
+Co-Research & Tech     Desk that creates joint companies under Congolese law to produce
+Transfer               transferred technologies
+                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 54
+
+
+
+
+APPENDIX C
+
+Model non-disclosure agreement — key
+clauses
+Clause                  Recommended content
+
+Parties                 The holder; the Congolese candidate; the Programme, as facilitator bound
+                        by confidentiality
+
+Protected information   Any technical, commercial or financial information marked confidential or
+                        disclosed orally and confirmed in writing
+
+Use                     Solely to assess the partnership; no reverse engineering
+
+Authorised persons      Named list of persons with access to the information
+
+Term                    During negotiations and five years after, or longer for trade secrets
+
+Return                  Return or destruction of information at the end of discussions
+
+Exceptions              Information already public, already known or required by law
+
+Law and disputes        Governing law and arbitration, preferably under OHADA law or international
+                        rules
+                                                                        GCL-GBC-2026-01-EN · Draft v1.0 · 55
+
+
+
+
+APPENDIX D
+
+Model letter of intent
+[Place], [date]
+
+Subject: Intention to partner for the production of [technology] in the Democratic Republic of the
+Congo
+
+[Holder], represented by [name, title], and [Congolese company], represented by [name, title],
+declare their intention to study the production in the DRC of [technology], protected by [patent
+No.], under the Turnkey Patent Desk of the Génération Contenu Local Programme.
+
+The parties are considering the [licence / assignment / joint company] model. They agree to
+exchange the necessary information under a non-disclosure agreement, to visit the facilities and
+to negotiate an agreement within [period].
+
+This letter creates no obligation to conclude, except for the confidentiality and good-faith
+undertakings.
+
+Signatures: [holder]       [Congolese company]             Programme endorsement
+
+
+APPENDIX E
+
+Licence term sheet
+ Item                        To be negotiated
+
+ Technology and titles       Patents, know-how, trademarks, software concerned
+
+ Territory                   DRC and, where applicable, other countries in the region
+
+ Exclusivity                 Exclusive, non-exclusive, exclusive for one sector
+
+ Term                        Initial term; renewal conditions
+
+ Upfront fee                 Amount; schedule linked to milestones
+
+ Royalty                     Rate; base (net sales); any annual minimum; grace period
+
+ Tax                         Party bearing the withholding tax; payment currency and bank
+
+ Transfer                    Documentation; training (duration, number of people); assistance;
+                             milestones
+                                                                  GCL-GBC-2026-01-EN · Draft v1.0 · 56
+
+
+
+
+Item                  To be negotiated
+
+Supplies              Parts supplied by the holder; localisation schedule for parts
+
+Quality               Standards; control; holder’s audit right
+
+Improvements          Ownership and use of improvements developed in Congo
+
+Programme follow-up   Maturity measurements at months 0, 6, 12, 24 and 36; report sharing
+
+Termination           Grounds; return; non-compete (Chapter 26)
+
+Law and disputes      Governing law; Programme mediation; arbitration
+                                                                    GCL-GBC-2026-01-EN · Draft v1.0 · 57
+
+
+
+
+APPENDIX F
+
+Points to be validated before release
+No   Point                                       Proposal
+.
+
+1    Summary of Congolese law (Chapter 21)       Review by an industrial property lawyer and a tax
+     and tax (Chapter 24)                        adviser
+
+2    Scale of TRL 9 verification costs           Set an internal scale (desk review, remote
+                                                 demonstration, site visit) as the basis for quotes
+
+3    Address                                     Create the address and assign it to the desk
+     brevets@generationcontenulocal.cd           manager before 30 November 2026
+
+4    Sector market profiles (Chapter 4)          Prepare them with buyers and update them every
+                                                 year
+
+5    Desk Technical Committee                    Appoint the members and the independent figure;
+                                                 publish the composition in 2027
+
+6    Internal note on the transfer support fee   Record the validated parameters (rate, term, cap,
+                                                 IVP-linked reduction), which are not published
+

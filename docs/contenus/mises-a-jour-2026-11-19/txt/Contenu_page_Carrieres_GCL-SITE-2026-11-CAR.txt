@@ -1,0 +1,164 @@
+      INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                       GÉNÉRATION CONTENU LOCAL
+
+                Contenu de la page « Carrières et engagement »
+       Note pour l’équipe de développement · Référence GCL-SITE-2026-11-CAR · 18 novembre 2026
+
+ Fiche du document
+ Page concernée                                           /carrieres, « Carrières et engagement » (emplois,
+                                                          stages, volontariat)
+ Où la placer                                             Menu « Participer » et pied de page, rubrique «
+                                                          Le Programme »
+ Adresse dédiée                                           carriere@generationcontenulocal.cd (boîte à
+                                                          créer)
+ Employeur                                                L’Incubateur Génération Contenu Local (IGCL-
+                                                          ASBL), y compris pour les postes de GCL
+                                                          Group SAS
+
+
+ Lecture des encadrés
+ Les encadrés jaunes « Règle du Programme » sont des consignes pour le développeur. Les mentions
+ [H1], [H2], [Bouton] et [Encadré] indiquent la mise en forme ; le reste est le texte à afficher.
+
+
+1. Le texte de la page
+[H1] Carrières et engagement
+[Sous-titre] Rejoindre les bâtisseurs du contenu local — Emplois · Stages · Volontariat
+« Le Congo se construira avec ses propres talents. Venez en être. »
+Le Programme Génération Contenu Local (GCL) est une initiative privée d’intérêt public. Il relie les
+grandes entreprises, la recherche universitaire et les jeunes entrepreneurs, pour que la valeur produite
+sur le sol congolais profite d’abord aux Congolais. Il s’appuie sur la loi n° 26/018 relative au contenu
+local, sur la loi n° 26/017 relative à la sous-traitance et, pour son volet recherche, sur la loi n° 26/031
+relative à la recherche scientifique, technologique et à l’innovation.
+Le Programme agit à l’échelle nationale, dans ses cinq zones : Zone Orientale, Espace Katanga, Kivu,
+Espace Grand Kasaï et Espace Congo Ouest.
+[Encadré] Candidatures spontanées ouvertes — Dans le cadre du lancement du Corps des
+Pionniers GCL, nous recevons dès maintenant les candidatures spontanées pour les trois volets :
+emplois, stages et volontariat. Envoyez votre dossier par le formulaire ci-dessous ou à
+carriere@generationcontenulocal.cd.
+Qui recrute ? L’Incubateur Génération Contenu Local (IGCL-ASBL) conduit l’ensemble des
+recrutements du Programme, y compris pour GCL Group SAS. Chaque offre précise l’entité et le
+service auxquels le poste est rattaché.
+[H2] Pourquoi nous rejoindre
+  •     Un impact national direct : chaque mission contribue à garder la valeur ajoutée au Congo et
+        à créer des emplois durables.
+
+                           Page Carrières et engagement — GCL-SITE-2026-11-CAR — page 1
+  •     Le terrain : vous travaillez avec des grandes entreprises, des MPME, des chercheurs et des
+        communautés de tout le pays.
+  •     Le mérite : ni rente, ni complaisance. Seuls comptent la compétence, la rigueur et les
+        résultats.
+  •     La formation continue : vous êtes formé aux méthodes du Programme (diagnostic selon
+        l’Indice de Valeur Partagée, accompagnement des MPME, normes QHSE, gestion de projet).
+  •     Le soin de la personne : comme tous les bénéficiaires, les membres de l’équipe ont accès à la
+        cellule d’écoute du Programme, gratuite et confidentielle.
+[H2] Volet 1 — Emplois
+Nous recrutons des profils qualifiés dans les pôles suivants :
+  •     Diagnostic et conformité : analystes du diagnostic des MPME selon l’Indice de Valeur
+        Partagée (IVP), vérification de la propriété réelle des MPME, conformité aux lois sur le
+        contenu local et la sous-traitance.
+  •     Financement des MPME et Cash-Flow Direct (GCL Group SAS) : analystes des risques,
+        gestionnaires d’opérations sur comptes séquestres, juristes en droit des affaires OHADA. Le
+        service Cash-Flow Direct ouvre le 31 décembre 2027.
+  •     Accompagnement des MPME : consultants QHSE, ingénieurs méthodes, spécialistes de la
+        chaîne d’approvisionnement, chargés du référencement des MPME auprès des grandes
+        entreprises.
+  •     Recherche et innovation : chargés du Mémoire-projet d’entreprise et de la Triade
+        d’Innovation, chefs de projet en transfert de technologie.
+  •     Foi et Prospérité et mobilisation des communautés : coordinateurs des communautés
+        partenaires, chargés du suivi des projets de fidèles.
+  •     Plateforme numérique et données : développeurs, analystes de données, administrateurs de
+        systèmes.
+Comment se passe le recrutement
+  1.    Dépôt de la candidature : CV et lettre de motivation.
+  2.    Étude de cas pratique, à rendre sous 72 heures.
+  3.    Entretien devant un jury de recrutement.
+[H2] Volet 2 — Stages
+A. Stages académiques et professionnels (3 à 6 mois)
+  •     Pour qui : étudiants et jeunes diplômés de toutes les universités et de tous les instituts
+        supérieurs du pays, ainsi que de la diaspora — notamment ingénieurs, chimistes,
+        informaticiens, économistes, juristes et communicants.
+  •     La mission : intégrer une équipe opérationnelle sur des missions réelles, par exemple le
+        diagnostic de MPME sous-traitantes, la modélisation financière, l’appui au référencement des
+        MPME ou la logistique des événements.
+  •     Ce que vous recevez : l’encadrement d’un mentor du Programme ; une attestation de stage
+        numérique, vérifiable en ligne ; une collation pendant vos jours de présence.
+Les stages ne donnent pas lieu à une indemnité.
+B. Le Mémoire-projet d’entreprise
+Vous êtes finaliste et votre travail de fin d’études peut résoudre un problème industriel concret ? Le
+Mémoire-projet d’entreprise transforme votre recherche en projet d’entreprise. Il s’inscrit dans la
+
+
+                          Page Carrières et engagement — GCL-SITE-2026-11-CAR — page 2
+Triade d’Innovation : l’étudiant-chercheur, son encadreur scientifique et le laboratoire de son
+université. Ses sujets sont organisés autour des douze guichets sectoriels du Programme.
+Les candidatures au Mémoire-projet se font dans le parcours étudiant de la plateforme.
+[H2] Volet 3 — Le Corps des Pionniers GCL (volontariat)
+Vous êtes professionnel, chercheur, cadre de la diaspora ou jeune diplômé, et vous voulez donner un
+peu de votre temps au contenu local ? Rejoignez le Corps des Pionniers GCL, lancé cette année.
+  •     Mentorat : accompagner 2 à 4 heures par semaine une MPME, un porteur de Mémoire-projet
+        ou un fidèle entrepreneur de Foi et Prospérité.
+  •     Relais Campus : animer des séances d’information dans les universités et les instituts, en lien
+        avec le Campus Tour, gratuit pour tous les établissements.
+  •     Expertise à distance : participer à des groupes d’experts sur la production locale de biens
+        aujourd’hui importés (chimie, plasturgie, numérique, énergie).
+  •     Sensibilisation : rédiger des articles, animer les réseaux du Programme et faire connaître la
+        loi sur le contenu local.
+Reconnaissance : chaque Pionnier reçoit une Attestation d’engagement volontaire GCL,
+numérique, avec QR code, signature et sceau électroniques, et accède au réseau des partenaires du
+Programme.
+[H2] Formulaire de candidature
+Choisissez votre voie : ( ) Emploi — candidature à une offre publiée · ( ) Emploi — candidature
+spontanée · ( ) Stage académique ou professionnel · ( ) Corps des Pionniers GCL (volontariat). Pour
+le Mémoire-projet d’entreprise, rendez-vous dans le parcours étudiant de la plateforme.
+Informations personnelles : nom, post-nom, prénom ; téléphone et WhatsApp ; adresse
+électronique ; ville, province et zone (Zone Orientale, Espace Katanga, Kivu, Espace Grand Kasaï ou
+Espace Congo Ouest).
+Domaine de compétence principal : génie industriel, métallurgie, chimie, informatique, droit des
+affaires, finances et comptabilité, QHSE, logistique, communication, autre.
+Disponibilité : plein temps, temps partiel, en fin d’études, quelques heures par semaine.
+Pièces jointes (PDF) : CV à jour (obligatoire) ; lettre de motivation d’une page au plus (obligatoire) ;
+résumé du sujet de recherche (facultatif).
+☐ J’accepte que mes données soient traitées par l’Incubateur Génération Contenu Local pour ma
+candidature et conservées douze mois dans le vivier de talents. Contact :
+protection.donnees@generationcontenulocal.cd
+[Bouton] Envoyer ma candidature
+Vous pouvez aussi écrire à carriere@generationcontenulocal.cd.
+[H2] Nos engagements envers les candidats
+  •     Accusé de réception de toute candidature complète.
+  •     Réponse sous quinze jours ouvrés pour les candidatures à une offre publiée. Les
+        candidatures spontanées sont conservées douze mois dans notre vivier, et nous vous
+        contactons dès qu’une mission correspond à votre profil.
+  •     Une sélection fondée sur les compétences, sans favoritisme ni discrimination liée au sexe, à
+        la religion, à l’origine ou au handicap.
+
+
+                          Page Carrières et engagement — GCL-SITE-2026-11-CAR — page 3
+  •     Aucun frais, jamais : le Programme ne demande aucune somme d’argent pour un
+        recrutement, un stage ou une inscription. Toute demande de ce type est une fraude : signalez-
+        la sur la page « Transparence et équité » (formulaire « Signaler une sollicitation suspecte »)
+        ou au +243 82 999 0005.
+« Le destin industriel du Congo ne sera pas importé. Il sera conçu, bâti et défendu par ses propres
+talents. »
+Génération Contenu Local est une initiative portée par l’Incubateur Génération Contenu Local.
+
+
+2. Consignes pour le développeur
+ Règle du Programme
+ Formulaire. Les candidatures sont enregistrées dans un espace réservé à l’équipe de recrutement
+ de l’Incubateur, jamais visible des autres utilisateurs. Accusé de réception automatique par courriel.
+ Les CV et lettres sont conservés douze mois puis supprimés automatiquement, sauf nouvel accord
+ du candidat. La case de consentement est obligatoire pour envoyer.
+ Offres publiées. Prévoir une liste des offres en cours (intitulé, entité — IGCL-ASBL ou GCL
+ Group SAS —, service, zone, date limite) ; tant qu’aucune offre n’est publiée, afficher : « Aucune
+ offre publiée pour le moment. Les candidatures spontanées sont ouvertes. »
+ Vocabulaire. « MPME », jamais « PME » ; « attestation », jamais « certification » ; aucune
+ université nommée ; aucun montant de salaire ni d’indemnité.
+ Boîte électronique. La boîte carriere@generationcontenulocal.cd est à créer, avec une réponse
+ automatique qui rappelle que le Programme ne demande jamais d’argent.
+
+
+
+
+                          Page Carrières et engagement — GCL-SITE-2026-11-CAR — page 4
+

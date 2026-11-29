@@ -1,0 +1,392 @@
+              PROGRAMME GÉNÉRATION CONTENU LOCAL — MÉMOIRE-PROJET D'ENTREPRISE
+
+
+                  DOSSIER DE VALIDATION DES CAHIERS DES
+                                 CHARGES
+                                par les entreprises et les acheteurs
+              Validation en ligne, questionnaire, fiche de validation, lettres d'invitation et atelier
+
+
+
+
+ Référence                          GCL-VAL-CDC-2026-01
+
+ Version                            1.0 — novembre 2026
+
+ Éditeur                            Incubateur Génération Contenu Local (IGCL-ASBL)
+
+ Documents concernés                Recueil des 170 sujets ; Lot 5 détaillé (textile et logistique) ; Recueil complémentaire
+                                    des 275 sujets par province
+
+ Canal de validation                En ligne, sur la plateforme GCL (tableau de bord des donneurs d'ordre et des
+                                    institutions) ; ateliers et courrier en complément
+
+ Outil de suivi                     Suivi en ligne dans la plateforme ; classeur joint pour la période de transition
+
+
+
+
+Page 1 / 11
+1. Pourquoi valider les cahiers des charges
+
+Les cahiers des charges du mémoire-projet d'entreprise ont été rédigés à partir des statistiques
+d'importation, des besoins industriels connus et des obligations des lois n° 26/017 et 26/018. Ce sont des
+hypothèses de besoins solides, mais elles n'ont pas encore été confirmées par les entreprises qui
+achèteront les produits et les services des futures MPME.
+Tous les sujets des recueils sont financés et ouverts dès leur validation par une entreprise ou une
+institution. L'Incubateur apporte alors 20 000 USD pour un sujet léger, 30 000 USD pour un sujet moyen et
+50 000 USD pour un sujet lourd, complétés par un cofinancement pour les sujets lourds. La validation vérifie
+trois choses avant d'engager cet apport :
+    1. le besoin est réel : l'entreprise rencontre ce problème et achète aujourd'hui ce produit ou ce service ;
+    2. les spécifications sont les bonnes : normes, nuances, tolérances, essais et certifications
+       correspondent à ce que l'acheteur exige de ses fournisseurs ;
+    3. le marché existe : volumes, prix acceptables, délais, conditions d'agrément et de paiement
+       permettent à une MPME congolaise d'être viable.
+2. La démarche
+
+Le Programme ne peut pas rencontrer physiquement toutes les entreprises et toutes les institutions du
+pays. La validation se fait donc en ligne, sur la plateforme GCL : dans leur tableau de bord, les donneurs
+d'ordre et les institutions consultent les sujets de leur secteur, les valident ou proposent des modifications ;
+ils peuvent aussi soumettre eux-mêmes leurs sujets, puisqu'ils connaissent le mieux leurs besoins, ou
+déposer une simple problématique. Un sujet proposé par une entreprise ou une institution et déclaré
+recevable par l'Incubateur est validé par son auteur. Les MPME et les start-up voient aussi les sujets dans
+leur tableau de bord et peuvent signaler qu'elles sont capables de les réaliser. Les ateliers et l'envoi par
+courrier restent possibles, en complément, pour les entreprises et les institutions qui ne peuvent pas utiliser
+la plateforme. Le fonctionnement du module est décrit dans le cahier des charges fonctionnel GCL-SPEC-
+VAL-2026-01.
+ Étape                    Contenu                                                                       Délai indicatif
+
+ 1. Publication           Les 438 sujets sont publiés sur la plateforme avec la mention « financé       Au lancement
+                          et ouvert dès sa validation ; à valider ».
+
+ 2. Invitations           L'Incubateur invite par courriel et par SMS les entreprises et les            En continu
+                          institutions de chaque secteur, avec l'appui des fédérations
+                          professionnelles, à valider en ligne ; relances après 7 et 14 jours.
+
+ 3. Validation en ligne   L'entreprise ou l'institution remplit le questionnaire en ligne (section 3)   Dix minutes par
+                          et, si elle le souhaite, signe électroniquement une lettre d'intérêt          sujet
+                          (section 4).
+
+ 4. Vérification          L'Incubateur vérifie le compte et la réponse ; le sujet est validé, et        5 jours ouvrés
+                          l'apport est engagé.
+
+
+
+
+Page 2 / 11
+ Étape                       Contenu                                                                       Délai indicatif
+
+ 5. Mise à jour              Les cahiers à modifier sont corrigés ; le valideur confirme la nouvelle       10 jours ouvrés
+                             version en ligne ; le sujet est ouvert.
+
+ 6. Ateliers                 Un atelier par guichet peut réunir les acheteurs qui n'ont pas répondu        Selon les besoins
+ (complément)                en ligne (section 7).
+
+
+
+2.1 Statuts de validation
+ Statut                        Signification                                           Conséquence
+
+ Validé                        Au moins une entreprise ou une institution              Sujet financé et ouvert aux
+                               confirme le besoin et les spécifications.               candidatures.
+
+ Validé avec modifications     Le besoin est confirmé, mais des spécifications         Le cahier est corrigé, puis le sujet est
+                               doivent changer.                                        financé et ouvert.
+
+ Validé par le Programme       Aucune réponse dans le délai ; le comité                Sujet financé et ouvert ; cette voie est
+                               technique de l'Incubateur valide sur preuves            limitée à 20 % des sujets financés.
+                               (données d'importation, avis d'experts, étude de
+                               marché).
+
+ Non confirmé                  Aucune entreprise ne confirme le besoin.                Le sujet est revu, fusionné ou retiré.
+
+ À valider                     Aucune réponse reçue à ce jour.                         Le sujet reste publié avec cette
+                                                                                       mention.
+
+
+
+2.2 Règles de validation
+    • Sujet par sujet : chaque sujet est financé et ouvert dès sa propre validation, sans attendre celle des
+      autres.
+    • Le bon valideur : l'entreprise qui achète le produit ou le service ; lorsque le client n'est pas une
+      entreprise (eau potable, santé publique, études sociales, commande publique, culture, éducation),
+      l'institution concernée : régie, administration, zone de santé, hôpital, collectivité, université ou
+      organisation de la société civile.
+    • Engagement de l'apport : l'apport de l'Incubateur est engagé au moment de la validation, par ordre
+      de validation, dans la limite des ressources de l'exercice ; au-delà, les sujets validés sont financés en
+      priorité sur l'exercice suivant ou grâce aux cofinancements.
+    • Porteurs des sujets : les MPME et les start-up de droit congolais qui ont déjà la capacité de répondre
+      à un cahier, en particulier dans le secteur productif, peuvent porter un sujet moyen (en binôme avec
+      un jeune chercheur) ou un sujet lourd (en priorité), avec au moins un jeune chercheur associé. Elles
+      participent selon le niveau du sujet et leur trésorerie, sans que ce soit une condition (Recueil des 170
+      sujets, section 1.7). Les entreprises qui valident un sujet peuvent signaler les MPME et start-up
+      capables de le réaliser (question 15 du questionnaire).
+
+
+
+
+Page 3 / 11
+2.3 Confidentialité
+Les réponses servent uniquement à ajuster les cahiers des charges. Les volumes, les prix et les noms des
+fournisseurs actuels restent confidentiels et ne sont publiés que sous forme agrégée et anonyme. Le nom de
+l'entreprise n'apparaît dans un cahier qu'avec son accord écrit ; à défaut, le statut indique seulement «
+validé par une entreprise du secteur ». Les données personnelles sont protégées
+(protection.donnees@generationcontenulocal.cd).
+
+
+
+
+Page 4 / 11
+3. Questionnaire de validation d'un cahier des charges
+
+Ce questionnaire est rempli en ligne, dans le tableau de bord, pour chaque sujet ; la version ci-dessous sert
+aux ateliers et aux envois par courriel. Il demande dix à vingt minutes. Les montants peuvent être donnés en
+fourchette.
+ Code et intitulé du sujet
+
+ Entreprise (confidentielle si vous le
+ souhaitez)
+
+ Secteur et province
+
+ Répondant : nom et fonction
+
+ Téléphone et courriel
+
+
+
+
+A. Le besoin
+1. Ce problème existe-t-il dans votre entreprise ?
+      ☐ Oui, de façon fréquente          ☐ Oui, de façon occasionnelle   ☐ Non
+2. Comment y répondez-vous aujourd'hui (produit ou service acheté, fournisseur, pays d'origine) ?
+…………………………………………………………………………………………………………………………………………
+…………………………………………………………………………………………………………………………………………
+
+3. Combien vous coûte ce problème ou ces achats par an (fourchette en USD) ?
+      ☐ moins de 50 000      ☐ 50 000 à 500 000        ☐ 500 000 à 5 millions    ☐ plus de 5 millions
+
+B. Les spécifications
+4. Les spécifications du cahier correspondent-elles à vos exigences ?
+      ☐ Oui    ☐ Oui, avec des modifications         ☐ Non
+5. Quelles spécifications faut-il modifier, ajouter ou retirer (normes, nuances, tolérances, essais) ?
+…………………………………………………………………………………………………………………………………………
+…………………………………………………………………………………………………………………………………………
+
+6. Quelles normes, certifications ou homologations exigez-vous de vos fournisseurs pour ce produit ou ce
+service ?
+…………………………………………………………………………………………………………………………………………
+
+
+C. Volumes, prix et délais
+7. Quel volume achetez-vous par an (unités, tonnes, contrats) ?
+…………………………………………………………………………………………………………………………………………
+
+
+
+
+Page 5 / 11
+8. Quel est votre prix d'achat actuel, rendu sur votre site (fourchette) ?
+…………………………………………………………………………………………………………………………………………
+
+9. À quel prix maximal achèteriez-vous un produit local de même qualité ?
+…………………………………………………………………………………………………………………………………………
+
+10. Quel délai de livraison obtenez-vous aujourd'hui, et lequel attendez-vous d'un fournisseur local ?
+…………………………………………………………………………………………………………………………………………
+
+
+D. Conditions d'achat
+11. Comment un nouveau fournisseur est-il agréé chez vous (documents, audits, durée) ?
+…………………………………………………………………………………………………………………………………………
+
+12. Quelles sont vos conditions de paiement habituelles ?
+      ☐ comptant    ☐ 30 jours    ☐ 60 jours    ☐ 90 jours ou plus       ☐ autre : ………………
+13. Quel est, selon vous, le principal frein à l'achat d'un produit local de ce type ?
+      ☐ qualité ☐ prix     ☐ capacité et régularité    ☐ certification    ☐ délais   ☐ confiance      ☐ autre :
+      ………………
+
+E. Votre engagement possible
+14. Seriez-vous prêt à (plusieurs réponses possibles) :
+      ☐ accueillir des essais sur votre site ☐ fournir des données techniques ou des échantillons
+      ☐ désigner un tuteur industriel        ☐ signer une lettre d'intérêt (sans engagement d'achat)
+      ☐ parrainer ou cofinancer le sujet      ☐ entrer en co-incubation
+      ☐ passer une commande d'essai si le prototype est conforme
+15. Connaissez-vous des MPME ou des start-up congolaises capables de répondre à ce cahier des charges
+(nom, province, contact) ? Votre entreprise travaille-t-elle déjà avec certaines d'entre elles ?
+…………………………………………………………………………………………………………………………………………
+…………………………………………………………………………………………………………………………………………
+
+
+F. Votre avis global
+      ☐ Validé   ☐ Validé avec modifications     ☐ Non confirmé
+Commentaires :
+…………………………………………………………………………………………………………………………………………
+…………………………………………………………………………………………………………………………………………
+      ☐ J'accepte que le nom de mon entreprise figure dans le cahier des charges.        ☐ Je préfère rester
+      anonyme.
+
+
+
+
+Page 6 / 11
+4. Fiche de validation
+
+À signer par l'entreprise qui valide un cahier des charges. Cette fiche ne constitue ni un engagement d'achat
+ni un engagement financier, sauf mention expresse dans la convention qui pourrait suivre.
+ Code et intitulé du sujet
+
+ Entreprise
+
+ Avis                                  ☐ Validé   ☐ Validé avec modifications   ☐ Non confirmé
+
+ Modifications demandées
+
+ Engagement envisagé                   ☐ essais sur site ☐ données ☐ tuteur ☐ lettre d'intérêt ☐ parrainage ☐
+                                       co-incubation ☐ commande d'essai
+
+ Mention du nom de l'entreprise        ☐ autorisée   ☐ non autorisée
+
+ Nom, fonction et date
+
+ Signature et cachet
+
+
+
+
+Page 7 / 11
+5. Modèle de lettre d'invitation aux entreprises
+
+N/Réf. : GCL-VAL-CDC-2026-01/……
+À l'attention de Madame, Monsieur le Directeur des achats
+[Nom de l'entreprise]
+[Adresse]
+Objet : Validation de cahiers des charges de recherche appliquée correspondant à vos achats
+Madame, Monsieur,
+L'Incubateur Génération Contenu Local, qui porte le Programme Génération Contenu Local, finance des
+étudiants-chercheurs, des doctorants et des post-doctorants congolais pour qu'ils développent des produits
+et des services aujourd'hui importés, puis créent des MPME capables de les fournir. Cette démarche s'inscrit
+dans la mise en œuvre de la Loi n° 26/018 relative au contenu local, de la Loi n° 26/017 sur la sous-traitance
+dans le secteur privé et de la Loi n° 26/031 relative à la recherche scientifique.
+Chaque sujet n'est financé et ouvert qu'après avoir été validé par une entreprise ou une institution
+concernée. Nous souhaitons donc nous assurer, avec vous, que les sujets répondent à vos besoins réels. Les
+sujets qui correspondent à vos activités sont publiés sur la plateforme GCL. Vous pouvez les consulter et les
+valider en ligne, dans le tableau de bord de votre entreprise, rubrique « Sujets à valider » : une dizaine de
+minutes suffit par sujet. Vous pouvez aussi y proposer vos propres sujets : c'est vous qui connaissez le mieux
+vos besoins. Si vous n'avez pas encore de compte, vous pouvez le créer sur la plateforme ; l'Incubateur le
+vérifie rapidement.
+Votre avis nous permettra de corriger les spécifications, de connaître vos exigences et d'orienter les travaux
+vers des solutions que vous pourrez réellement acheter. Vos réponses resteront confidentielles : les
+volumes et les prix ne seront publiés que sous forme agrégée, et le nom de votre entreprise n'apparaîtra
+qu'avec votre accord.
+Nous vous serions reconnaissants de donner votre avis dans un délai de quinze jours ouvrés. Si vous
+préférez, le questionnaire joint peut aussi nous être retourné par courriel. Si vous connaissez des MPME ou
+des start-up congolaises capables de réaliser ces travaux, vous pouvez nous les signaler : elles peuvent elles
+aussi porter un sujet. Nous serions également heureux de vous accueillir à l'atelier de validation de votre
+secteur, dont la date vous sera communiquée.
+Nous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.
+
+Fait à Kinshasa, le ……………………
+
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d'administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+
+
+
+Page 8 / 11
+Pièces jointes : cahier(s) des charges ; questionnaire de validation ; fiche de validation.
+
+
+
+
+Page 9 / 11
+6. Lettre à la Chambre des Mines de la FEC
+
+N/Réf. : GCL-VAL-CDC-2026-01/……
+À Monsieur le Président de la Chambre des Mines
+Fédération des Entreprises du Congo (FEC)
+Kinshasa
+Objet : Demande d'appui pour la validation de cahiers des charges de sous-traitance et de fourniture
+locale par les entreprises minières
+Monsieur le Président,
+Le Programme Génération Contenu Local, initiative privée d'intérêt public portée par l'Incubateur
+Génération Contenu Local, prépare des cahiers des charges de recherche appliquée destinés à des
+étudiants-chercheurs, doctorants et post-doctorants congolais. Une grande partie concerne directement
+les achats des entreprises minières : chaux, acide sulfurique, réactifs de flottation et de lixiviation, pièces
+d'usure et boulets de broyage, rechargement des pièces d'engins, équipements de protection individuelle,
+big bags, maintenance, logistique et approvisionnement des bases-vies.
+Pour que ces travaux aboutissent à des fournisseurs congolais réellement capables de servir vos membres,
+conformément aux lois n° 26/017 et 26/018, nous souhaitons que ces cahiers des charges soient validés par
+les directions des achats et les services techniques des entreprises minières.
+Nous sollicitons à cet effet l'appui de la Chambre des Mines pour :
+    1. inviter ses membres à consulter et à valider en ligne, sur la plateforme GCL, les sujets qui les
+       concernent ;
+    2. désigner, si possible, un point focal chargé de faciliter les échanges ;
+    3. co-organiser avec l'Incubateur un atelier de validation réunissant les acheteurs du secteur.
+Les informations communiquées par les entreprises resteront confidentielles et ne seront publiées que sous
+forme agrégée. Nous restons à votre disposition pour vous présenter la démarche lors d'une rencontre à
+votre convenance.
+Veuillez agréer, Monsieur le Président, l'expression de notre haute considération.
+
+Fait à Kinshasa, le ……………………
+
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d'administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+
+
+
+Page 10 / 11
+7. Programme type d'un atelier de validation par guichet
+
+Durée : une demi-journée. Participants : 5 à 15 représentants des acheteurs du secteur, 2 à 4 encadreurs
+académiques, le responsable du guichet et le responsable du suivi du mémoire-projet de l'Incubateur.
+ Horaire         Séquence                                                         Résultat attendu
+
+ 09h00           Accueil et présentation du Programme et de la démarche de        Objectifs partagés
+                 validation
+
+ 09h30           Présentation des cahiers des charges du guichet                  Vue d'ensemble des sujets
+
+ 10h00           Travail en sous-groupes : chaque groupe revoit 3 à 5 cahiers     Corrections des spécifications,
+                 avec le questionnaire                                            volumes et exigences
+
+ 11h30           Restitution en plénière                                          Statut proposé pour chaque cahier
+
+ 12h15           Engagements : essais, tuteurs, lettres d'intérêt, parrainages,   Liste des engagements
+                 co-incubation
+
+ 12h45           Clôture                                                          Calendrier de mise à jour des cahiers
+
+
+
+Le compte rendu de l'atelier, avec la liste des cahiers validés, modifiés ou non confirmés, est envoyé aux
+participants dans les cinq jours ouvrés.
+
+8. Mise à jour des recueils
+
+Chaque cahier des charges porte une ligne « Statut ». La validation se fait en ligne et le statut de chaque
+sujet est mis à jour en temps réel sur la plateforme. À la publication, tous les cahiers portent la mention «
+financé et ouvert dès sa validation par une entreprise ou une institution ; validation : à valider ». La mention
+est mise à jour dès qu'un sujet est validé. Pendant la période de transition, le tableau de suivi joint recense
+l'ensemble des cahiers, les entreprises consultées, les réponses reçues et les engagements obtenus ; il est
+mis à jour par le responsable du suivi du mémoire-projet.
+
+Fait à Kinshasa, le 2 novembre 2026.
+Pour l'Incubateur Génération Contenu Local
+
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d'administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+
+
+
+Page 11 / 11
+

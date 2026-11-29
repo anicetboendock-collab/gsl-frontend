@@ -1,0 +1,22 @@
+---
+# Point d'entree de chaque noeud applicatif, derriere le Load Balancer
+# OVHcloud (ou l'IP additionnelle en preproduction) : TLS, pare-feu
+# applicatif, limitation de debit, routage /api/* -> Django, /* -> Next.js.
+edge_api_upstream: 127.0.0.1:8000
+edge_web_upstream: 127.0.0.1:3000
+edge_acme_relay_port: 8081
+edge_static_root: /srv/gcl/web-static/current
+edge_client_max_body_size: 55m
+edge_proxy_protocol: false
+ovh_lb_source_ranges: []
+gcl_domain_aliases: []
+
+# "letsencrypt" | "provided"
+tls_mode: letsencrypt
+letsencrypt_email: ""
+
+# Pare-feu applicatif : moteur ModSecurity v3 + regles OWASP CRS (paquets
+# Debian). Voir README : le dossier cite Coraza, dont le connecteur Nginx est
+# encore experimental ; le jeu de regles (OWASP CRS) est le meme.
+waf_enabled: true
+waf_mode: DetectionOnly

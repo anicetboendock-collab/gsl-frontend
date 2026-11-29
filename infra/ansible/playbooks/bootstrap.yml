@@ -1,0 +1,27 @@
+---
+# =============================================================================
+# PREMIER PASSAGE sur des VPS neufs (par leur IP publique, compte "debian" de
+# l'image OVHcloud ou gcladmin s'il existe deja) :
+#
+#   ansible-playbook -i inventories/production/hosts.yml playbooks/bootstrap.yml \
+#     -e gcl_connect_via=public -e gcl_bootstrap=true -e ansible_user=debian
+#
+# Cree les comptes nominatifs, durcit SSH, installe le pare-feu (SSH encore
+# ouvert, cles uniquement) et monte le maillage WireGuard. site.yml, joue
+# ensuite par le tunnel, referme SSH public.
+# =============================================================================
+- name: Durcissement de base de tous les hotes
+  hosts: all:!restore_drill
+  gather_facts: true
+  vars:
+    gcl_bootstrap: true
+  roles:
+    - common
+
+- name: Maillage WireGuard et bastion
+  hosts: wireguard_mesh
+  gather_facts: true
+  vars:
+    gcl_bootstrap: true
+  roles:
+    - wireguard

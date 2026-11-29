@@ -1,0 +1,28 @@
+# Gere par Ansible (role edge_nginx). ModSecurity v3 + OWASP Core Rule Set.
+# Mode : {{ waf_mode }} (DetectionOnly = journalise sans bloquer ; On = bloque).
+SecRuleEngine {{ waf_mode }}
+SecRequestBodyAccess On
+# Corps analyses jusqu'a la taille maximale d'une piece justificative.
+SecRequestBodyLimit 57671680
+SecRequestBodyNoFilesLimit 1048576
+SecRequestBodyLimitAction ProcessPartial
+SecResponseBodyAccess Off
+SecTmpDir /tmp/
+SecDataDir /tmp/
+SecAuditEngine RelevantOnly
+SecAuditLogRelevantStatus "^(?:5|4(?!04))"
+SecAuditLogParts ABIJDEFHZ
+SecAuditLogType Serial
+SecAuditLogFormat JSON
+SecAuditLog /var/log/nginx/modsec_audit.log
+SecArgumentSeparator &
+SecCookieFormat 0
+SecUnicodeMapFile /etc/modsecurity/unicode.mapping 20127
+SecStatusEngine Off
+
+# Configuration et regles OWASP CRS (paquet Debian modsecurity-crs).
+Include /etc/modsecurity/crs/crs-setup.conf
+Include /usr/share/modsecurity-crs/rules/*.conf
+
+# Exclusions propres a GCL (faux positifs identifies en DetectionOnly) :
+# ajouter ici des SecRuleUpdateTargetById / SecRuleRemoveById documentes.

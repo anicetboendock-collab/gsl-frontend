@@ -1,0 +1,94 @@
+---
+# =============================================================================
+# Etat complet d'un environnement (idempotent). Par le tunnel WireGuard :
+#
+#   ansible-playbook -i inventories/<env>/hosts.yml playbooks/site.yml -e gcl_version=<sha>
+#
+# Sans image encore publiee : ajouter --skip-tags app (puis deploy.yml).
+# =============================================================================
+- name: Socle systeme (durcissement, pare-feu, mises a jour)
+  hosts: all:!restore_drill
+  tags: [common]
+  roles:
+    - common
+
+- name: Maillage WireGuard et bastion
+  hosts: wireguard_mesh
+  tags: [wireguard]
+  roles:
+    - wireguard
+
+- name: Moteur Docker
+  hosts: app_nodes:monitoring:compose_hosts
+  tags: [docker]
+  roles:
+    - docker_engine
+
+- name: Antivirus clamd
+  hosts: app_nodes
+  tags: [clamav]
+  roles:
+    - clamav
+
+- name: PostgreSQL 17, replication et pgBackRest
+  hosts: db_nodes
+  tags: [postgresql]
+  roles:
+    - postgresql
+
+- name: PgBouncer (vers le primaire courant)
+  hosts: app_nodes
+  tags: [pgbouncer]
+  roles:
+    - pgbouncer
+
+- name: Redis, Sentinel et HAProxy
+  hosts: sentinel_nodes:redis_nodes:app_nodes
+  tags: [redis]
+  roles:
+    - redis
+
+- name: Exporteurs et agent de journaux
+  hosts: wireguard_mesh
+  tags: [exporters]
+  roles:
+    - role: exporters
+      when: groups.get('monitoring', []) | length > 0
+
+- name: Point d'entree Nginx (TLS, WAF)
+  hosts: app_nodes
+  tags: [edge]
+  roles:
+    - edge_nginx
+
+- name: Application (images Docker), un noeud a la fois
+  hosts: app_nodes
+  serial: 1
+  tags: [app]
+  roles:
+    - app
+
+- name: Supervision
+  hosts: monitoring
+  tags: [monitoring]
+  roles:
+    - monitoring
+
+- name: Replique nocturne des pieces
+  hosts: object_replica
+  tags: [object_replica]
+  roles:
+    - role: object_replica
+      when: replica_s3_bucket | default('') | length > 0
+
+- name: Portail de signalement isole
+  hosts: globaleaks
+  tags: [globaleaks]
+  roles:
+    - globaleaks
+
+- name: Pile compose tout-en-un (recette, developpement)
+  hosts: compose_hosts
+  tags: [compose]
+  roles:
+    - compose_stack

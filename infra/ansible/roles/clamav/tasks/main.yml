@@ -1,0 +1,81 @@
+---
+- name: Installer clamd et freshclam
+  ansible.builtin.apt:
+    name: [clamav-daemon, clamav-freshclam]
+    state: present
+
+- name: Repertoires de surcharge systemd
+  ansible.builtin.file:
+    path: "/etc/systemd/system/{{ item }}.d"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - clamav-daemon.service
+    - clamav-daemon.socket
+
+# Le paquet Debian demarre clamd par activation de socket : l'ecoute TCP
+# locale se declare donc sur la socket systemd (et, par coherence, dans
+# clamd.conf).
+- name: Ecoute TCP locale et delai de chargement des signatures
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/{{ item.unit }}.d/10-gcl.conf"
+    owner: root
+    group: root
+    mode: "0644"
+    content: "{{ item.content }}"
+  loop:
+    - unit: clamav-daemon.socket
+      content: |
+        # Gere par Ansible (role clamav)
+        [Socket]
+        ListenStream={{ clamav_listen }}:{{ clamav_port }}
+    - unit: clamav-daemon.service
+      content: |
+        # Gere par Ansible (role clamav) : clamd charge ~1 Go de signatures.
+        [Service]
+        TimeoutStartSec=420
+  loop_control:
+    label: "{{ item.unit }}"
+  register: clamav_dropin
+  notify: Redemarrer clamd
+
+- name: Parametres clamd
+  ansible.builtin.lineinfile:
+    path: /etc/clamav/clamd.conf
+    regexp: "^{{ item.key }} "
+    line: "{{ item.key }} {{ item.value }}"
+  loop: "{{ clamav_settings | dict2items }}"
+  vars:
+    clamav_settings:
+      TCPSocket: "{{ clamav_port }}"
+      TCPAddr: "{{ clamav_listen }}"
+      StreamMaxLength: "{{ clamav_stream_max }}"
+      MaxFileSize: "{{ clamav_stream_max }}"
+      MaxScanSize: 120M
+  notify: Redemarrer clamd
+
+- name: Mise a jour des signatures active
+  ansible.builtin.systemd_service:
+    name: clamav-freshclam
+    enabled: true
+    state: started
+
+- name: Attendre la premiere base de signatures (freshclam)
+  ansible.builtin.shell: ls /var/lib/clamav/daily.c[lv]d
+  register: clamav_db
+  until: clamav_db.rc == 0
+  retries: 60
+  delay: 10
+  changed_when: false
+
+- name: Service clamd actif
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    daemon_reload: "{{ clamav_dropin is changed }}"
+  loop:
+    - clamav-daemon.socket
+    - clamav-daemon.service

@@ -1,0 +1,35 @@
+---
+# Variables non sensibles de la RECETTE (secrets : vault.yml). Donnees fictives.
+gcl_env: recette
+gcl_domain: recette.generationcontenulocal.cd
+
+gcl_connect_via: public
+ansible_user: gcladmin
+gcl_bastion_jump: gcladmin@10.40.0.3
+ansible_host: "{{ public_ip }}"
+# Apres durcissement, SSH n'est accepte que depuis le bastion de production.
+ansible_ssh_common_args: "{{ '' if (gcl_bootstrap | default(false)) else '-o ProxyJump=' ~ gcl_bastion_jump }}"
+ssh_allowed_sources:
+  - 203.0.113.13
+
+# Administrateurs : playbooks/group_vars/all/admins.yml (liste commune).
+
+gcl_registry: ghcr.io/organisation-du-commanditaire
+gcl_version: "A_DEFINIR_AU_DEPLOIEMENT"
+gcl_verify_image_signatures: false
+
+compose_tls_mode: letsencrypt
+letsencrypt_email: exploitation@generationcontenulocal.cd
+
+compose_gunicorn_workers: 3
+compose_celery_concurrency: 2
+compose_ussd_simulator_enabled: true
+# SeaweedFS local ; pour un bucket OVHcloud, renseigner l'URL S3.
+compose_storage_endpoint: http://s3:8333
+compose_storage_region: us-east-1
+compose_storage_bucket: gcl-documents-recette
+
+smtp_host: smtp.postmarkapp.com
+smtp_port: 587
+smtp_user: A_COMPLETER
+smtp_from: "GCL Recette <no-reply@generationcontenulocal.cd>"

@@ -1,0 +1,7 @@
+# Gere par Ansible (role postgresql).
+[Unit]
+Description=Metriques pgBackRest pour node_exporter
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gcl-pgbackrest-metrics

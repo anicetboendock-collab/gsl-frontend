@@ -1,0 +1,41 @@
+# Gere par Ansible (role redis). Contient le mot de passe Redis : 0640 root:haproxy.
+# L'application se connecte a 127.0.0.1:{{ redis_instances | map(attribute='port') | join(' / ') }} ;
+# HAProxy n'envoie le trafic qu'a l'instance qui repond "role:master"
+# (Sentinel a pu promouvoir l'autre noeud a tout moment).
+global
+    log /dev/log local0
+    maxconn 4096
+    user haproxy
+    group haproxy
+    daemon
+
+defaults
+    mode tcp
+    log global
+    option tcplog
+    timeout connect 3s
+    # Connexions longues (Celery : BRPOP, pub/sub).
+    timeout client 1h
+    timeout server 1h
+    timeout check 2s
+{% for inst in redis_instances %}
+
+frontend fe_redis_{{ inst.name }}
+    bind 127.0.0.1:{{ inst.port }}
+    default_backend be_redis_{{ inst.name }}
+
+backend be_redis_{{ inst.name }}
+    option tcp-check
+    tcp-check connect
+    tcp-check send "AUTH {{ vault_redis_password }}\r\n"
+    tcp-check expect string +OK
+    tcp-check send "PING\r\n"
+    tcp-check expect string +PONG
+    tcp-check send "INFO replication\r\n"
+    tcp-check expect string role:master
+    tcp-check send "QUIT\r\n"
+    tcp-check expect string +OK
+{% for node in groups['redis_nodes'] %}
+    server {{ node }} {{ hostvars[node].wg_ip }}:{{ inst.port }} check inter 1s fall 2 rise 2 on-marked-down shutdown-sessions
+{% endfor %}
+{% endfor %}

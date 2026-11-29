@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  <!-- Visuel abstrait du Programme Generation Contenu Local : aucune personne, aucun logo. -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#003f92"/>
+      <stop offset="1" stop-color="#0050b8"/>
+    </linearGradient>
+    <pattern id="grille" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#fond)"/>
+  <rect width="1200" height="1500" fill="url(#grille)"/>
+  <path d="M-40 1180 C 260 1060, 380 760, 640 700 S 1040 420, 1260 300" fill="none" stroke="#f0c000" stroke-width="18" stroke-linecap="round"/>
+  <path d="M-40 1320 C 300 1240, 520 1000, 760 980 S 1100 820, 1260 760" fill="none" stroke="#7fb0f0" stroke-opacity="0.6" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="640" cy="700" r="34" fill="#f0c000"/>
+  <circle cx="260" cy="1040" r="22" fill="#ffffff" fill-opacity="0.85"/>
+  <circle cx="980" cy="470" r="26" fill="#ffffff" fill-opacity="0.85"/>
+  <circle cx="760" cy="980" r="18" fill="#7fb0f0"/>
+  <rect x="860" y="980" width="120" height="120" rx="20" fill="#ffffff" fill-opacity="0.12"/>
+  <rect x="160" y="420" width="180" height="180" rx="28" fill="#ffffff" fill-opacity="0.08"/>
+</svg>

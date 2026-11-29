@@ -1,0 +1,48 @@
+#!/bin/bash
+# Gere par Ansible (role object_replica).
+# 1. Copie (ajouts et modifications SEULEMENT) du bucket des pieces vers la
+#    replique de la seconde region. Jamais de `sync` : aucune suppression.
+# 2. Controle : chaque objet de la source doit exister a l'identique (taille et
+#    empreinte) dans la replique. Les ecarts sont exposes a la supervision.
+set -uo pipefail
+
+CONF=/etc/gcl-rclone/rclone.conf
+SRC="source:{{ object_replica_source_bucket }}"
+DST="replica:{{ object_replica_dest_bucket }}"
+PROM=/var/lib/prometheus/node-exporter/gcl_object_replica.prom
+REPORT="$(mktemp)"
+trap 'rm -f "$REPORT"' EXIT
+
+write_metrics() {
+    local tmp
+    tmp="$(mktemp "$(dirname "$PROM")/.replica-XXXXXX")"
+    {
+        echo "gcl_object_replica_last_run_timestamp_seconds $(date +%s)"
+        echo "gcl_object_replica_last_run_ok $1"
+        echo "gcl_object_replica_differences $2"
+        [ "$1" = "1" ] && echo "gcl_object_replica_last_success_timestamp_seconds $(date +%s)"
+    } > "$tmp"
+    # Conserver l'horodatage du dernier succes en cas d'echec.
+    if [ "$1" != "1" ] && [ -f "$PROM" ]; then
+        grep '^gcl_object_replica_last_success_timestamp_seconds' "$PROM" >> "$tmp" || true
+    fi
+    chmod 0644 "$tmp"
+    mv "$tmp" "$PROM"
+}
+
+if ! rclone --config "$CONF" copy "$SRC" "$DST" --checksum --transfers 4 --log-level NOTICE; then
+    echo "Echec de la copie vers la replique." >&2
+    write_metrics 0 -1
+    exit 1
+fi
+
+rclone --config "$CONF" check "$SRC" "$DST" --one-way --combined "$REPORT" --log-level ERROR
+differences="$(grep -cv '^=' "$REPORT" || true)"
+if [ "${differences:-0}" -gt 0 ]; then
+    echo "${differences} objet(s) different(s) ou absent(s) dans la replique :" >&2
+    grep -v '^=' "$REPORT" | head -50 >&2
+    write_metrics 0 "$differences"
+    exit 1
+fi
+write_metrics 1 0
+echo "Replique conforme."

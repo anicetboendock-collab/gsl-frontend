@@ -1,0 +1,29 @@
+---
+# =============================================================================
+# MODELE du coffre de secrets de l'environnement recette (AUCUNE valeur reelle).
+# Generer le vrai coffre :
+#   ../scripts/gen-secrets.py recette > inventories/recette/group_vars/all/vault.yml
+#   ansible-vault encrypt inventories/recette/group_vars/all/vault.yml
+# Pile compose tout-en-un : pas de WireGuard, de pgBackRest ni de Sentinel.
+# =============================================================================
+vault_django_secret_key: "GENERE"
+vault_file_encryption_key: "BASE64_DE_32_OCTETS"
+vault_audit_log_signing_key: "BASE64_DE_32_OCTETS"
+vault_altcha_hmac_key: "GENERE"
+vault_ussd_msisdn_hash_key: "GENERE"
+vault_ussd_callback_secret: "GENERE"
+vault_jwt_private_key: |
+  -----BEGIN PRIVATE KEY-----
+  GENERE_PAR_gen-secrets.py
+  -----END PRIVATE KEY-----
+vault_jwt_public_key: |
+  -----BEGIN PUBLIC KEY-----
+  GENERE_PAR_gen-secrets.py
+  -----END PUBLIC KEY-----
+vault_postgres_app_password: "GENERE"
+# SeaweedFS local : valeurs libres. Bucket OVHcloud : identifiants S3 reels.
+vault_storage_access_key_id: "GENERE"
+vault_storage_secret_access_key: "GENERE"
+vault_smtp_password: "A_COMPLETER"
+vault_registry_username: "A_COMPLETER"
+vault_registry_password: "A_COMPLETER"

@@ -1,0 +1,623 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+            Modèle de Dossier technique d’industrialisation (DTI)
+Nomenclature chiffrée · Gamme de fabrication · AMDEC · Plan de contrôle · Coût de revient · Référence GCL-
+                            DTI-2026-01 · Version de travail, novembre 2026
+
+
+
+
+Vérifier la version officielle : generationcontenulocal.cd/ressources/GCL-DTI-2026-01
+
+ Fiche du document
+ Intitulé                                                   Modèle de Dossier technique d’industrialisation
+                                                            (DTI)
+ Référence                                                  GCL-DTI-2026-01 ; classeur associé GCL-DTI-
+                                                            2026-01-CLS
+ Émetteur                                                   Incubateur Génération Contenu Local (IGCL-
+                                                            ASBL), Boulevard Sendwe n° 5058, Kalamu,
+                                                            Kinshasa
+ Statut                                                     Version de travail, à valider par le Conseil
+                                                            d’Administration de l’Incubateur
+ Public                                                     Étudiants-chercheurs, encadreurs scientifiques
+                                                            et laboratoires porteurs de sujets industriels ;
+                                                            MPME et start-up porteuses de sujets ;
+                                                            entreprises en co-incubation ; entreprises
+                                                            bénéficiaires d’un transfert de technologie ;
+                                                            membres du Comité technique de maturité et du
+                                                            Jury Spécial ; sites de validation du Programme
+ Documents associés                                         Grille d’évaluation et d’attestation du niveau de
+                                                            maturité (GCL-TRL-2026-01) ; Référentiel du
+                                                            parcours Mémoire-projet d’entreprise (GCL-
+                                                            REF-MPE-2026-01) ; Manuel du mémoire-
+                                                            projet d’entreprise (GCL-MPE-2026-02) ; TDR
+                                                            et cahiers des charges des sujets ; calculateurs
+                                                            TCO de la plateforme ; note méthodologique de
+                                                            l’IVP
+ Comment citer ce document                                  Incubateur Génération Contenu Local, Modèle
+                                                            de Dossier technique d’industrialisation, GCL-
+                                                            DTI-2026-01, Kinshasa, 2026.
+ Propriété                                                  Contenu propriété de Génération Contenu Local
+
+
+ Lecture des encadrés
+ Le modèle utilise trois types d’encadrés. Les encadrés bleus rappellent un cadre légal vérifié. Les
+
+                      Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 1
+ Lecture des encadrés
+ encadrés ambre présentent un outil méthodologique propre au Programme, qui n’est pas un
+ instrument de l’État. Les encadrés rouges signalent un point à valider : une proposition faite par la
+ rédaction, sur laquelle l’Incubateur n’a pas encore tranché.
+
+
+Préambule
+Pourquoi un DTI
+Un prototype qui fonctionne au laboratoire n’est pas encore un produit. Entre les deux, il faut savoir
+fabriquer : avec quelles matières, achetées chez qui et à quel prix ; par quelles opérations, sur quelles
+machines et en combien de temps ; avec quels contrôles ; en prévenant quelles défaillances ; pour quel
+coût de revient. Tant que ce savoir reste dans la tête de l’étudiant-chercheur, il disparaît avec lui. Le
+Dossier technique d’industrialisation le met par écrit.
+Pour les sujets industriels, le Programme exige le DTI comme livrable : la grille de maturité l’attend
+engagé au TRL 6 et complet au TRL 7, pour la fabrication d’un lot pilote. C’est le DTI qui permet
+de passer du mémoire à l’atelier, puis de l’atelier à la zone économique spéciale.
+
+Le test du fabricant tiers
+Un DTI est complet lorsqu’il réussit un test simple : un atelier compétent, qui n’a jamais vu le
+prototype, doit pouvoir fabriquer le produit à l’identique, au coût prévu, à partir du seul DTI.
+Toute la structure de ce modèle sert ce test.
+
+Ce que contient ce modèle
+Le modèle comprend deux éléments indissociables :
+  1.    le présent document, qui fixe la structure du DTI, les règles de rédaction et la grille
+        d’évaluation ;
+  2.    le classeur GCL-DTI-2026-01-CLS, qui contient les tableaux de travail : nomenclature
+        chiffrée, gamme de fabrication, AMDEC, plan de contrôle, coût de revient, échelles de
+        cotation et registre des modifications. Le classeur est la source unique des données chiffrées :
+        le document du DTI en reprend les résultats, il ne les recalcule pas.
+
+Ce que le DTI n’est pas
+ Outil du Programme
+ Le modèle de DTI est une méthodologie propre au Programme. Il s’inspire des pratiques
+ industrielles internationales (dossier de définition, nomenclature, gamme, AMDEC, plan de
+ contrôle) et des normes citées en bibliographie, mais il n’est ni une norme nationale ni un
+ instrument de l’État. Un DTI validé par le Programme n’est ni une homologation du produit, ni
+ une certification de conformité, ni une autorisation de mise sur le marché. Il ne dispense
+ d’aucune obligation légale de normalisation, de contrôle de qualité, d’hygiène, de sécurité ou
+ d’environnement.
+
+
+
+
+                      Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 2
+Partie I — Les principes
+
+1. Six règles de rédaction
+  1.   Tout est identifié et versionné. Chaque plan, article, opération, caractéristique et document
+       porte un code et un indice de version. Une modification fait monter l’indice et s’inscrit au
+       registre des modifications.
+  2.   Une seule source de vérité. Les quantités, les prix, les temps et les cotations sont saisis une
+       seule fois, dans le classeur. Le texte du DTI renvoie au classeur.
+  3.   Le chiffre avant l’adjectif. On n’écrit pas « bonne résistance » mais « résistance à la
+       compression ≥ 4 MPa, mesurée selon la méthode X ». Toute exigence a une valeur, une
+       tolérance et une méthode de vérification.
+  4.   La preuve rattachée. Chaque valeur qui résulte d’un essai renvoie à la fiche de preuve
+       correspondante du registre des preuves (GCL-TRL-2026-01, section 7).
+  5.   Le contenu local rendu visible. Pour chaque article acheté, le DTI indique son origine,
+       locale ou importée, et son fournisseur. La part locale des achats est calculée par le classeur.
+  6.   La sécurité d’abord. Les risques pour les personnes, pour les utilisateurs et pour
+       l’environnement sont traités avant les questions de coût.
+
+
+2. Les trois états du DTI
+État                      Niveau de maturité              Contenu minimal                 Usage
+DTI provisoire            TRL 6                           Sections 1 à 4 ;                Démonstration du
+                                                          AMDEC produit ;                 prototype ; fiche de
+                                                          nomenclature avec               maturité ; jury de
+                                                          prix estimés ; coût de          passage pour les sujets
+                                                          revient prévisionnel            industriels
+DTI complet (lot          TRL 7                           Toutes les sections ;           Fabrication du lot
+pilote)                                                   prix confirmés par              pilote ; essais chez
+                                                          devis ; gamme                   l’utilisateur ; sites de
+                                                          chronométrée ;                  validation du
+                                                          AMDEC processus ;               Programme
+                                                          plan de contrôle
+DTI de série              TRL 8                           DTI complet, mis à              Qualification ;
+                                                          jour après le lot               orientation vers une
+                                                          pilote ; capacités de           zone économique
+                                                          production démontrées           spéciale ; Bootcamp
+                                                          ; procès-verbal de              industriel NMVF après
+                                                          recette                         le TRL 9
+
+
+Outil du Programme
+Le DTI au jalon J3. Pour les sujets industriels, le livrable attendu au jalon J3 est un DTI
+provisoire, aussi avancé que le niveau de maturité atteint le permet, et au minimum les sections 1 à
+3 et un coût de revient prévisionnel. Le DTI complet n’est exigé qu’au TRL 7, pour la fabrication
+du lot pilote. Cette règle s’applique de la même manière dans le Référentiel du parcours Mémoire-
+projet d’entreprise, le Manuel GCL-MPE-2026-02, les TDR des sujets et la plateforme.
+
+
+
+
+                    Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 3
+Partie II — La structure du DTI
+Le DTI suit la structure ci-dessous. Les sections ne s’appliquent pas toutes avec la même profondeur à
+tous les produits : une section sans objet est conservée et porte la mention « sans objet », avec une
+justification d’une ligne.
+
+
+3. Section 0 — Identification
+ Rubrique                                                     Contenu
+ Code du DTI                                                  GCL-DTI-[code du sujet]-[indice de version],
+                                                              par exemple GCL-DTI-MPE-XXX-B
+ Produit                                                      Désignation commerciale et désignation
+                                                              technique
+ Sujet et guichet                                             Code du sujet de recherche ; guichet sectoriel de
+                                                              rattachement
+ État                                                         Provisoire, complet (lot pilote) ou série
+ Niveau de maturité attesté                                   Niveau TRL et numéro de l’Attestation GCL de
+                                                              niveau de maturité, s’il y en a une
+ Équipe                                                       Auteurs ; encadreur ; laboratoire ; entreprise
+                                                              porteuse ou partenaire
+ Vérification et approbation                                  Vérificateur (jamais l’auteur) ; approbateur ;
+                                                              dates
+ Confidentialité                                              Niveau de diffusion ; état de la protection de la
+                                                              propriété intellectuelle
+
+
+4. Section 1 — Description et spécifications du produit
+Cette section décrit ce que le produit doit faire et comment on vérifie qu’il le fait.
+  •     Fonction et usage : à quoi sert le produit, qui l’utilise, dans quelles conditions (climat,
+        poussière, tension électrique, qualité de l’eau, transport sur routes non revêtues).
+  •     Tableau des exigences : pour chaque exigence issue du cahier des charges, la valeur cible, la
+        tolérance, la méthode de vérification et la référence de la preuve.
+  •     Durée de vie et fiabilité visées.
+  •     Réglementation et normes applicables : liste des normes et des autorisations qui
+        s’appliquent au produit, et état de leur obtention.
+                                                                                   Méthode de
+ N°                 Exigence             Valeur cible         Tolérance            vérification      Preuve
+ E1                 Exemple :            35 %                 ≥ 30 %               Essai             GCL-TRL-
+                    rendement                                                      d’ébullition      …-P012
+                    thermique                                                      de l’eau,
+                                                                                   protocole du
+                                                                                   laboratoire
+ E2                 …
+
+
+5. Section 2 — Dossier de définition
+Le dossier de définition fixe la forme et la composition exactes du produit.
+                        Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 4
+  •     Liste des plans, avec pour chacun le numéro, le titre, le format, l’indice et la date. Chaque
+        plan porte un cartouche (titre, numéro, indice, échelle, matière, auteur, vérificateur, date) et
+        une cotation complète, avec les tolérances. Les tolérances générales applicables sont
+        indiquées dans le cartouche.
+  •     Schémas électriques, hydrauliques ou pneumatiques, le cas échéant.
+  •     Formulations et recettes pour les produits de transformation (agroalimentaire, chimie,
+        matériaux) : composition en pourcentage, ordre d’incorporation, paramètres (température,
+        durée, humidité), tolérances.
+  •     Logiciels embarqués : version, somme de contrôle, procédure de chargement.
+  •     Fichiers sources : fichiers de conception assistée par ordinateur, sous un format ouvert
+        lorsque c’est possible, déposés sur la plateforme.
+
+
+6. Section 3 — Nomenclature chiffrée
+La nomenclature est la liste complète et hiérarchisée de tout ce qui entre dans le produit. Elle est
+tenue dans la feuille « Nomenclature » du classeur.
+
+ Colonne                                                     Contenu
+ Niveau                                                      0 pour le produit fini, 1 pour les sous-ensembles
+                                                             et composants directs, 2 pour leurs composants,
+                                                             etc.
+ Repère et code article                                      Repère sur le plan ; code unique de l’article
+ Désignation et spécification                                Désignation précise : matière, nuance,
+                                                             dimensions, norme
+ Type                                                        Fabriqué, acheté ou matière première
+ Quantité par produit et unité                               Quantité nette nécessaire à un produit fini
+ Taux de perte                                               Chutes, rebuts et pertes de manutention, en
+                                                             pourcentage
+ Quantité brute                                              Calculée : quantité nette × (1 + taux de perte)
+ Origine                                                     Locale (produit ou transformé en RDC) ou
+                                                             importée
+ Fournisseur et pays                                         Fournisseur identifié ; pays de fabrication
+ Prix unitaire                                               Prix rendu atelier, hors taxes récupérables, en
+                                                             USD ; source du prix (devis, facture, estimation)
+ Coût par produit                                            Calculé : quantité brute × prix unitaire
+ Délai d’approvisionnement                                   En jours
+ Article critique                                            Oui si une rupture arrête la production ou si
+                                                             l’article porte une caractéristique critique
+
+Le classeur calcule le coût matières par produit, la part locale des achats (valeur des articles
+d’origine locale rapportée à la valeur totale des achats) et le nombre d’articles critiques importés.
+
+ Outil du Programme
+ La part locale des achats de la nomenclature est un indicateur de conception, propre au DTI. Elle
+ aide l’équipe à remplacer des intrants importés par des intrants locaux dès la conception. Elle ne
+ remplace pas l’Indice de Valeur Partagée (IVP), dont la définition unique est IVP = (S + F + R +
+ E + P) / CF, avec un seuil de référence de 0,65, et qui est calculé à J6 selon sa note
+ méthodologique.
+
+                       Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 5
+Origine locale : la règle de prudence. Un article acheté chez un revendeur à Kinshasa mais fabriqué
+à l’étranger est importé. Seuls les articles produits ou substantiellement transformés en RDC sont
+déclarés d’origine locale. En cas de doute, l’article est déclaré importé.
+
+
+7. Section 4 — Gamme de fabrication
+La gamme décrit la suite ordonnée des opérations qui transforment les matières en produit fini. Elle
+est tenue dans la feuille « Gamme » du classeur.
+Pour chaque opération, la gamme indique :
+  •     le numéro d’opération (10, 20, 30… pour pouvoir insérer des opérations) et sa désignation ;
+  •     le poste ou atelier, la machine et l’outillage ;
+  •     la qualification de l’opérateur ;
+  •     le temps de préparation par lot et le temps unitaire par pièce, mesurés au chronomètre sur
+        le prototype ou le lot pilote, ou estimés à l’état provisoire ;
+  •     les paramètres clés (température, vitesse, pression, durée, dosage) ;
+  •     le contrôle associé, avec la référence de la ligne du plan de contrôle ;
+  •     les risques et les équipements de protection individuelle.
+Le classeur calcule, pour chaque opération et pour le produit, le temps par pièce, le coût de main-
+d’œuvre et le coût de l’énergie, à partir des taux saisis dans la feuille « Paramètres ».
+
+
+8. Section 5 — Fiches de fabrication
+Chaque opération de la gamme fait l’objet d’une fiche de fabrication (instruction de travail) d’une
+page au plus, affichée au poste. Elle contient : le numéro et le nom de l’opération ; les matières et
+pièces à utiliser ; les étapes numérotées, avec photographies ou croquis ; les points clés (ce qui fait la
+qualité) ; les réglages ; les contrôles à faire par l’opérateur ; les consignes de sécurité et les
+équipements de protection. Elle est rédigée pour l’opérateur, en langage simple, et traduite si
+nécessaire dans la langue de l’atelier.
+
+
+9. Section 6 — AMDEC
+L’AMDEC (Analyse des modes de défaillance, de leurs effets et de leur criticité) recherche, avant
+qu’elles ne se produisent, les façons dont le produit ou le procédé peut échouer, et décide des
+actions de prévention. Elle est tenue dans la feuille « AMDEC » du classeur.
+  •     L’AMDEC produit examine chaque fonction du produit : comment peut-elle ne pas être
+        remplie ?
+  •     L’AMDEC processus examine chaque opération de la gamme : quelle erreur de fabrication
+        peut se produire ?
+Pour chaque mode de défaillance, l’équipe note de 1 à 10 :
+  •     la gravité (G) de l’effet sur l’utilisateur, la sécurité ou le client ;
+  •     l’occurrence (O), c’est-à-dire la probabilité que la cause se produise ;
+  •     la détection (D), c’est-à-dire la difficulté à détecter la défaillance avant qu’elle n’atteigne le
+        client (10 = indétectable).
+L’indice de priorité du risque (IPR) est le produit G × O × D, entre 1 et 1 000. Les échelles de
+cotation sont dans la feuille « Échelles AMDEC ».
+
+                      Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 6
+ Outil du Programme
+ Règles de décision du Programme. Une action est obligatoire lorsque la gravité est de 9 ou 10
+ (risque pour la sécurité ou non-respect d’une obligation légale), quelle que soit la valeur de l’IPR,
+ ou lorsque l’IPR atteint 100 ou plus. Une action est recommandée lorsque l’IPR est compris entre
+ 50 et 99. Après action, l’équipe recote G, O et D ; l’IPR résiduel doit être inférieur au seuil
+ d’action, ou la décision de l’accepter doit être motivée et approuvée. Ces seuils, validés par
+ l’Incubateur, sont une règle du Programme : les référentiels internationaux récents préfèrent une
+ priorisation par combinaison de G, O et D plutôt qu’un seuil unique d’IPR, et le Programme pourra
+ évoluer dans ce sens.
+
+L’AMDEC est un travail d’équipe : elle réunit au minimum l’étudiant-chercheur, l’encadreur, un
+représentant de l’atelier ou de l’entreprise porteuse et, si possible, un futur utilisateur.
+
+
+10. Section 7 — Plan de contrôle
+Le plan de contrôle dit quoi vérifier, comment, avec quoi, combien de fois, par qui, et que faire
+en cas d’écart. Il couvre trois phases : la réception des matières et des composants, les contrôles en
+cours de fabrication et le contrôle final avant expédition. Il est tenu dans la feuille « Plan de contrôle
+» du classeur.
+
+ Colonne                                                     Contenu
+ Phase et opération                                          Réception, en cours ou final ; numéro
+                                                             d’opération de la gamme
+ Caractéristique                                             Ce qui est contrôlé (dimension, masse, humidité,
+                                                             résistance, aspect, fonction)
+ Classe                                                      Critique (sécurité ou obligation légale),
+                                                             majeure (fonction ou satisfaction du client) ou
+                                                             mineure
+ Spécification                                               Valeur nominale et tolérances ; le classeur
+                                                             calcule les limites minimale et maximale
+ Méthode et moyen de mesure                                  Méthode ; instrument et son état d’étalonnage
+ Échantillonnage et fréquence                                Taille de l’échantillon ; fréquence (chaque
+                                                             pièce, chaque lot, chaque heure…)
+ Enregistrement et responsable                               Où le résultat est noté ; qui contrôle
+ Réaction en cas d’écart                                     Arrêt, tri, retouche, rebut, information du
+                                                             responsable ; traitement de la non-conformité
+ Lien AMDEC                                                  Référence de la ligne de l’AMDEC que le
+                                                             contrôle couvre
+
+Règle de cohérence. Toute caractéristique critique, et toute ligne de l’AMDEC dont l’action est
+obligatoire, doit être couverte par au moins une ligne du plan de contrôle. Le classeur signale les
+caractéristiques critiques sans moyen de mesure ou sans réaction définie.
+
+
+11. Section 8 — Moyens de production
+  •       Liste des équipements : désignation, caractéristiques, capacité, puissance électrique, origine
+          (locale ou importée), fournisseur, prix, disponibilité des pièces détachées en RDC.
+  •       Outillages et gabarits spécifiques, avec leurs plans.
+
+
+                       Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 7
+  •     Utilités : électricité (puissance, qualité du réseau, besoin de groupe électrogène ou de solaire),
+        eau, air comprimé.
+  •     Implantation : plan de l’atelier, circulation des matières, zones de stockage.
+  •     Capacité : production par jour et par an, en un ou plusieurs postes de travail ; goulot
+        d’étranglement.
+  •     Investissement total et durée d’amortissement retenue, repris dans la feuille « Coût de revient
+        ».
+
+
+12. Section 9 — Coût de revient
+La feuille « Coût de revient » du classeur rassemble automatiquement :
+  •     le coût matières issu de la nomenclature ;
+  •     le coût de main-d’œuvre et le coût de l’énergie issus de la gamme ;
+  •     l’amortissement des équipements, rapporté au volume annuel prévu ;
+  •     les frais généraux de l’atelier, en pourcentage du coût direct.
+Elle donne le coût de revient unitaire, la marge au prix de vente cible et l’écart avec le prix rendu
+du produit importé concurrent. Pour une comparaison complète avec le produit importé, l’équipe
+utilise le calculateur TCO de la plateforme, qui intègre les pertes et attentes aux frontières, le
+contrôle de qualité et les lots refusés, les acomptes et le risque de change.
+
+ Outil du Programme
+ Les calculateurs TCO sont utilisés, à ce stade, à titre indicatif. Le coût de revient du DTI est un
+ coût de fabrication ; il ne tient pas compte des frais de commercialisation, de financement ni des
+ impôts sur le bénéfice, qui relèvent du plan d’affaires (jalon J6).
+
+
+13. Sections 10 à 14 — Les autres rubriques
+Section 10 — Hygiène, sécurité et environnement. Analyse des risques aux postes de travail ;
+équipements de protection ; risques pour l’utilisateur ; déchets, effluents, émissions et leur traitement ;
+produits dangereux et leurs fiches de données de sécurité ; obligations légales applicables. Pour les
+produits alimentaires, une analyse des dangers et des points critiques pour leur maîtrise (méthode
+HACCP) est exigée.
+Section 11 — Emballage, stockage, transport et traçabilité. Type d’emballage et sa provenance ;
+conditions de stockage et durée de conservation ; protection pour le transport sur les routes
+congolaises ; étiquetage et mentions obligatoires ; numérotation des lots, qui permet de retrouver les
+matières et les contrôles de chaque produit livré.
+Section 12 — Maintenance et service après-vente. Plan de maintenance des équipements de
+production ; maintenance du produit chez l’utilisateur ; liste des pièces de rechange et leur
+disponibilité locale ; garantie proposée.
+Section 13 — Gestion des modifications. Toute modification est inscrite au registre des
+modifications du classeur : indice, date, description, sections et lignes touchées, raison, auteur,
+approbateur. Une modification qui touche une caractéristique critique ou une ligne d’AMDEC à
+action obligatoire impose de refaire les contrôles concernés.
+Section 14 — Validation. Liste des essais de qualification réalisés, des lots pilotes fabriqués et des
+procès-verbaux d’essai et de recette, avec les références des fiches de preuve. Cette section fait le lien
+entre le DTI et la grille de maturité GCL-TRL-2026-01.
+
+                      Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 8
+Partie III — L’évaluation du DTI
+
+14. La grille d’évaluation
+Le DTI est évalué par le Comité technique de maturité, avec l’appui d’un expert de la production ou
+de la qualité. La note est calculée sur 100 points et utilise le barème commun du Programme.
+
+ Critère                              Ce qui est évalué                         Points
+ Complétude                           Toutes les sections exigées               15
+                                      pour l’état visé sont présentes
+                                      et renseignées
+ Dossier de définition et             Exigences chiffrées, plans                15
+ spécifications                       cotés et versionnés,
+                                      formulations précises
+ Nomenclature chiffrée                Exhaustivité ; prix sourcés ;             15
+                                      origines et fournisseurs
+                                      identifiés ; taux de perte
+                                      justifiés
+ Gamme et fiches de fabrication       Opérations complètes ; temps              15
+                                      mesurés ; paramètres ; fiches
+                                      utilisables par un opérateur
+ Maîtrise des risques (AMDEC)         Analyse produit et processus ;            15
+                                      cotations justifiées ; actions
+                                      décidées et suivies
+ Plan de contrôle                     Couverture des caractéristiques           10
+                                      critiques et des risques
+                                      prioritaires ; moyens de mesure
+                                      ; réactions définies
+ Coût de revient et contenu           Coût unitaire cohérent ;                  10
+ local                                comparaison au produit
+                                      importé ; part locale des achats
+                                      et plan de substitution
+ Sécurité, environnement et           Risques traités ; normes et               5
+ conformité                           autorisations identifiées
+ Total                                                                          100
+
+
+ Classe                               Note                                      Conséquence
+ A — Exemplaire                       85 et plus                                DTI validé pour l’état visé
+ B — Conformité                       60 à 84                                   DTI validé, avec des
+ conditionnelle                                                                 compléments à apporter dans
+                                                                                un délai fixé
+ C — Risque élevé                     35 à 59                                   DTI non validé ; plan de
+                                                                                complément, puis nouvel
+                                                                                examen
+ D — Non conforme                     Moins de 35                               DTI non validé ; reprise du
+                                                                                travail avec l’encadreur
+
+
+                     Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 9
+Règle éliminatoire. Quelle que soit la note, un DTI n’est pas validé si une ligne de l’AMDEC de
+gravité 9 ou 10 n’a ni action décidée ni contrôle associé.
+
+
+15. Le test du fabricant tiers
+Pour un DTI complet (lot pilote) ou de série, le Comité fait appel à un atelier extérieur à l’équipe lise
+le DTI et dise, par écrit, s’il pourrait fabriquer le produit à partir de ce seul dossier, et ce qui lui
+manquerait. Ce test est le meilleur moyen de découvrir les savoir-faire non écrits.
+Les règles du test. Le test du fabricant tiers est obligatoire pour le DTI de série et facultatif pour le
+DTI complet, à la demande du Comité. L’atelier testeur est rémunéré par l’Incubateur, comme les
+autres auditeurs du Programme, et signe un engagement de confidentialité avant de recevoir le
+dossier.
+
+
+16. La confidentialité et la propriété intellectuelle
+Le DTI contient le savoir-faire du projet. Il est déposé sur la plateforme avec un niveau d’accès
+restreint : équipe, Incubateur, membres du Comité et du jury tenus à la confidentialité, entreprise
+porteuse ou partenaire selon la convention. Les droits sur le DTI suivent les règles de propriété
+intellectuelle fixées par la convention du sujet. Les résultats brevetables sont protégés avant toute
+communication extérieure.
+
+
+Partie IV — Le classeur GCL-DTI-2026-01-CLS
+
+17. Les feuilles du classeur
+ Feuille                                                     Contenu
+ Lisez-moi                                                   Mode d’emploi ; légende des couleurs ; ordre de
+                                                             remplissage
+ Contrôle                                                    Identité de l’exemplaire : numéro unique,
+                                                             version, titulaire, empreintes numériques, QR
+                                                             code et code-barres
+ Identification                                              Section 0 du DTI : code, produit, état, niveau
+                                                             TRL, équipe
+ Paramètres                                                  Coûts horaires par qualification, coût de
+                                                             l’énergie, taille de lot, volume annuel,
+                                                             investissement, amortissement, frais généraux,
+                                                             seuils de l’AMDEC
+ Nomenclature                                                Nomenclature chiffrée, avec quantités brutes,
+                                                             coûts et part locale calculés
+ Gamme                                                       Opérations, temps, coûts de main-d’œuvre et
+                                                             d’énergie calculés
+ AMDEC                                                       Modes de défaillance ; G, O, D ; IPR et décision
+                                                             calculés ; actions ; cotation résiduelle
+ Plan de contrôle                                            Caractéristiques, limites calculées, méthodes,
+                                                             fréquences, réactions ; signal des lacunes
+ Coût de revient                                             Synthèse automatique du coût unitaire, de la
+                                                             marge et de l’écart au produit importé
+
+                      Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 10
+ Feuille                                                      Contenu
+ Synthèse                                                     Indicateurs clés du DTI, à reprendre dans la
+                                                              fiche de maturité
+ Échelles AMDEC                                               Échelles de cotation de 1 à 10 pour G, O et D
+ Registre modifications                                       Historique des versions du DTI
+
+
+18. Les règles d’utilisation
+  •     Les cellules à remplir sont sur fond jaune clair, avec un texte bleu. Les cellules calculées
+        sont en texte noir et ne doivent pas être modifiées.
+  •     Le classeur est livré avec un exemple fictif (un foyer de cuisson amélioré) qui montre le
+        niveau de détail attendu. L’équipe remplace toutes les lignes de l’exemple par les données de
+        son propre produit.
+  •     Les montants sont exprimés en dollars américains (USD). Si un prix est connu en francs
+        congolais, l’équipe le convertit au taux indiqué dans la feuille « Paramètres » et note la date
+        du taux.
+  •     Des lignes vides sont prévues dans chaque tableau, formules en place : 100 pour la
+        nomenclature, 60 pour la gamme, l’AMDEC et le plan de contrôle.
+  •     Les feuilles sont protégées : seules les cellules de saisie sont modifiables. Chaque exemplaire
+        téléchargé porte un numéro unique, un QR code et un code-barres. Au dépôt, la plateforme
+        compare l’exemplaire à l’original qu’elle a conservé, refuse tout classeur dont la structure ou
+        les formules ont été modifiées, et recalcule elle-même les résultats à partir des données
+        saisies : seuls ces résultats font foi.
+  •     La feuille « Synthèse » est reprise dans la fiche de maturité (GCL-TRL-2026-01, section 6) :
+        coût de revient, part locale des achats, nombre de risques à action obligatoire, nombre de
+        caractéristiques critiques et état de leur couverture.
+
+
+Annexe A — Liste de contrôle du DTI
+ Section                      Provisoire (TRL 6)              Complet (TRL 7)                 Série (TRL 8)
+ 0. Identification            Exigée                          Exigée                          Exigée
+ 1. Description et            Exigée                          Exigée                          Exigée
+ spécifications
+ 2. Dossier de                Exigée (plans du                Exigée (plans du lot            Exigée (plans de série)
+ définition                   prototype)                      pilote)
+ 3. Nomenclature              Exigée (prix estimés)           Exigée (prix sur devis)         Exigée (prix
+ chiffrée                                                                                     contractuels)
+ 4. Gamme de                  Exigée (temps                   Exigée (temps                   Exigée (temps de
+ fabrication                  estimés)                        mesurés)                        série)
+ 5. Fiches de                 Recommandée                     Exigée                          Exigée
+ fabrication
+ 6. AMDEC                     Produit                         Produit et processus            Mise à jour après lot
+                                                                                              pilote
+ 7. Plan de contrôle          Recommandé                      Exigé                           Exigé
+ 8. Moyens de                 Liste indicative                Exigée                          Exigée, capacité
+ production                                                                                   démontrée
+ 9. Coût de revient           Prévisionnel                    Exigé                           Exigé, sur coûts réels
+
+
+                       Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 11
+ Section                        Provisoire (TRL 6)              Complet (TRL 7)                 Série (TRL 8)
+ 10. Hygiène, sécurité,         Risques identifiés              Exigée                          Exigée
+ environnement
+ 11. Emballage,                 Recommandée                     Exigée                          Exigée
+ stockage, traçabilité
+ 12. Maintenance et             Recommandée                     Recommandée                     Exigée
+ après-vente
+ 13. Gestion des                Exigée                          Exigée                          Exigée
+ modifications
+ 14. Validation                 Essais réalisés                 Lot pilote et essais            Recette du client
+                                                                chez l’utilisateur
+
+
+Annexe B — Glossaire
+AMDEC. Analyse des modes de défaillance, de leurs effets et de leur criticité (en anglais FMEA).
+Article critique. Article dont la rupture arrête la production, ou qui porte une caractéristique critique.
+Caractéristique critique. Caractéristique dont l’écart peut mettre en cause la sécurité ou le respect
+d’une obligation légale.
+Dossier de définition. Ensemble des plans, schémas, formulations et fichiers qui définissent la forme
+et la composition du produit.
+DTI. Dossier technique d’industrialisation : ensemble des documents qui permettent de fabriquer le
+produit à l’identique, au coût prévu.
+Fiche de fabrication. Instruction de travail affichée au poste, qui décrit une opération de la gamme.
+Gamme de fabrication. Suite ordonnée des opérations de fabrication, avec leurs moyens, leurs temps
+et leurs contrôles.
+IPR. Indice de priorité du risque, produit de la gravité, de l’occurrence et de la détection.
+Nomenclature. Liste hiérarchisée et chiffrée de tous les articles qui entrent dans le produit.
+Part locale des achats. Valeur des articles d’origine locale rapportée à la valeur totale des achats de
+la nomenclature.
+Plan de contrôle. Document qui fixe les contrôles de réception, en cours et finaux, avec leurs
+méthodes, fréquences et réactions.
+
+
+Annexe C — Bibliographie et références
+Textes juridiques
+République Démocratique du Congo, Loi n° 26/031 du 6 août 2026 relative aux principes
+fondamentaux de la recherche scientifique, technologique et de l’innovation, Journal officiel de la
+République Démocratique du Congo.
+République Démocratique du Congo, Loi n° 26/018 du 30 juin 2026 relative au contenu local,
+Journal officiel de la République Démocratique du Congo, numéro spécial du 8 juillet 2026.
+
+
+                         Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 12
+République Démocratique du Congo, Loi n° 26/017 du 30 juin 2026 modifiant la loi relative à la sous-
+traitance dans le secteur privé, Journal officiel de la République Démocratique du Congo, numéro
+spécial du 8 juillet 2026.
+
+Documents du Programme
+Incubateur Génération Contenu Local, Grille d’évaluation et d’attestation du niveau de maturité,
+GCL-TRL-2026-01, Kinshasa, 2026.
+Incubateur Génération Contenu Local, Référentiel du parcours Mémoire-projet d’entreprise, GCL-
+REF-MPE-2026-01, Kinshasa, 2026.
+Incubateur Génération Contenu Local, Manuel du mémoire-projet d’entreprise, GCL-MPE-2026-02,
+Kinshasa, 2026.
+
+Normes et référentiels
+Commission électrotechnique internationale, IEC 60812:2018. Analyse des modes de défaillance et
+de leurs effets (AMDE et AMDEC), Genève, 2018.
+AIAG et VDA, FMEA Handbook. Design FMEA, Process FMEA, Supplemental FMEA for
+Monitoring and System Response, Southfield et Berlin, 2019.
+AIAG, Advanced Product Quality Planning (APQP) and Control Plan. Reference Manual, 2e édition,
+Southfield, 2008.
+Organisation internationale de normalisation, ISO 9001:2015. Systèmes de management de la qualité
+— Exigences, Genève, 2015.
+Organisation internationale de normalisation, ISO 10007:2017. Management de la qualité — Lignes
+directrices pour le management de la configuration, Genève, 2017.
+Organisation internationale de normalisation, ISO 7200:2004. Documentation technique de produits
+— Champs de données dans les cartouches d’inscription et les en-têtes de documents, Genève, 2004.
+Organisation internationale de normalisation, ISO 2768-1:1989. Tolérances générales — Partie 1 :
+Tolérances pour dimensions linéaires et angulaires non affectées de tolérances individuelles, Genève,
+1989.
+Organisation internationale de normalisation, ISO 2859-1:1999. Règles d’échantillonnage pour les
+contrôles par attributs, Genève, 1999.
+Organisation internationale de normalisation, ISO 12100:2010. Sécurité des machines — Principes
+généraux de conception — Appréciation du risque et réduction du risque, Genève, 2010.
+Commission du Codex Alimentarius, Principes généraux d’hygiène alimentaire, CXC 1-1969,
+révision 2020 (système HACCP).
+
+Ouvrages
+Mikell P. Groover, Fundamentals of Modern Manufacturing. Materials, Processes, and Systems, 7e
+édition, Hoboken, Wiley, 2019.
+D. H. Stamatis, Failure Mode and Effect Analysis. FMEA from Theory to Execution, 2e édition,
+Milwaukee, ASQ Quality Press, 2003.
+Douglas C. Montgomery, Introduction to Statistical Quality Control, 8e édition, Hoboken, Wiley,
+2019.
+
+
+                     Modèle de Dossier technique d’industrialisation — GCL-DTI-2026-01 — page 13
+

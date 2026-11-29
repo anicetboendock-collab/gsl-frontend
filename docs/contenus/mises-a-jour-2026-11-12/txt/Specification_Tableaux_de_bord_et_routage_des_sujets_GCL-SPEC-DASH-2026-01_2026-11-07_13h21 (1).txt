@@ -1,0 +1,379 @@
+                           Programme Génération Contenu Local (GCL)
+
+
+            Spécification fonctionnelle
+     Tableaux de bord et routage des sujets de
+                    recherche
+                   Document de cadrage à l'intention du développeur de la plateforme
+
+
+              Référence : GCL-SPEC-DASH-2026-01 · Version 1.0 · Kinshasa, 7 novembre 2026
+                Complément du cahier des charges du module en ligne GCL-SPEC-VAL-2026-01
+
+
+
+
+Page 1 / 19
+1. Objet et portée
+Ce document spécifie, à l'intention du développeur, la manière dont chaque sujet de recherche
+du Programme est acheminé vers les tableaux de bord des différents acteurs, et le circuit de
+validation qui conduit un sujet de son dépôt à son financement. Il complète le cahier des charges
+du module en ligne (GCL-SPEC-VAL-2026-01) et s'appuie sur les données des sujets (catalogue
+de 464 sujets, fichiers JSON et CSV fournis) et sur les cahiers des charges (Recueil des 189
+sujets et Recueil complémentaire des 275 sujets).
+Le point central, sur lequel la plateforme doit être irréprochable, est le routage par rôle : un
+même sujet doit apparaître, au même moment, dans tous les tableaux de bord qu'il concerne — et
+seulement ceux-là — selon le profil déclaré de chaque acteur, et sa validation doit suivre
+exactement le cahier des charges du sujet. Tout le reste de la plateforme découle de ce principe.
+
+
+
+2. Principe directeur
+Un sujet, plusieurs tableaux de bord, un circuit de validation unique. Chaque sujet est un objet
+unique, identifié par son code (par exemple MPE-BOI-02). Il n'est jamais dupliqué : il est *projeté*
+dans plusieurs tableaux de bord selon des règles de correspondance entre ses attributs et le
+profil de chaque acteur. Une modification du sujet (son cahier des charges, son statut) se
+répercute instantanément dans tous les tableaux de bord où il apparaît.
+La visibilité (qui voit le sujet) et l'action (qui peut candidater, porter, valider, suivre) sont distinctes
+: un acteur peut voir un sujet sans pouvoir le valider, et réciproquement. Les règles ci-dessous
+précisent, pour chaque rôle, ce qu'il voit et ce qu'il peut faire.
+
+
+
+3. Modèle de données du sujet : les clés de routage
+Le routage s'appuie sur les attributs suivants du sujet. La plupart existent déjà dans le catalogue
+fourni ; les derniers (signalés « à ajouter ») sont de simples étiquettes que la plateforme doit
+porter, dérivables des champs existants ou déclarées par l'administrateur.
+ Attribut du sujet                   Source dans le catalogue             Sert à router vers
+ Code                                code                                 tous (identifiant unique)
+ Filière                             filiere                              étudiant, centre de recherche
+ Disciplines                         profil_candidats (section «          professeur, étudiant
+                                     disciplines »)
+ Niveau d'études admis               profil_candidats (section « niveau   étudiant (licence / master /
+
+
+
+
+Page 2 / 19
+                                          »)                                      doctorat)
+    Guichet                               guichet, guichet_nom                    guichet / transfert de technologie,
+                                                                                  administrateur
+    Niveau d'investissement               niveau (léger / moyen / lourd)          donneur d'ordre, MPME,
+                                                                                  administrateur
+    Nature                                nature (étude / prototype ou pilote)    transfert de technologie
+    Porteurs admis                        porteurs_admis, porteurs_code           étudiant, MPME, centre de
+                                                                                  recherche
+    Cahier des charges                    specifications, criteres_trl,           donneur d'ordre (validation),
+                                          nomenclature_bom,                       institution
+                                          protocole_essai, verrou
+    Statut de validation                  statut_validation                       tous (workflow)
+    Domaines de recherche (à              dérivé de filiere + disciplines, ou     centre de recherche
+    ajouter)                              déclaré
+    Compétences / services MPME (à        dérivé de guichet + filière +           MPME / start-up
+    ajouter)                              valideurs, ou déclaré
+    Validation institutionnelle requise   indicateur oui/non + institution        institution
+    (à ajouter)                           concernée
+    Responsable de suivi et validation    dérivé du guichet (un responsable       administrateur
+    (à ajouter)                           par guichet)
+    Partenaires associés (à ajouter)      liste de partenaires liés au sujet ou   partenaire
+                                          au guichet
+Règle d'implémentation : aucun de ces attributs ne doit être saisi deux fois. Les quatre derniers «
+à ajouter » sont calculés à partir des champs existants (table de correspondance guichet →
+responsable, filière → domaines, etc.) ou renseignés une seule fois par l'administrateur, puis
+réutilisés par tous les tableaux de bord.
+
+
+
+4. Les tableaux de bord par rôle
+Chaque acteur dispose d'un tableau de bord qui ne lui montre que les sujets le concernant,
+calculés par la règle de correspondance indiquée. Un sujet apparaît simultanément dans tous les
+tableaux de bord dont il satisfait la règle.
+
+4.1 Étudiant et jeune chercheur — routage par formation
+     Ce qu'il voit : les sujets dont la filière et les disciplines correspondent à sa formation
+      déclarée, et dont le niveau d'études admis correspond au sien (licence, master, doctorat).
+     Correspondance : profil.formation ⟷ sujet.filiere + sujet.disciplines ; profil.niveau ⟷
+      sujet.niveau d'études admis.
+     Ce qu'il peut faire : consulter le cahier des charges, candidater à un sujet ouvert, suivre l'état
+      de sa candidature et, s'il est retenu, l'avancement de son mémoire-projet.
+
+
+
+
+Page 3 / 19
+4.2 Professeur et encadreur — routage par spécialité
+    Ce qu'il voit : les sujets dont les disciplines recoupent sa spécialité déclarée.
+    Correspondance : profil.specialite ⟷ sujet.disciplines.
+    Ce qu'il peut faire : se proposer comme encadreur, suivre les étudiants qu'il encadre, donner
+     un avis scientifique, participer au jury de soutenance.
+
+4.3 Centre de recherche — routage par domaines déclarés
+    Ce qu'il voit : les sujets dont la filière et les domaines de recherche correspondent aux
+     domaines déclarés du centre.
+    Correspondance : profil.domaines_declares ⟷ sujet.filiere + sujet.domaines.
+    Ce qu'il peut faire : porter ou co-porter un sujet, mettre à disposition un plateau technique,
+     proposer un encadrement, s'associer à un lauréat.
+
+4.4 MPME et start-up — routage par services et compétences
+    Ce qu'elle voit : les sujets dont le secteur (guichet, filière) et les compétences requises
+     correspondent à ses services ou compétences déclarés.
+    Correspondance : profil.services_competences ⟷ sujet.compétences + sujet.guichet +
+     sujet.filiere.
+    Ce qu'elle peut faire : selon son profil, valider un sujet en tant que donneur d'ordre (voir 4.5)
+     et/ou porter un sujet moyen ou lourd en y associant au moins un jeune chercheur. Une même
+     MPME peut donc être à la fois donneur d'ordre et porteur, sur des sujets différents.
+
+4.5 Donneur d'ordre (entreprise) — validation conforme au cahier des charges
+    Ce qu'il voit : les sujets qu'il peut financer et valider, filtrés par son secteur et son niveau
+     d'investissement.
+    Ce qu'il peut faire : valider un sujet. La validation est l'engagement d'accueillir et de
+     cofinancer le sujet, dans la limite des ressources de l'exercice.
+    Contrainte impérative : la validation se fait conformément au cahier des charges du sujet.
+     Au moment de valider, le donneur d'ordre voit l'intégralité du cahier des charges (verrou,
+     spécifications, critères TRL, nomenclature, protocole d'essai) et son engagement porte sur
+     ce cahier des charges précis : il ne peut ni le vider de sa substance, ni valider un sujet sans
+     l'avoir présenté. La plateforme horodate la validation, l'attache à la version du cahier des
+     charges validée, et conserve cette trace.
+
+
+
+
+Page 4 / 19
+4.6 Institution — validation institutionnelle
+    Ce qu'elle voit : les sujets portant l'indicateur « validation institutionnelle requise », dans son
+     domaine de compétence.
+    Pourquoi : certains sujets ne peuvent être ouverts sans l'aval d'une institution — pour un
+     motif réglementaire, sectoriel, sanitaire, de sécurité ou d'éthique (par exemple des sujets des
+     filières santé, défense-sécurité, mines ou environnement).
+    Ce qu'elle peut faire : accorder ou refuser la validation institutionnelle, conformément au
+     cahier des charges et aux règles applicables. Lorsqu'un sujet requiert à la fois une validation
+     d'entreprise et une validation institutionnelle, les deux sont nécessaires pour l'ouvrir ; la
+     plateforme n'ouvre le sujet que lorsque toutes les validations requises sont obtenues.
+
+4.7 Guichet et transfert de technologie
+    Ce qu'il voit : tous les sujets rattachés à son guichet, avec leur nature (étude ou
+     prototype/pilote) et leur niveau de maturité technologique (TRL).
+    Ce qu'il peut faire : suivre le transfert de technologie (TRL, dossier de transfert, propriété
+     intellectuelle), coordonner le jury, orienter les lauréats vers les partenaires et les donneurs
+     d'ordre, consolider l'avancement sectoriel.
+
+4.8 Partenaire
+    Ce qu'il voit : les sujets associés à son périmètre de partenariat (par guichet, filière ou sujet
+     désigné).
+    Ce qu'il peut faire : contribuer — plateau technique, données, débouché commercial,
+     cofinancement, accueil — et suivre les sujets auxquels il est associé.
+
+4.9 Administrateur — vue par responsable de suivi et validation
+    Ce qu'il voit : tous les sujets, organisés sous le responsable en charge de leur suivi et de
+     leur validation (un responsable par guichet). L'administrateur voit, pour chaque responsable,
+     le portefeuille de sujets et leur état.
+    Ce qu'il peut faire : piloter le workflow de bout en bout — publier un sujet, affecter ou
+     changer le responsable de suivi, relancer une validation en attente, consolider les tableaux,
+     produire les états de suivi (le tableau de suivi GCL fourni). L'administrateur ne se substitue
+     pas aux validations (entreprise, institution) : il les orchestre et les trace.
+
+
+
+
+Page 5 / 19
+5. Le circuit de validation
+Un sujet suit une suite d'états que la plateforme doit matérialiser. La validation est le cœur du
+circuit, et elle est toujours adossée au cahier des charges.
+    État du sujet                     Ce qui le déclenche                       Visible pour
+    Proposé                           le sujet est créé / importé du            administrateur, responsable de
+                                      catalogue                                 suivi
+    Publié                            l'administrateur le publie ; il devient   tous les rôles concernés par
+                                      visible dans les tableaux de bord         routage
+                                      concernés
+    En validation                     un donneur d'ordre et/ou une              donneur d'ordre, institution,
+                                      institution l'examinent                   responsable
+    Validé                            toutes les validations requises sont      tous
+                                      obtenues, conformément au cahier
+                                      des charges
+    Financé et ouvert                 l'apport de l'Incubateur est engagé       étudiants, chercheurs, MPME,
+                                      dans la limite des ressources de          centres
+                                      l'exercice
+    Porté                             un lauréat (ou une MPME) est              encadreur, guichet, partenaire,
+                                      retenu et affecté                         responsable
+    En cours / suivi                  le mémoire-projet est engagé ;            guichet, encadreur, responsable,
+                                      jalons et livrables suivis                partenaire
+    Soutenu / clôturé                 soutenance et procès-verbal du            tous
+                                      Jury Spécial
+Règles de validation à implémenter strictement :
+      La validation d'un sujet est toujours rattachée à la version du cahier des charges présentée
+       au valideur, et horodatée.
+      Un sujet qui requiert une validation institutionnelle n'est « Validé » que lorsque la validation
+       d'entreprise et la validation institutionnelle sont toutes deux obtenues.
+      Le passage à « Financé et ouvert » applique la règle de l'engagement de l'apport dans la
+       limite des ressources de l'exercice ; la plateforme ne promet jamais un financement au-delà
+       de cette limite.
+      Chaque changement d'état est tracé (qui, quand, sur quelle version) et remonte au tableau de
+       suivi de l'administrateur et du responsable du guichet.
+
+
+
+6. Matrice de routage (récapitulatif)
+    Tableau de bord          Sujets affichés               Clé de correspondance         Action principale
+    Étudiant / chercheur     selon sa formation et son     filiere + disciplines +       candidater
+
+
+
+
+Page 6 / 19
+                             niveau                     niveau d'études
+    Professeur / encadreur   selon sa spécialité        disciplines                 encadrer, juger
+    Centre de recherche      selon ses domaines         filiere + domaines          porter, co-encadrer
+                             déclarés
+    MPME / start-up          selon ses services /       compétences + guichet +     valider et/ou porter
+                             compétences                filiere
+    Donneur d'ordre          selon secteur et niveau    guichet + niveau + cahier   valider (conforme au
+                                                        des charges                 CDC)
+    Institution              sujets à validation        indicateur + domaine        valider
+                             institutionnelle                                       institutionnellement
+    Guichet / transfert      tous ceux de son guichet   guichet + nature + TRL      suivre le transfert, jury
+    techno.
+    Partenaire               ceux de son périmètre      partenaires associés +      contribuer
+                                                        guichet
+    Administrateur           tous, par responsable      responsable de suivi (par   piloter et tracer
+                                                        guichet)
+
+
+
+7. Règles transversales
+      Non-duplication : un sujet est unique ; il est projeté, jamais copié. Toute modification se
+       propage à tous les tableaux de bord.
+      Multi-appartenance : un même sujet apparaît légitimement dans plusieurs tableaux de bord à
+       la fois (par exemple étudiant + professeur + centre + donneur d'ordre + guichet). C'est le
+       comportement attendu, non un doublon.
+      Double validation : entreprise et institution sont deux validations distinctes et cumulables ; la
+       règle d'ouverture exige toutes les validations marquées requises.
+      Conformité au cahier des charges : aucune validation, aucune ouverture, aucun financement
+       n'est possible en dehors du cahier des charges du sujet ; la plateforme montre toujours le
+       cahier des charges au point de validation.
+      Traçabilité : toute action (candidature, validation, affectation, changement d'état) est
+       horodatée, attribuée et conservée, et alimente le tableau de suivi.
+      Confidentialité et données personnelles : les profils et les candidatures sont des données à
+       caractère personnel ; accès restreint selon le rôle, finalité et durée de conservation déclarées,
+       conformément à la Loi n° 20/017 du 25 novembre 2020.
+      Cohérence du catalogue : la source de vérité des sujets est le catalogue fourni (464 sujets) et
+       les recueils ; la plateforme ingère ces données et ne réécrit pas les cahiers des charges.
+
+
+
+
+Page 7 / 19
+8. Données et documents fournis au développeur
+    Données des sujets — catalogue de 464 sujets, aux formats JSON et CSV (champs décrits au
+     chapitre 3).
+    Recueil des 189 sujets (13 filières) et Recueil complémentaire des 275 sujets — cahiers des
+     charges complets, contenu affiché et validé dans la plateforme.
+    Dossier de validation des cahiers des charges par les entreprises (GCL-VAL-CDC-2026-01)
+     — règles de validation par le donneur d'ordre.
+    Cahier des charges du module en ligne (GCL-SPEC-VAL-2026-01) — spécification du
+     module « sujets et validation », que le présent document complète sur le routage et les
+     tableaux de bord.
+    Tableau de suivi de la validation — modèle de consolidation des états, à reproduire dans le
+     tableau de bord de l'administrateur.
+
+
+
+
+Page 8 / 19
+Annexe A — Schéma de routage
+Un sujet unique est projeté vers les tableaux de bord selon le profil de chaque acteur ; il n'est
+jamais dupliqué.
+
+
+
+
+              Figure 1 — Projection d'un sujet vers les neuf tableaux de bord, par clé de correspondance.
+
+
+
+Annexe B — Circuit de validation
+États successifs d'un sujet, de son dépôt à sa clôture. La validation est toujours adossée au
+cahier des charges ; une validation institutionnelle s'ajoute pour les sujets qui l'exigent.
+
+
+
+
+Page 9 / 19
+               Figure 2 — Circuit de validation et règle d'ouverture (double validation si requise).
+
+
+
+Annexe C — Maquettes des tableaux de bord
+Maquettes de principe (filaires), une par rôle. Elles fixent l'intention fonctionnelle — ce que
+chaque acteur voit et l'action qui lui est propre — et non la charte graphique définitive.
+
+
+
+
+Page 10 / 19
+               Figure 3 — Étudiant / chercheur : sujets filtrés par formation et niveau ; action « Candidater ».
+
+
+
+
+Page 11 / 19
+               Figure 4 — Professeur / encadreur : sujets filtrés par spécialité ; action « Encadrer ».
+
+
+
+
+Page 12 / 19
+       Figure 5 — Centre de recherche : sujets filtrés par domaines déclarés ; action « Porter / co-encadrer ».
+
+
+
+
+Page 13 / 19
+               Figure 6 — MPME / start-up : sujets filtrés par services et compétences ; valider et/ou porter.
+
+
+
+
+Page 14 / 19
+Figure 7 — Donneur d'ordre : le cahier des charges entier est présenté, la validation y est conforme et horodatée.
+
+
+
+
+Page 15 / 19
+      Figure 8 — Institution : sujets exigeant une validation institutionnelle ; validation cumulable avec celle de
+                                                      l'entreprise.
+
+
+
+
+Page 16 / 19
+           Figure 9 — Guichet / transfert de technologie : sujets du guichet, suivi du transfert (TRL, DTI, PI).
+
+
+
+
+Page 17 / 19
+   Figure 10 — Partenaire : sujets de son périmètre ; contribution (plateau, données, débouché, cofinancement).
+
+
+
+
+Page 18 / 19
+               Figure 11 — Administrateur : tous les sujets, organisés par responsable de suivi et validation.
+
+
+
+
+Fait à Kinshasa, le 7 novembre 2026.
+
+Pour l'Incubateur Génération Contenu Local
+
+Henrys ZAWADI ZAGABE
+
+Président du Conseil d'administration
+
+
+
+
+Page 19 / 19
+

@@ -1,0 +1,14 @@
+---
+# Portail de signalement GlobaLeaks (MoU section 14.1, dossier tableau 9).
+# ISOLEMENT : VPS dedie, hors maillage WireGuard, base SQLite et cles propres
+# a GlobaLeaks, aucune variable ni secret partage avec la plateforme, aucune
+# connexion a la base principale. Seules des statistiques anonymisees en
+# sortent, exportees manuellement par les destinataires habilites.
+globaleaks_hostname: signalement.generationcontenulocal.cd
+globaleaks_repo_url: https://deb.globaleaks.org
+globaleaks_key_url: https://deb.globaleaks.org/globaleaks.asc
+# Sauvegardes locales (gl-admin backup), en plus de la sauvegarde Premium du
+# VPS. Donnees NON versionnees : jamais recopiees ni ecrasees par un deploiement.
+globaleaks_backup_dir: /var/backups/globaleaks
+globaleaks_backup_keep_days: 14
+globaleaks_backup_calendar: "*-*-* 03:15:00"

@@ -1,0 +1,24 @@
+---
+# Supervision sur le VPS temoin (dossier, tableau 29, 8 octobre) :
+# Prometheus, Alertmanager, Grafana, Loki et sondes externes (blackbox).
+# Tous les conteneurs utilisent le reseau de l'hote : leurs ports sont donc
+# soumis au pare-feu nftables de l'hote (un port publie par Docker, lui, le
+# contournerait). Interfaces : 127.0.0.1 ou IP WireGuard uniquement.
+monitoring_dir: /opt/gcl/monitoring
+monitoring_data_dir: /var/lib/gcl-monitoring
+monitoring_images:
+  prometheus: prom/prometheus:v3.13.4
+  alertmanager: prom/alertmanager:v0.34.1
+  grafana: grafana/grafana:12.4.12
+  loki: grafana/loki:3.7.8
+  blackbox: prom/blackbox-exporter:v0.28.0
+monitoring_prometheus_retention: 45d
+monitoring_prometheus_retention_size: 8GB
+monitoring_loki_retention: 720h
+# Cibles HTTP sondees de l'exterieur (en plus du domaine de l'environnement).
+monitoring_extra_http_targets:
+  - https://preprod.generationcontenulocal.cd/
+  - https://recette.generationcontenulocal.cd/
+# Portail de signalement : sonde HTTPS seulement (aucun agent, isolement).
+monitoring_globaleaks_hostname: "{{ hostvars[groups['globaleaks'][0]]['globaleaks_hostname'] if groups.get('globaleaks', []) | length > 0 else '' }}"
+alert_email_to: exploitation@generationcontenulocal.cd

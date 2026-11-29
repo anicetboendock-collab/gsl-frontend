@@ -1,0 +1,49 @@
+---
+pg_version: 17
+pg_cluster: main
+pg_data_dir: "/var/lib/postgresql/{{ pg_version }}/{{ pg_cluster }}"
+pg_conf_dir: "/etc/postgresql/{{ pg_version }}/{{ pg_cluster }}"
+pg_service: "postgresql@{{ pg_version }}-{{ pg_cluster }}"
+pg_port: 5432
+
+pg_app_db: gcl
+pg_app_user: gcl_app
+pg_replication_user: gcl_replicator
+pg_monitoring_user: gcl_monitoring
+
+# Reglages (surcharges par environnement dans group_vars).
+pg_shared_buffers: 1GB
+pg_effective_cache_size: 3GB
+pg_work_mem: 8MB
+pg_maintenance_work_mem: 128MB
+pg_max_connections: 100
+# Plafond du WAL retenu pour un replica absent : protege le disque du primaire.
+pg_max_slot_wal_keep_size: 20GB
+
+# Noeud initialement primaire (premier deploiement uniquement). Ensuite, le
+# role DETECTE le primaire reel (pg_is_in_recovery) : apres une bascule, rejouer
+# site.yml ne reconstruit jamais l'ancien primaire par-dessus le nouveau.
+pg_bootstrap_primary: "{{ groups['db_nodes'] | first }}"
+
+# Reconstruction complete (rebuild.yml) : le primaire est restaure depuis la
+# derniere sauvegarde pgBackRest au lieu d'etre initialise vide.
+pg_bootstrap_from_backup: false
+# Autorise a reinitialiser un replica qui contient deja des bases. Jamais par
+# defaut : c'est une operation destructive (les anciennes donnees sont
+# DEPLACEES dans <data>.pre-replica-<date>, pas supprimees).
+pg_allow_replica_reinit: false
+
+# --- pgBackRest (dossier, tableau 7) -------------------------------------------
+pgbackrest_stanza: gcl
+pgbackrest_tls_port: 8432
+pgbackrest_repo_path: "/pgbackrest/{{ gcl_env }}"
+# PITR sur 30 jours : les sauvegardes completes sont gardees 35 jours.
+pgbackrest_retention_full_days: 35
+pgbackrest_process_max: 2
+# Borne du spool d'archivage asynchrone si l'Object Storage est injoignable.
+pgbackrest_archive_queue_max: 10GiB
+# Calendriers systemd (heure UTC) : complete le dimanche, differentielle les
+# autres jours, verification du depot le mercredi.
+pgbackrest_full_calendar: "Sun *-*-* 01:30:00"
+pgbackrest_diff_calendar: "Mon..Sat *-*-* 01:30:00"
+pgbackrest_verify_calendar: "Wed *-*-* 03:30:00"

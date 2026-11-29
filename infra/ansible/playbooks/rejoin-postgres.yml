@@ -1,0 +1,122 @@
+---
+# =============================================================================
+# REINTEGRATION de l'ancien primaire comme replica, apres une bascule
+# (dossier, tableau 17, etape 6 : "anciens noeuds resynchronises par pg_rewind").
+#
+#   ansible-playbook -i inventories/production/hosts.yml playbooks/rejoin-postgres.yml \
+#     -e rejoin_node=gcl-prod-a -e confirm=REINTEGRER-gcl-prod-a
+#
+# pg_rewind efface sur ce noeud les transactions qui n'avaient pas atteint le
+# nouveau primaire. Elles sont d'abord CONSERVEES : le repertoire de donnees
+# est copie a cote (<data>.pre-rewind-<date>) si l'espace le permet ; sinon il
+# faut le copier ailleurs et relancer avec -e rejoin_without_copy=true.
+# En cas d'echec de pg_rewind : reconstruction complete du replica par
+#   playbooks/site.yml --tags postgresql -e pg_allow_replica_reinit=true
+# =============================================================================
+- name: Reintegration - verifications
+  hosts: db_nodes
+  gather_facts: true
+  any_errors_fatal: true
+  vars:
+    pg_data_dir: /var/lib/postgresql/17/main
+  tasks:
+    - name: Parametres obligatoires
+      ansible.builtin.assert:
+        that:
+          - rejoin_node is defined
+          - rejoin_node in groups['db_nodes']
+          - confirm | default('') == 'REINTEGRER-' ~ rejoin_node
+        fail_msg: "Usage : -e rejoin_node=<ancien primaire> -e confirm=REINTEGRER-<ancien primaire>"
+      run_once: true
+
+    - name: Etat du serveur
+      ansible.builtin.command: psql -tAXc "select pg_is_in_recovery()"
+      become: true
+      become_user: postgres
+      register: rj_state
+      changed_when: false
+      failed_when: false
+
+    - name: Le pair doit etre le primaire en service
+      ansible.builtin.assert:
+        that: rj_state.rc == 0 and rj_state.stdout | trim == 'f'
+        fail_msg: "{{ inventory_hostname }} n'est pas un primaire en service : reintegration impossible."
+      when: inventory_hostname != rejoin_node
+
+    - name: Le noeud a reintegrer doit etre arrete
+      ansible.builtin.assert:
+        that: rj_state.rc != 0
+        fail_msg: "PostgreSQL tourne encore sur {{ rejoin_node }} : l'arreter (et verifier qu'il ne recoit aucune ecriture)."
+      when: inventory_hostname == rejoin_node
+
+- name: Reintegration - pg_rewind puis demarrage en replica
+  hosts: "{{ rejoin_node | default('none') }}"
+  gather_facts: true
+  vars:
+    pg_data_dir: /var/lib/postgresql/17/main
+    rj_primary: "{{ groups['db_nodes'] | reject('equalto', inventory_hostname) | first }}"
+  tasks:
+    - name: Espace necessaire a la copie de securite
+      ansible.builtin.shell: |
+        set -o pipefail
+        used=$(du -sk {{ pg_data_dir }} | cut -f1)
+        free=$(df -Pk {{ pg_data_dir | dirname }} | awk 'NR==2 {print $4}')
+        echo "$used $free"
+      args:
+        executable: /bin/bash
+      register: rj_space
+      changed_when: false
+
+    - name: Refuser sans copie de securite possible (sauf attestation explicite)
+      ansible.builtin.assert:
+        that: >-
+          (rj_space.stdout.split()[0] | int) * 2 < (rj_space.stdout.split()[1] | int)
+          or (rejoin_without_copy | default(false) | bool)
+        fail_msg: >-
+          Espace insuffisant pour copier {{ pg_data_dir }} avant pg_rewind. Le copier ailleurs,
+          puis relancer avec -e rejoin_without_copy=true.
+
+    - name: Copie de securite du repertoire de donnees (transactions divergentes)
+      ansible.builtin.command: >-
+        cp -a {{ pg_data_dir }} {{ pg_data_dir }}.pre-rewind-{{ ansible_facts['date_time']['iso8601_basic_short'] }}
+      changed_when: true
+      when: not (rejoin_without_copy | default(false) | bool)
+
+    - name: Autoriser de nouveau le service (masque lors de la bascule), sans le demarrer
+      ansible.builtin.systemd_service:
+        name: postgresql@17-main
+        masked: false
+        state: stopped
+
+    - name: Resynchroniser par pg_rewind depuis le nouveau primaire
+      ansible.builtin.command: >-
+        /usr/lib/postgresql/17/bin/pg_rewind
+        --target-pgdata={{ pg_data_dir }}
+        --source-server="host={{ hostvars[rj_primary].wg_ip }} port=5432 user=gcl_replicator dbname=postgres"
+        --write-recovery-conf --progress
+      become: true
+      become_user: postgres
+      changed_when: true
+
+    - name: Demarrer en replica
+      ansible.builtin.systemd_service:
+        name: postgresql@17-main
+        state: started
+        enabled: true
+
+    - name: Attendre la replication en flux
+      ansible.builtin.command: psql -tAXc "select status from pg_stat_wal_receiver"
+      become: true
+      become_user: postgres
+      register: rj_receiver
+      until: rj_receiver.stdout | trim == 'streaming'
+      retries: 60
+      delay: 10
+      changed_when: false
+
+    - name: Resultat
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }} est replica de {{ rj_primary }}. Rejouer site.yml pour
+          realigner PgBouncer, Sentinel et la supervision. Copie de securite :
+          {{ pg_data_dir }}.pre-rewind-* (a supprimer manuellement apres verification).

@@ -1,0 +1,39 @@
+---
+- name: Verifier la distribution (Debian 13 attendue)
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution'] == 'Debian'
+      - ansible_facts['distribution_major_version'] | int >= 13
+    fail_msg: "Les roles GCL ciblent Debian 13 (image OVHcloud). Trouve : {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+
+- name: Garde-fou - au moins une cle d'administration est deployee
+  ansible.builtin.assert:
+    that:
+      - admin_users | map(attribute='ssh_keys') | flatten | select('match', '^(ssh-ed25519|ecdsa-sha2|ssh-rsa|sk-)') | list | length > 0
+      - admin_users | map(attribute='ssh_keys') | flatten | select('search', 'REMPLACER') | list | length == 0
+    fail_msg: "admin_users ne contient aucune vraie cle SSH : appliquer ce role verrouillerait le serveur."
+
+- name: Paquets de base
+  ansible.builtin.import_tasks: packages.yml
+
+- name: Comptes d'administration nominatifs
+  ansible.builtin.import_tasks: users.yml
+
+- name: Durcissement SSH
+  ansible.builtin.import_tasks: ssh.yml
+
+- name: Parametres noyau
+  ansible.builtin.import_tasks: sysctl.yml
+
+- name: Pare-feu nftables
+  ansible.builtin.import_tasks: firewall.yml
+
+- name: Fail2ban
+  ansible.builtin.import_tasks: fail2ban.yml
+
+- name: Mises a jour de securite automatiques
+  ansible.builtin.import_tasks: upgrades.yml
+
+- name: IP additionnelle basculable
+  ansible.builtin.import_tasks: failover_ip.yml
+  when: failover_ip | length > 0 and inventory_hostname in groups.get('app_nodes', [])

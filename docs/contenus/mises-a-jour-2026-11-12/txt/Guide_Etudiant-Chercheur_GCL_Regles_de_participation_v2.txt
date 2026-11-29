@@ -1,0 +1,1903 @@
+                                                                                                    Génération Contenu Local (GCL)
+                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+    GUIDE DE L'ÉTUDIANT-CHERCHEUR
+    PROGRAMME GÉNÉRATION CONTENU LOCAL (GCL)
+   Participer à l'Initiative Mémoire-Projet d'Entreprise & Co-Recherche
+
+                            « De l'Université à Chef d'Entreprise :
+                      Fini le “J'ai l'Honneur de Solliciter un Emploi” »
+
+      ◆ Inscription gratuite sur la plateforme · Participation au programme subventionnée
+
+
+
+
+Propriété de Génération Contenu Local (GCL) — GCL Group SAS & Incubateur IGCL-ASBL
+                Document destiné aux étudiants et chercheurs candidats au Programme
+
+
+
+
+Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                   Page 1 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Informations Générales
+
+ Destiné à                                      Étudiants, jeunes chercheurs, doctorants candidats au Programme GCL
+
+ Porteur du programme                           Incubateur Génération Contenu Local (IGCL-ASBL) — initiative privée
+
+ Contexte légal de référence                    Loi n° 26/018 du 30 juin 2026 sur le Contenu Local (Art. 18 — R&D et
+                                                partenariat universitaire)
+
+ Mécanisme central                              Commande ferme de Recherche & Développement (convention tripartite
+                                                étudiant – université – entreprise)
+
+ Édition                                        Première édition
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 2 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Note Méthodologique
+Ce guide s'adresse à vous, étudiant ou jeune chercheur, qui envisagez de participer à l'Initiative Mémoire-
+Projet d'Entreprise & Co-Recherche du Programme Génération Contenu Local (GCL). Il explique comment le
+mécanisme fonctionne, ce que vous pouvez en attendre, et surtout ce que vous devez vérifier avant de
+vous engager.
+
+Deux documents complètent ce guide. « Les marchés qui vous attendent », le guide des opportunités de
+marché pour l’étudiant-chercheur entrepreneur, vous aide à choisir votre sujet : il présente les marchés de
+la sous-traitance et de la commande publique, les douze guichets sectoriels et près de 80 sujets de
+recherche. Le Dossier complet des guichets sectoriels détaille les termes de référence, les appels à
+candidatures et les catalogues de problématiques de chaque guichet. Le présent guide, lui, fixe les règles de
+votre participation : candidature, engagements, bourse, propriété intellectuelle, conduite et protection des
+données.
+
+Comme tous les documents du Programme GCL, ce guide distingue systématiquement deux types de
+contenu :
+
+ ⚖  Disposition légale — texte accompagné de cette mention = disposition légale réelle, avec son article
+ précis (Loi n° 26/018).
+
+ ◆ Outil du Programme GCL — texte accompagné de cette mention = mécanisme ou pratique propre au
+ Programme GCL, fixé par convention et non par la loi.
+
+ ✔  Conseil pour vous protéger — texte accompagné de cette mention = un conseil pratique pour
+ protéger vos intérêts en tant qu'étudiant avant de vous engager.
+Le Programme GCL, porté par l'Incubateur IGCL-ASBL, est une initiative privée. Il ne délivre aucun
+diplôme, aucune décision administrative universitaire, et ne remplace ni votre faculté ni votre directeur
+de mémoire officiel. Il propose un cadre pour financer et structurer un projet de recherche appliquée en
+lien avec une entreprise.
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 3 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+Table des Matières
+Note Méthodologique
+Chapitre 0 : Présentation du Programme pour l'Étudiant-Chercheur
+    0.1. Qu'est-ce que Génération Contenu Local ?
+    0.2. Pourquoi ce Programme Existe
+    0.3. Ce que Vous Pouvez en Retirer
+    0.4. Gratuité de l'Inscription et Nature Subventionnée du Programme
+Chapitre 1 : L'Opportunité Légale — ce que les Deux Lois Vous Réservent
+    1.1. Un Quota Légal Réservé aux Jeunes Entrepreneurs
+    1.2. La Zone Exclusive des Marchés Publics
+    1.3. Un Accès Facilité au Financement
+    1.4. Franchise et Mentorat avec les Grandes Entreprises
+    1.5. Une Priorité Légale à l'Emploi Qualifié Congolais
+    1.6. Ce que Cela Signifie Concrètement pour Vous
+Chapitre 2 : Le Parcours Génération Contenu Local — Vue d'Ensemble
+    2.1. Les Grandes Étapes du Parcours
+    2.2. Le Campus Tour : Point de Départ du Parcours
+    2.3. Durée Totale et Finalité du Parcours
+    2.4. L'Accompagnement de l'Incubateur à Chaque Étape
+Chapitre 3 : Comprendre le Mécanisme de Commande Ferme R&D
+    3.1. Le Principe : Votre Mémoire Devient un Projet d'Entreprise
+    3.2. Les Trois Parties de la Convention
+    3.3. Le Rôle de l'Incubateur IGCL-ASBL
+    3.4. Cela Existe Déjà Ailleurs : et Alors ?
+Chapitre 4 : Comment Candidater
+   4.1. Conditions d'Éligibilité
+   4.2. Dossier de Candidature
+   4.3. Le Processus de Mise en Relation
+   4.4. Calendrier Type
+Chapitre 4 bis : Un Parcours Exigeant — Engagement, Abnégation et Santé Mentale
+   4 bis.1. Un Engagement de Haut Niveau
+   4 bis.2. L’Abnégation : ce que Cela Signifie Concrètement
+   4 bis.3. Le Droit à l’Erreur, pas à la Négligence
+   4 bis.4. Les Obstacles à Anticiper
+   4 bis.5. Votre Santé Mentale : une Condition de Réussite
+   4 bis.6. Êtes-Vous Prêt ?
+Chapitre 5 : Votre Engagement et vos Livrables
+   5.1. Objectif Technique et Livrables Attendus
+   5.2. Durée et Renouvellement
+   5.3. Encadrement
+   5.4. Validation Finale : le Jury Spécial
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                   Page 4 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+    5.5. Composition et Fonctionnement du Jury Spécial
+    5.6. Les Trois Issues Possibles de l'Évaluation
+    5.7. La Voie Recherche Avancée : le Bootcamp
+    5.8. L'Obligation de Résultat
+Chapitre 6 : Rémunération et Prise en Charge
+   6.1. La Bourse Étudiante
+   6.2. Frais d'Expérimentation et Logistique
+   6.3. Ce que Couvre (et ne Couvre Pas) la Convention
+Chapitre 7 : Propriété Intellectuelle et Valorisation de vos Travaux
+   7.1. Ce que Prévoit Généralement la Convention
+   7.2. Vos Droits en tant qu'Auteur
+   7.3. Valorisation Ultérieure de vos Travaux
+Chapitre 8 : Concourir aux Local Content Awards
+   8.1. The Youth Academic Pioneer Award
+   8.2. The Academic R&D Innovation Award
+   8.3. Mentor of the Year & Research Excellence Award
+   8.4. Comment Monter Votre Dossier
+Chapitre 9 : Code de Conduite et Bonnes Pratiques
+   9.1. Confidentialité
+   9.2. Rigueur Scientifique
+   9.3. Relations avec le Tuteur Industriel
+Chapitre 10 : Protection de vos Données Personnelles et Scientifiques
+   10.1. Quelles Données sont Collectées
+   10.2. Comment ces Données sont Utilisées
+   10.3. Confidentialité des Données de l'Entreprise
+   10.4. Vos Droits
+Chapitre 11 : Questions Fréquentes
+Annexes
+   Annexe 1 : Trame de Fiche de Candidature
+   Annexe 2 : Points Clés à Vérifier dans votre Convention
+   Annexe 3 : Glossaire
+
+
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                   Page 5 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 0 : Présentation du Programme pour l'Étudiant-Chercheur
+
+0.1. Qu'est-ce que Génération Contenu Local ?
+Génération Contenu Local (GCL) est un programme privé d'accompagnement porté par GCL Group SAS et
+l'Incubateur IGCL-ASBL. Il aide les entreprises opérant en République Démocratique du Congo à se
+conformer à leurs obligations légales de contenu local, notamment en matière de recherche,
+développement et transfert de compétences.
+
+Une partie de cet accompagnement consiste à mettre en relation des entreprises qui ont un problème
+technique concret avec des chercheurs congolais capables d'y travailler. C'est ce mécanisme — l'Initiative
+Mémoire-Projet d'Entreprise & Co-Recherche — qui vous concerne directement.
+
+ ◆ Outil du Programme GCL — ce guide s'adresse à trois profils de participants, définis par le
+ Programme GCL : l'étudiant-chercheur inscrit dans une université ou un institut supérieur ; le chercheur
+ affilié à un centre de recherche ou un laboratoire reconnu ; et le chercheur indépendant, non rattaché à
+ une structure mais justifiant d'une formation ou d'une expérience pertinente. Les conditions propres à
+ chaque profil sont précisées en 3.2 et 4.1.
+
+
+0.2. Pourquoi ce Programme Existe
+
+ ⚖    Disposition légale — l'Art. 18 de la Loi n° 26/018 sur le Contenu Local impose aux entreprises de
+ consacrer une part de leurs dépenses d'investissement à la recherche, au développement et à
+ l'innovation, en partenariat avec les universités et centres de recherche congolais.
+Concrètement, cette obligation légale crée une opportunité pour vous : des entreprises cherchent
+activement des chercheurs congolais pour financer des travaux appliqués à leurs besoins réels — ce qui est
+different d'un mémoire purement théorique sans débouché.
+
+
+0.3. Ce que Vous Pouvez en Retirer
+    ●   Un sujet de recherche ancré dans un problème industriel réel, avec un tuteur en entreprise en plus
+        de votre encadrement scientifique habituel.
+    ●   Un soutien financier pendant la durée du projet (bourse ou honoraires, frais d'expérimentation —
+        cf. Chapitre 6).
+    ●   Une expérience professionnelle valorisable, y compris pour l'accès à un premier emploi ou à la
+        création de votre propre entreprise de sous-traitance.
+    ●   La possibilité de concourir aux Local Content Awards dans le volet académique (cf. Chapitre 8).
+
+ ◆ Outil du Programme GCL — ces bénéfices sont proposés par le Programme GCL dans le cadre d'une
+ convention. Ils ne sont ni un droit acquis par la loi, ni garantis en dehors du cadre contractuel que vous
+ signez (cf. Chapitre 6 et 7).
+
+
+0.4. Gratuité de l'Inscription et Nature Subventionnée du Programme
+
+ ◆ Outil du Programme GCL — l'inscription et le dépôt de votre dossier de candidature sur la
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 6 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+ plateforme du Programme GCL sont entièrement gratuits, à toutes les étapes. Aucun frais ne vous sera
+ jamais demandé pour créer votre compte, déposer votre dossier ou être mis en relation avec une
+ entreprise (cf. également la mise en garde de la FAQ, Chapitre 11).
+En revanche, une fois votre projet accepté et une entreprise partenaire trouvée, la bourse, les frais
+d'expérimentation et les autres moyens mis à votre disposition (cf. Chapitre 6) constituent une subvention
+réelle : ils sont financés par l'entreprise partenaire dans le cadre de son obligation d'investissement en R&D
+(Art. 18, Loi 26/018), via l'Incubateur IGCL-ASBL.
+
+ ⚖  Disposition légale — l'Art. 18, Loi 26/018 impose aux entreprises de consacrer une part de leurs
+ dépenses d'investissement à la recherche, au développement et à l'innovation en partenariat avec les
+ universités et centres de recherche congolais. C'est ce financement d'entreprise, canalisé par le
+ Programme, qui subventionne votre participation.
+C'est cette nature subventionnée — et non gratuite — de votre participation au projet lui-même qui
+justifie l'obligation de résultat qui vous est demandée (cf. 5.8) : une entreprise qui finance un projet
+précis est en droit d'attendre un livrable en contrepartie de son investissement, de la même façon qu'elle
+attendrait un résultat de tout autre prestataire qu'elle rémunère.
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 7 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 1 : L'Opportunité Légale — ce que les Deux Lois Vous Réservent
+Au-delà du mécanisme de commande ferme R&D lui-même, les Lois n° 26/017 et n° 26/018 — celles-là
+mêmes que le Programme GCL mobilise pour accompagner les entreprises (cf. Chapitres 1 et 2 du Manuel
+Opérationnel du Programme GCL) — réservent des avantages légaux concrets aux jeunes entrepreneurs
+congolais. Ce chapitre vous explique ce que ces lois peuvent vous apporter directement, si vous choisissez de
+créer votre propre entreprise à l'issue de votre projet.
+
+
+1.1. Un Quota Légal Réservé aux Jeunes Entrepreneurs
+
+ ⚖   Disposition légale — l'Art. 5, Loi n° 26/017 impose à toute entreprise principale de garantir l'accès
+ d'au moins 40 % des marchés qu'elle sous-traite aux PME détenues par des jeunes Congolais, définis par
+ l'Art. 3 de la même loi comme les personnes âgées de 18 à 35 ans révolus, sous réserve qu'elles justifient
+ de capacités financières, techniques et professionnelles.
+Concrètement : si vous créez votre entreprise de sous-traitance avant vos 36 ans, vous n'entrez pas
+seulement en concurrence libre sur le marché — vous êtes éligible à un segment de marché que la loi
+réserve spécifiquement aux jeunes entrepreneurs comme vous.
+
+ ◆ Outil du Programme GCL — ce seuil légal de 18 à 35 ans (Art. 3, Loi 017) est distinct du plafond
+ d'éligibilité au Programme GCL lui-même (moins de 40 ans, cf. 4.1) : le premier conditionne un avantage
+ légal une fois votre entreprise créée, le second conditionne votre participation au mécanisme de
+ commande ferme R&D. Les deux seuils ne se confondent pas.
+
+
+1.2. La Zone Exclusive des Marchés Publics
+
+ ⚖  Disposition légale — l'Art. 14, Loi n° 26/018 impose aux ministères, entreprises publiques et
+ établissements publics de réserver une zone exclusive de leur commande publique annuelle aux
+ entreprises à capitaux et direction congolais : au moins 51 % du volume financier et du nombre de
+ marchés, avec une montée en charge progressive (25 % la première année d'application, 51 % dès la
+ seconde, Art. 38).
+Si votre entreprise remplit les critères de l'Art. 14 (capital détenu à plus de 50 % par des Congolais,
+direction générale et organes de gestion majoritairement congolais), elle devient éligible à ce segment
+réservé de la commande publique — un marché normalement difficile d'accès pour une jeune entreprise,
+ouvert ici par la loi elle-même.
+
+
+1.3. Un Accès Facilité au Financement
+
+ ⚖  Disposition légale — l'Art. 25, Loi n° 26/018 encourage la création de banques d'investissement à
+ capitaux majoritairement congolais pour financer les projets du Plan national du Contenu Local, avec
+ des incitations fiscales et un accès facilité aux marchés financiers. L'Art. 26 crée par ailleurs le Fonds
+ National de Promotion du Contenu Local (FNPCL), destiné notamment à financer la montée en capital
+ des Congolais et la création de champions nationaux.
+Ces deux dispositifs vous concernent directement si vous cherchez à financer la création ou la croissance de
+votre entreprise après votre projet de recherche : ils constituent des canaux de financement que la loi elle-
+même cherche à orienter vers de jeunes entrepreneurs congolais comme vous.
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 8 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+1.4. Franchise et Mentorat avec les Grandes Entreprises
+
+ ⚖   Disposition légale — les Art. 19 et 20, Loi n° 26/018 prévoient des mesures facilitant les contrats de
+ franchise entre multinationales et PME/startups congolaises (modèles contractuels standardisés,
+ subventions partielles, appui technique), ainsi que des mécanismes de mentorat de PME par de grandes
+ entreprises expérimentées.
+Le tuteur industriel avec lequel vous aurez travaillé pendant votre commande ferme R&D (cf. 3.2) peut,
+dans certains cas, devenir ce type de partenaire de mentorat ou de franchise une fois votre entreprise
+créée — la relation nouée pendant votre projet ne s'arrête pas nécessairement à sa fin.
+
+
+1.5. Une Priorité Légale à l'Emploi Qualifié Congolais
+
+ ⚖   Disposition légale — l'Art. 15, Loi n° 26/018 impose à chaque entreprise de réserver, dans un délai
+ de 3 ans, au moins 80 % des emplois qualifiés et des postes de direction à des Congolais.
+Cette obligation légale profite directement à votre employabilité : les entreprises assujetties à la Loi 26/018
+doivent activement chercher à recruter et à promouvoir des cadres et techniciens congolais qualifiés — un
+profil que votre projet de recherche appliquée contribue précisément à construire.
+
+
+1.6. Ce que Cela Signifie Concrètement pour Vous
+
+                                                                                                    Condition pour en
+ Avantage légal                                                                                                                       Référence
+                                                                                                    bénéficier
+
+                                                                                                    Créer une PME de
+                                                                                                    sous-traitance avant
+                                                                                                                                      Art. 3 et 5,
+ Quota de 40 % des marchés sous-traités                                                             36 ans, avec
+                                                                                                                                      Loi 017
+                                                                                                    capacités
+                                                                                                    démontrées
+
+                                                                                                    Capital et direction
+                                                                                                                                      Art. 14 et
+ Zone exclusive de 51 % des marchés publics                                                         majoritairement
+                                                                                                                                      38, Loi 018
+                                                                                                    congolais
+
+                                                                                                    Projet répondant
+                                                                                                    aux critères du Plan              Art. 25 et
+ Financement facilité (banques, FNPCL)
+                                                                                                    national du Contenu               26, Loi 018
+                                                                                                    Local
+
+                                                                                                    Accord avec une
+                                                                                                    entreprise
+                                                                                                    partenaire                        Art. 19 et
+ Franchise et mentorat
+                                                                                                    (potentiellement                  20, Loi 018
+                                                                                                    votre tuteur
+                                                                                                    industriel)
+
+                                                                                                    Compétences
+                                                                                                    certifiées par votre              Art. 15, Loi
+ Priorité à l'emploi qualifié
+                                                                                                    parcours de                       018
+                                                                                                    recherche appliquée
+
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                   Page 9 / 36
+                                                                                                                 Génération Contenu Local (GCL)
+                                                                                                                        Guide de l'Étudiant-Chercheur
+
+
+
+
+                                                                                                 Condition pour en
+Avantage légal                                                                                                                     Référence
+                                                                                                 bénéficier
+
+◆ Outil du Programme GCL — le Programme GCL vous aide à
+vous positionner pour saisir ces opportunités légales —
+notamment via le Youth Academic Pioneer Award (cf. 8.1), qui
+distingue précisément les chercheurs ayant créé une entreprise de
+sous-traitance sous contrat ferme de 36 mois. Mais l'accès effectif
+à ces avantages reste conditionné aux démarches légales que
+vous devez accomplir vous-même (création d'entreprise,
+attestation ARSP, respect des seuils de capital) : le Programme ne
+s'y substitue pas.
+
+
+
+
+             Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                               Page 10 / 36
+                                                                                                                     Génération Contenu Local (GCL)
+                                                                                                                            Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 2 : Le Parcours Génération Contenu Local — Vue d'Ensemble
+Le mécanisme de commande ferme R&D détaillé au Chapitre 3 n'est qu'une étape d'un parcours plus large,
+structuré par le Programme GCL sur une durée totale de 2 ans, du premier contact avec vous jusqu'à votre
+pleine autonomie comme bâtisseur de l'industrie congolaise. Ce chapitre vous en donne la vue d'ensemble.
+
+
+2.1. Les Grandes Étapes du Parcours
+
+     1. Campus Tour                          2. Sélection                            3. Recherche                           4. Jury Spécial
+  L'Incubateur IGCL-ASBL se              Dépôt et examen des                    Commande ferme R&D :                 Évaluation de votre solution
+ déplace dans les universités         candidatures, appariement                 vous menez vos travaux               sous l'angle des affaires par
+       pour présenter le                 avec une entreprise                      avec votre référent                un jury dédié (cf. 5.4 à 5.6).
+ Programme et identifier des          partenaire (cf. Chapitre 4).              scientifique et le tuteur
+     candidats potentiels.                                                     industriel (cf. Chapitre 3).
+
+      5. Trois issues                     6. Bootcamp (si                         7. Consolidation                             8. Awards
+         possibles                           applicable)                           (jusqu'à 2 ans)                     Reconnaissance de votre
+    Création d'entreprise,            30 jours de renforcement               Accompagnement jusqu'à la                parcours aux Local Content
+  embauche, ou orientation              des capacités pour les                signature de votre premier                Awards (cf. Chapitre 8).
+  vers la recherche avancée           projets orientés recherche             contrat de sous-traitance de
+            (cf. 5.6).                     avancée (cf. 5.7).                   36 mois ou la validation
+                                                                                finale de votre solution.
+
+
+
+2.2. Le Campus Tour : Point de Départ du Parcours
+Le Campus Tour est la tournée que l'Incubateur IGCL-ASBL organise dans les universités et instituts
+supérieurs congolais pour présenter le Programme, expliquer le mécanisme de commande ferme R&D et
+recueillir les premières candidatures. C'est généralement à l'occasion du Campus Tour que vous entendrez
+parler du Programme pour la première fois si vous êtes étudiant inscrit ; les chercheurs affiliés ou
+indépendants peuvent également candidater en dehors de ces tournées, directement auprès de
+l'Incubateur (cf. 4.1).
+
+
+2.3. Durée Totale et Finalité du Parcours
+Le parcours complet du Programme GCL, du Campus Tour jusqu'à votre pleine autonomie, s'étend sur une
+durée de 2 ans. L'ambition du Programme est de vous accompagner sur cette durée pour faire de vous, à
+terme, un véritable bâtisseur de l'industrie congolaise — que ce soit comme chef d'entreprise de sous-
+traitance, comme cadre technique employé par une entreprise partenaire, ou comme chercheur ayant
+mené un projet jusqu'à sa validation industrielle.
+
+
+2.4. L'Accompagnement de l'Incubateur à Chaque Étape
+
+ ◆ Outil du Programme GCL — en tant qu'incubateur, l'Incubateur IGCL-ASBL a la charge de vous
+ accompagner dans toutes les démarches de ce parcours. Concrètement, cet accompagnement va :
+ jusqu'à la signature de votre premier contrat de sous-traitance de 36 mois avec l'entreprise partenaire,
+ si votre solution suit la voie 1 (cf. 5.6) ; jusqu'à la validation finale de votre solution, si elle suit la voie 3
+ de recherche avancée (cf. 5.6 et 5.7). Cet accompagnement est au cœur de la mission du Programme —
+ il ne s'arrête pas à la fin de votre commande ferme R&D initiale.
+
+                 Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                   Page 11 / 36
+                                                                                                    Génération Contenu Local (GCL)
+                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                  Page 12 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 3 : Comprendre le Mécanisme de Commande Ferme R&D
+
+3.1. Le Principe : Votre Recherche Devient un Projet d'Entreprise
+Une entreprise identifie un verrou technique qu'elle n'arrive pas à résoudre seule (par exemple : optimiser
+un procédé, réduire une consommation d'intrants, développer un prototype). Plutôt que de financer une
+action sociétale sans lien avec son activité, elle finance votre travail de recherche sur ce problème précis,
+via l'Incubateur IGCL-ASBL.
+
+Si vous êtes étudiant, votre mémoire ou votre thèse garde sa valeur académique complète — il reste
+soutenu devant votre université, sous la direction de votre directeur de mémoire. Si vous êtes chercheur
+affilié ou indépendant, vos travaux gardent de la même façon leur valeur scientifique propre, validée par
+votre référent (cf. 3.2). Dans tous les cas, vos travaux sont également reliés à un besoin industriel concret,
+avec des moyens supplémentaires pour les mener à bien.
+
+Deux Sources Possibles pour un Sujet de Recherche
+Les sujets de recherche disponibles dans le cadre du Programme proviennent de deux canaux distincts :
+
+ ⚖   Disposition légale — Sujets parrainés par les entreprises. La grande majorité des sujets proviennent
+ de requêtes techniques que les entreprises déposent directement sur la plateforme numérique du
+ Programme. Ce canal met en œuvre l'Art. 18, Loi n° 26/018, qui impose aux entreprises de consacrer une
+ part de leurs dépenses d'investissement à la R&D en partenariat avec les universités et centres de
+ recherche congolais (cf. 0.2).
+
+ ◆ Outil du Programme GCL — Sujets subventionnés par l'Incubateur. D'autres sujets sont financés
+ directement par l'Incubateur IGCL-ASBL, sur les fonds propres du Programme, sans requête préalable
+ d'une entreprise donnée. Ces sujets font l'objet d'une sélection spéciale, distincte de celle organisée pour
+ les sujets parrainés par les entreprises (cf. 4.3). Ce canal relève d'un choix propre du Programme et non
+ d'une obligation légale directement rattachable à l'Art. 18.
+Dans les deux cas, le mécanisme d'encadrement (référent scientifique, tuteur, Jury Spécial) et l'obligation de
+résultat qui vous est demandée (cf. 5.8) s'appliquent de la même façon : que le financement provienne
+d'une entreprise ou du Programme lui-même, il s'agit toujours d'un investissement réel, dont la contrepartie
+est un livrable exploitable.
+
+
+3.2. Les Trois Parties de la Convention
+La composition exacte de la convention dépend de votre profil :
+
+                                                                                                  Votre référent
+ Votre profil                                                                                                                 Rôle du référent
+                                                                                                  scientifique
+
+                                                                                                  Directeur de                Encadrement
+                                                                                                  mémoire /                   académique,
+ Étudiant inscrit                                                                                 professeur                  validation de la
+                                                                                                  référent de                 méthodologie,
+                                                                                                  votre université            soutenance.
+
+ Chercheur affilié à un centre de recherche                                                       Responsable                 Encadrement
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 13 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+                                                                                                  Votre référent
+ Votre profil                                                                                                                 Rôle du référent
+                                                                                                  scientifique
+
+                                                                                                                              scientifique,
+                                                                                                  scientifique
+                                                                                                                              validation de la
+                                                                                                  désigné par le
+                                                                                                                              méthodologie et
+                                                                                                  centre ou le
+                                                                                                                              des résultats au
+                                                                                                  laboratoire
+                                                                                                                              nom du centre.
+
+                                                                                                  Référent
+                                                                                                                              Encadrement
+                                                                                                  scientifique
+                                                                                                                              scientifique de
+                                                                                                  validé par
+                                                                                                                              substitution, pour
+                                                                                                  l'Incubateur
+                                                                                                                              garantir la même
+ Chercheur indépendant                                                                            IGCL-ASBL
+                                                                                                                              rigueur de
+                                                                                                  (chercheur ou
+                                                                                                                              validation que
+                                                                                                  professeur
+                                                                                                                              pour les deux
+                                                                                                  d'une institution
+                                                                                                                              autres profils.
+                                                                                                  partenaire)
+
+ ◆ Outil du Programme GCL — pour un chercheur indépendant,
+ la désignation d'un référent scientifique par l'Incubateur IGCL-
+ ASBL est une condition posée par le Programme, non par la loi,
+ pour garantir un niveau de contrôle qualité comparable à celui
+ des projets encadrés par une université ou un centre de
+ recherche.
+Dans les trois cas, la convention associe : vous, votre référent scientifique (et l'institution qu'il représente le
+cas échéant), le tuteur industriel de l'entreprise, ainsi que l'Incubateur IGCL-ASBL en tant que facilitateur.
+
+Ces parties signent une convention (cf. modèle en Annexe 2) qui fixe les droits et obligations de chacun.
+
+
+3.3. Le Rôle de l'Incubateur IGCL-ASBL
+L'Incubateur IGCL-ASBL n'est ni votre employeur, ni votre université ou centre de recherche. Son rôle est
+celui d'un intermédiaire :
+
+    ●   Il identifie les entreprises ayant un besoin de recherche et les met en relation avec des chercheurs,
+        quel que soit leur statut.
+    ●   Pour les chercheurs indépendants, il valide et propose un référent scientifique chargé de garantir la
+        rigueur du projet.
+    ●   Il gère le versement de la bourse ou des honoraires et des frais d'expérimentation prévus par la
+        convention.
+    ●   Il conserve une trace des livrables et facilite la validation finale (procès-verbal de recette
+        technique).
+
+ ✔   Conseil pour vous protéger — si vous êtes étudiant, assurez-vous que votre directeur de mémoire
+ officiel est bien informé et d'accord avec le sujet proposé par l'entreprise. Le Programme GCL ne peut
+ pas se substituer à l'accord de votre faculté.
+
+
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 14 / 36
+                                                                                                                     Génération Contenu Local (GCL)
+                                                                                                                            Guide de l'Étudiant-Chercheur
+
+
+
+
+                                                                                                   Votre référent
+   3.4. profil
+  Votre Cela Existe Déjà Ailleurs : et Alors ?                                                     scientifique
+                                                                                                                               Rôle du référent
+
+  En lisant les sujets du Programme, vous vous direz peut-être : « Mais tout cela existe déjà ! On fabrique
+                                                                                           scientifique,
+                                                                       scientifique
+  des briques, des aliments enrichis, des pièces de rechange et des logiciels    de ges on validation
+                                                                                           partout dans
+                                                                                                      de la le
+                                                                       désigné
+  monde. Pourquoi faire de la recherche sur quelque chose qui existe ? »        par le
+                                                                                           méthodologie et
+                                                                       centre ou le
+                                                                                          des résultats au
+  La réponse ent en une phrase : si cela n'existait nulle part, nous nelaboratoire
+                                                                         l'achèterions pas.nom
+                                                                                            Le Programme
+                                                                                               du centre.
+  ne vous demande pas d'inventer ce que personne n'a jamais inventé. Il vous demande de produire ici
+  ce que nous achetons ailleurs.                                  Référent
+                                                                                    Encadrement
+                                                                      scientifique
+                                                                                          scientifique de
+   Exister Ailleurs ne Veut pas Dire Exister Ici                      validé par
+                                                                                          substitution, pour
+                                                                      l'Incubateur
+   Ce  que le Congo
+  Chercheur           importe existe, bien sûr. Mais il le paie en devises,
+            indépendant                                                     il l'a end desgarantir
+                                                                      IGCL-ASBL
+                                                                                                    la même
+                                                                                             semaines    aux
+                                                                                          rigueur de
+                                                                      (chercheur  ou
+   fron ères, il en perd une par e au contrôle de qualité et il ne sait souvent pas levalidation
+                                                                                            réparer.que Votre
+                                                                      professeur
+   ques on de recherche n'est donc pas « comment fabriquer ce produit ? ». Elle est plus pour
+                                                                                         exigeante
+                                                                                               les deux:
+                                                                      d'une institution
+                                                                                          autres profils.
+                                                                      partenaire)
+      • comment le fabriquer ici, avec nos ma ères premières, notre énergie,  notre climat et nos routes ;
+      • comment
+  ◆ Outil             le produire
+             du Programme        GCL moins
+                                     — pourcher     que le produit
+                                              un chercheur               importé, une fois comptés le transport, les
+                                                                indépendant,
+  la     fron
+     désignationères,  les lots
+                    d'un        refusés et
+                          référent         le risque
+                                    scientifique  par de  change ; IGCL-
+                                                      l'Incubateur
+  ASBL• est  une condition
+         comment               posée par
+                      obtenir une         le stable,
+                                    qualité  Programme,
+                                                     que non       par la loi,
+                                                           l'entreprise   acceptera ;
+  pour garantir un niveau de contrôle qualité comparable à celui
+      • comment le faire avec des fournisseurs et des techniciens congolais, capables de l'entretenir.
+  des projets encadrés par une université ou un centre de
+  recherche.
+   Personne n'a résolu ce problème à notre place. Une technologie qui fonc onne en Europe ou en Asie
+   n'est
+Dans   les pas
+           troisencore   maîtrisée auassocie
+                 cas, la convention      Congo: vous,
+                                                  tant qu'elle    n'a passcientifique
+                                                        votre référent      fonc onné (et
+                                                                                       ici,l'institution
+                                                                                             dans nos condi     ons. C'est le
+                                                                                                         qu'il représente
+caspourquoi
+     échéant), le    Programme
+                 le tuteur   industrielmesure    toujoursainsi
+                                        de l'entreprise,      le que
+                                                                   niveau    de maturité
+                                                                      l'Incubateur IGCL-ASBL  de envotre  solufacilitateur.
+                                                                                                    tant que     on dans
+   l'environnement congolais, et non dans son pays d'origine.
+Ces parties signent une convention (cf. modèle en Annexe 2) qui fixe les droits et obligations de chacun.
+   Tous les Pays Industrialisés ont Commencé Ainsi
+3.3.
+  Le Le Rôle
+     Japon   de r de la
+           à par l'Incubateur IGCL-ASBL
+                        ﬁn du XIX e siècle, puis la Corée du Sud et la Chine au XXe siècle ont d'abord
+
+   appris à produire
+L'Incubateur  IGCL-ASBLce qui existait
+                          n'est        ailleurs.
+                                ni votre         Leurs ni
+                                          employeur,   ingénieurs  ont étudié,
+                                                          votre université     démonté,
+                                                                           ou centre      adapté et Son
+                                                                                     de recherche.  amélioré  les
+                                                                                                        rôle est
+   machines
+celui         et les produits
+      d'un intermédiaire   : des autres. Ils ne sont devenus de grands inventeurs qu'ensuite. L'économiste
+   coréen Linsu Kim a décrit ce chemin dans un livre au tre éloquent : De l'imita on à l'innova on. Celui
+     ● Il
+   qui     identifie
+       refuse de les    entreprises
+                  commencer    par ayant
+                                    apprendreun ce
+                                                 besoin
+                                                    qui de  recherche
+                                                        existe reste et  les met
+                                                                    acheteur     entoujours.
+                                                                              pour  relation avec des chercheurs,
+         quel que soit leur statut.
+   Ce qui Existe Déjà est une Ressource, à U liser Légalement
+     ● Pour les chercheurs indépendants, il valide et propose un référent scientifique chargé de garantir la
+      • Les  brevets
+         rigueur  du sont
+                     projet.publics. Chaque brevet est publié et peut être consulté gratuitement dans les
+        grandes bases de données interna onales (PATENTSCOPE de l'OMPI, Espacenet de l'Oﬃce
+     ● Il gère le versement de la bourse ou des honoraires et des frais d'expérimentation prévus par la
+        européen des brevets). C'est une bibliothèque immense de solu ons techniques.
+         convention.
+      • Les brevets expirent. Une fois la durée de protec on écoulée, l'inven on tombe dans le domaine
+     ● Il conserve une trace des livrables et facilite la validation finale (procès-verbal de recette
+        public et chacun peut l'u liser librement. Une grande par e des technologies dont nos industries
+         technique).
+        ont besoin est dans ce cas.
+  ✔   • Les  technologies
+      Conseil pour    vous encore  protégées
+                          protéger — si  vouss'ob
+                                               êtes ennent
+                                                    étudiant,par licence,
+                                                              assurez-vousauprès
+                                                                            que de  leur
+                                                                                 votre    détenteur.
+                                                                                       directeur de mémoire
+  officiel est bien informé et d'accord avec le sujet proposé par l'entreprise. Le Programme GCL ne peut
+     • On peut aussi concevoir autrement. Une solu on diﬀérente, qui rend le même service sans
+  pas se substituer à l'accord de votre faculté.
+        reprendre ce qui est protégé, est une innova on à part en ère.
+
+
+
+
+                 Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                        14 / 36
+                                                                   Page 15   34
+                                                                                                                     Génération Contenu Local (GCL)
+                                                                                                                            Guide de l'Étudiant-Chercheur
+
+
+
+
+    ⚖ Disposi on légale — l'Accord de l'Organisa on mondiale du commerce  Votre sur    les aspects des droits
+                                                                                 référent
+  Votre profil                                                                                 Rôle du référent
+                                                                          scientifique
+    de propriété intellectuelle qui touchent au commerce (ADPIC), dont la RDC      est par e en tant que
+    membre de l'OMC, ﬁxe une durée de protec on des brevets d'au moins vingt ans à compter du
+                                                                                               scientifique,
+    dépôt de la demande (art. 33). Un brevet ne protège l'inven on quescientifique
+                                                                            dans les pays où ilvalidation
+                                                                                                a été déposé
+                                                                                                          de la
+                                                                          désigné par le
+    et maintenu : vériﬁez toujours, avec votre référent et l'Incubateur, la situa on d'un brevet en     RDC tet
+                                                                                               méthodologie
+                                                                          centre ou le
+    dans les pays où vos produits pourraient être vendus.                                      des résultats au
+                                                                          laboratoire
+                                                                                                                               nom du centre.
+    ◆ Ou l du Programme GCL — pour les technologies étrangères encore protégées, le Guichet
+                                                                        Référent
+    Brevets Clé en Main du Programme met en rela on leurs détenteursscientifique
+                                                                           avec des entreprises
+                                                                                             Encadrement
+    congolaises qui les produiront localement, dans le cadre d'une licence.     disposi f estscientifique
+                                                                             Cepar
+                                                                        validé                propre au de
+                                                                                             substitution, pour
+    Programme ; il n'est pas prévu par la loi.                          l'Incubateur
+                                                                                            garantir la même
+  Chercheur indépendant                                                 IGCL-ASBL
+                                                                                            rigueur de
+                                                                        (chercheur ou(cf. Chapitre 7). Copier
+  Une règle ne souﬀre aucune excep on : le respect de la propriété intellectuelle           validation que
+                                                                        professeur
+  sans droit un produit protégé n'est pas du contenu local, c'est une contrefaçon.          pour les deux
+                                                                        d'une institution
+                                                                                            autres profils.
+                                                                        partenaire)
+   Votre Travail Commence par ce qui Existe
+  ◆Le Outil du Programme
+       Programme            GCL — pour
+                   ne vous demande       un pas
+                                      donc   chercheur  indépendant,
+                                                 de cacher  que la solu on existe ailleurs. Il vous demande le
+  la désignation d'un référent scientifique par l'Incubateur IGCL-
+   contraire : montrer que vous la connaissez, puis dire précisément ce que votre travail apporte. La
+  ASBL est une condition posée par le Programme, non par la loi,
+   grille de maturité du Programme exige d'ailleurs, dès les premiers niveaux, une revue de l'état de l'art,
+  pour garantir un niveau de contrôle qualité comparable à celui
+   uneprojets
+  des    comparaison
+              encadrésavec
+                        parles solu
+                             une    ons importées
+                                 université         et unederecherche d'antériorité dans les bases de brevets.
+                                            ou un centre
+   Votre apport peut être, par exemple :
+  recherche.
+Dans •les trois
+        l'adaptacas,onlade la solu on à
+                        convention      des :ma
+                                     associe    ères
+                                              vous,   premières
+                                                    votre  référent ou à des  condi(et
+                                                                      scientifique   ons  congolaises
+                                                                                       l'institution   ; représente le
+                                                                                                     qu'il
+cas • le
+   échéant), le   tuteur d'un
+           remplacement    industriel de importé
+                                        l'entreprise,
+                                  intrant          parainsi
+                                                       un que    l'Incubateur
+                                                            ntrant local  ;     IGCL-ASBL en tant que facilitateur.
+     • la réduc
+Ces parties      onune
+            signent  du coût ou la simpliﬁca
+                         convention          on en
+                                     (cf. modèle de Annexe
+                                                    la maintenance   ; les droits et obligations de chacun.
+                                                            2) qui fixe
+     • la mise au point du procédé de fabrica on, documentée dans le dossier technique
+3.3. Led'industrialisa on (DTI) ; IGCL-ASBL
+         Rôle de l'Incubateur
+      • la cons tu on d'une chaîne de fournisseurs locaux.
+L'Incubateur IGCL-ASBL n'est ni votre employeur, ni votre université ou centre de recherche. Son rôle est
+celui
+   Und'un  intermédiaire
+       mémoire   qui dit « :ce e solu on existe, voici pourquoi nous ne savons pas encore la produire ici, et
+   voici comment nous y arrivons » a une vraie valeur scien ﬁque. Il a aussi une valeur économique,
+     ● Il identifie les entreprises ayant un besoin de recherche et les met en relation avec des chercheurs,
+   parce qu'il répond au besoin d'une entreprise qui achète aujourd'hui à l'étranger.
+         quel que soit leur statut.
+    ●✔ Pour
+        Conseillespour
+                    chercheurs indépendants,
+                        vous protéger  — en casil de
+                                                  valide et sur
+                                                     doute  propose   un on
+                                                                la situa référent  scientifique
+                                                                              d'un brevet       chargé
+                                                                                          ou sur la frondeère
+                                                                                                           garantir la
+         rigueur  du  projet.
+     entre s'inspirer et copier, interrogez votre référent scien ﬁque et l'Incubateur IGCL-ASBL avant
+    ●d'engager   vosversement
+         Il gère le   travaux. Un
+                               de doute  levéou
+                                   la bourse  audes
+                                                  départ  vous évite
+                                                      honoraires      de perdre
+                                                                  et des         des mois de recherche,
+                                                                          frais d'expérimentation   prévusoupar
+                                                                                                              dela
+     vousconvention.
+            exposer à une ac on en contrefaçon.
+
+    ● Il conserve une trace des livrables et facilite la validation finale (procès-verbal de recette
+      À retenir    : oui, cela existe ailleurs. C'est précisément pour cela que nous l'achetons. Votre travail
+          technique).
+
+  ✔
+                                       est que nous n'ayons plus besoin de l'acheter.
+      Conseil pour vous protéger — si vous êtes étudiant, assurez-vous que votre directeur de mémoire
+  officielaller
+   Pour     est plus
+                bien loin
+                      informé    et Kim,
+                           : Linsu  d'accord  avectoleInnova
+                                         Imita on      sujet on.
+                                                             proposé
+                                                                 The par l'entreprise.
+                                                                     Dynamics          Le Technological
+                                                                               of Korea's Programme GCL      ne peut
+                                                                                                        Learning, Boston,
+  pas  se  substituer   à  l'accord   de votre faculté.
+   Harvard Business School Press, 1997 ; Organisa on mondiale du commerce, Accord sur les aspects des droits de
+  propriété intellectuelle qui touchent au commerce, 1994, art. 27 à 34 ; bases de brevets PATENTSCOPE (OMPI) et
+  Espacenet (OEB), consultables gratuitement en ligne.
+
+
+                 Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                        14 / 36
+                                                                   Page 16   34
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 4 : Comment Candidater
+
+4.1. Conditions d'Éligibilité
+Quatre profils sont éligibles au Programme, selon les conditions suivantes :
+
+ Profil                                                                                                            Condition spécifique
+
+                                                                                                                   Être inscrit en Master 2,
+                                                                                                                   en cycle d'ingénieur, en
+                                                                                                                   Licence LMD (Bac+3
+                                                                                                                   minimum selon les
+ Étudiant inscrit en RDC
+                                                                                                                   projets) ou en Doctorat
+                                                                                                                   dans une université ou un
+                                                                                                                   institut supérieur
+                                                                                                                   congolais.
+
+                                                                                                                   Être inscrit dans un
+                                                                                                                   établissement
+                                                                                                                   d'enseignement
+                                                                                                                   supérieur à l'étranger, et
+                                                                                                                   disposer à la fois d'un
+ Étudiant congolais poursuivant ses études à l'étranger                                                            référent scientifique ET
+                                                                                                                   d'un centre de recherche
+                                                                                                                   ou laboratoire rattaché,
+                                                                                                                   tous deux situés dans le
+                                                                                                                   pays où vous étudiez
+                                                                                                                   (détail ci-après).
+
+                                                                                                                   Être rattaché à un centre
+                                                                                                                   de recherche, un
+                                                                                                                   laboratoire ou une
+ Chercheur affilié à un centre de recherche
+                                                                                                                   faculté reconnue, avec
+                                                                                                                   l'accord de la structure
+                                                                                                                   d'affiliation.
+
+                                                                                                                   Justifier d'une formation
+                                                                                                                   ou d'une expérience
+                                                                                                                   pertinente pour le projet
+                                                                                                                   visé, et accepter la
+ Chercheur indépendant
+                                                                                                                   désignation d'un référent
+                                                                                                                   scientifique par
+                                                                                                                   l'Incubateur IGCL-ASBL
+                                                                                                                   (cf. 3.2).
+
+ ◆ Outil du Programme GCL — condition d'âge : quel que soit le profil, le
+ Programme GCL fixe un plafond d'âge de moins de 40 ans à la date de dépôt
+ de la candidature. Ce plafond est un critère d'éligibilité propre au
+ Programme, distinct de la définition légale de « Jeune » (18 à 35 ans) retenue
+ par l'Art. 3 de la Loi n° 26/017 pour d'autres dispositifs (comme le quota de
+ 40 % de PME réservé aux jeunes, Art. 5). Les deux seuils ne doivent pas être
+ confondus.
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 17 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+Étudiants congolais à l'étranger
+Si vous êtes un étudiant congolais poursuivant vos études hors de la RDC, vous pouvez candidater au
+Programme, sous réserve de deux conditions cumulatives :
+
+1.   Disposer d'un référent scientifique (directeur de mémoire ou de thèse) dans votre établissement
+     d'accueil ;
+2.   Être rattaché à un centre de recherche ou un laboratoire situé dans le pays où vous étudiez, qui
+     encadre matériellement vos travaux.
+
+ ◆ Outil du Programme GCL — ces deux conditions garantissent que votre projet reste correctement
+ encadré scientifiquement, même à distance de l'Incubateur IGCL-ASBL et de l'entreprise partenaire,
+ toutes deux basées en RDC. Le tuteur industriel et le suivi du Programme restent gérés depuis la RDC, en
+ coordination avec votre référent et votre centre de recherche à l'étranger.
+
+Candidatures en Groupe
+Le Programme accepte les candidatures en groupe, dans deux configurations :
+
+     ●   Les étudiants congolais poursuivant leurs études à l'étranger peuvent candidater en groupe, y
+         compris en association avec des étudiants étrangers de leur établissement, sous réserve que
+         chaque membre du groupe respecte les conditions applicables à son propre profil.
+     ●   Les étudiants congolais de l'intérieur du pays (hors grands centres universitaires) peuvent
+         également candidater en groupe, ce qui leur permet de mutualiser l'encadrement scientifique et
+         les moyens nécessaires au projet.
+
+ ✔   Conseil pour vous protéger — pour une candidature de groupe, désignez un interlocuteur principal
+ pour les échanges avec l'Incubateur IGCL-ASBL, et assurez-vous que la convention précise la répartition
+ de la bourse ou des honoraires, ainsi que la répartition des droits en cas de succès commercial (cf. 6.1 et
+ 7.1), entre tous les membres du groupe.
+S'ajoute, pour tous les profils, la condition suivante :
+
+     ●   Avoir un projet de recherche dont le sujet peut être orienté ou adapté vers un problème technique
+         d'entreprise (cf. 3.1).
+     ●   Disposer de l'accord de principe de votre référent scientifique (directeur de mémoire, responsable
+         de centre de recherche, ou référent désigné par l'Incubateur) pour ce type de collaboration.
+Les disciplines les plus recherchées par les entreprises partenaires incluent le génie chimique, le génie
+minier, l'électromécanique, l'informatique/télécoms, le génie civil, l'agronomie et les sciences de
+l'environnement — mais toute discipline en lien avec un besoin industriel réel peut être proposée.
+
+
+4.2. Dossier de Candidature
+Le dossier à préparer comprend généralement :
+
+1.   Une fiche d'identification (nom, statut/profil, université ou centre de rattachement le cas échéant,
+     niveau, discipline, contact, date de naissance).
+2.   Un résumé de votre projet de recherche (1 à 2 pages), même si le sujet définitif n'est pas encore
+     arrêté.
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 18 / 36
+                                                                                                                         Génération Contenu Local (GCL)
+                                                                                                                                Guide de l'Étudiant-Chercheur
+
+
+
+
+3.     Une lettre ou un accord de principe de votre référent scientifique, ou, pour un chercheur indépendant,
+       une déclaration acceptant la désignation d'un référent par l'Incubateur.
+4.     Un relevé de notes, une attestation de scolarité récente, ou pour un chercheur affilié/indépendant, un
+       curriculum vitae et les preuves de formation ou d'expérience pertinentes.
+Une trame de fiche de candidature est fournie en Annexe 1.
+
+
+4.3. Le Processus de Mise en Relation
+Selon l'origine du sujet retenu (cf. 3.1), vous suivez l'une des deux voies de sélection suivantes :
+
+      1. Dépôt du dossier                     2. Appariement                        3. Cadrage conjoint                          4. Signature
+      Vous transmettez votre                IGCL-ASBL vous met en                     Vous, votre référent                 La convention est signée
+     dossier à l'Incubateur IGCL-        relation avec une entreprise               scientifique et le tuteur             avant le démarrage effectif
+                  ASBL.                   ayant déposé une requête                    industriel définissez                       des travaux.
+                                             compatible avec votre                     ensemble l'objectif
+                                                   discipline.                          technique précis.
+
+Voie 1 — sujet parrainé par une entreprise (schéma ci-dessus).
+
+ ◆ Outil du Programme GCL — Voie 2 — sujet subventionné par l'Incubateur : votre dossier est examiné
+ dans le cadre d'une sélection spéciale organisée par le Programme sur ses fonds propres (cf. 3.1),
+ distincte du processus d'appariement avec une entreprise. Les critères et le calendrier de cette sélection
+ spéciale sont propres au Programme et peuvent différer de ceux du calendrier type ci-dessous (cf. 4.4).
+
+ ✔  Conseil pour vous protéger — l'appariement avec une entreprise (voie 1) n'est ni automatique ni
+ garanti : il dépend des besoins réels exprimés par les entreprises partenaires au moment de votre
+ candidature. Un délai d'attente est possible, quelle que soit la voie suivie.
+
+
+4.4. Calendrier Type
+
+ Étape                                                                             Délai indicatif
+
+ Dépôt du dossier                                                                  À tout moment de l'année universitaire
+
+                                                                                   4 à 8 semaines après dépôt, selon les besoins
+ Appariement avec une entreprise
+                                                                                   disponibles
+
+ Cadrage et signature de la convention                                             2 à 3 semaines après appariement
+
+                                                                                   24 mois : une année de recherche (deux périodes de
+                                                                                   six mois, la seconde accordée si le rapport à mi-
+ Durée du projet
+                                                                                   parcours est validé), puis une année de soutenance,
+                                                                                   de renforcement et de transition
+
+
+
+
+                     Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                       Page 19 / 36
+                                                                                                                       Génération Contenu Local (GCL)
+                                                                                                                              Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 4 bis : Un Parcours Exigeant — Engagement, Abnégation et
+Santé Mentale
+Avant de déposer votre candidature, prenez le temps de lire attentivement ce chapitre. Le parcours
+Génération Contenu Local n’est pas un programme de plus dans votre cursus : c’est un engagement
+exigeant, qui vous demandera beaucoup, pendant longtemps. Il ouvre des perspectives réelles, mais seuls
+ceux qui s’y préparent lucidement iront jusqu’au bout.
+
+
+4 bis.1. Un Engagement de Haut Niveau
+En rejoignant le Programme, vous menez de front plusieurs responsabilités : vos études ou vos obligations
+professionnelles, une recherche appliquée soumise à un objectif technique mesurable, et la préparation
+d’une future entreprise. Une entreprise partenaire attend des résultats, un encadreur suit vos travaux, un
+jury vous évaluera, et votre binôme compte sur vous.
+
+Cet engagement se prolonge bien au-delà de la soutenance : la création de votre entreprise, la conquête de
+ses premiers clients et la consolidation de son activité demandent plusieurs années d’efforts continus.
+
+
+4 bis.2. L’Abnégation : ce que Cela Signifie Concrètement
+ Exigence                                       Ce que cela veut dire au quotidien
+
+ Disponibilité                                  Consacrer au projet un temps important et régulier, y compris en dehors des
+                                                heures de cours, parfois au détriment des loisirs.
+
+ Persévérance                                   Recommencer un essai qui a échoué, puis un autre, sans perdre de vue
+                                                l’objectif.
+
+ Rigueur                                        Mesurer, documenter et vérifier chaque résultat, même lorsque personne ne
+                                                vous le demande.
+
+ Respect de la parole donnée                    Tenir les délais, remettre les livrables, prévenir à temps en cas de difficulté.
+
+ Esprit d’équipe                                Travailler avec votre binôme, votre encadreur et l’entreprise, et accepter les
+                                                critiques.
+
+ Humilité                                       Écouter les techniciens et les clients, qui connaissent le terrain mieux que
+                                                quiconque.
+
+
+
+4 bis.3. Le Droit à l’Erreur, pas à la Négligence
+Le niveau d’exigence du Programme est très élevé, et la marge de ce qui est acceptable est étroite. Il faut
+toutefois distinguer deux choses :
+
+    ●   Ce qui est accepté : un essai qui échoue, un résultat inattendu, une piste qui se révèle sans issue.
+        C’est le propre de la recherche, à condition que l’échec soit documenté, analysé et serve à
+        progresser.
+    ●   Ce qui ne l’est pas : l’abandon sans prévenir, un livrable non remis, des résultats non documentés
+        ou embellis, des engagements non tenus envers l’entreprise ou votre binôme. Ces manquements
+        peuvent mettre fin à votre participation et engager la responsabilité prévue par votre convention.
+
+                   Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                     Page 20 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+4 bis.4. Les Obstacles à Anticiper
+Les obstacles sont nombreux, et presque tous les lauréats en rencontrent plusieurs. Les connaître à
+l’avance aide à ne pas se décourager :
+
+    ●   Techniques : un prototype qui ne fonctionne pas, des résultats instables, une matière première
+        introuvable localement.
+    ●   Matériels : un laboratoire mal équipé, des appareils en panne, des coupures d’électricité.
+    ●   Financiers : une bourse qui ne couvre pas tout, des retards de paiement, des frais imprévus.
+    ●   Administratifs : des démarches longues pour la convention, la création de l’entreprise ou son
+        enregistrement.
+    ●   Relationnels : des désaccords dans le binôme, un interlocuteur d’entreprise peu disponible.
+    ●   Personnels : la fatigue, la pression familiale ou financière, la difficulté à concilier études, travail et
+        projet.
+    ●   Commerciaux : un client qui hésite, un concurrent importateur qui baisse ses prix.
+
+4 bis.5. Votre Santé Mentale : une Condition de Réussite
+Un parcours aussi exigeant met à l’épreuve votre équilibre. Une bonne santé mentale n’est pas un luxe :
+c’est une condition pour tenir dans la durée, prendre de bonnes décisions et garder la créativité dont la
+recherche a besoin. Prendre soin de soi fait partie du travail.
+
+Apprenez à reconnaître les signes d’épuisement : sommeil perturbé, fatigue qui ne passe pas, irritabilité,
+perte de motivation, difficulté à se concentrer, isolement, anxiété persistante. Ces signes ne sont pas une
+faiblesse ; ils signalent qu’il faut ralentir et demander du soutien.
+
+    ●   Gardez un rythme soutenable : planifiez vos semaines, protégez vos heures de sommeil et
+        accordez-vous des pauses.
+    ●   Restez en mouvement et entouré : une activité physique régulière et le contact avec vos proches
+        aident à évacuer la pression.
+    ●   Parlez des difficultés tôt : à votre binôme, à votre encadreur, à l’Incubateur, avant qu’elles ne
+        deviennent des crises.
+    ●   Fixez des limites : apprenez à dire non à ce qui n’est pas essentiel au projet.
+    ●   Célébrez les étapes franchies : chaque essai réussi, chaque jalon validé mérite d’être reconnu.
+
+ ✔   Conseil pour vous protéger — si vous ressentez une détresse durable, ne restez pas seul : parlez-en
+ à une personne de confiance, à votre encadreur ou à l’Incubateur, et consultez le service de santé de
+ votre université, un médecin ou un psychologue. Demander de l’aide est une marque de maturité et de
+ lucidité, pas un aveu d’échec ; c’est souvent ce qui permet d’aller au bout du parcours.
+
+
+
+ ◆ Outil du Programme GCL — l’Incubateur IGCL-ASBL suit régulièrement les binômes tout au long du
+ parcours. Signalez-lui sans attendre toute difficulté technique, matérielle, relationnelle ou personnelle
+ qui menace l’avancement de votre projet : plus elle est connue tôt, plus il est facile d’y trouver une
+ solution.
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 21 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+4 bis.6. Êtes-Vous Prêt ?
+Avant de candidater, répondez honnêtement à ces questions. Plusieurs réponses négatives ne vous
+interdisent pas de candidater, mais elles vous invitent à en parler avec votre encadreur et vos proches :
+
+    ●   Suis-je prêt à consacrer au projet un temps important et régulier pendant toute sa durée ?
+    ●   Suis-je capable de recommencer après un échec sans abandonner ?
+    ●   Mon entourage comprend-il et soutient-il cet engagement ?
+    ●   Puis-je concilier ce projet avec mes études, mon travail et mes obligations familiales ?
+    ●   Suis-je prêt à travailler en binôme et à accepter la critique ?
+    ●   Ai-je identifié les personnes vers qui me tourner en cas de difficulté ?
+    ●   Ai-je envie de créer et de diriger une entreprise, et pas seulement de terminer mon mémoire ?
+
+
+Chapitre 5 : Votre Engagement et vos Livrables
+
+5.1. Objectif Technique et Livrables Attendus
+La convention tripartite précise un objectif technique mesurable (par exemple : réduire de X % la
+consommation d'un réactif, concevoir un prototype fonctionnel, produire un modèle mathématique
+validé). Les livrables typiques incluent :
+
+    ●   Un rapport d'avancement à mi-parcours.
+    ●   Le mémoire ou le chapitre de thèse correspondant, soutenu selon le calendrier académique
+        normal.
+    ●   Un livrable technique pour l'entreprise (prototype, protocole, modèle, plan d'optimisation, selon le
+        projet).
+
+5.2. Durée et Renouvellement
+La recherche dure douze mois (année 1), en deux périodes de six mois. La seconde période est accordée si
+le rapport à mi-parcours est validé par votre référent scientifique et le tuteur industriel. Au dépôt du
+mémoire, votre solution doit atteindre au moins le niveau de maturité TRL 5 et être accompagnée d'un
+dossier technique d'industrialisation préliminaire. L'année 2 est consacrée à la soutenance devant le Jury
+Spécial, au Bootcamp de renforcement s'il est décidé, aux lots pilotes (TRL 6, exigé avant la commande
+ferme), au dossier technique d'industrialisation complet, à la création de votre PME et à la transition : un
+produit rejoint le Hub NMVF puis une zone économique spéciale, un service part sur le marché (Manuel de
+la méthodologie du mémoire-projet, version 3).
+
+
+5.3. Encadrement
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 22 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+ Encadrant                                                                                                           Ce qu'il valide
+
+                                                                                                                     La méthodologie
+                                                                                                                     scientifique, la
+                                                                                                                     conformité aux
+ Référent scientifique (université, centre de recherche, ou référent désigné par
+                                                                                                                     exigences académiques
+ l'Incubateur)
+                                                                                                                     ou institutionnelles, la
+                                                                                                                     soutenance ou
+                                                                                                                     validation finale.
+
+                                                                                                                     La pertinence pratique
+                                                                                                                     des travaux, l'accès aux
+ Tuteur industriel (entreprise)                                                                                      moyens d'essai, la
+                                                                                                                     validation du livrable
+                                                                                                                     technique.
+
+ ✔   Conseil pour vous protéger — en cas de désaccord entre votre référent
+ scientifique et le tuteur industriel sur l'orientation du projet, c'est votre
+ référent scientifique qui reste responsable de la validation académique ou
+ scientifique de vos travaux — c'est une garantie à faire valoir si une tension
+ apparaît.
+
+
+5.4. Validation Finale : le Jury Spécial
+
+ ◆ Outil du Programme GCL — le Jury Spécial est une invention propre au Programme GCL. Il est
+ distinct du jury académique de votre université ou centre de recherche (qui reste seul compétent pour
+ valider votre mémoire ou votre thèse sur le plan scientifique, cf. 5.3) : le Jury Spécial évalue votre
+ solution sous l'angle des affaires — sa viabilité industrielle, économique et commerciale — et non sous
+ l'angle académique.
+À l'issue de votre projet, votre solution est présentée devant le Jury Spécial, qui statue sur sa viabilité
+industrielle et détermine l'issue de votre parcours (cf. 5.6). Cette présentation s'appuie sur un procès-verbal
+de recette technique, signé conjointement par le tuteur industriel et votre référent scientifique, attestant
+que le livrable technique répond à l'objectif fixé — document qui sert également de justificatif pour votre
+éventuelle candidature aux Local Content Awards (cf. Chapitre 8).
+
+
+5.5. Composition et Fonctionnement du Jury Spécial
+Le Jury Spécial réunit, autour de votre projet :
+
+    ●   Votre référent scientifique (professeur, responsable de centre de recherche ou référent désigné),
+        qui atteste la rigueur scientifique des travaux.
+    ●   Un représentant de l'entreprise partenaire, qui a voix au chapitre — à la différence d'un jury
+        académique classique, l'entreprise participe activement à l'évaluation et à la décision.
+    ●   Des investisseurs ou associés potentiels, intéressés par le développement industriel de la solution.
+    ●   Des représentants des régulateurs concernés (à titre d'observateurs ou de conseil, selon le projet).
+    ●   Un représentant du Programme Génération Contenu Local (Incubateur IGCL-ASBL).
+
+ ◆ Outil du Programme GCL — l'Incubateur IGCL-ASBL recrute par ailleurs un cabinet indépendant,
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 23 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+ extérieur au Programme, chargé de certifier la réalité et la qualité des résultats présentés au Jury
+ Spécial. Cette certification indépendante vise à garantir l'objectivité de l'évaluation, aussi bien pour vous
+ que pour l'entreprise partenaire et les investisseurs potentiels.
+
+
+5.6. Les Trois Issues Possibles de l'Évaluation
+À l'issue de la délibération du Jury Spécial, votre projet emprunte l'une des trois voies suivantes :
+
+ Issue                                                                                                         Ce qu'elle signifie
+
+                                                                                                               Votre solution est acceptée
+                                                                                                               et débouche sur la création
+                                                                                                               de votre propre entreprise
+                                                                                                               de sous-traitance, ou sur une
+                                                                                                               offre de substitution à un
+                                                                                                               produit étranger (transfert
+ 1. Création d'entreprise ou offre de substitution
+                                                                                                               de technologie). L'Incubateur
+                                                                                                               vous accompagne alors
+                                                                                                               jusqu'à la signature de votre
+                                                                                                               premier contrat de sous-
+                                                                                                               traitance de 36 mois avec
+                                                                                                               l'entreprise (cf. 5.8).
+
+                                                                                                               Votre solution est acceptée
+                                                                                                               par l'entreprise, qui vous
+                                                                                                               propose un contrat
+ 2. Embauche par l'entreprise partenaire
+                                                                                                               d'embauche (transfert de
+                                                                                                               compétences) plutôt qu'une
+                                                                                                               relation de sous-traitance.
+
+                                                                                                               Votre solution est
+                                                                                                               prometteuse mais nécessite
+                                                                                                               un approfondissement
+                                                                                                               scientifique ou technique
+ 3. Recherche & Développement avancée
+                                                                                                               avant d'être industrialisable.
+                                                                                                               Vous intégrez alors le
+                                                                                                               Bootcamp de renforcement
+                                                                                                               des capacités (cf. 5.7).
+
+ ⚖   Disposition légale — les issues 1 et 3 s'inscrivent directement dans les
+ opportunités légales décrites au Chapitre 1 : la création d'une entreprise
+ de sous-traitance (issue 1) peut vous rendre éligible au quota de 40 %
+ réservé aux jeunes entrepreneurs (Art. 5, Loi 017) ; l'embauche (issue 2)
+ contribue à l'obligation légale de priorité à l'emploi qualifié congolais
+ (Art. 15, Loi 018).
+
+
+5.7. La Voie Recherche Avancée : le Bootcamp de Renforcement des Capacités
+Si votre solution est orientée vers l'issue 3, vous intégrez, avec l'ensemble des lauréats dans la même
+situation, un bootcamp de renforcement des capacités d'une durée de 30 jours, pris en charge par
+l'Incubateur IGCL-ASBL et ses partenaires.
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 24 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+    ●   Ce bootcamp vise à consolider les compétences techniques, entrepreneuriales et pratiques
+        nécessaires pour transformer une solution prometteuse en projet industrialisable.
+    ●   À l'issue du bootcamp, vous recevez un certificat attestant de cette formation complémentaire.
+    ●   L'Incubateur continue de vous accompagner au-delà du bootcamp, jusqu'à la validation finale de
+        votre solution.
+
+ ◆ Outil du Programme GCL — le contenu précis, le calendrier et les intervenants du bootcamp sont
+ définis par le Programme GCL et ses partenaires ; ils peuvent évoluer d'une session à l'autre. Ce
+ mécanisme n'a pas de valeur académique propre : c'est une formation complémentaire du Programme,
+ distincte de votre cursus universitaire.
+
+
+5.8. L'Obligation de Résultat
+
+ ◆ Outil du Programme GCL — les conventions type du Programme GCL formulent l'objectif technique
+ comme une obligation de résultat, et non comme une simple obligation de moyens : vous vous engagez
+ non seulement à mener sérieusement vos travaux, mais à produire le livrable technique précis fixé dans
+ la convention (cf. 5.1). C'est une exigence plus stricte que celle d'un mémoire académique classique, où
+ seule la qualité de la démarche est habituellement évaluée.
+Cette exigence se justifie par le fait qu'une entreprise engage un financement réel sur un problème
+concret ; elle a normalement le droit d'attendre un résultat exploitable. Mais elle représente aussi un
+risque réel pour vous si l'objectif est mal calibré dès le départ.
+
+ ⚖  Disposition légale — comme rappelé en 0.4, la participation au programme (une fois votre projet
+ accepté) est subventionnée par l'entreprise partenaire au titre de son obligation d'investissement en
+ R&D (Art. 18, Loi 26/018) — à la différence de l'inscription elle-même, qui reste gratuite. C'est
+ précisément parce qu'un financement réel est engagé sur votre projet que l'obligation de résultat est
+ appliquée : elle n'existerait pas si votre participation n'était qu'une démarche gratuite et sans
+ contrepartie financière pour vous.
+
+ ✔   Conseil pour vous protéger — avant de signer, assurez-vous que l'objectif technique décrit dans
+ votre convention est réaliste compte tenu du temps et des moyens alloués, et qu'il existe une clause
+ couvrant les cas où le résultat ne peut pas être atteint pour des raisons indépendantes de votre volonté
+ (panne d'équipement, données indisponibles, aléas de laboratoire). Une bonne convention distingue
+ l'échec dû à votre négligence de l'échec dû à des circonstances hors de votre contrôle — et ne vous
+ pénalise pas de la même façon dans les deux cas. Faites relire cette clause par votre référent scientifique
+ avant de signer.
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 25 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 6 : Rémunération et Prise en Charge
+
+ ◆ Outil du Programme GCL — les montants de la bourse et des prises en charge ne sont pas fixés par la
+ loi ni uniformes : ils varient d'un sujet à l'autre selon sa rentabilité et sa faisabilité, l'entreprise
+ partenaire, le secteur et la durée du projet. Le montant exact applicable à votre projet est celui indiqué
+ dans votre convention tripartite signée — c'est ce document, et lui seul, qui vous engage.
+
+
+6.1. La Bourse Étudiante
+Une bourse est prévue pour la durée du projet. Son montant n'est pas uniforme : il varie d'un sujet à l'autre
+selon la rentabilité et la faisabilité du sujet. Il est fixé par GCL en concertation avec l'entreprise partenaire
+et inscrit dans votre convention tripartite ; les candidats ne le proposent pas.
+
+
+6.2. Frais d'Expérimentation et Logistique
+Selon les besoins du projet, la convention peut également prévoir :
+
+    ●   La prise en charge des frais d'expérimentation et d'analyses de laboratoire.
+    ●   Une indemnité pour votre référent scientifique, en reconnaissance du temps d'encadrement
+        supplémentaire.
+    ●   Le cas échéant, un logement de base-vie, le transport, et les équipements de protection
+        individuelle (EPI) si le projet nécessite une présence sur site industriel.
+
+6.3. Ce que Couvre (et ne Couvre Pas) la Convention
+
+                                                                                                                        La convention ne
+ La convention couvre généralement                                                                                      couvre généralement
+                                                                                                                        pas
+
+                                                                                                                        Vos frais de scolarité
+                                                                                                                        universitaire
+                                                                                                                        (minerval), qui
+ La bourse mensuelle et les frais d'expérimentation prévus
+                                                                                                                        restent à votre charge
+                                                                                                                        sauf mention
+                                                                                                                        contraire expresse
+
+                                                                                                                        Une rémunération
+                                                                                                                        après la fin du projet,
+ L'accès aux moyens d'essai de l'entreprise nécessaires au projet                                                       sauf embauche ou
+                                                                                                                        nouveau contrat signé
+                                                                                                                        séparément
+
+                                                                                                                        Un engagement
+                                                                                                                        d'embauche
+ Les équipements de sécurité si présence sur site industriel
+                                                                                                                        automatique à l'issue
+                                                                                                                        du projet
+
+ ✔   Conseil pour vous protéger — lisez attentivement les modalités de
+ versement (calendrier, conditions de suspension) avant de signer. Demandez
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 26 / 36
+                                                                                                                 Génération Contenu Local (GCL)
+                                                                                                                        Guide de l'Étudiant-Chercheur
+
+
+
+
+                                                                                                                      La convention ne
+La convention couvre généralement                                                                                     couvre généralement
+                                                                                                                      pas
+
+que tout engagement financier verbal soit repris par écrit dans la convention —
+un accord non écrit ne peut pas être fait valoir en cas de désaccord ultérieur.
+
+
+
+
+             Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                               Page 27 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 7 : Propriété Intellectuelle et Valorisation de vos Travaux
+
+ ◆ Outil du Programme GCL — les règles de propriété intellectuelle décrites dans ce chapitre sont fixées
+ par la convention tripartite que vous signez, et non par un texte de loi spécifique. Aucune disposition des
+ Lois n° 26/017 et n° 26/018 ne régit automatiquement le partage des droits entre un étudiant-chercheur
+ et une entreprise partenaire. Ce chapitre vous explique les pratiques habituelles du Programme, pour
+ vous permettre de négocier en connaissance de cause — pas pour vous présenter des règles
+ automatiques.
+
+
+7.1. Ce que Prévoit Généralement la Convention
+Les conventions type utilisées dans le cadre du Programme prévoient habituellement une répartition telle
+que :
+
+    ●   L'entreprise partenaire bénéficie d'un droit d'usage ou d'exploitation préférentiel du résultat
+        technique pour ses propres besoins opérationnels, en contrepartie du financement du projet.
+    ●   Vous restez l'auteur académique du mémoire ou de la thèse, et conservez le droit de le présenter,
+        de le publier à des fins académiques et de le faire valoir dans votre parcours.
+    ●   Si le résultat donne lieu à une exploitation commerciale significative au-delà de l'usage interne de
+        l'entreprise, une clause d'intéressement (redevance, prime, ou autre forme de reconnaissance)
+        peut être négociée — mais elle n'est jamais automatique.
+
+ ✔  Conseil pour vous protéger — aucun de ces points n'est garanti par défaut. Avant de signer, vérifiez
+ précisément ce que dit VOTRE convention sur : qui peut exploiter le résultat, si vous êtes cité comme
+ auteur ou inventeur, et si une compensation est prévue en cas de succès commercial. Si un point n'est
+ pas écrit, il ne vous engage pas — mais il ne vous protège pas non plus.
+
+
+7.2. Vos Droits en tant qu'Auteur
+Indépendamment de la convention avec l'entreprise, votre mémoire, votre thèse ou vos travaux de
+recherche restent régis par les règles de propriété intellectuelle et les usages académiques ou scientifiques
+de votre université ou centre de rattachement (ou, pour un chercheur indépendant, par le droit commun
+de la propriété intellectuelle). La convention avec l'entreprise porte sur l'exploitation du résultat technique,
+pas sur la propriété académique ou scientifique de votre travail écrit.
+
+
+7.3. Valorisation Ultérieure de vos Travaux
+Plusieurs voies de valorisation existent après la fin de votre projet :
+
+    ●   Poursuite en emploi au sein de l'entreprise partenaire, si elle le propose (non automatique).
+    ●   Création de votre propre entreprise de sous-traitance pour exploiter votre expertise,
+        éventuellement avec un contrat de l'entreprise partenaire — c'est notamment la voie qui ouvre
+        l'éligibilité au Youth Academic Pioneer Award (cf. 8.1).
+    ●   Poursuite académique (publication, doctorat) sur la base du volet scientifique du projet.
+
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 28 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 8 : Concourir aux Local Content Awards
+Le volet académique des Local Content & Shared Value Awards vous est directement accessible si votre
+projet aboutit. Il comprend quatre distinctions (cf. détail complet dans le Manuel Opérationnel du
+Programme GCL, Chapitre 5).
+
+
+8.1. The Youth Academic Pioneer Award
+Ce prix distingue un jeune chercheur ayant créé sa propre entreprise de sous-traitance, titulaire d'un
+contrat ferme d'au moins 36 mois. C'est la distinction la plus exigeante du volet académique : elle suppose
+d'aller au-delà du mémoire pour créer une activité économique durable.
+
+
+8.2. The Academic R&D Innovation Award
+Ce prix distingue un travail de mémoire dont les résultats ont été adoptés par l'entreprise partenaire pour
+une phase de Recherche & Développement ou de prototypage — attesté par le procès-verbal de recette
+technique évoqué en 5.4.
+
+
+8.3. The Academic Mentor of the Year Award et Academic Research Excellence Award
+Ces deux distinctions récompensent respectivement votre référent scientifique et votre laboratoire ou
+faculté d'accueil — une reconnaissance qui peut aussi valoriser indirectement votre propre travail.
+
+
+8.4. Comment Monter Votre Dossier
+    ●   Conservez précieusement tous les justificatifs de votre projet : convention signée, rapports
+        d'avancement, procès-verbal de recette technique.
+    ●   Si vous visez le Youth Academic Pioneer Award, anticipez les démarches de création d'entreprise
+        bien avant la fin de votre projet.
+    ●   Rapprochez-vous de l'Incubateur IGCL-ASBL avant la période de dépôt des candidatures (cf.
+        calendrier du Manuel Opérationnel, section 4.14) pour vérifier la complétude de votre dossier.
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 29 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 9 : Code de Conduite et Bonnes Pratiques
+
+9.1. Confidentialité
+Les entreprises partenaires partagent souvent des informations sensibles (données de production,
+procédés, chiffres internes). Vous êtes tenu de respecter la confidentialité de ces informations, y compris
+après la fin de votre projet, dans les termes prévus par votre convention.
+
+
+9.2. Rigueur Scientifique
+Votre mémoire reste un travail académique à part entière : il doit respecter les exigences de rigueur, de
+méthode et d'intégrité scientifique de votre université, y compris les règles anti-plagiat. Le financement par
+une entreprise ne dispense d'aucune de ces exigences — au contraire, la crédibilité du Programme GCL
+repose sur la qualité réelle des travaux produits.
+
+
+9.3. Relations avec le Tuteur Industriel
+    ●   Respectez les règles de sécurité et les procédures internes de l'entreprise lors de vos passages sur
+        site.
+    ●   Signalez rapidement à votre référent scientifique et à l'Incubateur IGCL-ASBL toute difficulté dans la
+        relation avec le tuteur industriel (accès refusé aux moyens prévus, sollicitations hors du champ du
+        projet, retard de versement de la bourse).
+
+ ✔    Conseil pour vous protéger — vous n'êtes pas seul face à l'entreprise : votre référent scientifique et
+ l'Incubateur IGCL-ASBL sont vos points de recours en cas de difficulté. N'hésitez pas à les solliciter plutôt
+ que de laisser un problème s'aggraver.
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 30 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 10 : Protection de vos Données Personnelles et Scientifiques
+
+ ⚖   Disposition légale — la République Démocratique du Congo a adopté l'Ordonnance-Loi n° 23/010 du
+ 13 mars 2023 portant Code du Numérique, dont le Titre IV institue une Autorité de protection des
+ données personnelles. Ce cadre légal reste toutefois décrit par la doctrine juridique comme encore
+ fragmenté et incomplet à ce jour ; il ne couvre pas de façon aussi détaillée que d'autres pays l'ensemble
+ des situations de traitement de données personnelles.
+Dans ce contexte, le Programme GCL applique, au-delà du strict minimum légal, des règles de protection de
+vos données personnelles et scientifiques, décrites ci-dessous.
+
+
+10.1. Quelles Données sont Collectées
+
+ Type de données                                                           Exemples
+
+                                                                           Nom, date de naissance, coordonnées, université ou
+ Données d'identification
+                                                                           centre de rattachement.
+
+                                                                           Coordonnées bancaires pour le versement de la bourse
+ Données financières
+                                                                           ou des honoraires.
+
+                                                                           Votre projet de recherche, vos résultats intermédiaires
+ Données scientifiques et techniques
+                                                                           et finaux, vos échanges avec le tuteur industriel.
+
+
+10.2. Comment ces Données sont Utilisées
+
+ ◆ Outil du Programme GCL — le Programme GCL s'engage à n'utiliser vos données personnelles que
+ pour les finalités strictement nécessaires à la gestion de votre candidature et de votre projet (mise en
+ relation, versement de la bourse, suivi du projet, délivrance d'attestations), et à ne pas les transmettre à
+ des tiers sans votre accord, hors les autorités publiques compétentes lorsque la loi l'exige.
+Vos données scientifiques et techniques peuvent être partagées avec l'entreprise partenaire et votre
+référent scientifique dans la mesure nécessaire à la conduite et à la validation du projet. Toute utilisation
+au-delà de ce cadre (par exemple une communication publique associant votre nom à des résultats non
+encore validés) doit recueillir votre accord préalable.
+
+
+10.3. Confidentialité des Données de l'Entreprise
+Réciproquement, comme indiqué au Chapitre 9 (9.1), vous êtes tenu de respecter la confidentialité des
+données et informations sensibles que l'entreprise partenaire vous communique, dans les conditions
+prévues par votre convention.
+
+
+10.4. Vos Droits
+
+ ✔   Conseil pour vous protéger — demandez, avant de signer, quelles données seront collectées, qui y
+ aura accès, et pendant combien de temps elles seront conservées après la fin de votre projet. Vous
+ pouvez demander à l'Incubateur IGCL-ASBL la communication des données vous concernant qu'il
+ détient, et leur suppression une fois le projet clos et les obligations contractuelles éteintes, sous réserve
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 31 / 36
+                                                                                                                 Génération Contenu Local (GCL)
+                                                                                                                        Guide de l'Étudiant-Chercheur
+
+
+
+
+des documents qu'il doit conserver à des fins de preuve (convention signée, procès-verbal de recette
+technique).
+
+
+
+
+             Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                               Page 32 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Chapitre 11 : Questions Fréquentes
+
+Dois-je payer pour participer au Programme ?
+Non. Le Programme GCL ne facture aucun frais d'inscription ou de dossier aux étudiants. Toute demande
+de paiement pour « garantir » un appariement avec une entreprise doit être considérée comme suspecte et
+signalée à l'Incubateur IGCL-ASBL.
+
+Que se passe-t-il si l'entreprise partenaire ne respecte pas ses engagements financiers ?
+Signalez-le immédiatement à votre référent scientifique et à l'Incubateur IGCL-ASBL. La convention est le
+document de référence pour faire valoir vos droits ; conservez-en toujours une copie signée.
+
+Puis-je changer d'entreprise partenaire en cours de projet ?
+Ce n'est pas prévu par défaut et dépend des circonstances (notamment en cas de manquement de
+l'entreprise à ses engagements). Adressez-vous à l'Incubateur IGCL-ASBL pour étudier la situation au cas par
+cas.
+
+Le Programme GCL est-il un employeur ou une administration publique ?
+Non. GCL Group SAS et l'Incubateur IGCL-ASBL sont des structures privées. Le Programme est un dispositif
+d'accompagnement, pas un employeur, pas une administration, et ne se substitue ni à votre université ni
+aux autorités publiques compétentes en matière de contenu local (ARSP, ARMP, Autorité de régulation du
+Contenu Local).
+
+Je ne suis ni étudiant ni rattaché à un centre de recherche : puis-je quand même candidater ?
+Oui, en tant que chercheur indépendant, sous réserve de justifier d'une formation ou d'une expérience
+pertinente et d'accepter la désignation d'un référent scientifique par l'Incubateur IGCL-ASBL (cf. 3.2 et 4.1).
+La condition d'âge (moins de 40 ans) s'applique également à ce profil.
+
+J'étudie à l'étranger : puis-je candidater, et puis-je le faire avec des camarades étrangers ?
+Oui. Vous devez disposer d'un référent scientifique et d'un centre de recherche rattaché, tous deux situés
+dans votre pays d'études (cf. 4.1). Vous pouvez candidater seul ou en groupe, y compris avec des étudiants
+étrangers de votre établissement — chaque membre du groupe devant néanmoins respecter les conditions
+applicables à son propre profil.
+
+Je suis étudiant dans une province éloignée d'un grand centre universitaire : puis-je candidater en
+groupe ?
+Oui. Les étudiants congolais de l'intérieur du pays peuvent candidater en groupe, ce qui permet de
+mutualiser l'encadrement scientifique disponible localement (cf. 4.1).
+
+Que se passe-t-il si je n'atteins pas l'objectif technique fixé ?
+Cela dépend de la cause. Si l'échec résulte de circonstances indépendantes de votre volonté et
+documentées (cf. 5.8), la convention doit normalement prévoir un traitement différent que s'il résulte d'un
+manque de diligence de votre part. C'est pourquoi il est essentiel de vérifier cette clause avant de signer (cf.
+Annexe 2).
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 33 / 36
+                                                                                                                   Génération Contenu Local (GCL)
+                                                                                                                          Guide de l'Étudiant-Chercheur
+
+
+
+
+Est-ce que ma bourse est imposable ?
+Ce point dépend du régime fiscal applicable à votre situation personnelle. Ce guide ne constitue pas un
+conseil fiscal : renseignez-vous auprès d'un professionnel si vous avez un doute.
+
+
+
+
+               Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                 Page 34 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+Annexes
+
+Annexe 1 : Trame de Fiche de Candidature
+
+ Rubrique                                                                     À compléter
+
+ Nom, prénom (ou noms de tous les membres si
+                                                                              ____________________
+ candidature de groupe)
+
+ Date de naissance                                                            ____________________
+
+ Profil (étudiant en RDC / étudiant congolais à
+                                                                              ____________________
+ l'étranger / chercheur affilié / chercheur indépendant)
+
+ Candidature individuelle ou en groupe (si groupe, nom
+                                                                              ____________________
+ de l'interlocuteur principal)
+
+ Pays d'études (pour les étudiants congolais à l'étranger)                    ____________________
+
+ Université, centre de recherche ou structure de
+                                                                              ____________________
+ rattachement
+
+ Centre de recherche ou laboratoire rattaché dans le
+                                                                              ____________________
+ pays d'études (étudiants à l'étranger uniquement)
+
+ Niveau d'étude ou qualification (si applicable)                              ____________________
+
+ Discipline                                                                   ____________________
+
+ Sujet de recherche envisagé (résumé)                                         ____________________
+
+ Nom du référent scientifique (ou demande de
+                                                                              ____________________
+ désignation par l'Incubateur)
+
+ Contact (téléphone, courriel)                                                ____________________
+
+
+Annexe 2 : Points Clés à Vérifier dans votre Convention
+Avant de signer, assurez-vous que votre convention précise clairement les points suivants :
+
+1.   L'objectif technique du projet et les livrables attendus (cf. 5.1).
+2.   La durée du projet et les conditions de renouvellement (cf. 5.2).
+3.   Le montant exact de la bourse ou des honoraires, leur calendrier de versement, et les frais annexes
+     couverts (cf. Chapitre 6).
+4.   Les règles de propriété intellectuelle et d'exploitation du résultat (cf. 7.1) — en particulier si une
+     compensation est prévue en cas de succès commercial.
+5.   La formulation de l'obligation de résultat et le traitement distinct prévu selon que l'échec est dû à
+     votre négligence ou à des circonstances indépendantes de votre volonté (cf. 5.8).
+
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 35 / 36
+                                                                                                                    Génération Contenu Local (GCL)
+                                                                                                                           Guide de l'Étudiant-Chercheur
+
+
+
+
+6.   Les données personnelles et scientifiques collectées, leur usage et leur durée de conservation (cf.
+     Chapitre 10).
+7.   Les obligations de confidentialité et leur durée après la fin du projet (cf. 9.1).
+8.   Les modalités de recours en cas de désaccord entre les parties (cf. 9.3).
+
+ ✔  Conseil pour vous protéger — si l'un de ces points n'apparaît pas clairement dans le document
+ qu'on vous propose de signer, demandez qu'il soit ajouté avant de signer. Vous pouvez aussi demander
+ à relire la convention avec votre référent scientifique avant de vous engager.
+
+
+Annexe 3 : Glossaire
+
+ Terme                                    Définition
+
+                                          Mécanisme par lequel une entreprise finance un projet de recherche appliqué à
+ Commande ferme R&D
+                                          un besoin technique précis, via l'Incubateur IGCL-ASBL.
+
+                                          Contrat signé entre vous, votre référent scientifique (et son institution le cas
+ Convention
+                                          échéant) et l'entreprise partenaire, qui fixe les droits et obligations de chacun.
+
+                                          Représentant de l'entreprise partenaire chargé de définir le besoin technique et
+ Tuteur industriel
+                                          de co-encadrer le projet.
+
+                                          Votre directeur de mémoire, votre responsable de centre de recherche, ou le
+ Référent scientifique                    référent désigné par l'Incubateur IGCL-ASBL si vous êtes chercheur
+                                          indépendant.
+
+                                          Engagement contractuel à atteindre un objectif technique précis, et non
+ Obligation de résultat
+                                          seulement à mener sérieusement une démarche de recherche (cf. 5.8).
+
+ Procès-verbal de recette                 Document signé conjointement par le tuteur industriel et le référent
+ technique                                scientifique, validant que le livrable technique répond à l'objectif fixé.
+
+
+
+
+                Propriété de Génération Contenu Local (GCL) — Document destiné aux étudiants-chercheurs — generationcontenulocal.cd
+                                                                  Page 36 / 36
+

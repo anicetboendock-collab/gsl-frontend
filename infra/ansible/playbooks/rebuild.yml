@@ -1,0 +1,30 @@
+---
+# =============================================================================
+# RECONSTRUCTION COMPLETE d'un environnement par le code (dossier, tableau 3 :
+# moins de 4 heures), par exemple apres la perte des deux noeuds ou pour
+# monter la cible d'une migration (Public Cloud, Kinshasa).
+#
+#   0. Commander les VPS, reporter leurs IP dans inventories/<env>/hosts.yml
+#   1. ansible-playbook ... playbooks/bootstrap.yml -e gcl_connect_via=public -e gcl_bootstrap=true -e ansible_user=debian
+#   2. ansible-playbook ... playbooks/rebuild.yml -e gcl_version=<sha>
+#
+# Le primaire est restaure depuis la DERNIERE sauvegarde pgBackRest + WAL
+# archive (Object Storage, seconde region) au lieu d'etre cree vide ; le
+# replica est ensuite construit depuis lui. Les pieces justificatives, deja
+# dans l'Object Storage, n'ont pas a etre transferees.
+# Garde-fous : le role postgresql verifie le depot avant toute restauration et
+# n'applique cette restauration qu'a un noeud jamais initialise.
+# =============================================================================
+- name: Reconstruction - verifications
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Version a deployer
+      ansible.builtin.assert:
+        that: gcl_version | default('') | length > 0 and gcl_version != 'A_DEFINIR_AU_DEPLOIEMENT'
+        fail_msg: "Indiquer -e gcl_version=<empreinte Git construite par la CI>."
+
+- name: Reconstruction - etat complet, base restauree depuis la sauvegarde
+  ansible.builtin.import_playbook: site.yml
+  vars:
+    pg_bootstrap_from_backup: true

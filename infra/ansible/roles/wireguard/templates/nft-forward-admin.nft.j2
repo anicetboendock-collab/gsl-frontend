@@ -1,0 +1,8 @@
+# Gere par Ansible (role wireguard) - bastion.
+# Les postes d'administration n'atteignent les noeuds du maillage qu'en SSH ;
+# tout autre transit depuis le tunnel est refuse (la supervision se consulte
+# sur le bastion lui-meme).
+iifname "{{ wg_admin_interface }}" oifname "{{ wg_interface }}" tcp dport 22 accept
+iifname "{{ wg_interface }}" oifname "{{ wg_admin_interface }}" ct state established,related accept
+iifname "{{ wg_admin_interface }}" drop
+oifname "{{ wg_admin_interface }}" drop

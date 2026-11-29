@@ -1,0 +1,87 @@
+# Gere par Ansible (role app) - {{ gcl_env }} / {{ inventory_hostname }}
+# Version : {{ gcl_version }}
+#
+# Reseau de l'hote : les services n'ecoutent que sur 127.0.0.1 et joignent
+# PgBouncer (6432), HAProxy/Redis (6379, 6380) et clamd (3310) en local ;
+# Nginx (hote) est le seul point d'entree public.
+name: gcl
+
+secrets:
+{% for s in ['django_secret_key', 'database_url', 'file_encryption_key', 'audit_log_signing_key', 'altcha_hmac_key', 'ussd_msisdn_hash_key', 'ussd_callback_secret', 'storage_access_key_id', 'storage_secret_access_key', 'smtp_password'] %}
+  {{ s }}:
+    file: ./secrets/{{ s }}
+{% endfor %}
+  jwt_private_key:
+    file: ./secrets/jwt_private.pem
+  jwt_public_key:
+    file: ./secrets/jwt_public.pem
+
+x-django: &django
+  env_file: [app.env]
+  network_mode: host
+  restart: always
+  read_only: true
+  tmpfs: [/tmp, /dev/shm]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  secrets:
+    - django_secret_key
+    - database_url
+    - jwt_private_key
+    - jwt_public_key
+    - file_encryption_key
+    - audit_log_signing_key
+    - altcha_hmac_key
+    - ussd_msisdn_hash_key
+    - ussd_callback_secret
+    - storage_access_key_id
+    - storage_secret_access_key
+    - smtp_password
+
+services:
+  api:
+    <<: *django
+    image: {{ app_images.api }}
+    environment:
+      GUNICORN_BIND: 127.0.0.1:{{ app_api_port }}
+      GUNICORN_WORKERS: "{{ gunicorn_workers }}"
+
+  worker:
+    <<: *django
+    image: {{ app_images.worker }}
+    environment:
+      CELERY_CONCURRENCY: "{{ celery_concurrency }}"
+{% if inventory_hostname == celery_beat_host %}
+
+  # Planificateur : une seule instance dans l'environnement (ce noeud).
+  beat:
+    <<: *django
+    image: {{ app_images.worker }}
+    command: ["celery", "-A", "config", "beat", "--loglevel=INFO", "--schedule", "/tmp/celerybeat-schedule"]
+    healthcheck:
+      disable: true
+{% endif %}
+
+  web:
+    image: {{ app_images.web }}
+    network_mode: host
+    restart: always
+    read_only: true
+    tmpfs: [/tmp, /app/.next/cache]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    secrets: [jwt_public_key]
+    environment:
+      HOSTNAME: 127.0.0.1
+      PORT: "{{ app_web_port }}"
+      API_INTERNAL_URL: http://127.0.0.1:{{ app_api_port }}
+      APP_URL: https://{{ gcl_domain }}
+      COOKIE_SECURE: "true"
+    command: ["sh", "-c", "JWT_PUBLIC_KEY=\"$$(cat /run/secrets/jwt_public_key)\" exec node server.js"]
+
+  # Job ponctuel : docker compose run --rm migrate
+  migrate:
+    <<: *django
+    image: {{ app_images.migrate }}
+    restart: "no"
+    profiles: [tools]

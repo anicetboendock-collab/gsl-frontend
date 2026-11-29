@@ -1,0 +1,16 @@
+# Gere par Ansible (role postgresql)
+[Unit]
+Description=Sauvegarde pgBackRest (%i)
+After={{ pg_service }}.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+ExecStart=/usr/local/sbin/gcl-pgbackrest-backup %i
+# Les metriques sont ecrites par root (repertoire textfile) une fois la sauvegarde faite.
+ExecStartPost=+/usr/local/sbin/gcl-pgbackrest-metrics
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

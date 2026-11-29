@@ -1,0 +1,20 @@
+---
+# =============================================================================
+# Deploiement d'une version (images deja construites, analysees et signees
+# par la CI). Aucun fichier de code n'est copie sur les serveurs.
+#
+#   ansible-playbook -i inventories/<env>/hosts.yml playbooks/deploy.yml -e gcl_version=<sha>
+#
+# Production/preproduction : un noeud a la fois derriere le point d'entree ;
+# le Load Balancer retire le noeud pendant son redemarrage (sonde /lb-health).
+# =============================================================================
+- name: Mise a jour de l'application, un noeud a la fois
+  hosts: app_nodes
+  serial: 1
+  roles:
+    - app
+
+- name: Mise a jour de la pile compose
+  hosts: compose_hosts
+  roles:
+    - compose_stack

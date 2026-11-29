@@ -1,0 +1,105 @@
+# Gere par Ansible (role monitoring) - {{ gcl_env }}
+{% set mesh = groups['wireguard_mesh'] %}
+{% set redis_nodes = groups.get('redis_nodes', []) %}
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+  external_labels:
+    env: {{ gcl_env }}
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["127.0.0.1:9093"]
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:9090"]
+
+  - job_name: node
+    static_configs:
+{% for h in mesh %}
+      - targets: ["{{ hostvars[h].wg_ip }}:9100"]
+        labels: { host: "{{ h }}", role: "{{ 'db' if h in groups.get('db_nodes', []) else 'witness' }}" }
+{% endfor %}
+
+  - job_name: postgres
+    static_configs:
+{% for h in groups.get('db_nodes', []) %}
+      - targets: ["{{ hostvars[h].wg_ip }}:9187"]
+        labels: { host: "{{ h }}" }
+{% endfor %}
+
+  # Instance "cache" (cible par defaut de chaque exporteur).
+  - job_name: redis_cache
+    static_configs:
+{% for h in redis_nodes %}
+      - targets: ["{{ hostvars[h].wg_ip }}:9121"]
+        labels: { host: "{{ h }}" }
+{% endfor %}
+
+  # Instance "broker" et Sentinel : mode multi-cible de redis_exporter.
+  - job_name: redis_broker
+    metrics_path: /scrape
+    static_configs:
+{% for h in redis_nodes %}
+      - targets: ["redis://{{ hostvars[h].wg_ip }}:6380"]
+        labels: { host: "{{ h }}", exporter: "{{ hostvars[h].wg_ip }}:9121" }
+{% endfor %}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - source_labels: [exporter]
+        target_label: __address__
+
+  - job_name: redis_sentinel
+    metrics_path: /scrape
+    static_configs:
+{% for h in groups.get('sentinel_nodes', []) %}
+      - targets: ["redis://{{ hostvars[h].wg_ip }}:26379"]
+        labels: { host: "{{ h }}", exporter: "{{ hostvars[redis_nodes | first].wg_ip }}:9121" }
+{% endfor %}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - source_labels: [exporter]
+        target_label: __address__
+
+  # Sondes externes : ce que voit un usager (TLS, disponibilite, latence).
+  - job_name: blackbox_web
+    metrics_path: /probe
+    params:
+      module: [https_up]
+    static_configs:
+      - targets:
+          - https://{{ gcl_domain }}/
+{% for t in monitoring_extra_http_targets %}
+          - {{ t }}
+{% endfor %}
+{% if monitoring_globaleaks_hostname | length > 0 %}
+          - https://{{ monitoring_globaleaks_hostname }}/
+{% endif %}
+    relabel_configs: &blackbox_relabel
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+
+  - job_name: blackbox_api
+    metrics_path: /probe
+    scrape_interval: 15s
+    params:
+      module: [https_2xx]
+    static_configs:
+      - targets: ["https://{{ gcl_domain }}/api/v1/health"]
+    relabel_configs: *blackbox_relabel

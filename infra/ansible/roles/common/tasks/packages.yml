@@ -1,0 +1,43 @@
+---
+- name: Installer les paquets de base
+  ansible.builtin.apt:
+    name: "{{ common_packages | reject('match', '.*-$') | list }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Retirer les paquets inutiles (suffixe "-")
+  ansible.builtin.apt:
+    name: "{{ common_packages | select('match', '.*-$') | map('regex_replace', '-$', '') | list }}"
+    state: absent
+
+- name: Fuseau horaire du systeme (l'application utilise Africa/Kinshasa)
+  community.general.timezone:
+    name: "{{ common_timezone }}"
+
+- name: Synchronisation horaire active
+  ansible.builtin.systemd_service:
+    name: systemd-timesyncd
+    enabled: true
+    state: started
+
+- name: Journal systeme persistant et borne
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/10-gcl.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role common)
+      [Journal]
+      Storage=persistent
+      SystemMaxUse={{ journald_max_use }}
+  notify: Redemarrer journald
+
+- name: Repertoire des metriques "textfile" de node_exporter
+  ansible.builtin.file:
+    path: /var/lib/prometheus/node-exporter
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"

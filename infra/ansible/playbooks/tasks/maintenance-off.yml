@@ -1,0 +1,5 @@
+---
+- name: Desactiver la page de maintenance
+  ansible.builtin.file:
+    path: /etc/nginx/gcl-maintenance.on
+    state: absent

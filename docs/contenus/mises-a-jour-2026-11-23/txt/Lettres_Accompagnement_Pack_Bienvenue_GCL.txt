@@ -1,0 +1,461 @@
+                                                                            GCL-GBC-2026-03 · Projet v1.0 · 1
+
+
+
+
+      INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+
+      Modèles de lettres d’accompagnement
+      Diffusion du Pack Bienvenue du Guichet Brevets Clé en Main — neuf
+      modèles par canal, en français et en anglais
+
+      Référence GCL-GBC-2026-03 · Projet version 1.0 · Novembre 2026
+
+
+
+
+Ces modèles accompagnent l’envoi du Pack Bienvenue selon le Plan de diffusion (GCL-GBC-
+2026-02). Les mentions entre crochets sont à compléter. Chaque lettre est signée par le
+Président du Conseil d’Administration et porte en pièce jointe la version courte ou la synthèse
+adaptée, avec le QR code du canal.
+
+ N°         Destinataire                                               Langue            Canal
+
+ 1          Donneur d’ordre (direction des achats ou du contenu        Français          DO
+            local)
+
+ 1 bis      Message type de l’acheteur à ses fournisseurs étrangers    Anglais           DO
+
+ 2          Ministre des Affaires étrangères (ambassades de la         Français          AMB
+            RDC)
+
+ 3          Ambassadeur étranger à Kinshasa                            Français          DIP
+
+ 4          Agence de commerce extérieur ou chambre de                 Anglais           CCI
+            commerce
+
+ 5          Détenteur de technologie (prospection directe)             Français          PRO
+
+ 5 bis      Technology holder (direct outreach)                        Anglais           PRO
+
+ 6          Ministre de l’Industrie (relais vers l’ONUDI)              Français          ONU
+
+ 7          Directeur général de l’ANAPI                               Français          —
+
+ 8          Office de transfert de technologie d’une université        Anglais           TTO
+                                                                                    GCL-GBC-2026-03 · Projet v1.0 · 2
+
+
+
+
+LETTRE 1
+
+Au donneur d’ordre
+*À adresser au directeur des achats, de la chaîne d’approvisionnement ou du contenu local d’un donneur d’ordre
+(société minière, énergie, télécommunications, BTP).*
+
+                                                                                               Kinshasa, le [date]
+
+N/Réf. : GCL-GBC-2026-03/01/[numéro]
+
+Monsieur / Madame [Nom], [Fonction]
+[Entreprise], [Adresse]
+
+Objet : Produire au Congo ce que vous importez : invitation à associer vos fournisseurs
+étrangers au Guichet Brevets Clé en Main
+
+Monsieur / Madame,
+Les lois n° 26/018 et n° 26/017 du 30 juin 2026 vous demandent d’acheter et de sous-traiter
+davantage au Congo. Pour une part importante de vos achats, la difficulté est l’absence de
+fournisseurs congolais capables de produire les pièces et les consommables dont vous avez besoin.
+Le Programme Génération Contenu Local a ouvert le Guichet Brevets Clé en Main pour lever cette
+difficulté. Il met en relation des détenteurs étrangers de technologies éprouvées avec des MPME
+congolaises vérifiées, qui les produiront localement sous licence ou au sein d’une société commune,
+et il mesure la maîtrise atteinte au Congo.
+Vos fournisseurs étrangers actuels sont les mieux placés pour cette démarche : ils connaissent vos
+exigences et votre marché. Nous vous proposons de leur transmettre le Pack Bienvenue ci-joint,
+accompagné d’un mot de recommandation de votre part (un modèle est joint). Les vingt premiers
+détenteurs vérifiés deviendront Partenaires technologiques fondateurs ; la vérification de leur
+technologie sera prise en charge par le Programme.
+Pour votre entreprise, c’est un moyen concret de démontrer votre conformité et de raccourcir vos
+délais d’approvisionnement.
+Je serais heureux d’en parler avec vous à votre convenance. Je vous prie d’agréer, Monsieur /
+Madame, l’expression de ma considération distinguée.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+Pièces jointes : Pack Bienvenue, version courte (FR et EN) ; modèle de message aux fournisseurs (lettre 1 bis) ;
+QR code « DO ».
+                                                                                       GCL-GBC-2026-03 · Projet v1.0 · 3
+
+
+
+
+LETTER 1 BIS
+
+Message type de l’acheteur à ses fournisseurs
+*Texte que le donneur d’ordre peut adapter et envoyer, sur son propre papier ou par courriel, à ses fournisseurs
+étrangers.*
+
+                                                                                                    Kinshasa, [date]
+
+Our ref.: GCL-GBC-2026-03/1 bis/[numéro]
+
+To: [Supplier name]
+[Contact person, title]
+
+Subject: Producing locally in the DRC — invitation to join the Turnkey Patent Desk
+
+Dear [Name],
+As you know, the Democratic Republic of the Congo adopted in 2026 new laws on local content and
+subcontracting. Over the coming years, [Company] will increasingly favour goods and services
+produced in the DRC by Congolese companies.
+We value our partnership and would like it to continue under these new rules. The Génération
+Contenu Local Programme has opened a Turnkey Patent Desk that connects foreign technology
+holders with verified Congolese manufacturers, under licence or through a joint company, and
+supports the transfer until production is mastered locally.
+We encourage you to consider producing [product] in the DRC through this desk. Please find attached
+the Programme’s Welcome Pack. The first 20 verified holders will become Founding Technology
+Partners, with TRL 9 verification covered by the Programme.
+We would welcome your views and remain available to discuss our expected volumes and
+specifications.
+Kind regards,
+[Name, title, Company]
+
+Enclosures: Welcome Pack, short version (EN).
+                                                                                   GCL-GBC-2026-03 · Projet v1.0 · 4
+
+
+
+
+LETTRE 2
+
+Au Ministre des Affaires étrangères
+*Pour demander la diffusion du pack par les conseillers économiques des ambassades de la RDC, en priorité dans les
+pays ciblés.*
+
+                                                                                              Kinshasa, le [date]
+
+N/Réf. : GCL-GBC-2026-03/02/[numéro]
+
+Son Excellence Madame / Monsieur le Ministre
+Ministère des Affaires étrangères
+Kinshasa/Gombe
+
+Objet : Demande de diffusion du Pack Bienvenue du Guichet Brevets Clé en Main par les
+ambassades de la RDC
+
+Excellence,
+Le Programme Génération Contenu Local, initiative privée d’intérêt public portée par l’Incubateur
+Génération Contenu Local, accompagne la mise en œuvre des lois n° 26/018 relative au contenu
+local, n° 26/017 relative à la sous-traitance et n° 26/031 relative à la recherche scientifique et à
+l’innovation.
+Il a ouvert le Guichet Brevets Clé en Main, qui invite des détenteurs étrangers de technologies
+éprouvées à les produire en RDC avec des entreprises congolaises vérifiées. Il rejoint les objectifs de
+transformation locale des accords de coopération signés par notre pays.
+J’ai l’honneur de solliciter votre haute bienveillance pour que le Pack Bienvenue ci-joint soit transmis
+aux conseillers économiques de nos ambassades, en priorité dans les pays ciblés par le Programme
+(liste jointe), afin qu’ils le relaient auprès des entreprises et des chambres de commerce de leur pays
+de résidence.
+Le Programme se tient à la disposition de vos services pour une présentation et fournira les
+documents en français, en anglais, en arabe et en chinois.
+Veuillez agréer, Excellence, l’expression de ma très haute considération.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+Pièces jointes : Pack Bienvenue (versions courtes FR et EN ; synthèses AR et ZH) ; liste des pays ciblés ; QR
+code « AMB ».
+                                                                                    GCL-GBC-2026-03 · Projet v1.0 · 5
+
+
+
+
+LETTRE 3
+
+À un ambassadeur étranger à Kinshasa
+*À adresser à l’ambassadeur, avec copie à l’attaché économique, de chacun des pays ciblés et à la Délégation de
+l’Union européenne.*
+
+                                                                                               Kinshasa, le [date]
+
+N/Réf. : GCL-GBC-2026-03/03/[numéro]
+
+Son Excellence Madame / Monsieur [Nom]
+Ambassadeur de [Pays] en République Démocratique du Congo
+Kinshasa/Gombe
+
+Objet : Invitation aux entreprises de [Pays] à produire en RDC par le Guichet Brevets Clé
+en Main
+
+Excellence,
+La RDC s’est dotée en 2026 de lois sur le contenu local, la sous-traitance et l’innovation qui
+transforment la demande de ses grandes entreprises : elles doivent désormais acheter et sous-traiter
+localement. Cette évolution ouvre une opportunité aux entreprises de [Pays] qui détiennent des
+technologies éprouvées, notamment dans [secteurs prioritaires pour ce pays].
+Le Programme Génération Contenu Local a ouvert à cet effet le Guichet Brevets Clé en Main. Il met
+en relation ces entreprises avec des partenaires congolais vérifiés, accompagne le transfert de
+technologie dans le respect de la propriété intellectuelle et présente leurs produits aux acheteurs. Les
+vingt premiers détenteurs vérifiés bénéficient de l’offre Pionniers, et une mission d’affaires est prévue
+à Kinshasa du 28 au 30 juin 2028.
+Je souhaiterais vous présenter ce dispositif, ainsi qu’à votre attaché économique, et vous remettre le
+Pack Bienvenue à l’intention des entreprises et des chambres de commerce de [Pays]. Nous serions
+également honorés d’organiser avec votre ambassade un webinaire de présentation.
+Veuillez agréer, Excellence, l’expression de ma très haute considération.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+Pièces jointes : Pack Bienvenue (version courte FR et EN, ou synthèse AR / ZH selon le pays) ; QR code « DIP
+».
+                                                                                    GCL-GBC-2026-03 · Projet v1.0 · 6
+
+
+
+
+LETTER 4
+
+To a trade promotion agency or chamber of
+commerce
+*For agencies and chambers of the target countries (CCPIT, KOTRA, JETRO, Israel Export Institute, Business Finland,
+Business Sweden, Innovation Norway, Qatar Chamber, Dubai Chamber, etc.).*
+
+                                                                                                 Kinshasa, [date]
+
+Our ref.: GCL-GBC-2026-03/04/[numéro]
+
+[Name], [Title]
+[Organisation]
+[Address]
+
+Subject: Business opportunity for your members: producing in the Democratic Republic of
+the Congo
+
+Dear [Name],
+In 2026, the Democratic Republic of the Congo adopted laws on local content and subcontracting that
+require large mining, energy, telecommunications and construction companies to buy and subcontract
+locally. On 29 June 2026, the country also banned exports of copper and cobalt concentrates to
+encourage local processing.
+The Génération Contenu Local Programme has opened a Turnkey Patent Desk to help foreign
+companies with proven technologies (TRL 9) produce in the DRC with verified Congolese partners,
+under licence, assignment or a joint company. The Programme verifies, supports and measures the
+transfer, and connects producers with buyers.
+Your members in [sectors] are exactly the companies the DRC needs. We would be grateful if you
+could share the attached Welcome Pack with them. We would also be pleased to co-host a one-hour
+webinar, “Producing in the DRC: the Turnkey Patent Desk”, on a date of your choice.
+The first 20 verified holders will become Founding Technology Partners, with verification costs covered
+by the Programme, until 30 June 2027.
+Yours sincerely,
+
+Henrys ZAWADI ZAGABE
+Chairman of the Board of Directors
+Génération Contenu Local Incubator (IGCL-ASBL)
+
+Enclosures: Welcome Pack, short version (EN) or summary (AR / ZH); webinar outline; QR code “CCI”.
+                                                                                         GCL-GBC-2026-03 · Projet v1.0 · 7
+
+
+
+
+LETTRE 5
+
+Au détenteur de technologie (prospection
+directe)
+*Lettre personnalisée pour un détenteur identifié dans la liste de prospection. Citer le code OPP et le produit précis.*
+
+                                                                                                    Kinshasa, le [date]
+
+N/Réf. : GCL-GBC-2026-03/05/[numéro]
+
+Monsieur / Madame [Nom]
+[Fonction : directeur général, directeur du développement international, licensing manager]
+[Entreprise]
+[Adresse, pays]
+
+Objet : Votre [produit ou technologie] au Congo : une opportunité identifiée (réf. [OPP-xx])
+
+Monsieur / Madame,
+Votre entreprise est reconnue pour [technologie ou produit]. En République Démocratique du Congo,
+ce produit est aujourd’hui largement importé par [types d’acheteurs]. Les lois de 2026 sur le contenu
+local et la sous-traitance poussent désormais ces acheteurs à se fournir auprès d’entreprises
+produisant au Congo.
+Le Programme Génération Contenu Local a identifié cette opportunité dans son catalogue (réf. [OPP-
+xx]). Par son Guichet Brevets Clé en Main, il vous propose de produire en RDC avec un partenaire
+congolais vérifié : sous licence, avec droit d’entrée et redevances et sans investissement en capital ;
+par cession ; ou au sein d’une société commune.
+Nous vérifions votre partenaire, protégeons vos informations, accompagnons le transfert et vous
+présentons aux acheteurs. Les vingt premiers détenteurs vérifiés deviendront Partenaires
+technologiques fondateurs : la vérification de leur technologie est prise en charge par le Programme et
+ils sont invités à notre mission d’affaires de Kinshasa en juin 2028, également prise en charge.
+Je vous propose un premier échange de trente minutes en visioconférence. L’offre Pionniers est
+ouverte jusqu’au 30 juin 2027. Je vous prie d’agréer, Monsieur / Madame, l’expression de mes
+salutations distinguées.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+Pièces jointes : Pack Bienvenue, version courte ; QR code « PRO ».
+                                                                          GCL-GBC-2026-03 · Projet v1.0 · 8
+
+
+
+
+LETTER 5 BIS
+
+To a technology holder (direct outreach)
+*English version of letter 5.*
+
+                                                                                       Kinshasa, [date]
+
+Our ref.: GCL-GBC-2026-03/5 bis/[numéro]
+
+[Name]
+[Title]
+[Company]
+[Address, country]
+
+Subject: Your [product or technology] in the Congo: an identified opportunity (ref. [OPP-
+xx])
+
+Dear [Name],
+[Company] is recognised for [technology or product]. In the Democratic Republic of the Congo, this
+product is currently largely imported by [types of buyers]. The 2026 local content and subcontracting
+laws now push these buyers to source from companies producing in the Congo.
+The Génération Contenu Local Programme has identified this opportunity in its catalogue (ref. [OPP-
+xx]). Through its Turnkey Patent Desk, it offers you the chance to produce in the DRC with a verified
+Congolese partner: under licence, with an upfront fee and royalties and no capital investment; by
+assignment; or through a joint company.
+We verify your partner, protect your information with a non-disclosure agreement, support the transfer
+and introduce you to buyers. The first 20 verified holders will become Founding Technology Partners:
+their verification is covered by the Programme, and they are invited to our business mission in
+Kinshasa in June 2028, also covered by the Programme.
+I would welcome a first 30-minute video call at a time convenient for you. The Pioneer Offer is open
+until 30 June 2027.
+Yours sincerely,
+
+Henrys ZAWADI ZAGABE
+Chairman of the Board of Directors
+Génération Contenu Local Incubator (IGCL-ASBL)
+
+Enclosures: Welcome Pack, short version (EN); QR code “PRO”.
+                                                                                      GCL-GBC-2026-03 · Projet v1.0 · 9
+
+
+
+
+LETTRE 6
+
+Au Ministre de l’Industrie (relais ONUDI)
+*À adresser au Ministre de l’Industrie, dans le cadre de la convention et de la démarche de coopération avec l’ONUDI.*
+
+                                                                                                Kinshasa, le [date]
+
+N/Réf. : GCL-GBC-2026-03/06/[numéro]
+
+Son Excellence Monsieur le Ministre de l’Industrie
+Kinshasa/Gombe
+
+Objet : Diffusion du Guichet Brevets Clé en Main par le réseau de l’ONUDI
+
+Excellence,
+Dans le prolongement de notre collaboration, j’ai l’honneur de vous présenter le Pack Bienvenue du
+Guichet Brevets Clé en Main, qui invite des détenteurs étrangers de technologies éprouvées à
+produire en RDC avec des entreprises congolaises vérifiées.
+L’Organisation des Nations Unies pour le développement industriel dispose d’un réseau de bureaux
+consacrés à la promotion de l’investissement et de la technologie. Je sollicite votre appui pour que ce
+réseau soit associé à la diffusion du pack et à l’identification de détenteurs de technologies dans les
+secteurs prioritaires de l’industrialisation du pays : transformation des minerais, transformation du
+bois, équipements industriels, appareillage électrique, production pharmaceutique et agro-industrie.
+Le Programme se tient à la disposition de votre cabinet pour toute séance de travail.
+Veuillez agréer, Excellence, l’expression de ma très haute considération.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+Pièces jointes : Pack Bienvenue (livret et versions courtes) ; QR code « ONU ».
+                                                                                    GCL-GBC-2026-03 · Projet v1.0 · 10
+
+
+
+
+LETTRE 7
+
+Au Directeur général de l’ANAPI
+*Pour associer l’Agence nationale pour la promotion des investissements à l’accueil des détenteurs de technologies.*
+
+                                                                                                Kinshasa, le [date]
+
+N/Réf. : GCL-GBC-2026-03/07/[numéro]
+
+Monsieur / Madame le Directeur général
+Agence nationale pour la promotion des investissements (ANAPI)
+Kinshasa/Gombe
+
+Objet : Accueil des investisseurs technologiques : collaboration avec le Guichet Brevets
+Clé en Main
+
+Monsieur / Madame le Directeur général,
+Le Guichet Brevets Clé en Main du Programme Génération Contenu Local invite des détenteurs
+étrangers de technologies éprouvées à produire en RDC, sous licence ou au sein de sociétés
+communes de droit congolais.
+Ces investisseurs auront besoin d’une information fiable sur le Code des investissements, les
+agréments et les zones économiques spéciales. Je vous propose que l’ANAPI et le Programme
+conviennent d’un circuit d’orientation réciproque : l’ANAPI présenterait le guichet aux investisseurs
+technologiques qu’elle reçoit, et le Programme orienterait vers l’ANAPI les détenteurs qui engagent un
+investissement.
+Je serais heureux de vous rencontrer pour en préciser les modalités.
+Veuillez agréer, Monsieur / Madame le Directeur général, l’expression de ma considération distinguée.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+
+Pièces jointes : Pack Bienvenue (livret) ; plan de diffusion (extrait).
+                                                                                        GCL-GBC-2026-03 · Projet v1.0 · 11
+
+
+
+
+LETTER 8
+
+To a university technology transfer office
+*For technology transfer offices of universities and public research centres in the target countries.*
+
+                                                                                                         Kinshasa, [date]
+
+Our ref.: GCL-GBC-2026-03/08/[numéro]
+
+[Name], Director
+[Technology Transfer Office]
+[University or research centre]
+[Address, country]
+
+Subject: Licensing your proven technologies in the Democratic Republic of the Congo
+
+Dear [Name],
+The Génération Contenu Local Programme works to industrialise the Democratic Republic of the
+Congo by connecting companies, Congolese universities and young entrepreneurs. Its Turnkey Patent
+Desk invites holders of proven technologies (TRL 9) to license them to verified Congolese
+manufacturers.
+Your office manages technologies that are already exploited commercially, notably in [fields]. A licence
+in the DRC would open a new market for them, while contributing to local research: Congolese
+student-researchers and laboratories can be involved, through our company thesis-project
+programme, to adapt the technology to local raw materials.
+We would be pleased to share our catalogue of opportunities and discuss possible licences. The first
+20 verified holders will become Founding Technology Partners, with verification covered by the
+Programme.
+Yours sincerely,
+
+Henrys ZAWADI ZAGABE
+Chairman of the Board of Directors
+Génération Contenu Local Incubator (IGCL-ASBL)
+
+Enclosures: Welcome Pack, short version (EN); opportunities catalogue; QR code “TTO”.
+

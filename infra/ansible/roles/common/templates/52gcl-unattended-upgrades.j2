@@ -1,0 +1,19 @@
+// Gere par Ansible (role common).
+// Seules les mises a jour de securite Debian sont appliquees sans intervention.
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};
+// Les binaires PostgreSQL ne sont PAS mis a jour automatiquement : une mise a
+// jour mineure redemarre le serveur. Elle est appliquee en fenetre planifiee.
+Unattended-Upgrade::Package-Blacklist {
+        "postgresql-.*";
+        "libpq5";
+        "pgbackrest";
+        "pgbouncer";
+        "redis-.*";
+};
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "{{ 'true' if unattended_auto_reboot | bool else 'false' }}";
+Unattended-Upgrade::Automatic-Reboot-Time "{{ unattended_reboot_time }}";
+Unattended-Upgrade::SyslogEnable "true";

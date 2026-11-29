@@ -1,0 +1,139 @@
+---
+- name: Reconstruction - restaurer le primaire depuis la derniere sauvegarde
+  ansible.builtin.include_tasks: restore.yml
+  when:
+    - not pg_gcl_initialized | bool
+    - pg_bootstrap_from_backup | bool
+
+- name: PostgreSQL actif au demarrage
+  ansible.builtin.systemd_service:
+    name: "{{ pg_service }}"
+    enabled: true
+    state: started
+
+- name: Attendre que le serveur accepte les connexions
+  ansible.builtin.command: pg_isready -p {{ pg_port }}
+  become: true
+  become_user: postgres
+  register: pg_ready
+  until: pg_ready.rc == 0
+  retries: 30
+  delay: 5
+  changed_when: false
+
+- name: Roles PostgreSQL (application, replication, supervision)
+  community.postgresql.postgresql_user:
+    name: "{{ item.name }}"
+    password: "{{ item.password }}"
+    role_attr_flags: "{{ item.flags }}"
+    login_unix_socket: /var/run/postgresql
+    port: "{{ pg_port }}"
+  become: true
+  become_user: postgres
+  loop:
+    - { name: "{{ pg_app_user }}", password: "{{ vault_postgres_app_password }}", flags: "LOGIN,NOSUPERUSER,NOCREATEDB,NOCREATEROLE" }
+    - { name: "{{ pg_replication_user }}", password: "{{ vault_postgres_replication_password }}", flags: "LOGIN,REPLICATION" }
+    - { name: "{{ pg_monitoring_user }}", password: "{{ vault_postgres_monitoring_password }}", flags: "LOGIN" }
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true
+
+- name: Droits de supervision (role predefini pg_monitor)
+  community.postgresql.postgresql_membership:
+    groups: [pg_monitor]
+    target_roles: ["{{ pg_monitoring_user }}"]
+    login_unix_socket: /var/run/postgresql
+    port: "{{ pg_port }}"
+  become: true
+  become_user: postgres
+
+# pg_rewind (reintegration de l'ancien primaire) : droits minimaux documentes
+# par PostgreSQL, sans superutilisateur.
+- name: Droits pg_rewind pour l'utilisateur de replication
+  community.postgresql.postgresql_privs:
+    database: postgres
+    type: function
+    schema: pg_catalog
+    objs: "pg_ls_dir(text:boolean:boolean),pg_stat_file(text:boolean),pg_read_binary_file(text),pg_read_binary_file(text:bigint:bigint:boolean)"
+    privs: EXECUTE
+    roles: "{{ pg_replication_user }}"
+    login_unix_socket: /var/run/postgresql
+    port: "{{ pg_port }}"
+  become: true
+  become_user: postgres
+
+- name: Base applicative
+  community.postgresql.postgresql_db:
+    name: "{{ pg_app_db }}"
+    owner: "{{ pg_app_user }}"
+    encoding: UTF8
+    lc_collate: C.UTF-8
+    lc_ctype: C.UTF-8
+    template: template0
+    login_unix_socket: /var/run/postgresql
+    port: "{{ pg_port }}"
+  become: true
+  become_user: postgres
+
+- name: Extension pg_stat_statements (requetes lentes, supervision)
+  community.postgresql.postgresql_ext:
+    name: pg_stat_statements
+    login_db: "{{ pg_app_db }}"
+    login_unix_socket: /var/run/postgresql
+    port: "{{ pg_port }}"
+  become: true
+  become_user: postgres
+
+- name: Slots de replication physiques pour chaque pair
+  community.postgresql.postgresql_slot:
+    name: "slot_{{ item | regex_replace('[^a-z0-9]', '_') }}"
+    slot_type: physical
+    login_unix_socket: /var/run/postgresql
+    port: "{{ pg_port }}"
+  become: true
+  become_user: postgres
+  loop: "{{ groups['db_nodes'] | reject('equalto', inventory_hostname) | list }}"
+
+- name: Creer le stanza pgBackRest (idempotent ; refuse un depot d'un autre cluster)
+  ansible.builtin.command: >-
+    pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf
+    --stanza={{ pgbackrest_stanza }} stanza-create
+  become: true
+  become_user: postgres
+  register: pg_stanza
+  changed_when: "'completed successfully' in pg_stanza.stdout and 'already exists' not in pg_stanza.stdout"
+
+- name: Verifier l'archivage continu du WAL vers l'Object Storage
+  ansible.builtin.command: >-
+    pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf
+    --stanza={{ pgbackrest_stanza }} check
+  become: true
+  become_user: postgres
+  changed_when: false
+
+- name: Inventaire des sauvegardes existantes
+  ansible.builtin.command: >-
+    pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf
+    --stanza={{ pgbackrest_stanza }} info --output=json
+  become: true
+  become_user: postgres
+  register: pg_backup_info
+  changed_when: false
+
+- name: Premiere sauvegarde complete si le depot n'en contient aucune
+  ansible.builtin.command: >-
+    pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf
+    --stanza={{ pgbackrest_stanza }} --type=full backup
+  become: true
+  become_user: postgres
+  when: (pg_backup_info.stdout | from_json | first).backup | default([]) | length == 0
+  changed_when: true
+
+- name: Marquer le cluster comme initialise par GCL
+  ansible.builtin.copy:
+    dest: "/var/lib/postgresql/.gcl-{{ pg_version }}-{{ pg_cluster }}-initialized"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+    content: "initialise comme primaire le {{ ansible_facts['date_time']['iso8601'] }}\n"
+    force: false

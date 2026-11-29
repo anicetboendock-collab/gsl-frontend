@@ -1,0 +1,52 @@
+// Gere par Ansible (role exporters) - {{ gcl_env }} / {{ inventory_hostname }}
+// Envoie les journaux vers Loki (noeud de supervision, par le tunnel).
+
+loki.write "gcl" {
+  endpoint {
+    url = "{{ exporters_loki_url }}"
+  }
+  external_labels = {
+    env  = "{{ gcl_env }}",
+    host = "{{ inventory_hostname }}",
+  }
+}
+
+// Journal systemd : services systeme et conteneurs (pilote journald de Docker).
+loki.relabel "journal" {
+  forward_to = []
+  rule {
+    source_labels = ["__journal__systemd_unit"]
+    target_label  = "unit"
+  }
+  rule {
+    source_labels = ["__journal_container_name"]
+    target_label  = "container"
+  }
+  rule {
+    source_labels = ["__journal_priority_keyword"]
+    target_label  = "level"
+  }
+}
+
+loki.source.journal "system" {
+  path          = "/var/log/journal"
+  max_age       = "12h"
+  relabel_rules = loki.relabel.journal.rules
+  forward_to    = [loki.write.gcl.receiver]
+  labels        = { job = "journal" }
+}
+
+// Fichiers de journaux applicatifs de l'hote.
+local.file_match "files" {
+  path_targets = [
+    { __path__ = "/var/log/nginx/*.log", job = "nginx" },
+    { __path__ = "/var/log/postgresql/*.log", job = "postgresql" },
+    { __path__ = "/var/log/pgbackrest/*.log", job = "pgbackrest" },
+    { __path__ = "/var/log/sudo-gcl.log", job = "sudo" },
+  ]
+}
+
+loki.source.file "files" {
+  targets    = local.file_match.files.targets
+  forward_to = [loki.write.gcl.receiver]
+}

@@ -1,0 +1,59 @@
+---
+- name: Paquet postgresql-common (avant toute creation de cluster)
+  ansible.builtin.apt:
+    name: [postgresql-common, python3-psycopg2, gnupg]
+    state: present
+
+- name: Cle du depot PGDG
+  ansible.builtin.get_url:
+    url: https://www.postgresql.org/media/keys/ACCC4CF8.asc
+    dest: /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Depot PGDG (PostgreSQL 17, pgBackRest et PgBouncer a jour)
+  ansible.builtin.deb822_repository:
+    name: pgdg
+    types: [deb]
+    uris: https://apt.postgresql.org/pub/repos/apt
+    suites: ["{{ ansible_facts['distribution_release'] }}-pgdg"]
+    components: [main]
+    signed_by: /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+  register: pg_repo
+
+- name: Sommes de controle des pages pour tout nouveau cluster (tableau 7)
+  ansible.builtin.copy:
+    dest: /etc/postgresql-common/createcluster.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role postgresql)
+      create_main_cluster = true
+      initdb_options = '--data-checksums --auth-local=peer --auth-host=scram-sha-256'
+
+- name: Installer pgBackRest et PostgreSQL {{ pg_version }}
+  ansible.builtin.apt:
+    name:
+      - "postgresql-{{ pg_version }}"
+      - "postgresql-client-{{ pg_version }}"
+      - pgbackrest
+    state: present
+    update_cache: "{{ pg_repo is changed }}"
+
+- name: Verifier que les sommes de controle sont actives sur le cluster
+  ansible.builtin.command: "/usr/lib/postgresql/{{ pg_version }}/bin/pg_controldata {{ pg_data_dir }}"
+  become: true
+  become_user: postgres
+  register: pg_controldata
+  changed_when: false
+  failed_when: false
+
+- name: Alerte si un cluster existant n'a pas de sommes de controle
+  ansible.builtin.assert:
+    that:
+      - pg_controldata.rc != 0 or (pg_controldata.stdout is search('Data page checksum version:\\s+[1-9]'))
+    fail_msg: >-
+      Le cluster {{ pg_data_dir }} existe sans sommes de controle (cree avant ce role ?).
+      Les activer avec pg_checksums --enable (serveur arrete) ou reconstruire le noeud.

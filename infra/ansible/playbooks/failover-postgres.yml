@@ -1,0 +1,219 @@
+---
+# =============================================================================
+# BASCULE ENCADREE DE POSTGRESQL : promotion du replica (dossier, tableau 11 :
+# 30 a 60 minutes, procedure repetee en preproduction avant la production).
+#
+#   ansible-playbook -i inventories/production/hosts.yml playbooks/failover-postgres.yml \
+#     -e failover_target=gcl-prod-b -e confirm=PROMOUVOIR-gcl-prod-b
+#
+# Si l'ancien primaire est INJOIGNABLE, il faut en plus attester qu'il est
+# isole (VPS arrete depuis l'espace client OVHcloud, ou reseau coupe) :
+#     -e old_primary_isolated=true
+# Sans cette attestation, le playbook s'arrete : deux primaires simultanes
+# (split brain) produiraient des ecritures divergentes irreconciliables.
+#
+# Etapes : verifications -> mode maintenance et arret de Celery -> arret et
+# masquage de l'ancien primaire -> rattrapage du WAL -> promotion -> slots ->
+# verification de l'archivage -> PgBouncer redirige -> reprise -> fin de la
+# maintenance. Ensuite : playbooks/rejoin-postgres.yml pour l'ancien primaire.
+# =============================================================================
+- name: Bascule PostgreSQL - verifications prealables
+  hosts: db_nodes
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: Parametres obligatoires
+      ansible.builtin.assert:
+        that:
+          - failover_target is defined
+          - failover_target in groups['db_nodes']
+          - confirm | default('') == 'PROMOUVOIR-' ~ failover_target
+        fail_msg: "Usage : -e failover_target=<noeud replica> -e confirm=PROMOUVOIR-<noeud replica>"
+      run_once: true
+
+    - name: Etat de chaque serveur joignable
+      ansible.builtin.command: psql -tAXc "select pg_is_in_recovery()"
+      become: true
+      become_user: postgres
+      register: fo_state
+      changed_when: false
+      failed_when: false
+
+    - name: Memoriser l'etat
+      ansible.builtin.set_fact:
+        fo_role: "{{ 'down' if fo_state.rc != 0 else ('replica' if fo_state.stdout | trim == 't' else 'primary') }}"
+
+- name: Bascule PostgreSQL - decision
+  hosts: "{{ failover_target | default('none') }}"
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: La cible doit etre un replica en service
+      ansible.builtin.assert:
+        that: fo_role == 'replica'
+        fail_msg: "{{ inventory_hostname }} n'est pas un replica en service (etat : {{ fo_role }})."
+
+    - name: Ancien primaire
+      ansible.builtin.set_fact:
+        fo_old_primary: "{{ groups['db_nodes'] | reject('equalto', inventory_hostname) | first }}"
+
+    - name: Etat de l'ancien primaire
+      ansible.builtin.set_fact:
+        fo_old_state: "{{ hostvars[fo_old_primary].fo_role | default('unreachable') }}"
+
+    - name: Isolement de l'ancien primaire atteste s'il est injoignable
+      ansible.builtin.assert:
+        that: fo_old_state == 'primary' or (old_primary_isolated | default(false) | bool)
+        fail_msg: >-
+          L'ancien primaire {{ fo_old_primary }} est {{ fo_old_state }}. Avant de promouvoir,
+          l'arreter depuis l'espace client OVHcloud (ou couper son reseau), puis relancer avec
+          -e old_primary_isolated=true.
+
+    - name: Le depot de sauvegardes doit etre sain (jamais presumer une sauvegarde)
+      ansible.builtin.command: >-
+        pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf --stanza=gcl info --output=json
+      become: true
+      become_user: postgres
+      register: fo_backup_info
+      changed_when: false
+
+    - name: Au moins une sauvegarde exploitable
+      ansible.builtin.assert:
+        that:
+          - (fo_backup_info.stdout | from_json | first).status.code == 0
+          - (fo_backup_info.stdout | from_json | first).backup | default([]) | length > 0
+        fail_msg: "Depot pgBackRest en erreur ou vide : corriger avant toute bascule."
+
+- name: Bascule PostgreSQL - mode maintenance et arret des ecritures asynchrones
+  hosts: app_nodes
+  gather_facts: false
+  ignore_unreachable: true
+  tasks:
+    - name: Page de maintenance
+      ansible.builtin.import_tasks: tasks/maintenance-on.yml
+
+    - name: Arreter Celery (worker et planificateur) et l'API
+      ansible.builtin.command: docker compose --project-directory /opt/gcl/app stop api worker beat
+      changed_when: true
+      failed_when: false
+
+- name: Bascule PostgreSQL - arret et masquage de l'ancien primaire
+  hosts: db_nodes
+  gather_facts: false
+  ignore_unreachable: true
+  tasks:
+    - name: Dernier point de journal de l'ancien primaire
+      ansible.builtin.command: psql -tAXc "checkpoint; select pg_current_wal_lsn()"
+      become: true
+      become_user: postgres
+      register: fo_last_lsn
+      changed_when: false
+      when:
+        - inventory_hostname != failover_target
+        - fo_role == 'primary'
+
+    - name: Arreter l'ancien primaire et empecher son redemarrage automatique
+      ansible.builtin.systemd_service:
+        name: postgresql@17-main
+        state: stopped
+        masked: true
+      when:
+        - inventory_hostname != failover_target
+        - fo_role == 'primary'
+
+- name: Bascule PostgreSQL - promotion
+  hosts: "{{ failover_target | default('none') }}"
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: Attendre que le replica ait rejoue tout le WAL de l'ancien primaire
+      ansible.builtin.command: >-
+        psql -tAXc "select pg_wal_lsn_diff(pg_last_wal_replay_lsn(), '{{ hostvars[fo_old_primary].fo_last_lsn.stdout_lines | last }}') >= 0"
+      become: true
+      become_user: postgres
+      register: fo_caught_up
+      until: fo_caught_up.stdout | trim == 't'
+      retries: 60
+      delay: 5
+      changed_when: false
+      when: hostvars[fo_old_primary].fo_last_lsn.stdout_lines is defined
+
+    - name: Promouvoir
+      ansible.builtin.command: psql -tAXc "select pg_promote(true, 120)"
+      become: true
+      become_user: postgres
+      register: fo_promote
+      changed_when: true
+      failed_when: fo_promote.stdout | trim != 't'
+
+    - name: Slot de replication pour l'ancien primaire (future reintegration)
+      community.postgresql.postgresql_slot:
+        name: "slot_{{ fo_old_primary | regex_replace('[^a-z0-9]', '_') }}"
+        slot_type: physical
+        login_unix_socket: /var/run/postgresql
+      become: true
+      become_user: postgres
+
+    - name: Verifier l'archivage sur la nouvelle ligne temporelle
+      ansible.builtin.command: >-
+        pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf --stanza=gcl check
+      become: true
+      become_user: postgres
+      changed_when: false
+
+    - name: Sauvegarde incrementale immediate (nouvelle ligne temporelle)
+      ansible.builtin.command: >-
+        pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf --stanza=gcl --type=incr backup
+      become: true
+      become_user: postgres
+      changed_when: true
+
+- name: Bascule PostgreSQL - redirection de PgBouncer
+  hosts: app_nodes
+  gather_facts: false
+  ignore_unreachable: true
+  vars:
+    pgbouncer_target_host: "{{ failover_target }}"
+  roles:
+    - pgbouncer
+  post_tasks:
+    - name: Redemarrer PgBouncer (fermer les sessions vers l'ancien primaire)
+      ansible.builtin.systemd_service:
+        name: pgbouncer
+        state: restarted
+
+- name: Bascule PostgreSQL - reprise du service
+  hosts: app_nodes
+  gather_facts: true
+  ignore_unreachable: true
+  tasks:
+    - name: Version actuellement deployee
+      ansible.builtin.slurp:
+        src: /opt/gcl/app/VERSION
+      register: fo_version
+
+    - name: Planificateur Celery sur un noeud joignable
+      ansible.builtin.set_fact:
+        gcl_version: "{{ fo_version.content | b64decode | trim }}"
+        celery_beat_host: >-
+          {{ celery_beat_host if celery_beat_host in ansible_play_hosts else ansible_play_hosts | first }}
+        app_run_migrations: false
+
+    - name: Redeployer la meme version (compose regenere, services relances)
+      ansible.builtin.include_role:
+        name: app
+
+    - name: Fin du mode maintenance
+      ansible.builtin.import_tasks: tasks/maintenance-off.yml
+
+- name: Bascule PostgreSQL - suite a donner
+  hosts: "{{ failover_target | default('none') }}"
+  gather_facts: false
+  tasks:
+    - name: Instructions
+      ansible.builtin.debug:
+        msg:
+          - "{{ failover_target }} est le nouveau primaire."
+          - "L'ancien primaire {{ fo_old_primary }} est arrete et masque (il ne redemarrera pas seul)."
+          - "Etape suivante (redondance) : playbooks/rejoin-postgres.yml -e rejoin_node={{ fo_old_primary }} -e confirm=REINTEGRER-{{ fo_old_primary }}"
+          - "Rediger le proces-verbal : heure de debut, heure de fin, duree d'interruption, dernier LSN."

@@ -1,0 +1,43 @@
+---
+- name: Verifier la presence des cles WireGuard dans le coffre
+  ansible.builtin.assert:
+    that:
+      - vault_wireguard_keys is defined
+      - inventory_hostname in vault_wireguard_keys
+      - wg_ip is defined
+    fail_msg: "Cles WireGuard absentes pour {{ inventory_hostname }} : regenerer le coffre (scripts/gen-secrets.py)."
+    quiet: true
+
+- name: Installer WireGuard
+  ansible.builtin.apt:
+    name: wireguard-tools
+    state: present
+
+- name: Configuration du maillage
+  ansible.builtin.template:
+    src: wg-mesh.conf.j2
+    dest: "/etc/wireguard/{{ wg_interface }}.conf"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: Redemarrer le maillage WireGuard
+
+- name: Activer le maillage au demarrage
+  ansible.builtin.systemd_service:
+    name: "wg-quick@{{ wg_interface }}"
+    enabled: true
+    state: started
+
+- name: Ouvertures du pare-feu pour le maillage
+  ansible.builtin.template:
+    src: nft-input-wireguard.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-10-wireguard.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables (wireguard)
+
+- name: Tunnel d'administration du bastion
+  ansible.builtin.import_tasks: bastion.yml
+  when: inventory_hostname in groups.get('bastion', [])

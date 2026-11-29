@@ -1,0 +1,11 @@
+---
+# Mode maintenance : Nginx renvoie la page 503 a tous les usagers ; la sonde
+# du Load Balancer reste a 200 pour que la page soit servie (et non une erreur
+# du repartiteur).
+- name: Activer la page de maintenance
+  ansible.builtin.copy:
+    dest: /etc/nginx/gcl-maintenance.on
+    content: "maintenance activee le {{ now(utc=true).isoformat() }}\n"
+    owner: root
+    group: root
+    mode: "0644"

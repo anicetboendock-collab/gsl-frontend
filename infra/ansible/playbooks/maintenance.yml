@@ -1,0 +1,20 @@
+---
+# Mode maintenance manuel :
+#   ansible-playbook -i inventories/<env>/hosts.yml playbooks/maintenance.yml -e maintenance=on
+#   ansible-playbook -i inventories/<env>/hosts.yml playbooks/maintenance.yml -e maintenance=off
+- name: Mode maintenance
+  hosts: app_nodes
+  gather_facts: false
+  tasks:
+    - name: Parametre attendu
+      ansible.builtin.assert:
+        that: maintenance | default('') in ['on', 'off']
+        fail_msg: "Usage : -e maintenance=on|off"
+
+    - name: Activer
+      ansible.builtin.include_tasks: tasks/maintenance-on.yml
+      when: maintenance == 'on'
+
+    - name: Desactiver
+      ansible.builtin.include_tasks: tasks/maintenance-off.yml
+      when: maintenance == 'off'

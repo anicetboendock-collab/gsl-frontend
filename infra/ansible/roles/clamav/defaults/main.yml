@@ -1,0 +1,7 @@
+---
+# clamd local a chaque noeud applicatif (MoU tableau 15 : analyse antivirale
+# des pieces). L'API le joint sur 127.0.0.1:3310 (ANTIVIRUS_BACKEND=clamd).
+clamav_listen: 127.0.0.1
+clamav_port: 3310
+# Doit depasser MAX_UPLOAD_SIZE_BYTES (50 Mo) de l'application.
+clamav_stream_max: 60M

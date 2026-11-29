@@ -1,0 +1,21 @@
+
+Modèle GCL-RIT-2026-03 — Lettre de recommandation d’une PME
+Recopiez ce texte sur le papier à en-tête de votre entreprise, complétez les passages entre crochets, signez, apposez le cachet, puis remettez la lettre au candidat, qui la téléverse en PDF. Supprimez cet encadré avant impression.
+generationcontenulocal.cd/reserve-ingenieurs
+
+[Raison sociale de la PME]
+RCCM : [numéro] — Identification nationale : [numéro] — Numéro d’impôt : [numéro]
+[Adresse] — [Ville, province] — Téléphone : [numéro] — Courriel : [adresse]
+[Ville], le [date]
+À l’attention de l’Incubateur Génération Contenu Local (IGCL-ASBL)
+Programme Génération Contenu Local — Réserve des ingénieurs du transfert technologique
+Objet : recommandation de [Nom, post-nom, prénom du candidat]
+Madame, Monsieur,
+Je soussigné(e), [nom et prénom], [fonction] de [raison sociale], entreprise de droit congolais active dans le secteur [secteur], recommande [nom du candidat] pour son inscription à la Réserve des ingénieurs du transfert technologique.
+Nous connaissons [Monsieur / Madame] [nom] depuis [année], en qualité de [salarié / ancien salarié / stagiaire / prestataire / sous-traitant / partenaire]. Nous lui reconnaissons notamment les compétences suivantes : [compétences techniques et qualités professionnelles].
+Nous estimons qu’[il / elle] serait particulièrement utile dans le secteur [secteur] ou pour la technologie suivante : [technologie, procédé ou équipement].
+Le moment venu, notre entreprise [serait disposée / ne serait pas en mesure] d’étudier son rattachement comme entreprise d’accueil pour la mise en œuvre d’une technologie transférée. Nous savons que cette déclaration ne nous oblige pas à l’embaucher.
+Nous attestons sur l’honneur que [nom du candidat] n’est ni dirigeant, ni associé de notre entreprise, ni membre de la famille de ses dirigeants, et qu’aucune somme n’a été demandée ni versée en contrepartie de cette recommandation. Nous acceptons que le Programme nous contacte pour la confirmer.
+Veuillez agréer, Madame, Monsieur, l’expression de notre considération distinguée.
+[Nom, prénom et fonction du signataire]
+Signature et cachet de l’entreprise

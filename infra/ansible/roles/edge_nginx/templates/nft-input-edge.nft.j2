@@ -1,0 +1,12 @@
+# Gere par Ansible (role edge_nginx, environnement {{ gcl_env }}).
+{% if ovh_lb_source_ranges | length > 0 %}
+# Trafic web accepte uniquement depuis le Load Balancer OVHcloud.
+ip saddr { {{ ovh_lb_source_ranges | join(', ') }} } tcp dport { 80, 443 } accept
+{% else %}
+tcp dport { 80, 443 } accept
+{% endif %}
+{% set peers = groups['app_nodes'] | reject('equalto', inventory_hostname) | map('extract', hostvars, 'wg_ip') | list %}
+{% if peers | length > 0 %}
+# Relais des defis ACME entre noeuds applicatifs.
+iifname "{{ wg_interface }}" ip saddr { {{ peers | join(', ') }} } tcp dport {{ edge_acme_relay_port }} accept
+{% endif %}

@@ -1,0 +1,24 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { DecisionView } from "@/components/arbitrage/decision-view";
+import { errorMessage, useDecision } from "@/components/arbitrage/queries";
+
+export default function DonneurOrdreDecisionPage() {
+  const { id } = useParams<{ id: string }>();
+  const { data: decision, isLoading, error } = useDecision(id);
+  if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (!decision) return <EmptyState title="Décision introuvable" description={error ? errorMessage(error) : undefined} />;
+  return (
+    <div className="space-y-4">
+      <Link href="/tableau-de-bord/donneur-ordre/decisions" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+        <ArrowLeft className="h-4 w-4" /> Décisions
+      </Link>
+      <h1 className="font-display text-2xl font-bold text-foreground">Décision LSO {decision.period}</h1>
+      <DecisionView decision={decision} mode="entity" />
+    </div>
+  );
+}

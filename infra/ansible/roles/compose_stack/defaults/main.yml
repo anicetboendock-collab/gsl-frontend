@@ -1,0 +1,15 @@
+---
+# Pile compose tout-en-un (recette, developpement) : infra/docker/compose.yml.
+# Deploiement par IMAGES ; seuls compose.yml, la conf Nginx, l'environnement
+# et les secrets sont deposes (module copy/template, jamais rsync). Les
+# donnees (PostgreSQL, Redis, S3 local, signatures ClamAV) vivent dans des
+# volumes Docker nommes que ce role ne touche jamais.
+compose_dir: /opt/gcl/compose
+compose_source_dir: "{{ playbook_dir }}/../../docker"
+compose_tls_mode: letsencrypt
+compose_gunicorn_workers: 3
+compose_celery_concurrency: 2
+compose_ussd_simulator_enabled: true
+compose_storage_endpoint: http://s3:8333
+compose_storage_region: us-east-1
+compose_storage_bucket: gcl-documents-recette

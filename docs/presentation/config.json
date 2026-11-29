@@ -1,0 +1,12 @@
+{
+  "sourceDir": "docs/presentation",
+  "chapters": ["moteur-arbitrage-explique.md"],
+  "outPath": "docs/presentation/moteur-arbitrage-explique.pdf",
+  "documentTitle": "Le moteur d'évaluation et d'arbitrage expliqué — Plateforme GCL",
+  "subject": "Concepts du moteur d'évaluation et d'arbitrage de la plateforme GCL et leur mise en œuvre, pour la présentation au Commanditaire",
+  "coverKicker": "PROGRAMME NATIONAL",
+  "coverTitle": "Génération Contenu Local",
+  "coverSubtitle": "Le moteur d'évaluation et d'arbitrage expliqué",
+  "coverLead": "Les concepts du moteur (référentiels, paliers, verrous, sas d'intégrité, veto communautaire, discordance, score LSO, chaîne de preuve), leur source contractuelle, la façon dont la plateforme les applique, des exemples entièrement chiffrés et une visite guidée des écrans. Support de préparation pour présenter et expliquer le moteur à la Coordination GCL, au PNUD, à l'ARSP et aux entreprises minières.",
+  "headerLabel": "Génération Contenu Local — Le moteur d'arbitrage expliqué"
+}

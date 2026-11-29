@@ -1,0 +1,124 @@
+---
+- name: Parametres PostgreSQL (replication, archivage, journalisation)
+  ansible.builtin.template:
+    src: postgresql-gcl.conf.j2
+    dest: "{{ pg_conf_dir }}/conf.d/10-gcl.conf"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+  notify: Redemarrer PostgreSQL si necessaire
+
+- name: Regles d'acces pg_hba (tunnel WireGuard uniquement, SCRAM)
+  ansible.builtin.template:
+    src: pg_hba.conf.j2
+    dest: "{{ pg_conf_dir }}/pg_hba.conf"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+  notify: Recharger PostgreSQL
+
+- name: Mot de passe de replication (.pgpass de postgres, jamais dans la conf)
+  ansible.builtin.copy:
+    dest: /var/lib/postgresql/.pgpass
+    owner: postgres
+    group: postgres
+    mode: "0600"
+    content: |
+      {% for peer in groups['db_nodes'] %}
+      {{ hostvars[peer].wg_ip }}:{{ pg_port }}:*:{{ pg_replication_user }}:{{ vault_postgres_replication_password }}
+      {% endfor %}
+  no_log: true
+
+- name: Repertoires pgBackRest
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: /etc/pgbackrest, mode: "0750" }
+    - { path: /etc/pgbackrest/tls, mode: "0750" }
+    - { path: /var/log/pgbackrest, mode: "0750" }
+    - { path: /var/spool/pgbackrest, mode: "0750" }
+
+- name: Certificats TLS du serveur pgBackRest (autorite interne)
+  ansible.builtin.copy:
+    dest: "/etc/pgbackrest/tls/{{ item.name }}"
+    content: "{{ item.content }}"
+    owner: postgres
+    group: postgres
+    mode: "{{ item.mode }}"
+  loop:
+    - { name: ca.crt, content: "{{ vault_pgbackrest_tls_ca_crt }}", mode: "0644" }
+    - { name: node.crt, content: "{{ vault_pgbackrest_tls[inventory_hostname].crt }}", mode: "0644" }
+    - { name: node.key, content: "{{ vault_pgbackrest_tls[inventory_hostname].key }}", mode: "0600" }
+  loop_control:
+    label: "{{ item.name }}"
+  no_log: true
+  notify: Redemarrer le serveur pgBackRest
+
+- name: Configuration pgBackRest (depot S3 chiffre, seconde region)
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/pgbackrest/{{ item }}"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+  loop:
+    - pgbackrest.conf
+    - pgbackrest-local.conf
+  no_log: true
+  notify: Redemarrer le serveur pgBackRest
+
+- name: Lien de compatibilite (pgbackrest cherche /etc/pgbackrest.conf par defaut)
+  ansible.builtin.file:
+    src: /etc/pgbackrest/pgbackrest.conf
+    dest: /etc/pgbackrest.conf
+    state: link
+    force: true
+
+- name: Service du serveur TLS pgBackRest (acces entre noeuds sans SSH)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/gcl-pgbackrest-server.service
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role postgresql)
+      [Unit]
+      Description=Serveur TLS pgBackRest (maillage WireGuard)
+      After=network-online.target wg-quick@{{ wg_interface }}.service
+      Wants=network-online.target
+
+      [Service]
+      Type=simple
+      User=postgres
+      Group=postgres
+      ExecStart=/usr/bin/pgbackrest server
+      ExecReload=/bin/kill -HUP $MAINPID
+      Restart=always
+      RestartSec=5
+
+      [Install]
+      WantedBy=multi-user.target
+  register: pg_backrest_unit
+
+- name: Activer le serveur TLS pgBackRest
+  ansible.builtin.systemd_service:
+    name: gcl-pgbackrest-server
+    enabled: true
+    state: started
+    daemon_reload: "{{ pg_backrest_unit is changed }}"
+
+- name: Ouvertures du pare-feu (PostgreSQL et pgBackRest sur le tunnel)
+  ansible.builtin.template:
+    src: nft-input-postgresql.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-20-postgresql.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables (postgresql)
+
+- name: Appliquer la configuration avant de detecter le role du noeud
+  ansible.builtin.meta: flush_handlers

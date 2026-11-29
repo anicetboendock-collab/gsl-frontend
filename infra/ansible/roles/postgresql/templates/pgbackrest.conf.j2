@@ -1,0 +1,59 @@
+# Gere par Ansible (role postgresql). Contient des secrets : 0640 postgres.
+# Configuration symetrique : pg1 = ce noeud, pg2 = son pair (par TLS sur le
+# tunnel). pgBackRest determine lui-meme lequel est primaire ; avec
+# backup-standby=prefer, les sauvegardes sont prises sur le replica quand il
+# est disponible (dossier, tableau 7), sinon sur le primaire.
+{% set peer = groups['db_nodes'] | reject('equalto', inventory_hostname) | first %}
+[global]
+repo1-type=s3
+repo1-s3-endpoint={{ backup_s3_endpoint }}
+repo1-s3-region={{ backup_s3_region }}
+repo1-s3-bucket={{ backup_s3_bucket }}
+repo1-s3-key={{ vault_backup_s3_access_key_id }}
+repo1-s3-key-secret={{ vault_backup_s3_secret_access_key }}
+repo1-s3-uri-style=path
+repo1-path={{ pgbackrest_repo_path }}
+# Chiffrement AES-256 cote client : l'hebergeur ne voit que des blocs chiffres.
+repo1-cipher-type=aes-256-cbc
+repo1-cipher-pass={{ vault_pgbackrest_cipher_pass }}
+# Restauration a un instant donne sur 30 jours.
+repo1-retention-full-type=time
+repo1-retention-full={{ pgbackrest_retention_full_days }}
+repo1-bundle=y
+repo1-block=y
+
+compress-type=zst
+process-max={{ pgbackrest_process_max }}
+start-fast=y
+backup-standby=prefer
+archive-async=y
+spool-path=/var/spool/pgbackrest
+archive-push-queue-max={{ pgbackrest_archive_queue_max }}
+log-level-console=info
+log-level-file=detail
+log-path=/var/log/pgbackrest
+
+tls-server-address={{ wg_ip }}
+tls-server-port={{ pgbackrest_tls_port }}
+tls-server-ca-file=/etc/pgbackrest/tls/ca.crt
+tls-server-cert-file=/etc/pgbackrest/tls/node.crt
+tls-server-key-file=/etc/pgbackrest/tls/node.key
+# Seul le pair (CN de son certificat) peut agir sur ce stanza.
+tls-server-auth={{ peer }}={{ pgbackrest_stanza }}
+
+[{{ pgbackrest_stanza }}]
+pg1-path={{ pg_data_dir }}
+pg1-port={{ pg_port }}
+pg1-socket-path=/var/run/postgresql
+
+pg2-host={{ hostvars[peer].wg_ip }}
+pg2-host-type=tls
+pg2-host-port={{ pgbackrest_tls_port }}
+pg2-host-ca-file=/etc/pgbackrest/tls/ca.crt
+pg2-host-cert-file=/etc/pgbackrest/tls/node.crt
+pg2-host-key-file=/etc/pgbackrest/tls/node.key
+pg2-path={{ pg_data_dir }}
+pg2-port={{ pg_port }}
+
+[global:archive-push]
+compress-level=3

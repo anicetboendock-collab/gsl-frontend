@@ -1,0 +1,431 @@
+  PROGRAMME GÉNÉRATION CONTENU LOCAL — PROJET FOI ET PROSPÉRITÉ
+
+Cahier des charges fonctionnel de la plateforme — Module Foi et
+                           Prospérité
+            Rôles, fonctions, règles de gestion, exigences et lots · Version de travail, novembre 2026
+
+ Objet du document
+ Ce cahier des charges décrit ce que la plateforme generationcontenulocal.cd doit permettre de faire
+ pour le projet Foi et Prospérité : gérer les communautés partenaires, les inscriptions des fidèles,
+ l’étude des projets, les levées de fonds, les comptes cogérés, l’accompagnement, la Conférence
+ annuelle et le Prix du Bon Berger. Il traduit en fonctions les règles fixées par les documents du
+ projet. Il ne prescrit pas de technologie. Les fonctions déjà présentes sur la plateforme sont à
+ identifier avec l’équipe technique (section 9).
+
+
+1. Périmètre et documents de référence
+Le module couvre l’entrée « Foi et Prospérité » de la plateforme et ses trois sous-entrées : Dimanche
+du Contenu Local, Vendredi du Contenu Local et Sabbat du Contenu Local.
+Il applique les documents suivants, qui font foi en cas de doute : le document de projet Foi et
+Prospérité ; la note de décision sur les règles de financement ; la convention de partenariat type ; la
+procédure de la levée de fonds ; la convention de compte cogéré ; la grille d’étude et de validation des
+projets ; les TDR de la Conférence annuelle ; l’appel à candidatures ; les TDR du Prix du Bon Berger
+du Contenu Local.
+
+
+2. Les utilisateurs et leurs droits
+ Rôle                                    Ce qu’il peut faire                          Ce qu’il ne peut pas faire
+ Visiteur                                Consulter les pages publiques                Accéder aux données des
+                                         du projet                                    communautés et des fidèles
+ Fidèle                                  S’inscrire, choisir sa                       Voir les données des autres
+                                         communauté, consulter son                    fidèles
+                                         tableau de bord et les contenus
+                                         (livres, thèmes), candidater à la
+                                         Conférence, signaler une
+                                         irrégularité
+ Porteur de projet                       Tout ce que peut le fidèle ;                 Valider ses propres paiements
+                                         déposer et suivre son projet ;               seul
+                                         suivre son compte cogéré ;
+                                         déposer ses demandes de
+                                         paiement et ses rapports
+ Responsable religieux                   Gérer le compte de sa                        Accéder aux comptes cogérés ;
+                                         communauté ; confirmer                       modifier un procès-verbal ;
+                                         l’appartenance des fidèles ;                 voir les montants donnés par
+                                         désigner ou changer                          une personne
+                                         l’Ambassadeur ; consulter les
+                                         projets, les relevés et la réserve
+                                         de sa communauté
+ Ambassadeur GCL                         Par délégation du responsable :              Mêmes limites que le
+
+                              Cahier des charges de la plateforme — Foi et Prospérité — page 1
+ Rôle                                   Ce qu’il peut faire                          Ce qu’il ne peut pas faire
+                                        confirmer les inscriptions ;                 responsable religieux
+                                        préparer la levée ; saisir le
+                                        procès-verbal et la fiche de
+                                        dépôt ; consulter les relevés
+ Chargé d’étude                         Instruire les projets :                      Décider seul de la validation
+                                        recevabilité, notation, synthèse,
+                                        avis
+ Comité de validation                   Consulter les dossiers inscrits à            Modifier une notation après
+                                        l’ordre du jour ; enregistrer les            décision sans trace
+                                        décisions
+ Chargé d’accompagnement                Suivre les projets financés :                Exécuter des paiements
+                                        plan, rendez-vous, rapports,
+                                        alertes
+ Gestionnaire financier de              Rapprocher les levées ; affecter             Modifier les montants saisis
+ l’Incubateur                           les fonds ; cosigner les                     par une commission sans
+                                        paiements ; produire les relevés             justification tracée
+ Comité du Prix                         Consulter les classements                    Modifier les données de la
+                                        gelés, les anomalies et les                  plateforme
+                                        vérifications ; enregistrer les
+                                        décisions
+ Donneur d’ordres                       Candidater à la Conférence ;                 Accéder aux données
+                                        déclarer ses besoins d’achat ;               financières des projets
+                                        gérer ses rendez-vous
+                                        d’affaires
+ Administrateur du Programme            Paramétrer le module                         Effacer l’historique des
+                                        (fourchettes, calendrier, délais,            opérations financières
+                                        listes) ; gérer les rôles ;
+                                        exporter
+
+Principe : chaque utilisateur n’accède qu’aux données nécessaires à son rôle. Toute action sur des
+données financières, de confirmation ou de décision est enregistrée dans un journal non modifiable.
+
+
+3. Les fonctions
+F1 — Entrée Foi et Prospérité et contenus
+  •     Page d’entrée « Foi et Prospérité » avec les trois sous-entrées.
+  •     Pour chaque sous-entrée : présentation du volet, calendrier des rendez-vous mensuels et des
+        levées, livre du volet en téléchargement (Word et PDF), douze thèmes de l’année, règles du
+        don.
+  •     Bibliothèque de documents pour les responsables et les Ambassadeurs : convention de
+        partenariat, charte éthique, procédure de levée et ses modèles, guide d’animation, supports de
+        session.
+
+F2 — Les communautés partenaires
+  •     Création du compte de communauté par le responsable religieux, avec la fiche
+        d’identification (annexe 2 de la convention) : nom, volet, rattachement, adresse, province,
+        nombre de membres déclaré, jour du culte, choix samedi soir ou dimanche pour les
+        adventistes, membres de la commission de comptage.
+
+
+                             Cahier des charges de la plateforme — Foi et Prospérité — page 2
+  •    Catégorie de taille calculée automatiquement : petite (moins de 300 membres), moyenne
+       (300 à 1 500), grande (plus de 1 500) ; modifiable seulement par le Programme après
+       vérification.
+  •    Code de communauté unique, généré par la plateforme, communiqué au responsable.
+  •    Statut du partenariat : en attente, convention signée (copie signée téléversée), actif,
+       suspendu, résilié.
+  •    Désignation de l’Ambassadeur : le responsable désigne un fidèle inscrit, qui reçoit le rôle
+       par délégation ; changement possible à tout moment, avec trace.
+  •    Réserve de la communauté : solde consultable par le responsable et l’Ambassadeur.
+
+F3 — L’inscription des fidèles
+  •    Inscription libre et gratuite, sans code, depuis un téléphone.
+  •    Champs : nom, téléphone, courriel facultatif, communauté (choix dans la liste des
+       communautés partenaires), responsabilité dans la communauté, département, sexe, tranche
+       d’âge.
+  •    Une inscription par personne : vérification par code envoyé par SMS au numéro de
+       téléphone ; détection des doublons (même téléphone, même nom et même date de naissance,
+       même pièce d’identité au dépôt du projet).
+  •    Consentement explicite à l’utilisation des données pour le projet.
+  •    Tableau de bord du fidèle : prochains rendez-vous, contenus, état de son projet, candidatures,
+       notifications.
+
+F4 — Le dépôt du projet et la confirmation
+  •    Assistant de rédaction du projet, avec aide automatique à la rédaction : besoin, clients,
+       production, besoins chiffrés poste par poste, coûts, prix, revenus attendus, risques.
+  •    Ajout d’associés : chaque associé doit être un fidèle inscrit de la même communauté.
+  •    Contrôle du montant à la saisie : le montant demandé doit être dans la fourchette de la
+       catégorie de la communauté (3 000 à 8 000 USD ; 5 000 à 15 000 USD ; 10 000 à 25 000
+       USD) et ne pas dépasser la capacité de quatre levées de la communauté, lorsqu’elle est
+       connue. Les fourchettes sont paramétrables par l’administrateur.
+  •    Saisie du code de communauté au moment du dépôt.
+  •    Confirmation d’appartenance par le responsable ou l’Ambassadeur, en un clic (confirmer
+       ou refuser, avec motif), dans un délai de cinq jours : rappel à J+3, alerte au Programme à
+       J+5.
+  •    Contrôles bloquants : un seul projet en cours par porteur ; responsable religieux principal et
+       Ambassadeur en fonction non autorisés à déposer un projet dans leur propre communauté
+       (règle à paramétrer, en attente de validation).
+
+F5 — L’étude et la validation
+  •    Circuit des statuts : déposé ; en attente de confirmation ; confirmé ; recevable ou à
+       compléter ou à réorienter ; en étude ; inscrit en comité ; validé ; validé sous conditions ; à
+       restructurer ; non retenu à ce stade ; en réexamen.
+  •    Liste de vérification de la recevabilité (annexe A de la grille) en ligne.
+  •    Fiche de criblage SESP en ligne, avec catégorie de risque et mesures.
+  •    Grille de notation (annexe B) en ligne, avec calcul automatique des totaux par critère et du
+       total sur 100, et application des règles : décision proposée selon les seuils (70, 55, 40) ;
+       blocage de la validation si le critère A est inférieur à 10 ou le critère C inférieur à 8.
+  •    Fiche de synthèse générée automatiquement (annexe D) et ordre du jour du comité.
+  •    Enregistrement de la décision du comité, du montant validé, du mode de démarrage (en une
+       fois ou par étapes, avec le budget de chaque étape) et des conditions éventuelles.
+  •    Plan de dépenses validé saisi poste par poste ; total égal au montant validé.
+
+                          Cahier des charges de la plateforme — Foi et Prospérité — page 3
+  •     Avis au porteur généré en PDF et notifié ; demande de réexamen possible une seule fois.
+  •     Suivi des délais : tableau des dossiers en retard par rapport à l’objectif de 30 jours.
+  •     Date limite de levée : un projet validé moins de 21 jours avant une levée est
+        automatiquement reporté à la levée suivante.
+
+F6 — Les levées de fonds
+  •     Calendrier des levées par volet, paramétrable (dates 2027 de la procédure, dont la levée de
+        décembre avancée).
+  •     Liste des projets à financer générée automatiquement 21 jours avant la levée, pour chaque
+        communauté : projets validés dans l’ordre de leur validation, montant restant à réunir ;
+        affichage du nom du porteur seulement si son accord est enregistré. Téléchargeable en PDF
+        pour affichage.
+  •     Commission de comptage : enregistrement des membres ; contrôle qu’elle compte au moins
+        trois membres et n’inclut ni le responsable religieux, ni les bénéficiaires de la levée.
+  •     Code de dons par mobile money propre à chaque communauté, affiché sur l’affiche du kit.
+  •     Procès-verbal de comptage (modèle 1) saisi par l’Ambassadeur : montants en USD et en
+        CDF, numéros de scellés, deux comptages, membres présents ; photo du procès-verbal signé
+        et du sac scellé obligatoire ; alerte si la saisie n’est pas faite dans les 24 heures.
+  •     Fiche de dépôt (modèle 2) avec photo du bordereau ; alerte si le dépôt n’est pas enregistré
+        dans les 48 heures.
+  •     Rapprochement par le gestionnaire financier entre procès-verbal, relevé bancaire et dons par
+        mobile money (import des relevés) ; signalement automatique des écarts.
+  •     Affectation automatique des fonds, à valider par le gestionnaire :
+           1. fonds de la levée et réserve de la communauté additionnés ;
+           2. affectation aux projets validés de la communauté, dans l’ordre de leur date de
+                validation, chacun jusqu’à son montant validé (ou jusqu’au budget de l’étape en
+                cours) ;
+           3. solde versé à la réserve de la communauté ;
+           4. compteur de levées par projet ; à la quatrième levée sans montant atteint, alerte de
+                réexamen.
+  •     Relevé de levée (modèle 3) généré en PDF dans les 15 jours, publié sur le tableau de bord de
+        la communauté, notifié au responsable et à l’Ambassadeur.
+  •     Taux de change du jour enregistré pour la contre-valeur des CDF.
+  •     Aucun écran ne montre le montant donné par une personne.
+
+F7 — Les comptes cogérés
+La plateforme tient le registre de chaque compte cogéré ; les opérations bancaires sont exécutées par
+la banque partenaire.
+  •     Fiche du compte : banque, numéro, statut (sous-compte du projet, puis compte de
+        l’entreprise), convention signée téléversée.
+  •     Registre des entrées (affectations après chaque levée) et des sorties (paiements).
+  •     Déblocage : les demandes de paiement ne sont possibles que lorsque le montant validé est
+        atteint, ou que le budget de l’étape en cours l’est.
+  •     Demande de paiement (annexe 2 de la convention) par le porteur, avec devis ou facture,
+        rattachée à un poste du plan ; contrôle automatique du solde du poste ; validation ou refus
+        motivé par l’Incubateur dans les cinq jours ouvrables, avec alerte de dépassement.
+  •     Double validation électronique : la demande validée par le porteur et par l’Incubateur
+        produit l’ordre de paiement transmis à la banque.
+
+
+
+                           Cahier des charges de la plateforme — Foi et Prospérité — page 4
+  •     Menues dépenses : plafond mensuel paramétrable (200 USD proposé) ; nouvelle avance
+        bloquée tant que la précédente n’est pas justifiée.
+  •     Justificatifs : preuve de livraison et facture définitive obligatoires après chaque paiement.
+  •     Modification du plan de dépenses : demande, approbation, historique ; total toujours égal ou
+        inférieur au montant validé.
+  •     Relevé mensuel du compte au porteur.
+  •     Clôture : bilan final ; solde affecté à l’entreprise ou à la réserve de la communauté selon la
+        décision enregistrée ; en cas d’abandon ou de fraude, retour à la réserve.
+
+F8 — L’accompagnement
+  •     Plan d’accompagnement : trois priorités des six premiers mois, puis jalons sur deux ans.
+  •     Agenda des rendez-vous, visites et formations, avec comptes rendus.
+  •     Rapport trimestriel du porteur : ventes, clients, contrats avec des donneurs d’ordres, emplois
+        (dont femmes et jeunes), difficultés ; rappels automatiques.
+  •     Suivi de la formalisation : alerte si l’entreprise n’est pas constituée trois mois après le
+        premier paiement.
+  •     Alertes : rapport non remis, absence de mouvement, difficulté signalée.
+  •     Indicateurs consolidés pour le cadre de résultats du projet et pour la Note technique n° 2.
+
+F9 — Les tableaux de bord
+ Tableau de bord                                            Contenu
+ Fidèle et porteur                                          Prochains rendez-vous ; contenus ; état du projet
+                                                            ; montant réuni et restant ; compte cogéré ;
+                                                            demandes de paiement ; rapports à remettre ;
+                                                            candidatures
+ Responsable religieux et Ambassadeur                       Fidèles inscrits et confirmés ; confirmations en
+                                                            attente ; projets de la communauté et leur état ;
+                                                            prochaine levée et liste des projets ; relevés ;
+                                                            réserve ; documents
+ Programme                                                  Indicateurs par volet, province et catégorie de
+                                                            taille : communautés actives, fidèles inscrits et
+                                                            confirmés (dont femmes et jeunes), projets
+                                                            déposés, validés, financés, entreprises créées,
+                                                            montants recueillis, délais d’étude, alertes
+ Gestionnaire financier                                     Levées à rapprocher ; écarts ; affectations à
+                                                            valider ; demandes de paiement en attente ;
+                                                            soldes des réserves et des comptes
+
+F10 — La Conférence annuelle
+  •     Formulaire de candidature pour les cinq catégories de l’appel (responsables religieux et
+        communautés ; Ambassadeurs ; porteurs de projets ; donneurs d’ordres ; institutions,
+        partenaires et médias), avec les pièces demandées.
+  •     Pour les porteurs : choix d’une ou plusieurs formes de participation (participant, rencontres
+        d’affaires, exposition, Pitch Day) ; dépôt de la présentation (dix diapositives au plus) et de la
+        vidéo (deux minutes au plus, ou lien).
+  •     Pour les donneurs d’ordres : déclaration des besoins d’achat ; option de parrainage.
+  •     Clôture automatique des candidatures le 30 juillet 2027 à minuit.
+  •     Examen des candidatures et sélection, avec quotas de places par communauté ; présélection
+        du Pitch Day et notation par le jury.
+  •     Invitation et badge nominatif avec code QR, non cessible ; contrôle à l’entrée.
+
+                           Cahier des charges de la plateforme — Foi et Prospérité — page 5
+  •     Rencontres d’affaires : rendez-vous de 20 minutes proposés automatiquement à partir des
+        besoins des donneurs d’ordres et des offres des porteurs ; acceptation par les deux parties ;
+        agenda personnel ; fiche de suivi après chaque rendez-vous.
+  •     Inscription aux ateliers dans la limite des places.
+
+F11 — Le Prix du Bon Berger du Contenu Local
+  •     Calcul automatique pour l’édition 2027 : nombre de fidèles confirmés au dépôt de leur
+        projet, par communauté, sur la période allant jusqu’au 15 septembre 2027.
+  •     Gel des données à la date d’arrêt : copie figée et datée, base unique des classements.
+  •     Classements : par volet (Prix du Bon Berger) ; par province (au moins cinq communautés
+        actives) ; par catégorie de taille, pour 100 membres (Communauté bâtisseuse) ; Ambassadeurs
+        (confirmations traitées, respect du délai de cinq jours, confirmations erronées).
+  •     Critères de départage : projets validés, part de femmes et de jeunes, rendez-vous mensuels
+        tenus.
+  •     Règle de non-cumul entre Prix national et Prix provincial.
+  •     Détection des anomalies : pics d’inscriptions inhabituels, confirmations en série,
+        informations répétées, doublons.
+  •     Échantillon de vérification tiré au hasard parmi les fidèles confirmés des communautés les
+        mieux classées.
+  •     Exclusions enregistrées par le Comité, avec motif.
+  •     Confidentialité : les classements ne sont visibles que par le Comité et l’administrateur ;
+        aucun classement public.
+  •     Paramétrage pour 2028 : critère du nombre d’entreprises créées (projet financé, entreprise
+        constituée, activité démarrée).
+
+F12 — Les notifications
+Notifications par SMS, et si possible par WhatsApp et par courriel, notamment :
+
+ Événement                            Destinataire                                 Moment
+ Confirmation d’appartenance          Responsable, Ambassadeur                     Dès le dépôt ; rappel à J+3
+ en attente
+ Décision sur un projet               Porteur                                      Après le comité
+ Levée à venir                        Fidèles de la communauté                     J-14 et J-7
+ Liste des projets à financer         Responsable, Ambassadeur                     J-21
+ disponible
+ Procès-verbal à saisir               Ambassadeur                                  Le jour de la levée ; alerte à 24
+                                                                                   heures
+ Dépôt à enregistrer                  Ambassadeur, commission                      Alerte à 48 heures
+ Relevé disponible                    Responsable, Ambassadeur                     À sa publication
+ Fonds débloqués                      Porteur                                      Dès que le montant ou le
+                                                                                   budget de l’étape est atteint
+ Demande de paiement traitée          Porteur                                      À la décision
+ Rapport trimestriel à remettre       Porteur                                      J-7 et à l’échéance
+ Candidature reçue, retenue ou        Candidat                                     À chaque étape
+ non
+
+
+
+
+                           Cahier des charges de la plateforme — Foi et Prospérité — page 6
+F13 — Les signalements
+  •     Formulaire de signalement accessible à tout fidèle, avec possibilité de rester anonyme vis-à-
+        vis de la communauté : pression, promesse de bénédiction, irrégularité de la levée, prête-nom,
+        autre.
+  •     Suivi par le Programme, avec réponse dans les 15 jours ; historique confidentiel.
+
+
+4. Les règles de gestion paramétrables
+ Paramètre                                                    Valeur actuelle
+ Catégories de taille                                         Moins de 300 ; 300 à 1 500 ; plus de 1 500
+                                                              membres
+ Fourchettes de montant                                       3 000-8 000 ; 5 000-15 000 ; 10 000-25 000
+                                                              USD
+ Capacité maximale d’un projet                                Quatre levées de la communauté
+ Délai de confirmation                                        5 jours
+ Objectif de délai d’étude                                    30 jours
+ Seuils de décision                                           70 ; 55 ; 40 points ; minima A ≥ 10 et C ≥ 8
+ Date limite de validation avant une levée                    21 jours
+ Saisie du procès-verbal                                      24 heures
+ Dépôt des fonds                                              48 heures
+ Rapprochement, affectation, relevé                           5, 10 et 15 jours
+ Traitement d’une demande de paiement                         5 jours ouvrables
+ Menues dépenses                                              200 USD par mois (proposition)
+ Constitution de l’entreprise                                 3 mois après le premier paiement
+ Durée de l’accompagnement                                    2 ans
+ Clôture des candidatures à la Conférence                     30 juillet 2027
+ Arrêt des données du Prix 2027                               15 septembre 2027
+ Réponse à un signalement                                     15 jours
+
+
+5. Exigences non fonctionnelles
+  •     Mobile d’abord : la plupart des utilisateurs se connecteront avec un téléphone Android,
+        souvent avec une connexion faible. Les pages doivent être légères, et les formulaires longs
+        doivent pouvoir être enregistrés en brouillon et repris.
+  •     Simplicité : textes courts, vocabulaire du projet, aide intégrée ; les fonctions de
+        l’Ambassadeur doivent pouvoir être utilisées sans formation longue.
+  •     Langues : français ; lingala et swahili à prévoir pour les écrans des fidèles.
+  •     Sécurité : authentification par code SMS ; double authentification obligatoire pour les rôles
+        financiers, le comité de validation et le Comité du Prix ; chiffrement des données ;
+        sauvegardes quotidiennes.
+  •     Traçabilité : journal non modifiable de toutes les opérations de confirmation, de décision, de
+        saisie financière, d’affectation et de paiement.
+  •     Données personnelles : consentement, minimisation, accès limité au rôle, durée de
+        conservation définie, droit d’accès et de rectification.
+  •     Disponibilité : la plateforme doit tenir la charge les jours de levée, où de nombreuses
+        communautés saisissent en même temps leurs procès-verbaux.
+
+                             Cahier des charges de la plateforme — Foi et Prospérité — page 7
+  •      Exports : tous les tableaux exportables en Excel et en PDF.
+
+
+6. Les principales données
+Communauté ; responsable religieux ; Ambassadeur ; fidèle ; projet ; associé ; confirmation ; dossier
+d’étude (recevabilité, criblage, notation, synthèse, décision) ; plan de dépenses ; étape ; levée ;
+commission de comptage ; procès-verbal ; dépôt ; don par mobile money ; affectation ; réserve ;
+compte cogéré ; demande de paiement ; justificatif ; plan d’accompagnement ; rapport trimestriel ;
+candidature ; badge ; rendez-vous d’affaires ; classement du Prix ; signalement ; journal des
+opérations.
+
+
+7. Les lots et le calendrier
+ Lot                        Fonctions                        Échéance                          Pourquoi
+ Lot 1                      F1, F2, F3, F4 ; F5              Fin janvier 2027                  Premiers partenariats,
+                            (circuit, recevabilité,                                            premières inscriptions
+                            notation, décision) ;                                              et premiers dépôts au
+                            F10 (formulaire de                                                 premier trimestre ;
+                            candidature) ; F12                                                 ouverture des
+                            (notifications de base)                                            candidatures en février
+ Lot 2                      F6 complet (liste des            Fin février 2027                  Première levée le 26,
+                            projets, procès-verbal,                                            27 et 28 mars 2027
+                            dépôt, rapprochement,
+                            affectation, relevé) ;
+                            F9 (responsable et
+                            Ambassadeur)
+ Lot 3                      F7 (comptes cogérés) ;           Fin avril 2027                    Premiers projets
+                            F8                                                                 financés et premiers
+                            (accompagnement) ;                                                 paiements après la
+                            F13 (signalements) ;                                               levée de mars
+                            F9 (porteur,
+                            Programme, finance)
+ Lot 4                      F11 (Prix) ; F10                 Fin août 2027                     Arrêt des données du
+                            complet (sélection,                                                Prix le 15 septembre ;
+                            badges, rencontres                                                 invitations à partir de
+                            d’affaires, ateliers)                                              septembre
+
+Si le lot 2 ne peut pas être livré à temps, la levée de mars 2027 peut être conduite avec les modèles
+papier de la procédure, saisis ensuite sur la plateforme.
+
+
+8. La recette
+Avant chaque mise en service, l’équipe du Programme teste au moins les scénarios suivants :
+  1.     Une communauté s’inscrit, signe la convention, désigne son Ambassadeur.
+  2.     Un fidèle s’inscrit sans code ; un doublon est détecté.
+  3.     Un porteur dépose un projet hors fourchette : la saisie est refusée.
+  4.     La confirmation n’est pas faite en cinq jours : rappel et alerte.
+  5.     Un projet est noté 72 points mais 9 au critère A : la validation est bloquée.
+  6.     Un projet validé 15 jours avant une levée est reporté à la levée suivante.
+
+                            Cahier des charges de la plateforme — Foi et Prospérité — page 8
+  7.    Une levée finance deux projets dans l’ordre de validation ; le solde va à la réserve.
+  8.    Un procès-verbal et un dépôt présentent un écart : alerte au gestionnaire.
+  9.    Un projet atteint sa quatrième levée sans montant atteint : alerte de réexamen.
+  10.   Une demande de paiement dépasse le solde du poste : refus automatique.
+  11.   Une nouvelle avance de caisse est demandée sans justification de la précédente : blocage.
+  12.   Le gel des données du Prix est fait ; une inscription ultérieure ne modifie pas le classement.
+  13.   Un responsable religieux tente de voir un compte cogéré : accès refusé.
+
+
+9. Points à vérifier avec l’équipe technique
+  1.    Les fonctions déjà existantes sur la plateforme (inscription, tableaux de bord, assistant de
+        rédaction, entrée Foi et Prospérité) et celles à développer.
+  2.    L’opérateur de SMS et la possibilité d’utiliser WhatsApp.
+  3.    La faisabilité d’un import automatique des relevés de la banque partenaire et des opérateurs
+        de mobile money.
+  4.    L’hébergement, les sauvegardes et la tenue de la charge les jours de levée.
+  5.    Le coût et le calendrier des quatre lots.
+
+
+
+
+                           Cahier des charges de la plateforme — Foi et Prospérité — page 9
+

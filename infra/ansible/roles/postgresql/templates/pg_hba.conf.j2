@@ -1,0 +1,20 @@
+# Gere par Ansible (role postgresql). Tout ce qui n'est pas liste est refuse.
+# TYPE  DATABASE        USER                    ADDRESS                 METHOD
+local   all             postgres                                        peer
+local   all             all                                             peer
+host    all             {{ pg_monitoring_user }}    127.0.0.1/32            scram-sha-256
+host    {{ pg_app_db }}             {{ pg_app_user }}                  127.0.0.1/32            scram-sha-256
+# PgBouncer des noeuds applicatifs, par le tunnel WireGuard uniquement.
+{% for node in groups['app_nodes'] %}
+host    {{ pg_app_db }}             {{ pg_app_user }}                  {{ hostvars[node].wg_ip }}/32           scram-sha-256
+{% endfor %}
+# Replication entre les deux noeuds de base.
+{% for node in groups['db_nodes'] %}
+host    replication     {{ pg_replication_user }}          {{ hostvars[node].wg_ip }}/32           scram-sha-256
+{% endfor %}
+# pg_rewind (connexion normale a la base "postgres") depuis le pair.
+{% for node in groups['db_nodes'] %}
+host    postgres        {{ pg_replication_user }}          {{ hostvars[node].wg_ip }}/32           scram-sha-256
+{% endfor %}
+host    all             all                     0.0.0.0/0               reject
+host    all             all                     ::/0                    reject

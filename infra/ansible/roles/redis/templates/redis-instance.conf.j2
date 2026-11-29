@@ -1,0 +1,27 @@
+# Cree par Ansible (role redis) le {{ ansible_facts['date_time']['date'] }}, puis
+# GERE PAR REDIS/SENTINEL (CONFIG REWRITE). Ne pas re-generer.
+# Instance "{{ item.name }}".
+bind {{ wg_ip }}
+port {{ item.port }}
+protected-mode yes
+requirepass {{ vault_redis_password }}
+masterauth {{ vault_redis_password }}
+replica-announce-ip {{ wg_ip }}
+replica-announce-port {{ item.port }}
+dir /var/lib/redis/gcl-{{ item.name }}
+dbfilename dump.rdb
+appendonly {{ item.appendonly }}
+appendfsync everysec
+save 900 1
+save 300 100
+maxmemory {{ item.maxmemory }}
+# Jamais d'eviction silencieuse : files Celery et compteurs de limitation de
+# debit ne doivent pas disparaitre sous la pression memoire.
+maxmemory-policy noeviction
+replica-read-only yes
+tcp-keepalive 60
+loglevel notice
+logfile ""
+{% if inventory_hostname != redis_bootstrap_master %}
+replicaof {{ hostvars[redis_bootstrap_master].wg_ip }} {{ item.port }}
+{% endif %}

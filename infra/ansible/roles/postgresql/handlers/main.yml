@@ -1,0 +1,49 @@
+---
+# Un changement de parametre "postmaster" (shared_buffers...) exige un
+# redemarrage, donc une coupure sur le primaire : il n'est fait
+# automatiquement que si pg_allow_restart=true ; sinon il est signale.
+- name: Redemarrer PostgreSQL si necessaire
+  ansible.builtin.systemd_service:
+    name: "{{ pg_service }}"
+    state: "{{ 'restarted' if (pg_restart_ok | default(false) | bool) else 'reloaded' }}"
+  when: (ansible_facts.services[pg_service ~ '.service'].state | default('stopped')) == 'running'
+  notify: Signaler un redemarrage PostgreSQL en attente
+
+- name: Signaler un redemarrage PostgreSQL en attente
+  ansible.builtin.command: psql -p {{ pg_port }} -tAXc "select string_agg(name, ', ') from pg_settings where pending_restart"
+  become: true
+  become_user: postgres
+  register: pg_pending_restart
+  changed_when: false
+  failed_when: false
+  notify: Afficher le redemarrage en attente
+
+- name: Afficher le redemarrage en attente
+  ansible.builtin.debug:
+    msg: >-
+      {{ 'Parametres en attente de redemarrage : ' ~ pg_pending_restart.stdout ~
+         '. Planifier une fenetre (replica d''abord, puis bascule ou coupure courte du primaire) '
+         ~ 'et relancer avec -e pg_allow_restart=true.'
+         if pg_pending_restart.stdout | default('') | trim | length > 0
+         else 'Aucun redemarrage PostgreSQL en attente.' }}
+
+- name: Recharger PostgreSQL
+  ansible.builtin.systemd_service:
+    name: "{{ pg_service }}"
+    state: reloaded
+  when: (ansible_facts.services[pg_service ~ '.service'].state | default('stopped')) == 'running'
+
+- name: Redemarrer le serveur pgBackRest
+  ansible.builtin.systemd_service:
+    name: gcl-pgbackrest-server
+    state: restarted
+
+- name: Recharger nftables (postgresql)
+  ansible.builtin.command: nft -c -f /etc/nftables.conf
+  changed_when: false
+  notify: Appliquer nftables (postgresql)
+
+- name: Appliquer nftables (postgresql)
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: reloaded

@@ -1,0 +1,14 @@
+# Gere par Ansible (role monitoring)
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: gcl-prometheus
+    access: proxy
+    url: http://127.0.0.1:9090
+    isDefault: true
+  - name: Loki
+    type: loki
+    uid: gcl-loki
+    access: proxy
+    url: http://{{ wg_ip }}:3100

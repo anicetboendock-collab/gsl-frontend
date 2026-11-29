@@ -1,0 +1,20 @@
+---
+- name: Recharger Nginx
+  ansible.builtin.systemd_service:
+    name: nginx
+    state: reloaded
+
+- name: Redemarrer fail2ban (edge)
+  ansible.builtin.systemd_service:
+    name: fail2ban
+    state: restarted
+
+- name: Recharger nftables (edge)
+  ansible.builtin.command: nft -c -f /etc/nftables.conf
+  changed_when: false
+  notify: Appliquer nftables (edge)
+
+- name: Appliquer nftables (edge)
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: reloaded

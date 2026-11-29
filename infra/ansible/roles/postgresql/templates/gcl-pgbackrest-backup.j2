@@ -1,0 +1,24 @@
+#!/bin/bash
+# Gere par Ansible (role postgresql).
+# Sauvegarde pgBackRest executee sur LES DEUX noeuds par une minuterie, mais
+# qui ne travaille que sur un seul :
+#   - sur le replica (cas nominal, dossier tableau 7 : "prises sur le replica") ;
+#   - sur le primaire uniquement si aucun replica ne diffuse (replica en panne
+#     ou apres une bascule, avant reconstruction) : on ne saute jamais une nuit.
+# Usage : gcl-pgbackrest-backup full|diff|incr
+set -euo pipefail
+
+TYPE="${1:?type attendu : full, diff ou incr}"
+PSQL=(psql -p {{ pg_port }} -tAX)
+
+in_recovery="$("${PSQL[@]}" -c 'select pg_is_in_recovery()' | tr -d '[:space:]')"
+if [ "$in_recovery" = "f" ]; then
+    streaming="$("${PSQL[@]}" -c "select count(*) from pg_stat_replication where state = 'streaming'" | tr -d '[:space:]')"
+    if [ "${streaming:-0}" -gt 0 ]; then
+        echo "Primaire avec ${streaming} replica(s) actif(s) : la sauvegarde est prise sur le replica."
+        exit 0
+    fi
+    echo "Primaire SANS replica actif : sauvegarde prise ici."
+fi
+
+pgbackrest --stanza={{ pgbackrest_stanza }} --type="$TYPE" backup

@@ -1,0 +1,27 @@
+---
+- name: Redemarrer journald
+  ansible.builtin.systemd_service:
+    name: systemd-journald
+    state: restarted
+
+- name: Recharger sshd
+  ansible.builtin.systemd_service:
+    name: ssh
+    state: reloaded
+
+# Verification a blanc avant tout rechargement : une erreur de syntaxe ne
+# doit jamais laisser le serveur sans pare-feu (ni couper l'acces).
+- name: Recharger nftables
+  ansible.builtin.command: nft -c -f /etc/nftables.conf
+  changed_when: false
+  notify: Appliquer nftables
+
+- name: Appliquer nftables
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: reloaded
+
+- name: Redemarrer fail2ban
+  ansible.builtin.systemd_service:
+    name: fail2ban
+    state: restarted

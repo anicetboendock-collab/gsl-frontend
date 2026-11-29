@@ -1,0 +1,5 @@
+# Gere par Ansible (role postgresql, environnement {{ gcl_env }}).
+{% set db_ips = groups['db_nodes'] | map('extract', hostvars, 'wg_ip') | list %}
+{% set app_ips = groups['app_nodes'] | map('extract', hostvars, 'wg_ip') | list %}
+iifname "{{ wg_interface }}" ip saddr { {{ (db_ips + app_ips) | unique | join(', ') }} } tcp dport {{ pg_port }} accept
+iifname "{{ wg_interface }}" ip saddr { {{ db_ips | join(', ') }} } tcp dport {{ pgbackrest_tls_port }} accept

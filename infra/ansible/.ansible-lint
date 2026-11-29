@@ -1,0 +1,16 @@
+---
+# Configuration ansible-lint (profil "production").
+profile: production
+exclude_paths:
+  - collections/
+  - restore-reports/
+offline: true
+skip_list:
+  # Les variables de ce depot decrivent l'ENVIRONNEMENT (topologie, reseau,
+  # PostgreSQL...) et sont partagees volontairement entre plusieurs roles et
+  # playbooks : wg_interface sert aux roles wireguard, postgresql, redis,
+  # exporters ; pg_* aux roles postgresql, pgbouncer, exporters et aux
+  # playbooks de bascule. Elles sont definies une fois dans les group_vars de
+  # chaque inventaire. Un prefixe par role obligerait a les dupliquer sous
+  # plusieurs noms, source d'incoherences bien plus dangereuse ici.
+  - var-naming[no-role-prefix]

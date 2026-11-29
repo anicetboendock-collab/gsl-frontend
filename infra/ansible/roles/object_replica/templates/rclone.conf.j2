@@ -1,0 +1,18 @@
+# Gere par Ansible (role object_replica)
+[source]
+type = s3
+provider = Other
+access_key_id = {{ vault_replica_source_access_key_id | default(vault_storage_access_key_id) }}
+secret_access_key = {{ vault_replica_source_secret_access_key | default(vault_storage_secret_access_key) }}
+endpoint = {{ object_replica_source_endpoint }}
+region = {{ object_replica_source_region }}
+acl = private
+
+[replica]
+type = s3
+provider = Other
+access_key_id = {{ vault_backup_s3_access_key_id }}
+secret_access_key = {{ vault_backup_s3_secret_access_key }}
+endpoint = {{ object_replica_dest_endpoint }}
+region = {{ object_replica_dest_region }}
+acl = private

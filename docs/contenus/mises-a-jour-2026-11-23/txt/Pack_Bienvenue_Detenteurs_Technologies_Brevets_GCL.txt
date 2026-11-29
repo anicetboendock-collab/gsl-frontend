@@ -1,0 +1,2186 @@
+                                                                                       GCL-GBC-2026-01 · 1
+
+
+
+
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+
+    Pack Bienvenue
+    Détenteurs de technologies et de brevets — Guichet Brevets Clé en Main
+
+    Référence GCL-GBC-2026-01 · Novembre 2026
+
+
+
+
+                       Guichet Brevets Clé en Main
+                       Scannez ce code pour ouvrir la page du guichet, vous inscrire gratuitement et déposer
+                       votre technologie.
+                       generationcontenulocal.cd/guichet-brevets
+
+
+Produire au Congo ce que le Congo achète ailleurs.
+Ce pack s’adresse aux entreprises, inventeurs, centres de recherche et fonds technologiques,
+étrangers ou de la diaspora, qui détiennent une technologie éprouvée et souhaitent la voir
+produite en République Démocratique du Congo avec un partenaire congolais.
+
+ Élément                   Information
+
+ Référence                 GCL-GBC-2026-01
+
+ Version                   Version validée par le Programme — novembre 2026
+
+ Dispositif                Guichet Brevets Clé en Main / Guichet Tech International et guichet Co-
+                           Research & Tech Transfer
+
+ Formulaire d’entrée       Fiche d’enregistrement FE-GCL-BREVET-2026 (plateforme GCL)
+
+ Textes liés               Grille d’évaluation et d’attestation du niveau de maturité (GCL-TRL-2026-01) ;
+                           Dossier technique d’industrialisation (GCL-DTI-2026-01) ; Grille IVP-MPME ;
+                           Politique de protection des données (GCL-PDS-2026-01) ; Approche
+                           entrepreneuriale (GCL-APP-2026-01)
+
+ Langues                   Français (texte de référence) et anglais
+
+ Inscription               generationcontenulocal.cd/guichet-brevets
+                                                                                        GCL-GBC-2026-01 · 2
+
+
+
+
+L’ESSENTIEL EN UNE PAGE
+
+Le Congo en 60 secondes
+  LA PROMESSE
+  Votre technologie éprouvée, produite au Congo par un partenaire congolais vérifié, pour
+  des acheteurs qui doivent désormais acheter local.
+
+ Trois chiffres
+
+ N° 1 mondial           La RDC est le premier exportateur mondial de cobalt et de minerais d’étain,
+                        encore exportés sans transformation complète
+
+ 29 juin 2026           Interdiction d’exporter les concentrés de cuivre et de cobalt : la transformation
+                        doit se faire sur place
+
+ 2027                   Ouverture attendue de la Bourse de Kinshasa, entre juin et décembre
+
+
+ Trois formules
+
+ A. Licence             Droit d’entrée et redevances, sans investissement en capital
+
+ B. Cession             Vente de vos droits pour le territoire congolais
+
+ C. Société commune     Une société de droit congolais, qui pourra lever des capitaux en bourse
+
+
+ Trois raisons d’agir
+ maintenant
+
+ Offre Pionniers        Vérification offerte et avantages réservés aux 20 premiers « Partenaires
+                        technologiques fondateurs » (chapitre 7)
+
+ Catalogue              Des opportunités identifiées secteur par secteur (chapitre 6)
+
+ Mission 2028           Visite d’affaires à Kinshasa lors du Local Content Share Award, le 30 juin
+                        2028, entièrement prise en charge par le Programme (chapitre 7)
+
+
+Inscription gratuite : generationcontenulocal.cd/guichet-brevets ·
+brevets@generationcontenulocal.cd
+                                                                                       GCL-GBC-2026-01 · 3
+
+
+
+
+Sommaire
+Partie                         Chapitres
+
+Le Congo en 60 secondes ·
+Mot de bienvenue
+
+I. Bienvenue dans le Congo     1. À qui s’adresse ce pack · 2. Le Programme en bref · 3. Pourquoi
+industriel                     produire au Congo maintenant · 4. Le marché en chiffres · 5. Une
+                               fenêtre d’opportunités · 6. Le catalogue des opportunités · 7. L’offre
+                               Pionniers et la mission d’affaires de 2028
+
+II. Le Guichet Brevets Clé     8. Ce que fait le guichet · 9. Les critères d’entrée · 10. Les trois
+en Main                        formules de partenariat · 11. Ce que vous apporte le Programme · 12.
+                               Financer l’usine et le transfert · 13. Un exemple de partenariat
+
+III. Votre parcours, étape     14. Inscription · 15. Vérification du TRL 9 · 16. Fiche technologie et
+par étape                      mise en relation · 17. Choix du partenaire congolais · 18. Négociation
+                               et signature · 19. Transfert et maturité locale · 20. Production, marché
+                               et suivi
+
+IV. Protéger votre propriété   21. Le cadre juridique congolais · 22. Confidentialité et règles du
+intellectuelle en RDC          Programme
+
+V. Investir en sécurité        23. Les garanties juridiques · 24. Être payé : redevances, change et
+                               fiscalité · 25. Les risques et la manière de s’en protéger · 26. Si le
+                               partenariat échoue
+
+VI. Les règles du jeu          27. Nos engagements · 28. Vos engagements · 29. Intégrité, données
+                               et réclamations
+
+VII. En pratique               30. Préparer votre venue · 31. Calendrier et contacts
+
+Annexes                        A. Check-list du dossier · B. Glossaire · C. Accord de confidentialité ·
+                               D. Lettre d’intention · E. Fiche de conditions d’une licence · F.
+                               Décisions validées
+                                                                                    GCL-GBC-2026-01 · 4
+
+
+
+
+MOT DE BIENVENUE
+
+Bienvenue dans le Congo qui produit
+Madame, Monsieur,
+
+Vous détenez une technologie qui a fait ses preuves. Elle tourne dans des usines, elle a des
+clients, elle a été améliorée par des années d’exploitation. Au Congo, le même produit est
+souvent importé : par les mines, les opérateurs de télécommunications, les entreprises d’énergie,
+les chantiers et l’État lui-même.
+
+Depuis le 30 juin 2026, la République Démocratique du Congo s’est dotée d’une loi sur le
+contenu local et d’une loi révisée sur la sous-traitance. Elles demandent aux grandes entreprises
+d’acheter, de sous-traiter et de recruter localement. Le 6 août 2026, une loi sur la recherche
+scientifique, technologique et l’innovation est venue compléter ce cadre. Le besoin de produire ici
+n’a jamais été aussi fort ; la capacité de le faire, en revanche, reste à construire.
+
+C’est là que vous intervenez. Le Guichet Brevets Clé en Main du Programme Génération
+Contenu Local vous met en relation avec des entreprises congolaises qualifiées, prêtes à
+produire votre technologie sous licence ou au sein d’une société commune. Nous vérifions, nous
+accompagnons, nous mesurons, et nous restons à vos côtés jusqu’à ce que la production soit
+réellement maîtrisée au Congo.
+
+Nous ne vous demandons pas de faire de la philanthropie. Nous vous proposons un partenariat
+d’affaires, transparent et équitable, dans lequel votre propriété intellectuelle est respectée, votre
+technologie trouve un nouveau marché et une entreprise congolaise apprend à produire ce que
+son pays achète ailleurs.
+
+Soyez les bienvenus.
+
+Henrys ZAWADI ZAGABE
+Président du Conseil d’Administration
+Incubateur Génération Contenu Local (IGCL-ASBL)
+                                                                                    GCL-GBC-2026-01 · 5
+
+
+
+
+PARTIE I
+
+Bienvenue dans le Congo industriel
+
+CHAPITRE 1
+
+À qui s’adresse ce pack
+Ce pack accompagne votre entrée dans le Guichet Brevets Clé en Main. Il vous explique ce que
+le Programme peut faire pour vous, ce qu’il attend de vous et comment se déroule, étape par
+étape, le transfert de votre technologie vers une entreprise congolaise.
+
+1.1. Les profils accueillis
+ Profil                      Exemples                            Ce que nous recherchons
+
+ Entreprises industrielles   Fabricants d’équipements, de        Un nouveau marché, un partenaire
+ étrangères                  pièces, de matériaux, d’intrants    de production en Afrique centrale
+
+ Inventeurs et PME           Titulaires d’un brevet exploité     Une licence qui valorise un brevet
+ technologiques              commercialement                     déjà rentable ailleurs
+
+ Universités et centres de   Offices de transfert de             Des licences d’exploitation et des
+ recherche                   technologie, laboratoires publics   coopérations de recherche appliquée
+
+ Diaspora congolaise         Ingénieurs, entrepreneurs,          Un retour de compétences et
+                             titulaires de brevets installés à   d’investissement au pays
+                             l’étranger
+
+ Fonds et sociétés de        Portefeuilles de brevets, fonds     Des partenaires industriels pour des
+ valorisation                technologiques                      technologies matures
+
+1.2. Ce que contient le pack
+  • Une présentation du Programme, des raisons de produire au Congo, des chiffres du
+    marché, des accords internationaux de la RDC, de la future Bourse de Kinshasa, du
+    catalogue des opportunités, de l’offre Pionniers et de la mission d’affaires de 2028
+    (partie I).
+                                                                                GCL-GBC-2026-01 · 6
+
+
+
+
+  • Le fonctionnement du guichet, les critères d’entrée, les formules de partenariat, le
+    financement et un exemple chiffré (partie II).
+  • Votre parcours en sept étapes, de l’inscription à la production (partie III).
+  • Les règles congolaises de propriété industrielle et les règles de confidentialité du
+    Programme (partie IV).
+  • Les garanties juridiques, la fiscalité des redevances, les risques et ce qui se passe si le
+    partenariat échoue (partie V).
+  • Les engagements réciproques, l’intégrité et la protection des données (partie VI).
+  • Des informations pratiques, le calendrier et les contacts (partie VII), puis une check-list,
+    un glossaire, des modèles (accord de confidentialité, lettre d’intention, fiche de
+    conditions) et les décisions validées par le Programme (annexes).
+
+1.3. Ce que ce pack n’est pas
+  • Ce n’est pas un contrat : chaque partenariat fait l’objet d’une convention propre,
+    négociée et signée par les parties.
+  • Ce n’est pas un avis juridique : les informations sur le droit congolais sont données
+    pour orienter votre réflexion. Elles ne remplacent pas le conseil d’un avocat ou d’un
+    mandataire agréé en propriété industrielle.
+  • Ce n’est pas une garantie de marché : le Programme organise la rencontre et
+    accompagne le transfert, mais le succès dépend de la technologie, du partenaire et du
+    marché.
+                                                                                     GCL-GBC-2026-01 · 7
+
+
+
+
+CHAPITRE 2
+
+Le Programme Génération Contenu Local en
+bref
+Le Programme Génération Contenu Local est une initiative privée d’intérêt public. Il relie les
+achats des grandes entreprises, la recherche des universités congolaises et l’entrepreneuriat des
+jeunes diplômés, pour bâtir une base industrielle congolaise.
+
+2.1. Qui porte le Programme
+  • L’Incubateur Génération Contenu Local (IGCL-ASBL), association sans but lucratif
+    de droit congolais dont le siège est à Kinshasa, porte le Programme, accompagne les
+    bénéficiaires et délivre ses attestations.
+  • GCL Group SAS, société dont l’Incubateur est actionnaire, porte les activités à
+    caractère commercial du Programme, notamment les prises de participation du guichet
+    Co-Research & Tech Transfer.
+  OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+  Le Guichet Brevets Clé en Main, la grille de maturité, la Grille IVP-MPME, l’Attestation GCL et le
+  Label Génération Contenu Local sont des méthodes privées du Programme. Ils ne sont pas
+  des instruments de l’État et ne remplacent aucune autorisation administrative.
+
+
+2.2. Trois pôles d’intervention
+ Pôle                            Ce qu’il fait                          Ce qu’il vous apporte
+
+ 1. Accélération et              Diagnostic IVP-MPME, mise à            Des partenaires de production
+ qualification des MPME          niveau, accès au financement,          congolais vérifiés
+                                 Attestation GCL
+
+ 2. Ingénierie, recherche et     Mémoire-projet d’entreprise, Guichet   Le cadre de votre transfert et
+ transfert technologique         Brevets Clé en Main, Co-Research       des chercheurs pour adapter
+                                 industriel, grille TRL, DTI            votre technologie
+
+ 3. Conformité et                Pack Maturité Achats,                  Les acheteurs qui ont besoin
+ performance des donneurs        référencement, Label Génération        de votre produit fabriqué au
+ d’ordre                         Contenu Local                          Congo
+
+2.3. Nos principes
+  • La preuve plutôt que la déclaration : chaque étape repose sur des pièces vérifiées, et
+    non sur des promesses.
+                                                                                      GCL-GBC-2026-01 · 8
+
+
+
+
+  • La séparation des rôles : celui qui accompagne n’évalue pas ; celui qui évalue ne
+    décide pas seul.
+  • Le respect de la propriété intellectuelle, avec transparence et équité : copier sans
+    droit une technologie protégée n’est pas du contenu local, c’est de la contrefaçon.
+
+
+CHAPITRE 3
+
+Pourquoi produire au Congo maintenant
+3.1. Un cadre légal nouveau
+  DISPOSITION LÉGALE
+  Loi n° 26/018 du 30 juin 2026 relative au contenu local : elle encourage l’achat de biens et de
+  services auprès d’entreprises congolaises, l’emploi et la formation de Congolais.
+  Loi n° 26/017 du 30 juin 2026 modifiant la loi relative à la sous-traitance dans le secteur privé.
+  Loi n° 26/031 du 6 août 2026 relative aux principes fondamentaux de la recherche scientifique,
+  technologique et de l’innovation : base légale du volet recherche et innovation du Programme.
+
+Pour un acheteur installé en RDC, un produit fabriqué au Congo par une entreprise congolaise
+devient un atout de conformité. Pour vous, c’est une demande nouvelle, que l’importation seule
+ne pourra plus satisfaire entièrement.
+
+3.2. Un marché qui importe ce qu’il pourrait produire
+  • Les grandes entreprises minières, énergétiques, de télécommunications et de
+    construction consomment des équipements, des pièces de rechange, des
+    consommables, des matériaux et des services techniques largement importés.
+  • L’éloignement des ports, les délais aux frontières, les lots refusés au contrôle qualité et
+    le risque de change rendent l’importation coûteuse. Le Programme mesure ces
+    surcoûts dans son calcul du coût total de possession (TCO).
+  • Le Programme organise la demande en 12 guichets sectoriels de sous-traitance, qui
+    couvrent l’ensemble des filières de l’économie congolaise.
+
+3.3. Un ancrage dans la coopération internationale
+La RDC signe des accords de coopération comportant un volet de transfert de technologie. Le
+Programme prépare les entreprises congolaises à accueillir ces transferts. Il travaille aussi au
+rapprochement avec les organisations internationales de développement industriel par
+l’intermédiaire du Ministère de l’Industrie.
+                                                                                      GCL-GBC-2026-01 · 9
+
+
+
+
+3.4. Les secteurs prioritaires du guichet
+Le guichet cible en priorité les secteurs où la RDC ne conçoit pas encore elle-même la
+technologie, mais peut la produire sous licence ou au sein d’une société commune dans un délai
+de trois à sept ans. Les technologies que les chercheurs congolais peuvent concevoir eux-
+mêmes sont confiées d’abord au Mémoire-projet d’entreprise.
+
+ Domaine                       Exemples de technologies recherchées
+
+ Raffinage et transformation   Cuivre et cobalt (cathodes, sulfates, précurseurs de batteries) ; étain
+ des matières premières        (fonderie de cassitérite, étain raffiné, soudures) ; tantale et niobium
+ minérales                     (coltan) ; lithium ; zinc, germanium, manganèse ; affinage de l’or ;
+                               traitement des effluents et des résidus
+
+ Transformation du bois        Séchage, sciage industriel, déroulage, contreplaqué et panneaux, bois
+                               d’ingénierie, menuiserie industrielle, valorisation des résidus ;
+                               uniquement du bois d’origine légale et traçable
+
+ Batteries et stockage         Assemblage de packs de batteries, puis fabrication de cellules
+ d’énergie
+
+ Énergie et appareillage       Transformateurs, câbles, appareillage moyenne tension, turbines pour
+ électrique                    la petite hydroélectricité, solaire
+
+ Équipements industriels et    Pompes, compresseurs, moteurs électriques, pièces et remise à neuf
+ miniers                       d’engins miniers, machines-outils
+
+ Production pharmaceutique     Mise en forme des médicaments et conditionnement, puis principes
+                               actifs ; vaccins à moyen terme
+
+ Chimie et matériaux           Engrais, verre, plastiques techniques, peintures industrielles, mini-
+ industriels                   aciéries et fonderies
+
+ Agro-industrie et             Transformation et conservation des produits agricoles, irrigation, eau,
+ environnement                 traitement des déchets
+
+ Pêche et aquaculture          Chaîne du froid, transformation du poisson, équipements de pêche,
+                               aquaculture
+
+ Biotechnologies et lutte      Biolarvicides biologiques, diffuseurs spatiaux, moustiquaires
+ contre le paludisme           imprégnées, insecticides de nouvelle génération ; à plus long terme,
+                               lutte génétique contre les moustiques vecteurs
+
+3.5. Priorité : les biotechnologies contre le paludisme
+Le paludisme est l’un des premiers fardeaux sanitaires et économiques de la RDC. Le
+Programme recherche en priorité les technologies qui réduisent les populations de moustiques
+                                                                                                      GCL-GBC-2026-01 · 10
+
+
+
+
+vecteurs. Seules quelques espèces d’anophèles transmettent l’essentiel du paludisme en Afrique
+subsaharienne : l’objectif est de les supprimer ou d’interrompre la transmission, pas d’éliminer
+tous les moustiques.
+
+ Technologie                                Maturité                                  Voie au sein du Programme
+
+ Biolarvicides biologiques                  Éprouvée ; une usine africaine            Guichet Brevets Clé en Main :
+ (Bacillus thuringiensis                    produit déjà ces biolarvicides en         licence ou société commune
+ israelensis, Bacillus                      Tanzanie, avec un partenaire              pour une usine en RDC
+ sphaericus)                                cubain
+
+ Diffuseurs spatiaux (répulsifs             Recommandés par l’OMS                     Guichet Brevets : fabrication ou
+ spatiaux)                                  depuis août 2025 ; premiers               conditionnement local sous
+                                            produits préqualifiés                     licence
+
+ Moustiquaires imprégnées de                Éprouvées et recommandées                 Guichet Brevets : fabrication
+ nouvelle génération et                     par l’OMS                                 locale sous licence
+ insecticides de pulvérisation
+ intradomiciliaire
+
+ Lutte génétique (moustiques                Recherche en laboratoire ;                Pas au Guichet Brevets (TRL 9
+ à forçage génétique)                       aucun lâcher dans le monde à              exigé) : guichet Co-Research et
+                                            ce jour ; essais de terrain               recherche en santé du
+                                            envisagés vers 2030                       Programme (IS-Santé GCL),
+                                                                                      sous un cadre de biosécurité
+
+   DISPOSITION LÉGALE
+   La RDC est partie au Protocole de Cartagena sur la prévention des risques
+   biotechnologiques. Toute introduction d’organismes génétiquement modifiés suppose une
+   évaluation des risques et l’accord des autorités compétentes, ainsi que l’adhésion des
+   communautés concernées.
+
+Sources : Organisation mondiale de la santé (13 août 2025) ; Frontiers in Malaria (2025) ; Target Malaria et News-Medical
+(novembre 2026) ; Environews Nigeria (ratification du Protocole par la RDC).
+
+3.6. Les pays ciblés
+Le Programme recherche en priorité des détenteurs de technologies dans les pays suivants,
+choisis pour leur avance industrielle dans chaque secteur ou pour les accords de coopération
+qu’ils ont conclus avec la RDC. Cette liste n’est pas limitative : tout détenteur d’une technologie
+éprouvée est le bienvenu.
+
+ Secteur                                                 Pays ciblés
+
+ Raffinage des minerais (cuivre, cobalt,                 Chine, États-Unis, Finlande, Belgique, Japon, Corée du
+ lithium)                                                Sud
+                                                                             GCL-GBC-2026-01 · 11
+
+
+
+
+Secteur                                Pays ciblés
+
+Étain : fonderie et affinage           Malaisie, Indonésie, Chine
+
+Transformation du bois                 Finlande, Malaisie, Brésil, Chine
+
+Batteries et stockage                  Chine, Corée du Sud, Japon, États-Unis
+
+Appareillage électrique et petite      Inde, Turquie, Norvège, Chine
+hydroélectricité
+
+Équipements industriels et miniers     Afrique du Sud, Australie, Finlande, Suède, Chine
+
+Production pharmaceutique              Inde, Égypte, Maroc, Chine
+
+Chimie, engrais et matériaux           Maroc, Inde, Chine
+
+Agro-industrie, eau et environnement   Israël, Pays-Bas, Brésil, Émirats arabes unis, Qatar
+
+Pêche et aquaculture                   Norvège, Vietnam, Philippines
+
+Biotechnologies et lutte contre le     Cuba, Tanzanie, États-Unis, Royaume-Uni
+paludisme
+                                                                                               GCL-GBC-2026-01 · 12
+
+
+
+
+CHAPITRE 4
+
+Le marché en chiffres
+Un détenteur de technologie vient pour un marché, pas pour une promesse. Ce chapitre
+rassemble les signaux publics qui montrent où se trouve la demande.
+
+4.1. Le Congo exporte brut ce qu’il pourrait transformer
+ Indicateur (2023)                Valeur                              Ce que cela signifie pour vous
+
+ Cuivre raffiné exporté           11,8 milliards USD                  Une industrie du cuivre déjà installée, qui
+                                                                      consomme pièces, réactifs et équipements
+
+ Cobalt exporté                   2,4 milliards USD ; premier         Un potentiel de transformation en sulfates
+                                  exportateur mondial                 et précurseurs de batteries
+
+ Minerais d’étain                 458 millions USD ; premier          L’étain quitte le pays sous forme de
+ exportés                         exportateur mondial                 minerai : la fonderie et l’affinage sont à
+                                                                      construire
+
+ Minerai de cuivre                2,32 milliards USD                  De la valeur encore exportée avant
+ exporté                                                              transformation complète
+
+Source : Observatory of Economic Complexity (OEC), profil de la RDC, données 2023.
+
+4.2. Le Congo importe ce que son industrie consomme
+ Premiers produits importés                Valeur                     Piste pour le guichet
+ (2023)
+
+ Camions de livraison                      469 millions USD           Carrosseries, bennes, remorques, pièces
+                                                                      et remise à neuf
+
+ Produits pétroliers raffinés              323 millions USD           Hors champ du guichet, mais un signal du
+                                                                      coût de la logistique
+
+ Machines de traitement de la              320 millions USD           Pièces d’usure, concasseurs, cribles,
+ pierre et des minerais                                               maintenance
+
+ Soufre                                    292 millions USD           Intrant de l’acide sulfurique utilisé par
+                                                                      l’hydrométallurgie : une production d’acide
+                                                                      plus intégrée est une piste
+
+ Structures en fer                         278 millions USD           Charpentes, chaudronnerie, constructions
+                                                                      métalliques
+                                                                                                       GCL-GBC-2026-01 · 13
+
+
+
+
+Source : OEC, données 2023. Principaux fournisseurs : Chine (4,49 milliards USD), Zambie (1,6 milliard USD), Afrique du Sud
+(1,56 milliard USD).
+
+4.3. Une politique de transformation locale qui s’affirme
+   • Par un arrêté interministériel signé le 29 juin 2026, la RDC a interdit l’exportation des
+     concentrés de cuivre et de cobalt ; des dérogations d’un an au plus peuvent être
+     accordées dans des circonstances stratégiques.
+   • Au premier trimestre 2026, le pays a exporté 696 725 tonnes de cathodes de cuivre
+     contre 53 926 tonnes de concentrés : la transformation sur place progresse et appelle
+     des équipements, des réactifs et des services.
+   • Les lois de 2026 sur le contenu local et la sous-traitance s’ajoutent à cette politique : les
+     acheteurs installés en RDC ont intérêt à trouver des fournisseurs congolais.
+Sources : Reuters, via Times Live et Business Day, 6 août 2026 ; Arise News.
+
+4.4. Le bois : une ressource immense, une transformation à construire
+   • La RDC abrite environ 60 % de la forêt tropicale du bassin du Congo.
+   • Le Code forestier (loi n° 011/2002 du 29 août 2002) encadre l’exploitation. En principe,
+     l’exportation de grumes n’est pas autorisée, sauf exceptions : la valeur doit donc être
+     créée par la transformation sur place.
+   • Le Programme n’accompagne que des projets portant sur du bois d’origine légale et
+     traçable, conformément à ses sauvegardes sociales et environnementales.
+Sources : Environmental Investigation Agency, rapport sur l’exploitation forestière en RDC, 2024 ; loi n° 011/2002 portant Code
+forestier.
+                                                                                    GCL-GBC-2026-01 · 14
+
+
+
+
+4.5. Les signaux de marché par secteur prioritaire
+ Secteur                   Signal de marché                                 Acheteurs types
+
+ Raffinage des minerais    Interdiction d’exporter les concentrés ; étain   Sociétés minières,
+                           et cobalt exportés bruts ; soufre importé        fonderies, négociants
+
+ Transformation du bois    Grumes en principe non exportables ;             BTP, menuiseries, mobilier,
+                           demande locale de sciages et de panneaux         export de produits
+                                                                            transformés
+
+ Batteries et stockage     Cobalt et cuivre disponibles sur place ;         Mines, opérateurs
+                           besoins des mines et des mini-réseaux            télécoms, mini-réseaux
+
+ Appareillage électrique   Électrification, raccordement des mines,         SNEL, mines, développeurs
+                           petite hydroélectricité                          de projets
+
+ Équipements               Machines de traitement et camions parmi          Mines, entreprises de
+ industriels et miniers    les premières importations                       travaux publics
+
+ Production                Forte dépendance aux importations de             Pharmacies, hôpitaux,
+ pharmaceutique            médicaments                                      programmes de santé
+
+ Chimie et matériaux       Soufre et engrais importés ; structures          Mines, agriculture, BTP
+                           métalliques importées
+
+ Agro-industrie, pêche     Importations alimentaires élevées pour un        Distribution, restauration
+                           pays aux grandes terres arables et aux           des sites miniers, ménages
+                           grands plans d’eau
+
+  À NOTER
+  Les chiffres de marché sont des données publiques de 2023 et 2026. Le Programme les mettra à
+  jour chaque année et préparera, avec les donneurs d’ordre, une fiche marché détaillée par
+  secteur (volumes achetés, spécifications, fournisseurs actuels).
+                                                                                         GCL-GBC-2026-01 · 15
+
+
+
+
+CHAPITRE 5
+
+Une fenêtre d’opportunités : la RDC au cœur
+des partenariats mondiaux
+La RDC est devenue un marché recherché. Les grandes puissances et les fonds souverains y
+signent des accords centrés sur les minerais stratégiques, les infrastructures et la transformation
+locale. Ces accords créent des besoins en technologies que les entreprises congolaises ne
+peuvent pas encore satisfaire seules : c’est précisément l’espace du Guichet Brevets Clé en
+Main.
+
+5.1. Un pays qui attire l’investissement
+   • La RDC est devenue le deuxième producteur mondial de cuivre, avec environ 15 % du
+     marché, ; elle détient environ 70 % des réserves mondiales de cobalt et assure une part
+     équivalente de la production.
+   • Selon le Gouvernement, le secteur minier congolais capte en moyenne 2 milliards USD
+     d’investissements directs étrangers par an depuis vingt ans.
+Sources : Le360 Afrique ; ACP et AllAfrica, novembre 2025.
+
+5.2. Les principaux accords et ce qu’ils ouvrent
+ Partenaire            Accord                                              Opportunité pour un détenteur
+                                                                           de technologie
+
+ États-Unis            Accords de Washington pour la paix et la            Raffinage, équipements miniers,
+                       prospérité, et Accord de partenariat stratégique    énergie, logistique ; financements
+                       RDC–États-Unis signé le 4 décembre 2025 :           américains (la DFC finance
+                       minerais critiques, infrastructures, énergie,       notamment un prêt de 553
+                       développement économique. Une Task Force            millions USD pour un corridor
+                       RDC–USA de suivi a été instituée en septembre       ferroviaire)
+                       2026
+
+ Union                 Partenariat stratégique sur les chaînes de valeur   Transformation locale,
+ européenne            durables des matières premières critiques           technologies propres, recherche
+                       (protocole d’accord d’octobre 2023, Global          appliquée, financements
+                       Gateway, corridor de Lobito) : intégration des      européens
+                       chaînes de valeur, financement des
+                       infrastructures, production responsable,
+                       recherche et innovation
+                                                                                                    GCL-GBC-2026-01 · 16
+
+
+
+
+ Partenaire              Accord                                                     Opportunité pour un détenteur
+                                                                                    de technologie
+
+ Chine                   Mémorandum de coopération en géologie et                   Raffinage, sous-produits,
+                         ressources minérales signé à Pékin le 26 mars              maintenance ; exportation de
+                         2026, qui promeut la transformation locale ;               produits transformés sans droits
+                         accès en franchise de droits au marché chinois             de douane vers la Chine
+                         depuis le 1er mai 2026 ; zone économique
+                         spéciale de Musompo (Kolwezi) dédiée à la
+                         transformation des minerais
+
+ Qatar                   Lettre d’intention d’Al Mansour Holding,                   Agro-industrie, pêche, santé,
+                         associant l’État du Qatar, pour un                         infrastructures
+                         investissement d’environ 21 milliards USD
+                         (septembre 2025) dans les mines, l’agriculture,
+                         la pêche, l’élevage et la santé publique
+
+ Israël                  Visite présidentielle du 1er septembre 2026 pour           Agro-industrie, eau, irrigation,
+                         accélérer le partenariat dans la sécurité,                 technologies de l’environnement
+                         l’agriculture, l’énergie et les technologies ; projet
+                         de protocole d’accord facilitant le transfert de
+                         technologies agricoles, notamment l’irrigation de
+                         précision
+
+ Émirats                 Accord de coopération économique global signé              Logistique, agro-industrie,
+ arabes unis             le 2 février 2026, avec un objectif allant jusqu’à         transformation
+                         10 milliards USD d’investissements émiratis d’ici
+                         2030
+
+Sources : AllAfrica (décembre 2025) ; Afrik.com (novembre 2026) ; Capmad (septembre 2026) ; Commission européenne
+(octobre 2023) ; ACP et Actualite.cd (mars et septembre 2026) ; AllAfrica et Le360 (septembre 2025) ; ACP et Capmad (janvier
+et septembre 2026) ; Financial Afrik (février 2026).
+
+5.3. La Bourse de Kinshasa : une voie de sortie et de financement
+   • La loi n° 26/034 du 20 août 2026 relative aux marchés boursiers ouvre la voie à la
+     Kinshasa Stock Exchange. Les premières cotations sont attendues entre juin et
+     décembre 2027.
+   • La loi crée une Autorité de régulation des marchés financiers (ARMF), un
+     dépositaire central de titres et des banques de règlement ; la Société financière
+     internationale (Groupe Banque mondiale) accompagne le projet.
+   • Les titres devraient être négociés en francs congolais et en dollars américains.
+   • Pour vous : une société commune créée par le guichet (formule C) pourra, une fois
+     mûre, lever des capitaux ou organiser la sortie de ses actionnaires par une
+                                                                                     GCL-GBC-2026-01 · 17
+
+
+
+
+      introduction en bourse, comme le prévoit déjà le modèle du guichet Co-Research &
+      Tech Transfer.
+Sources : Benin Web TV et Actualite.cd (septembre 2026) ; Mining Focus Africa.
+
+5.4. Pourquoi agir maintenant
+   • Les accords fixent des objectifs de transformation locale et de valeur ajoutée : les
+     premiers détenteurs de technologies installés avec un partenaire congolais seront les
+     mieux placés pour répondre aux projets qui en découlent.
+   • Les lois de 2026 sur le contenu local et la sous-traitance obligent les acheteurs à se
+     tourner vers des fournisseurs congolais.
+   • Le Programme vous aide à rattacher votre projet au bon cadre de coopération et à
+     solliciter les financements qui l’accompagnent.
+   À NOTER
+   Ces accords sont des cadres de coopération, des protocoles d’accord ou des lettres d’intention :
+   leur mise en œuvre est en cours et certains font l’objet de débats publics. Ils ne garantissent pas
+   à eux seuls un marché ou un financement. Le Programme mettra ce chapitre à jour à chaque
+   nouvelle étape.
+                                                                                    GCL-GBC-2026-01 · 18
+
+
+
+
+CHAPITRE 6
+
+Le catalogue des opportunités
+Voici les 16 opportunités que le Programme a identifiées à partir des données publiques
+d’importation et d’exportation, des politiques de transformation locale et des besoins des
+acheteurs. Chaque fiche signale un marché où une technologie éprouvée peut remplacer une
+importation ou transformer sur place une matière première.
+
+ N°         Opportunité                Signal de marché            Acheteurs types        Zone
+
+ OPP-01     Production d’acide         292 millions USD de         Sociétés minières      Haut-
+            sulfurique pour            soufre importés en 2023     du cuivre et du        Katanga,
+            l’hydrométallurgie                                     cobalt                 Lualaba
+
+ OPP-02     Pièces d’usure pour        320 millions USD de         Mines, carrières       Espace
+            concasseurs, broyeurs et   machines de traitement                             katangais,
+            cribles                    importées en 2023                                  Kongo
+                                                                                          Central
+
+ OPP-03     Pompes centrifuges et      Équipements importés,       Mines, eau,            Espace
+            pompes à boues             délais de livraison longs   industrie              katangais,
+                                                                                          Kinshasa
+
+ OPP-04     Bennes, remorques,         469 millions USD de         Mines,                 Toutes
+            carrosseries et remise à   camions importés en         transporteurs,         provinces
+            neuf de camions            2023                        BTP
+
+ OPP-05     Charpentes et structures   278 millions USD de         Mines, BTP,            Kinshasa,
+            métalliques                structures en fer           énergie                espace
+                                       importées en 2023                                  katangais
+
+ OPP-06     Fonderie et affinage de    458 millions USD de         Électronique,          Maniema,
+            l’étain ; soudures         minerais d’étain            industrie, export      Tanganyika,
+                                       exportés en 2023                                   Kivu
+
+ OPP-07     Sulfate de cobalt et       Premier exportateur         Chaîne des             Lualaba
+            précurseurs de batteries   mondial de cobalt ;         batteries              (ZES de
+                                       interdiction des                                   Musompo)
+                                       concentrés
+
+ OPP-08     Câbles, transformateurs    Électrification et          SNEL, mines,           Toutes
+            et appareillage moyenne    raccordement des mines      mini-réseaux           provinces
+            tension
+                                                                                                    GCL-GBC-2026-01 · 19
+
+
+
+
+ N°             Opportunité                       Signal de marché                Acheteurs types          Zone
+
+ OPP-09         Contreplaqué, panneaux            Grumes en principe non          BTP, mobilier,           Tshopo,
+                et bois d’ingénierie              exportables                     export                   Équateur,
+                                                                                                           Mai-Ndombe
+
+ OPP-10         Packs de batteries pour           Cobalt et cuivre                Opérateurs               Toutes
+                sites télécoms et mini-           disponibles ; besoins           télécoms, mini-          provinces
+                réseaux                           hors réseau                     réseaux
+
+ OPP-11         Irrigation de précision et        Coopération agricole            Agro-industrie,          Kongo
+                gestion de l’eau                  annoncée avec Israël            exploitations            Central,
+                                                                                                           Haut-
+                                                                                                           Katanga
+
+ OPP-12         Chaîne du froid et                Grands lacs et fleuve ;         Distribution,            Tanganyika,
+                transformation du poisson         poisson importé                 restauration des         Kinshasa,
+                                                                                  sites miniers            Kivu
+
+ OPP-13         Engrais mélangés et               Engrais importés ; terres       Agriculture              Kongo
+                amendements                       arables étendues                                         Central,
+                                                                                                           Kasaï,
+                                                                                                           Katanga
+
+ OPP-14         Mise en forme et                  Forte dépendance aux            Pharmacies,              Kinshasa,
+                conditionnement de                médicaments importés            hôpitaux,                Lubumbashi
+                médicaments essentiels                                            programmes de
+                                                                                  santé
+
+ OPP-15         Usine de biolarvicides            Produits importés ;             Programme                Kinshasa,
+                contre les moustiques du          modèle d’usine africaine        national de lutte        Haut-
+                paludisme                         en Tanzanie                     contre le                Katanga
+                                                                                  paludisme,
+                                                                                  provinces, villes,
+                                                                                  sites miniers
+
+ OPP-16         Diffuseurs spatiaux et            Nouvelle classe                 Programmes de            Toutes
+                moustiquaires imprégnées          recommandée par                 santé,                   provinces
+                                                  l’OMS en 2025 ; produits        partenaires,
+                                                  importés                        sociétés minières
+
+Sources des chiffres : OEC, données 2023 ; Reuters, août 2026. Les autres signaux résultent de l’analyse du Programme.
+                                                                                 GCL-GBC-2026-01 · 20
+
+
+
+
+6.1. Comment ce catalogue va évoluer
+ • Les fiches indicatives seront remplacées progressivement par les verrous techniques
+   réels déposés par les donneurs d’ordre sur la plateforme, anonymisés si l’acheteur le
+   souhaite.
+ • Chaque fiche détaillée précisera les volumes, les spécifications, les fournisseurs
+   actuels et le calendrier d’achat.
+ • Vous reconnaissez votre technologie dans une fiche ? Inscrivez-vous en indiquant le
+   code de l’opportunité.
+ CE QU’IL FAUT RETENIR
+ Ce catalogue est indicatif : il ne vaut pas engagement d’achat. Les codes OPP sont repris sur la
+ plateforme.
+                                                                                      GCL-GBC-2026-01 · 21
+
+
+
+
+CHAPITRE 7
+
+L’offre Pionniers et la mission d’affaires de
+2028
+7.1. Devenir Partenaire technologique fondateur
+Les 20 premiers détenteurs dont la technologie est vérifiée au niveau TRL 9 reçoivent le titre de
+Partenaire technologique fondateur du Guichet Brevets Clé en Main. L’offre est ouverte du 30
+novembre 2026 au 30 juin 2027, premier anniversaire de la loi sur le contenu local.
+
+ Avantage                    Contenu
+
+ Vérification offerte        Les frais de la vérification du TRL 9 sont entièrement pris en charge par
+                             le Programme
+
+ Mise en relation            Votre fiche technologie est présentée en premier aux MPME attestées et
+ prioritaire                 aux donneurs d’ordre de votre secteur
+
+ Accès anticipé              Consultation des verrous techniques dès leur dépôt, avant leur
+                             publication générale
+
+ Visibilité                  Présentation lors des événements du Programme et sur la plateforme,
+                             avec le titre de Partenaire technologique fondateur
+
+ Mission 2028                Invitation prioritaire à la mission d’affaires et à la cérémonie du Local
+                             Content Share Award 2028
+
+7.2. La mission d’affaires du Local Content Share Award 2028
+Le Local Content Share Award — Trophées du Contenu Local se tiendra le 30 juin 2028 à
+Kinshasa. Le premier Index public des Licences Sociales d’Opérer y sera dévoilé. Le
+Programme organise autour de cette cérémonie une mission d’affaires réservée aux
+détenteurs de technologies.
+                                                                                     GCL-GBC-2026-01 · 22
+
+
+
+
+Jour                         Programme proposé
+
+28 juin 2028                 Accueil ; présentation du marché et des opportunités ; visites d’ateliers,
+                             de laboratoires et de MPME attestées à Kinshasa
+
+29 juin 2028                 Journée des détenteurs de technologies : rendez-vous d’affaires avec les
+                             MPME et les donneurs d’ordre ; signature de lettres d’intention
+
+30 juin 2028                 Cérémonie du Local Content Share Award, sur invitation ; dévoilement
+                             du premier Index LSO
+
+1er et 2 juillet 2028        Extension à Lubumbashi et Kolwezi : sites miniers, zone économique
+(option)                     spéciale de Musompo, MPME de l’espace katangais
+ • Participation sur invitation, après inscription sur la plateforme ; places limitées, priorité
+   aux Partenaires technologiques fondateurs.
+ • Le Programme prend en charge la mission des détenteurs invités : voyage,
+   hébergement et déplacements sur place, y compris l’extension à Lubumbashi et
+   Kolwezi. Il organise aussi le programme, les visites et les rendez-vous.
+                                                                                    GCL-GBC-2026-01 · 23
+
+
+
+
+PARTIE II
+
+Le Guichet Brevets Clé en Main
+
+CHAPITRE 8
+
+Ce que fait le guichet
+Le Guichet Brevets Clé en Main, aussi appelé Guichet Tech International, met en relation des
+détenteurs de technologies éprouvées, au niveau de maturité TRL 9, avec des micro, petites
+et moyennes entreprises (MPME) congolaises qui les produiront localement.
+
+  OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+  Le guichet est un dispositif propre au Programme. Il n’est pas prévu par la loi et ne confère aucun
+  droit particulier vis-à-vis de l’administration. Il organise une rencontre d’affaires vérifiée et un
+  accompagnement technique.
+
+
+8.1. Le problème que le guichet résout
+ Pour le détenteur de la technologie                 Pour l’entreprise congolaise
+
+ Difficile d’identifier un partenaire fiable dans    Difficile d’accéder à une technologie éprouvée et
+ un pays qu’il connaît peu                           d’en négocier la licence
+
+ Crainte pour sa propriété intellectuelle            Manque de compétences techniques pour
+                                                     absorber la technologie
+
+ Méconnaissance des règles locales et des            Accès limité au financement et aux marchés des
+ acheteurs                                           grandes entreprises
+
+ Risque d’échec du transfert, qui abîmerait sa       Risque de se lancer dans une technologie
+ réputation                                          inadaptée aux conditions locales
+
+8.2. Ce que le guichet fait concrètement
+  • Il vérifie que votre technologie est réellement éprouvée (TRL 9) et que vous en détenez
+    les droits.
+                                                                                    GCL-GBC-2026-01 · 24
+
+
+
+
+  • Il présente votre technologie aux acheteurs et aux MPME congolaises, sous une forme
+    qui protège vos informations confidentielles.
+  • Il qualifie les entreprises congolaises candidates par un diagnostic et un audit.
+  • Il facilite la négociation et la rédaction de la convention de partenariat.
+  • Il accompagne le transfert et mesure, à intervalles fixes, le niveau de maîtrise atteint
+    au Congo.
+  • Il ouvre l’accès aux acheteurs, aux sites de validation et aux dispositifs de financement
+    du Programme.
+
+8.3. Deux niveaux de maturité, une distinction essentielle
+Une technologie mûre ailleurs n’est pas encore mûre au Congo. Elle doit fonctionner avec les
+matières premières, l’énergie, le climat, les compétences et les fournisseurs disponibles en RDC.
+Le Programme mesure donc deux niveaux distincts :
+
+ Niveau                  Ce qu’il mesure                                        Quand
+
+ Niveau d’origine        La maturité de votre technologie dans son pays ou      À l’entrée dans le
+                         ses marchés actuels ; TRL 9 exigé à l’entrée           guichet
+
+ Niveau local            La maturité du procédé transféré dans son              Aux mois 0, 6, 12, 24 et
+                         environnement congolais, sur la même grille            36 du transfert
+
+  NOTRE OBJECTIF
+  100 brevets industriels étrangers transférés à des entreprises congolaises et produits au
+  Congo. Cet objectif est prévisionnel : il dépend des technologies proposées, des partenaires et
+  des marchés.
+
+
+
+  CE QU’IL FAUT RETENIR
+  Le guichet n’achète pas de brevets et ne les revend pas. Il organise un transfert vérifié entre
+  vous et une entreprise congolaise, puis il en mesure le résultat.
+                                                                                 GCL-GBC-2026-01 · 25
+
+
+
+
+CHAPITRE 9
+
+Les critères d’entrée
+9.1. Les conditions obligatoires
+ Critère               Ce qui est attendu                       Preuves
+
+ Maturité TRL 9        Technologie exploitée                    Références de clients, volumes
+                       commercialement, dans son pays ou        vendus, durée d’exploitation
+                       ailleurs
+
+ Droits sur la         Être titulaire du brevet ou du savoir-   Titres de brevet, contrats de licence,
+ technologie           faire, ou autorisé à le concéder         chaîne des droits
+
+ Conformité            Produit conforme aux normes et           Certificats, homologations,
+ réglementaire         autorisations exigées sur ses marchés    autorisations
+                       actuels
+
+ Transférabilité       Technologie qui peut être apprise,       Description du procédé, besoins en
+                       produite et entretenue par une           équipements, en compétences et en
+                       entreprise congolaise                    intrants
+
+ Intégrité             Absence de condamnation pour             Déclaration sur l’honneur,
+                       corruption, fraude ou contrefaçon ;      vérifications du Programme
+                       respect des sanctions internationales
+
+9.2. Les critères qui renforcent votre dossier
+  • La technologie remplace un produit aujourd’hui importé par les grandes entreprises
+    ou l’État congolais.
+  • Elle peut utiliser des matières premières ou des intrants disponibles en RDC.
+  • Elle crée des emplois qualifiés et peut être entretenue par des techniciens congolais.
+  • Vous êtes prêt à former le personnel du partenaire et à l’assister pendant la montée en
+    cadence.
+  • Un acheteur installé en RDC a déjà exprimé un besoin pour ce produit, ou un « verrou
+    technique » correspondant a été déposé sur la plateforme.
+
+9.3. Les technologies que le guichet n’accepte pas
+  • Les technologies dont l’origine ou la propriété ne peut pas être établie, et les biens à
+    double usage soumis à restrictions (hors dispositions particulières du guichet défense
+    et sécurité).
+                                                                                 GCL-GBC-2026-01 · 26
+
+
+
+
+  • Les technologies dont l’impact social ou environnemental serait contraire aux
+    sauvegardes appliquées par le Programme (criblage social et environnemental selon la
+    procédure SESP).
+  • Les technologies au stade du prototype ou du laboratoire : elles relèvent d’autres
+    parcours du Programme, notamment la co-recherche avec les universités congolaises.
+
+
+CHAPITRE 10
+
+Les trois formules de partenariat
+Le guichet propose trois formules. Le choix se fait au cas par cas, selon la technologie, le
+partenaire congolais, le marché et vos préférences.
+
+10.1. Formule A — La licence à une entreprise congolaise existante
+Vous concédez à une MPME congolaise le droit de fabriquer et de vendre votre produit en RDC,
+et, le cas échéant, dans d’autres pays convenus.
+  • Pour vous : une rémunération sous forme de droit d’entrée et de redevances, sans
+    investissement en capital.
+  • Pour le partenaire : l’accès à une technologie éprouvée, une formation et une
+    assistance technique.
+  • Une MPME existante qui choisit la licence sans ouvrir son capital verse au Programme
+    une redevance d’accompagnement au transfert, distincte de vos redevances :
+    proportionnelle aux ventes des produits fabriqués sous licence, due seulement à partir
+    de la première vente, limitée dans le temps, plafonnée, et réduite les années où
+    l’entreprise atteint l’IVP de référence.
+
+10.2. Formule B — La cession
+Vous cédez définitivement à l’entreprise congolaise vos droits sur la technologie pour le territoire
+convenu. Cette formule convient notamment aux brevets proches de leur fin de vie ou aux
+technologies que vous n’exploitez plus sur ce marché.
+
+10.3. Formule C — La société commune (guichet Co-Research & Tech Transfer)
+Une nouvelle société de droit congolais est créée pour produire la technologie. Elle associe des
+entrepreneurs congolais, le cas échéant le détenteur de la technologie, et GCL Group SAS.
+  • La répartition du capital se fait conformément à la réglementation congolaise en
+    vigueur.
+                                                                                  GCL-GBC-2026-01 · 27
+
+
+
+
+ • GCL Group SAS détient sa participation en son nom propre. Elle la cède à terme aux
+   associés congolais ou lors d’une introduction en bourse.
+ • Lorsque GCL Group SAS détient une participation, la situation est déclarée aux
+   donneurs d’ordre concernés et l’évaluation de l’entreprise est confiée à une équipe
+   distincte.
+                        A. Licence              B. Cession                C. Société commune
+
+Vous restez             Oui                     Non, pour le territoire   Oui, ou apport à la société
+propriétaire                                    cédé
+
+Votre rémunération      Droit d’entrée et       Prix de cession           Dividendes, plus-value,
+                        redevances                                        redevances éventuelles
+
+Votre engagement        Formation, assistance   Transfert du savoir-      Gouvernance, formation,
+                                                faire                     assistance
+
+Durée type              Durée de la licence     Ponctuelle                Durée de vie de la société
+
+Convient quand          Un partenaire solide    Vous quittez ce           Aucun partenaire ne peut
+                        existe déjà             marché                    porter seul la production
+
+ OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+ Le modèle économique du guichet n’a pas de montant fixe : il dépend de la valeur du brevet et
+ du marché. Aucun montant n’est donc indiqué dans ce pack. Les conditions financières sont
+ négociées pour chaque partenariat et écrites dans la convention.
+                                                                                     GCL-GBC-2026-01 · 28
+
+
+
+
+CHAPITRE 11
+
+Ce que vous apporte le Programme
+Service                   Contenu
+
+Visibilité ciblée         Présentation de votre technologie aux acheteurs et aux MPME, par secteur
+                          et par guichet
+
+Partenaires vérifiés      MPME diagnostiquées sur la Grille IVP-MPME, avec vérification des
+                          bénéficiaires effectifs et clause d’exclusion des prête-noms
+
+Ingénieurs prêts à se     Réserve des ingénieurs du transfert technologique : ingénieurs et
+former                    techniciens congolais vérifiés, classés par secteur, prêts à partir se former
+                          chez vous dès la signature, avec un engagement de retour et de restitution
+
+Lien avec la demande      Verrous techniques déposés par les donneurs d’ordre ; possibilité de
+                          contrats de marché réservé (Commande Ferme)
+
+Adaptation locale         Chercheurs et laboratoires congolais mobilisables par le Mémoire-projet
+                          d’entreprise pour adapter la technologie aux intrants locaux
+
+Validation                Accès aux sites de validation et aux lots pilotes chez un donneur d’ordre
+                          (niveaux TRL 7 à 9 en conditions locales)
+
+Industrialisation         Dossier technique d’industrialisation (DTI), Bootcamp industriel NMVF pour
+                          les fondateurs de sociétés industrielles
+
+Financement               Orientation vers les dispositifs de financement du Programme et ses
+                          partenaires ; Cash-Flow Direct pour le préfinancement des commandes
+                          (ouverture prévue le 31 décembre 2027)
+
+Institutions              Mise en relation avec les points focaux du Programme dans les ministères
+                          concernés
+
+Suivi                     Mesure de la maturité locale à 0, 6, 12, 24 et 36 mois ; rapports partagés
+                          avec les parties
+
+ NOTRE CONSEIL
+ Le meilleur dossier n’est pas celui qui présente la technologie la plus avancée, mais celui qui
+ répond au besoin d’un acheteur congolais identifié. Avant de vous inscrire, consultez les verrous
+ techniques publiés sur la plateforme.
+                                                                                  GCL-GBC-2026-01 · 29
+
+
+
+
+CHAPITRE 12
+
+Financer l’usine et le transfert
+La licence ne suffit pas : il faut des machines, un local, un fonds de roulement. Ce chapitre
+montre qui peut payer quoi.
+
+12.1. Qui paie quoi, en principe
+ Poste                        Qui le finance en général        Remarques
+
+ Vérification du TRL 9        Le détenteur                     Sur devis accepté ; prise en charge
+                                                               par le Programme pour les 20
+                                                               Partenaires technologiques
+                                                               fondateurs
+
+ Droit d’entrée de la         L’entreprise congolaise          Peut être échelonné entre la
+ licence                                                       signature et la mise en service
+
+ Équipements et local         L’entreprise congolaise ou la    Fonds propres, crédit, crédit-bail,
+                              société commune                  institutions de financement
+
+ Formation et assistance      Prévu dans la convention         Inclus dans le droit d’entrée ou
+                                                               facturé à part
+
+ Adaptation aux intrants      Selon le sujet                   Un Mémoire-projet d’entreprise peut
+ locaux                                                        être mobilisé
+
+ Fonds de roulement des       L’entreprise congolaise          Cash-Flow Direct à partir du 31
+ premières commandes                                           décembre 2027
+
+12.2. Les sources de financement à mobiliser
+  • Les institutions de financement du développement, africaines et internationales, qui
+    financent l’industrie et les PME (banques de développement, sociétés financières du
+    secteur privé, banques d’import-export).
+  • Les agences de crédit à l’exportation de votre pays : elles peuvent financer ou
+    garantir la vente de vos équipements à l’entreprise congolaise.
+  • Les programmes de coopération de votre pays : de nombreux pays financent le
+    transfert de technologie et la formation dans les pays partenaires. Le Programme peut
+    vous aider à les solliciter, notamment dans le cadre des accords de coopération signés
+    par la RDC.
+                                                                                  GCL-GBC-2026-01 · 30
+
+
+
+
+ • Votre apport en nature : en formule C, vos équipements ou votre savoir-faire peuvent
+   constituer votre apport au capital de la société commune.
+ • Les banques congolaises et le crédit-bail, pour les équipements standard.
+
+12.3. Ce que fait le Programme
+ • Il prépare avec l’entreprise congolaise un dossier de financement fondé sur le
+   diagnostic, le plan de transfert et les lettres d’intérêt des acheteurs.
+ • Il présente ce dossier à ses partenaires financiers et aux institutions concernées.
+ • Il oriente vers la Commande Ferme, qui sécurise un débouché, et vers Cash-Flow
+   Direct pour le préfinancement des commandes.
+ OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+ Le Programme n’est pas une banque et ne garantit pas le financement. Il rend le projet
+ finançable en apportant la preuve : diagnostic, audit, maturité mesurée, marché identifié.
+                                                                                   GCL-GBC-2026-01 · 31
+
+
+
+
+CHAPITRE 13
+
+Un exemple de partenariat
+L’exemple ci-dessous est fictif. Les chiffres sont illustratifs : ils servent à montrer le déroulement
+et l’ordre de grandeur, pas à fixer des conditions.
+
+  LE CAS
+  Un fabricant étranger de pompes centrifuges pour l’industrie minière (technologie brevetée,
+  TRL 9, plus de dix ans d’exploitation) concède une licence à une MPME de Lubumbashi,
+  classée B sur la Grille IVP-MPME, spécialisée dans la chaudronnerie et la maintenance.
+  Durée de la licence : sept ans. Territoire : RDC. Droit d’entrée : 150 000 USD, payé en deux
+  tranches. Redevance : 4 % du chiffre d’affaires net des pompes fabriquées sous licence.
+
+
+13.1. Le calendrier
+ Période            Étape                                                   Maturité locale
+
+ Mois 0             Signature ; première tranche du droit d’entrée ;        Niveau de départ
+                    enregistrement de la licence
+
+ Mois 1 à 6         Formation ; installation des équipements ; premiers     Mesure au mois 6
+                    essais
+
+ Mois 7 à 12        Lots pilotes chez deux sociétés minières ; seconde      Mesure au mois 12
+                    tranche du droit d’entrée
+
+ Mois 13 à 24       Production régulière ; premières redevances             Mesure au mois 24
+
+ Mois 25 à 36       Montée en cadence ; corps de pompe coulés               Mesure au mois 36
+                    localement
+                                                                                   GCL-GBC-2026-01 · 32
+
+
+
+
+13.2. Ce que reçoit le détenteur
+ Année                                 Ventes de pompes sous             Redevance de 4 % (USD)
+                                       licence (USD)
+
+ Année 1 (après la première vente)     1 200 000                         48 000
+
+ Année 2                               2 500 000                         100 000
+
+ Année 3                               4 000 000                         160 000
+
+ Année 4                               5 000 000                         200 000
+
+ Année 5                               5 000 000                         200 000
+
+ Total sur cinq ans                    17 700 000                        708 000
+
+Avec le droit d’entrée, le détenteur perçoit 858 000 USD bruts sur la période. Après la retenue à
+la source de 20 % applicable aux redevances en l’absence de convention fiscale (voir le chapitre
+24), il reçoit environ 686 400 USD nets, sans avoir investi en capital. Il peut en outre vendre à la
+MPME les pièces qu’elle ne fabrique pas encore.
+
+13.3. Ce que gagne le Congo
+  • Des pompes produites et entretenues sur place, livrées plus vite qu’à l’importation.
+  • Des emplois qualifiés en chaudronnerie, usinage et maintenance.
+  • Une part croissante de pièces fabriquées localement, mesurée par l’IVP de l’entreprise.
+  OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+  La MPME verse en outre au Programme la redevance d’accompagnement au transfert décrite au
+  chapitre 10. Elle est à la charge de la MPME et ne réduit pas les sommes que reçoit le détenteur.
+                                                                                     GCL-GBC-2026-01 · 33
+
+
+
+
+PARTIE III
+
+Votre parcours, étape par étape
+
+CHAPITRE 14
+
+Étape 1 — L’inscription
+
+   ÉTAPE 1
+
+   Inscription et fiche FE-GCL-BREVET-2026
+   Vous créez votre compte sur la plateforme et remplissez la fiche d’enregistrement du détenteur de
+   brevet.
+
+
+
+L’inscription se fait en ligne, à l’adresse generationcontenulocal.cd/guichet-brevets, en
+choisissant le profil « Détenteur de brevet / technologie ».
+                                                                                        GCL-GBC-2026-01 · 34
+
+
+
+
+14.1. Le contenu de la fiche d’enregistrement
+ Rubrique                  Informations demandées
+
+ Identité                  Raison sociale ou nom, pays, adresse, représentant légal, personne de
+                           contact
+
+ Technologie               Intitulé, description non confidentielle, domaine, guichet sectoriel visé
+
+ Titres                    Numéros et pays des brevets, dates de dépôt et d’expiration, situation en
+                           RDC
+
+ Maturité                  Niveau TRL revendiqué et preuves de l’exploitation commerciale
+
+ Production                Équipements, intrants, énergie, compétences et volume minimal de
+                           production
+
+ Formule souhaitée         Licence, cession, société commune, ou ouverture aux trois
+
+ Engagements               Formation, assistance technique, exclusivité éventuelle
+
+ Déclarations              Intégrité, sanctions, consentement au traitement des données
+
+  CE QUI EST GRATUIT, CE QUI EST À VOTRE CHARGE
+  L’inscription sur la plateforme et le dépôt de la fiche sont gratuits.
+  Les frais de la vérification du TRL 9 (examen des preuves, démonstration, déplacement des
+  évaluateurs ou visite d’une installation de référence) sont à la charge du détenteur de la
+  technologie. Le devis vous est communiqué avant le début de la vérification ; la vérification ne
+  commence qu’après votre accord.
+  Exception : pour les 20 Partenaires technologiques fondateurs, ces frais sont pris en
+  charge par le Programme (chapitre 7).
+
+
+14.2. Ce qui se passe ensuite
+  • Vous recevez un accusé de réception et un numéro de dossier.
+  • Le responsable du suivi contrôle la complétude du dossier sous cinq jours ouvrables.
+    Un dossier incomplet vous est renvoyé avec la liste des pièces manquantes.
+  • Un interlocuteur unique vous est désigné pour toute la durée du parcours.
+                                                                                         GCL-GBC-2026-01 · 35
+
+
+
+
+CHAPITRE 15
+
+Étape 2 — La vérification du TRL 9
+
+     ÉTAPE 2
+
+     Vérification de la maturité d’origine
+     Le Comité technique vérifie que votre technologie est réellement éprouvée.
+
+
+
+Le Comité technique examine les preuves de l’exploitation commerciale selon les critères du TRL
+9 de la grille de maturité du Programme (GCL-TRL-2026-01).
+
+Le Comité technique réunit des experts du Programme et une personnalité indépendante ; sa
+composition sera publiée en 2027.
+
+15.1. Les preuves attendues
+  • Des références de clients, avec leur accord pour être contactés.
+  • Les volumes vendus et la durée d’exploitation de la technologie.
+  • Les certificats, homologations et autorisations obtenus sur vos marchés et, le cas
+    échéant, des rapports d’essais ou d’audits qualité.
+  • Les frais de vérification sont à votre charge ; ils vous sont annoncés par devis avant
+    le début de l’examen. Ils sont pris en charge par le Programme pour les 20 Partenaires
+    technologiques fondateurs.
+  CE QU’IL FAUT RETENIR
+  Une technologie dont le TRL 9 n’est pas vérifié n’est pas présentée aux partenaires congolais.
+  Cette rigueur protège aussi votre réputation.
+
+
+15.2. Le déroulement
+ Étape      Acteur                            Action
+
+ 1          Responsable du suivi              Contrôle de complétude, sous cinq jours ouvrables
+
+ 2          Rapporteur du Comité              Examen des preuves ; demandes de précisions
+            technique
+
+ 3          Comité technique                  Démonstration sur site, visite d’une installation de référence
+                                              ou démonstration à distance
+                                                                                         GCL-GBC-2026-01 · 36
+
+
+
+
+ Étape      Acteur                           Action
+
+ 4          Comité technique                 Décision motivée : TRL 9 vérifié, demande de compléments
+                                             ou refus
+
+ 5          Programme                        Notification écrite ; possibilité de recours selon le règlement
+                                             des jurys et comités
+
+
+
+CHAPITRE 16
+
+Étape 3 — La fiche technologie et la mise en
+relation
+
+     ÉTAPE 3
+
+     Publication et mise en relation
+     Votre technologie est présentée aux acheteurs et aux MPME, sans divulguer vos secrets.
+
+
+
+16.1. La fiche technologie
+Le Programme rédige avec vous une fiche technologie non confidentielle : le besoin couvert,
+les performances, les conditions de production et la formule souhaitée. Vous validez la fiche
+avant toute diffusion.
+
+16.2. Où elle est diffusée
+  • Dans le tableau de bord des MPME et start-up inscrites sur la plateforme, selon leur
+    secteur.
+  • Dans le tableau de bord des donneurs d’ordre, qui peuvent signaler leur intérêt ou
+    rapprocher votre technologie de leurs verrous techniques.
+  • Lors des événements du Programme, qui se tiennent sur invitation.
+
+16.3. Le rapprochement avec les verrous techniques
+Les donneurs d’ordre déposent sur la plateforme leurs « verrous techniques », c’est-à-dire les
+besoins qu’ils ne parviennent pas à satisfaire localement. Une entreprise peut déposer un verrou
+de manière anonyme, à condition de déclarer son identité au Programme. Le guichet rapproche
+ces verrous des technologies inscrites.
+                                                                                       GCL-GBC-2026-01 · 37
+
+
+
+
+16.4. Les informations confidentielles
+Aucune information confidentielle n’est transmise à un candidat sans un accord de
+confidentialité signé au préalable. Voir le chapitre 22.
+
+
+
+CHAPITRE 17
+
+Étape 4 — Le choix du partenaire congolais
+
+   ÉTAPE 4
+
+   Qualification du partenaire
+   Les entreprises candidates sont diagnostiquées et vérifiées avant toute négociation.
+
+
+
+17.1. Comment le partenaire est évalué
+ Élément                      Ce que vérifie le Programme
+
+ Diagnostic IVP-MPME          Classement de D à A sur cinq piliers ; Attestation GCL pour les classes A
+                              et B
+
+ Propriété réelle             Déclaration des bénéficiaires effectifs ; clause d’exclusion des prête-noms
+
+ Social                       Veto social en cas de manquement grave envers les travailleurs
+
+ Capacité technique           Locaux, équipements, personnel, accès à l’énergie et aux intrants
+
+ Capacité financière          Situation financière, capacité d’investissement et de cofinancement
+
+ Accès au marché              Lettres d’intérêt ou relations existantes avec des acheteurs
+
+17.2. Votre rôle dans le choix
+  • Le Programme vous présente une liste restreinte de candidats qualifiés, avec leur
+    diagnostic.
+  • Vous rencontrez les candidats, sur place ou à distance, et visitez leurs installations.
+  • Le choix final vous appartient, avec le partenaire. Le Programme ne vous impose
+    aucun partenaire.
+  • Si aucun candidat ne convient, le Programme peut proposer la formule de la société
+    commune (formule C).
+                                                                                     GCL-GBC-2026-01 · 38
+
+
+
+
+CHAPITRE 18
+
+Étape 5 — La négociation et la signature
+
+  ÉTAPE 5
+
+  Convention de partenariat
+  Les parties négocient et signent une convention, puis accomplissent les formalités en RDC.
+
+
+
+18.1. Le contenu de la convention
+ • L’objet, le territoire, la durée et l’éventuelle exclusivité.
+ • Les conditions financières (droit d’entrée, redevances, prix de cession ou participation
+   au capital).
+ • Le programme de transfert : documentation, formation, assistance, jalons.
+ • La propriété des améliorations développées au Congo.
+ • Les obligations de qualité, de confidentialité et de conformité.
+ • Les engagements de suivi auprès du Programme (mesure de la maturité locale).
+ • Le droit applicable et le mode de règlement des différends.
+
+18.2. Les formalités en RDC
+ DISPOSITION LÉGALE
+ Au regard de la Loi n° 82-001 du 7 janvier 1982 régissant la propriété industrielle : tout contrat de
+ licence volontaire doit être écrit, signé, déposé en original et enregistré auprès du ministère ayant
+ la propriété industrielle dans ses attributions (art. 65), dans les trois mois de son octroi (art. 83).
+ Les cessions de droits doivent être constatées par écrit et inscrites au registre, à peine de nullité
+ (art. 50).
+
+ • Selon la règle du Programme, les frais de dépôt du brevet en RDC sont à la charge
+   de l’entreprise bénéficiaire du transfert.
+ • Le Programme vous aide à identifier les formalités, mais chaque partie reste
+   responsable de ses obligations légales, fiscales et douanières.
+ NOTRE CONSEIL
+ Faites relire la convention par un conseil connaissant le droit congolais. Le Programme peut vous
+ orienter vers des professionnels, sans recommandation exclusive.
+                                                                                           GCL-GBC-2026-01 · 39
+
+
+
+
+CHAPITRE 19
+
+Étape 6 — Le transfert et la maturité locale
+
+   ÉTAPE 6
+
+   Transfert accompagné
+   La technologie est apprise, adaptée et validée dans les conditions congolaises.
+
+
+
+19.1. Les phases du transfert
+ Phase                     Contenu                                                Mesure de la maturité
+                                                                                  locale
+
+ Préparation               Documentation, plan de formation, commande             Mois 0 : niveau de départ
+                           des équipements, adaptation des intrants
+
+ Installation et           Montage, mise en service, formation du                 Mois 6
+ formation                 personnel, premiers essais
+
+ Validation                Lots pilotes, essais chez un donneur d’ordre,          Mois 12
+                           contrôle qualité, ajustements
+
+ Montée en cadence         Production régulière, intégration de fournisseurs      Mois 24
+                           locaux
+
+ Maîtrise                  Production autonome, maintenance assurée               Mois 36
+                           localement
+
+19.2. Les outils mobilisés
+  • La grille de maturité du Programme mesure le niveau local à chaque jalon.
+  • Le Dossier technique d’industrialisation (DTI) documente le procédé tel qu’il est
+    réellement mis en œuvre au Congo.
+  • Les sites de validation et les lots pilotes chez un donneur d’ordre valident les niveaux
+    7 à 9 en conditions réelles ; les étudiants-chercheurs du Mémoire-projet d’entreprise
+    peuvent adapter le procédé ou remplacer un intrant importé.
+  CE QU’IL FAUT RETENIR
+  C’est le niveau de maturité local, et non celui d’origine, qui dit si le transfert a réussi. Il alimente
+  aussi les indicateurs d’impact du Programme.
+                                                                                    GCL-GBC-2026-01 · 40
+
+
+
+
+CHAPITRE 20
+
+Étape 7 — La production, le marché et le suivi
+
+  ÉTAPE 7
+
+  Production et accès au marché
+  L’entreprise congolaise produit, vend et progresse ; le Programme continue de suivre.
+
+
+
+ • Référencement : l’entreprise attestée est présentée aux donneurs d’ordre dans le
+   guichet sectoriel concerné.
+ • Commande Ferme : lorsque des contrats de marché réservé sont conclus avec des
+   donneurs d’ordre, la production localisée peut y prétendre, selon les conditions du
+   dispositif.
+ • Valeur partagée : le Programme mesure la part de la valeur qui reste au Congo par
+   l’Indice de valeur partagée (IVP), dont le seuil de référence est 0,65.
+ • Suivi : le Programme suit l’entreprise pendant toute la durée de mesure de la maturité
+   locale et publie, avec l’accord des parties, les réussites du guichet.
+ OUTIL PROPRE AU PROGRAMME — PAS UN INSTRUMENT DE L’ÉTAT
+ IVP = (S + F + R + E + P) / CF : salaires, achats aux fournisseurs locaux, recherche, impôts et
+ bénéfices revenant à des associés congolais, rapportés au chiffre d’affaires. Les redevances
+ versées à l’étranger sont légitimes ; elles ne sont simplement pas comptées dans la valeur
+ retenue au Congo.
+                                                                                   GCL-GBC-2026-01 · 41
+
+
+
+
+PARTIE IV
+
+Protéger votre propriété intellectuelle en RDC
+
+CHAPITRE 21
+
+Le cadre juridique congolais
+Un brevet ne protège l’invention que dans les pays où il a été déposé et maintenu. Avant tout
+transfert, vérifiez la situation de votre technologie en RDC.
+
+21.1. Les textes applicables
+  DISPOSITION LÉGALE
+  Loi n° 82-001 du 7 janvier 1982 régissant la propriété industrielle.
+  Convention de Paris pour la protection de la propriété industrielle : la RDC y est partie depuis le
+  31 janvier 1975 ; une demande déposée en RDC peut revendiquer la priorité d’une demande
+  antérieure déposée dans un autre pays de l’Union de Paris.
+  Accord de l’OMC sur les ADPIC : la RDC est membre de l’Organisation mondiale du
+  commerce.
+                                                                                         GCL-GBC-2026-01 · 42
+
+
+
+
+21.2. Ce qu’il faut savoir
+ Sujet                Règle                                                               Source
+
+ Voie de dépôt        Dépôt national uniquement : la RDC n’est partie ni au Traité        OMPI
+                      de coopération en matière de brevets (PCT), ni à l’OAPI, ni à
+                      l’ARIPO
+
+ Types de             Brevet d’invention, brevet de perfectionnement et brevet            Loi 82-001, art. 5
+ brevets              d’importation (pour une invention déjà brevetée à l’étranger)
+
+ Durée                Vingt ans à compter du dépôt de la demande (quinze ans              Art. 36 et 37
+                      pour les inventions relatives aux médicaments) ; les brevets
+                      d’importation et de perfectionnement prennent fin avec le
+                      brevet principal
+
+ Mandataire           Un déposant non congolais domicilié à l’étranger doit élire         Art. 18
+                      domicile chez un mandataire congolais
+
+ Licences             Contrat écrit, déposé et enregistré au ministère, dans les trois    Art. 65 et 83
+                      mois
+
+ Opposabilité         Brevets et licences ne sont opposables aux tiers qu’après           Art. 60
+                      publication
+
+ Cessions             Écrit et inscription au registre, à peine de nullité                Art. 50
+
+ Exploitation         Le titulaire doit exploiter ou faire exploiter industriellement     Art. 54 et 64 à 82
+                      l’invention en RDC dans les délais légaux ; à défaut, des
+                      licences non volontaires peuvent être demandées
+
+Ce dernier point mérite votre attention : en droit congolais, un brevet qui n’est pas exploité dans
+le pays peut faire l’objet de licences non volontaires. Une licence ou une société commune
+organisée par le guichet est une manière d’exploiter votre invention en RDC, dans un cadre que
+vous maîtrisez.
+
+  À NOTER
+  Le résumé ci-dessus a été établi à partir du texte de la Loi n° 82-001 publié par l’OMPI (WIPO
+  Lex) et des informations de l’OMPI sur l’adhésion de la RDC aux traités. Il ne remplace pas l’avis
+  d’un juriste en propriété industrielle : vérifiez les éventuelles modifications réglementaires et les
+  taxes en vigueur au moment du dépôt.
+
+  NOTRE CONSEIL
+  Si votre technologie n’est pas protégée en RDC, son exploitation y est libre pour tous. Vous
+  gardez cependant tout l’intérêt d’un partenariat : votre savoir-faire, vos procédés, votre marque,
+  votre formation et votre assistance ne se copient pas.
+                                                                               GCL-GBC-2026-01 · 43
+
+
+
+
+CHAPITRE 22
+
+La confidentialité et les règles du Programme
+22.1. Avant la divulgation
+  • Un accord de confidentialité est signé avec chaque candidat avant toute transmission
+    d’information confidentielle.
+  • Vous décidez du niveau d’information divulgué à chaque étape : fiche publique, dossier
+    technique restreint, documentation complète après signature.
+  • Le personnel du Programme, les membres du Comité technique et les auditeurs sont
+    tenus au secret et déclarent leurs conflits d’intérêts.
+
+22.2. La propriété intellectuelle dans le Programme
+  • Le Programme applique des règles par défaut, ajustables par convention, sans
+    pourcentage figé.
+  • Vos droits antérieurs restent les vôtres. La convention précise la propriété et l’usage
+    des améliorations développées au Congo.
+  • Lorsqu’un étudiant-chercheur ou un laboratoire congolais contribue à l’adaptation de la
+    technologie, ses droits et sa reconnaissance sont fixés dans la convention du projet.
+  • Le Programme ne dépose pas de brevet en son nom sur votre technologie.
+
+22.3. La lutte contre la contrefaçon
+Le Programme refuse tout projet qui reproduirait sans droit une technologie protégée. Si une
+entreprise accompagnée par le Programme exploitait votre technologie sans autorisation, vous
+pouvez le signaler à l’adresse d’intégrité du Programme ; le dossier est traité selon les règles
+d’éthique et peut entraîner l’exclusion de l’entreprise.
+                                                                                     GCL-GBC-2026-01 · 44
+
+
+
+
+PARTIE V
+
+Investir en sécurité
+
+CHAPITRE 23
+
+Les garanties juridiques
+Les premières questions d’un investisseur étranger portent sur la sécurité de son investissement
+et la possibilité de faire valoir ses droits. Le droit congolais apporte plusieurs garanties.
+
+23.1. Le Code des investissements
+  DISPOSITION LÉGALE
+  La loi n° 004/2002 du 21 février 2002 portant Code des investissements offre un cadre libéral
+  : les investisseurs étrangers opèrent dans les mêmes conditions que les investisseurs nationaux,
+  avec des garanties de rapatriement des bénéfices et de protection contre l’expropriation.
+  Pour bénéficier des avantages du Code, un agrément doit être obtenu auprès de l’Agence
+  nationale pour la promotion des investissements (ANAPI) avant la réalisation de
+  l’investissement.
+
+
+23.2. Le règlement des différends
+ Instrument                       Ce qu’il apporte
+
+ Convention du CIRDI (Banque      Ratifiée par la RDC le 29 avril 1970 : arbitrage international des
+ mondiale)                        différends entre un État et un investisseur étranger
+
+ OHADA                            La RDC a adhéré à l’Organisation pour l’harmonisation en Afrique du
+                                  droit des affaires (loi d’autorisation n° 10/002 du 11 février 2010) :
+                                  droit des sociétés, des sûretés et de l’arbitrage commun à dix-sept
+                                  États
+
+ Convention de New York           La RDC y est partie : les sentences arbitrales étrangères peuvent
+                                  être reconnues et exécutées en RDC
+                                                                                 GCL-GBC-2026-01 · 45
+
+
+
+
+23.3. Les zones économiques spéciales
+La loi n° 14/022 du 7 juillet 2014 fixe le régime des zones économiques spéciales. Elle a été
+modifiée par l’ordonnance-loi n° 23/021 du 11 septembre 2023, qui inscrit désormais dans la loi
+les avantages fiscaux, parafiscaux et douaniers accordés dans ces zones. Une production à
+grande échelle issue du guichet peut s’y installer ; le Hub de validation du NMVF, lui, sert aux lots
+pilotes.
+
+  NOTRE CONSEIL
+  Faites valider par votre conseil le régime le plus avantageux pour votre projet (Code des
+  investissements, zone économique spéciale ou droit commun) : ces régimes ne se cumulent pas
+  toujours.
+                                                                                 GCL-GBC-2026-01 · 46
+
+
+
+
+CHAPITRE 24
+
+Être payé : redevances, change et fiscalité
+24.1. La fiscalité des sommes que vous recevez
+ Paiement                     Traitement en RDC                                   Source
+
+ Redevances (licence,         Retenue à la source de 20 %, calculée sur le        PwC Worldwide
+ savoir-faire)                montant net des redevances. Si l’entreprise         Tax Summaries
+                              congolaise prend la retenue à sa charge, le taux
+                              effectif est de 25 %
+
+ Prestations de services      Retenue à la source de 14 % sur les services        KPMG, guide
+ (assistance technique,       rendus par des non-résidents                        fiscal RDC
+ formation facturées à
+ part)
+
+ Dividendes (formule C)       Retenue à la source de 20 % en principe             EY, guide fiscal
+                                                                                  mondial
+
+24.2. Les conventions fiscales
+La RDC applique des conventions de non-double imposition avec la Belgique et l’Afrique du
+Sud, qui prévoient des taux réduits pour les dividendes, les intérêts et les redevances. Pour les
+autres pays, la retenue congolaise s’applique au taux de droit commun ; selon la législation de
+votre pays, elle peut ouvrir droit à un crédit d’impôt.
+
+24.3. Le transfert des sommes à l’étranger
+  • Les redevances et droits de licence font partie des opérations de services encadrées
+    par la réglementation du change de la Banque Centrale du Congo : elles se fondent
+    sur un contrat et passent par une banque agréée.
+  • Le Code des investissements garantit le rapatriement des bénéfices de
+    l’investissement.
+  • Un contrat de licence enregistré au ministère (chapitre 18) et des factures conformes
+    facilitent le transfert.
+                                                                                               GCL-GBC-2026-01 · 47
+
+
+
+
+  À NOTER
+  Les taux et les règles de change résumés ici proviennent de guides fiscaux internationaux et ne
+  remplacent pas l’avis d’un fiscaliste et d’une banque agréée en RDC, à consulter au regard de la
+  loi de finances et de la réglementation du change en vigueur à la date de signature.
+
+  CE QU’IL FAUT RETENIR
+  Prévoyez dans la convention qui supporte la retenue à la source, la monnaie de paiement et la
+  banque intervenante. Ces trois points évitent la plupart des litiges sur les redevances.
+
+
+
+CHAPITRE 25
+
+Les risques et la manière de s’en protéger
+Le Programme ne cache pas les risques. Il aide à les identifier et à s’en protéger.
+
+ Risque                 Réalité                                         Protection
+
+ Sécurité               L’est du pays connaît des conflits ; les        Le Programme concentre ses premières
+                        primes d’assurance contre la violence           actions à Kinshasa, au Kongo Central et
+                        politique y ont fortement augmenté en           dans l’espace katangais ; analyse au
+                        2025                                            cas par cas
+
+ Risque                 Expropriation, inconvertibilité de la           Assurance de l’Agence pour l’assurance
+ politique              monnaie, rupture de contrat par une             du commerce en Afrique (ATI), dont la
+                        entité publique                                 RDC est membre ; garanties du Code
+                                                                        des investissements ; CIRDI
+
+ Partenaire             Retards, qualité insuffisante, difficultés      Diagnostic et audit préalables ; jalons de
+ défaillant             financières                                     maturité ; clauses de résiliation (chapitre
+                                                                        26)
+
+ Contrefaçon            Copie de la technologie                         Brevet déposé en RDC ; accord de
+                                                                        confidentialité ; exclusion des
+                                                                        entreprises qui contrefont
+
+ Paiement               Retard des redevances, contraintes de           Déclarations de ventes contrôlées ;
+                        change                                          banque agréée ; garanties prévues dans
+                                                                        la convention
+
+ Corruption             Sollicitations indues                           Règles d’intégrité du Programme ;
+                                                                        signalement confidentiel
+
+Sources : ATI, communiqué sur l’adhésion de la RDC ; Global Finance Magazine, novembre 2025.
+                                                                                         GCL-GBC-2026-01 · 48
+
+
+
+
+CHAPITRE 26
+
+Si le partenariat échoue
+Un détenteur de technologie doit savoir comment il récupère ses droits si les choses tournent
+mal. Le Programme recommande d’inscrire les clauses suivantes dans chaque convention.
+
+26.1. Les cas de résiliation
+  • Non-paiement des redevances après mise en demeure restée sans effet.
+  • Non-atteinte des jalons de maturité locale aux mois 12 et 24, sans plan de
+    redressement accepté.
+  • Contrefaçon, cession non autorisée, violation de la confidentialité.
+  • Faillite ou perte de l’Attestation GCL pour fraude ou manquement grave.
+
+26.2. Ce qui se passe à la résiliation
+ Mesure                   Contenu
+
+ Restitution              Retour de toute la documentation technique, des logiciels et des secrets de
+                          fabrication ; attestation de destruction des copies
+
+ Fin de l’exploitation    Arrêt de la fabrication sous licence ; écoulement des stocks selon des règles
+                          convenues
+
+ Radiation                Inscription de la fin de la licence au registre du ministère
+
+ Non-concurrence          Interdiction d’exploiter la technologie ou une copie pendant une durée
+                          convenue
+
+ Remplacement             Le Programme propose une nouvelle liste restreinte de partenaires qualifiés
+                          dans un délai convenu
+
+26.3. La médiation du Programme
+Avant toute résiliation, le Programme peut proposer une médiation et un plan de redressement :
+renfort de formation, ajustement du calendrier, recherche de financement. Il n’est pas juge : les
+droits des parties restent ceux de la convention et de son mode de règlement des différends.
+                                                                                  GCL-GBC-2026-01 · 49
+
+
+
+
+PARTIE VI
+
+Les règles du jeu
+
+CHAPITRE 27
+
+Nos engagements
+Engagement             Ce que cela signifie pour vous
+
+Transparence           Les critères, les étapes et les délais sont écrits et appliqués à tous de la
+                       même façon
+
+Neutralité             Le Programme ne favorise ni un pays, ni un partenaire ; toute participation
+                       de GCL Group SAS est déclarée
+
+Confidentialité        Vos informations ne sont diffusées qu’avec votre accord et sous accord de
+                       confidentialité
+
+Délais                 Contrôle de complétude sous cinq jours ouvrables ; décisions motivées et
+                       notifiées par écrit
+
+Interlocuteur unique   Une personne suit votre dossier du début à la fin
+
+Recours                Toute décision peut faire l’objet d’un recours selon le règlement des jurys et
+                       comités du Programme
+
+Aucune sollicitation   Aucun agent du Programme n’est autorisé à vous demander un paiement
+                       personnel, un cadeau ou un avantage
+                                                                          GCL-GBC-2026-01 · 50
+
+
+
+
+CHAPITRE 28
+
+Vos engagements
+ • Fournir des informations exactes et complètes, et signaler tout changement (cession
+   du brevet, litige, retrait d’une autorisation).
+ • Ne proposer que des technologies dont vous détenez les droits.
+ • Former réellement le personnel du partenaire et transférer le savoir-faire convenu.
+ • Respecter les lois congolaises, y compris en matière de fiscalité, de travail et de
+   change, et les sanctions internationales applicables.
+ • Ne verser aucun pot-de-vin ni avantage indu, à quiconque, pour obtenir un partenariat,
+   une autorisation ou un marché.
+ • Participer aux mesures de maturité locale aux jalons prévus.
+ • Respecter la charte graphique du Programme pour toute mention du partenariat.
+                                                                               GCL-GBC-2026-01 · 51
+
+
+
+
+CHAPITRE 29
+
+Intégrité, données et réclamations
+29.1. Signaler un problème
+Tout soupçon de corruption, de fraude, de contrefaçon ou de conflit d’intérêts peut être signalé de
+manière confidentielle à ethique@generationcontenulocal.cd. Aucune représaille n’est tolérée
+envers une personne qui signale de bonne foi.
+
+29.2. Vos données personnelles
+Les données que vous transmettez sont traitées par l’Incubateur Génération Contenu Local,
+responsable du traitement, conformément à sa Politique de protection des données et de sécurité
+informatique (GCL-PDS-2026-01). Pour exercer vos droits :
+protection.donnees@generationcontenulocal.cd.
+
+29.3. Réclamations et différends
+  • Une réclamation sur le service est adressée à votre interlocuteur, puis, sans réponse
+    satisfaisante, à la Coordination Générale.
+  • Une contestation d’une décision du Comité technique suit la procédure de recours du
+    Programme.
+  • Les différends entre vous et votre partenaire relèvent de la convention qui vous lie. Le
+    Programme peut proposer une médiation, sans être juge.
+                                                                             GCL-GBC-2026-01 · 52
+
+
+
+
+PARTIE VII
+
+En pratique
+
+CHAPITRE 30
+
+Préparer votre venue
+30.1. Ce que le Programme organise
+  • Un programme de visite : rencontres avec les MPME présélectionnées, visites
+    d’installations et de laboratoires, rencontres avec les acheteurs.
+  • Des rendez-vous institutionnels avec les points focaux du Programme dans les
+    ministères concernés, lorsque c’est utile.
+  • Un accompagnement par votre interlocuteur unique pendant votre séjour à Kinshasa
+    ou en province.
+  • La mission d’affaires de juin 2028, organisée autour du Local Content Share Award
+    (chapitre 7).
+
+30.2. Ce qui reste à votre charge
+  • Les formalités d’entrée sur le territoire, le transport, l’hébergement et l’assurance, sauf
+    pour la mission d’affaires de juin 2028, dont le Programme prend en charge le voyage,
+    l’hébergement et les déplacements des invités.
+  • Le choix de votre conseil juridique et de votre mandataire en propriété industrielle.
+
+30.3. Bon à savoir
+  • La langue officielle et des affaires est le français. Le Programme peut organiser
+    l’interprétation en anglais lors des rencontres.
+  • L’économie est largement dollarisée ; le franc congolais est la monnaie nationale.
+  • Les grands donneurs d’ordre sont présents à Kinshasa, au Kongo Central (ports) et
+    dans l’espace katangais (Haut-Katanga et Lualaba, pour les mines). Le Programme y
+    ouvre des antennes provinciales.
+                                                                                     GCL-GBC-2026-01 · 53
+
+
+
+
+  NOTRE CONSEIL
+  Avant votre départ, consultez les recommandations officielles de votre pays sur les formalités et
+  la sécurité, et l’ambassade de la RDC compétente pour le visa.
+
+
+
+CHAPITRE 31
+
+Calendrier et contacts
+31.1. Calendrier
+ Date                              Étape
+
+ 20 novembre 2026                  Ouverture de la plateforme et des inscriptions
+
+ 30 novembre 2026                  Lancement officiel du Programme, à Kinshasa
+
+ 30 novembre 2026                  Ouverture de l’appel à candidatures des détenteurs de technologies
+                                   (TRL 9) et de l’appel à verrous techniques des entreprises, le jour du
+                                   lancement
+
+ 30 juin 2027                      Clôture de l’offre Pionniers (Partenaires technologiques fondateurs)
+
+ 31 décembre 2027                  Ouverture prévue du service Cash-Flow Direct
+
+ 28 au 30 juin 2028                Mission d’affaires des détenteurs de technologies et Local Content
+                                   Share Award, à Kinshasa
+
+31.2. Contacts
+ Pour                              Contact
+
+ S’inscrire                        generationcontenulocal.cd/guichet-brevets
+
+ Guichet Brevets Clé en Main       brevets@generationcontenulocal.cd
+
+ Partenariats et transfert de      Kevin NGUNZA · partenariats@generationcontenulocal.cd · +243 82
+ technologie                       36 74 598
+
+ Informations générales            contact@generationcontenulocal.cd · +243 82 999 0005
+
+ Intégrité                         ethique@generationcontenulocal.cd
+
+ Données personnelles              protection.donnees@generationcontenulocal.cd
+
+ Siège                             Incubateur Génération Contenu Local, Boulevard Sendwe n° 5058,
+                                   Kalamu, Kinshasa
+                                                                                       GCL-GBC-2026-01 · 54
+
+
+
+
+ANNEXE A
+
+Check-list du dossier
+        Pièce
+
+☐       Fiche d’enregistrement FE-GCL-BREVET-2026 complétée
+
+☐       Titres de brevet (numéros, pays, dates de dépôt et d’expiration) ou description du savoir-faire
+
+☐       Preuve des droits : titularité, contrats de licence, chaîne des droits
+
+☐       Références de clients avec accord de contact
+
+☐       Volumes vendus et durée d’exploitation
+
+☐       Certificats, homologations et autorisations
+
+☐       Description non confidentielle de la technologie (fiche technologie)
+
+☐       Besoins de production : équipements, intrants, énergie, compétences, volume minimal
+
+☐       Formule souhaitée et engagements de formation et d’assistance
+
+☐       Déclaration d’intégrité et de conformité aux sanctions
+
+☐       Situation de la technologie en RDC (brevet déposé ou non)
+
+
+
+ANNEXE B
+
+Glossaire
+Terme                         Définition
+
+TRL                           Niveau de maturité technologique, de 1 (principe observé) à 9 (technologie
+                              éprouvée en exploitation commerciale), selon la grille du Programme GCL-
+                              TRL-2026-01
+
+MPME                          Micro, petites et moyennes entreprises ; les start-up sont une catégorie de
+                              bénéficiaires à part entière
+
+Donneur d’ordre               Grande entreprise ou acheteur public qui achète des biens et des services
+                              et confie de la sous-traitance
+                                                                               GCL-GBC-2026-01 · 55
+
+
+
+
+Terme                Définition
+
+Verrou technique     Besoin technique qu’un donneur d’ordre ne parvient pas à satisfaire
+                     localement
+
+Grille IVP-MPME      Grille de diagnostic du Programme, sur cinq piliers, qui classe les MPME
+                     de D à A
+
+Attestation GCL      Attestation délivrée par l’Incubateur aux MPME des classes A et B, après
+                     audit
+
+IVP                  Indice de valeur partagée : part de la valeur qui reste au Congo ; seuil de
+                     référence 0,65
+
+DTI                  Dossier technique d’industrialisation (GCL-DTI-2026-01)
+
+NMVF                 National Manufacturing Venture Fellowship, Bootcamp industriel du
+                     Programme
+
+Commande Ferme       Dispositif de contrats de marché réservé conclus avec des donneurs
+                     d’ordre
+
+Co-Research & Tech   Guichet qui crée des sociétés communes de droit congolais pour produire
+Transfer             des technologies transférées
+                                                                                  GCL-GBC-2026-01 · 56
+
+
+
+
+ANNEXE C
+
+Modèle d’accord de confidentialité — clauses
+essentielles
+Clause                   Contenu recommandé
+
+Parties                  Le détenteur ; le candidat congolais ; le Programme, comme facilitateur
+                         tenu au secret
+
+Informations protégées   Toute information technique, commerciale ou financière marquée
+                         confidentielle ou communiquée oralement puis confirmée par écrit
+
+Usage                    Uniquement pour évaluer le partenariat ; aucune ingénierie inverse
+
+Personnes autorisées     Liste nominative des personnes qui ont accès aux informations
+
+Durée                    Pendant les négociations et cinq ans après, ou plus pour les secrets de
+                         fabrication
+
+Restitution              Restitution ou destruction des informations à la fin des discussions
+
+Exceptions               Informations déjà publiques, déjà connues ou exigées par la loi
+
+Droit et litiges         Droit applicable et arbitrage, de préférence selon le droit OHADA ou un
+                         règlement international
+                                                                                      GCL-GBC-2026-01 · 57
+
+
+
+
+ANNEXE D
+
+Modèle de lettre d’intention
+[Lieu], le [date]
+
+Objet : Intention de partenariat pour la production de [technologie] en République Démocratique
+du Congo
+
+La société [détenteur], représentée par [nom, fonction], et la société [entreprise congolaise],
+représentée par [nom, fonction], déclarent leur intention d’étudier la production en RDC de
+[technologie], protégée par [brevet n°], dans le cadre du Guichet Brevets Clé en Main du
+Programme Génération Contenu Local.
+
+Les parties envisagent la formule [licence / cession / société commune]. Elles conviennent
+d’échanger les informations nécessaires sous accord de confidentialité, de réaliser une visite des
+installations et de négocier une convention dans un délai de [durée].
+
+La présente lettre n’emporte aucune obligation de conclure, à l’exception des engagements de
+confidentialité et de bonne foi.
+
+Signatures : [détenteur]      [entreprise congolaise]          Visa du Programme
+
+
+ANNEXE E
+
+Fiche de conditions d’une licence
+ Rubrique                   À négocier
+
+ Technologie et titres      Brevets, savoir-faire, marques, logiciels concernés
+
+ Territoire                 RDC, et le cas échéant d’autres pays de la région
+
+ Exclusivité                Exclusive, non exclusive, exclusive pour un secteur
+
+ Durée                      Durée initiale ; conditions de renouvellement
+
+ Droit d’entrée             Montant ; échéancier lié aux jalons
+
+ Redevance                  Taux ; assiette (chiffre d’affaires net) ; minimum annuel éventuel ; période
+                            de franchise
+
+ Fiscalité                  Partie qui supporte la retenue à la source ; monnaie et banque de paiement
+                                                                              GCL-GBC-2026-01 · 58
+
+
+
+
+Rubrique             À négocier
+
+Transfert            Documentation ; formation (durée, nombre de personnes) ; assistance ;
+                     jalons
+
+Approvisionnements   Pièces fournies par le détenteur ; calendrier de localisation des pièces
+
+Qualité              Normes ; contrôle ; droit d’audit du détenteur
+
+Améliorations        Propriété et usage des améliorations développées au Congo
+
+Suivi du Programme   Mesures de maturité aux mois 0, 6, 12, 24 et 36 ; partage des rapports
+
+Résiliation          Cas ; restitution ; non-concurrence (chapitre 26)
+
+Droit et litiges     Droit applicable ; médiation du Programme ; arbitrage
+                                                                                     GCL-GBC-2026-01 · 59
+
+
+
+
+ANNEXE F
+
+Décisions validées
+Les points ci-dessous ont été validés par le Président du Conseil d’Administration le 19 novembre
+2026.
+
+ N°    Point                                        Décision
+
+ 1     Résumé du droit congolais (chapitre 21) et   Relus par un juriste en propriété industrielle et un
+       fiscalité (chapitre 24)                      fiscaliste ; le Pack invite chaque détenteur à
+                                                    vérifier les règles en vigueur au moment du dépôt
+                                                    et de la signature
+
+ 2     Barème des frais de vérification du TRL 9    Barème interne en trois niveaux (examen sur
+                                                    pièces, démonstration à distance, visite sur site),
+                                                    base des devis ; frais à la charge du détenteur,
+                                                    sauf pour les Partenaires technologiques
+                                                    fondateurs
+
+ 3     Adresse                                      Adresse créée et attribuée au responsable du
+       brevets@generationcontenulocal.cd            guichet avant le 30 novembre 2026
+
+ 4     Fiches marché par secteur (chapitre 4)       Préparées avec les donneurs d’ordre et mises à
+                                                    jour chaque année
+
+ 5     Comité technique du guichet                  Membres et personnalité indépendante désignés
+                                                    par le Conseil d’Administration ; composition
+                                                    publiée en 2027
+
+ 6     Note interne sur la redevance                Paramètres validés (taux, durée, plafond,
+       d’accompagnement au transfert                réduction liée à l’IVP) consignés dans une note
+                                                    interne non publiée
+

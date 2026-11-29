@@ -1,0 +1,46 @@
+---
+# Les fichiers /_next/static de la version sont extraits de l'image web dans
+# un repertoire PROPRE A LA VERSION, puis le lien "current" est bascule : les
+# navigateurs encore sur l'ancienne version trouvent toujours leurs fichiers.
+# Ce sont des artefacts de construction (reproductibles), pas des donnees.
+- name: Extraire les fichiers statiques de l'image web
+  ansible.builtin.shell: |
+    set -euo pipefail
+    dest="{{ app_static_dir }}/{{ gcl_version }}"
+    tmp="$(mktemp -d {{ app_static_dir }}/.extract-XXXXXX)"
+    cid="$(docker create {{ app_images.web }})"
+    trap 'docker rm -f "$cid" >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+    mkdir -p "$tmp/_next"
+    docker cp "$cid:/app/.next/static" "$tmp/_next/static"
+    chmod -R a+rX "$tmp"
+    mv "$tmp" "$dest"
+    trap - EXIT
+    docker rm -f "$cid" >/dev/null
+  args:
+    executable: /bin/bash
+    creates: "{{ app_static_dir }}/{{ gcl_version }}/_next/static"
+
+- name: Basculer le lien "current" vers la version deployee
+  ansible.builtin.file:
+    src: "{{ app_static_dir }}/{{ gcl_version }}"
+    dest: "{{ app_static_dir }}/current"
+    state: link
+    force: true
+
+- name: Lister les anciennes versions de fichiers statiques
+  ansible.builtin.find:
+    paths: "{{ app_static_dir }}"
+    file_type: directory
+    recurse: false
+    excludes: ["{{ gcl_version }}", ".extract-*"]
+  register: app_static_versions
+
+- name: Ne garder que les versions les plus recentes (app_static_keep)
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ app_static_versions.files | sort(attribute='mtime', reverse=true) | list }}"
+  when: ansible_loop.index >= app_static_keep
+  loop_control:
+    extended: true
+    label: "{{ item.path | basename }}"

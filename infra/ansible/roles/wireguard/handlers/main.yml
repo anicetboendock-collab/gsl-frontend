@@ -1,0 +1,20 @@
+---
+- name: Redemarrer le maillage WireGuard
+  ansible.builtin.systemd_service:
+    name: "wg-quick@{{ wg_interface }}"
+    state: restarted
+
+- name: Redemarrer le tunnel d'administration
+  ansible.builtin.systemd_service:
+    name: "wg-quick@{{ wg_admin_interface }}"
+    state: restarted
+
+- name: Recharger nftables (wireguard)
+  ansible.builtin.command: nft -c -f /etc/nftables.conf
+  changed_when: false
+  notify: Appliquer nftables (wireguard)
+
+- name: Appliquer nftables (wireguard)
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: reloaded

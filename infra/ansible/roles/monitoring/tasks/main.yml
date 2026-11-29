@@ -1,0 +1,62 @@
+---
+- name: Repertoires de la supervision
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner | default('root') }}"
+    group: "{{ item.owner | default('root') }}"
+    mode: "{{ item.mode | default('0750') }}"
+  loop:
+    - { path: "{{ monitoring_dir }}" }
+    - { path: "{{ monitoring_dir }}/rules", mode: "0755" }
+    - { path: "{{ monitoring_dir }}/grafana-provisioning/datasources", mode: "0755" }
+    # Donnees (series, journaux, tableaux de bord) : jamais recopiees ni
+    # ecrasees par un deploiement ; les conteneurs y ecrivent sous leur uid.
+    - { path: "{{ monitoring_data_dir }}/prometheus", owner: "65534", mode: "0700" }
+    - { path: "{{ monitoring_data_dir }}/alertmanager", owner: "65534", mode: "0700" }
+    - { path: "{{ monitoring_data_dir }}/grafana", owner: "472", mode: "0700" }
+    - { path: "{{ monitoring_data_dir }}/loki", owner: "10001", mode: "0700" }
+
+- name: Fichiers de configuration
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ monitoring_dir }}/{{ item.dest }}"
+    owner: root
+    group: "{{ item.group | default('root') }}"
+    mode: "{{ item.mode | default('0644') }}"
+  loop:
+    - { src: compose.yml.j2, dest: compose.yml }
+    - { src: prometheus.yml.j2, dest: prometheus.yml }
+    - { src: rules/gcl-alerts.yml.j2, dest: rules/gcl-alerts.yml }
+    # Contient le mot de passe SMTP : lisible par l'uid du conteneur seulement.
+    - { src: alertmanager.yml.j2, dest: alertmanager.yml, group: "65534", mode: "0640" }
+    - { src: loki.yml.j2, dest: loki.yml }
+    - { src: blackbox.yml.j2, dest: blackbox.yml }
+    - { src: grafana-datasources.yml.j2, dest: grafana-provisioning/datasources/gcl.yml }
+    - { src: grafana.env.j2, dest: grafana.env, mode: "0600" }
+  loop_control:
+    label: "{{ item.dest }}"
+  no_log: true
+  notify: Redemarrer la supervision
+
+- name: Verifier la configuration et les regles d'alerte (promtool)
+  ansible.builtin.command: >-
+    docker run --rm --entrypoint promtool
+    -v {{ monitoring_dir }}/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    -v {{ monitoring_dir }}/rules:/etc/prometheus/rules:ro
+    {{ monitoring_images.prometheus }}
+    check config /etc/prometheus/prometheus.yml
+  changed_when: false
+
+- name: Demarrer la pile de supervision
+  ansible.builtin.command: docker compose --project-directory {{ monitoring_dir }} up -d --remove-orphans
+  changed_when: true
+
+- name: Ouvertures du pare-feu (Loki pour les agents, Grafana pour les administrateurs)
+  ansible.builtin.template:
+    src: nft-input-monitoring.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-60-monitoring.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables (monitoring)

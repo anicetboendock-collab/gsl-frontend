@@ -1,0 +1,30 @@
+# Gere par Ansible (role postgresql). Variante SANS le pair (pg1 seul), pour
+# les operations qui doivent fonctionner quand l'autre noeud est absent :
+# creation du stanza au premier deploiement, restauration, exercices.
+# Usage : pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf ...
+[global]
+repo1-type=s3
+repo1-s3-endpoint={{ backup_s3_endpoint }}
+repo1-s3-region={{ backup_s3_region }}
+repo1-s3-bucket={{ backup_s3_bucket }}
+repo1-s3-key={{ vault_backup_s3_access_key_id }}
+repo1-s3-key-secret={{ vault_backup_s3_secret_access_key }}
+repo1-s3-uri-style=path
+repo1-path={{ pgbackrest_repo_path }}
+repo1-cipher-type=aes-256-cbc
+repo1-cipher-pass={{ vault_pgbackrest_cipher_pass }}
+repo1-retention-full-type=time
+repo1-retention-full={{ pgbackrest_retention_full_days }}
+repo1-bundle=y
+repo1-block=y
+compress-type=zst
+process-max={{ pgbackrest_process_max }}
+start-fast=y
+log-level-console=info
+log-level-file=detail
+log-path=/var/log/pgbackrest
+
+[{{ pgbackrest_stanza }}]
+pg1-path={{ pg_data_dir }}
+pg1-port={{ pg_port }}
+pg1-socket-path=/var/run/postgresql

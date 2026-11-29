@@ -1,0 +1,5 @@
+---
+- name: Redemarrer Docker
+  ansible.builtin.systemd_service:
+    name: docker
+    state: restarted

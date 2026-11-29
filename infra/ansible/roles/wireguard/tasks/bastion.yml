@@ -1,0 +1,35 @@
+---
+- name: Routage entre le tunnel d'administration et le maillage
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: "1"
+    sysctl_file: /etc/sysctl.d/61-gcl-bastion.conf
+    reload: true
+
+- name: Configuration du tunnel d'administration
+  ansible.builtin.template:
+    src: wg-admin.conf.j2
+    dest: "/etc/wireguard/{{ wg_admin_interface }}.conf"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: Redemarrer le tunnel d'administration
+
+- name: Activer le tunnel d'administration
+  ansible.builtin.systemd_service:
+    name: "wg-quick@{{ wg_admin_interface }}"
+    enabled: true
+    state: started
+
+- name: Pare-feu du bastion (entree du tunnel et transit vers le maillage)
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "/etc/nftables.d/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "0640"
+  loop:
+    - { src: nft-input-admin.nft.j2, dest: "input-{{ gcl_env }}-11-wg-admin.nft" }
+    - { src: nft-forward-admin.nft.j2, dest: "forward-{{ gcl_env }}-11-wg-admin.nft" }
+  notify: Recharger nftables (wireguard)

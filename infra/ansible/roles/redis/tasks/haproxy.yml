@@ -1,0 +1,22 @@
+---
+- name: Installer HAProxy
+  ansible.builtin.apt:
+    name: haproxy
+    state: present
+
+- name: Configuration HAProxy (routage vers le maitre Redis courant)
+  ansible.builtin.template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+    owner: root
+    group: haproxy
+    mode: "0640"
+    validate: haproxy -c -f %s
+  no_log: true
+  notify: Recharger HAProxy
+
+- name: HAProxy actif
+  ansible.builtin.systemd_service:
+    name: haproxy
+    enabled: true
+    state: started

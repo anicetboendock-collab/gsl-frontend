@@ -1,0 +1,192 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FilePlus2, ArrowRight, MessageSquareWarning } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/form-fields";
+import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { useToast } from "@/components/ui/toast";
+import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
+import { APPLICANT_STATUS_TONE, formatDate, formatDateTime } from "@/lib/kyu/labels";
+import { useKyuConfig, useKyuDossier, useKyuStatus, useRefreshKyu } from "@/lib/kyu/queries";
+import { DossierSummary } from "@/components/kyu/journey/step-recap";
+
+/**
+ * Page de statut du demandeur (KYU-NOT-04) : exactement le statut des
+ * notifications (`label` de l'API), sans alerte, motif ni grille. Rejet :
+ * message generique, recours (un seul, dans le delai) et date de resoumission.
+ */
+
+/** Precision affichee sous le statut : jamais de detail interne. */
+const STATUS_TEXT: Record<string, string> = {
+  BROUILLON: "Votre dossier n'est pas encore soumis. Complétez les étapes puis soumettez-le.",
+  SOUMIS: "Votre dossier est en cours de traitement. Une décision vous sera notifiée par e-mail et SMS dans les 72 heures suivant la soumission.",
+  COMPLEMENT_DEMANDE: "Un agent vous demande de renvoyer certaines pièces avant la date limite.",
+  VALIDE: "Votre compte étudiant est actif : vous avez accès à toute la plateforme.",
+  REJETE: "Votre dossier n'a pas pu être validé.",
+  CLOS: "Votre dossier a été clos. Vous pouvez en commencer un nouveau.",
+  DESACTIVE: "Ce compte est désactivé.",
+};
+
+function AppealForm({ deadline, onFiled }: { deadline: string | null; onFiled: () => void }) {
+  const { push } = useToast();
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const length = text.trim().length;
+
+  async function submit() {
+    setBusy(true);
+    try {
+      await apiClient.post("/kyu/demandeur/recours", { text: text.trim() });
+      push({ title: "Recours enregistré", description: "Il sera examiné par un superviseur.", variant: "success" });
+      onFiled();
+    } catch (e) {
+      push({ title: "Recours impossible", description: errorMessage(e), variant: "error" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <MessageSquareWarning className="h-4 w-4 text-primary" /> Déposer un recours
+        </CardTitle>
+        <CardDescription>
+          Un seul recours écrit est possible, jusqu&apos;au {formatDateTime(deadline)}. Il est examiné par un superviseur qui n&apos;a pas
+          traité votre dossier.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <label htmlFor="kyu-appeal" className="sr-only">
+          Texte du recours
+        </label>
+        <Textarea id="kyu-appeal" value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} placeholder="Expliquez pourquoi votre dossier devrait être réexaminé." />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">{length} / 2000 caractères (20 au moins)</span>
+          <Button type="button" disabled={length < 20} loading={busy} onClick={() => void submit()}>
+            Envoyer le recours
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function KyuStatusView() {
+  const router = useRouter();
+  const { push } = useToast();
+  const status = useKyuStatus();
+  const dossier = useKyuDossier();
+  const config = useKyuConfig();
+  const refresh = useRefreshKyu();
+  const [busy, setBusy] = useState(false);
+
+  async function newDossier() {
+    setBusy(true);
+    try {
+      await apiClient.post("/kyu/demandeur/nouveau-dossier");
+      refresh();
+      router.push("/kyu");
+    } catch (e) {
+      const at = e instanceof ApiClientError ? (e.details?.availableAt as string | undefined) : undefined;
+      push({ title: "Nouveau dossier impossible", description: at ? `Possible à partir du ${formatDate(at)}.` : errorMessage(e), variant: "error" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (status.isLoading) return <Skeleton className="h-48 w-full" />;
+  if (!status.data) {
+    return <EmptyState title="Aucun dossier de vérification" description="Ce compte n'a pas de dossier KYU." />;
+  }
+  const s = status.data;
+  const appeal = s.appeal;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-foreground">Statut de mon dossier</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Référence {s.reference}</p>
+      </div>
+
+      <Card>
+        <CardContent className="space-y-3 pt-5" data-testid="kyu-status">
+          <Badge tone={APPLICANT_STATUS_TONE[s.status]} className="text-sm" data-status={s.status}>
+            {s.label}
+          </Badge>
+          {s.status !== "REJETE" && <p className="text-sm text-muted-foreground">{STATUS_TEXT[s.status]}</p>}
+          <p className="text-xs text-muted-foreground">Dernière mise à jour : {formatDateTime(s.updatedAt)}</p>
+
+          {s.status === "BROUILLON" && (
+            <Link href="/kyu">
+              <Button type="button">
+                Continuer mon dossier <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          )}
+          {s.status === "COMPLEMENT_DEMANDE" && s.complement && (
+            <div className="space-y-2">
+              <ul className="list-disc pl-5 text-sm">
+                {s.complement.pieces.map((p) => (
+                  <li key={p.kind}>{p.label}</li>
+                ))}
+              </ul>
+              <p className="text-sm">
+                Date limite : <span className="font-medium">{formatDateTime(s.complement.deadline)}</span>
+              </p>
+              <Link href="/kyu">
+                <Button type="button">
+                  Répondre à la demande <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          )}
+          {s.status === "VALIDE" && (
+            <Link href="/etudiant">
+              <Button type="button">
+                Accéder à mon espace étudiant <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          )}
+          {s.status === "REJETE" && (
+            <div className="space-y-1 text-sm text-muted-foreground">
+              {s.newDossierAllowedAt && !s.newDossierAllowed && (
+                <p data-testid="resubmission-date">Vous pourrez soumettre un nouveau dossier à partir du {formatDate(s.newDossierAllowedAt)}.</p>
+              )}
+              {appeal.filedAt && (
+                <p data-testid="appeal-state">
+                  Recours déposé le {formatDate(appeal.filedAt)} : {appeal.state === "EXAMINE" ? "recours examiné." : "en cours d'examen."}
+                </p>
+              )}
+            </div>
+          )}
+          {s.newDossierAllowed && (s.status === "CLOS" || s.status === "REJETE" || s.status === "VALIDE") && (
+            <div className="space-y-1">
+              {s.status === "VALIDE" && (
+                <p className="text-xs text-muted-foreground">Vos données d&apos;identité ont changé ? Leur modification passe par un nouveau dossier.</p>
+              )}
+              <Button type="button" variant={s.status === "VALIDE" ? "outline" : "primary"} loading={busy} onClick={() => void newDossier()}>
+                <FilePlus2 className="h-4 w-4" /> Commencer un nouveau dossier
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {s.status === "REJETE" && appeal.possible && !appeal.filedAt && <AppealForm deadline={appeal.deadline} onFiled={refresh} />}
+
+      {dossier.data && config.data && ["SOUMIS", "VALIDE"].includes(s.status) && (
+        <section className="space-y-3">
+          <h2 className="font-display text-lg font-semibold text-foreground">Mon dossier (lecture seule)</h2>
+          <DossierSummary dossier={dossier.data} config={config.data} />
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,27 @@
+---
+# Deploiement de l'application par IMAGES DOCKER (aucune copie de fichiers
+# par rsync) : le code ne transite que dans des images construites, analysees
+# et signees par la CI. Les donnees ne sont jamais sur ces noeuds (base :
+# PostgreSQL ; pieces : Object Storage), il n'y a donc aucun repertoire de
+# donnees applicatives a proteger ici.
+app_dir: /opt/gcl/app
+app_static_dir: /srv/gcl/web-static
+app_static_keep: 3
+app_images:
+  api: "{{ gcl_registry }}/gcl-api:{{ gcl_version }}"
+  worker: "{{ gcl_registry }}/gcl-worker:{{ gcl_version }}"
+  migrate: "{{ gcl_registry }}/gcl-migrate:{{ gcl_version }}"
+  web: "{{ gcl_registry }}/gcl-web:{{ gcl_version }}"
+app_api_port: 8000
+app_web_port: 3000
+gunicorn_workers: 3
+celery_concurrency: 2
+celery_beat_host: "{{ groups['app_nodes'] | first }}"
+# Migrations executees une fois par deploiement, avant le redemarrage.
+app_run_migrations: true
+gcl_verify_image_signatures: false
+gcl_cosign_identity_regexp: ""
+app_cosign_image: ghcr.io/sigstore/cosign/cosign:v3.1.3
+ussd_simulator_enabled: false
+log_level: info
+storage_force_path_style: false

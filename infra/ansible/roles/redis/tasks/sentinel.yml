@@ -1,0 +1,36 @@
+---
+- name: Repertoire de travail de Sentinel
+  ansible.builtin.file:
+    path: /var/lib/redis/gcl-sentinel
+    state: directory
+    owner: redis
+    group: redis
+    mode: "0750"
+
+# Cree une seule fois : Sentinel y consigne l'etat du groupe (maitre courant,
+# epoque de configuration, pairs decouverts).
+- name: Configuration initiale de Sentinel
+  ansible.builtin.template:
+    src: sentinel.conf.j2
+    dest: /etc/redis/gcl-sentinel.conf
+    owner: redis
+    group: redis
+    mode: "0640"
+    force: false
+  no_log: true
+
+- name: Unite systemd de Sentinel
+  ansible.builtin.template:
+    src: gcl-sentinel.service.j2
+    dest: /etc/systemd/system/gcl-sentinel.service
+    owner: root
+    group: root
+    mode: "0644"
+  register: sentinel_unit
+
+- name: Demarrer Sentinel
+  ansible.builtin.systemd_service:
+    name: gcl-sentinel
+    enabled: true
+    state: started
+    daemon_reload: "{{ sentinel_unit is changed }}"

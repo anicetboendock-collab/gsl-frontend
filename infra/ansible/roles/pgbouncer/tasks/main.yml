@@ -1,0 +1,59 @@
+---
+- name: Installer PgBouncer (depot PGDG)
+  ansible.builtin.apt:
+    name: pgbouncer
+    state: present
+
+- name: Interroger chaque noeud de base (primaire ou replica ?)
+  ansible.builtin.command: psql -tAXc "select pg_is_in_recovery()"
+  become: true
+  become_user: postgres
+  delegate_to: "{{ item }}"
+  loop: "{{ groups['db_nodes'] }}"
+  register: pgbouncer_probe
+  run_once: true
+  changed_when: false
+  failed_when: false
+  when: pgbouncer_target_host | length == 0
+
+- name: Retenir le primaire detecte
+  ansible.builtin.set_fact:
+    pgbouncer_candidates: >-
+      {{ [] if pgbouncer_target_host | length > 0
+         else (pgbouncer_probe.results | selectattr('rc', 'equalto', 0)
+               | selectattr('stdout', 'equalto', 'f') | map(attribute='item') | list) }}
+
+- name: Exiger un et un seul primaire
+  ansible.builtin.assert:
+    that: pgbouncer_target_host | length > 0 or pgbouncer_candidates | length == 1
+    fail_msg: "Primaire introuvable ou multiple ({{ pgbouncer_candidates }}) : PgBouncer n'est pas modifie."
+
+- name: Primaire vise par PgBouncer
+  ansible.builtin.set_fact:
+    pgbouncer_primary_host: "{{ pgbouncer_target_host if pgbouncer_target_host | length > 0 else pgbouncer_candidates | first }}"
+
+- name: Configuration PgBouncer
+  ansible.builtin.template:
+    src: pgbouncer.ini.j2
+    dest: /etc/pgbouncer/pgbouncer.ini
+    owner: postgres
+    group: postgres
+    mode: "0640"
+  notify: Recharger PgBouncer
+
+- name: Comptes autorises (mot de passe applicatif)
+  ansible.builtin.copy:
+    dest: /etc/pgbouncer/userlist.txt
+    owner: postgres
+    group: postgres
+    mode: "0600"
+    content: |
+      "{{ pg_app_user | default('gcl_app') }}" "{{ vault_postgres_app_password }}"
+  no_log: true
+  notify: Recharger PgBouncer
+
+- name: PgBouncer actif
+  ansible.builtin.systemd_service:
+    name: pgbouncer
+    enabled: true
+    state: started

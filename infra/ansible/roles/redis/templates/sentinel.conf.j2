@@ -1,0 +1,20 @@
+# Cree par Ansible (role redis) le {{ ansible_facts['date_time']['date'] }}, puis
+# GERE PAR SENTINEL (etat du groupe). Ne pas re-generer.
+bind {{ wg_ip }}
+port {{ redis_sentinel_port }}
+protected-mode yes
+dir /var/lib/redis/gcl-sentinel
+sentinel announce-ip {{ wg_ip }}
+sentinel announce-port {{ redis_sentinel_port }}
+requirepass {{ vault_redis_password }}
+sentinel sentinel-pass {{ vault_redis_password }}
+sentinel resolve-hostnames no
+logfile ""
+{% for inst in redis_instances %}
+
+sentinel monitor gcl-{{ inst.name }} {{ hostvars[redis_bootstrap_master].wg_ip }} {{ inst.port }} {{ redis_sentinel_quorum }}
+sentinel auth-pass gcl-{{ inst.name }} {{ vault_redis_password }}
+sentinel down-after-milliseconds gcl-{{ inst.name }} {{ redis_down_after_ms }}
+sentinel failover-timeout gcl-{{ inst.name }} {{ redis_failover_timeout_ms }}
+sentinel parallel-syncs gcl-{{ inst.name }} 1
+{% endfor %}

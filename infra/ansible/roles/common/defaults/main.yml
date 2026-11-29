@@ -1,0 +1,45 @@
+---
+# Systeme cible : Debian 13 (trixie), image OVHcloud standard des VPS.
+common_packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - jq
+  - needrestart
+  - nftables
+  - fail2ban
+  - python3-systemd
+  - systemd-timesyncd
+  - unattended-upgrades
+  - apt-listchanges
+  - sudo
+  - vim-tiny
+  - htop
+  - rsyslog-
+
+common_timezone: Etc/UTC
+
+# SSH : seules les cles publiques des admin_users sont acceptees.
+# ssh_public_open : port 22 ouvert a tous (uniquement pendant bootstrap.yml).
+ssh_public_open: "{{ gcl_bootstrap | default(false) | bool }}"
+# Sources publiques autorisees en SSH hors bootstrap (ex. IP du bastion).
+ssh_allowed_sources: []
+# Le bastion doit autoriser le rebond (ProxyJump).
+ssh_allow_tcp_forwarding: "{{ inventory_hostname in groups.get('bastion', []) }}"
+
+# Mises a jour de securite automatiques. Pas de redemarrage automatique sur
+# les noeuds de base de donnees : un redemarrage du primaire interromprait le
+# service (la bascule PostgreSQL est encadree, pas automatique).
+unattended_auto_reboot: "{{ inventory_hostname not in groups.get('db_nodes', []) }}"
+unattended_reboot_time: "04:30"
+
+fail2ban_bantime: 1h
+fail2ban_findtime: 10m
+fail2ban_maxretry: 5
+
+journald_max_use: 1G
+
+# IP additionnelle basculable (preproduction) : declaree sur les noeuds
+# applicatifs, routee par OVHcloud vers un seul a la fois.
+failover_ip: ""

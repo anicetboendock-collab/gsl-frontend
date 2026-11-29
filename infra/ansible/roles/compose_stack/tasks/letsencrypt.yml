@@ -1,0 +1,38 @@
+---
+- name: Appliquer le pare-feu avant le defi ACME
+  ansible.builtin.meta: flush_handlers
+
+- name: Installer certbot
+  ansible.builtin.apt:
+    name: certbot
+    state: present
+
+- name: Recopie des certificats dans la pile a chaque renouvellement
+  ansible.builtin.copy:
+    dest: /etc/letsencrypt/renewal-hooks/deploy/gcl-compose
+    owner: root
+    group: root
+    mode: "0755"
+    content: |
+      #!/bin/sh
+      # Gere par Ansible (role compose_stack) : le conteneur Nginx ne voit pas
+      # /etc/letsencrypt ; les fichiers sont recopies puis Nginx recharge.
+      set -e
+      install -m 0644 /etc/letsencrypt/live/gcl/fullchain.pem {{ compose_dir }}/certs/fullchain.pem
+      install -m 0600 /etc/letsencrypt/live/gcl/privkey.pem {{ compose_dir }}/certs/privkey.pem
+      docker compose --project-directory {{ compose_dir }} --env-file {{ compose_dir }}/recette.env exec -T nginx nginx -s reload
+
+- name: Demander le certificat (echoue sans bloquer tant que le DNS n'est pas pret)
+  ansible.builtin.command: >-
+    certbot certonly --webroot -w {{ compose_dir }}/acme --non-interactive --agree-tos
+    --email {{ letsencrypt_email }} --cert-name gcl -d {{ gcl_domain }}
+    --deploy-hook /etc/letsencrypt/renewal-hooks/deploy/gcl-compose
+  args:
+    creates: /etc/letsencrypt/live/gcl/fullchain.pem
+  register: compose_certbot
+  failed_when: false
+
+- name: Signaler un echec de certbot
+  ansible.builtin.debug:
+    msg: "Certificat non obtenu : verifier le DNS de {{ gcl_domain }} puis rejouer. {{ compose_certbot.stderr | default('') | truncate(300) }}"
+  when: compose_certbot.rc | default(0) != 0

@@ -1,0 +1,549 @@
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+Rapport d'évaluation de sécurité —
+Plateforme GCL (UAT)
+  ​Nov 9, 2026      ·   ​@Philippe
+
+L'évaluation a mis en évidence une faille critique de contrôle d'accès au niveau des
+fonctions (BFLA) : un rôle authentifié peut exécuter des actions réservées à d'autres
+rôles, avec effet réel côté serveur. Plusieurs findings de moindre gravité convergent vers
+une cause racine unique : l'absence d'une politique d'autorisation transversale en refus
+par défaut. À l'inverse, l'authentification, la gestion de session et le durcissement du front
+sont de bonne facture.
+
+
+
+Résumé exécutif
+L'évaluation en recette (UAT) de la plateforme GCL a identifié une vulnérabilité critique de
+contrôle d'accès et plusieurs faiblesses associées. Un utilisateur authentifié disposant
+d'un rôle légitime peut exécuter des actions réservées à d'autres rôles, l'effet étant
+réellement appliqué côté serveur et non seulement affiché. Dans un contexte de
+souveraineté nationale et de traitement de données personnelles de citoyens, ce défaut
+est bloquant pour une mise en production en l'état.
+
+Les findings se rattachent à une cause racine unique : l'autorisation est traitée comme
+une préoccupation ponctuelle (posée endpoint par endpoint, et parfois oubliée) plutôt
+que comme une politique centrale appliquée en refus par défaut à chaque frontière de
+fonction et de donnée. Le même défaut d'uniformité se retrouve sur la limitation de débit,
+appliquée au login mais absente ailleurs.
+
+Ce constat doit être lu à côté des points solides de l'application. L'authentification de
+base est correctement exigée par l'API, la gestion de session repose sur des cookies
+durcis et des jetons signés, la détection de réutilisation des jetons de rafraîchissement
+fonctionne, et le front applique des en-têtes de sécurité modernes. Le problème n'est
+donc pas une faiblesse générale de l'application, mais une couche d'autorisation
+incomplète — corrigeable par une mesure de fond unique, décrite en fin de rapport.
+
+Un écart entre l'architecture cible et l'implémentation testée aggrave la portée du finding
+critique : le back-office d'administration, conçu pour être isolé (sous-domaine dédié,
+réseau cloisonné, accès par certificat client ou VPN), est actuellement un simple rôle
+applicatif servi par la même application et la même API que le grand public. L'isolation
+réseau prévue comme second rempart n'existe pas en recette ; l'autorisation applicative
+est donc le point de défaillance unique, et il cède.
+
+
+
+
+                                                                                       Page 1 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+Périmètre et méthodologie
+L'évaluation a porté sur l'application web de la plateforme GCL exposée sur l'hôte de
+recette, couvrant le front (application Next.js), l'API applicative sous /api/v1/ (backend
+Django / Django REST Framework) et les mécanismes d'authentification et de session.
+L'application mobile et l'infrastructure sous-jacente n'étaient pas dans le périmètre.
+
+L'approche est une évaluation en boîte grise : le testeur disposait de comptes
+authentifiés de plusieurs rôles (notamment un compte étudiant et des comptes d'autres
+rôles) et a mené une reconnaissance progressive jusqu'à la découverte et la validation de
+failles. Les tests ont combiné interception de trafic (proxy), énumération de contenu et
+d'endpoints, manipulation de jetons et rejeu de requêtes inter-rôles.
+
+Chaque finding confirmé l'a été par un effet observable côté serveur (code de retour et
+changement d'état), et non par le seul rendu de l'interface. Les comportements testés et
+jugés conformes sont également documentés, afin de distinguer ce qui est protégé de ce
+qui ne l'est pas et d'éviter toute conclusion excessive.
+
+Reconnaissance — en-têtes de sécurité du front. Réponse de la page d'accueil : CSP à
+base de nonce et strict-dynamic , HSTS avec préchargement, X-Frame-Options: DENY .
+
+
+
+
+Synthèse des findings
+Sept constats sont retenus, dont un critique. Les quatre derniers sont de faible sévérité
+ou relèvent de la gouvernance, mais plusieurs amplifient le finding critique et sont donc
+traités comme facteurs aggravants.
+
+
+  ID          Finding                                     Classification     Sévérité   Statut
+
+  F1          Contrôle d'accès de fonction                API5:2023 / CWE-   Critique   Confirmé
+              cassé — un rôle agit hors de                863
+              son périmètre
+
+
+
+
+                                                                                            Page 2 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+  ID          Finding                                     Classification     Sévérité             Statut
+
+  F2          Contrôle d'accès dérivé du                  A01:2021 / CWE-    Élevé                Confirmé
+              client (page /admin et UI de                602
+              rôle)
+
+  F3          Jeton d'accès non révoqué à                 A07:2021 / CWE-    Moyen                Confirmé
+              la déconnexion                              613
+
+  F4          Limitation de débit                         API4:2023 / CWE-   Moyen                Confirmé
+              incohérente (login protégé,                 799                (aggravant)
+              reste non limité)
+
+  F5           robots.txt publie la                       A05:2021 / CWE-    Faible (aggravant)   Confirmé
+              cartographie des rôles et                   200
+              zones sensibles
+
+  F6          Fuite de l'adresse interne                  A05:2021 / CWE-    Faible               Confirmé
+               localhost:3000 dans les                    200
+              redirections
+
+  F7          Rétention non bornée des                    Gouvernance des    Recommandation       Observé
+              journaux de connexion (IP,                  données
+              appareil)
+
+
+
+
+F1 — Contrôle d'accès de fonction cassé (BFLA) — Critique
+Description. Un utilisateur authentifié disposant d'un rôle donné peut exécuter des
+actions réservées à d'autres rôles. Le test a confirmé qu'un rôle de type partenaire
+pouvait agir dans le périmètre d'autres rôles, l'action étant réellement traitée côté serveur
+(code 200 et changement d'état), et non simplement affichée. L'API exige bien une
+authentification valide (elle refuse les appels anonymes par un 401), mais ne vérifie pas
+systématiquement que le rôle du porteur du jeton l'autorise à appeler la fonction
+demandée.
+
+Classification. OWASP API Security API5:2023 — Broken Function Level Authorization ;
+OWASP Top 10 A01:2021 — Broken Access Control ; CWE-862 (Missing Authorization) /
+CWE-863 (Incorrect Authorization).
+
+Reproduction.
+
+   1. S'authentifier avec un compte de rôle non administrateur et récupérer sa session
+       (cookie de jeton signé).
+   2. Appeler un endpoint d'action réservé à un autre rôle, ou déclencher l'action depuis
+       l'interface correspondante.
+
+
+
+                                                                                                      Page 3 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+   3. Observer le code de retour de l'API et vérifier l'état de l'objet après l'appel (relecture
+       de la ressource).
+
+Preuve attendue (à joindre). Le triplet probant : la requête portant le jeton décodé du rôle
+appelant (claim roles visible), la requête de l'action, puis la réponse 200/201
+accompagnée de la relecture montrant que l'objet a effectivement changé d'état. La non-
+correspondance entre le rôle du jeton et l'action aboutie constitue la preuve.
+
+Impact. Atteinte directe à l'intégrité des données (validations et décisions falsifiables par
+un rôle non habilité) et à la confidentialité (accès à des fonctions manipulant des pièces et
+dossiers de citoyens). La séparation des pouvoirs entre guichets et rôles s'effondre.
+Combiné à l'absence de limitation de débit (F4) et à la publication de la cartographie des
+rôles (F5), le défaut est exploitable à l'échelle.
+
+Remédiation.
+
+   1. Instaurer une politique d'autorisation en refus par défaut au niveau du framework :
+        DEFAULT_PERMISSION_CLASSES refusant tout accès non explicitement autorisé.
+   2. Attacher une permission_class à chaque vue/endpoint, vérifiant le claim roles du
+       jeton côté serveur à chaque requête — jamais à partir d'une donnée fournie par le
+       client.
+   3. Appliquer réellement le périmètre fin déjà transporté dans le jeton (claim
+        guichetScopes ) côté serveur, et non seulement le véhiculer.
+   4. Ajouter une batterie de tests d'autorisation automatisés, un test par couple rôle ×
+       endpoint, pour garantir la non-régression.
+   5. À court terme, réintroduire l'isolation prévue du back-office (sous-domaine dédié,
+       cloisonnement réseau, accès par certificat client ou VPN) afin de rétablir un second
+       rempart avant la mise en production souveraine.
+
+Preuve — accès inter-rôles. Depuis la session, des espaces réservés à d'autres rôles sont
+atteints et actionnables : tableau de bord partenaire (« Chargé de partenariats – ANAPI »,
+actions « Suivre mes fonds ») et espace entreprise (action « Publier une problématique »).
+
+
+
+
+                                                                                           Page 4 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+F2 — Contrôle d'accès dérivé du client — Élevé
+Description. L'interface d'administration ( /admin ) et les écrans d'autres rôles se rendent
+pour un utilisateur qui n'y a pas droit : le menu complet et la structure des fonctions
+s'affichent. Le front dérive le rôle d'une source falsifiable (le corps de la réponse
+d'authentification) au lieu du jeton signé faisant autorité. Un testeur peut, en modifiant la
+réponse serveur dans un proxy, afficher l'interface de n'importe quel rôle. Cette
+manipulation ne trompe que le navigateur du testeur et n'exécute pas d'action serveur en
+soi ; elle démontre toutefois que l'autorisation est traitée comme un problème de rendu
+(afficher/masquer) et non de sécurité (autoriser/refuser).
+
+Classification. OWASP A01:2021 — Broken Access Control (volet divulgation et garde de
+route) ; CWE-602 (Client-Side Enforcement of Server-Side Security).
+
+
+
+                                                                                          Page 5 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+Reproduction.
+
+   1. S'authentifier avec un rôle quelconque et naviguer directement vers /admin (ou
+       taper le chemin d'un autre rôle) : la page et son menu se rendent.
+   2. Variante : intercepter la réponse de /auth/me ou du login et remplacer la valeur du
+       champ de rôle ; l'interface se reconfigure selon le rôle injecté.
+
+Impact. Divulgation de la cartographie des capacités d'administration (noms de fonctions,
+logique métier, endpoints sous-jacents), qui fournit un plan d'attaque pour cibler les
+fonctions mal protégées (voir F1). En l'absence de garde de route, le défaut facilite
+directement l'exploitation du finding critique.
+
+Remédiation.
+
+   1. Côté front, ne dériver le rôle que du jeton signé, jamais d'un corps de réponse
+       réinscriptible ; ajouter une garde de route par rôle sur les segments protégés
+       ( layout / middleware Next.js) avec redirection ou 404 si le rôle ne correspond pas.
+   2. Rappeler que cette mesure est de confort d'interface : la seule barrière qui compte
+      reste l'autorisation serveur (F1). Masquer les menus sans corriger l'API ne protège
+       rien.
+
+Preuve — rôle dérivé du client. La page /admin et son menu d'administration se rendent
+pour le compte étudiant connecté (Grace Kalala, visible en bas de l'écran). Les réponses
+d'authentification exposent un champ de rôle côté client (valeur ADMIN observée dans le
+corps de login et de /auth/me ).
+
+
+
+
+                                                                                         Page 6 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+F3 — Jeton d'accès non révoqué à la déconnexion — Moyen
+Description. Après une déconnexion, le jeton d'accès encore valide (non expiré) reste
+accepté par l'API. Testé sur /api/v1/auth/me , l'appel réussit avec un jeton issu d'une
+session déconnectée. La déconnexion invalide la capacité à prolonger la session (le jeton
+de rafraîchissement est, lui, correctement révoqué), mais pas la session en cours, qui
+survit jusqu'à l'expiration naturelle du jeton d'accès (15 minutes).
+
+Classification. OWASP A07:2021 — Identification and Authentication Failures ; CWE-613
+(Insufficient Session Expiration).
+
+Reproduction.
+
+   1. S'authentifier et conserver le jeton d'accès émis.
+   2. Se déconnecter via la fonction prévue.
+
+
+
+
+                                                                                     Page 7 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+   3. Rejouer une requête authentifiée ( GET /api/v1/auth/me ) avec le même jeton : elle
+       réussit alors que la session est censée être fermée.
+
+Impact. Un utilisateur qui se déconnecte croit sa session fermée ; elle reste exploitable
+pendant la fenêtre résiduelle (jusqu'à 15 minutes). Si le jeton a fuité (poste partagé,
+journal, proxy), la déconnexion ne le neutralise pas. Le durcissement des cookies
+( HttpOnly , Secure , SameSite=Strict ) limite l'exposition, ce qui maintient la sévérité à
+un niveau moyen.
+
+Remédiation. Trois options, par ordre de préférence :
+
+   1. Maintenir une liste de révocation courte dans Redis (déjà présent dans l'architecture)
+       : à la déconnexion, y inscrire l'identifiant de session ou de jeton ( sid / jti , déjà
+       portés par le jeton) avec une durée de vie égale au temps restant ; vérifier cette liste à
+       chaque requête. Impact minimal, ne re-matérialise que les jetons révoqués.
+   2. Réduire la durée de vie du jeton d'accès (par exemple 5 minutes) : atténue sans
+       fermer la fenêtre, au prix d'un rafraîchissement plus fréquent.
+   3. Accepter et documenter le risque comme compromis assumé du modèle sans état. En
+       contexte souverain, l'option 1 est la plus défendable.
+
+
+F4 — Limitation de débit incohérente — Moyen (aggravant)
+Description. La limitation de débit et la politique de verrouillage de compte sont
+appliquées sur l'authentification ( /auth/login ) — efficacement : le brute-force de mot
+de passe est bloqué et le compte se verrouille. En revanche, aucune limite ne s'applique à
+l'énumération de contenu et d'endpoints : un fuzzing de dizaines de milliers d'entrées à
+une dizaine de requêtes par seconde s'est déroulé sans blocage. La protection est posée
+par endpoint sensible, pas comme politique transversale.
+
+Classification. OWASP API4:2023 — Unrestricted Resource Consumption ; OWASP
+A04:2021 — Insecure Design ; CWE-799 (Improper Control of Interaction Frequency).
+
+Reproduction.
+
+   1. Lancer un outil d'énumération (type ffuf) contre le front et l'API à cadence soutenue.
+   2. Constater l'absence de blocage ou de ralentissement après plusieurs milliers de
+       requêtes, et ventiler les résultats par code de retour (200 / 403 / 404) pour distinguer
+       les chemins existants des protégés.
+
+Impact. Pris isolément, modéré. Mais l'absence de limite transforme les défauts
+d'autorisation (F1) en surface exploitable à l'échelle : un compte authentifié peut
+énumérer massivement routes et objets pour trouver les endpoints où le contrôle d'accès
+manque, sans aucune friction. C'est le principal multiplicateur de risque du rapport.
+
+Remédiation.
+
+
+                                                                                                Page 8 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+   1. Instaurer une limitation de débit de base en refus par défaut sur toutes les routes
+       authentifiées ( DEFAULT_THROTTLE_CLASSES et DEFAULT_THROTTLE_RATES au niveau
+       du framework), en conservant les limites strictes existantes sur le login.
+   2. Ajouter une détection d'énumération : alerte sur un volume anormal de 403/404 par
+       session ou IP.
+   3. Compléter au niveau du reverse proxy ( limit_req / limit_conn sur Nginx).
+   4. Rappel : la limitation réduit l'exploitabilité, elle ne remplace pas le contrôle d'accès
+       (F1), qui reste le correctif prioritaire.
+
+Preuve — absence de limitation sur l'énumération. Scans ffuf à cadence soutenue menés
+à terme sans aucun blocage (0 erreur de limitation sur ~18 min) : énumération des
+endpoints API et du contenu.
+
+
+
+
+                                                                                           Page 9 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+F5 — robots.txt publie la cartographie des rôles — Faible
+(aggravant)
+Description. Le fichier robots.txt , public par nature, liste en clair les chemins sensibles
+de la plateforme : /api/ , /api-docs , /admin , et l'ensemble des espaces de rôles
+( /etudiant/ , /professeur , /entreprise/ , /investisseur/ , /partenaire ,
+ /chercheur , /jury , /detenteur , /centre-recherche , /tableau-de-bord , /kyu ). Ce
+fichier n'offre aucune protection d'accès ; il ne fait qu'exposer la taxonomie complète des
+rôles et les zones d'intérêt, servant de plan de reconnaissance.
+
+Classification. OWASP A05:2021 — Security Misconfiguration ; CWE-200 (Exposure of
+Sensitive Information).
+
+Impact. Isolément, divulgation mineure. En conjonction avec F1 et F2, le fichier désigne
+précisément les endpoints où le contrôle d'accès fait défaut : il réduit à néant l'effort de
+reconnaissance. Il pointe aussi vers /api-docs , qui, si elle est accessible sans
+
+
+
+
+                                                                                       Page 10 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+authentification, exposerait la spécification complète des endpoints (accès à vérifier et à
+restreindre).
+
+Remédiation.
+
+   1. Ne jamais utiliser robots.txt comme mécanisme de confidentialité ; réduire son
+       contenu au strict nécessaire, sans lister les zones sensibles.
+   2. Protéger les zones réellement à exclure par authentification et autorisation (un accès
+       non authentifié doit recevoir un 401/403), et non par une directive Disallow .
+   3. Vérifier et restreindre l'accès à /api-docs .
+
+
+
+F6 — Fuite de l'adresse interne dans les redirections — Faible
+Description. Les redirections vers la page de connexion exposent l'adresse interne du
+serveur applicatif : les en-têtes de redirection pointent vers localhost:3000 (le port réel
+du service Next.js derrière Nginx), par exemple localhost:3000/connexion?
+next=%2Fentreprise . Le paramètre de redirection next a été testé et n'accepte pas de
+destination externe arbitraire : il n'y a donc pas d'open-redirect exploitable, seulement
+une divulgation d'architecture.
+
+Classification. OWASP A05:2021 — Security Misconfiguration ; CWE-200 (Exposure of
+Sensitive Information).
+
+Impact. Faible. La divulgation du port applicatif interne renseigne un attaquant sur
+l'architecture (service applicatif réel derrière le proxy), sans accès direct. Aucun volet
+phishing puisque la redirection externe est bloquée.
+
+Remédiation. Configurer Nginx pour réécrire les URL de redirection vers le domaine
+public, et ne jamais exposer localhost:3000 dans les réponses servies au client (en-
+têtes Location , corps de réponse).
+
+Preuve — fuite de l'adresse interne. Les redirections 307 des routes protégées pointent
+vers localhost:3000/connexion?next=… , révélant le port applicatif interne derrière le
+proxy.
+
+
+
+
+                                                                                        Page 11 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+F7 — Rétention non bornée des journaux de connexion —
+Recommandation
+Description. L'endpoint de notifications d'un utilisateur expose un historique détaillé et
+apparemment non borné de ses événements de sécurité : adresses IP réelles, empreintes
+d'appareil (système, navigateur, versions) et horodatages de chaque connexion,
+remontant sur plusieurs semaines. L'isolation par utilisateur de cet endpoint a été testée
+et jugée conforme (chaque utilisateur n'accède qu'à ses propres notifications) ; il ne s'agit
+donc pas d'une faille de confidentialité technique, mais d'un enjeu de gouvernance et de
+conformité.
+
+Classification. Gouvernance des données / minimisation et limitation de conservation.
+
+
+
+
+                                                                                      Page 12 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+Impact. La conservation illimitée de la géolocalisation et des empreintes d'appareil de
+citoyens inscrits est un risque de conformité au regard du cadre de protection des
+données applicable en RDC, et un actif précieux pour un attaquant si un autre défaut
+d'accès venait à l'exposer. À noter également : le champ d'agent utilisateur est journalisé
+brut, sans validation (des valeurs manifestement invalides ont été observées), ce qui
+ouvre une piste de test XSS stocké / injection de journal à vérifier.
+
+Remédiation.
+
+   1. Définir et appliquer une politique de conservation et de purge des journaux de
+      sécurité (durée bornée, anonymisation ou agrégation au-delà d'un seuil).
+   2. Valider et normaliser les champs contrôlés par le client avant journalisation et avant
+       affichage (agent utilisateur notamment), et encoder systématiquement à l'affichage
+       pour écarter tout risque d'exécution.
+   3. Inscrire ces journaux dans le modèle de gouvernance des données de la plateforme.
+
+
+Contrôles vérifiés et jugés conformes
+Plusieurs mécanismes ont été testés et se sont révélés robustes. Ils sont documentés
+pour établir le périmètre réel du risque et créditer les choix d'architecture solides.
+
+
+  Contrôle                                          Test mené                     Résultat
+
+  Authentification API                              Scan anonyme des              Refus par 401, authentification
+                                                    endpoints /api/v1/            exigée
+
+  Attribution de rôle (mass                         Injection de role / roles à   Non persistée côté serveur
+  assignment)                                       l'inscription
+
+  Détection de réutilisation                        Rejeu d'un jeton de           Session invalidée (reuse
+  de jeton                                          rafraîchissement              detection active)
+
+  Redirection next (open-                           Destination externe           Bloquée, non vulnérable
+  redirect)                                         arbitraire
+
+  Health check                                      Lecture du corps de           Aucune divulgation sensible
+                                                     /api/v1/health
+
+  Isolation des notifications                       Relevé des propriétaires      Chaque utilisateur limité à ses
+  (BOLA)                                            sur la liste                  données
+
+  Validation de type à                              Envoi d'un script déguisé     Rejeté (contrôle par contenu,
+  l'upload                                          en PDF                        pas par en-tête client)
+
+
+
+
+                                                                                                             Page 13 of 14
+Rapport d'évaluation de sécurité — Plateforme GCL (UAT)
+
+
+
+
+Sont également notés comme solides, sans test exhaustif : cookies de session durcis
+( __Host- , HttpOnly , Secure , SameSite=Strict ), jetons signés en RS256, politique de
+sécurité de contenu (CSP) moderne à base de nonce et strict-dynamic , et HSTS avec
+préchargement. Ces éléments placent le durcissement du front au-dessus de la moyenne.
+
+
+Feuille de route de remédiation
+Le correctif de fond est unique et conditionne la mise en production : établir une politique
+d'autorisation centrale en refus par défaut, appliquée côté serveur à la frontière des
+fonctions comme à celle des données. Les autres mesures réduisent l'exploitabilité mais
+ne s'y substituent pas.
+
+
+  Priorité                     Action                                              Findings couverts
+
+  P1 —                         Autorisation serveur en refus par défaut :          F1, et prévention
+  bloquant                     permission par endpoint vérifiant le rôle et le     BOLA
+                               périmètre du jeton, vérification d'appartenance
+                               au niveau objet
+
+  P1 —                         Réintroduire l'isolation réseau du back-office      F1 (second rempart)
+  bloquant                     (sous-domaine, cloisonnement, mTLS ou VPN)
+
+  P2                           Garde de rôle côté front dérivée du jeton signé ;   F2, F4
+                               limitation de débit transversale
+
+  P2                           Révocation du jeton d'accès à la déconnexion via    F3
+                               liste de révocation Redis
+
+  P3                           Nettoyer robots.txt , restreindre /api-docs ,       F5, F6
+                               masquer l'adresse interne en redirection
+
+  P3                           Politique de conservation des journaux et           F7
+                               validation des champs client
+
+
+La priorité P1 corrige la cause racine commune à F1 et au risque BOLA. Tant qu'elle n'est
+pas en place, masquer les menus (F2) ou limiter le débit (F4) ne protège pas les données :
+ces mesures accompagnent le correctif serveur, elles ne le remplacent pas.
+
+
+Conclusion
+La plateforme repose sur des fondations d'authentification et de session saines, mais sa
+couche d'autorisation est incomplète et laisse passer au moins une élévation de privilège
+critique. La correction est ciblée et réaliste : une politique d'autorisation uniforme en
+refus par défaut, complétée par les mesures ci-dessus, lève le point bloquant.
+
+
+
+
+                                                                                                   Page 14 of 14
+

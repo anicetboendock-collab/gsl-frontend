@@ -1,0 +1,24 @@
+# Gere par Ansible (role redis)
+[Unit]
+Description=Redis Sentinel GCL
+After=network-online.target wg-quick@{{ wg_interface }}.service
+Wants=network-online.target
+Requires=wg-quick@{{ wg_interface }}.service
+
+[Service]
+Type=notify
+User=redis
+Group=redis
+ExecStart=/usr/bin/redis-sentinel /etc/redis/gcl-sentinel.conf --supervised systemd --daemonize no
+Restart=always
+RestartSec=2
+LimitNOFILE=10240
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/redis /etc/redis
+
+[Install]
+WantedBy=multi-user.target

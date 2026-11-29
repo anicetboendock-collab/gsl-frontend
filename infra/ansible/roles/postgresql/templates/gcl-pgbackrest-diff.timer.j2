@@ -1,0 +1,12 @@
+# Gere par Ansible (role postgresql) - sauvegarde differentielle quotidienne.
+[Unit]
+Description=Sauvegarde differentielle pgBackRest quotidienne
+
+[Timer]
+OnCalendar={{ pgbackrest_diff_calendar }}
+RandomizedDelaySec=10m
+Persistent=true
+Unit=gcl-pgbackrest-backup@diff.service
+
+[Install]
+WantedBy=timers.target

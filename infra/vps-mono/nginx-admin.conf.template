@@ -1,0 +1,43 @@
+# Back-office GCL : sous-domaine dedie, reserve a une liste d'adresses (audit de securite du 9 novembre 2026, F1).
+# Gabarit rendu par provision.sh UNIQUEMENT si GCL_ADMIN_DOMAIN et GCL_ADMIN_ALLOWED_IPS sont fournis
+# (procedure : docs/technical-guide/04-securite.md, « Isolation du back-office »). Variables substituees :
+#   __ADMIN_DOMAIN__  sous-domaine (ex. admin.gcl.cd)
+#   __ALLOW_RULES__   une ligne « allow <ip|cidr>; » par adresse autorisee
+# Deuxieme barriere : Django (ADMIN_HOSTS, ADMIN_ALLOWED_IPS) et le middleware Next refusent aussi /admin et
+# /api/v1/admin/* hors de cette origine, et le role ADMIN n'a d'effet que depuis elle.
+server {
+    listen 80;
+    server_name __ADMIN_DOMAIN__;
+    client_max_body_size 52m;
+    absolute_redirect off;
+
+    # Liste d'adresses : tout le reste est refuse avant d'atteindre l'application.
+__ALLOW_RULES__
+    deny all;
+
+    limit_conn gcl_conn 40;
+
+    location /api/ {
+        limit_req zone=gcl_api burst=60 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_read_timeout 120s;
+        add_header Cache-Control "no-store" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    location / {
+        limit_req zone=gcl_web burst=120 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_redirect http://localhost:3000/ /;
+        proxy_redirect http://127.0.0.1:3000/ /;
+    }
+}

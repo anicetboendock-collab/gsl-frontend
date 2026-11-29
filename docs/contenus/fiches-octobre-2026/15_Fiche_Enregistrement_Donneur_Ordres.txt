@@ -1,0 +1,97 @@
+FICHE D'ENREGISTREMENT ENTREPRISE DONNEUSE D'ORDRES
+FE-GCL-DONNEUR-ORDRES-2026
+Entreprises publiques et privées — Programme Génération Contenu Local (GCL)
+N° de dossier (réservé GCL) :  
+Source de la candidature : ☐ Atelier de Dépôt de Verrous   ☐ Appel à candidatures verrous (AC-GCL-VERROUS-GUICHET-BREVETS-2026)   ☐ Candidature spontanée   ☐ Sollicitation directe par GCL   ☐ Autre : ______________
+Type de candidature : ☐ Première soumission   ☐ Resoumission après ajournement (dossier précédent n°) : ______________
+CONFIDENTIALITÉ ET UTILISATION DES DONNÉES
+Les informations fournies dans cette fiche sont traitées de façon confidentielle par GCL et utilisées exclusivement pour l'examen de la candidature de votre entreprise, la publication éventuelle de vos verrous et le calcul de votre Score d'Engagement GCL (SEG/100).
+
+1. Identification de l'entreprise — Obligatoire
+Raison sociale :  
+Forme juridique :  
+RCCM n° :  
+Numéro Impôt :  
+Statut : ☐ Entreprise privée   ☐ Entreprise publique   ☐ Établissement paraétatique
+Siège social (adresse complète) :  
+2. Direction et point de contact — Obligatoire
+Nom et fonction du représentant légal :  
+Le représentant légal dispose-t-il d'un mandat ou d'une délégation de pouvoir l'habilitant à engager l'entreprise sur une commande ferme ? ☐ Oui, de plein droit (statuts ou fonction)   ☐ Oui, par délégation formelle (à joindre)   ☐ À vérifier avec la direction générale
+Nom et fonction du point de contact opérationnel pour GCL, si différent :  
+Téléphone / e-mail :  
+3. Secteur d'activité et positionnement — Obligatoire
+Secteur principal : ☐ Mines   ☐ BTP   ☐ Énergie   ☐ Agro-industrie   ☐ Pêche / Aquaculture   ☐ Santé   ☐ Numérique   ☐ Autre : ______________
+Effectif total de l'entreprise :  
+Chiffre d'affaires annuel (ordre de grandeur, si communicable) :  
+4. Conformité légale au contenu local — Obligatoire
+Votre entreprise est-elle soumise aux obligations de la Loi n° 26/018 relative au contenu local ? ☐ Oui   ☐ Non   ☐ À vérifier
+Statut de conformité actuel, à votre connaissance : ☐ Conforme   ☐ En cours de mise en conformité   ☐ Non évalué à ce jour
+Part actuelle, estimée, de vos fournisseurs locaux congolais dans vos achats et sous-traitance :  
+5. Historique et engagement avec GCL — Obligatoire si applicable
+Votre entreprise a-t-elle déjà déposé un ou plusieurs verrous auprès de GCL ? ☐ Oui   ☐ Non
+Si oui, combien, et quelle a été l'issue de chacun (orienté vers une PME, en cours d'instruction, sans suite) :  
+Votre entreprise a-t-elle déjà signé une commande ferme avec une PME certifiée GCL ? ☐ Oui — préciser : ______________   ☐ Non
+6. Maîtrise de la méthodologie GCL — Obligatoire
+Le dispositif GCL repose sur des outils et des garanties propres, distincts des mécanismes classiques d'appel d'offres ou de sous-traitance. Cette section évalue votre connaissance actuelle du dispositif.
+Concept propre à la méthodologie GCL
+Connaissance actuelle
+Principe de non-engagement au dépôt d'un verrou
+☐ Maîtrisé ☐ Partiel ☐ Inconnu à ce jour
+Grille TCO (Coût Total d'Acquisition) comme argument de compétitivité de l'offre locale
+☐ Maîtrisé ☐ Partiel ☐ Inconnu à ce jour
+Distinction entre le Score VPI/100 (national, INS/ARSP) et le Score d'Engagement GCL (SEG/100, interne)
+☐ Maîtrisé ☐ Partiel ☐ Inconnu à ce jour
+Parcours du verrou depuis le dépôt jusqu'à la commande ferme éventuelle
+☐ Maîtrisé ☐ Partiel ☐ Inconnu à ce jour
+
+7. Capacité et intention de commande — Obligatoire
+Volume annuel estimé de vos achats ou contrats de sous-traitance, tous fournisseurs confondus :  
+Budget annuel que vous pourriez envisager d'orienter vers des PME certifiées GCL, à titre indicatif :  
+Horizon de commande envisagé si une solution GCL répond à votre besoin : ☐ Moins de 6 mois   ☐ 6 à 12 mois   ☐ Plus de 12 mois   ☐ Non déterminé
+Votre entreprise est-elle soumise à une procédure de marchés publics ou d'appel d'offres obligatoire pour ce type d'achat ? ☐ Oui, systématiquement   ☐ Oui, au-delà d'un certain seuil (préciser) : ______________   ☐ Non, achat direct possible
+POURQUOI CETTE QUESTION COMPTE
+Une commande ferme conclue avec une PME certifiée GCL doit rester compatible avec vos procédures internes d'achat. Cette information est identifiée dès l'enregistrement, pour que GCL puisse anticiper les délais et les modalités contractuelles adaptées à votre entreprise, plutôt que de le découvrir après la certification d'une PME.
+
+8. Accueil et accompagnement des étudiants-chercheurs — Obligatoire
+Un verrou déposé n'est pas un document que l'entreprise remet puis abandonne : le binôme chargé de le traiter a besoin d'un accès réel au contexte opérationnel pour développer une solution pertinente. Cette section engage votre entreprise sur les modalités concrètes de cet accompagnement, dans les limites de confidentialité déjà rappelées en section 6.
+Nom et fonction du référent technique interne chargé d'accompagner le binôme pendant l'instruction du verrou :  
+Votre entreprise s'engage-t-elle à recevoir le binôme sur site pour les visites ou immersions nécessaires à la compréhension du verrou ? ☐ Oui, sans réserve   ☐ Oui, avec accès limité selon la sensibilité du site (préciser) : ______________   ☐ À déterminer au cas par cas
+Fréquence d'échange envisagée avec le binôme : ☐ Hebdomadaire   ☐ Mensuelle   ☐ Aux jalons clés uniquement (J1, J3, J5)   ☐ À définir avec GCL
+Type d'accès pouvant être accordé au binôme (visite de site, données techniques, entretiens avec le personnel, documentation interne, autre) :  
+Durée de cet engagement d'accompagnement : ☐ Jusqu'au dépôt du mémoire (J4)   ☐ Jusqu'à la décision du Jury Souverain (J6)   ☐ Au-delà, si une commande ferme est conclue
+POURQUOI CETTE SECTION EXISTE
+Un binôme qui ne peut ni visiter le site, ni échanger avec un référent technique, ni accéder à une information minimale sur le contexte opérationnel du verrou ne peut pas produire une solution réellement applicable. Cet accompagnement n'est pas une faveur rendue au binôme : c'est une condition de la qualité du Mémoire de Projet d'Entreprise, et donc de l'intérêt même de votre entreprise à voir le verrou correctement résolu.
+
+8.1 Sécurité et conformité pour les visites de site
+Le site concerné présente-t-il des risques nécessitant des mesures de sécurité particulières (mine, chantier, installation chimique ou industrielle) ? ☐ Oui   ☐ Non
+Si oui, des équipements de protection individuelle sont-ils fournis aux visiteurs ? ☐ Oui, systématiquement   ☐ Sur demande   ☐ Non
+Les étudiants-chercheurs en visite sont-ils couverts par une assurance (responsabilité civile ou accident) pendant leur présence sur site ? ☐ Oui, par l'entreprise   ☐ À la charge de GCL ou de l'étudiant   ☐ À clarifier avant toute visite
+8.2 Vigilance et sauvegarde des mineurs
+☐ L'entreprise certifie sur l'honneur qu'aucun signalement ou procédure liés à un comportement inapproprié envers des mineurs n'a été porté à sa connaissance concernant le personnel en contact avec les visiteurs.
+Certains candidats admis à la Voie Recherche peuvent être mineurs. Si le site présente des risques identifiés en section 8.1, l'entreprise accepte-t-elle des modalités de visite adaptées (accompagnement renforcé, zones d'accès restreintes, autre) pour un candidat mineur ? ☐ Oui   ☐ Non, le site n'est pas adapté à l'accueil de mineurs   ☐ Sans objet, aucun risque identifié
+9. Garanties offertes par GCL — Rappel
+☐ Je confirme avoir pris connaissance des garanties du Programme GCL : confidentialité du verrou déposé, absence d'engagement au dépôt, et maîtrise du choix final quant au partenaire ou à la solution proposée.
+10. Conflits d'intérêts et dispositif anti-prête-nom — Obligatoire
+Un dirigeant ou employé de votre entreprise a-t-il un lien de parenté ou un intérêt financier avec un membre du Jury Souverain, un encadreur scientifique, ou une PME actuellement candidate au dispositif GCL ? ☐ Oui — préciser : ______________   ☐ Non
+☐ Je certifie sur l'honneur que ma structure n'a pas l'intention d'utiliser une PME certifiée GCL comme prête-nom (fronting) pour contourner les seuils de participation congolaise fixés par les Lois n° 26/017 et n° 26/018.
+POURQUOI CETTE DÉCLARATION EXISTE
+Le Manuel de la Méthodologie GCL prévoit un dispositif anti-prête-nom (Chapitre 16.4), assis notamment sur la vérification du Registre des Bénéficiaires Effectifs des PME candidates. Un donneur d'ordres qui chercherait à instrumentaliser une PME GCL pour contourner ces seuils compromettrait directement la crédibilité du dispositif — cette déclaration engage votre entreprise à ne pas s'y prêter.
+
+11. Documents à joindre
+	•	Copie du RCCM et du Numéro Impôt
+	•	Statuts de la société ou acte de création, pour les établissements publics
+	•	Organigramme sommaire de l'entreprise
+	•	Attestation de conformité fiscale, si disponible
+	•	Références de verrous antérieurs déposés auprès de GCL, si applicable (section 5)
+12. Déclaration et engagement — Obligatoire
+☐ L'entreprise accepte la devise « Incubateur des prospérités et valeurs partagées » et le principe de transparence du Programme GCL.
+☐ Le représentant légal certifie sur l'honneur l'exactitude des informations fournies dans la présente fiche.
+☐ L'entreprise confirme son engagement à recevoir et accompagner les étudiants-chercheurs conformément aux modalités déclarées en section 8.
+☐ Le représentant légal autorise GCL à vérifier les informations fournies dans ce dossier.
+☐ Le représentant légal autorise GCL à traiter les données fournies aux fins décrites dans l'encadré de confidentialité en tête de document, y compris pour le calcul du Score d'Engagement GCL (SEG/100).
+Nom et fonction du signataire :  
+Date :  
+Signature et cachet de l'entreprise :  
+Cadre réservé à GCL (usage interne)
+USAGE INTERNE — NE PAS REMPLIR PAR LE CANDIDAT
+Recevabilité : ☐ Recevable ☐ Ajournée ☐ Rejetée — Secteur confirmé : ______________ — Statut conformité Loi 018 vérifié : ☐ Oui ☐ Non — Historique GCL vérifié : ☐ Oui ☐ Non ☐ Sans objet — Habilitation du signataire vérifiée : ☐ Oui ☐ Non — Compatibilité marchés publics anticipée : ☐ Oui ☐ Point de vigilance — Sécurité site jugée : ☐ Satisfaisante ☐ À améliorer ☐ Sans objet — Vigilance mineurs : ☐ Aucune réserve ☐ Site non adapté aux mineurs ☐ Point à clarifier — Score d'Engagement GCL (SEG/100) initial : ______________ — Conflit d'intérêts jugé bloquant : ☐ Oui ☐ Non — Suite donnée : ______________

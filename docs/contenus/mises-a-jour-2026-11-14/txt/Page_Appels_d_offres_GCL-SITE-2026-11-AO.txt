@@ -1,0 +1,292 @@
+                                                                                 GCL-SITE-2026-11-AO · 1
+
+
+
+
+   CONTENU DE PAGE DU SITE · RÉFÉRENCE GCL-SITE-2026-11-AO · VERSION DU 14 NOVEMBRE 2026
+   · REMPLACE GCL-SITE-2026-11-CAR
+
+
+   Page « Appels d’offres »
+   Jobs, carrières et stages · Appels d’offres
+
+
+
+  INSTRUCTIONS POUR LE DÉVELOPPEUR
+  1. Remplacer la page « Actualités » par une page intitulée « Appels d’offres », au même
+  emplacement dans le menu. Rediriger l’ancienne adresse de la page Actualités vers la nouvelle
+  page.
+  2. La page comporte deux sous-rubriques, accessibles par deux onglets ou deux ancres en
+  haut de page :
+    A. Jobs, carrières et stages (contenu de la partie A ci-dessous) ;
+    B. Appels d’offres (contenu de la partie B ci-dessous).
+  3. Créer l’adresse carriere@generationcontenulocal.cd et l’adresse
+  appels.offres@generationcontenulocal.cd, et les rendre cliquables.
+  4. Chaque sous-rubrique a un bloc de publications, vide au départ : « Offres en cours » (partie A)
+  et « Appels en cours » (partie B), avec les messages prévus ci-dessous.
+  5. Les passages en encadré gris « Note pour l’intégration » ne sont pas à publier.
+
+
+
+PARTIE A
+
+Jobs, carrières et stages
+Rejoindre les bâtisseurs du contenu local
+Nous voulons faire du contenu local une réalité pour chaque Congolais : ne plus
+seulement chercher un emploi, mais créer des entreprises qui répondent à de vrais
+besoins et partagent la prospérité. Cette ambition a besoin de femmes et d’hommes
+engagés, dans toutes les provinces du pays.
+Que vous souhaitiez travailler avec nous, apprendre à nos côtés, mettre votre
+expérience au service de la communauté ou donner de votre temps, il y a une place pour
+vous parmi les bâtisseurs du contenu local.
+                                                                               GCL-SITE-2026-11-AO · 2
+
+
+
+
+ CANDIDATURES SPONTANÉES OUVERTES
+ À l’occasion du lancement du Corps des Pionniers GCL, le Programme ouvre les
+ candidatures spontanées pour les emplois, les stages et le volontariat.
+ Envoyez votre candidature à carriere@generationcontenulocal.cd, en précisant dans
+ l’objet : « Candidature spontanée — Emploi », « — Stage », « — Volontaire expert » ou « —
+ Bénévole ».
+
+
+
+A.1. Pourquoi nous rejoindre
+ • Un travail qui a du sens. Chaque mission contribue à ce que la valeur créée au Congo
+   reste au Congo, au profit des MPME, des chercheurs et des jeunes.
+ • Apprendre en faisant. Vous travaillez au contact des entreprises, des universités, des
+   communautés et des partenaires du Programme.
+ • Un projet national. Le Programme agit dans les 26 provinces ; les candidatures de
+   toutes les provinces sont les bienvenues.
+ • Des valeurs claires. Transparence et équité, rigueur, neutralité politique, respect de
+   chacun.
+
+A.2. Emplois et stages
+                Pour qui                       Ce qu’il faut savoir
+
+Emplois         Professionnels confirmés ou    Les offres sont publiées sur cette page au fur et à
+                jeunes diplômés, selon les     mesure des besoins. Chaque offre précise le
+                postes                         poste, les missions, le profil recherché, le lieu et la
+                                               date limite.
+
+Stages          Étudiants et jeunes diplômés   Les stages ne sont pas rémunérés et ne donnent
+                de toutes les filières         pas lieu à une indemnité. Une collation est offerte
+                                               aux stagiaires. Une attestation de stage est
+                                               délivrée en fin de stage.
+                                                                                GCL-SITE-2026-11-AO · 3
+
+
+
+
+A.3. Le volontariat : deux façons de s’engager
+                   Pour qui                                  Ce qu’ils font
+
+ Volontaires       Des personnes qui ont une expérience à    Selon leurs compétences : appui
+ experts           mettre au profit de la communauté,        technique aux MPME et aux start-up,
+                   essentiellement des profils qualifiés :   accompagnement des étudiants-
+                   chercheurs en recherche et                chercheurs du mémoire-projet
+                   développement industriel, spécialistes    d’entreprise, contribution à la
+                   du développement industriel, chefs de     préparation des cahiers des charges,
+                   projet industriels, et d’autres experts   interventions lors des formations et des
+                   (ingénieurs, financiers, juristes,        bootcamps
+                   spécialistes de la qualité ou des
+                   achats…)
+
+ Bénévoles         Toute personne qui veut donner de son     Appui aux événements, à l’information
+                   temps, quel que soit son parcours         du public et aux activités du Programme
+                                                             dans les provinces
+
+Les conditions de chaque engagement (missions, durée, disponibilité) sont convenues avec chaque
+volontaire et chaque bénévole avant le début de sa mission.
+
+A.4. Qui recrute ?
+Tous les recrutements du Programme sont conduits par l’Incubateur Génération Contenu
+Local (IGCL-ASBL), y compris ceux qui concernent GCL Group SAS. Vous n’avez donc
+qu’une seule adresse pour toutes vos candidatures : carriere@generationcontenulocal.cd.
+
+A.5. Comment candidater
+1. Préparez votre dossier : un curriculum vitae et une lettre de motivation, en français, au
+format PDF. Les volontaires experts joignent un bref résumé de leurs expériences dans le
+domaine industriel.
+2. Envoyez-le à carriere@generationcontenulocal.cd, en indiquant dans l’objet la référence
+de l’offre, ou « Candidature spontanée » suivi de « Emploi », « Stage », « Volontaire expert »
+ou « Bénévole ».
+3. Attendez notre réponse. Les candidatures retenues sont contactées pour un entretien.
+                                                                                        GCL-SITE-2026-11-AO · 4
+
+
+
+
+A.6. Offres en cours
+ Référence                    Offre                                         Clôture               Dossier
+
+ GCL-AC-PIONNIERS-            Corps des Pionniers GCL — appel à             Vendredi 18           Appel à
+ 2026                         candidatures pour 120 volontaires             décembre 2026,        candidature
+                              experts et bénévoles (80 en RDC, 40           23 h 59 (heure        sà
+                              dans la diaspora), répartis en six pôles      de Kinshasa)          télécharger
+                                                                                                  (PDF)
+
+Lorsque aucune offre n’est en cours, afficher : « Aucune offre publiée pour le moment. Les candidatures
+spontanées sont ouvertes. »
+
+
+
+  RÈGLE DU PROGRAMME
+  Le recrutement est gratuit. Le Programme ne demande jamais d’argent pour examiner une
+  candidature, obtenir un entretien, un stage, un emploi ou une mission de volontariat.
+  Personne n’est autorisé à en demander en son nom.
+  Si quelqu’un vous le propose, ne payez pas et signalez-le au +243 82 999 0005.
+
+
+A.7. Égalité des chances et données personnelles
+Les candidatures sont examinées sur la base des compétences et de la motivation, sans
+distinction de sexe, d’origine, de province, de religion ou de handicap. Les candidatures
+féminines sont vivement encouragées.
+Les informations transmises servent uniquement à examiner votre candidature. Pour toute
+question sur vos données : protection.donnees@generationcontenulocal.cd.
+
+A.8. Questions fréquentes
+ Question                                 Réponse
+
+ Faut-il venir d’une université en        Non. Le Programme est national et accueille les candidatures de
+ particulier ?                            toutes les universités et de toutes les provinces.
+
+ Les stages sont-ils payés ?              Non. Les stages ne donnent pas lieu à une indemnité. Une
+                                          collation est offerte aux stagiaires, et une attestation de stage est
+                                          délivrée.
+
+ Quelle différence entre volontaire       Le volontaire expert met une expérience professionnelle, surtout
+ expert et bénévole ?                     industrielle, au service des MPME et des chercheurs. Le
+                                          bénévole donne de son temps aux activités du Programme, quel
+                                          que soit son parcours.
+                                                                     GCL-SITE-2026-11-AO · 5
+
+
+
+
+Question                  Réponse
+
+Qui m’emploiera ?         Tous les recrutements sont conduits par l’Incubateur Génération
+                          Contenu Local (IGCL-ASBL), y compris pour GCL Group SAS.
+
+Quelqu’un me demande de   C’est une fraude. Ne payez pas et signalez-la au +243 82 999
+l’argent pour un poste.   0005.
+                                                                                GCL-SITE-2026-11-AO · 6
+
+
+
+
+PARTIE B
+
+Appels d’offres
+Travailler avec le Programme Génération Contenu Local
+Le Programme Génération Contenu Local achète des biens, des travaux et des services
+pour mener ses activités : organisation d’événements, impression, équipements,
+prestations techniques, études, formation, transport, et bien d’autres. Ces achats sont
+publiés sur cette page.
+Le Programme applique à ses propres achats les principes qu’il défend : ouvrir les
+marchés aux entreprises congolaises, en particulier aux micro, petites et moyennes
+entreprises (MPME) et aux start-up, dans la transparence et l’équité.
+
+
+
+B.1. Ce que vous trouverez sur cette page
+ Type de publication             À quoi il sert
+
+ Appel d’offres                  Mise en concurrence ouverte pour un achat important : chaque
+                                 entreprise intéressée remet une offre selon le dossier publié.
+
+ Demande de cotation             Demande de prix simplifiée pour un achat courant ou de faible
+                                 montant.
+
+ Appel à manifestation           Recensement des entreprises, consultants ou organismes capables
+ d’intérêt                       de réaliser une mission, avant une consultation restreinte.
+
+ Résultats d’attribution         Publication du nom de l’entreprise retenue pour chaque marché
+                                 attribué.
+
+
+B.2. Nos principes
+  • Priorité au contenu local. À qualité et à prix comparables, le Programme privilégie les
+    MPME et les start-up congolaises. Chaque dossier précise les critères appliqués.
+  • Transparence. Les avis, les critères d’évaluation, les délais et les résultats d’attribution
+    sont publiés sur cette page.
+  • Égalité de traitement. Toutes les entreprises reçoivent les mêmes informations, en
+    même temps. Les réponses aux questions sont publiées pour tous.
+  • Gratuité. Les dossiers sont téléchargeables gratuitement. Aucun frais n’est demandé
+    pour participer.
+                                                                                 GCL-SITE-2026-11-AO · 7
+
+
+
+
+  • Intégrité. Toute personne qui a un conflit d’intérêts avec une entreprise candidate se
+    retire de l’évaluation. Toute tentative de corruption entraîne l’exclusion de l’entreprise.
+
+B.3. Qui peut répondre ?
+Toute entreprise ou tout prestataire régulièrement constitué en République démocratique du
+Congo, qui remplit les conditions fixées dans le dossier de chaque appel. Les MPME et les
+start-up de toutes les provinces sont encouragées à répondre. Les consultants individuels
+peuvent répondre aux appels qui le prévoient.
+Les MPME inscrites sur la plateforme du Programme sont informées de la publication des
+appels qui correspondent à leur secteur.
+
+B.4. Comment répondre
+1. Consultez l’avis dans le bloc « Appels en cours » et téléchargez gratuitement le dossier.
+2. Posez vos questions par écrit à appels.offres@generationcontenulocal.cd, avant la date
+limite des questions. Les réponses sont publiées sur cette page pour tous les candidats.
+3. Préparez votre offre : documents administratifs, offre technique et offre financière, selon
+le dossier.
+4. Déposez votre offre avant la date et l’heure limites (heure de Kinshasa), selon le mode
+indiqué dans l’avis. Les offres en retard ne sont pas examinées.
+5. Évaluation : les offres sont examinées par une commission, selon les critères publiés
+dans le dossier.
+6. Résultats : l’entreprise retenue est informée, les autres candidats aussi, et le résultat est
+publié sur cette page.
+
+
+
+B.5. Les documents généralement demandés
+  • Registre du commerce et du crédit mobilier (RCCM) et identification nationale.
+  • Numéro d’impôt et attestation fiscale en cours de validité.
+  • Références de prestations similaires.
+  • Offre technique et offre financière, selon le modèle du dossier.
+La liste exacte figure dans chaque dossier. Elle peut être allégée pour les demandes de cotation et
+pour les MPME.
+                                                                                          GCL-SITE-2026-11-AO · 8
+
+
+
+
+B.6. Réclamations
+Un candidat qui estime avoir été lésé peut adresser une réclamation écrite, motivée, dans
+les délais indiqués dans l’avis d’attribution. Elle est examinée par une personne qui n’a pas
+participé à l’évaluation, et une réponse écrite lui est donnée.
+
+B.7. Appels en cours
+« Aucun appel d’offres en cours pour le moment. Inscrivez votre entreprise sur la plateforme
+pour être informée des prochains appels de votre secteur. »
+
+
+  RÈGLE DU PROGRAMME
+  Les dossiers et la participation sont gratuits. Le Programme ne demande jamais d’argent
+  pour obtenir un dossier, être informé d’un appel ou remporter un marché. Personne n’est
+  autorisé à en demander en son nom.
+  Si quelqu’un vous le propose, ne payez pas et signalez-le au +243 82 999 0005.
+
+
+B.8. Contact
+Adresse dédiée aux appels d’offres : appels.offres@generationcontenulocal.cd
+Incubateur Génération Contenu Local (IGCL-ASBL), Boulevard Sendwe n° 5058, Kalamu,
+Kinshasa · +243 82 999 0005
+
+
+  NOTE POUR L’INTÉGRATION (NE PAS PUBLIER)
+  Pour chaque appel publié, afficher une fiche : référence, objet, type de publication, date de publication,
+  date limite des questions, date et heure limites de dépôt, lien de téléchargement du dossier, réponses
+  aux questions, puis résultat d’attribution.
+  Prévoir un filtre par type de publication et par statut (en cours, clôturé, attribué), ainsi qu’une alerte
+  envoyée aux MPME inscrites selon leur secteur.
+

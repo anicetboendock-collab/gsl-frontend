@@ -1,0 +1,15 @@
+---
+- name: Recharger HAProxy
+  ansible.builtin.systemd_service:
+    name: haproxy
+    state: reloaded
+
+- name: Recharger nftables (redis)
+  ansible.builtin.command: nft -c -f /etc/nftables.conf
+  changed_when: false
+  notify: Appliquer nftables (redis)
+
+- name: Appliquer nftables (redis)
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: reloaded

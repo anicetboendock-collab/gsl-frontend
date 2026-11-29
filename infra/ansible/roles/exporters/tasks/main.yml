@@ -1,0 +1,77 @@
+---
+- name: Exporteur systeme (node_exporter)
+  ansible.builtin.apt:
+    name: prometheus-node-exporter
+    state: present
+
+# Fichiers /etc/default lus par systemd : une variable par ligne, sans
+# continuation, d'ou des lignes longues.
+# yamllint disable rule:line-length
+- name: Parametres de node_exporter (ecoute tunnel, textfile, systemd)
+  ansible.builtin.copy:
+    dest: /etc/default/prometheus-node-exporter
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role exporters)
+      ARGS="--web.listen-address={{ wg_ip }}:9100 --collector.textfile.directory=/var/lib/prometheus/node-exporter --collector.systemd --collector.systemd.unit-include={{ exporters_systemd_units }}"
+  notify: Redemarrer node_exporter
+
+- name: Exporteur PostgreSQL
+  when: inventory_hostname in groups.get('db_nodes', [])
+  block:
+    - name: Installer postgres_exporter
+      ansible.builtin.apt:
+        name: prometheus-postgres-exporter
+        state: present
+
+    - name: Parametres de postgres_exporter
+      ansible.builtin.copy:
+        dest: /etc/default/prometheus-postgres-exporter
+        owner: root
+        group: prometheus
+        mode: "0640"
+        content: |
+          # Gere par Ansible (role exporters)
+          DATA_SOURCE_NAME="postgresql://{{ pg_monitoring_user | default('gcl_monitoring') }}:{{ vault_postgres_monitoring_password }}@127.0.0.1:5432/postgres?sslmode=disable"
+          ARGS="--web.listen-address={{ wg_ip }}:9187"
+      no_log: true
+      notify: Redemarrer postgres_exporter
+
+# yamllint enable rule:line-length
+
+- name: Exporteur Redis
+  when: inventory_hostname in groups.get('redis_nodes', [])
+  block:
+    - name: Installer redis_exporter
+      ansible.builtin.apt:
+        name: prometheus-redis-exporter
+        state: present
+
+    - name: Parametres de redis_exporter (instance cache ; broker en multi-cible)
+      ansible.builtin.copy:
+        dest: /etc/default/prometheus-redis-exporter
+        owner: root
+        group: prometheus
+        mode: "0640"
+        content: |
+          # Gere par Ansible (role exporters)
+          REDIS_ADDR="redis://{{ wg_ip }}:6379"
+          REDIS_PASSWORD="{{ vault_redis_password }}"
+          REDIS_EXPORTER_WEB_LISTEN_ADDRESS="{{ wg_ip }}:9121"
+          ARGS="--web.listen-address={{ wg_ip }}:9121"
+      no_log: true
+      notify: Redemarrer redis_exporter
+
+- name: Agent de journaux Alloy -> Loki
+  ansible.builtin.import_tasks: alloy.yml
+
+- name: Ouvertures du pare-feu (exporteurs, depuis la supervision uniquement)
+  ansible.builtin.template:
+    src: nft-input-exporters.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-50-exporters.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables (exporters)

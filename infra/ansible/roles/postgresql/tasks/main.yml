@@ -1,0 +1,34 @@
+---
+- name: Depot PGDG et paquets
+  ansible.builtin.import_tasks: install.yml
+
+- name: Marqueur d'initialisation (avant configuration)
+  ansible.builtin.stat:
+    path: "/var/lib/postgresql/.gcl-{{ pg_version }}-{{ pg_cluster }}-initialized"
+  register: pg_marker_early
+
+# Un cluster pas encore initialise par ce role (cluster vide du paquet) peut
+# etre redemarre librement ; un cluster en service, seulement sur autorisation.
+- name: Politique de redemarrage
+  ansible.builtin.set_fact:
+    pg_restart_ok: "{{ (pg_allow_restart | default(false) | bool) or not pg_marker_early.stat.exists }}"
+
+- name: Etat des services (un noeud arrete ou masque apres bascule n'est pas relance)
+  ansible.builtin.service_facts:
+
+- name: Configuration PostgreSQL et pgBackRest (identique sur les deux noeuds)
+  ansible.builtin.import_tasks: config.yml
+
+- name: Detection du primaire reel
+  ansible.builtin.import_tasks: detect.yml
+
+- name: Noeud primaire
+  ansible.builtin.include_tasks: primary.yml
+  when: inventory_hostname == pg_current_primary
+
+- name: Noeud replica
+  ansible.builtin.include_tasks: replica.yml
+  when: inventory_hostname != pg_current_primary
+
+- name: Sauvegardes, verification et metriques
+  ansible.builtin.import_tasks: backup_timers.yml

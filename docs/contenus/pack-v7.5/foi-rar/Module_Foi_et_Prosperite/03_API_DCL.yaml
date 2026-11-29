@@ -1,0 +1,706 @@
+openapi: 3.0.3
+info:
+  title: API du module « Foi et Prospérité » (Dimanche, Vendredi et Sabbat du Contenu Local)
+  version: "2026-10-26-20h26"
+  description: >
+    Points d'accès du module DCL de la plateforme GCL. Authentification commune
+    de la plateforme (jeton Bearer). Les rôles sont vérifiés côté serveur.
+    GCL ne reçoit aucun paiement par cette API : elle enregistre et publie les flux.
+servers:
+  - url: https://generationcontenulocal.cd/api/dcl
+security:
+  - bearerAuth: []
+
+paths:
+  /eglises:
+    post:
+      summary: Inscrire une communauté de foi (ouvre un compte « Foi et Prospérité » dans la sous-entrée choisie)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EgliseCreation' }
+      responses:
+        "201": { description: Église créée au statut EN_ATTENTE }
+    get:
+      summary: Liste des Églises partenaires ACTIVE (pour le champ « Mon Église »)
+      security: []
+      parameters:
+        - { name: tradition, in: query, schema: { $ref: '#/components/schemas/Tradition' } }
+        - { name: ville, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string }, description: Recherche par nom }
+      responses:
+        "200":
+          description: Liste
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/EgliseResume' } }
+
+  /eglises/{id}/activation:
+    post:
+      summary: Activer, suspendre ou retirer une Église (back-office Incubateur)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [statut]
+              properties:
+                statut: { type: string, enum: [ACTIVE, SUSPENDUE, RETIREE] }
+                motif: { type: string }
+      responses: { "200": { description: Statut mis à jour } }
+
+  /eglises/{id}/roles:
+    put:
+      summary: Définir les rôles du compte Église (PASTEUR uniquement)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  utilisateur_id: { type: integer }
+                  role: { type: string, enum: [PASTEUR, REFERENT, TRESORIER, COMPTEUR_EXTERNE] }
+      responses: { "200": { description: Rôles enregistrés } }
+
+  /eglises/{id}/tableau-de-bord:
+    get:
+      summary: Tableau de bord de l'Église (rôles de l'Église)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200":
+          description: Indicateurs, projets par statut, collectes, tranches, score Bon Berger
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TableauDeBordEglise' }
+
+  /eglises/{id}/code:
+    post:
+      summary: Renouveler le code de l'Église (PASTEUR ou AMBASSADEUR) ; les membres validés ne sont pas touchés
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses: { "200": { description: Nouveau code renvoyé } }
+
+  /eglises/{id}/ambassadeurs:
+    put:
+      summary: Désigner ou révoquer l'Ambassadeur GCL titulaire et le suppléant (PASTEUR uniquement)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulaire_id: { type: integer, nullable: true }
+                suppleant_id: { type: integer, nullable: true }
+      responses:
+        "200": { description: Désignation enregistrée }
+        "422": { description: "Le membre désigné n'est pas membre validé ou son identité n'est pas vérifiée" }
+
+  /moi/inscription:
+    post:
+      summary: Inscription libre du fidèle avec communauté déclarée (téléphone déjà confirmé par SMS ; aucun code requis)
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Inscription' }
+      responses:
+        "201": { description: Compte actif ; communauté déclarée }
+        "409": { description: Ce numéro a déjà un compte }
+    patch:
+      summary: Changer de communauté déclarée
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Inscription' }
+      responses: { "200": { description: Déclaration mise à jour (l'ancienne est close) } }
+
+  /adhesion/verification-code:
+    post:
+      summary: Vérifier le code d'une Église au dépôt d'un projet (fidèle connecté, limité en fréquence)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code_eglise]
+              properties:
+                code_eglise: { type: string }
+      responses:
+        "200": { description: "Renvoie le nom de l'Église, la sous-entrée et si elle diffère de la communauté déclarée" }
+        "404": { description: Code inconnu ou Église non ACTIVE }
+        "429": { description: Trop d'essais }
+
+  /eglises/{id}/demandes:
+    get:
+      summary: Demandes de validation de l'Église, créées au dépôt des projets (PASTEUR ou AMBASSADEUR), avec fiche, titre du projet et délai restant
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { name: statut, in: query, schema: { type: string, enum: [EN_ATTENTE, RECOMMANDE, REFUSE, ESCALADE] } }
+      responses: { "200": { description: Liste } }
+
+  /eglises/{id}/demandes/{demandeId}/decision:
+    post:
+      summary: Valider ou refuser la qualité de membre d'un fidèle qui dépose un projet (PASTEUR ou AMBASSADEUR ; jamais pour soi-même ni un proche déclaré)
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { name: demandeId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [RECOMMANDER, REFUSER] }
+                motif_refus: { type: string }
+                generer_lettre: { type: boolean }
+      responses:
+        "200": { description: "Décision enregistrée ; si validé, membre validé créé et projet SOUMIS ; si refusé, projet renvoyé en BROUILLON" }
+        "403": { description: "Conflit d'intérêts ou rôle insuffisant" }
+
+  /eglises/{id}/adherents/{utilisateurId}/retrait:
+    post:
+      summary: Retirer un membre (avec motif) ; soumis à GCL s'il porte un projet en cours
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { name: utilisateurId, in: path, required: true, schema: { type: integer } }
+      responses: { "200": { description: Retrait enregistré ou transmis à GCL } }
+
+  /moi/tableau-de-bord:
+    get:
+      summary: Tableau de bord du fidèle
+      responses:
+        "200":
+          description: Communauté, QR code, parcours, projet, financement, accompagnement, contributions, projets à soutenir, enseignement du mois
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TableauDeBordFidele' }
+
+  /projets:
+    post:
+      summary: Créer un projet (BROUILLON) ; tout fidèle inscrit
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjetSoumission' }
+      responses:
+        "201": { description: Projet créé en BROUILLON }
+
+  /projets/{id}/depot:
+    post:
+      summary: "Déposer le projet avec le code de l'Église : crée la demande de validation (ATTENTE_COMMUNAUTE), ou passe directement en SOUMIS si le fidèle est déjà membre validé de cette Église"
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code_eglise: { type: string, description: "Requis si le fidèle n'est pas encore membre validé de cette Église" }
+                confirmer_changement_communaute: { type: boolean }
+      responses:
+        "200": { description: "Projet ATTENTE_COMMUNAUTE (échéance J+5) ou SOUMIS" }
+        "404": { description: Code inconnu ou Église non ACTIVE }
+        "422": { description: "Identité non vérifiée (palier 2) ou projet incomplet" }
+
+  /projets/{id}:
+    get:
+      summary: Détail d'un projet (porteur, Église, GCL)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses: { "200": { description: Projet } }
+
+  /projets/{id}/statut:
+    post:
+      summary: Faire avancer le statut (GCL) — transitions contrôlées
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vers]
+              properties:
+                vers: { $ref: '#/components/schemas/StatutProjet' }
+                motif: { type: string }
+      responses:
+        "200": { description: Statut modifié }
+        "409": { description: Transition interdite }
+
+  /projets/{id}/avis:
+    post:
+      summary: Avis écrit GCL (VALIDE ou A_RETRAVAILLER)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AvisGcl' }
+      responses: { "201": { description: Avis enregistré ; statut mis à jour } }
+
+  /projets/{id}/envoi-eglise:
+    post:
+      summary: Envoyer la fiche-projet validée à l'Église ; attribue la référence de collecte et le trimestre
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200": { description: Fiche envoyée ; trimestre attribué selon la date de clôture }
+        "409": { description: Projet non VALIDE }
+
+  /projets/{id}/fiche-projet.pdf:
+    get:
+      summary: Fiche-projet d'une page (PDF, QR code de vérification)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses: { "200": { description: PDF } }
+
+  /projets/{id}/transparence:
+    get:
+      summary: Page publique de transparence du projet (donateurs)
+      security: []
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200":
+          description: Montant cible, montant réuni publié, tranches versées, jalons attestés
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Transparence' }
+
+  /dimanches:
+    get:
+      summary: Calendrier des rendez-vous (mensuels et levées de fonds) par tradition
+      security: []
+      parameters:
+        - { name: tradition, in: query, schema: { $ref: '#/components/schemas/Tradition' } }
+        - { name: annee, in: query, schema: { type: integer } }
+      responses: { "200": { description: Liste des Dimanches } }
+    post:
+      summary: Planifier un Dimanche mensuel (Église hôte, thème) — back-office GCL
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                annee: { type: integer }
+                mois: { type: integer, minimum: 1, maximum: 12 }
+                tradition: { $ref: '#/components/schemas/Tradition' }
+                eglise_hote_id: { type: integer }
+                theme: { type: string }
+                mois_cycle: { type: integer }
+      responses: { "201": { description: "Date calculée = dernier jour de culte du mois selon la tradition" } }
+
+  /dimanches/{id}/presences:
+    post:
+      summary: Enregistrer une présence à la Session (scan du QR code du fidèle)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                qr_code: { type: string }
+                eglise_id: { type: integer }
+                inscrit_sur_place: { type: boolean }
+      responses:
+        "201": { description: Présence enregistrée }
+        "403": { description: QR code invalide — inscription requise }
+
+  /pv-comptage:
+    post:
+      summary: Saisir un PV de comptage (TRESORIER)
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PvComptage' }
+      responses: { "201": { description: PV créé, en attente de signatures } }
+
+  /pv-comptage/{id}/signatures:
+    post:
+      summary: Signer le PV ; verrouillage automatique à 3 signatures dont 1 COMPTEUR_EXTERNE
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200": { description: Signature enregistrée ; état du verrou renvoyé }
+
+  /projets/{id}/dons:
+    post:
+      summary: Enregistrer un don Mobile Money ou virement (TRESORIER ou intégration opérateur)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Don' }
+      responses: { "201": { description: Don enregistré } }
+
+  /projets/{id}/dons/import:
+    post:
+      summary: Importer un relevé Mobile Money (CSV) par référence de collecte
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          text/csv:
+            schema: { type: string }
+      responses: { "200": { description: Lignes importées et rejetées } }
+
+  /jalons/{id}/attestation:
+    post:
+      summary: Attester un jalon (équipe GCL) — rend la tranche liée DEBLOCABLE
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                piece_url: { type: string }
+                attestation_gcl_id: { type: integer }
+                commentaire: { type: string }
+      responses: { "200": { description: Jalon attesté } }
+
+  /tranches/{id}/signature:
+    post:
+      summary: Signature de la tranche par le PASTEUR ou le TRESORIER
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200": { description: Signature enregistrée }
+        "409": { description: Tranche non DEBLOCABLE (jalon non attesté) }
+
+  /tranches/{id}/versement:
+    post:
+      summary: Marquer la tranche comme versée (après double signature)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200": { description: Tranche VERSEE }
+        "409": { description: Double signature manquante }
+
+  /prix-bon-berger/{edition}/classement:
+    get:
+      summary: "Classement du Prix du Bon Berger par sous-entrée (2027 : fidèles inscrits ; 2028 : entreprises créées)"
+      parameters:
+        - { name: edition, in: path, required: true, schema: { type: integer, example: 2027 } }
+        - { name: tradition, in: query, schema: { $ref: '#/components/schemas/Tradition' } }
+      responses: { "200": { description: Scores détaillés par critère } }
+
+  /parametres:
+    get:
+      summary: Lire les paramètres du module (administrateur GCL)
+      responses: { "200": { description: Paramètres } }
+    put:
+      summary: Modifier poids du Prix, délais, options (administrateur GCL)
+      responses: { "200": { description: Paramètres mis à jour } }
+
+  /signalements:
+    post:
+      summary: Signaler un abus (projet ou Église)
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                projet_id: { type: integer }
+                eglise_id: { type: integer }
+                nature: { type: string, enum: [PRESSION, FAUX_AGENT, DETOURNEMENT, AUTRE] }
+                description: { type: string }
+                contact: { type: string }
+      responses: { "201": { description: Ticket créé } }
+
+  /ressources:
+    get:
+      summary: "Bibliothèque du Kit Foi et Prospérité (ressources VALIDE uniquement, sauf back-office GCL)"
+      parameters:
+        - { name: tradition, in: query, schema: { $ref: '#/components/schemas/Tradition' } }
+        - { name: categorie, in: query, schema: { type: string, enum: [KIT_COMMUN, MODELE, GUIDE_MENSUEL] } }
+        - { name: mois_cycle, in: query, schema: { type: integer, minimum: 1, maximum: 12 } }
+      responses:
+        "200":
+          description: Liste des ressources (les ressources communes sont incluses pour toute tradition)
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Ressource' } }
+    post:
+      summary: Créer une ressource ou une nouvelle version (équipe éditoriale GCL), statut BROUILLON
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Ressource' }
+      responses: { "201": { description: Ressource créée } }
+
+  /ressources/{id}:
+    get:
+      summary: Détail d'une ressource (contenu complet pour la communauté ; version courte pour le fidèle)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses: { "200": { description: Ressource } }
+
+  /ressources/{id}/validation:
+    post:
+      summary: "Changer le statut (A_VALIDER, VALIDE, ARCHIVE) ; guide du Vendredi : validation religieuse requise"
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [statut]
+              properties:
+                statut: { type: string, enum: [A_VALIDER, VALIDE, ARCHIVE] }
+                validation_religieuse: { type: boolean }
+                commentaire: { type: string }
+      responses:
+        "200": { description: Statut mis à jour ; la version VALIDE précédente passe ARCHIVE }
+        "422": { description: "Validation religieuse manquante pour un guide du Vendredi" }
+
+  /ressources/{id}/modele.pdf:
+    get:
+      summary: Modèle pré-rempli pour la communauté (nom, code, Ambassadeur, prochaine date)
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+        - { name: eglise_id, in: query, required: true, schema: { type: integer } }
+      responses: { "200": { description: PDF, content: { application/pdf: {} } } }
+
+  /eglises/{id}/guide-du-mois:
+    get:
+      summary: Guide du mois de la communauté, selon sa tradition et le calendrier des thèmes
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        "200":
+          description: Guide du mois
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ressource' }
+        "404": { description: Aucun guide VALIDE pour ce mois }
+
+  /cycle-calendrier:
+    put:
+      summary: Fixer le mois du cycle de chaque mois civil, par tradition (back-office GCL)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required: [tradition, annee, mois, mois_cycle]
+                properties:
+                  tradition: { $ref: '#/components/schemas/Tradition' }
+                  annee: { type: integer }
+                  mois: { type: integer, minimum: 1, maximum: 12 }
+                  mois_cycle: { type: integer, minimum: 1, maximum: 12 }
+      responses: { "200": { description: Calendrier enregistré } }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: integer } }
+  schemas:
+    Ressource:
+      type: object
+      properties:
+        id: { type: integer, readOnly: true }
+        code: { type: string, example: GM-VEN-07 }
+        version: { type: integer, readOnly: true }
+        categorie: { type: string, enum: [KIT_COMMUN, MODELE, GUIDE_MENSUEL] }
+        tradition: { allOf: [ { $ref: '#/components/schemas/Tradition' } ], nullable: true }
+        mois_cycle: { type: integer, minimum: 1, maximum: 12, nullable: true }
+        titre: { type: string }
+        references_txt: { type: string }
+        idee_centrale: { type: string }
+        theme_session: { type: string }
+        contenu_md: { type: string, description: Absent de la version fidèle }
+        fichier_pdf_url: { type: string }
+        statut: { type: string, enum: [BROUILLON, A_VALIDER, VALIDE, ARCHIVE], readOnly: true }
+        validation_religieuse: { type: boolean, readOnly: true }
+    Tradition:
+      type: string
+      enum: [CHRETIEN_DIMANCHE, MUSULMAN_VENDREDI, ADVENTISTE_SABBAT]
+      description: "Sous-entrée : Dimanche, Vendredi ou Sabbat du Contenu Local"
+    StatutProjet:
+      type: string
+      enum: [BROUILLON, ATTENTE_COMMUNAUTE, SOUMIS, EN_ETUDE, EN_STRUCTURATION, VALIDE, A_RETRAVAILLER,
+             ENVOYE_EGLISE, EN_COLLECTE, FINANCE, PARTIELLEMENT_FINANCE,
+             EN_ACCOMPAGNEMENT, MATURE, ABANDONNE]
+    EgliseCreation:
+      type: object
+      required: [tradition, nom, denomination, ville, pasteur_id]
+      properties:
+        tradition: { $ref: '#/components/schemas/Tradition' }
+        activites_exclues: { type: array, items: { type: string } }
+        nom: { type: string }
+        denomination: { type: string }
+        ville: { type: string }
+        commune: { type: string }
+        adresse: { type: string }
+        telephone: { type: string }
+        courriel: { type: string }
+        pasteur_id: { type: integer }
+        referent_id: { type: integer }
+        tresorier_id: { type: integer }
+        compteur_externe_id: { type: integer }
+        fonds_banque: { type: string }
+        fonds_mobile_ref: { type: string }
+    EgliseResume:
+      type: object
+      properties:
+        id: { type: integer }
+        tradition: { $ref: '#/components/schemas/Tradition' }
+        nom: { type: string }
+        denomination: { type: string }
+        ville: { type: string }
+    ProjetSoumission:
+      type: object
+      required: [titre, description]
+      properties:
+        titre: { type: string }
+        secteur: { type: string }
+        marche_vise: { type: string }
+        description: { type: string }
+        besoin_estime_usd: { type: number }
+        soumettre: { type: boolean, description: "false = brouillon" }
+    AvisGcl:
+      type: object
+      required: [decision, absence_prete_nom]
+      properties:
+        viabilite: { type: string }
+        marche: { type: string }
+        conformite_loi: { type: string }
+        absence_prete_nom: { type: boolean }
+        decision: { type: string, enum: [VALIDE, A_RETRAVAILLER] }
+        commentaire: { type: string }
+        montant_cible_usd: { type: number }
+        postes_budget:
+          type: array
+          items:
+            type: object
+            properties: { libelle: { type: string }, montant_usd: { type: number } }
+        tranches:
+          type: array
+          items:
+            type: object
+            properties:
+              rang: { type: integer }
+              montant_usd: { type: number }
+              jalon_requis: { type: string, enum: [M3, M6, M12, M18, M24], nullable: true }
+              beneficiaire_paiement: { type: string }
+    PvComptage:
+      type: object
+      required: [dimanche_id, eglise_id, lignes]
+      properties:
+        dimanche_id: { type: integer }
+        eglise_id: { type: integer }
+        lignes:
+          type: array
+          items:
+            type: object
+            properties:
+              projet_id: { type: integer }
+              devise: { type: string, enum: [USD, CDF] }
+              montant: { type: number }
+    Don:
+      type: object
+      required: [canal, devise, montant]
+      properties:
+        canal: { type: string, enum: [MOBILE_MONEY, VIREMENT] }
+        devise: { type: string, enum: [USD, CDF] }
+        montant: { type: number }
+        reference_operateur: { type: string }
+        donateur_nom: { type: string }
+        donateur_contact: { type: string }
+        affichage_nom_autorise: { type: boolean }
+        recu_demande: { type: boolean }
+    Transparence:
+      type: object
+      properties:
+        titre: { type: string }
+        eglise: { type: string }
+        montant_cible_usd: { type: number }
+        montant_reuni_publie_usd: { type: number }
+        publie_le: { type: string, format: date }
+        tranches:
+          type: array
+          items:
+            type: object
+            properties:
+              rang: { type: integer }
+              montant_usd: { type: number }
+              statut: { type: string }
+        jalons:
+          type: array
+          items:
+            type: object
+            properties:
+              code: { type: string }
+              atteste_le: { type: string, format: date }
+        donateurs_affiches: { type: array, items: { type: string } }
+    Inscription:
+      type: object
+      required: [tradition, nom, telephone, sexe, annee_naissance, commune, ville, membre_depuis_annee, responsabilite, consentement_donnees]
+      properties:
+        tradition: { $ref: '#/components/schemas/Tradition' }
+        eglise_id: { type: integer, nullable: true, description: Communauté partenaire déclarée }
+        eglise_non_partenaire: { type: string, description: Nom de la communauté si elle n'est pas encore partenaire }
+        nom: { type: string }
+        postnom: { type: string }
+        prenom: { type: string }
+        sexe: { type: string, enum: [F, M] }
+        annee_naissance: { type: integer }
+        telephone: { type: string }
+        commune: { type: string }
+        ville: { type: string }
+        membre_depuis_annee: { type: integer }
+        responsabilite: { type: string, enum: [MEMBRE_SIMPLE, RESPONSABLE_DEPARTEMENT, COMITE_CONSEIL, SERVITEUR_OUVRIER, RESPONSABLE_RELIGIEUX_ADJOINT, AUTRE] }
+        responsabilite_autre: { type: string }
+        departements: { type: array, items: { type: integer } }
+        profession: { type: string }
+        consentement_donnees: { type: boolean, enum: [true] }
+    TableauDeBordFidele:
+      type: object
+      properties:
+        communaute: { $ref: '#/components/schemas/EgliseResume' }
+        adherent_depuis: { type: string, format: date }
+        prochain_rendez_vous: { type: string, format: date }
+        prochaine_levee_fonds: { type: string, format: date }
+        qr_code_session: { type: string }
+        parcours_gcl: { type: string }
+        projet:
+          type: object
+          nullable: true
+          properties:
+            id: { type: integer }
+            titre: { type: string }
+            statut: { $ref: '#/components/schemas/StatutProjet' }
+            montant_cible_usd: { type: number }
+            montant_reuni_publie_usd: { type: number }
+            prochain_jalon: { type: string }
+            pieces_a_deposer: { type: array, items: { type: string } }
+        mentor: { type: string, nullable: true }
+        contributions:
+          type: array
+          items:
+            type: object
+            properties:
+              projet_id: { type: integer }
+              montant: { type: number }
+              devise: { type: string }
+              le: { type: string, format: date }
+        projets_a_soutenir: { type: array, items: { type: integer } }
+        enseignement_du_mois: { type: string }
+    TableauDeBordEglise:
+      type: object
+      properties:
+        fideles_inscrits: { type: integer }
+        presences_derniere_session: { type: integer }
+        projets_par_statut: { type: object, additionalProperties: { type: integer } }
+        prochain_dimanche_mensuel: { type: string, format: date }
+        prochaine_levee_fonds: { type: string, format: date }
+        cloture_soumissions: { type: string, format: date }
+        fiches_a_presenter: { type: array, items: { type: integer } }
+        pv_en_attente_signature: { type: array, items: { type: integer } }
+        tranches_deblocables: { type: array, items: { type: integer } }
+        score_bon_berger: { type: number }
+        code_eglise: { type: string }
+        demandes_en_attente: { type: integer }
+        demandes_hors_delai: { type: integer }
+        membres_par_departement: { type: object, additionalProperties: { type: integer } }

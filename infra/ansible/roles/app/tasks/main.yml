@@ -1,0 +1,104 @@
+---
+- name: Exiger une version explicite
+  ansible.builtin.assert:
+    that:
+      - gcl_version is defined
+      - gcl_version | length > 0
+      - gcl_version != 'A_DEFINIR_AU_DEPLOIEMENT'
+    fail_msg: "Indiquer la version a deployer : -e gcl_version=<empreinte Git construite par la CI>"
+    quiet: true
+
+- name: Repertoires de l'application
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: root
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "{{ app_dir }}", group: root, mode: "0750" }
+    - { path: "{{ app_dir }}/secrets", group: "10001", mode: "0750" }
+    - { path: "{{ app_static_dir }}", group: root, mode: "0755" }
+
+- name: Secrets de l'application (fichiers lus via la convention <NOM>_FILE)
+  ansible.builtin.import_tasks: secrets.yml
+
+- name: Environnement et definition des services
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ app_dir }}/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { src: app.env.j2, dest: app.env, mode: "0600" }
+    - { src: compose.yml.j2, dest: compose.yml, mode: "0640" }
+  loop_control:
+    label: "{{ item.dest }}"
+  no_log: true
+
+- name: Verifier les signatures des images (cosign, identite de la CI)
+  ansible.builtin.command: >-
+    docker run --rm --user 0 -e DOCKER_CONFIG=/docker -v /root/.docker:/docker:ro
+    {{ app_cosign_image }} verify
+    --certificate-identity-regexp '{{ gcl_cosign_identity_regexp }}'
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+    {{ item }}
+  loop: "{{ app_images.values() | list }}"
+  changed_when: false
+  run_once: true
+  when: gcl_verify_image_signatures | bool
+
+- name: Telecharger les images de la version {{ gcl_version }}
+  ansible.builtin.command: docker compose --project-directory {{ app_dir }} --profile tools pull --quiet
+  changed_when: true
+
+# Sur le premier noeud du deploiement seulement (serial: 1 => run_once
+# s'executerait a chaque lot). Les migrations doivent rester compatibles avec
+# la version precedente, qui tourne encore sur l'autre noeud pendant le
+# deploiement progressif (migrations "expand/contract").
+- name: Migrations de schema et referentiels (premier noeud, avant son redemarrage)
+  ansible.builtin.command: docker compose --project-directory {{ app_dir }} run --rm migrate
+  changed_when: true
+  when:
+    - app_run_migrations | bool
+    - inventory_hostname == ansible_play_hosts_all | first
+
+- name: Fichiers statiques du front (versionnes, servis par Nginx)
+  ansible.builtin.import_tasks: static.yml
+
+- name: Demarrer ou mettre a jour les services
+  ansible.builtin.command: docker compose --project-directory {{ app_dir }} up -d --remove-orphans
+  changed_when: true
+
+- name: Attendre que l'API reponde (base et Redis joignables)
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ app_api_port }}/api/v1/health"
+    headers:
+      Host: 127.0.0.1
+    status_code: 200
+  register: app_api_health
+  until: app_api_health.status == 200
+  retries: 30
+  delay: 5
+
+- name: Attendre que le front reponde
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ app_web_port }}/"
+    status_code: [200, 301, 302, 307, 308]
+  register: app_web_health
+  until: app_web_health.status in [200, 301, 302, 307, 308]
+  retries: 30
+  delay: 5
+
+- name: Consigner la version deployee (lue par les playbooks de bascule)
+  ansible.builtin.copy:
+    dest: "{{ app_dir }}/VERSION"
+    content: "{{ gcl_version }}\n"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Retirer les images qui ne sont plus utilisees
+  ansible.builtin.command: docker image prune --force --filter "until=168h"
+  changed_when: false

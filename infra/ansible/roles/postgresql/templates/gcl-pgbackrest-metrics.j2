@@ -1,0 +1,57 @@
+#!/usr/bin/python3
+# Gere par Ansible (role postgresql).
+# Expose l'etat des sauvegardes et de l'archivage au collecteur "textfile" de
+# node_exporter (alertes : sauvegarde trop ancienne, archivage en retard).
+import json
+import os
+import subprocess
+import tempfile
+import time
+
+OUT = "/var/lib/prometheus/node-exporter/gcl_pgbackrest.prom"
+STANZA = "{{ pgbackrest_stanza }}"
+
+
+def run(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+
+
+lines = []
+info_ok = 0
+res = run(["runuser", "-u", "postgres", "--", "pgbackrest", f"--stanza={STANZA}", "info", "--output=json"])
+if res.returncode == 0:
+    try:
+        stanza = json.loads(res.stdout)[0]
+        info_ok = 1 if stanza["status"]["code"] == 0 else 0
+        backups = stanza.get("backup", [])
+        lines.append(f"gcl_pgbackrest_backup_count {len(backups)}")
+        for kind in ("full", "diff", "incr"):
+            stops = [b["timestamp"]["stop"] for b in backups if b["type"] == kind]
+            if stops:
+                lines.append(f'gcl_pgbackrest_last_backup_timestamp_seconds{% raw %}{{type="{kind}"}}{% endraw %} {max(stops)}')
+        if backups:
+            lines.append(f"gcl_pgbackrest_last_any_backup_timestamp_seconds {max(b['timestamp']['stop'] for b in backups)}")
+            lines.append(f"gcl_pgbackrest_oldest_backup_timestamp_seconds {min(b['timestamp']['start'] for b in backups)}")
+            last = backups[-1]
+            lines.append(f"gcl_pgbackrest_last_backup_size_bytes {last['info']['size']}")
+    except (ValueError, KeyError, IndexError):
+        info_ok = 0
+lines.append(f"gcl_pgbackrest_info_ok {info_ok}")
+
+# Archivage (significatif sur le primaire uniquement).
+q = ("select pg_is_in_recovery()::int, coalesce(extract(epoch from last_archived_time), 0), "
+     "failed_count, coalesce(extract(epoch from last_failed_time), 0) from pg_stat_archiver")
+res = run(["runuser", "-u", "postgres", "--", "psql", "-p", "{{ pg_port }}", "-tAXF", " ", "-c", q])
+if res.returncode == 0 and res.stdout.strip():
+    in_recovery, last_ok, failed, last_failed = res.stdout.split()
+    lines.append(f"gcl_postgres_in_recovery {in_recovery}")
+    lines.append(f"gcl_pg_archiver_last_archived_timestamp_seconds {float(last_ok):.0f}")
+    lines.append(f"gcl_pg_archiver_failed_count {failed}")
+    lines.append(f"gcl_pg_archiver_last_failed_timestamp_seconds {float(last_failed):.0f}")
+
+lines.append(f"gcl_pgbackrest_metrics_generated_timestamp_seconds {int(time.time())}")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(OUT), delete=False) as tmp:
+    tmp.write("\n".join(lines) + "\n")
+os.chmod(tmp.name, 0o644)
+os.replace(tmp.name, OUT)

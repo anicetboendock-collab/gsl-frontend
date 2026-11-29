@@ -1,0 +1,95 @@
+---
+# =============================================================================
+# Variables non sensibles de la PRODUCTION. Les secrets sont dans vault.yml
+# (chiffre par ansible-vault ; modele : vault.yml.example).
+# =============================================================================
+gcl_env: production
+gcl_domain: www.generationcontenulocal.cd
+gcl_domain_aliases:
+  - generationcontenulocal.cd
+
+# --- Connexion ----------------------------------------------------------------
+# Apres le durcissement, SSH n'ecoute plus que sur le maillage WireGuard : les
+# commandes passent par le tunnel d'administration du bastion. Premier passage
+# (bootstrap.yml) : -e gcl_connect_via=public
+gcl_connect_via: wireguard
+ansible_user: gcladmin
+ansible_host: "{{ public_ip if (gcl_connect_via == 'public' or wg_ip is not defined) else wg_ip }}"
+# L'hote de signalement n'est pas dans le maillage : on le joint en rebond par
+# le bastion (voir group_vars/globaleaks.yml).
+
+# Administrateurs : playbooks/group_vars/all/admins.yml (liste commune).
+
+# --- Reseau WireGuard ---------------------------------------------------------
+wg_interface: wg-prod
+wg_port: 51820
+wg_network: 10.40.0.0/24
+# Postes d'administration (tunnel vers le bastion). Cles PUBLIQUES seulement.
+wg_admin_interface: wg-admin
+wg_admin_port: 51830
+wg_admin_network: 10.40.100.0/24
+wg_admin_peers: []
+#  - name: prenom.nom
+#    public_key: "CLE_PUBLIQUE_WIREGUARD_DU_POSTE"
+#    ip: 10.40.100.10
+
+# --- Point d'entree -------------------------------------------------------------
+# "load_balancer" : Load Balancer OVHcloud devant A et B (tableau 9, S2).
+gcl_entrypoint_mode: load_balancer
+# Plages source du Load Balancer OVHcloud (a relever dans l'espace client,
+# onglet du Load Balancer). Vide = 80/443 ouverts a tous.
+ovh_lb_source_ranges: []
+# PROXY protocol entre le Load Balancer (frontend TCP) et Nginx, pour
+# conserver l'IP reelle des usagers. A activer des deux cotes en meme temps.
+edge_proxy_protocol: false
+# Certificats : "letsencrypt" (HTTP-01, chaque noeud relaie au pair les
+# defis qu'il ne connait pas) ou "provided" (vault_tls_fullchain / _privkey).
+tls_mode: letsencrypt
+letsencrypt_email: exploitation@generationcontenulocal.cd
+# Pare-feu applicatif (OWASP CRS) : "DetectionOnly" pendant la mise au point,
+# puis "On" apres analyse des faux positifs (voir README).
+waf_mode: DetectionOnly
+
+# --- Images de l'application ---------------------------------------------------
+gcl_registry: ghcr.io/organisation-du-commanditaire
+# Version deployee : etiquette = empreinte Git produite par la CI. Toujours
+# passee explicitement au deploiement (-e gcl_version=<sha>).
+gcl_version: "A_DEFINIR_AU_DEPLOIEMENT"
+gcl_verify_image_signatures: true
+gcl_cosign_identity_regexp: "^https://github.com/organisation-du-commanditaire/glc/"
+
+# --- Dimensionnement (VPS Essentiel : VPS-3 ; Renforce : 13 / 3) -------------
+gunicorn_workers: 9
+celery_concurrency: 2
+# Le planificateur Celery ne tourne que sur un noeud (deplace par la bascule).
+celery_beat_host: gcl-prod-a
+
+# --- PostgreSQL -----------------------------------------------------------------
+pg_bootstrap_primary: gcl-prod-a
+pg_shared_buffers: 2GB
+pg_effective_cache_size: 6GB
+pg_work_mem: 16MB
+pg_maintenance_work_mem: 256MB
+pg_max_connections: 200
+
+# --- Stockage objet OVHcloud (S3) ---------------------------------------------
+# Pieces justificatives : bucket de la region de production.
+storage_endpoint: https://s3.gra.io.cloud.ovh.net
+storage_region: gra
+storage_bucket: gcl-documents-production
+# Sauvegardes pgBackRest et replique des pieces : SECONDE region (regle 3-2-1).
+backup_s3_endpoint: s3.de.io.cloud.ovh.net
+backup_s3_region: de
+backup_s3_bucket: gcl-backups-production
+replica_s3_bucket: gcl-documents-replica-production
+
+# --- Supervision --------------------------------------------------------------
+alert_email_to: exploitation@generationcontenulocal.cd
+smtp_host: smtp.postmarkapp.com
+smtp_port: 587
+smtp_user: A_COMPLETER
+smtp_from: "GCL <no-reply@generationcontenulocal.cd>"
+
+# --- Application ---------------------------------------------------------------
+ussd_simulator_enabled: false
+log_level: info

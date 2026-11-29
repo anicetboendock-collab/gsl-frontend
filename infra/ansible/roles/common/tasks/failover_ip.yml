@@ -1,0 +1,34 @@
+---
+# L'IP additionnelle est configuree sur les DEUX noeuds (methode OVHcloud) ;
+# le routage vers l'un ou l'autre est decide par l'API OVHcloud
+# (playbooks/failover-entrypoint.yml). Une unite systemd plutot qu'un fichier
+# ifupdown/netplan : independant de la pile reseau de l'image.
+- name: Unite systemd de l'IP additionnelle
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/gcl-failover-ip.service
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role common)
+      [Unit]
+      Description=IP additionnelle basculable {{ failover_ip }}
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/usr/sbin/ip addr replace {{ failover_ip }}/32 dev {{ ansible_facts['default_ipv4']['interface'] }}
+      ExecStop=/usr/sbin/ip addr del {{ failover_ip }}/32 dev {{ ansible_facts['default_ipv4']['interface'] }}
+
+      [Install]
+      WantedBy=multi-user.target
+  register: common_failover_unit
+
+- name: Activer l'IP additionnelle
+  ansible.builtin.systemd_service:
+    name: gcl-failover-ip
+    enabled: true
+    state: started
+    daemon_reload: "{{ common_failover_unit is changed }}"

@@ -1,0 +1,196 @@
+---
+# =============================================================================
+# RESTAURATION PostgreSQL depuis pgBackRest (Object Storage, seconde region).
+#
+# 1) EXERCICE MENSUEL (dossier, tableau 7) sur un VPS jetable, sans toucher a
+#    la production. Ajouter l'hote au groupe restore_drill de l'inventaire :
+#
+#   ansible-playbook -i inventories/production/hosts.yml playbooks/restore-postgres.yml \
+#     -e restore_mode=drill [-e "pg_restore_target_time=2026-10-12 09:00:00+00"]
+#
+#    Un proces-verbal est ecrit sur le poste de commande (restore-reports/).
+#
+# 2) RESTAURATION DE LA PRODUCTION a un instant donne (erreur humaine,
+#    corruption, rancongiciel). IRREVERSIBLE pour les ecritures posterieures a
+#    l'instant cible (l'ancien repertoire est toutefois deplace, pas supprime) :
+#
+#   ansible-playbook -i inventories/production/hosts.yml playbooks/restore-postgres.yml \
+#     -e restore_mode=in_place -e "pg_restore_target_time=2026-10-12 09:00:00+00" \
+#     -e confirm=RESTAURER-production
+#
+# Dans les deux cas, l'inventaire du depot (pgbackrest info) est verifie AVANT
+# toute etape destructive : on ne presume jamais qu'une sauvegarde existe.
+# =============================================================================
+- name: Restauration - parametres
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Mode et confirmation
+      ansible.builtin.assert:
+        that:
+          - restore_mode | default('') in ['drill', 'in_place']
+          - restore_mode != 'in_place' or confirm | default('') == 'RESTAURER-' ~ gcl_env
+          - restore_mode != 'drill' or groups.get('restore_drill', []) | length > 0
+        fail_msg: >-
+          Usage : -e restore_mode=drill (hote dans le groupe restore_drill) ou
+          -e restore_mode=in_place -e confirm=RESTAURER-<environnement>.
+
+# --- 1) Exercice sur un hote jetable ----------------------------------------------
+- name: Exercice de restauration - preparation de l'hote jetable
+  hosts: restore_drill
+  gather_facts: true
+  tasks:
+    - name: Paquets PostgreSQL et pgBackRest, configuration locale seulement
+      ansible.builtin.include_role:
+        name: postgresql
+        tasks_from: drill_setup.yml
+      when: restore_mode == 'drill'
+
+    - name: Restaurer
+      ansible.builtin.include_role:
+        name: postgresql
+        tasks_from: restore.yml
+      when: restore_mode == 'drill'
+
+    - name: Comptages de controle
+      ansible.builtin.command: >-
+        psql -d gcl -tAXc "select relname || '=' || n_live_tup from pg_stat_user_tables order by relname"
+      become: true
+      become_user: postgres
+      register: drill_counts
+      changed_when: false
+      when: restore_mode == 'drill'
+
+    - name: Proces-verbal de restauration (poste de commande)
+      ansible.builtin.copy:
+        dest: "{{ playbook_dir }}/../restore-reports/{{ gcl_env }}-{{ now(utc=true).strftime('%Y%m%dT%H%M%SZ') }}.txt"
+        mode: "0640"
+        content: |
+          PROCES-VERBAL DE RESTAURATION - plateforme GCL ({{ gcl_env }})
+          Date (UTC)            : {{ now(utc=true).isoformat() }}
+          Hote de restauration  : {{ inventory_hostname }}
+          Instant cible         : {{ pg_restore_target_time | default('derniere sauvegarde + WAL archive') }}
+          Sauvegardes au depot  : {{ pg_restore_stanza.backup | length }}
+          Sauvegarde la plus recente : {{ (pg_restore_stanza.backup | last).label }}
+          Tables dans la base "gcl" : {{ pg_restore_tables.stdout | trim }}
+
+          Lignes vivantes par table :
+          {{ drill_counts.stdout }}
+
+          A completer : verification fonctionnelle (connexion, consultation d'un dossier,
+          GET /api/v1/admin/audit/verify sur une instance applicative pointee vers cette base),
+          duree totale, signataires.
+      delegate_to: localhost
+      become: false
+      when: restore_mode == 'drill'
+
+# --- 2) Restauration de l'environnement en place ---------------------------------
+- name: Restauration en place - verification du depot AVANT toute interruption
+  hosts: db_nodes
+  gather_facts: true
+  any_errors_fatal: true
+  tasks:
+    - name: Inventaire du depot
+      ansible.builtin.command: >-
+        pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf --stanza=gcl info --output=json
+      become: true
+      become_user: postgres
+      register: rp_info
+      changed_when: false
+      when: restore_mode == 'in_place'
+      run_once: true
+
+    - name: Depot sain et non vide
+      ansible.builtin.assert:
+        that:
+          - (rp_info.stdout | from_json | first).status.code == 0
+          - (rp_info.stdout | from_json | first).backup | default([]) | length > 0
+        fail_msg: "Aucune sauvegarde exploitable : restauration annulee, rien n'a ete modifie."
+      when: restore_mode == 'in_place'
+      run_once: true
+
+    - name: Primaire courant
+      ansible.builtin.command: psql -tAXc "select pg_is_in_recovery()"
+      become: true
+      become_user: postgres
+      register: rp_state
+      changed_when: false
+      failed_when: false
+      when: restore_mode == 'in_place'
+
+- name: Restauration en place - maintenance et arret de l'application
+  hosts: app_nodes
+  gather_facts: false
+  tasks:
+    - name: Page de maintenance
+      ansible.builtin.include_tasks: tasks/maintenance-on.yml
+      when: restore_mode == 'in_place'
+
+    - name: Arreter API, front et Celery
+      ansible.builtin.command: docker compose --project-directory /opt/gcl/app stop
+      changed_when: true
+      when: restore_mode == 'in_place'
+
+- name: Restauration en place - arret du replica (il sera reconstruit)
+  hosts: db_nodes
+  gather_facts: false
+  tasks:
+    - name: Arreter PostgreSQL sur le replica
+      ansible.builtin.systemd_service:
+        name: postgresql@17-main
+        state: stopped
+      when:
+        - restore_mode == 'in_place'
+        - rp_state.stdout | default('') | trim == 't'
+
+- name: Restauration en place - restauration sur le primaire
+  hosts: db_nodes
+  gather_facts: false
+  tasks:
+    - name: Restaurer (instant donne ou derniere sauvegarde)
+      ansible.builtin.include_role:
+        name: postgresql
+        tasks_from: restore.yml
+      when:
+        - restore_mode == 'in_place'
+        - rp_state.stdout | default('') | trim == 'f'
+
+- name: Restauration en place - reconstruction du replica, PgBouncer, reprise
+  hosts: db_nodes
+  gather_facts: false
+  tasks:
+    - name: Reconstruire le replica depuis le primaire restaure
+      ansible.builtin.include_role:
+        name: postgresql
+      vars:
+        pg_allow_replica_reinit: true
+        pg_force_replica_rebuild: true
+      when: restore_mode == 'in_place'
+
+- name: Restauration en place - reprise de l'application
+  hosts: app_nodes
+  gather_facts: false
+  tasks:
+    - name: Redemarrer PgBouncer
+      ansible.builtin.systemd_service:
+        name: pgbouncer
+        state: restarted
+      when: restore_mode == 'in_place'
+
+    - name: Redemarrer l'application
+      ansible.builtin.command: docker compose --project-directory /opt/gcl/app up -d
+      changed_when: true
+      when: restore_mode == 'in_place'
+
+    - name: Fin du mode maintenance
+      ansible.builtin.include_tasks: tasks/maintenance-off.yml
+      when: restore_mode == 'in_place'
+
+    - name: Suite a donner
+      ansible.builtin.debug:
+        msg:
+          - "Restauration terminee. Verifier : GET /api/v1/admin/audit/verify (chaine du journal d'audit), parcours critiques."
+          - "Les ecritures posterieures a l'instant cible ne sont plus en base ; l'ancien repertoire est conserve (<data>.pre-restore-*)."
+          - "Les pieces deposees apres l'instant cible restent dans l'Object Storage sans reference en base : a rapprocher."
+      run_once: true
+      when: restore_mode == 'in_place'

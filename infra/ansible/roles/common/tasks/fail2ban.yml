@@ -1,0 +1,29 @@
+---
+- name: Prison SSH (journal systemd, bannissement nftables)
+  ansible.builtin.copy:
+    dest: /etc/fail2ban/jail.d/10-gcl.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role common)
+      [DEFAULT]
+      banaction = nftables[type=multiport]
+      banaction_allports = nftables[type=allports]
+      backend = systemd
+      bantime = {{ fail2ban_bantime }}
+      findtime = {{ fail2ban_findtime }}
+      maxretry = {{ fail2ban_maxretry }}
+      # Le maillage WireGuard n'est jamais banni (evite de se couper du bastion).
+      ignoreip = 127.0.0.1/8 ::1 {{ wg_network | default('') }} {{ wg_admin_network | default('') }}
+
+      [sshd]
+      enabled = true
+      mode = aggressive
+  notify: Redemarrer fail2ban
+
+- name: Fail2ban actif
+  ansible.builtin.systemd_service:
+    name: fail2ban
+    enabled: true
+    state: started

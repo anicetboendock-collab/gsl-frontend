@@ -1,0 +1,10 @@
+# Gere par Ansible (role common, environnement {{ gcl_env }}).
+{% if ssh_public_open | bool %}
+# Phase de bootstrap : SSH ouvert (cles uniquement, fail2ban actif). Refermer
+# en rejouant site.yml sans -e gcl_bootstrap=true.
+tcp dport 22 accept
+{% elif ssh_allowed_sources | length > 0 %}
+ip saddr { {{ ssh_allowed_sources | join(', ') }} } tcp dport 22 accept
+{% else %}
+# SSH public ferme : acces par le maillage WireGuard uniquement (role wireguard).
+{% endif %}

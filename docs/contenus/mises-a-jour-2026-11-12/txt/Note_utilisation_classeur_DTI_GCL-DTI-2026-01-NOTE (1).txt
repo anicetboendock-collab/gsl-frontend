@@ -1,0 +1,411 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+             Note d’utilisation du classeur du Dossier technique
+                              d’industrialisation
+  À qui il est destiné · Comment le remplir · Comment le vérifier avant dépôt · Référence GCL-DTI-2026-01-
+                                  NOTE · Version de travail, novembre 2026
+
+ Fiche du document
+ Intitulé                                                  Note d’utilisation du classeur du Dossier
+                                                           technique d’industrialisation
+ Référence                                                 GCL-DTI-2026-01-NOTE
+ Outil concerné                                            Classeur GCL-DTI-2026-01-CLS (fichier
+                                                           Excel), associé au Modèle de Dossier technique
+                                                           d’industrialisation GCL-DTI-2026-01
+ Émetteur                                                  Incubateur Génération Contenu Local (IGCL-
+                                                           ASBL), Boulevard Sendwe n° 5058, Kalamu,
+                                                           Kinshasa
+ Comment citer ce document                                 Incubateur Génération Contenu Local, Note
+                                                           d’utilisation du classeur du Dossier technique
+                                                           d’industrialisation, GCL-DTI-2026-01-NOTE,
+                                                           Kinshasa, 2026.
+ Propriété                                                 Contenu propriété de Génération Contenu Local
+
+
+1. À quoi sert le classeur
+Le classeur rassemble, dans un seul fichier, tous les chiffres qui permettent de fabriquer votre
+produit : ce qu’il contient (la nomenclature), comment on le fabrique (la gamme), ce qui peut mal
+tourner (l’AMDEC), ce qu’il faut vérifier (le plan de contrôle) et ce qu’il coûte (le coût de revient).
+Il est la source unique des données chiffrées de votre Dossier technique d’industrialisation (DTI). Le
+document du DTI, rédigé selon le modèle GCL-DTI-2026-01, décrit le produit et reprend les résultats
+du classeur. Il ne refait pas les calculs. Si un chiffre change, on le change dans le classeur, puis on met
+à jour le document.
+
+ Outil du Programme
+ Le classeur est un outil méthodologique propre au Programme. Un DTI validé n’est ni une
+ homologation, ni une certification, ni une autorisation de mise sur le marché. L’indicateur de part
+ locale des achats qu’il calcule aide à concevoir le produit ; il ne remplace pas l’Indice de Valeur
+ Partagée (IVP), calculé selon sa note méthodologique.
+
+
+2. À qui il est destiné
+2.1 Ceux qui le remplissent
+ Qui                                  Dans quel cas                             Rôle dans le classeur
+ L’étudiant-chercheur et son          Sujet industriel du Mémoire-              Remplit le classeur ; le tient à
+ équipe (Triade d’Innovation)         projet d’entreprise : un produit          jour à chaque version
+
+                         Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 1
+ Qui                                Dans quel cas                             Rôle dans le classeur
+                                    physique à fabriquer (pièce,
+                                    équipement, matériau, produit
+                                    transformé)
+ La MPME ou la start-up             Sujet porté par une entreprise,           Remplit le classeur ; apporte
+ porteuse d’un sujet                seule ou avec une équipe de               les prix, les temps et les
+                                    recherche                                 moyens de son atelier
+ L’entreprise en co-incubation      Donneur d’ordres qui co-                  Fournit les exigences, les
+                                    finance et co-encadre un projet           conditions d’essai et, souvent,
+                                    pour son propre besoin                    les prix de référence du produit
+                                                                              importé
+ L’entreprise bénéficiaire          Technologie étrangère produite            Adapte la nomenclature et la
+ d’un transfert de technologie      localement par le Guichet                 gamme du détenteur du brevet
+                                    Brevets Clé en Main                       aux intrants et aux moyens
+                                                                              disponibles en RDC
+
+2.2 Ceux qui le vérifient et le lisent
+ Qui                                                     Ce qu’il en fait
+ L’encadreur scientifique                                Vérifie les données avant chaque dépôt ;
+                                                         participe à l’AMDEC
+ Le responsable du suivi du Mémoire-projet               Contrôle que le classeur est déposé avec le DTI
+ d’entreprise                                            au bon état et à la bonne échéance
+ Le Comité technique de maturité et l’expert             Évalue le DTI selon sa grille sur 100 points, à
+ de la production ou de la qualité                       partir du classeur
+ Le Jury Spécial                                         Lit la feuille Synthèse pour les critères de
+                                                         maturité et de faisabilité industrielle
+ Le donneur d’ordres qui a validé le sujet               Vérifie que le produit répond à son besoin et à
+                                                         un coût acceptable
+ L’atelier du test du fabricant tiers                    Pour un DTI de série, juge s’il pourrait fabriquer
+                                                         le produit à partir du seul DTI
+
+2.3 Qui n’est pas concerné
+Les sujets non technologiques (services, organisation, sciences sociales et humaines) et les sujets
+numériques sans fabrication physique n’ont pas à remplir ce classeur. Leur maturité est suivie selon
+l’échelle adaptée de la grille GCL-TRL-2026-01. Un sujet de services qui comporte la fabrication
+d’un équipement ou d’un produit remplit le classeur pour cette partie.
+
+
+3. Quand le remplir
+                                                                              Ce que le classeur doit
+ Moment                             État du DTI                               contenir
+ Dès les premiers essais (TRL 4     En préparation                            Une première nomenclature ;
+ à 5)                                                                         des premières lignes
+                                                                              d’AMDEC produit. C’est un
+                                                                              brouillon de travail, non évalué
+ Jalon J3 et TRL 6                  DTI provisoire                            Identification, paramètres,
+                                                                              nomenclature avec prix
+                                                                              estimés, gamme avec temps
+
+                       Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 2
+                                                                               Ce que le classeur doit
+ Moment                              État du DTI                               contenir
+                                                                               estimés, AMDEC produit, coût
+                                                                               de revient prévisionnel
+ TRL 7 (lot pilote)                  DTI complet                               Prix confirmés par devis, temps
+                                                                               mesurés au chronomètre,
+                                                                               AMDEC produit et processus,
+                                                                               plan de contrôle complet
+ TRL 8 (série)                       DTI de série                              Toutes les feuilles mises à jour
+                                                                               après le lot pilote, sur coûts
+                                                                               réels ; test du fabricant tiers
+
+Commencez tôt. Un classeur rempli la veille d’un jalon se voit immédiatement : prix sans source,
+temps ronds, AMDEC sans cause. Et surtout, il ne vous a pas aidé à concevoir un meilleur produit.
+
+
+4. Avant de commencer
+4.1 Les documents à réunir
+  •     le cahier des charges du sujet et les exigences du donneur d’ordres ;
+  •     les plans et la liste des pièces du prototype ;
+  •     les devis, factures ou relevés de prix des matières et des composants, avec leur date ;
+  •     les temps de fabrication du prototype, mesurés au chronomètre si possible ;
+  •     les résultats d’essais et leurs fiches de preuve dans le registre des preuves ;
+  •     la liste des équipements utilisés ou à acheter, avec leurs prix ;
+  •     les coûts locaux de la main-d’œuvre et de l’énergie.
+
+4.2 La légende des couleurs
+ Apparence                           Signification                             Que faire
+ Fond jaune clair, texte bleu        Cellule à remplir                         Saisir votre donnée
+ Texte noir, sans fond jaune         Cellule calculée                          Ne pas modifier
+ Texte vert                          Valeur reprise d’une autre                Ne pas modifier
+                                     feuille
+ Fond rouge pâle                     Alerte (décision « Action                 Traiter le problème signalé
+                                     obligatoire », lacune du plan de
+                                     contrôle, indicateur de synthèse
+                                     qui devrait être nul)
+
+Les feuilles sont protégées. Seules les cellules jaunes acceptent une saisie. Les formules, les seuils de
+l’AMDEC et les autres paramètres fixés par le Programme sont verrouillés.
+
+4.3 L’exemple fictif
+Le classeur est livré rempli avec un exemple fictif : un foyer de cuisson amélioré, en tôle et en argile.
+Il montre le niveau de détail attendu. Les prix et les temps de l’exemple sont des valeurs d’illustration,
+pas des références de marché. Remplacez toutes les lignes de l’exemple par les données de votre
+produit ; n’en laissez aucune.
+
+
+
+
+                        Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 3
+4.4 Le nom du fichier
+Enregistrez votre classeur sous le nom : GCL-DTI-[code du sujet]-[indice]-CLS.xlsx, par exemple
+GCL-DTI-MPE-045-B-CLS.xlsx. L’indice est le même que celui du document du DTI.
+
+
+5. Remplir le classeur, feuille par feuille
+Suivez l’ordre des feuilles : chacune s’appuie sur les précédentes.
+
+5.1 Lisez-moi
+Lisez-la une fois en entier. Elle résume les règles de cette note.
+
+5.1 bis Contrôle
+Cette feuille porte l’identité de votre exemplaire : son numéro unique, attribué par la plateforme au
+téléchargement, l’outil et sa version, la date de délivrance, le titulaire, les empreintes numériques et
+l’adresse de vérification, avec un QR code et un code-barres. Ne la modifiez pas. Elle permet à la
+plateforme de retrouver l’original de votre exemplaire et de le comparer au fichier que vous déposez
+(section 6 bis).
+
+5.2 Identification
+Remplissez la colonne B : code du DTI, produit, désignation technique, code du sujet, guichet
+sectoriel, état du DTI (à choisir dans la liste : provisoire, complet ou série), niveau TRL attesté (de
+1 à 9) et numéro d’Attestation GCL de niveau de maturité, équipe, vérificateur, approbateur, date,
+confidentialité.
+Attention. Le vérificateur n’est jamais l’auteur. Le niveau TRL indiqué est le niveau attesté par
+l’Incubateur, et non le niveau que vous pensez avoir atteint.
+
+5.3 Paramètres
+Cette feuille contient les valeurs qui servent à tous les calculs. Pour chacune, notez la source dans la
+colonne D.
+
+ Paramètre                                                 Comment le renseigner
+ Taux de change                                            Taux du jour, en CDF pour 1 USD, avec la date
+                                                           et la source
+ Taille de lot                                             Nombre de pièces fabriquées d’affilée sans
+                                                           changer de réglage ; il sert à répartir le temps de
+                                                           préparation
+ Volume annuel prévu                                       Nombre de pièces que vous prévoyez de vendre
+                                                           par an, d’après votre plan de production
+ Coût de l’énergie                                         Coût du kWh réellement payé : tarif du réseau,
+                                                           ou coût du groupe électrogène, ou du solaire
+ Investissement en équipements                             Total des équipements de la section 8 du DTI
+ Durée d’amortissement                                     Nombre d’années d’usage prévues pour les
+                                                           équipements
+ Frais généraux                                            Loyer, encadrement, entretien, assurances, en
+                                                           pourcentage du coût direct
+ Prix de vente cible                                       Prix auquel vous comptez vendre
+
+                         Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 4
+ Paramètre                                                Comment le renseigner
+ Prix rendu du produit importé                            Prix auquel le client achète aujourd’hui le
+                                                          produit importé concurrent, livré chez lui
+ Coûts horaires par qualification                         Salaire et charges sociales rapportés aux heures
+                                                          réellement travaillées. Vous pouvez renommer
+                                                          les quatre qualifications
+ Seuils de l’AMDEC                                        Fixés par le Programme : gravité 9, IPR 100
+                                                          (action obligatoire), IPR 50 (action
+                                                          recommandée). Ne pas modifier
+
+Saisir un pourcentage. Tapez 15 % ou 0,15 ; n’écrivez pas 15 seul, qui serait lu comme 1 500 %.
+
+5.4 Nomenclature
+Une ligne par article. Le tableau compte cent lignes prêtes à l’emploi.
+  1.    Commencez par le produit fini (niveau 0), puis ses sous-ensembles (niveau 1), puis leurs
+        composants (niveau 2), et ainsi de suite.
+  2.    Choisissez le type dans la liste : Fabriqué (un sous-ensemble que vous fabriquez), Acheté (un
+        composant acheté tout fait) ou Matière première. Seuls les articles achetés et les matières
+        premières entrent dans le coût ; un article fabriqué regroupe ses composants, déjà comptés
+        sur leurs propres lignes. C’est ce qui évite de compter deux fois.
+  3.    Indiquez la quantité par produit fini, et non par sous-ensemble. Si un sous-ensemble utilise
+        3 vis et qu’il y en a 2 par produit, inscrivez 6 vis.
+  4.    Indiquez le taux de perte : chutes de découpe, rebuts, pertes de manutention. Le classeur
+        calcule la quantité brute.
+  5.    Déclarez l’origine : Locale seulement si l’article est produit ou substantiellement transformé
+        en RDC. Un article fabriqué à l’étranger et acheté chez un revendeur de Kinshasa est
+        Importée. En cas de doute, choisissez Importée.
+  6.    Indiquez le prix unitaire en USD, rendu atelier, et sa source : devis, facture ou estimation.
+        Un DTI complet n’accepte plus d’estimations.
+  7.    Marquez « Oui » comme article critique un article dont la rupture arrête la production, ou
+        qui porte une caractéristique critique.
+Ce que le classeur calcule (en haut de la feuille) : le coût matières par produit, le coût des achats
+d’origine locale, la part locale des achats et le nombre d’articles critiques importés. Un article
+critique importé est une fragilité : cherchez un fournisseur local ou une seconde source.
+
+5.5 Gamme
+Une ligne par opération, dans l’ordre de fabrication. Le tableau compte soixante lignes.
+  1.    Numérotez les opérations de 10 en 10 (10, 20, 30…). Vous pourrez ainsi insérer une
+        opération 25 sans tout renuméroter.
+  2.    Choisissez la qualification dans la liste, qui reprend celles de la feuille Paramètres. Le
+        classeur en déduit le coût horaire.
+  3.    Saisissez le temps de préparation (en minutes, pour tout le lot) et le temps unitaire (en
+        minutes, par pièce). Le classeur calcule le temps par pièce et le coût de main-d’œuvre.
+  4.    Saisissez la consommation d’énergie en kWh par pièce, pour les opérations qui utilisent une
+        machine électrique.
+  5.    Notez les paramètres clés (température, durée, dosage, réglage), le contrôle associé, avec la
+        référence de la ligne du plan de contrôle (par exemple PC-05), et les risques et les
+        équipements de protection.
+
+                        Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 5
+Mesurer les temps. Chronométrez l’opération sur au moins cinq pièces et retenez le temps moyen
+d’un opérateur formé, pas celui de votre meilleur essai. Pour un DTI provisoire, une estimation est
+acceptée ; signalez-la dans les paramètres clés.
+
+5.6 AMDEC
+Faites l’AMDEC en équipe : étudiant-chercheur, encadreur, un représentant de l’atelier et, si possible,
+un futur utilisateur. Seul, on ne voit pas ses propres angles morts.
+  1.    Listez les fonctions du produit (AMDEC produit, type Produit) et les opérations de la
+        gamme (AMDEC processus, type Processus).
+  2.    Pour chacune, demandez-vous comment elle peut échouer (mode de défaillance), ce que
+        cela provoque chez l’utilisateur ou le client (effet) et pourquoi cela arriverait (cause).
+  3.    Cotez de 1 à 10, avec la feuille Échelles AMDEC :
+           –     G, la gravité de l’effet ;
+           –     O, la probabilité que la cause se produise ;
+           –     D, la difficulté à détecter la défaillance avant qu’elle n’atteigne le client (10 =
+                 indétectable).
+  4.    Le classeur calcule l’IPR (G × O × D) et la décision :
+           –     Action obligatoire si G vaut 9 ou 10, ou si l’IPR atteint 100 ;
+           –     Action recommandée si l’IPR est compris entre 50 et 99 ;
+           –     Surveillance en dessous de 50.
+  5.    Pour chaque action obligatoire ou recommandée, décrivez l’action, son responsable et son
+        échéance.
+  6.    Après l’action, recotez G, O et D dans les colonnes « après action ». Le classeur calcule
+        l’IPR résiduel et son statut. Une gravité de 9 ou 10 ne baisse presque jamais : le statut reste «
+        À justifier et approuver », et le risque doit être tenu par un contrôle au plan de contrôle.
+  7.    Renseignez le lien avec le plan de contrôle (par exemple PC-05).
+Une ligne, un mode de défaillance. Ne regroupez pas plusieurs défaillances sur une même ligne :
+leurs cotations seraient fausses.
+
+5.7 Plan de contrôle
+Une ligne par caractéristique à contrôler, de la réception des matières au contrôle final.
+  1.    Choisissez la phase (réception, en cours, final) et notez l’opération de la gamme concernée.
+  2.    Décrivez la caractéristique et choisissez sa classe : Critique (sécurité ou obligation légale),
+        Majeure (fonction ou satisfaction du client) ou Mineure.
+  3.    Pour une caractéristique mesurable, saisissez la valeur nominale, la tolérance en moins et
+        la tolérance en plus. Le classeur calcule les limites. Pour une valeur maximale seule (par
+        exemple « 45 °C au plus »), mettez la valeur nominale et une tolérance en moins égale à cette
+        valeur nominale. Pour un contrôle conforme / non conforme (aspect, essai de charge),
+        laissez la valeur nominale vide.
+  4.    Indiquez la méthode, le moyen de mesure, l’échantillon et la fréquence, puis où le résultat
+        est noté et qui contrôle.
+  5.    Décrivez la réaction en cas d’écart : arrêt, tri, retouche, rebut, information du responsable.
+  6.    Dans la colonne « Lien AMDEC », inscrivez la référence exacte d’une seule ligne de
+        l’AMDEC (par exemple A1). Si un contrôle couvre deux risques, créez deux lignes. C’est
+        cette colonne qui permet à la Synthèse de vérifier que chaque action obligatoire est couverte.
+La colonne Alerte signale toute caractéristique critique sans moyen de mesure ou sans réaction
+définie.
+
+                        Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 6
+5.8 Coût de revient
+Rien à saisir : la feuille rassemble le coût matières, la main-d’œuvre, l’énergie, l’amortissement et les
+frais généraux. Lisez trois résultats :
+  •     le coût de revient unitaire ;
+  •     la marge unitaire au prix de vente cible ;
+  •     l’écart avec le produit importé : un écart positif signifie que vous produisez moins cher que
+        le prix auquel le client achète aujourd’hui.
+Si la marge est négative, ne touchez pas aux paramètres pour « faire passer » le résultat. Cherchez où
+va l’argent : le plus souvent, un ou deux articles importés pèsent l’essentiel du coût. Pour comparer le
+coût complet du produit importé (frontières, lots refusés, acomptes, change), utilisez le calculateur
+TCO de la plateforme, à titre indicatif à ce stade.
+
+5.9 Synthèse
+Rien à saisir. Cette feuille rassemble les indicateurs à reprendre dans la fiche de maturité (grille
+GCL-TRL-2026-01, section 6) et à présenter au jury.
+
+5.10 Registre des modifications
+À chaque nouvelle version, ajoutez une ligne : indice (A, B, C…), date, description de la
+modification, sections et lignes touchées, raison, auteur, approbateur. Une modification qui touche
+une caractéristique critique ou une ligne d’AMDEC à action obligatoire impose de refaire les
+contrôles concernés.
+
+
+6. Vérifier avant de déposer
+Avant chaque dépôt, ouvrez la feuille Synthèse et vérifiez la liste suivante.
+
+ Vérification                                             Valeur attendue
+ Toutes les lignes de l’exemple fictif ont été            Aucune ligne de l’exemple
+ remplacées
+ Lignes d’AMDEC à action obligatoire sans                 0 (règle éliminatoire si la gravité est de 9 ou 10)
+ action décidée
+ Actions obligatoires non couvertes par le plan           0
+ de contrôle
+ Caractéristiques critiques sans moyen de                 0
+ mesure ou sans réaction
+ État du DTI et niveau TRL                                Conformes à l’attestation et à l’état exigé
+ Prix de la nomenclature                                  Tous sourcés ; aucun prix estimé pour un DTI
+                                                          complet ou de série
+ Temps de la gamme                                        Mesurés pour un DTI complet ou de série
+ Registre des modifications                               Une ligne pour la version déposée
+ Nom du fichier                                           GCL-DTI-[code du sujet]-[indice]-CLS.xlsx
+ Feuille Contrôle                                         Intacte : même numéro d’exemplaire que celui
+                                                          téléchargé
+
+
+
+
+                        Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 7
+Faites ensuite relire le classeur par votre encadreur, puis déposez-le sur la plateforme avec le
+document du DTI de même indice. Le niveau d’accès est restreint : équipe, Incubateur, Comité et
+jury tenus à la confidentialité, et l’entreprise porteuse ou partenaire selon la convention.
+
+
+6 bis. Ce qui se passe au dépôt
+Lorsque vous déposez votre classeur, la plateforme :
+  1.    lit le numéro d’exemplaire et retrouve l’original qu’elle a conservé au téléchargement ;
+  2.    compare les deux fichiers cellule par cellule ;
+  3.    refuse le classeur si une formule, une feuille, un seuil ou un paramètre verrouillé a été
+        modifié, et vous indique les cellules en cause ; il faut alors repartir d’un exemplaire neuf et y
+        reporter vos données ;
+  4.    enregistre une nouvelle version si seules vos données ont changé, et garde l’historique de
+        toutes les modifications ;
+  5.    recalcule elle-même tous les résultats (coûts, IPR, décisions, synthèse) à partir de vos
+        données, avec ses propres formules. Ce sont ces résultats, et non ceux affichés dans votre
+        fichier, qui figurent dans votre dossier et qui sont examinés par le Comité et le jury.
+Un classeur dont le numéro ou les empreintes ne correspondent pas au registre de la plateforme n’a
+aucune valeur pour le Programme.
+
+
+7. Les erreurs les plus fréquentes
+ Erreur                                Conséquence                               Bonne pratique
+ Contourner la protection pour         Classeur refusé au dépôt                  Ne saisir que dans les cellules
+ modifier une formule                                                            jaunes
+ Copier ses données dans un            Numéro d’exemplaire inconnu               Travailler dans l’exemplaire
+ autre fichier ou dans un              ou étranger ; classeur refusé             téléchargé depuis son propre
+ exemplaire d’un collègue                                                        compte
+ Manquer de lignes                     Articles, opérations ou risques           Demander à l’Incubateur une
+                                       non saisis                                version étendue du classeur
+ Donner un coût à un article «         Rien n’est compté pour cette              Mettre les prix sur les
+ Fabriqué »                            ligne : son coût est celui de ses         composants achetés et les
+                                       composants                                matières premières
+ Déclarer « Locale » une pièce         Part locale surestimée                    Appliquer la règle d’origine de
+ importée achetée à Kinshasa                                                     la section 5.4
+ Taper 15 pour 15 %                    Taux lu comme 1 500 %                     Taper 15 % ou 0,15
+ Indiquer une quantité par sous-       Coût matières faux                        Toujours la quantité par
+ ensemble                                                                        produit fini
+ Coter l’AMDEC seul et vite            Risques oubliés ; cotations peu           Séance de travail en équipe ;
+                                       crédibles                                 cotations justifiées par l’échelle
+ Mettre « A1 ; A2 » dans le lien       La couverture n’est pas                   Une référence par ligne ;
+ AMDEC                                 reconnue par la Synthèse                  dupliquer la ligne si nécessaire
+ Modifier les seuils de                Décisions faussées ; DTI non              Les seuils sont fixés par le
+ l’AMDEC                               comparable aux autres                     Programme
+ Laisser des lignes de l’exemple       DTI non recevable                         Remplacer ou effacer toutes les
+                                                                                 lignes de l’exemple
+
+
+                          Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 8
+8. Où trouver de l’aide
+  •     Votre encadreur scientifique, pour les données techniques et l’AMDEC.
+  •     Le responsable du suivi du Mémoire-projet d’entreprise, pour les échéances, l’état exigé
+        et le dépôt sur la plateforme.
+  •     Le Modèle de Dossier technique d’industrialisation (GCL-DTI-2026-01), pour la structure
+        du DTI et sa grille d’évaluation.
+  •     La Grille d’évaluation et d’attestation du niveau de maturité (GCL-TRL-2026-01), pour
+        les niveaux TRL, le registre des preuves et la fiche de maturité.
+  •     L’Incubateur Génération Contenu Local, via la plateforme du Programme
+        (generationcontenulocal.cd) ou au +243 82 999 0005.
+Le DTI est un travail exigeant. C’est aussi lui qui transforme un prototype en entreprise. Un classeur
+bien tenu vous montre, chiffre par chiffre, où votre produit peut devenir moins cher, plus sûr et plus
+congolais.
+
+
+
+
+                        Note d’utilisation du classeur DTI — GCL-DTI-2026-01-NOTE — page 9
+

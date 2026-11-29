@@ -1,0 +1,34 @@
+---
+- name: Neutraliser les services Redis par defaut du paquet (ports locaux reserves a HAProxy)
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    masked: true
+  loop:
+    - redis-server.service
+    - redis-sentinel.service
+
+- name: Installer Redis et Sentinel
+  ansible.builtin.apt:
+    name: "{{ ['redis-tools', 'redis-sentinel'] + (['redis-server'] if inventory_hostname in groups['redis_nodes'] else []) }}"
+    state: present
+
+- name: Instances Redis (noeuds A et B)
+  ansible.builtin.include_tasks: instances.yml
+  when: inventory_hostname in groups['redis_nodes']
+
+- name: Sentinel (A, B et temoin)
+  ansible.builtin.include_tasks: sentinel.yml
+  when: inventory_hostname in groups['sentinel_nodes']
+
+- name: HAProxy vers le maitre courant (noeuds applicatifs)
+  ansible.builtin.include_tasks: haproxy.yml
+  when: inventory_hostname in groups['app_nodes']
+
+- name: Ouvertures du pare-feu (Redis et Sentinel sur le tunnel)
+  ansible.builtin.template:
+    src: nft-input-redis.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-30-redis.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables (redis)

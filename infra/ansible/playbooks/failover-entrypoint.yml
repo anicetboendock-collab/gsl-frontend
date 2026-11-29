@@ -1,0 +1,36 @@
+---
+# =============================================================================
+# BASCULE DU POINT D'ENTREE PAR IP ADDITIONNELLE (preproduction ; ou
+# production si le Load Balancer est remplace par une IP basculable, dossier
+# section 10). Deplace l'IP vers un autre VPS par l'API OVHcloud.
+#
+#   pip install ovh     (sur le poste de commande)
+#   ansible-playbook -i inventories/preprod/hosts.yml playbooks/failover-entrypoint.yml \
+#     -e entrypoint_target=gcl-preprod-b
+#
+# En production avec Load Balancer, la bascule est automatique (sonde
+# /lb-health) : ce playbook ne sert pas.
+# =============================================================================
+- name: Deplacer l'IP additionnelle
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Parametres
+      ansible.builtin.assert:
+        that:
+          - gcl_entrypoint_mode | default('') == 'failover_ip'
+          - entrypoint_target is defined
+          - entrypoint_target in groups['app_nodes']
+        fail_msg: "Environnement sans IP basculable, ou -e entrypoint_target=<noeud applicatif> manquant."
+
+    - name: Router l'IP vers le noeud cible
+      community.general.ovh_ip_failover:
+        name: "{{ failover_ip }}"
+        service: "{{ hostvars[entrypoint_target].ovh_vps_service_name }}"
+        endpoint: ovh-eu
+        application_key: "{{ vault_ovh_application_key }}"
+        application_secret: "{{ vault_ovh_application_secret }}"
+        consumer_key: "{{ vault_ovh_consumer_key }}"
+        wait_completion: true
+        timeout: 300
+      no_log: true

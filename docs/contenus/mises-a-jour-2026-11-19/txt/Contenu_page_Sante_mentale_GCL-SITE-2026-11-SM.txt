@@ -1,0 +1,177 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+      Contenu de la page « Santé mentale et bien-être — Cellule
+                             d’écoute »
+         Note pour l’équipe de développement · Référence GCL-SITE-2026-11-SM · 12 novembre 2026
+
+ Fiche du document
+ Objet                                                    Rendre visible sur le site et la plateforme l’offre
+                                                          d’accompagnement en santé mentale du
+                                                          Programme, qui fait partie des services offerts
+                                                          aux bénéficiaires
+ Constat                                                  La revue du site de test ne montre cette offre
+                                                          nulle part. La page Contact ne mentionne ni
+                                                          l’écoute ni la santé mentale
+ Numéro de la cellule d’écoute                            0999 900 057 (+243 999 900 057), joignable 24
+                                                          heures sur 24 sur WhatsApp, distinct du numéro
+                                                          général +243 82 999 0005 ; équipe interne au
+                                                          Programme
+ Source                                                   Référentiel Mémoire-projet d’entreprise (cellule
+                                                          d’écoute, section « La personne entière ») ;
+                                                          projet Foi et Prospérité (ligne d’écoute pour les
+                                                          fidèles porteurs de projets)
+ Ce qui est demandé                                       Une page dédiée, des liens depuis chaque
+                                                          parcours et chaque tableau de bord, et un rappel
+                                                          discret dans les communications aux
+                                                          bénéficiaires
+
+
+ Lecture des encadrés
+ Les encadrés jaunes « Règle du Programme » sont des consignes pour le développeur. Les encadrés
+ rouges « Point à valider » attendent une décision de la Coordination Générale. Les mentions [H1],
+ [H2] et [Bouton] indiquent la mise en forme ; le reste est le texte à afficher.
+
+
+1. Le nouveau texte de la page
+Adresse proposée : /ecoute. Titre de la page dans le navigateur : « Santé mentale et bien-être —
+Génération Contenu Local ».
+[H1] Santé mentale et bien-être
+[Chapeau] Votre réussite est notre réussite. Et il n’y a pas de réussite durable sans un esprit en bonne
+santé. C’est pourquoi le Programme Génération Contenu Local met à votre disposition une cellule
+d’écoute, gratuite et confidentielle, pour vous accompagner dans les moments difficiles.
+[H2] Pourquoi ce service est indispensable
+Entreprendre, chercher, innover : ce sont des chemins exigeants. Il y a la pression des résultats, les
+nuits sans sommeil, les fins de mois difficiles, les clients qui ne paient pas, les expériences qui
+échouent, les échéances qui approchent. Il y a parfois aussi des difficultés à la maison, le deuil, la
+
+                          Page Santé mentale et bien-être — GCL-SITE-2026-11-SM — page 1
+maladie d’un proche, la solitude de celui qui porte seul les décisions. Ces épreuves pèsent sur le
+moral, puis sur la santé, puis sur le projet.
+Le Programme investit dans chacun de ses bénéficiaires : du temps, de l’accompagnement, des
+bourses, des financements, la confiance de partenaires et de communautés entières. Cet investissement
+n’a de sens que si vous allez au bout de votre chemin. La réussite de vos projets dépend aussi de
+votre santé mentale. Un entrepreneur épuisé prend de mauvaises décisions ; un chercheur découragé
+abandonne ; une équipe en conflit se défait. Prendre soin de votre esprit, c’est protéger votre projet.
+[H2] Brisons le tabou
+Dans notre pays, la santé mentale reste souvent un sujet dont on ne parle pas. On a honte. On craint
+d’être jugé, traité de faible ou de « fou ». On pense qu’il faut tenir seul, se taire et prier en silence.
+Résultat : beaucoup souffrent sans rien dire, jusqu’à ce qu’il soit trop tard.
+Au Programme Génération Contenu Local, nous refusons ce silence. Souffrir n’est pas une
+faiblesse. Demander de l’aide est un acte de courage et de responsabilité, envers soi-même, envers
+sa famille et envers ceux qui comptent sur nous. Nous prenons la santé mentale au sérieux, au même
+titre que la qualité d’un produit ou la rigueur d’un plan d’affaires. Nous voulons qu’en parler devienne
+normal.
+[H2] Une équipe à votre service
+Le Programme met à votre disposition sa propre équipe de professionnels, dédiée à ses bénéficiaires,
+pour vous écouter et vous accompagner :
+  •     des psychologues, pour vous écouter, vous aider à comprendre ce que vous vivez et à
+        retrouver votre équilibre ;
+  •     des assistants sociaux, pour vous aider à faire face aux difficultés matérielles, familiales ou
+        sociales qui pèsent sur vous ;
+  •     des conseillers spirituels formés à la santé mentale — pasteurs, théologiens et imams —
+        pour celles et ceux qui souhaitent un accompagnement qui tient compte de leur foi, dans le
+        respect des convictions de chacun.
+Si nécessaire, l’équipe vous oriente vers un médecin, un service de santé ou un spécialiste.
+[H2] N’attendez pas le pire
+Vous n’avez pas besoin d’être « au bout du rouleau » pour nous appeler. Si vous dormez mal depuis
+des semaines, si vous ne trouvez plus de goût à ce que vous faites, si vous vous sentez dépassé, seul,
+en colère ou sans espoir, si un échec vous empêche d’avancer, si la situation à la maison vous pèse :
+parlez-en. Plus tôt on en parle, plus vite on va mieux.
+Confiez-vous à la cellule d’écoute du Programme. Elle est là pour vous.
+[H2] Pour qui ?
+La cellule d’écoute est ouverte à tous les bénéficiaires du Programme :
+  •     les étudiants-chercheurs, leurs encadreurs et les laboratoires partenaires ;
+  •     les dirigeants et le personnel des MPME accompagnées ;
+  •     les fidèles porteurs de projets du projet Foi et Prospérité ;
+  •     les participants aux bootcamps.
+[H2] Ce que nous offrons
+  •     Une écoute professionnelle, par l’équipe de la cellule.
+
+
+                           Page Santé mentale et bien-être — GCL-SITE-2026-11-SM — page 2
+  •     Un soutien face aux difficultés liées au projet ou à la vie personnelle : stress, épuisement,
+        découragement après un échec, conflits dans l’équipe ou dans la famille, isolement.
+  •     Une orientation, si nécessaire, vers un médecin, un service de santé ou un spécialiste.
+[H2] Nos engagements
+  •     C’est gratuit pour tous les bénéficiaires.
+  •     C’est confidentiel. Ce que vous dites à la cellule d’écoute reste entre vous et le professionnel
+        qui vous écoute. Personne d’autre dans le Programme n’en est informé : ni votre encadreur, ni
+        le jury, ni votre communauté.
+  •     C’est sans conséquence sur votre parcours. Faire appel à la cellule d’écoute n’a aucune
+        incidence sur votre sélection, votre évaluation, votre bourse ou votre accompagnement.
+  •     C’est sans jugement. Demander de l’aide est un signe de force, pas de faiblesse.
+La confidentialité ne connaît qu’une limite : si votre vie ou celle d’une autre personne est en danger
+immédiat, le professionnel peut prendre les mesures nécessaires pour vous protéger.
+[H2] Comment nous joindre
+  •     WhatsApp, 24 heures sur 24 : 0999 900 057 (+243 999 900 057), par message ou par appel
+        WhatsApp
+  •     Téléphone : même numéro
+  •     Courriel : ecoute@generationcontenulocal.cd
+  •     Depuis votre tableau de bord : bouton « Parler à quelqu’un », qui affiche ces coordonnées.
+[Bouton] Écrire sur WhatsApp → lien https://wa.me/243999900057
+[Bouton] Appeler la cellule d’écoute → lien d’appel téléphonique tel:+243999900057
+[Bouton] Écrire à la cellule d’écoute → ecoute@generationcontenulocal.cd
+[Encadré] En cas d’urgence
+Si vous ou une personne proche êtes en danger immédiat, n’attendez pas : rendez-vous au service des
+urgences de l’hôpital le plus proche ou appelez une personne de confiance qui peut vous y conduire.
+La cellule d’écoute ne remplace pas les services d’urgence.
+
+
+2. Où placer la page et les liens
+ Emplacement                                              Ce qu’il faut ajouter
+ Menu principal « Participer »                            Lien « Santé mentale et bien-être » vers /ecoute
+ Pied de page, rubrique « Participer » ou «               Lien « Cellule d’écoute » vers /ecoute
+ Plateforme »
+ Pages Étudiants-chercheurs, Parcours MPME,               Une courte rubrique « Vous n’êtes pas seul »,
+ Foi et Prospérité, Bootcamps                             avec une phrase et le lien : « Le Programme
+                                                          accompagne la personne entière. Une cellule
+                                                          d’écoute gratuite et confidentielle est à votre
+                                                          disposition. »
+ Tableaux de bord de tous les bénéficiaires               Un bouton discret et toujours visible « Parler à
+                                                          quelqu’un », qui affiche le numéro et le courriel
+                                                          de la cellule
+
+
+
+
+                          Page Santé mentale et bien-être — GCL-SITE-2026-11-SM — page 3
+ Emplacement                                              Ce qu’il faut ajouter
+ Page Contact                                             Une ligne distincte « Cellule d’écoute (santé
+                                                          mentale et bien-être) : 0999 900 057 », séparée
+                                                          des contacts généraux
+ Page À propos                                            Une phrase dans la présentation des services :
+                                                          accompagnement de la personne entière, y
+                                                          compris la santé mentale
+ Courriels de bienvenue et de confirmation                Une ligne en bas du message avec les
+ d’inscription                                            coordonnées de la cellule
+
+
+ Règle du Programme
+ Confidentialité technique. La plateforme ne doit enregistrer aucune information sur le recours
+ d’un bénéficiaire à la cellule d’écoute : pas de journal des clics sur le bouton « Parler à quelqu’un »
+ rattaché à un compte, pas de champ dans les profils, pas d’information visible par les encadreurs,
+ les jurys, les communautés ou l’administration. Les seules statistiques autorisées sont des nombres
+ agrégés et anonymes fournis par la cellule elle-même. Le courriel ecoute@ et le compte WhatsApp
+ de la cellule ne sont accessibles qu’aux professionnels de la cellule ; le lien WhatsApp du site
+ n’envoie aucune information sur le compte du bénéficiaire. Les pages /ecoute ne contiennent aucun
+ outil de mesure d’audience nominatif.
+ Ton et forme. Pas de photos de personnes en détresse ; une mise en page calme, des couleurs
+ douces, un texte court. Le bouton « Parler à quelqu’un » reste discret : il ne doit pas clignoter ni
+ apparaître en fenêtre surgissante.
+
+
+3. Points à valider
+ Point à valider
+ Décisions du 12 novembre 2026 : la cellule est joignable 24 heures sur 24 sur WhatsApp au 0999
+ 900 057 ; l’équipe est interne au Programme. Restent à valider : 1. Les horaires des appels
+ téléphoniques classiques sur ce numéro. 2. Les langues d’écoute (français, lingala, swahili,
+ kikongo, tshiluba). 3. Le nombre d’entretiens offerts par personne avant une orientation. 4. La
+ présence, dans l’équipe interne, de conseillers spirituels de chaque tradition partenaire, dont au
+ moins un conseiller musulman, avant la mise en ligne de la page.
+
+
+
+
+                          Page Santé mentale et bien-être — GCL-SITE-2026-11-SM — page 4
+

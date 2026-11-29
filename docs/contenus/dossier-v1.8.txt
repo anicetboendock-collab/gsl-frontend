@@ -1,0 +1,3901 @@
+                              PROGRAMME GÉNÉRATION CONTENU LOCAL
+
+
+                                      Dossier des contenus
+                   du site web et de la plateforme
+           À l'attention du développeur — corrections, textes des pages et mode d'emploi
+
+
+                            « Produire ici ce que nous achetons ailleurs »
+
+
+                                          Version 1.8 — 16 octobre 2026
+                               Document de travail interne — ne pas publier tel quel
+
+
+
+
+               Génération Contenu Local est une initiative portée par l'Incubateur Génération Contenu Local.
+
+
+
+
+Page 1 / 107
+Mode d'emploi pour le développeur
+1. À quoi sert ce dossier
+Ce dossier réunit en un seul document tout ce qui a été produit pour le site generationcontenulocal.cd
+et la plateforme : les corrections à apporter à la version de travail actuelle, le texte définitif de chaque
+page, les pages légales et les messages des tableaux de bord. Il est la référence unique : en cas de
+différence avec un document antérieur, c'est ce dossier qui fait foi.
+
+2. Comment il est organisé
+
+  Partie           Contenu                          Ce que vous en faites
+
+  Partie A         Corrections du site existant     Liste de corrections classées par priorité (bloquant,
+                                                    important, finition), nouvelle organisation du menu,
+                                                    correspondance des guichets.
+
+  Partie B         Textes des pages (B1 à B18)      Une fiche par page, à intégrer telle quelle. Chaque
+                                                    fiche commence par un bandeau bleu indiquant
+                                                    l'emplacement dans le menu et l'adresse proposée.
+  Partie C         Tableaux de bord                 Messages de bienvenue des six espaces connectés ;
+                                                    contenu de l'espace « Mes documents » de chacun,
+                                                    avec la vérification en ligne des attestations ; outils
+                                                    intégrés (classeurs et calculateurs TCO) selon le
+                                                    profil.
+
+  Partie D         Modèles (D1, D2)                 Documents Word à proposer en téléchargement
+                                                    dans les tableaux de bord : plan de recherche et
+                                                    convention d'accueil laboratoire. Ils sont publiés tels
+                                                    quels, sans le bandeau interne.
+
+
+
+
+Page 2 / 107
+3. Comment lire une fiche de page
+
+  Ce que vous voyez                  Signification                 Règle
+
+  Bandeau bleu « B3 Guichet          Repère interne du dossier     Ne pas publier.
+  international »
+
+  Petite ligne cuivre « SITE WEB     Repère interne                Ne pas publier.
+  … — CONTENU DE PAGE »
+
+  Grand titre bleu                   Titre de la page (H1)         Un seul H1 par page.
+
+  Titre souligné cuivre              Section de la page (H2)       Garder l'ordre des sections.
+
+  Titre cuivre sans soulignement     Sous-section (H3)             —
+
+  Texte entre crochets :             Bouton ou lien                Créer un bouton ; la destination est
+  [Candidater]                                                     précisée dans la note d'intégration.
+
+  [à confirmer], [à compléter],      Information manquante         Ne pas publier la page tant que le
+  [ville]…                                                         champ n'est pas rempli, ou masquer
+                                                                   la ligne.
+
+  Encadré gris « Note pour           Instruction technique         Appliquer, ne jamais publier.
+  l'intégration web »
+
+  Texte gris en italique             Mention à afficher            Publier, toujours visible, en petit.
+                                     (projections, précisions)
+
+  Tableaux                           Contenu structuré             Peuvent devenir des cartes, des
+                                                                   colonnes ou des onglets, si tout le
+                                                                   texte est conservé.
+
+
+
+4. Règles à respecter sur tout le site
+    • Textes publiés tels quels. Aucune reformulation, aucun ajout de texte, de chiffre, de nom de
+      partenaire ou de logo sans validation écrite de la direction du Programme. Les textes en lorem
+      ipsum ou rédigés par défaut sont à retirer.
+    • Français correct. Tous les accents sont rétablis (É, è, ç…). Aucun intitulé en anglais dans la
+      version française, sauf les noms propres (NMVF, Local Content Awards).
+    • Chiffres. Tout objectif chiffré est accompagné de la mention « projections ». Aucun compteur
+      animé, aucun résultat affiché avant qu'il soit réel.
+    • Nature du Programme. Toujours « initiative privée d'intérêt public », jamais « programme
+      national » ni « programme du gouvernement ». Le Programme ne délivre aucun agrément.
+    • Pied de page de toutes les pages : « Génération Contenu Local est une initiative portée par
+      l'Incubateur Génération Contenu Local » ; « © 2026 Génération Contenu Local — Tous droits
+
+
+
+
+Page 3 / 107
+         réservés » ; liens vers les quatre pages légales ; contact@generationcontenulocal.cd ; +243 82
+         999 0005 ; Boulevard Sendwe n° 5058, Kalamu, Kinshasa. Aucune autre référence (PNUD,
+         YouthConnekt, numéros de référence) ne doit subsister.
+    • Outils intégrés. Les classeurs d'évaluation et les calculateurs TCO font partie intégrante de
+      chaque tableau de bord, selon le profil et le besoin de l'utilisateur (Partie C) ; leurs formules
+      sont reprises à l'identique des fichiers de référence.
+    • Gratuité. Les mentions de gratuité (inscription, Parcours PME, Campus Tour, bootcamps)
+      restent visibles là où elles figurent.
+    • Images. Uniquement des visuels réels ou libres de droits, sans personnes ni logos identifiables
+      sans autorisation.
+    • Formulaires. Case non pré-cochée « J'accepte les Conditions d'utilisation et la Politique de
+      confidentialité » ; bandeau cookies avec « Accepter » et « Refuser » de même visibilité.
+
+
+
+
+Page 4 / 107
+5. Arborescence du site
+
+
+
+
+Page 5 / 107
+  Menu           Page                         Fiche            Adresse proposée
+  —              Accueil                      B1               /
+
+  Le Programme   À propos                     B2               /a-propos
+
+  Le Programme   Guichets sectoriels          B14              /guichets
+
+  Le Programme   Guichet international        B3               /guichet-international
+
+  Le Programme   Bootcamps                    B4               /bootcamps
+
+  Le Programme   Nos piliers                  B15              /piliers
+
+  Le Programme   Commande ferme (sous         B16              /commande-ferme
+                 Nos piliers)
+
+  Le Programme   Cash-Flow Direct (sous Nos   B17              /cash-flow-direct
+                 piliers)
+
+  Le Programme   IS-Santé GCL (sous Nos       B18              /is-sante
+                 piliers)
+
+  Le Programme   Gouvernance                  B13              /gouvernance
+
+  Participer     Étudiants et chercheurs      B5               /etudiants-chercheurs
+
+  Participer     PME                          B6               /pme
+
+  Participer     Entreprises donneuses        B7               /entreprises
+                 d'ordre
+
+  Participer     Détenteurs de technologies   renvoi vers B3   /guichet-international
+
+  Participer     Investisseurs                B8               /investisseurs
+
+  Événements     Campus Tour                  B9               /campus-tour
+
+  Événements     Agenda des événements        B10              /agenda
+
+  Actualités     Actualités                   Partie A         /actualites
+
+  Pied de page   Pages légales                B11              /mentions-legales,
+                                                               /confidentialite, /conditions-
+                                                               utilisation, /charte-
+                                                               confidentialite
+
+  Pied de page   Contact                      B12              /contact
+
+  Plateforme     Tableaux de bord et « Mes    C                espace connecté
+                 documents »
+
+  Plateforme     Vérifier une attestation     C (règles        /verifier
+                                              communes)
+
+
+
+
+Page 6 / 107
+  Menu                Page                          Fiche               Adresse proposée
+  Plateforme          Modèles à télécharger         D1, D2              espace connecté
+
+
+
+6. Ordre de travail recommandé
+    1. Corrections bloquantes de la Partie A, section 1 (références, fausses actualités, compteurs, 12
+       guichets avec suppression d'IHGE et WASH, « programme national », images).
+    2. Pied de page et pages légales (B11), puis Accueil (B1).
+    3. Nouveau menu (Partie A, section 3) et intégration des pages B2 à B10.
+    4. Corrections globales et de finition (accents, balises méta, liens d'images).
+    5. Tableaux de bord : messages, espace « Mes documents », page publique de vérification des
+       attestations (Partie C), et mise en ligne des modèles (Partie D).
+    6. Bascule de l'adresse de test vers generationcontenulocal.cd avec certificat HTTPS, puis recette
+       finale.
+
+7. Ce qui reste à recevoir de la direction
+    • Les fichiers PDF à mettre en téléchargement : Pack Maturité 2027, guides étudiants, Manuel
+      PME, et les 12 TDR des guichets sectoriels.
+    • Les dates et lieux des événements de l'agenda.
+    • La version anglaise des autres pages (seul le Guichet international, B3, est bilingue à ce stade).
+    • La liste des adresses internes vers lesquelles router chaque objet du formulaire de contact.
+    • Les modalités de don d'IS-Santé GCL (numéros Mobile Money, compte de collecte, paiement
+      en ligne) pour la fiche B18.
+De      votre       côté,      merci       de       créer       les     boîtes support@ et
+protection.donnees@generationcontenulocal.cd, et de communiquer à la direction le nom de
+l'hébergeur et le pays des serveurs, à inscrire dans les pages légales.
+
+8. Recette avant mise en ligne
+    • Aucun crochet [ ] visible sur une page publiée.
+    • Aucune note d'intégration ni bandeau interne publié.
+    • Aucune mention PNUD, YouthConnekt, « programme national », ni actualité ou chiffre fictif.
+    • Tous les boutons mènent à une page ou à un formulaire qui fonctionne.
+    • Affichage vérifié sur téléphone, tablette et ordinateur.
+    • Relecture complète des accents et de l'orthographe.
+    • Adresse définitive generationcontenulocal.cd, en HTTPS.
+
+
+
+
+Page 7 / 107
+Pour toute question sur un texte : contact@generationcontenulocal.cd — +243 82 999 0005. Toute
+modification de texte est validée par Monsieur Henry ZAWADI ZAGABE, Initiateur-Fondateur.
+
+9. Sommaire du dossier
+
+  Repère       Contenu                                                             Page
+
+  A            Corrections à apporter au site existant                             9
+
+  B1           Accueil                                                             15
+
+  B2           À propos                                                            18
+
+  B3           Guichet international — Transfert de technologie (FR / EN)          21
+
+  B4           Bootcamps                                                           26
+
+  B5           Étudiants et chercheurs                                             29
+
+  B6           Parcours PME                                                        32
+
+  B7           Entreprises donneuses d'ordre                                       36
+
+  B8           Investisseurs                                                       39
+
+  B9           Campus Tour                                                         42
+
+  B10          Agenda des événements                                               45
+
+  B11          Pages légales (4 pages)                                             47
+
+  B12          Contact                                                             56
+
+  B13          Gouvernance et éthique                                              58
+
+  B14          Les 12 guichets sectoriels                                          61
+
+  B15          Nos piliers                                                         69
+
+  B16          La commande ferme                                                   71
+
+  B17          Cash-Flow Direct                                                    74
+
+  B18          IS-Santé GCL                                                        76
+
+  C            Tableaux de bord : messages, documents et outils intégrés           79
+
+  D1           Modèle de plan de recherche                                         93
+
+  D2           Modèle de convention d'accueil laboratoire                          98
+
+
+
+
+Page 8 / 107
+                  PARTIE A
+               Corriger le site existant
+
+
+
+
+Page 9 / 107
+ A Corrections à apporter au site existant | — | —
+SITE WEB GÉNÉRATION CONTENU LOCAL — REVUE ET CORRECTIONS
+
+Corrections à apporter au site, page par page
+Version de travail examinée : https://143-244-171-146.sslip.io/ (pages Accueil, Guichets et
+Gouvernance), le 16 octobre 2026. Les corrections sont classées par priorité :
+
+ Priorité                      Signification
+ Bloquant                      À corriger avant toute mise en ligne publique : risque juridique ou de crédibilité.
+ Important                     Écart avec les documents officiels du Programme ou information manquante.
+ Finition                      Qualité de présentation.
+
+
+
+1. Corrections bloquantes
+ N°       Où                        Problème                                    Correction demandée
+ 1        Pied de page, page        La référence « PNUD/YC/CNJ-GCL-2026-        Supprimer cette référence et toute
+          Gouvernance               001 » laisse croire que le PNUD porte       autre référence ancienne. La remplacer
+                                    ou référence le Programme.                  par la mention de portage de la section
+                                                                                7.
+ 2        Accueil — Actualités      Les trois actualités sont fictives (bilan   Retirer les trois articles. Afficher « Les
+                                    de plus de 300 candidatures, appel d'«      premières actualités du Programme
+                                    AgroCongo », portrait d'une étudiante       seront publiées ici » jusqu'à la première
+                                    de l'UNIKIN notée 88/100) mais              vraie publication.
+                                    présentées comme réelles.
+ 3        Accueil — Compteurs       Les compteurs se contredisent (0 projet     Retirer les compteurs et les remplacer
+                                    déposé, 0 validé, 0 emploi, mais 11         par le bloc « Nos ambitions à cinq ans »
+                                    guichets actifs et 2 hubs universitaires)   de la fiche B1, avec la mention «
+                                    et contredisent les actualités.             projections ».
+ 4        Accueil, Guichets,        Le site annonce 13 guichets, en affiche     Afficher partout 12 guichets sectoriels,
+          Gouvernance               11, et le dossier officiel en compte 12.    conformément au dossier officiel (voir
+                                                                                section 4).
+ 5        Accueil — étiquette       « Programme national · RDC » laisse         Remplacer par « Initiative privée
+          du bandeau                penser à un programme de l'État.            d'intérêt public · RDC ».
+ 6        Ensemble du site          Des images proviennent de dossiers «        Remplacer par des visuels réels ou libres
+                                    placeholders ».                             de droits, sans personnes ni logos
+                                                                                identifiables sans autorisation.
+
+
+
+
+Page 10 / 107
+2. Corrections globales
+    • Accents : rétablir tous les accents manquants (« Actualites », « Sante », « tracabilite », «
+      miniere », « numerique », « Equipe », « Etudiante », etc.). Une relecture complète des textes
+      est nécessaire.
+    • Langue : remplacer les expressions anglaises par du français (« Success stories » devient « Ils
+      ont réussi »). Pour les guichets, garder les sigles et afficher le nom en français, le nom anglais
+      pouvant figurer en sous-titre.
+    • Balises techniques visibles : les balises méta (description, viewport, couleur de thème)
+      s'affichent comme du texte en haut de la page. Les déplacer dans l'en-tête HTML.
+    • Liens d'images : corriger l'entité « &amp; » mal décodée dans les adresses des images.
+    • Domaine : basculer de l'adresse de test (sslip.io) vers generationcontenulocal.cd avant le
+      lancement, avec un certificat HTTPS.
+    • Gratuité : indiquer sur l'accueil que le Programme, le Parcours PME et le Campus Tour sont
+      gratuits.
+    • « Documentation API » (pied de page) : à retirer du site public, ou à réserver aux partenaires
+      techniques connectés.
+
+
+
+3. En-tête et menu principal
+Le menu actuel (Guichets sectoriels, Parcours, Campus Tour, Actualités, Gouvernance) ne donne pas
+accès aux pages À propos et Investisseurs, ne distingue pas les étudiants des PME, et ne présente ni
+le guichet des détenteurs de technologies étrangers, ni les événements, ni le Bootcamp. Pour éviter
+un menu trop long, il est proposé de regrouper les pages en menus déroulants :
+
+ Menu                       Sous-menu                             Page
+ Le Programme               À propos                              Nouvelle page — fiche B2
+                            Guichets sectoriels                   Contenu remplacé — fiche B14 (voir aussi
+                                                                  section 4)
+                            Guichet international (transfert de   Nouvelle page — fiche B3
+                            technologie)
+                            Bootcamps (renforcement des           Nouvelle page — fiche B4
+                            capacités et NMVF)
+                            Nos piliers (avec Commande ferme,     Nouvelles pages — fiches B15 à B18
+                            Cash-Flow Direct et IS-Santé GCL)
+                            Gouvernance                           Contenu remplacé — fiche B13
+
+ Participer                 Étudiants et chercheurs               Nouvelle page — fiche B5
+
+
+
+
+Page 11 / 107
+ Menu                        Sous-menu                                Page
+                             PME                                      Nouvelle page — fiche B6
+
+                             Entreprises donneuses d'ordre            Nouvelle page — fiche B7
+
+                             Détenteurs de technologies               Renvoi vers la fiche B3
+
+                             Investisseurs                            Nouvelle page — fiche B8
+
+ Événements                  Campus Tour                              Contenu remplacé — fiche B9
+                             Agenda des événements                    Nouvelle page — fiche B10
+
+ Actualités                  —                                        Page existante (sans actualités fictives)
+ Pied de page                Mentions légales, Confidentialité,       Nouvelles pages — fiche B11
+                             Conditions d'utilisation, Charte de
+                             confidentialité
+ Pied de page                Contact                                  Nouvelle page — fiche B12
+ [Connexion] [Rejoindre le   —                                        Boutons inchangés
+ Programme]
+
+
+
+3 bis. Pages manquantes
+Les pages signalées comme manquantes lors de la revue sont désormais rédigées et figurent dans la
+Partie B de ce dossier : Guichet international (B3), Bootcamps (B4) et Agenda des événements (B10).
+La page Guichets sectoriels est fournie en fiche B14.
+
+
+
+4. Guichets sectoriels
+Les guichets du site ne correspondent pas à ceux du dossier officiel (« Dossier complet des guichets »,
+Programme GCL). Correspondance constatée :
+
+ Dossier officiel (12)                         Site actuel (11)                 Action
+ GCL-MVCS — Mining Value Chain & Local         GCL-MVCS                         Conforme
+ Sourcing
+ GCL-ATRC — AssurTech & Financial              GCL-ATRC                         Conforme
+ Resilience
+ GCL-DFIC — Digital Finance & Innovation       GCL-DFIC                         Conforme
+ Challenge
+ GCL-GIC — Green Innovation Challenge          GCL-GIC                          Conforme
+ GCL-HCRC — HealthTech, Mental Health &        GCL-HCRC (intitulé différent)    Reprendre l'intitulé du dossier
+ Communal Resilience
+
+
+
+
+Page 12 / 107
+ Dossier officiel (12)                       Site actuel (11)              Action
+ GCL-CEIDA — Creative Economy, Industrial    GCL-ACBA                      Remplacer par CEIDA
+ Design & Architecture
+ GCL-SECE — Social Engineering, ESG &        GCL-SSGH                      Remplacer par SECE
+ Community Engagement
+ GCL-SMAP — Sports Medicine, PhysioTech &    GCL-MSPS                      Remplacer par SMAP
+ Athletic Performance
+ GCL-HGTT — Hospitality, GastroTech &        GCL-TREVT                     Remplacer par HGTT
+ Territorial Tourism
+ GCL-BLAS — BioTech, Lab-Innovation &        Absent                        Ajouter
+ Applied Sciences
+ GCL-RAIT — Rural Agro-Industrialization &   Absent                        Ajouter
+ Territorial Resilience
+ GCL-DSEC — Defense, Security & Tactical     Absent                        Ajouter, avec la mention : les
+ Engineering                                                               étudiants contactent
+                                                                           l'Incubateur ou le Ministère de
+                                                                           la Défense nationale pour les
+                                                                           dispositions particulières
+ —                                           GCL-IHGE — Infrastructures    Supprimer ; thème rattaché à
+                                             hydrauliques et eaux          GIC
+                                             industrielles
+ —                                           GCL-WASH — Solutions WASH     Supprimer ; thème rattaché à
+                                             et gestion sanitaire          HCRC
+Décision de la direction : 12 guichets exactement, IHGE et WASH supprimés et leurs thèmes rattachés
+à GIC et HCRC. Le contenu complet de la page, avec les noms français, figure dans la fiche B14.
+
+
+
+5. Page Gouvernance
+Le contenu actuel de la page est entièrement remplacé par la fiche B13, qui intègre la structure
+porteuse, le cadre légal, le Collège des Parrains Institutionnels, le Jury Spécial et les cinq principes de
+transparence existants.
+
+
+
+6. Pied de page
+    • Supprimer toutes les anciennes références, dont la référence PNUD (correction bloquante n°
+      1), et les remplacer par la mention de portage de la section 7.
+    • « Index public LSO » : le sigle n'est expliqué nulle part et les documents du Programme parlent
+      de « SLO » (licence sociale d'exploitation). Vérifier le sigle et ajouter une phrase d'explication
+      sur la page concernée.
+
+
+
+
+Page 13 / 107
+    • Ajouter les liens À propos, Investisseurs et Parcours PME.
+    • Mention de propriété : « © 2026 Génération Contenu Local — Tous droits réservés » est
+      correcte.
+
+
+
+7. Mention de portage
+Toutes les anciennes références (PNUD, YouthConnekt, numéros de référence) sont supprimées du
+pied de page et de la page Gouvernance. Elles sont remplacées par la seule mention suivante :
+
+ « Génération Contenu Local est une initiative portée par l'Incubateur Génération Contenu Local »
+
+Cette mention figure dans le pied de page de toutes les pages, à côté de « © 2026 Génération Contenu
+Local — Tous droits réservés », et sur la page Gouvernance.
+
+
+
+8. Pages et contenus fournis
+Tous les contenus à intégrer figurent dans la Partie B (fiches B1 à B13) et dans la Partie C (messages
+des tableaux de bord) de ce dossier. Ils remplacent tout document transmis séparément auparavant.
+
+
+
+9. Décisions en attente
+Les décisions de contenu sont prises. Restent à fournir avant la mise en ligne :
+
+    • par la direction : les adresses internes de routage du formulaire de contact, les dates et lieux
+      des événements, les fichiers PDF à mettre en téléchargement, dont les 12 TDR des guichets ;
+    • par le développeur : le nom de l'hébergeur et le pays des serveurs, pour les pages légales.
+
+
+
+
+Page 14 / 107
+                    PARTIE B
+                Contenus des pages du site
+
+
+
+
+Page 15 / 107
+ B1 Accueil | Accueil | /
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Accueil
+[Bandeau] Initiative privée d'intérêt public · RDC
+
+Produire ici ce que nous achetons ailleurs.
+Génération Contenu Local relie les besoins des grandes entreprises, la recherche des universités
+congolaises et l'énergie des jeunes entrepreneurs, pour que la RDC fabrique enfin ce qu'elle importe.
+
+                            [Rejoindre le Programme] [Découvrir le Programme]
+
+Une loi, une opportunité
+La Loi n° 26/017 relative à la sous-traitance et la Loi n° 26/018 relative au contenu local, toutes deux
+du 30 juin 2026, imposent aux grandes entreprises de confier une part croissante de leurs commandes
+à des entreprises et à des compétences congolaises. La Loi n° 26/031 du 6 août 2026 donne un
+nouveau cadre à la recherche scientifique, technologique et à l'innovation.
+
+Génération Contenu Local met en œuvre ces lois sur le terrain : chaque besoin d'importation devient
+un sujet de recherche, une PME, un emploi.
+
+Vous êtes…
+
+  Profil                            Ce que le Programme vous offre
+
+  Étudiant ou chercheur             Faites de votre mémoire un projet d'entreprise, financé et encadré.
+                                    [Mon parcours]
+
+  PME congolaise                    Intégrez les circuits fournisseurs des grandes entreprises. [Parcours
+                                    PME]
+
+  Entreprise donneuse d'ordre       Transformez vos importations en fournisseurs locaux et démontrez
+                                    votre conformité. [Déposer un verrou]
+
+  Détenteur de technologie          Faites produire votre technologie éprouvée en RDC, sous licence.
+                                    [Guichet international]
+
+  Investisseur                      Financez les industries de demain, adossées à des marchés réels.
+                                    [Investir]
+
+
+
+
+Page 16 / 107
+Comment ça marche
+1. Un besoin réel
+Une entreprise dépose un « verrou » : un produit ou un service qu'elle importe et achèterait
+localement.
+
+2. Une solution congolaise
+Un étudiant-chercheur, une PME ou un partenaire technologique développe la solution, avec
+l'encadrement d'une université et de l'entreprise.
+
+3. Une validation
+Le Jury Spécial évalue la solution sous l'angle des affaires, puis elle est éprouvée en conditions réelles.
+
+4. Un marché
+La solution débouche sur un contrat de sous-traitance, une embauche ou une nouvelle entreprise
+industrielle.
+
+12 guichets sectoriels
+Mines, énergie, agro-industrie, santé, BTP, numérique, défense… Les sujets de recherche et les
+opportunités pour les PME sont organisés autour de 12 guichets sectoriels.
+
+                                              [Voir les guichets]
+
+Nos ambitions à cinq ans
+
+  Projection                        Objet
+
+  520 à 1 610                       PME créées ou renforcées
+
+  8 320 à 25 760                    emplois
+
+  100                               technologies étrangères transférées
+Projections du Programme selon trois scénarios, et non résultats acquis.
+
+
+Gratuit pour les étudiants, les chercheurs et les PME
+L'inscription, le Parcours PME, le Campus Tour et les bootcamps sont gratuits. Personne n'est autorisé
+à vous demander de l'argent au nom du Programme.
+
+Actualités
+Les premières actualités du Programme seront publiées ici.
+
+                                   [Recevoir les actualités par courriel]
+
+
+
+
+Page 17 / 107
+Note pour l'intégration web : retirer les compteurs actuels et les trois actualités fictives ; présenter « Vous êtes… » en cinq
+cartes cliquables ; ambitions toujours accompagnées de la mention « projections », sans compteur animé. Pied de page :
+mention « Génération Contenu Local est une initiative portée par l'Incubateur Génération Contenu Local », liens légaux et
+coordonnées (aucune autre référence).
+
+
+
+
+Page 18 / 107
+ B2 À propos | Le Programme › À propos | /a-propos
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+À propos de Génération Contenu Local
+Produire ici ce que nous achetons ailleurs.
+Génération Contenu Local est née pour contribuer à la mise en œuvre de la Loi n° 26/018 du 30 juin
+2026 relative au contenu local. Cette loi demande que les biens, les services, les emplois et les
+capitaux congolais occupent une place croissante dans l'économie du pays. Notre rôle est d'aider à
+faire de cette obligation une réalité : des entreprises congolaises capables de produire, et des
+donneurs d'ordre capables d'acheter congolais.
+
+Chaque année, la RDC importe des milliards de dollars de biens et de services que ses entreprises, ses
+universités et ses jeunes pourraient produire. Nous travaillons à ce que cette valeur reste au pays.
+
+Qui sommes-nous
+Génération Contenu Local (GCL) est une initiative privée d'intérêt public, portée par l'Incubateur
+Génération Contenu Local, une association sans but lucratif. Elle réunit trois forces qui travaillent
+encore trop rarement ensemble :
+
+    • les grandes entreprises, qui expriment leurs besoins et peuvent garantir des débouchés ;
+    • les universités et les laboratoires congolais, dont les étudiants-chercheurs mettent au point
+      les solutions ;
+    • les PME congolaises, qui les produisent et les livrent.
+
+Notre mission
+Notre mission est de mettre en œuvre le contenu local par la production. Pour cela, nous finançons
+et accompagnons la recherche congolaise jusqu'à la création d'entreprises. Un besoin technique
+exprimé par une entreprise devient un sujet de recherche. Ce sujet devient un prototype, puis une
+PME, et enfin un fournisseur durable.
+
+Nous voulons qu'un diplômé congolais ne se demande plus seulement « où vais-je trouver un emploi
+? », mais aussi « quelle entreprise vais-je créer pour répondre à un besoin réel ? ».
+
+Notre approche
+Beaucoup de programmes forment des jeunes ou financent des projets, puis les laissent seuls face au
+marché. Nous faisons l'inverse : nous partons du marché.
+
+
+
+
+Page 19 / 107
+1. Partir d'un besoin réel
+Tout commence par un « verrou » : un produit ou un service qu'une entreprise importe aujourd'hui
+et qu'elle accepterait d'acheter localement. Pas de recherche sans client, pas de projet sans débouché.
+
+2. Comparer sur le coût réel, pas sur le prix
+Un produit importé coûte bien plus que son prix d'achat : fret, droits, attentes aux frontières, stocks,
+ruptures, délais d'intervention. Nos calculateurs du coût complet montrent à l'acheteur ce qu'il paie
+vraiment, et à la PME congolaise le prix auquel elle devient compétitive.
+
+3. Confier la recherche aux universités congolaises
+Le besoin devient un sujet de mémoire-projet d'entreprise. Un étudiant-chercheur, son encadreur et
+un laboratoire forment une Triade d'Innovation, financée selon la rentabilité et la faisabilité du projet.
+
+4. Juger sur le mérite
+Les projets sont présentés devant un Jury Spécial indépendant. Il vérifie leur faisabilité, leur rentabilité
+et la valeur qu'ils laisseront au pays, mesurée par l'Indice de Valeur Partagée (IVP).
+
+5. Garantir un premier marché
+Un projet retenu peut bénéficier d'une commande ferme pluriannuelle du donneur d'ordre. Elle
+donne à la jeune entreprise le temps de produire, d'apprendre et de devenir compétitive.
+
+6. Accompagner jusqu'à la production
+Création de l'entreprise, conformité, enregistrement auprès des autorités de régulation, financement
+: nous restons aux côtés de la PME jusqu'à ce qu'elle devienne un fournisseur durable.
+
+7. Rendre des comptes
+Nos méthodes sont publiées, nos calculs vérifiables, nos résultats mesurés. La confiance ne se décrète
+pas : elle se démontre.
+
+Ce que nous offrons
+    • Aux donneurs d'ordre, publics comme privés : identifier leurs besoins, mesurer et améliorer
+      leur contenu local, comparer leurs achats sur leur coût réel.
+    • Aux PME : un accompagnement vers la conformité, l'enregistrement auprès des autorités de
+      régulation et l'accès aux marchés.
+    • Aux étudiants et chercheurs : des sujets de recherche issus de besoins réels, un encadrement
+      et un financement adapté à chaque projet.
+    • À tous : des guichets sectoriels, des mines à l'énergie, de l'agro-industrie au numérique, et un
+      guichet de transfert de technologie pour produire en RDC, sous licence, des technologies
+      éprouvées à l'étranger.
+
+
+
+
+Page 20 / 107
+Notre cadre
+Le Programme s'appuie sur trois lois de la République :
+
+    • la Loi n° 26/018 du 30 juin 2026 relative au contenu local, dont nous accompagnons la mise en
+      œuvre ;
+    • la Loi n° 26/017 du 30 juin 2026 relative à la sous-traitance ;
+    • la Loi n° 26/031 du 6 août 2026 relative à la recherche scientifique, technologique et à
+      l'innovation, qui fonde notre action en faveur de la recherche.
+GCL n'est pas une administration : nous ne délivrons ni agrément ni autorisation. Nous accompagnons
+entreprises, chercheurs et PME pour qu'ils tirent pleinement parti de ces lois, en lien avec les autorités
+de régulation.
+
+Nos ambitions à cinq ans*
+
+  520 à 1 610                              PME créées ou consolidées par la voie universitaire
+
+  8 320 à 25 760                           emplois directs
+
+  100                                      technologies industrielles étrangères produites en RDC sous licence
+
+  1,2 à 3,1 milliards USD                  de marché accessible à la production locale chaque année, dans six
+                                           filières industrielles
+* Projections établies par le Programme selon des hypothèses basse et haute. Elles ne constituent pas des résultats acquis.
+Le marché accessible est une estimation de notre pré-étude documentaire, à confirmer par les données officielles.
+
+
+Ce en quoi nous croyons
+    • La souveraineté par la production. Un pays qui produit ce qu'il consomme protège ses
+      emplois, sa monnaie et sa dignité.
+    • La confiance par la transparence. Nos méthodes sont publiées, nos calculs expliqués et nos
+      résultats vérifiables.
+    • Le mérite. Les projets sont jugés sur leur valeur, devant un jury indépendant.
+    • Le temps long. Bâtir une industrie demande de la constance ; nous nous y engageons.
+
+Rejoignez-nous
+Vous êtes étudiant ou chercheur, dirigeant de PME, acheteur d'une entreprise publique ou privée
+ou partenaire institutionnel ? Il y a une place pour vous dans Génération Contenu Local.
+
+   [Je suis étudiant-chercheur] [Je suis une PME] [Je suis une entreprise] [Devenir partenaire]
+
+
+
+
+Page 21 / 107
+Note pour l'intégration web : les quatre libellés entre crochets sont des boutons ; chacun renvoie vers la page du public
+concerné et vers le formulaire d'enregistrement correspondant.
+
+
+
+
+Page 22 / 107
+ B3 Guichet international — Transfert de technologie (FR / EN) | Le Programme › Guichet international ; Participer ›
+Détenteurs de technologies | /guichet-international (EN : /en/international-desk)
+
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE (VERSION FRANÇAISE)
+
+Guichet international — Transfert de technologie
+Votre technologie a fait ses preuves ailleurs. Faites-la produire au Congo.
+
+Une opportunité industrielle unique
+La République démocratique du Congo importe chaque année des milliards de dollars de biens
+industriels : réactifs, pièces d'usure, équipements, emballages, intrants agricoles. La Loi n° 26/018 du
+30 juin 2026 relative au contenu local impose désormais aux grandes entreprises de confier une part
+croissante de leurs commandes à des entreprises congolaises.
+
+La demande existe. Ce qui manque, ce sont des technologies éprouvées pour la satisfaire localement.
+Le Guichet international de Génération Contenu Local relie les détenteurs de ces technologies aux
+besoins réels des industriels congolais et aux PME capables de produire.
+
+Pour qui ?
+    • Les entreprises industrielles qui détiennent une technologie ou un procédé éprouvé et
+      souhaitent l'exploiter en RDC.
+    • Les inventeurs et titulaires de brevets dont la technologie a atteint le stade de l'exploitation
+      industrielle.
+    • Les universités et centres de recherche étrangers qui cherchent à valoriser leurs brevets.
+    • Les agences de transfert de technologie et les organismes de coopération industrielle.
+Nous recherchons des technologies matures, déjà utilisées en conditions réelles d'exploitation.
+
+
+
+
+Page 23 / 107
+Les filières prioritaires
+
+  Filière                          Exemples de besoins
+
+  Mines et métallurgie             Réactifs de traitement, chaux, pièces d'usure, charpentes
+                                   métalliques
+
+  Agro-industrie                   Transformation, conservation, engrais, emballages
+
+  Pêche et aquaculture             Aliments, équipements, chaîne du froid
+
+  Énergie et environnement         Câbles, équipements électriques, traitement de l'eau
+
+  Chimie et procédés               Gaz industriels, emballages, produits de base
+
+  Électronique et automatisation   Armoires de commande, instrumentation
+
+
+
+Comment fonctionne le transfert
+1. Vous présentez votre technologie
+Vous remplissez la fiche « Détenteur de technologie » : description, maturité, applications, références
+industrielles et conditions envisagées.
+
+2. Nous la rapprochons des besoins réels
+Votre technologie est comparée aux « verrous » déposés par les entreprises congolaises : des produits
+qu'elles importent aujourd'hui et qu'elles achèteraient localement. Nos calculateurs du coût complet
+vérifient qu'une production locale serait compétitive.
+
+3. Nous identifions le partenaire de production
+Une PME congolaise, existante ou à créer, est sélectionnée pour produire sous licence, avec l'appui
+des universités et laboratoires du Programme.
+
+4. Nous structurons l'accord
+Licence, assistance technique, formation des équipes : les conditions de chaque transfert sont définies
+au cas par cas, selon la valeur de la technologie et du marché, conformément à la réglementation
+congolaise.
+
+5. La production démarre, adossée à un marché
+Le donneur d'ordre à l'origine du besoin peut s'engager par une commande ferme. Le Programme
+accompagne la montée en production.
+
+Ce que vous y gagnez
+    • Un nouveau marché, adossé à une demande réelle et encadré par la loi sur le contenu local.
+
+
+
+
+Page 24 / 107
+    • Des revenus de licence, sans avoir à investir seul dans une implantation industrielle.
+    • Un partenaire local accompagné, sélectionné et suivi par le Programme.
+    • Une contribution mesurable à l'emploi et à l'industrialisation d'un pays de plus de 100 millions
+      d'habitants.
+
+Nos engagements
+    • Confidentialité : les informations techniques que vous nous confiez sont protégées par un
+      accord de confidentialité, signé avant tout échange détaillé.
+    • Protection de la propriété intellectuelle : le dépôt de votre brevet en RDC est organisé avant
+      toute production, à la charge de l'entreprise bénéficiaire du transfert.
+    • Transparence : toute participation du Programme dans une entreprise issue du Guichet est
+      déclarée, et le dossier est alors évalué par une équipe distincte.
+
+Présentez votre technologie
+          [Présenter ma technologie] [Consulter les besoins des industriels] [Nous contacter]
+Note pour l'intégration web : la version anglaise, qui suit, est accessible par un sélecteur de langue FR / EN en haut de la
+page. Les boutons « Présenter ma technologie » / « Submit my technology » ouvrent la fiche d'enregistrement « Détenteur
+de brevet » (FE-GCL-BREVET-2026), précédée de l'accord de confidentialité.
+
+
+
+
+Page 25 / 107
+GÉNÉRATION CONTENU LOCAL WEBSITE — PAGE CONTENT (ENGLISH VERSION)
+
+International Desk — Technology Transfer
+Your technology has proven itself elsewhere. Have it manufactured in the Congo.
+
+A unique industrial opportunity
+Every year, the Democratic Republic of the Congo imports billions of dollars' worth of industrial goods:
+process reagents, wear parts, equipment, packaging, agricultural inputs. Law No. 26/018 of 30 June
+2026 on local content now requires large companies to award a growing share of their orders to
+Congolese businesses.
+
+The demand is there. What is missing are proven technologies to meet it locally. The International
+Desk of Génération Contenu Local connects the holders of these technologies with the real needs of
+Congolese industry and with SMEs able to manufacture.
+
+Who is it for?
+    • Industrial companies holding a proven technology or process that they wish to deploy in the
+      DRC.
+    • Inventors and patent holders whose technology has reached industrial-scale use.
+    • Foreign universities and research centres seeking to commercialise their patents.
+    • Technology transfer agencies and industrial cooperation bodies.
+We are looking for mature technologies, already used in real operating conditions.
+
+Priority sectors
+
+  Sector                            Examples of needs
+
+  Mining and metallurgy             Process reagents, lime, wear parts, steel structures
+
+  Agro-industry                     Processing, preservation, fertilisers, packaging
+
+  Fisheries and aquaculture         Feed, equipment, cold chain
+
+  Energy and environment            Cables, electrical equipment, water treatment
+
+  Chemicals and processes           Industrial gases, packaging, basic chemicals
+
+  Electronics and automation        Control cabinets, instrumentation
+
+
+
+
+Page 26 / 107
+How the transfer works
+1. You present your technology
+You complete the “Technology Holder” form: description, maturity, applications, industrial references
+and envisaged terms.
+
+2. We match it with real needs
+Your technology is matched against the “bottlenecks” submitted by Congolese companies: products
+they import today and would buy locally. Our total-cost-of-ownership calculators check that local
+production would be competitive.
+
+3. We identify the manufacturing partner
+A Congolese SME, existing or newly created, is selected to manufacture under licence, with the
+support of the Programme's universities and laboratories.
+
+4. We structure the agreement
+Licence, technical assistance, staff training: the terms of each transfer are defined case by case,
+according to the value of the technology and of the market, in compliance with Congolese regulations.
+
+5. Production starts, backed by a market
+The company that expressed the need may commit through a firm purchase order. The Programme
+supports the production ramp-up.
+
+What you gain
+    • A new market, backed by real demand and framed by the local content law.
+    • Licence revenues, without having to invest alone in an industrial facility.
+    • A supported local partner, selected and monitored by the Programme.
+    • A measurable contribution to employment and industrialisation in a country of more than 100
+      million people.
+
+Our commitments
+    • Confidentiality: the technical information you share is protected by a non-disclosure
+      agreement, signed before any detailed exchange.
+    • Intellectual property protection: your patent is filed in the DRC before any production begins,
+      at the expense of the company receiving the transfer.
+    • Transparency: any stake held by the Programme in a company created through the Desk is
+      disclosed, and the file is then assessed by a separate team.
+
+
+
+
+Page 27 / 107
+Submit your technology
+                [Submit my technology] [View industry needs] [Contact us]
+
+
+
+
+Page 28 / 107
+ B4 Bootcamps | Le Programme › Bootcamps | /bootcamps
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Les Bootcamps Génération Contenu Local
+Deux bootcamps, deux moments du parcours.
+Le Programme propose deux bootcamps. Ils ne s'adressent pas aux mêmes projets et n'interviennent
+pas au même moment : le premier consolide une solution encore à mûrir, le second transforme une
+technologie prouvée en société industrielle. Les deux bootcamps sont gratuits pour les participants.
+
+                        Bootcamp de renforcement des             Bootcamp industriel NMVF
+                        capacités
+
+  Pour qui              Lauréats orientés vers la recherche      Projets dont la technologie est validée
+                        avancée par le Jury Spécial              en conditions réelles
+
+  Moment                Après l'évaluation par le Jury Spécial   Après la validation industrielle
+
+  Durée                 30 jours                                 4 mois
+
+  Objectif              Rendre la solution industrialisable      Créer une société industrielle prête à
+                                                                 produire et à vendre
+
+  À la sortie           Certificat et accompagnement jusqu'à     Plan de production, dossier de
+                        la validation finale                     référencement, plan de financement
+
+  Coût                  Gratuit                                  Gratuit
+
+
+
+Où se situent les bootcamps dans le parcours
+1. Mémoire-projet d'entreprise
+La recherche répond à un besoin réel d'entreprise, jusqu'au prototype.
+
+2. Jury Spécial
+Le projet est évalué sous l'angle des affaires. Il débouche sur la création d'entreprise, l'embauche par
+l'entreprise partenaire ou une orientation vers la recherche avancée. Dans ce dernier cas, le lauréat
+entre au Bootcamp de renforcement des capacités.
+
+3. Validation en conditions réelles
+La technologie est éprouvée sur le terrain, par des lots pilotes, jusqu'à la maturité industrielle.
+
+4. Bootcamp industriel NMVF
+Le projet devient une société industrielle prête à produire et à vendre.
+
+
+
+
+Page 29 / 107
+Les bootcamps ne remplacent pas la recherche ni le prototype : ils interviennent quand le projet en a
+besoin pour franchir l'étape suivante.
+
+1. Bootcamp de renforcement des capacités
+Une solution prometteuse mérite d'aller au bout.
+
+Le Jury Spécial juge parfois une solution prometteuse, mais encore trop peu mûre pour être
+industrialisée. Le lauréat n'est pas écarté pour autant : il intègre, avec les autres lauréats dans la même
+situation, un bootcamp intensif de 30 jours, gratuit, pris en charge par l'Incubateur Génération
+Contenu Local et ses partenaires.
+
+Ce que vous y renforcez
+   • Vos compétences techniques, pour lever les verrous qui restent.
+    • Vos compétences entrepreneuriales : marché, coûts, présentation à l'entreprise.
+    • Vos compétences pratiques : méthode, organisation du travail, mise à l'épreuve de la solution.
+
+À la sortie
+   • Un certificat attestant de cette formation complémentaire.
+    • Un accompagnement de l'Incubateur jusqu'à la validation finale de votre solution.
+    • Le suivi de votre solution par l'entreprise partenaire.
+Ce bootcamp est une formation complémentaire du Programme. Il est distinct de votre cursus universitaire et n'a
+pas de valeur académique propre. Son contenu, son calendrier et ses intervenants peuvent évoluer d'une session
+à l'autre.
+
+                          [Comprendre le Jury Spécial] [Voir le Campus Tour]
+
+2. Bootcamp industriel — National Manufacturing Venture Fellowship
+(NMVF)
+Bâtir les champions industriels de la RDC.
+
+Un prototype qui fonctionne ne fait pas encore une usine. Entre les deux, il faut maîtriser la production
+en série, la qualité, les coûts, la vente aux grands donneurs d'ordre, le financement et la gestion d'une
+équipe. Le NMVF est un programme intensif et gratuit de quatre mois qui transforme des projets
+technologiquement validés en sociétés industrielles prêtes à produire et à vendre.
+
+Pour qui ?
+  • Les porteurs de projets issus du Programme, dont la technologie a été validée en conditions
+     réelles.
+    • Les PME qui produisent sous licence une technologie transférée par le Guichet international.
+
+
+
+
+Page 30 / 107
+      • Les entrepreneurs congolais, y compris de la diaspora, qui portent un projet industriel prouvé
+        dans l'un des pôles stratégiques du Programme.
+
+Le programme en chiffres
+  Chiffre                Contenu
+
+  100                    résidents par promotion
+
+  40                     sociétés industrielles accompagnées
+
+  9                      pôles stratégiques
+
+  5                      zones régionales : Zone Orientale, Espace Katanga, Kivu, Espace Grand Kasaï,
+                         Espace Congo Ouest
+
+  4 mois                 de programme intensif
+Objectifs du Programme pour une promotion.
+
+Ce que vous y construisez
+   • Industrialiser : production en série, qualité, sécurité.
+      • Maîtriser vos coûts : prix de revient et compétitivité face au coût complet de l'importé.
+      • Vendre aux grands comptes : référencement fournisseur, appels d'offres, commandes fermes.
+      • Structurer votre société : statuts, gouvernance, conformité, ouverture éventuelle du capital à
+        des partenaires, conformément à la réglementation congolaise en vigueur.
+      • Financer votre croissance : investisseurs, financement des commandes, relations bancaires.
+      • Diriger : recruter et conduire une équipe industrielle.
+
+À la sortie, chaque société repart avec
+   • un plan de production chiffré ;
+      • un dossier de référencement prêt pour les donneurs d'ordre ;
+      • un plan de financement présenté aux investisseurs ;
+      • un réseau de mentors, d'industriels et de financeurs.
+                             [Vérifier mon éligibilité] [Candidater au NMVF]
+
+Quel bootcamp pour moi ?
+      • Votre projet sort du Jury Spécial avec une orientation « recherche avancée » ? C'est le
+        Bootcamp de renforcement des capacités. Vous n'avez pas à candidater : l'orientation se fait à
+        l'issue du Jury.
+      • Votre technologie est prouvée et vous voulez produire ? C'est le Bootcamp industriel NMVF.
+Le calendrier des sessions est publié dans l'Agenda des événements.
+
+
+
+
+Page 31 / 107
+                                                    [Voir l'agenda]
+Note pour l'intégration web : l'onglet « Bootcamps » du menu ouvre cette page ; les deux fiches peuvent être présentées en
+deux blocs côte à côte ou en deux onglets internes. Le bouton « Candidater au NMVF » ouvre le formulaire de candidature
+NMVF ; le Bootcamp de renforcement n'a pas de formulaire public. La mention « Gratuit » doit rester visible sur les deux
+fiches.
+
+
+
+
+Page 32 / 107
+ B5 Étudiants et chercheurs | Participer › Étudiants et chercheurs | /etudiants-chercheurs
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Étudiants et chercheurs
+De l'université à chef d'entreprise : fini le « J'ai l'honneur de solliciter un emploi ».
+
+Votre mémoire peut devenir une entreprise
+Chaque année, des milliers de mémoires sont soutenus puis rangés. Pendant ce temps, les entreprises
+installées en RDC importent des pièces, des réactifs et des services que des chercheurs congolais
+pourraient concevoir ici.
+
+Le mémoire-projet d'entreprise change cela. Votre sujet de recherche part d'un besoin réel : un «
+verrou » technique. Vous menez vos travaux avec votre directeur de mémoire et un tuteur de
+l'entreprise. Votre mémoire garde toute sa valeur académique et débouche sur une solution que
+l'entreprise peut utiliser, acheter ou produire.
+
+Ce volet s'appuie sur la Loi n° 26/031 du 6 août 2026 relative à la recherche scientifique, technologique
+et à l'innovation, et sur la Loi n° 26/018 du 30 juin 2026 relative au contenu local, qui demande aux
+entreprises d'investir dans la recherche avec les universités et centres de recherche congolais.
+
+D'où viennent les sujets ?
+    • Les sujets parrainés par les entreprises : la grande majorité. Une entreprise dépose sur la
+      plateforme un besoin technique qu'elle veut résoudre et finance le projet de recherche
+      correspondant.
+    • Les sujets financés par l'Incubateur : l'Incubateur Génération Contenu Local finance aussi, sur
+      les fonds propres du Programme, des sujets qu'il juge stratégiques pour le pays. Ils font l'objet
+      d'une sélection spéciale.
+Dans les deux cas, l'encadrement, le Jury Spécial et l'engagement de résultat sont les mêmes.
+
+Ce que la loi vous réserve
+    • Des marchés réservés aux jeunes : la Loi n° 26/017 du 30 juin 2026 relative à la sous-traitance
+      réserve au moins 40 % des marchés sous-traités aux PME détenues par de jeunes Congolais de
+      18 à 35 ans, sous réserve de leurs capacités.
+    • Une priorité à l'emploi qualifié congolais : la Loi n° 26/018 impose aux entreprises de recruter
+      en priorité des compétences congolaises.
+
+
+
+
+Page 33 / 107
+Qui peut participer ?
+
+  Profil                      Condition
+
+  Étudiant inscrit en RDC     Licence (Bac+3 minimum selon les projets), Master, cycle d'ingénieur
+                              ou doctorat, dans une université ou un institut supérieur congolais
+
+  Étudiant congolais à        Un directeur de mémoire et un laboratoire de rattachement dans le
+  l'étranger                  pays d'études
+
+  Chercheur affilié           Rattaché à un centre de recherche, un laboratoire ou une faculté,
+                              avec son accord
+
+  Chercheur indépendant       Formation ou expérience pertinente, et référent scientifique désigné
+                              par l'Incubateur
+
+Condition commune : avoir moins de 40 ans à la date de candidature. Toutes les filières sont
+concernées : les sujets sont organisés autour des 12 guichets sectoriels.
+
+Votre parcours
+
+  Étape                       Ce qui se passe
+
+  1. Campus Tour              Le Programme vient dans votre université présenter les sujets
+                              disponibles.
+  2. Candidature              Vous déposez votre dossier sur la plateforme, à tout moment de
+                              l'année universitaire.
+
+  3. Mise en relation         L'Incubateur vous relie à une entreprise dont le besoin correspond à
+                              votre discipline, ou vous êtes retenu pour un sujet qu'il finance.
+
+  4. Convention               Vous, votre directeur de mémoire et le tuteur de l'entreprise fixez
+                              l'objectif technique et signez la convention.
+
+  5. Recherche                Six mois de travaux, renouvelables une fois selon les résultats.
+
+  6. Jury Spécial             Vous présentez votre solution à l'entreprise, à des investisseurs et au
+                              Programme.
+
+  7. Après le Jury            Création de votre entreprise de sous-traitance, embauche par
+                              l'entreprise, ou Bootcamp de renforcement des capacités.
+
+  8. Local Content Awards     Les meilleurs parcours sont distingués.
+
+L'Incubateur vous accompagne tout au long du parcours, jusqu'à deux ans : jusqu'à votre premier
+contrat de sous-traitance de 36 mois ou jusqu'à la validation finale de votre solution.
+
+
+
+
+Page 34 / 107
+Ce que vous recevez
+    • Une bourse d'amorçage pendant la durée du projet. Son montant n'est pas fixe : il varie d'un
+      sujet à l'autre, selon la rentabilité et la faisabilité du projet, et il est précisé dans votre
+      convention.
+    • Vos frais d'expérimentation et d'analyses de laboratoire, selon le projet.
+    • L'accès aux installations de l'entreprise et, si le projet l'exige, le transport, l'hébergement sur
+      site et les équipements de sécurité.
+    • Un double encadrement : scientifique par votre directeur de mémoire, pratique par le tuteur
+      industriel.
+
+Vos droits
+    • Vous restez l'auteur de votre mémoire ou de votre thèse et pouvez le publier à des fins
+      académiques.
+    • L'exploitation du résultat technique est réglée par votre convention : en général, un droit
+      d'usage pour l'entreprise qui a financé le projet, et un intéressement négociable en cas
+      d'exploitation commerciale.
+    • Vos données sont protégées et ne servent qu'au fonctionnement du Programme.
+
+Ce que l'on attend de vous
+Votre projet est financé par une entreprise ou par le Programme. En contrepartie, vous vous engagez
+sur un objectif technique mesurable et sur des livrables : un rapport à mi-parcours, votre mémoire,
+et un livrable pour l'entreprise (prototype, protocole, modèle). Vous respectez la confidentialité des
+informations qui vous sont confiées.
+
+Gratuit, à toutes les étapes
+L'inscription, le dépôt du dossier et la mise en relation sont entièrement gratuits. Personne n'est
+autorisé à vous demander de l'argent au nom de Génération Contenu Local. Si cela vous arrive,
+signalez-le-nous.
+
+Vos guides
+    • Les marchés qui vous attendent : les 12 guichets, les sujets et les marchés.
+    • Le Guide de l'étudiant-chercheur : la convention, la bourse, la propriété intellectuelle et les
+      règles de conduite.
+                 [Télécharger les guides] [Voir les guichets sectoriels] [Candidater]
+
+
+
+
+Page 35 / 107
+Note pour l'intégration web : le bouton « Candidater » ouvre la fiche FE-GCL-ETUDIANT-2026 ; « signalez-le-nous » renvoie
+au formulaire de contact, rubrique « Signaler un abus ». N'afficher aucun montant de bourse.
+
+
+
+
+Page 36 / 107
+ B6 Parcours PME | Participer › PME | /pme
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Parcours PME
+Devenez le fournisseur que les grandes entreprises cherchent.
+Le Parcours PME est gratuit. Il accompagne les entreprises congolaises, du diagnostic jusqu'à l'entrée
+dans les circuits fournisseurs des grands donneurs d'ordre.
+
+Pourquoi maintenant
+La Loi n° 26/018 du 30 juin 2026 relative au contenu local impose aux grandes entreprises, publiques
+comme privées, de confier une part croissante de leurs commandes à des entreprises congolaises.
+Mais selon l'ARSP, les montages de prête-noms représenteraient un manque à gagner estimé à près
+de 20 milliards de dollars par an pour le pays*.
+
+Les acheteurs ne cherchent donc pas seulement une entreprise congolaise. Ils cherchent une
+entreprise congolaise réelle, conforme et fiable, capable de livrer à temps et à la qualité demandée.
+Le Parcours PME vous aide à le devenir, et à le prouver.
+
+À qui s'adresse ce parcours
+    • Les PME qui produisent : fabrication, transformation, assemblage, BTP.
+    • Les PME de services : maintenance, logistique, ingénierie, numérique, restauration,
+      gardiennage et tous les services aux entreprises.
+    • Les PME qui importent et revendent, et veulent progressivement produire en RDC.
+    • Les jeunes entreprises issues de la Triade d'Innovation et du mémoire-projet d'entreprise.
+
+Le parcours en six étapes
+1. Enregistrez votre entreprise
+Remplissez la fiche d'enregistrement PME sur la plateforme. Vous y décrivez votre activité, vos
+capacités, vos références et vos documents légaux.
+
+
+
+
+Page 37 / 107
+2. Faites votre diagnostic IVP-PME
+Notre grille d'évaluation mesure, sur 100 points, votre conformité, votre organisation et la valeur que
+vous créez en RDC : emplois, achats locaux, fiscalité, formation. Vous connaissez ainsi votre classe :
+
+  Classe                               Score               Signification
+
+  A — Exemplaire                       85 et plus          Prête pour les grands donneurs d'ordre
+
+  B — Conformité conditionnelle        60 à 84             Quelques points à corriger
+
+  C — Risque élevé                     35 à 59             Mise à niveau nécessaire
+
+  D — Non conforme                     moins de 35         Accompagnement de fond à prévoir
+
+
+3. Suivez votre plan de mise à niveau
+À partir du diagnostic, nous établissons avec vous un plan concret : documents légaux, obligations
+fiscales et sociales, gouvernance, qualité, sécurité, tenue des comptes. Chaque point corrigé vous
+rapproche des marchés.
+
+4. Obtenez l'Attestation GCL
+Une fois le niveau requis atteint, vous recevez l'Attestation GCL. Elle est valable deux ans, avec un
+suivi annuel, et montre aux acheteurs que votre entreprise a été évaluée selon une méthode publiée.
+
+L'enregistrement auprès de l'ARSP relève de chaque entreprise : les donneurs d'ordre l'exigent souvent,
+et il doit être fait par la PME elle-même. L'Attestation GCL ne le remplace pas.
+
+5. Intégrez les circuits fournisseurs des grandes entreprises
+Être compétent ne suffit pas : encore faut-il être référencé. Les grandes entreprises sélectionnent
+leurs fournisseurs selon des procédures exigeantes, souvent difficiles à comprendre pour une PME.
+Nous vous accompagnons pour :
+
+    • constituer votre dossier de référencement fournisseur : documents légaux, fiscaux et sociaux,
+      références, assurances, capacités techniques ;
+    • répondre aux exigences des acheteurs en qualité, hygiène, sécurité, environnement et
+      conformité ;
+    • rencontrer les directions des achats des donneurs d'ordre partenaires du Programme ;
+    • démontrer la valeur de votre offre avec notre argumentaire TCO, qui montre à votre client ce
+      que votre offre lui coûte réellement sur toute sa durée d'utilisation.
+
+6. Accédez aux marchés et financez votre croissance
+   • Les guichets sectoriels et les appels à verrous vous présentent les produits et services que les
+      entreprises veulent acheter localement.
+
+
+
+
+Page 38 / 107
+    • Cash-Flow Direct préfinance et affacture vos commandes, pour que vous n'ayez plus à
+      attendre des mois d'être payé.
+    • La mise en relation avec des investisseurs, si vous le souhaitez.
+    • Le transfert de technologie, pour produire sous licence une technologie éprouvée à l'étranger.
+
+Vous importez aujourd'hui ? Vous avez votre place.
+Beaucoup de PME congolaises commencent par importer ce qu'elles livrent. Nous les accompagnons,
+à deux conditions : déclarer honnêtement l'origine importée des biens, et s'engager sur une
+trajectoire de localisation (conditionnement, assemblage, puis fabrication). Nos outils vous aident à
+montrer à vos clients ce que vous ferez localement demain.
+
+Nos engagements, vos engagements
+
+  Génération Contenu Local s'engage à                Vous vous engagez à
+
+  Évaluer votre entreprise selon une méthode         Fournir des informations exactes et vérifiables
+  publiée
+
+  Respecter la confidentialité de vos données        Ne jamais servir de prête-nom à une entreprise
+                                                     étrangère
+
+  Vous accompagner jusqu'aux circuits                Déclarer l'origine des biens que vous livrez
+  fournisseurs
+
+  Ne jamais imposer l'ouverture de votre capital     Respecter vos engagements envers vos clients
+
+
+
+Questions fréquentes
+Combien coûte le Parcours PME ?
+Rien. Le parcours est gratuit, du diagnostic à l'accompagnement vers les circuits fournisseurs.
+
+Dois-je ouvrir mon capital pour être accompagné ?
+Non. L'ouverture du capital est une option, jamais une condition d'accès à l'accompagnement ou au
+financement.
+
+L'Attestation GCL est-elle un agrément officiel ?
+Non. C'est une évaluation privée, selon une méthode publiée. L'enregistrement comme sous-traitant
+relève de l'ARSP, et chaque entreprise doit l'effectuer elle-même.
+
+Allez-vous me trouver des marchés ?
+Nous vous préparons à être référencé et nous vous présentons aux donneurs d'ordre partenaires. Les
+marchés restent attribués par les acheteurs, selon leurs propres procédures.
+
+
+
+
+Page 39 / 107
+Combien de temps dure le parcours ?
+Cela dépend de votre point de départ. Une entreprise déjà bien organisée peut obtenir l'Attestation
+rapidement ; une autre aura besoin de plusieurs mois de mise à niveau.
+
+Mon entreprise est petite. Puis-je m'inscrire ?
+Oui. Le parcours s'adapte à la taille de chaque entreprise.
+
+Commencez maintenant
+   [Enregistrer mon entreprise] [Télécharger le Manuel PME] [Calculer mon argumentaire TCO]
+* Déclaration du Directeur général de l'ARSP, conférence de presse du 1er octobre 2026, rapportée par Radio Okapi le 4
+octobre 2026.
+Note pour l'intégration web : les trois libellés entre crochets sont des boutons. Le troisième renvoie vers l'argumentaire TCO
+PME, avec la mention « version indicative » tant que la revue indépendante n'est pas terminée.
+
+
+
+
+Page 40 / 107
+ B7 Entreprises donneuses d'ordre | Participer › Entreprises donneuses d'ordre | /entreprises
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Entreprises donneuses d'ordre
+De la responsabilité à la performance.
+
+La loi change vos achats
+La Loi n° 26/017 du 30 juin 2026 relative à la sous-traitance et la Loi n° 26/018 du 30 juin 2026 relative
+au contenu local imposent aux grandes entreprises de confier une part croissante de leurs
+commandes, de leurs emplois et de leurs services à des entreprises et à des compétences congolaises.
+Leur application est contrôlée par l'Autorité de Régulation de la Sous-traitance dans le Secteur Privé
+(ARSP).
+
+La question n'est donc plus de savoir s'il faut acheter local, mais comment le faire sans perdre en
+qualité, en délai ni en coût.
+
+Ce que Génération Contenu Local vous apporte
+Génération Contenu Local met en œuvre ces lois sur le terrain. Le Programme relie vos besoins d'achat
+à la recherche universitaire congolaise et aux PME capables de produire.
+
+1. Transformer vos importations en sujets de recherche
+Vous déposez un « verrou » : une pièce, un réactif, un service ou un procédé que vous importez
+aujourd'hui et que vous achèteriez localement s'il existait. Le verrou devient un sujet de mémoire-
+projet confié à un étudiant-chercheur, encadré par un enseignant et un laboratoire universitaire.
+
+2. Trouver des fournisseurs congolais fiables
+Le Programme vous présente des PME préparées à vos exigences de qualité, de sécurité, de
+conformité et de capacité de livraison, et les accompagne pour qu'elles intègrent vos circuits de
+référencement fournisseurs.
+
+3. Comparer les offres sur leur coût réel
+Les calculateurs du coût complet de possession (TCO) du Programme comparent une offre locale et
+une offre importée au-delà du seul prix : transport, droits, délais, stocks, pannes, change, risques. Ils
+sont actuellement utilisés à titre indicatif, en attendant leur revue indépendante.
+
+4. Mesurer et démontrer votre contribution
+L'Indice de Valeur Partagée (IVP) et le Score GCL mesurent la valeur créée au pays par vos achats, vos
+emplois et vos investissements. Vous disposez ainsi d'éléments chiffrés pour votre rapport de contenu
+local.
+
+
+
+
+Page 41 / 107
+5. Sécuriser vos approvisionnements par la commande ferme
+Lorsqu'une solution locale est validée, vous pouvez vous engager sur un contrat de sous-traitance de
+36 mois. Cette commande ferme donne à la PME la visibilité nécessaire pour investir et produire.
+
+6. Accéder aux technologies étrangères
+Lorsqu'aucune solution n'existe localement, le Guichet international met en relation votre besoin avec
+un détenteur de technologie étranger et une PME congolaise qui produira sous licence.
+
+La co-incubation : suivre, se conformer, valoriser
+La co-incubation est au cœur de notre action auprès des entreprises. Votre entreprise co-finance et
+co-supervise le projet de recherche qui répond à son propre besoin technique, mené par un étudiant-
+chercheur, son encadreur et un laboratoire universitaire, dans le cadre de la Loi n° 26/031 du 6 août
+2026 relative à la recherche scientifique, technologique et à l'innovation.
+
+    • Suivre : vous désignez un tuteur industriel, vous suivez les travaux à chaque étape et vous
+      siégez au Jury Spécial avec voix délibérative.
+    • Vous conformer : la co-incubation est une action concrète et documentée de développement
+      de fournisseurs et de compétences congolaises, au sens des lois sur la sous-traitance et le
+      contenu local.
+    • Valoriser votre RSE : votre engagement dans la recherche et la formation des jeunes Congolais
+      devient une contribution visible et mesurable de votre politique de responsabilité sociétale.
+    • Garder l'avantage : la solution est développée sur votre besoin, et vous êtes le premier à
+      pouvoir l'acheter ou recruter le chercheur qui l'a conçue.
+
+Comment ça marche
+
+  Étape                     Ce qui se passe
+
+  1. Diagnostic             Nous identifions avec vos équipes achats les produits et services importés
+                            qui peuvent être localisés.
+
+  2. Dépôt des verrous      Vos besoins sont publiés comme sujets de recherche ou comme
+                            opportunités pour les PME.
+
+  3. Solutions              Étudiants-chercheurs, PME et partenaires technologiques développent ou
+                            proposent des solutions, en co-incubation si vous le souhaitez.
+
+  4. Validation             Votre entreprise évalue les solutions au sein du Jury Spécial et lors d'essais
+                            en conditions réelles.
+
+  5. Contrat                La solution retenue débouche sur une commande ferme, une embauche ou
+                            un transfert de technologie.
+
+
+
+
+Page 42 / 107
+Déposer un verrou en toute confidentialité
+Vous pouvez publier votre besoin de manière anonyme : il apparaît sur la plateforme sans le nom de
+votre entreprise. L'identité de l'entreprise doit toutefois être déclarée au Programme lors du dépôt.
+Elle reste confidentielle et n'est communiquée qu'aux personnes qui en ont besoin pour traiter le
+verrou, sous engagement de confidentialité.
+
+                                          [Déposer un verrou]
+
+Ce que vous y gagnez
+    • Conformité : des actions concrètes et mesurables au regard des lois sur la sous-traitance et le
+      contenu local.
+    • Réduction des coûts : moins de délais d'importation, de stocks de sécurité et d'exposition au
+      change.
+    • Sécurité d'approvisionnement : des fournisseurs proches, joignables et accompagnés.
+    • Recherche appliquée : vos problèmes techniques traités par des chercheurs congolais, sous
+      votre supervision.
+    • Talents : des diplômés formés sur vos propres besoins, que vous pouvez recruter.
+    • Image et RSE : une contribution visible à l'industrialisation du pays.
+
+Pack Maturité 2027
+Pour les entreprises qui veulent structurer leur démarche sur l'année 2027, le Programme propose le
+Pack Maturité 2027, une offre complète en cinq piliers :
+
+    • Diagnostic préventif de votre situation au regard des lois sur la sous-traitance et le contenu
+      local ;
+    • Plans triennaux de localisation des achats, des emplois et des services ;
+    • Analyse du coût complet (TCO) de vos principaux achats importés ;
+    • Pacte d'impact : des engagements mesurables, suivis dans le temps ;
+    • Co-incubation de projets de recherche répondant à vos besoins techniques.
+                [Télécharger le Pack Maturité 2027 (PDF)] [Demander une présentation]
+
+Ce que nous ne faisons pas
+Génération Contenu Local est une initiative privée d'intérêt public. Le Programme ne délivre aucun
+agrément et ne se substitue pas à l'ARSP. Il ne garantit pas la conformité d'une entreprise : il l'aide à
+construire et à documenter sa démarche.
+
+
+
+
+Page 43 / 107
+Travaillons ensemble
+                     [Déposer un verrou] [Demander un diagnostic] [Nous contacter]
+Note pour l'intégration web : « Déposer un verrou » ouvre la fiche FE-GCL-DONNEUR-ORDRES-2026 avec une case « Publier
+sans le nom de l'entreprise » (identification toujours obligatoire, jamais affichée si la case est cochée). « Télécharger le Pack
+Maturité 2027 » remet le PDF après saisie du nom, de l'entreprise et du courriel.
+
+
+
+
+Page 44 / 107
+ B8 Investisseurs | Participer › Investisseurs | /investisseurs
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Investir avec Génération Contenu Local
+Investir dans ce que le Congo produira demain.
+La Loi n° 26/018 du 30 juin 2026 relative au contenu local prévoit qu'au moins 51 % de la valeur
+annuelle des commandes des entreprises qui y sont soumises revienne à des entreprises répondant
+aux critères congolais. Les grandes entreprises, publiques comme privées, vont devoir acheter
+congolais. La question n'est plus de savoir si cette demande existera, mais qui sera capable d'y
+répondre.
+
+Génération Contenu Local fait émerger ces entreprises. Nous invitons les investisseurs à bâtir avec
+nous l'offre industrielle congolaise de demain.
+
+Un marché capté par des façades
+Selon l'Autorité de Régulation de la Sous-traitance dans le Secteur Privé (ARSP), les pratiques de prête-
+noms représenteraient un manque à gagner estimé à près de 20 milliards de dollars par an pour la
+RDC, principalement dans le secteur minier*. Des entreprises congolaises de façade décrochent des
+marchés réservés, tandis que la valeur repart ailleurs.
+
+La réponse ne peut pas être seulement le contrôle. Il faut des entreprises congolaises réelles, capables
+de produire, de livrer et de tenir leurs engagements. C'est ce que Génération Contenu Local fait
+émerger, et c'est là que se trouve l'opportunité pour les investisseurs.
+* Déclaration du Directeur général de l'ARSP, conférence de presse du 1er octobre 2026, rapportée par Radio Okapi le 4
+octobre 2026.
+
+
+Une opportunité d'une ampleur rare
+
+  3,3 à 5,9 milliards USD                    d'importations industrielles par an dans six filières : mines et
+                                             métallurgie, agro-industrie, pêche, énergie, chimie, électronique**
+
+  1,2 à 3,1 milliards USD                    de marché accessible à une production locale sous licence, chaque
+                                             année**
+
+  520 à 1 610                                PME créées ou consolidées en cinq ans**
+
+  8 320 à 25 760                             emplois directs en cinq ans**
+
+** Estimations et projections du Programme, établies selon des hypothèses basse et haute à partir de sources publiques.
+Elles ne constituent pas des résultats acquis.
+
+
+
+
+Page 45 / 107
+Pourquoi notre modèle réduit le risque
+Investir dans une jeune entreprise industrielle est risqué. Notre méthode s'attaque aux causes d'échec
+les plus fréquentes :
+
+    • Le marché d'abord. Chaque projet part d'un besoin exprimé par un donneur d'ordre : pas de
+      produit en quête de clients.
+    • Un prix prouvé. Nos calculateurs du coût complet démontrent que l'offre locale est
+      compétitive face au coût réel de l'importé, et non face à son seul prix.
+    • Un premier débouché. Un projet retenu peut bénéficier d'une commande ferme pluriannuelle
+      du donneur d'ordre.
+    • Une sélection indépendante. Les projets passent devant un Jury Spécial qui vérifie faisabilité,
+      rentabilité et valeur créée localement.
+    • Un accompagnement continu. Conformité, gouvernance, structuration financière : la PME
+      n'est pas laissée seule après le financement.
+    • Une mesure publique de l'impact. L'Indice de Valeur Partagée (IVP) mesure ce que chaque
+      projet laisse au pays : emplois, achats locaux, fiscalité, recherche.
+
+Où investir
+1. Dans les PME issues du Programme
+Prises de participation, minoritaires ou en co-investissement, dans des entreprises industrielles
+adossées à un besoin réel et à un premier marché. Les sorties sont envisagées par cession aux associés
+congolais ou par introduction en bourse.
+
+2. Dans le financement des commandes
+Une PME qui livre un grand donneur d'ordre doit financer ses stocks et attendre d'être payée. Le
+préfinancement et l'affacturage des commandes (Cash-Flow Direct) s'appuient sur la solidité du client
+final.
+
+3. Dans le transfert de technologie
+Des technologies éprouvées à l'étranger, produites en RDC sous licence par des entreprises
+congolaises : des projets plus matures, aux procédés déjà validés.
+
+4. Dans les infrastructures de validation industrielle
+Des plateformes de test et de production pilote où les technologies sont éprouvées avant le passage
+à l'échelle, notamment en partenariat public-privé.
+
+5. Dans la recherche, par la philanthropie et la RSE
+Bourses, financement de laboratoires et projets de co-incubation avec les entreprises : le premier
+maillon de la chaîne, sans lequel aucune entreprise ne naît.
+
+
+
+
+Page 46 / 107
+À qui s'adresse cette page
+    • Investisseurs à impact et fonds de capital-investissement
+    • Institutions de financement du développement
+    • Banques et institutions financières, pour le financement des commandes et l'affacturage
+    • Investisseurs de la diaspora congolaise
+    • Entreprises et fondations, au titre de leur responsabilité sociétale
+
+Comment nous travaillons avec les investisseurs
+    • Premier échange : vos critères, vos secteurs, vos montants d'investissement.
+    • Accord de confidentialité, puis accès aux dossiers des projets qui vous correspondent.
+    • Vérifications préalables sur les projets et sur la gouvernance du Programme.
+    • Structuration de l'investissement, conformément à la réglementation congolaise en vigueur.
+    • Suivi, avec des rapports réguliers sur la performance financière et l'impact (IVP).
+
+Notre engagement de transparence
+Nos méthodes d'évaluation sont publiées. Nos comptes et notre gouvernance sont ouverts aux
+vérifications des investisseurs. Toute participation du Programme dans un projet est déclarée, et ce
+projet est alors évalué par une équipe distincte.
+
+Contactez notre équipe investisseurs
+                     [Prendre rendez-vous] [Recevoir la présentation du Programme]
+Avertissement : cette page présente le Programme Génération Contenu Local à titre d'information. Elle ne constitue ni une
+offre de titres, ni une sollicitation d'investissement, ni un conseil en investissement. Tout investissement comporte des
+risques, y compris celui de perte en capital. Les projections présentées ne préjugent pas des résultats futurs.
+Note pour l'intégration web : les deux libellés entre crochets sont des boutons : le premier ouvre un formulaire de prise de
+rendez-vous, le second un formulaire de demande de la présentation (nom, organisation, type d'investisseur, courriel).
+
+
+
+
+Page 47 / 107
+ B9 Campus Tour | Événements › Campus Tour | /campus-tour
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Campus Tour Génération Contenu Local
+De l'université à chef d'entreprise : fini le « J'ai l'honneur de solliciter un emploi ».
+Le Campus Tour est gratuit, pour les étudiants comme pour toutes les universités et tous les instituts
+supérieurs qui l'accueillent.
+
+Le Programme vient à vous
+Chaque année, des milliers de diplômés congolais quittent l'auditoire avec un diplôme en poche et la
+même question : où trouver un emploi ? Pendant ce temps, les grandes entreprises du pays importent
+des produits et des services que ces mêmes diplômés pourraient concevoir, produire et vendre.
+
+Le Campus Tour part à la rencontre des étudiants, dans les universités et les instituts supérieurs de
+toutes les provinces. Son message est simple : votre mémoire peut devenir votre entreprise.
+
+Ce qui se passe lors d'une étape du Campus Tour
+    • La conférence d'ouverture. Les opportunités ouvertes par la loi sur le contenu local, et
+      pourquoi les entreprises congolaises vont avoir besoin de vous.
+    • « Les marchés qui vous attendent ». Une présentation des marchés de votre province et de
+      votre filière : ce que les entreprises importent aujourd'hui et que vous pourriez produire
+      demain.
+    • L'atelier « Trouver mon sujet ». Comment transformer un besoin réel d'entreprise en sujet de
+      mémoire-projet d'entreprise.
+    • La rencontre avec les entreprises. Des donneurs d'ordre présentent leurs besoins et
+      répondent à vos questions.
+    • L'atelier « Mon projet tient-il la route ? ». Une prise en main du calculateur de viabilité : prix,
+      coût de production, valeur créée.
+    • La session des encadreurs et des laboratoires. Le rôle du professeur et du laboratoire dans la
+      Triade d'Innovation.
+    • Les inscriptions sur place. Pour rejoindre le Programme dès la fin de la journée.
+
+Pour qui ?
+Pour tous les étudiants, quelle que soit leur filière. Les sciences de l'ingénieur, la chimie, l'agronomie
+et la médecine ont leur place, mais aussi l'économie, le droit, la gestion, l'informatique, la
+
+
+
+
+Page 48 / 107
+communication et les sciences sociales et humaines. Une entreprise a besoin d'ingénieurs, mais aussi
+de juristes, de gestionnaires, de commerciaux et de spécialistes de l'accompagnement social.
+
+Le Campus Tour s'adresse en particulier :
+
+    • aux finalistes, qui choisissent leur sujet de mémoire ;
+    • aux jeunes diplômés et aux chercheurs indépendants qui ont un projet ;
+    • aux professeurs, encadreurs et responsables de laboratoire.
+
+Ce que vous emportez
+    • Le guide « Les marchés qui vous attendent » et le Guide de l'étudiant-chercheur.
+    • Des idées de sujets issues des besoins réels des entreprises.
+    • Des contacts : entreprises, encadreurs, laboratoires, autres étudiants.
+    • Une méthode pour passer du mémoire au prototype, puis à l'entreprise.
+    • La compréhension des bourses de recherche, dont le montant varie selon la rentabilité et la
+      faisabilité de chaque projet.
+
+Un parcours exigeant
+Le Programme ne promet pas la facilité. Créer une entreprise à partir de sa recherche demande de
+l'engagement, de l'abnégation et de la persévérance. Les obstacles sont nombreux : les doutes, le
+manque de moyens, la méfiance des autres et parfois la sienne. Le Campus Tour est là pour vous
+montrer que le chemin existe, que d'autres l'empruntent avec vous, et que vous ne serez pas seul.
+
+Le Campus Tour dans votre université
+Vous êtes recteur, doyen ou chef de département ? Invitez le Campus Tour dans votre établissement.
+Son accueil est gratuit : le Programme prend en charge l'animation, les intervenants et les supports.
+Nous demandons seulement une salle et la mobilisation de vos étudiants et de vos enseignants.
+
+Vous êtes étudiant ? Devenez ambassadeur du Campus Tour : faites connaître le Programme dans
+votre faculté, mobilisez vos camarades et aidez à organiser l'étape dans votre université.
+
+Questions fréquentes
+Le Campus Tour est-il payant ?
+Non. Il est gratuit pour les étudiants, les enseignants et toutes les universités qui l'accueillent.
+
+Faut-il être inscrit au Programme pour participer ?
+Non. Le Campus Tour est ouvert à tous les étudiants de l'établissement d'accueil. L'inscription au
+Programme peut se faire sur place.
+
+
+
+
+Page 49 / 107
+Mon domaine n'est pas technique. Ai-je ma place ?
+Oui. Toutes les filières ont leur place, et les guides présentent des sujets pour chacune.
+
+Vais-je recevoir une bourse ?
+Les bourses sont attribuées après sélection, selon la rentabilité et la faisabilité de chaque projet. Le
+Campus Tour vous explique comment préparer un projet solide.
+
+Mon université est en province. Le Campus Tour peut-il venir ?
+Oui. Le Campus Tour s'adresse à toutes les universités et à tous les instituts supérieurs du pays, quelle
+que soit leur province.
+
+Prochaines étapes
+Le calendrier des étapes est publié sur cette page et sur nos réseaux.
+
+     [Voir les prochaines étapes] [M'inscrire au Programme] [Inviter le Campus Tour dans mon
+                                 université] [Devenir ambassadeur]
+Note pour l'intégration web : les quatre libellés entre crochets sont des boutons. « Inviter le Campus Tour » ouvre un
+formulaire destiné aux établissements (nom de l'établissement, province, contact, effectif étudiant, période souhaitée) ; «
+Devenir ambassadeur » ouvre un formulaire de candidature étudiant.
+
+
+
+
+Page 50 / 107
+ B10 Agenda des événements | Événements › Agenda | /agenda
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Agenda des événements
+Rencontrer, apprendre, conclure.
+Les événements de Génération Contenu Local mettent en relation ceux qui achètent, ceux qui
+cherchent et ceux qui produisent. Chaque rencontre a un but concret : un sujet de recherche attribué,
+un projet évalué, un fournisseur référencé, un contrat signé.
+
+Tous les événements du Programme se tiennent sur invitation. Vous pouvez demander une invitation
+pour l'événement qui vous concerne : le Programme examine chaque demande selon le public visé et
+le nombre de places disponibles.
+
+À venir
+
+  Date              Événement                                Lieu               Public
+
+  [à confirmer]     Lancement officiel du Programme          Kinshasa           Sur invitation
+                    Génération Contenu Local
+
+  [à confirmer]     Campus Tour : première étape             [université]       Étudiants,
+                                                                                encadreurs
+
+  [à confirmer]     Journée fournisseurs [nom du donneur     [ville]            PME
+                    d'ordre]
+
+                      [Demander une invitation] [Recevoir l'agenda par courriel]
+
+Nos rendez-vous
+Campus Tour
+Le Programme se déplace dans les universités et instituts supérieurs pour présenter les sujets de
+recherche issus des besoins réels des entreprises et recueillir les candidatures. Le Campus Tour est
+gratuit pour les étudiants et pour toutes les universités.
+Public : étudiants, chercheurs, encadreurs scientifiques.
+
+Journées fournisseurs
+Une grande entreprise présente ses besoins d'achat, ses exigences de qualité et ses procédures de
+référencement. Les PME congolaises rencontrent directement ses acheteurs.
+Public : PME, donneurs d'ordre.
+
+
+
+
+Page 51 / 107
+Sessions du Jury Spécial
+Les étudiants-chercheurs présentent leur solution devant l'entreprise partenaire, des investisseurs et
+le Programme.
+Public : lauréats convoqués et invités du Programme.
+
+Bootcamps
+Les sessions du Bootcamp de renforcement des capacités (30 jours) et du Bootcamp industriel NMVF
+(4 mois), gratuits pour les participants.
+Public : participants sélectionnés.
+
+Ateliers contenu local
+Des séances pratiques sur la Loi n° 26/017 relative à la sous-traitance, la Loi n° 26/018 relative au
+contenu local et les outils du Programme : calcul du coût complet, Indice de Valeur Partagée,
+préparation d'un dossier fournisseur.
+Public : PME, acheteurs, responsables conformité.
+
+Forum national du financement participatif de la recherche en santé
+Le rendez-vous annuel consacré au financement de la recherche congolaise en santé : plénière,
+ateliers, rencontres B2B et présentations de projets.
+Public : chercheurs, entreprises, institutions.
+
+Local Content Awards
+La cérémonie annuelle qui distingue les entreprises, les PME, les chercheurs et les universités qui ont
+fait progresser le contenu local.
+Public : invités du Programme.
+
+
+Événements passés
+Comptes rendus, photos et résultats de chaque événement : sujets attribués, projets retenus, contrats
+annoncés.
+
+                                                  [Voir les archives]
+
+Organiser un événement avec nous
+Vous êtes une entreprise, une université ou une institution ? Accueillez une étape du Campus Tour,
+organisez une journée fournisseurs ou un atelier contenu local avec le Programme.
+
+                                             [Proposer un partenariat]
+Note pour l'intégration web : chaque événement de la liste « À venir » ouvre une fiche détaillée (date, heure, lieu,
+programme, intervenants confirmés) avec un formulaire « Demander une invitation » : nom, institution, fonction, motif. La
+
+
+
+
+Page 52 / 107
+demande est validée par le Programme, qui envoie l'invitation nominative. Prévoir un filtre par public (Étudiants / PME /
+Entreprises) et par ville. Les événements passés basculent automatiquement dans les archives. N'afficher aucun chiffre de
+participation avant l'événement, ni d'intervenant non confirmé.
+
+
+
+
+Page 53 / 107
+ B11 Pages légales (4 pages) | Pied de page | /mentions-legales, /confidentialite, /conditions-utilisation, /charte-confidentialite
+SITE WEB GÉNÉRATION CONTENU LOCAL — PAGES LÉGALES
+
+Mentions légales
+Dernière mise à jour : [date de mise en ligne]
+
+Éditeur du site
+Le site generationcontenulocal.cd et la plateforme associée sont édités par l'Incubateur Génération
+Contenu Local (IGCL-ASBL), association sans but lucratif de droit congolais, dont le siège est situé
+Boulevard Sendwe n° 5058, Kalamu, Kinshasa, République démocratique du Congo. L'Incubateur porte
+le Programme Génération Contenu Local, initiative privée d'intérêt public.
+
+Contact : contact@generationcontenulocal.cd — Téléphone : +243 82 999 0005 — Assistance
+technique : support@generationcontenulocal.cd.
+
+Directeur de la publication
+Monsieur Henry ZAWADI ZAGABE, Initiateur-Fondateur du Programme Génération Contenu Local.
+
+Hébergement
+Le site est hébergé par [nom de l'hébergeur], [adresse], [pays d'hébergement des serveurs].
+
+Nature du Programme
+Génération Contenu Local est une initiative privée d'intérêt public. Elle contribue à la mise en œuvre
+de la Loi n° 26/017 du 30 juin 2026 relative à la sous-traitance, de la Loi n° 26/018 du 30 juin 2026
+relative au contenu local et de la Loi n° 26/031 du 6 août 2026 relative à la recherche scientifique,
+technologique et à l'innovation.
+
+Le Programme n'est pas un organe de l'État. Il ne délivre aucun agrément, aucune autorisation ni
+aucune certification réglementaire, et ne se substitue pas à l'Autorité de Régulation de la Sous-
+traitance dans le Secteur Privé (ARSP) ni à aucune autre autorité publique.
+
+Propriété intellectuelle
+L'ensemble des contenus du site (textes, logos, graphismes, guides, documents téléchargeables) est
+la propriété de Génération Contenu Local, sauf mention contraire. Les méthodes et outils du
+Programme, notamment le Score GCL, l'Indice de Valeur Partagée (IVP), les calculateurs du coût
+complet de possession (TCO) et la grille du Jury Spécial, sont des méthodologies propriétaires du
+Programme. Toute reproduction ou utilisation commerciale sans autorisation écrite est interdite. La
+
+
+
+
+Page 54 / 107
+citation à des fins d'information, d'enseignement ou de recherche est autorisée avec mention de la
+source.
+
+Informations publiées et outils
+    • Les chiffres présentés comme objectifs ou projections sont des prévisions et non des résultats
+      acquis.
+    • Les calculateurs TCO sont fournis à titre indicatif, en attendant leur revue indépendante. Leurs
+      résultats ne constituent ni un avis fiscal, ni un avis juridique, ni une décision d'attribution de
+      marché.
+    • Les résumés de textes de loi présentés sur le site ne remplacent pas les textes officiels publiés
+      au Journal officiel de la République démocratique du Congo.
+
+Liens externes
+Le site peut renvoyer vers des sites tiers. Génération Contenu Local n'exerce aucun contrôle sur leur
+contenu et n'en assume pas la responsabilité.
+
+Droit applicable
+Les présentes mentions sont régies par le droit congolais. Tout litige relève des juridictions
+compétentes de Kinshasa.
+
+
+
+
+Page 55 / 107
+SITE WEB GÉNÉRATION CONTENU LOCAL — PAGES LÉGALES
+
+Politique de confidentialité et de protection des
+données
+Dernière mise à jour : [date de mise en ligne]
+
+Génération Contenu Local traite des données personnelles et des informations d'entreprises pour
+faire fonctionner son Programme. Cette politique explique quelles données sont collectées, pourquoi,
+avec qui elles sont partagées et quels sont vos droits. Elle est établie conformément à l'Ordonnance-
+loi n° 23/010 du 13 mars 2023 portant Code du numérique.
+
+1. Responsable du traitement
+Le responsable du traitement est l'Incubateur Génération Contenu Local (IGCL-ASBL), Boulevard
+Sendwe n° 5058, Kalamu, Kinshasa, téléphone +243 82 999 0005. Contact pour toute question relative
+à vos données : protection.donnees@generationcontenulocal.cd.
+
+2. Données collectées
+
+  Vous êtes                          Données collectées
+
+  Étudiant ou chercheur              Identité, date de naissance, coordonnées, université ou laboratoire,
+                                     niveau d'études, discipline, résumé du projet, accord du référent
+                                     scientifique, relevés de notes ou CV
+
+  Encadreur ou laboratoire           Identité, fonction, institution, domaines de compétence,
+                                     équipements
+
+  PME                                Identité du dirigeant, coordonnées, données de l'entreprise (statuts,
+                                     RCCM, effectifs, capacités, chiffre d'affaires déclaré), réponses aux
+                                     grilles d'évaluation
+
+  Entreprise donneuse d'ordre        Identité et fonction des interlocuteurs, données de l'entreprise,
+                                     verrous techniques et besoins d'achat
+
+  Détenteur de technologie           Identité, coordonnées, description de la technologie, informations sur
+                                     les brevets
+
+  Tout visiteur                      Données de navigation techniques (adresse IP, pages consultées),
+                                     données saisies dans les formulaires de contact, d'invitation ou de
+                                     téléchargement
+
+
+
+3. Pourquoi nous les utilisons
+    • examiner votre candidature ou votre enregistrement et gérer votre compte ;
+
+
+
+
+Page 56 / 107
+    • vous mettre en relation avec une entreprise, une PME, un laboratoire ou un détenteur de
+      technologie ;
+    • préparer et suivre les conventions, les évaluations du Jury Spécial et les bootcamps ;
+    • calculer les indicateurs du Programme (Score GCL, IVP) et produire des statistiques
+      anonymisées ;
+    • vous inviter aux événements et vous informer du Programme, si vous l'avez accepté ;
+    • assurer la sécurité de la plateforme et prévenir la fraude.
+Ces traitements reposent sur votre consentement, sur l'exécution de la convention ou de l'inscription
+que vous avez demandée, et sur l'intérêt légitime du Programme à fonctionner de façon sûre.
+
+4. Avec qui nous les partageons
+Vos données ne sont communiquées qu'aux personnes qui en ont besoin pour le parcours qui vous
+concerne : l'entreprise partenaire de votre projet, votre référent scientifique, les membres du Jury
+Spécial, les prestataires techniques de la plateforme et, le cas échéant, le cabinet indépendant chargé
+de certifier les résultats. Tous sont tenus à la confidentialité.
+
+Génération Contenu Local ne vend ni ne loue aucune donnée personnelle. Les données ne sont
+communiquées à une autorité publique que si la loi l'exige.
+
+5. Hébergement et transferts
+Les données sont hébergées sur des serveurs situés [pays]. Lorsque des données sont stockées ou
+consultées hors de la RDC, le Programme veille à ce qu'elles bénéficient de garanties de sécurité et de
+confidentialité appropriées.
+
+6. Durée de conservation
+
+  Données                                            Durée de conservation proposée
+
+  Compte inactif, sans convention                    3 ans après la dernière connexion
+
+  Candidature non retenue                            2 ans après la décision
+
+  Dossier lié à une convention ou à un contrat       Durée de la convention, puis 10 ans
+
+  Formulaires de contact, d'invitation ou de         2 ans après le dernier échange
+  téléchargement
+  Données de navigation                              13 mois au plus
+
+
+
+
+Page 57 / 107
+7. Sécurité
+Le Programme met en œuvre des mesures techniques et organisationnelles adaptées : connexion
+sécurisée (HTTPS), accès restreints selon les profils, journalisation des accès, sauvegardes. Les
+informations confidentielles des entreprises font l'objet de règles renforcées, décrites dans la Charte
+de confidentialité.
+
+8. Vos droits
+Vous pouvez à tout moment demander l'accès à vos données, leur rectification, leur effacement, la
+limitation de leur traitement, ou vous opposer à leur utilisation, notamment à des fins d'information.
+Vous pouvez retirer votre consentement à tout moment. Adressez votre demande à
+protection.donnees@generationcontenulocal.cd, en justifiant de votre identité. Une réponse vous est
+apportée dans un délai d'un mois. Vous pouvez également saisir l'autorité compétente en matière de
+protection des données à caractère personnel.
+
+9. Cookies
+Le site utilise des cookies strictement nécessaires à son fonctionnement (session, sécurité, langue).
+Les cookies de mesure d'audience ne sont déposés qu'avec votre accord, recueilli par un bandeau lors
+de votre première visite.
+
+10. Personnes mineures
+La plateforme s'adresse aux personnes majeures. La participation de personnes mineures à un
+dispositif spécifique du Programme se fait uniquement avec l'autorisation écrite de leurs parents ou
+représentants légaux.
+
+
+
+
+Page 58 / 107
+SITE WEB GÉNÉRATION CONTENU LOCAL — PAGES LÉGALES
+
+Conditions d'utilisation de la plateforme
+Dernière mise à jour : [date de mise en ligne]
+
+1. Objet
+Les présentes conditions régissent l'accès et l'utilisation du site et de la plateforme Génération
+Contenu Local. Créer un compte ou utiliser la plateforme vaut acceptation de ces conditions.
+
+2. Accès gratuit
+L'inscription, le dépôt d'un dossier et la mise en relation sont gratuits pour les étudiants, les
+chercheurs et les PME. Personne n'est autorisé à demander un paiement au nom du Programme
+pour ces services. Toute sollicitation de ce type doit être signalée à
+contact@generationcontenulocal.cd ou au +243 82 999 0005.
+
+3. Votre compte
+    • Vous fournissez des informations exactes, complètes et à jour.
+    • Un compte est personnel. Vous ne créez qu'un seul compte par personne ou par entreprise.
+    • Vous gardez vos identifiants confidentiels et vous êtes responsable de l'usage de votre
+      compte.
+    • Toute fausse déclaration, notamment sur l'identité, les diplômes, l'origine des produits ou la
+      composition du capital d'une entreprise, peut entraîner la suspension du compte.
+
+4. Règles de conduite
+Il est interdit d'utiliser la plateforme pour : usurper une identité ; déposer des contenus illicites,
+trompeurs ou plagiés ; copier ou extraire en masse les données de la plateforme ; contourner les règles
+de confidentialité ; démarcher les autres utilisateurs à des fins étrangères au Programme ; porter
+atteinte au fonctionnement ou à la sécurité de la plateforme.
+
+5. Contenus que vous déposez
+Vous restez propriétaire des contenus que vous déposez (dossiers, projets, descriptions techniques).
+Vous autorisez le Programme à les utiliser uniquement pour le traitement de votre dossier, la mise en
+relation et l'évaluation, dans le respect de la Charte de confidentialité. Vous garantissez disposer des
+droits nécessaires sur ces contenus.
+
+
+
+
+Page 59 / 107
+6. Ce que la plateforme ne garantit pas
+    • La mise en relation avec une entreprise n'est ni automatique ni garantie : elle dépend des
+      besoins réels exprimés.
+    • Le Programme ne garantit ni l'obtention d'un marché, ni un financement, ni une embauche.
+    • Les outils de calcul et d'évaluation sont fournis à titre indicatif.
+    • Le Programme ne délivre aucun agrément et ne se substitue à aucune autorité publique.
+
+7. Suspension et clôture
+Le Programme peut suspendre ou clôturer un compte en cas de manquement aux présentes
+conditions, après en avoir informé l'utilisateur, sauf urgence. Vous pouvez clôturer votre compte à
+tout moment ; les données sont alors traitées comme le prévoit la Politique de confidentialité.
+
+8. Responsabilité
+Le Programme s'efforce d'assurer la disponibilité et l'exactitude de la plateforme, sans pouvoir
+garantir l'absence d'interruption ou d'erreur. Sa responsabilité ne peut être engagée pour les décisions
+prises par les utilisateurs sur la base des informations ou outils de la plateforme, ni pour les relations
+contractuelles conclues entre utilisateurs.
+
+9. Modification et droit applicable
+Ces conditions peuvent être modifiées ; la version en vigueur est celle publiée sur le site, et les
+utilisateurs sont informés de toute modification importante. Elles sont régies par le droit congolais.
+Tout litige relève des juridictions compétentes de Kinshasa, après une tentative de règlement amiable.
+
+
+
+
+Page 60 / 107
+SITE WEB GÉNÉRATION CONTENU LOCAL — PAGES LÉGALES
+
+Charte de confidentialité des verrous et des
+technologies
+Dernière mise à jour : [date de mise en ligne]
+
+Les entreprises confient au Programme leurs besoins techniques et d'achat ; les détenteurs de
+technologies confient la description de leurs procédés. Ces informations ont une valeur stratégique.
+Cette charte fixe les règles qui les protègent.
+
+1. Informations protégées
+Sont confidentielles toutes les informations non publiques transmises au Programme : identité d'une
+entreprise ayant demandé l'anonymat, besoins d'achat, volumes et prix, spécifications et données
+techniques, procédés, résultats d'essais, descriptions de technologies et de brevets non publiés.
+
+2. Dépôt anonyme d'un verrou
+Une entreprise peut publier un verrou sans le nom de l'entreprise. Son identité doit toutefois être
+déclarée au Programme lors du dépôt. Elle n'est communiquée qu'aux personnes qui en ont
+strictement besoin pour traiter le verrou, après signature d'un engagement de confidentialité. Le texte
+publié est validé par l'entreprise avant mise en ligne.
+
+3. Accès limité au besoin d'en connaître
+Seules ont accès aux informations confidentielles les personnes qui en ont besoin pour le projet
+concerné : l'étudiant-chercheur et son référent scientifique, la PME ou le partenaire technologique
+pressenti, les membres du Jury Spécial, et les membres de l'équipe du Programme chargés du dossier.
+Les accès sont nominatifs et enregistrés.
+
+4. Engagements de confidentialité
+    • Chaque étudiant-chercheur, référent, membre du jury et PME ayant accès à des informations
+      confidentielles signe un engagement de confidentialité avant tout accès.
+    • Au Guichet international, un accord de confidentialité est signé avec le détenteur de
+      technologie avant tout échange détaillé.
+    • Les travaux académiques tirés d'un projet sont publiés dans le respect de la confidentialité
+      convenue : l'entreprise peut demander le retrait de données sensibles ou un report de
+      publication raisonnable, sans priver l'étudiant de sa soutenance.
+
+
+
+
+Page 61 / 107
+5. Conflits d'intérêts
+Toute personne ayant un intérêt dans une entreprise concernée par un dossier le déclare et ne
+participe pas à son évaluation. Lorsque le Programme détient une participation dans une entreprise
+issue de ses guichets, cette participation est déclarée au donneur d'ordre et le dossier est évalué par
+une équipe distincte.
+
+6. Exceptions
+L'obligation de confidentialité ne s'applique pas aux informations déjà publiques, à celles que le
+destinataire détenait légitimement auparavant, ni à celles dont la communication est exigée par la loi
+ou par une autorité judiciaire ou administrative compétente ; dans ce dernier cas, l'entreprise
+concernée en est informée, sauf interdiction légale.
+
+7. Durée
+Les engagements de confidentialité s'appliquent pendant toute la durée du projet et pendant [5 ans]
+après sa fin, sauf durée différente prévue par la convention.
+
+8. Manquement
+Tout manquement à cette charte entraîne l'exclusion immédiate du Programme de la personne
+concernée, sans préjudice des actions que l'entreprise ou le détenteur de technologie lésé peut
+engager. Tout incident est signalé à protection.donnees@generationcontenulocal.cd.
+Note pour l'intégration web : créer quatre pages accessibles depuis le pied de page de toutes les pages du site : « Mentions
+légales », « Confidentialité », « Conditions d'utilisation », « Charte de confidentialité ». Les formulaires d'inscription doivent
+comporter une case à cocher (non pré-cochée) « J'accepte les Conditions d'utilisation et la Politique de confidentialité »,
+avec liens. Le bandeau cookies doit proposer « Accepter » et « Refuser » avec la même visibilité. Les éléments entre crochets
+sont à compléter avant mise en ligne.
+
+
+
+
+Page 62 / 107
+ B12 Contact | Pied de page et en-tête | /contact
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Contact
+Une question, un projet, un partenariat ? Écrivez-nous.
+
+Nos coordonnées
+Incubateur Génération Contenu Local
+Boulevard Sendwe n° 5058, Kalamu, Kinshasa, République démocratique du Congo
+
+  Pour                                              Contact
+
+  Toute demande                                     contact@generationcontenulocal.cd — +243 82 999
+                                                    0005
+
+  Une question technique (compte,                   support@generationcontenulocal.cd
+  connexion, formulaire, téléchargement)
+
+  Vos données personnelles                          protection.donnees@generationcontenulocal.cd
+
+  Accueil                                           Du lundi au vendredi, de 8 h 30 à 16 h 30
+
+
+
+Écrivez-nous
+Choisissez l'objet de votre message : il sera transmis directement à la bonne personne.
+
+
+
+
+Page 63 / 107
+  Vous êtes…                                    Objet du message
+  Étudiant ou chercheur                         Candidature, sujets de recherche, Campus Tour, bourse
+
+  PME                                           Parcours PME, référencement fournisseur
+
+  Entreprise donneuse d'ordre                   Dépôt d'un verrou, co-incubation, Pack Maturité 2027,
+                                                diagnostic
+
+  Détenteur de technologie                      Guichet international, transfert de technologie
+
+  Université ou laboratoire                     Accueil du Campus Tour, encadrement, partenariat de
+                                                recherche
+
+  Investisseur ou partenaire financier          Investissement, financement de projets
+
+  Presse                                        Demande d'information, interview
+
+  Utilisateur de la plateforme                  Question technique : compte, mot de passe, formulaire,
+                                                document
+
+  Autre                                         Toute autre demande
+
+Formulaire : nom et prénom · institution ou entreprise · fonction · courriel · téléphone · je suis… · objet
+· message · case « J'accepte la Politique de confidentialité ».
+
+                                              [Envoyer mon message]
+
+Nous répondons sous 5 jours ouvrables.
+
+Signaler un abus
+L'inscription, le Parcours PME, le Campus Tour et les bootcamps sont gratuits. Si quelqu'un vous
+demande de l'argent au nom de Génération Contenu Local, ou se présente comme son représentant
+sans pouvoir le prouver, signalez-le-nous. Votre signalement reste confidentiel.
+
+                                                  [Signaler un abus]
+
+Vos données personnelles
+Pour exercer vos droits sur vos données (accès, rectification, effacement, opposition), écrivez à
+protection.donnees@generationcontenulocal.cd ou consultez notre Politique de confidentialité.
+
+                                           [Politique de confidentialité]
+Note pour l'intégration web : chaque objet du formulaire est routé vers une adresse interne communiquée par la direction ;
+l'objet « Question technique » est routé vers support@generationcontenulocal.cd. « Signaler un abus » ouvre le même
+formulaire avec l'objet pré-rempli. Ajouter une carte de localisation (Boulevard Sendwe n° 5058, Kalamu). Ne publier ni
+numéro WhatsApp ni compte personnel. Créer les boîtes support@ et protection.donnees@ avant la mise en ligne.
+
+
+
+
+Page 64 / 107
+ B13 Gouvernance et éthique | Le Programme › Gouvernance | /gouvernance
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Gouvernance et éthique
+Une initiative privée, des règles publiques.
+La confiance des étudiants, des entreprises, des universités et des institutions est la première
+ressource du Programme. Cette page explique qui porte Génération Contenu Local, comment les
+décisions sont prises et quelles règles garantissent leur indépendance.
+
+Qui porte le Programme
+Génération Contenu Local est une initiative portée par l'Incubateur Génération Contenu Local,
+association sans but lucratif de droit congolais dont le siège est à Kinshasa (Kalamu).
+
+Le Programme est une initiative privée d'intérêt public. Ce n'est pas une administration : il ne délivre
+ni agrément ni autorisation, et ne se substitue ni à l'Autorité de Régulation de la Sous-traitance dans
+le Secteur Privé (ARSP) ni à aucune autre autorité publique.
+
+Le cadre légal
+Le Programme contribue à la mise en œuvre de trois lois :
+
+  Loi                                    Ce qu'elle encadre
+
+  Loi n° 26/017 du 30 juin 2026          La sous-traitance dans le secteur privé
+
+  Loi n° 26/018 du 30 juin 2026          Le contenu local
+
+  Loi n° 26/031 du 6 août 2026           La recherche scientifique, technologique et l'innovation : base du
+                                         volet recherche du Programme
+
+
+
+
+Page 65 / 107
+Notre organisation
+
+  Niveau                               Rôle
+
+  Conseil d'orientation stratégique    Fixe les grandes orientations, valide les décisions structurantes et
+                                       contrôle l'impact du Programme.
+
+  Direction générale                   Pilote le Programme au quotidien et met en œuvre la stratégie
+                                       validée.
+
+  Direction administrative et          Budgets, comptabilité, contrats, ressources humaines,
+  financière                           conformité juridique.
+
+  Direction technologique et           Plateforme, cybersécurité, hébergement et protection des
+  numérique                            données.
+
+
+
+Le Collège des Parrains Institutionnels
+Des personnalités du monde institutionnel, économique, académique et de la société civile
+soutiennent, à titre personnel, l'action du Programme. Réunies au sein du Collège des Parrains
+Institutionnels, elles :
+
+    • portent la vision du Programme auprès des institutions et des partenaires nationaux et
+      internationaux ;
+    • facilitent le dialogue avec les grandes entreprises sur les besoins d'achat et les commandes
+      fermes ;
+    • conseillent la direction sur les grandes orientations.
+Le Collège a un rôle consultatif. Ses membres ne participent ni à la sélection des projets ni à
+l'évaluation des dossiers.
+
+Le Jury Spécial : une évaluation indépendante
+Les projets des étudiants-chercheurs sont évalués par le Jury Spécial, sous l'angle des affaires. Il réunit
+:
+
+    • le référent scientifique du chercheur ;
+    • un représentant de l'entreprise partenaire, avec voix délibérative ;
+    • des investisseurs ou associés potentiels ;
+    • des représentants des régulateurs concernés ;
+    • un représentant du Programme.
+Un cabinet indépendant certifie la réalité et la qualité des résultats présentés. Tout membre ayant un
+intérêt dans un dossier le déclare et se retire de la délibération.
+
+
+
+
+Page 66 / 107
+Des outils ouverts à la vérification
+Les méthodes du Programme (Score GCL, Indice de Valeur Partagée, calculateurs du coût complet)
+sont documentées dans des notes méthodologiques. Les calculateurs sont utilisés à titre indicatif
+jusqu'à leur revue indépendante.
+
+Nos principes de transparence
+    7. Journal d'audit. Les actions importantes (validations, changements de statut, accès aux
+       données sensibles) sont enregistrées et horodatées.
+    8. Traçabilité des décisions. Chaque décision de sélection, d'évaluation ou de validation est
+       motivée et peut être justifiée.
+    9. Séparation des responsabilités. L'orientation, la gestion, le contrôle financier et l'exploitation
+       technique sont confiés à des personnes distinctes.
+    10. Gestion des conflits d'intérêts. Les conflits d'intérêts sont déclarés et traités selon des règles
+        écrites à chaque niveau. Lorsque le Programme détient une participation dans une entreprise
+        issue de ses guichets, elle est déclarée et le dossier est évalué par une équipe distincte.
+    11. Publication. La liste des partenaires et les documents dont la diffusion est autorisée sont
+        rendus publics.
+
+Signaler un manquement
+Vous constatez une pratique contraire à ces règles, un conflit d'intérêts non déclaré ou une demande
+d'argent abusive ? Signalez-le : votre signalement est traité de façon confidentielle.
+
+                     [Signaler un manquement] [Charte de confidentialité] [Contact]
+Note pour l'intégration web : présentation par fonction, sans aucun nom de personne. Retirer la référence « PNUD/YC/CNJ-
+GCL-2026-001 » et la mention « programme national » ; remplacer « sPME » par « PME » ; masquer le lien « Index public
+LSO » tant que le sigle n'est pas vérifié. « Signaler un manquement » ouvre le formulaire de contact avec l'objet pré-rempli.
+
+
+
+
+Page 67 / 107
+ B14 Les 12 guichets sectoriels | Le Programme › Guichets sectoriels | /guichets (une ancre par guichet : /guichets#mvcs…)
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Les 12 guichets sectoriels
+Chaque importation est un sujet de recherche, chaque sujet une entreprise possible.
+
+Guide de lecture
+Qu'est-ce qu'un guichet ? Un guichet regroupe, pour un grand secteur d'activité, les besoins réels des
+entreprises (les « verrous ») : ce qu'elles importent aujourd'hui et achèteraient localement. Chaque
+verrou peut devenir un sujet de mémoire-projet d'entreprise pour un étudiant-chercheur, ou une
+opportunité de marché pour une PME.
+
+Ce que vous trouvez dans chaque guichet : une présentation du secteur (produits et services
+importés, exemples de sujets, filières concernées) et trois documents :
+
+    • Les termes de référence (TDR) du guichet, en PDF téléchargeable : contexte, objectifs, axes de
+      recherche, profils recherchés, déroulement et règles du guichet ;
+    • L'appel à candidatures, destiné aux étudiants et chercheurs : conditions, pièces à fournir et
+      lien vers le formulaire ;
+    • L'appel à problématiques, destiné aux entreprises : il les invite à déposer leurs verrous, c'est-
+      à-dire les produits, services ou problèmes techniques qu'elles veulent résoudre localement.
+      Les verrous publiés sont consultables sur la plateforme.
+Toutes les filières sont concernées. Un même verrou mobilise souvent plusieurs disciplines : un
+ingénieur, un chimiste, un gestionnaire et un juriste peuvent travailler sur le même besoin.
+
+
+
+
+Page 68 / 107
+  Guichet                 Secteur
+  GCL-MVCS                Chaîne de valeur minière et approvisionnement local
+
+  GCL-BLAS                Biotechnologies, laboratoire et sciences appliquées
+
+  GCL-GIC                 Innovation verte
+
+  GCL-RAIT                Agro-industrialisation rurale et résilience des territoires
+
+  GCL-HGTT                Hôtellerie, gastronomie et tourisme
+
+  GCL-CEIDA               Économie créative, design industriel et architecture
+
+  GCL-DFIC                Finance numérique et innovation
+
+  GCL-ATRC                Assurance et résilience financière
+
+  GCL-HCRC                Santé numérique, santé mentale et résilience communautaire
+
+  GCL-SMAP                Médecine du sport et performance physique
+
+  GCL-SECE                Ingénierie sociale, ESG et engagement communautaire
+
+  GCL-DSEC                Défense, sécurité et ingénierie tactique
+
+
+
+GCL-MVCS — Chaîne de valeur minière et approvisionnement local
+Mining Value Chain & Local Sourcing
+Ce que les entreprises importent aujourd'hui : pièces d'usure et de rechange, réactifs de traitement,
+ingénierie de précision, services de maintenance.
+
+Exemples de sujets : production locale de réactifs de flottation ; optimisation de procédés de
+métallurgie extractive ; rétro-ingénierie de pièces d'usure de broyeurs et d'engins ; maintenance
+prédictive ; traçabilité des minerais artisanaux et sécurité des coopératives.
+
+Filières concernées : mines, métallurgie, génie mécanique, électromécanique, génie chimique,
+géologie, informatique.
+Dans ce guichet :
+  Document                                                     Pour qui
+
+  Termes de référence du guichet (PDF)                         Tous publics
+
+  Appel à candidatures                                         Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                             Entreprises
+           [Télécharger le TDR MVCS (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+
+
+
+Page 69 / 107
+GCL-BLAS — Biotechnologies, laboratoire et sciences appliquées
+BioTech, Lab-Innovation & Applied Sciences
+Ce que les entreprises importent aujourd'hui : réactifs chimiques, agents floculants, consommables
+et kits de laboratoire, analyses confiées à l'étranger.
+
+Exemples de sujets : formulation de réactifs biodégradables pour l'hydrométallurgie ; bio-floculants
+végétaux ; milieux de culture et kits de diagnostic rapide à bas coût ; bio-indicateurs de pollution ;
+analyse microbiologique rapide de l'eau.
+
+Filières concernées : biologie, biotechnologie, chimie industrielle, pharmacie, techniques de
+laboratoire, sciences de l'environnement.
+Dans ce guichet :
+  Document                                                   Pour qui
+
+  Termes de référence du guichet (PDF)                       Tous publics
+
+  Appel à candidatures                                       Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                           Entreprises
+           [Télécharger le TDR BLAS (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+GCL-GIC — Innovation verte
+Green Innovation Challenge
+Ce que les entreprises importent aujourd'hui : technologies et services environnementaux,
+équipements d'énergie, solutions de traitement des eaux et des déchets.
+
+Exemples de sujets : mini-réseaux solaires et micro-centrales hydroélectriques ; phytoremédiation de
+sites miniers ; valorisation des déchets ; bio-pesticides ; gestion de l'eau comme ressource et
+traitement des eaux industrielles ; mesure du carbone des forêts communautaires.
+
+Filières concernées : génie électrique, génie civil, environnement, agronomie, chimie, foresterie,
+économie.
+
+Dans ce guichet :
+  Document                                                   Pour qui
+
+  Termes de référence du guichet (PDF)                       Tous publics
+
+  Appel à candidatures                                       Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                           Entreprises
+                [Télécharger le TDR GIC (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+
+
+
+Page 70 / 107
+GCL-RAIT — Agro-industrialisation rurale et résilience des territoires
+Rural Agro-Industrialization & Territorial Resilience
+Ce que les entreprises importent aujourd'hui : denrées alimentaires transformées, rations des bases-
+vie, équipements de conservation ; les pertes après récolte privent par ailleurs les villes de la
+production locale.
+
+Exemples de sujets : unités mobiles de séchage et de conditionnement ; conservation hors réseau
+électrique ; fourniture alimentaire des bases-vie ; énergie et communication pour les zones rurales ;
+paiement et épargne pour les coopératives.
+
+Filières concernées : agronomie, sciences des aliments, génie rural, génie électrique, économie rurale,
+informatique.
+
+Dans ce guichet :
+  Document                                                 Pour qui
+
+  Termes de référence du guichet (PDF)                     Tous publics
+
+  Appel à candidatures                                     Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                         Entreprises
+            [Télécharger le TDR RAIT (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+GCL-HGTT — Hôtellerie, gastronomie et tourisme
+Hospitality, GastroTech & Territorial Tourism
+Ce que les entreprises importent aujourd'hui : produits alimentaires et concepts culinaires, logiciels
+de gestion hôtelière, expertise de direction et de restauration.
+
+Exemples de sujets : standardisation des recettes congolaises selon les normes d'hygiène ;
+approvisionnement direct des hôtels et bases-vie en produits locaux ; itinéraires d'écotourisme ;
+logiciels hôteliers adaptés aux coupures d'électricité et au Mobile Money.
+
+Filières concernées : gestion hôtelière, tourisme, arts culinaires, nutrition, informatique, gestion.
+
+Dans ce guichet :
+  Document                                                 Pour qui
+
+  Termes de référence du guichet (PDF)                     Tous publics
+
+  Appel à candidatures                                     Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                         Entreprises
+           [Télécharger le TDR HGTT (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+
+
+
+Page 71 / 107
+GCL-CEIDA — Économie créative, design industriel et architecture
+Creative Economy, Industrial Design & Architecture
+Ce que les entreprises importent aujourd'hui : emballages, mobilier, campagnes et animations 3D,
+architecture intérieure confiées à des cabinets étrangers.
+
+Exemples de sujets : emballages biodégradables en fibres végétales locales ; mobilier hôtelier et de
+bureau en matériaux locaux ; contenus animés de formation à la sécurité ; interfaces d'applications ;
+architecture intérieure éco-responsable.
+
+Filières concernées : beaux-arts, design, architecture, communication visuelle, génie civil,
+informatique.
+Dans ce guichet :
+  Document                                               Pour qui
+
+  Termes de référence du guichet (PDF)                   Tous publics
+
+  Appel à candidatures                                   Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                       Entreprises
+           [Télécharger le TDR CEIDA (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+GCL-DFIC — Finance numérique et innovation
+Digital Finance & Innovation Challenge
+Ce que les entreprises importent aujourd'hui : logiciels financiers, passerelles de paiement et
+solutions de sécurité importés par les banques et institutions.
+
+Exemples de sujets : paiement hors ligne ; portefeuilles numériques pour le crédit agricole ;
+intégration des PME dans la facturation des grands donneurs d'ordre ; identification numérique des
+clients ; audit financier automatisé.
+
+Filières concernées : informatique, mathématiques appliquées, sciences économiques, gestion, droit
+des affaires.
+
+Dans ce guichet :
+  Document                                               Pour qui
+
+  Termes de référence du guichet (PDF)                   Tous publics
+
+  Appel à candidatures                                   Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                       Entreprises
+            [Télécharger le TDR DFIC (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+
+
+
+Page 72 / 107
+GCL-ATRC — Assurance et résilience financière
+AssurTech & Financial Resilience
+Ce que les entreprises importent aujourd'hui : logiciels et services de gestion des sinistres et de
+distribution des assurances.
+
+Exemples de sujets : assurance indicielle agricole fondée sur les données satellitaires ; micro-
+assurance payable par Mobile Money ; constat d'accident numérique ; détection des fraudes ; vente
+d'assurances en langues nationales.
+
+Filières concernées : actuariat, statistiques, mathématiques appliquées, informatique, droit des
+assurances, gestion des risques.
+Dans ce guichet :
+  Document                                              Pour qui
+
+  Termes de référence du guichet (PDF)                  Tous publics
+
+  Appel à candidatures                                  Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                      Entreprises
+           [Télécharger le TDR ATRC (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+GCL-HCRC — Santé numérique, santé mentale et résilience communautaire
+HealthTech, Mental Health & Communal Resilience
+Ce que les entreprises importent aujourd'hui : intrants médicaux, solutions numériques de santé,
+équipements de chaîne du froid et de traitement de l'eau.
+
+Exemples de sujets : alerte précoce des épidémies par SMS ; télémédecine et écoute psychologique
+sans internet ; outils d'aide au diagnostic ; glacières solaires pour vaccins ; eau, hygiène et
+assainissement : stations mobiles de purification, contrôle de la potabilité.
+
+Filières concernées : médecine, pharmacie, santé publique, psychologie clinique, informatique, génie
+électrique.
+
+Dans ce guichet :
+  Document                                              Pour qui
+
+  Termes de référence du guichet (PDF)                  Tous publics
+
+  Appel à candidatures                                  Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                      Entreprises
+           [Télécharger le TDR HCRC (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+
+
+
+Page 73 / 107
+GCL-SMAP — Médecine du sport et performance physique
+Sports Medicine, PhysioTech & Athletic Performance
+Ce que les entreprises importent aujourd'hui : staffs médicaux, compléments nutritionnels,
+équipements de rééducation, programmes de santé au travail.
+
+Exemples de sujets : dispositifs de rééducation connectés ; compléments nutritionnels à base de
+produits du terroir ; dossiers médicaux des sportifs ; prévention du surentraînement ; ergonomie et
+santé au travail en entreprise.
+
+Filières concernées : médecine, kinésithérapie, nutrition, sciences des aliments, électronique,
+informatique.
+Dans ce guichet :
+  Document                                               Pour qui
+
+  Termes de référence du guichet (PDF)                   Tous publics
+
+  Appel à candidatures                                   Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                       Entreprises
+           [Télécharger le TDR SMAP (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+GCL-SECE — Ingénierie sociale, ESG et engagement communautaire
+Social Engineering, ESG & Community Engagement
+Ce que les entreprises importent aujourd'hui : audits sociaux, études d'impact, communication et
+médiation communautaire confiés à des cabinets étrangers.
+
+Exemples de sujets : cartographie des acteurs pour les négociations foncières ; baromètres des risques
+psychosociaux en milieu industriel ; communication pour l'adoption des gestes d'hygiène ; réinsertion
+des jeunes creuseurs ; inclusion des femmes dans la sous-traitance.
+
+Filières concernées : sociologie, anthropologie, psychologie sociale, communication, sciences
+politiques, droit.
+
+Dans ce guichet :
+  Document                                               Pour qui
+
+  Termes de référence du guichet (PDF)                   Tous publics
+
+  Appel à candidatures                                   Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                       Entreprises
+            [Télécharger le TDR SECE (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+
+
+
+Page 74 / 107
+GCL-DSEC — Défense, sécurité et ingénierie tactique
+Defense, Security & Tactical Engineering
+Ce que les entreprises importent aujourd'hui : équipements et services non létaux des forces de
+défense et de sécurité : logistique, pièces de rechange, rations, logiciels, soutien médico-
+psychologique, casernement.
+
+Exemples de sujets : rations longue conservation à base de produits locaux ; fabrication de pièces de
+rechange par impression 3D ; logiciels de gestion logistique ; soutien psychologique sécurisé ;
+uniformes en fibres locales ; purification d'eau mobile.
+
+Filières concernées : polytechnique, informatique, sciences des aliments, médecine et psychologie,
+design, gestion.
+
+Dispositions particulières : les sujets de ce guichet sont soumis à des règles de confidentialité et de
+sécurité renforcées. Avant toute candidature, contactez l'Incubateur Génération Contenu Local ou le
+Ministère de la Défense nationale.
+Dans ce guichet :
+  Document                                                              Pour qui
+
+  Termes de référence du guichet (PDF)                                  Tous publics
+
+  Appel à candidatures                                                  Étudiants et chercheurs
+
+  Appel à problématiques (verrous)                                      Entreprises
+           [Télécharger le TDR DSEC (PDF)] [Appel à candidatures] [Appel à problématiques]
+
+Vous ne trouvez pas votre secteur ?
+Les guichets évoluent avec les besoins des entreprises. Une entreprise peut déposer un verrou dans
+le guichet le plus proche de son activité ; un étudiant peut proposer un sujet en lien avec un verrou
+existant, avec l'accord de son directeur de mémoire.
+
+                       [Explorer tous les verrous] [Déposer un verrou] [Candidater]
+Note pour l'intégration web : 12 guichets exactement, partout sur le site (accueil, menus, filtres, formulaires). Supprimer les
+guichets IHGE et WASH du site : l'eau, l'hygiène et l'assainissement relèvent de HCRC ; les infrastructures hydrauliques et les
+eaux industrielles relèvent de GIC. Sigle et nom français en titre, nom anglais en sous-titre. Les correspondances des anciens
+sigles du site sont données en Partie A, section 4. Chaque guichet comporte trois éléments : le TDR en PDF (fichier fourni par
+la direction), l'appel à candidatures (statut « ouvert » ou « fermé », période communiquée sur la plateforme, bouton vers
+FE-GCL-ETUDIANT-2026) et l'appel à problématiques (bouton vers le dépôt de verrou, FE-GCL-DONNEUR-ORDRES-2026,
+avec la liste des verrous publiés). Aucun nom d'entreprise, de club ou de partenaire, aucun montant d'allocation, aucune
+date en dur sur cette page.
+
+
+
+
+Page 75 / 107
+ B15 Nos piliers | Le Programme › Nos piliers | /piliers
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Nos piliers
+Onze leviers, une même chaîne : du besoin de l'entreprise à l'usine congolaise.
+Génération Contenu Local agit sur toute la chaîne qui mène d'une importation à une production locale
+: identifier le besoin, le confier à la recherche ou à une technologie éprouvée, garantir un marché,
+former les entrepreneurs, financer la trésorerie et mobiliser la société tout entière. Chaque pilier
+répond à un maillon de cette chaîne.
+
+1. Diagnostic de conformité au contenu local
+Évaluer la situation des entreprises (donneurs d'ordre, entreprises publiques, PME) au regard des lois
+sur la sous-traitance et le contenu local, et mesurer leur progression avec les outils du Programme
+(Score GCL, Indice de Valeur Partagée).
+[Entreprises donneuses d'ordre]
+
+2. Guichet national de recherche et développement (Triade d'Innovation)
+Les verrous techniques des entreprises deviennent des sujets de recherche, confiés à un étudiant-
+chercheur, son encadreur et un laboratoire, dans le cadre de la Loi n° 26/031 relative à la recherche
+scientifique, technologique et à l'innovation.
+[Étudiants et chercheurs] [Guichets sectoriels]
+
+3. Guichet international — transfert de technologie
+Faire produire en RDC, sous licence et par des entreprises congolaises, des technologies éprouvées à
+l'étranger, conformément à la réglementation congolaise en vigueur.
+[Guichet international]
+
+4. Commande ferme et mémoire-projet d'entreprise
+Un donneur d'ordre s'engage à financer la recherche sur son besoin, puis à acheter la solution validée
+par un contrat de sous-traitance de 36 mois : la recherche débouche sur un marché.
+[La commande ferme]
+
+5. Bootcamps
+Le Bootcamp de renforcement des capacités (30 jours) consolide les solutions prometteuses ; le
+Bootcamp industriel NMVF (4 mois) transforme les technologies prouvées en sociétés industrielles.
+[Bootcamps]
+
+6. Cash-Flow Direct — affacturage
+Une PME qui a livré un grand donneur d'ordre obtient une avance de trésorerie sur sa facture
+acceptée, sans attendre l'échéance de paiement.
+
+
+
+
+Page 76 / 107
+[Cash-Flow Direct]
+
+7. Alliance confessionnelle
+Les confessions religieuses qui le souhaitent mobilisent l'épargne de leurs communautés au service de
+la production locale, par exemple pour l'acquisition de machines partagées, sous une gestion
+transparente à double signature.
+[Nous contacter]
+
+8. Guichet Adolescent « Imagine Ton Congo 2035 »
+Éveiller très tôt les 12-18 ans aux métiers techniques et au contenu local : sensibilisation, bourses et
+camp d'immersion scientifique. La participation des mineurs se fait avec l'autorisation écrite de leurs
+parents ou représentants légaux.
+[Nous contacter]
+
+9. Structuration des PME et rencontres d'affaires
+Aider les PME à se structurer et à intégrer les circuits fournisseurs des grandes entreprises, et
+organiser des rencontres directes avec leurs responsables des achats. L'enregistrement auprès de
+l'ARSP reste une démarche de chaque PME.
+[Parcours PME]
+
+10. Les grands rendez-vous
+Des temps forts nationaux pour évaluer, rencontrer et distinguer les acteurs du contenu local, dont la
+cérémonie des Local Content Awards.
+[Agenda des événements]
+
+11. Élan citoyen pour la souveraineté médicale (ECSM)
+La campagne citoyenne de financement participatif de la recherche congolaise en santé, portée par
+l'initiative IS-Santé GCL : « Guérir par nous-mêmes ».
+[IS-Santé GCL]
+
+
+Une chaîne d'exécution complète
+La commande ferme finance la recherche universitaire ; les bootcamps préparent l'outil de production
+; l'affacturage résout le besoin de trésorerie ; la mobilisation des communautés et des citoyens
+complète le financement. Aucun pilier ne fonctionne seul : c'est leur enchaînement qui transforme
+une obligation légale en industrie.
+Note pour l'intégration web : présenter les onze piliers sous forme de cartes cliquables (titre, texte, bouton). Les piliers 4 et 6
+renvoient vers leurs pages dédiées (fiches B16 et B17). Le pilier 11 renvoie vers la page IS-Santé GCL (fiche B18). Ne citer
+aucune personnalité, confession, institution ou date de manière nominative sur cette page.
+
+
+
+
+Page 77 / 107
+ B16 La commande ferme | Le Programme › Nos piliers › Commande ferme | /commande-ferme
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+La commande ferme
+La commande ne supprime pas l'écart de coût initial : elle finance le chemin qui y
+met fin.
+
+Pourquoi une commande ferme ?
+Une PME congolaise qui démarre une production coûte souvent plus cher que l'importé : ses volumes
+sont faibles et ses équipes apprennent. Ses coûts baissent à mesure que sa production cumulée
+augmente. Sans visibilité sur ses ventes, elle n'investit pas ; sans investissement, elle ne devient jamais
+compétitive.
+
+La commande ferme rompt ce cercle : un donneur d'ordre s'engage à l'avance sur un besoin précis,
+ce qui donne au chercheur les moyens de trouver la solution et à la PME le volume nécessaire pour
+devenir compétitive.
+
+Deux étapes, un même engagement
+
+  Étape                       Ce que finance l'entreprise                        Résultat
+
+  1. Commande ferme           Un projet de recherche sur son propre              Une solution validée devant
+  R&D                         verrou, mené par un étudiant-chercheur,            le Jury Spécial et en
+                              son encadreur et un laboratoire, via               conditions réelles.
+                              l'Incubateur Génération Contenu Local.
+
+  2. Commande ferme de        L'achat de la solution validée, par un             Une PME congolaise qui
+  36 mois                     contrat de sous-traitance portant sur un           produit, emploie et devient
+                              volume défini pendant 36 mois.                     compétitive.
+
+
+
+Le cadre légal
+La commande ferme R&D est un moyen privé de mettre en œuvre l'article 18 de la Loi n° 26/018 du
+30 juin 2026 relative au contenu local, qui demande aux entreprises de consacrer une part de leurs
+dépenses d'investissement à la recherche et à l'innovation avec les universités et centres de recherche
+congolais, et d'élaborer un programme de développement des fournisseurs locaux. Le volet recherche
+s'inscrit dans la Loi n° 26/031 du 6 août 2026 relative à la recherche scientifique, technologique et à
+l'innovation.
+Le financement d'une commande ferme est distinct du Fonds national de promotion du contenu local prévu par
+la Loi n° 26/018 : une entreprise peut mobiliser les deux, sans les confondre.
+
+
+
+
+Page 78 / 107
+Comment ça marche
+
+  Étape                         Ce qui se passe
+
+  1. Dépôt du verrou            L'entreprise décrit son besoin sur la plateforme et indique le budget qu'elle
+                                consacre à la recherche.
+
+  2. Mise en relation           L'Incubateur identifie l'étudiant-chercheur, l'encadreur et le laboratoire
+                                compétents.
+
+  3. Recherche                  Six mois de travaux, renouvelables une fois, suivis par un tuteur désigné par
+                                l'entreprise.
+
+  4. Jury Spécial               L'entreprise évalue la solution avec voix délibérative, aux côtés
+                                d'investisseurs et du Programme.
+
+  5. Contrat de 36 mois         La solution retenue débouche sur un contrat de sous-traitance avec une
+                                PME existante ou créée par le chercheur.
+
+
+
+Une valeur qui reste au pays : l'IVP opérationnel
+Pour accéder à une commande ferme de 36 mois, la PME démontre qu'une part suffisante du contrat
+restera dans l'économie congolaise, à l'aide de l'Indice de Valeur Partagée (IVP) opérationnel :
+
+                                          IVP = (S + F + R + E) / CF ≥ 0,65
+
+    • S : salaires versés aux jeunes diplômés et techniciens locaux recrutés ;
+    • F : impôts et cotisations versés à l'État et aux organismes sociaux ;
+    • R : part réinvestie dans la recherche et le développement ;
+    • E : achats auprès d'autres PME congolaises ;
+    • CF : montant total du contrat de 36 mois.
+Le seuil de 0,65 est un seuil de recevabilité ; l'indice n'est pas plafonné.
+
+
+
+
+Page 79 / 107
+Ce que chacun y gagne
+
+  Pour…                                Bénéfices
+
+  L'entreprise donneuse                Une solution conçue pour son besoin ; un fournisseur proche ; des
+  d'ordre                              actions concrètes et documentées au regard des lois sur la sous-
+                                       traitance et le contenu local ; une contribution visible à sa politique RSE.
+
+  Le chercheur                         Un sujet utile, financé et encadré ; une perspective de création
+                                       d'entreprise ou d'embauche.
+
+  La PME                               Un volume garanti pendant 36 mois pour investir, former et devenir
+                                       compétitive ; un contrat qui facilite l'accès au financement.
+
+  Le pays                              Des importations remplacées, des emplois qualifiés, des recettes
+                                       fiscales et une recherche utile.
+
+          [Déposer un verrou] [Demander une présentation] [Calculer le coût complet (TCO)]
+Note pour l'intégration web : la formule de l'IVP opérationnel est reprise à l'identique ; ne pas l'arrondir ni la simplifier. Le
+calculateur TCO est signalé comme « outil indicatif ». « Déposer un verrou » ouvre la fiche FE-GCL-DONNEUR-ORDRES-2026.
+
+
+
+
+Page 80 / 107
+ B17 Cash-Flow Direct | Le Programme › Nos piliers › Cash-Flow Direct ; Participer › PME | /cash-flow-direct
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+Cash-Flow Direct
+Livrer un grand client ne doit plus mettre votre entreprise en danger.
+
+Le problème
+Une PME qui gagne un marché auprès d'une grande entreprise doit acheter ses intrants, payer ses
+salariés et livrer… puis attendre le paiement de sa facture, souvent pendant plusieurs semaines ou
+plusieurs mois. Beaucoup de PME saines s'essoufflent pendant cette attente, ou renoncent à des
+marchés faute de trésorerie.
+
+La solution : l'affacturage
+Avec Cash-Flow Direct, le mécanisme d'affacturage du Programme (CashFlow Factoring), la PME cède
+une facture acceptée par écrit par le donneur d'ordre et reçoit une avance de trésorerie, sans
+attendre l'échéance. Le remboursement intervient à l'échéance, lorsque le donneur d'ordre paie la
+facture.
+
+  Étape                            Ce qui se passe
+
+  1. Livraison                     La PME exécute le marché et émet sa facture.
+
+  2. Acceptation                   Le donneur d'ordre accepte la facture par écrit.
+
+  3. Avance                        La PME cède la facture et reçoit une avance de trésorerie.
+  4. Échéance                      Le donneur d'ordre paie la facture ; l'opération est soldée.
+
+
+
+Qui peut en bénéficier ?
+    • Les PME titulaires de l'Attestation GCL ;
+    • pour des factures émises sur un marché exécuté et acceptées par écrit par le donneur
+      d'ordre.
+L'ouverture du capital de la PME n'est jamais une condition d'accès à Cash-Flow Direct.
+
+Le cadre légal
+Cash-Flow Direct complète l'obligation légale de préfinancement prévue par l'article 16 de la Loi n°
+26/017 du 30 juin 2026 relative à la sous-traitance, selon laquelle l'entreprise principale verse au sous-
+
+
+
+
+Page 81 / 107
+traitant une avance d'au moins 30 % avant le début des travaux. Il intervient sur les factures
+postérieures à cette avance, jamais à sa place.
+
+Les conditions
+Le mécanisme repose principalement sur la solidité du donneur d'ordre qui a accepté la facture. Le
+taux d'avance, les délais et les commissions sont fixés par contrat, au cas par cas ; ils ne sont pas
+encadrés par la loi. Le service est opéré par GCL Group SAS, structure commerciale du Programme
+Génération Contenu Local.
+
+Bien utiliser l'affacturage
+L'affacturage finance un décalage de trésorerie, pas une activité déficitaire. Avant d'y recourir, vérifiez
+que la marge du marché couvre le coût du service. Une PME qui affacture toutes ses factures en
+permanence doit s'interroger sur ses conditions de paiement ou sur le niveau de ses fonds propres.
+
+Pour les donneurs d'ordre et les financeurs
+    • Donneurs d'ordre : en acceptant rapidement les factures de vos sous-traitants, vous sécurisez
+      leur exécution et la continuité de vos approvisionnements.
+    • Banques et fonds : Cash-Flow Direct permet de financer des PME sur la base de créances
+      réelles, acceptées par de grandes entreprises. Les partenariats de refinancement sont étudiés
+      avec le Programme.
+                [Vérifier mon éligibilité] [Parcours PME] [Devenir partenaire financier]
+Note pour l'intégration web : ne promettre aucun délai de versement ni aucun taux sur la page. Le bouton « Vérifier mon
+éligibilité » est réservé aux PME connectées titulaires de l'Attestation GCL ; « Devenir partenaire financier » ouvre le
+formulaire de contact, objet « Investisseur ou partenaire financier ».
+
+
+
+
+Page 82 / 107
+ B18 IS-Santé GCL | Le Programme › Nos piliers › IS-Santé GCL | /is-sante
+SITE WEB GÉNÉRATION CONTENU LOCAL — CONTENU DE PAGE
+
+IS-Santé GCL — Initiative Souveraineté Santé
+Guérir par nous-mêmes.
+
+Financer la recherche congolaise en santé
+IS-Santé GCL a un but premier : financer la recherche médicale menée par des chercheurs congolais,
+dans des laboratoires congolais, pour soigner les Congolais. Les projets sont conduits selon le modèle
+de la Triade d'Innovation — un étudiant-chercheur, un encadreur et un laboratoire — dans le cadre
+de la Loi n° 26/031 du 6 août 2026 relative à la recherche scientifique, technologique et à l'innovation.
+
+Trop de médicaments, de tests de diagnostic et de solutions de santé sont importés, alors que nos
+universités et nos laboratoires ont les compétences pour en concevoir une partie. IS-Santé GCL veut
+mettre fin à cette dépendance par l'effort de toute la nation.
+
+Nos priorités
+
+  Priorité                                  Ce que nous voulons financer
+
+  Paludisme                                 Recherche sur la prévention, le diagnostic et le traitement adaptés
+                                            à nos réalités.
+
+  Choléra et maladies liées à               Solutions de diagnostic rapide, de traitement de l'eau, d'hygiène et
+  l'eau                                     d'assainissement.
+
+  Santé psychosociale                       Outils d'écoute, d'accompagnement et de prévention accessibles à
+                                            tous, y compris sans internet.
+
+L'initiative n'a pas de date de fin : elle se poursuit jusqu'à l'élimination des maladies ciblées.
+
+L'Élan citoyen pour la souveraineté médicale
+L'Élan citoyen pour la souveraineté médicale (ECSM) est la campagne de financement participatif
+d'IS-Santé GCL. Chaque Congolais, en RDC ou dans la diaspora, peut contribuer, même modestement.
+Les contributions des citoyens sont complétées par celles des entreprises, au titre de leur
+responsabilité sociétale, et des partenaires de l'initiative.
+
+
+
+
+Page 83 / 107
+Comment contribuer
+
+  Vous êtes                              Comment contribuer
+
+  Citoyen                                Un don par Mobile Money : [numéros et codes à confirmer].
+
+  Membre de la diaspora                  Un don en ligne ou par transfert : [modalités à confirmer].
+
+  Entreprise                             Une contribution au titre de votre responsabilité sociétale, ou le
+                                         financement d'un projet de recherche précis en co-incubation.
+
+  Chercheur ou laboratoire               Proposer un projet de recherche en santé dans le guichet HCRC (santé
+                                         numérique, santé mentale et résilience communautaire) ou BLAS
+                                         (biotechnologies et laboratoire).
+
+
+
+Transparence
+    • Les fonds de la campagne sont suivis séparément des autres activités du Programme.
+    • Chaque projet financé est présenté publiquement : objectif, équipe de recherche, montant
+      alloué, avancement.
+    • Un rapport financier est publié chaque année ; les comptes sont soumis à une vérification
+      indépendante.
+    • Les contributions d'entreprises et de partenaires sont enregistrées et rendues publiques, dans
+      le respect des règles de transparence et de prévention des conflits d'intérêts.
+
+Les rendez-vous de la campagne
+La campagne est rythmée par des soirées de gala dans plusieurs villes du pays et par le Forum national
+du financement participatif de la recherche en santé, rendez-vous annuel. Les dates sont publiées
+dans l'Agenda des événements ; les événements se tiennent sur invitation.
+
+                     [Je contribue] [Proposer un projet de recherche] [Voir l'agenda]
+Note pour l'intégration web : tant que les modalités de don (numéros Mobile Money, compte de collecte, paiement en ligne)
+ne sont pas confirmées par écrit par la direction, le bouton « Je contribue » ouvre le formulaire de contact et aucune
+coordonnée de paiement n'est publiée. Ne citer aucune personnalité, fondation, institution ou entreprise partenaire, ni
+aucun montant d'objectif, sans validation écrite. La page reste dans le site principal, accessible depuis le pilier 11 (B15) et
+depuis le menu « Le Programme ».
+
+
+
+
+Page 84 / 107
+                    PARTIE C
+                Contenus de la plateforme
+
+
+
+
+Page 85 / 107
+ C Tableaux de bord : messages, documents et outils intégrés | Plateforme (après connexion) | —
+PLATEFORME GÉNÉRATION CONTENU LOCAL — CONTENUS DES TABLEAUX DE BORD
+
+Messages de bienvenue des tableaux de bord
+Chaque tableau de bord affiche deux messages :
+
+    • un message de première connexion, complet, qui accueille l'utilisateur et lui indique ses
+      quatre premières actions ;
+    • un message des connexions suivantes, court, qui rappelle où en est l'utilisateur et lui donne
+      une seule action à faire.
+Note pour l'intégration web : les éléments entre accolades {…} sont remplis automatiquement par la plateforme. Les libellés
+entre crochets [...] sont des boutons. Le message de première connexion n'est affiché qu'une fois ; il reste ensuite accessible
+depuis un lien « Revoir le message de bienvenue ».
+
+
+Tableau de bord Étudiants et chercheurs indépendants
+Message de première connexion
+
+    Bienvenue dans Génération Contenu Local, {Prénom} !
+    Vous venez de faire un pas que beaucoup n'osent pas faire : croire que votre recherche peut
+    devenir une entreprise.
+
+    Ici, votre mémoire n'est pas un simple exercice pour obtenir un diplôme. Il peut répondre à un
+    besoin réel d'une entreprise congolaise, devenir un prototype, puis une PME qui produit au pays
+    ce que nous achetons aujourd'hui ailleurs.
+
+    Le chemin sera exigeant. Il vous demandera de l'engagement, de la rigueur et de la persévérance.
+    Mais vous ne le ferez pas seul : votre encadreur, un laboratoire, les entreprises partenaires et
+    toute l'équipe du Programme seront à vos côtés.
+
+    Pour bien commencer :
+     1. Complétez votre profil : filière, université, domaines d'intérêt.
+     2. Explorez les verrous : les besoins réels exprimés par les entreprises dans votre filière.
+     3. Lisez vos deux guides : « Les marchés qui vous attendent » et le Guide de l'étudiant-
+         chercheur.
+     4. Choisissez votre sujet et invitez votre encadreur à vous rejoindre sur la plateforme.
+    De l'université à chef d'entreprise : fini le « J'ai l'honneur de solliciter un emploi ».
+    [Compléter mon profil] [Explorer les verrous]
+
+
+
+
+Page 86 / 107
+Message des connexions suivantes
+
+    Bon retour, {Prénom}. Votre projet avance : {étape actuelle}. Prochaine action : {action
+    attendue}.
+
+        • Votre profil est complet à 60 %. Prochaine action : indiquer votre domaine de recherche.
+        • Votre sujet est validé. Prochaine action : déposer votre plan de recherche avant votre
+          rencontre avec l'encadreur.
+        • Votre dossier est prêt pour le Jury Spécial. Prochaine action : préparer votre soutenance.
+
+
+
+
+Page 87 / 107
+Tableau de bord PME
+Message de première connexion
+
+    Bienvenue dans Génération Contenu Local, {Nom de l'entreprise} !
+    Votre entreprise rejoint un réseau de PME congolaises qui veulent devenir les fournisseurs des
+    grandes entreprises du pays.
+
+    Les donneurs d'ordre cherchent des entreprises congolaises réelles, conformes et fiables. Le
+    Parcours PME, entièrement gratuit, vous aide à le devenir et à le prouver : diagnostic, mise à
+    niveau, Attestation GCL et accompagnement pour intégrer les circuits fournisseurs des grandes
+    entreprises.
+
+    Chaque étape franchie vous rapproche des marchés. Nous avançons avec vous, à votre rythme.
+
+    Pour bien commencer :
+     1. Complétez la fiche de votre entreprise : activité, capacités, références, documents légaux.
+     2. Lancez votre diagnostic IVP-PME pour connaître votre classe et vos points forts.
+     3. Consultez les verrous de votre secteur : les produits et services que les entreprises veulent
+         acheter localement.
+     4. Préparez votre argumentaire TCO pour montrer à vos clients ce que votre offre leur fait
+         économiser.
+    Produire ici ce que nous achetons ailleurs.
+    [Compléter ma fiche] [Lancer mon diagnostic]
+
+
+
+Message des connexions suivantes
+
+    Bon retour, {Nom de l'entreprise}. Votre parcours : {étape actuelle}. Prochaine action : {action
+    attendue}.
+
+        • Votre diagnostic est terminé : classe B, 72/100. Prochaine action : consulter votre plan de mise
+          à niveau.
+        • Il vous reste 3 points à corriger pour l'Attestation GCL. Prochaine action : déposer votre
+          attestation fiscale à jour.
+        • 2 nouveaux verrous correspondent à votre activité. Prochaine action : les consulter et
+          manifester votre intérêt.
+
+
+
+
+Page 88 / 107
+Tableau de bord Entreprises donneuses d'ordre
+Message de première connexion
+
+    Bienvenue dans Génération Contenu Local, {Nom de l'entreprise} !
+    Merci de rejoindre le Programme. Votre engagement est décisif : sans le besoin exprimé par une
+    entreprise, aucun chercheur ne trouve son sujet et aucune PME ne trouve son marché.
+
+    Ce tableau de bord vous aide à transformer vos obligations de contenu local en avantage :
+    identifier ce que vous pourriez acheter localement, comparer vos achats sur leur coût réel,
+    mesurer votre progression et faire émerger les fournisseurs congolais dont vous avez besoin.
+
+    Toutes les informations que vous nous confiez sont traitées de manière confidentielle.
+
+    Pour bien commencer :
+     1. Complétez le profil de votre entreprise et désignez vos interlocuteurs : achats, contenu
+         local, technique.
+     2. Déposez vos premiers verrous : les produits ou services que vous importez et que vous
+         accepteriez d'acheter localement.
+     3. Évaluez votre plan de conformité au contenu local avec notre grille.
+     4. Découvrez les PME déjà évaluées dans vos catégories d'achat.
+    De la responsabilité à la performance.
+    [Déposer un verrou] [Évaluer ma conformité]
+
+
+
+Message des connexions suivantes
+
+    Bon retour, {Prénom}. {Nom de l'entreprise} : {étape actuelle}. Prochaine action : {action
+    attendue}.
+
+        • Votre verrou « chaux vive » a reçu 3 propositions de projets. Prochaine action : les examiner.
+        • Votre plan de conformité est à 64/100. Prochaine action : consulter les recommandations.
+        • Un projet issu de votre verrou passe devant le Jury Spécial. Prochaine action : confirmer la
+          présence de votre représentant.
+
+
+
+
+Page 89 / 107
+Tableau de bord Encadreurs scientifiques
+Message de première connexion
+
+    Bienvenue dans Génération Contenu Local, Professeur {Nom} !
+    Derrière chaque projet qui réussit, il y a un encadreur qui a cru en un étudiant et l'a guidé avec
+    exigence.
+
+    Votre rôle est central dans la Triade d'Innovation : vous aidez vos étudiants à transformer un
+    besoin réel d'entreprise en un projet de recherche rigoureux, jusqu'au prototype et devant le
+    Jury Spécial.
+
+    Ce tableau de bord vous permet de suivre vos étudiants, de valider leurs étapes et d'échanger
+    avec les laboratoires et les entreprises.
+
+    Pour bien commencer :
+     1. Complétez votre profil : grade, institution, domaines d'expertise.
+     2. Acceptez les invitations de vos étudiants ou proposez des sujets issus des verrous.
+     3. Consultez le Manuel de méthodologie du mémoire-projet d'entreprise.
+     4. Indiquez le laboratoire avec lequel vous travaillez.
+    Derrière chaque bâtisseur, un encadreur.
+    [Compléter mon profil] [Voir mes étudiants]
+
+
+
+Message des connexions suivantes
+
+    Bon retour, Professeur {Nom}. Vous suivez {nombre} étudiants. {Information prioritaire}.
+
+        • 2 étudiants attendent votre validation de sujet.
+        • Le plan de recherche de {Prénom de l'étudiant} a été déposé. Prochaine action : le relire.
+        • La soutenance de {Prénom de l'étudiant} devant le Jury Spécial approche. Prochaine action :
+          valider son dossier.
+
+
+
+
+Page 90 / 107
+Tableau de bord Laboratoires et centres de recherche
+Message de première connexion
+
+    Bienvenue dans Génération Contenu Local, {Nom du laboratoire} !
+    Les idées ne deviennent des produits qu'en passant par le laboratoire. Votre équipement, vos
+    méthodes et votre expérience sont indispensables aux projets du Programme.
+
+    En rejoignant la Triade d'Innovation, votre laboratoire accueille des étudiants-chercheurs,
+    travaille sur des besoins réels d'entreprises et contribue à la naissance d'une industrie congolaise
+    fondée sur la science.
+
+    Ce tableau de bord vous permet de présenter vos capacités, de recevoir des projets et de suivre
+    les travaux qui vous sont confiés.
+
+    Pour bien commencer :
+     1. Complétez la fiche de votre laboratoire : équipements, domaines, capacités d'accueil.
+     2. Indiquez les analyses et essais que vous pouvez réaliser.
+     3. Consultez les verrous qui correspondent à vos domaines.
+     4. Associez vos chercheurs et encadreurs à votre fiche.
+    Produire ici ce que nous achetons ailleurs.
+    [Compléter ma fiche] [Voir les verrous de mes domaines]
+
+
+
+Message des connexions suivantes
+
+    Bon retour, {Nom du laboratoire}. {Nombre} projets en cours. {Information prioritaire}.
+
+        • Une nouvelle demande d'accueil d'étudiant-chercheur attend votre réponse.
+        • Les essais du projet {Nom du projet} sont prévus cette semaine.
+        • Votre fiche est complète à 80 %. Prochaine action : ajouter la liste de vos équipements.
+
+
+
+
+Page 91 / 107
+Tableau de bord Détenteurs de technologies et de brevets
+Message de première connexion
+
+    Bienvenue dans Génération Contenu Local, {Nom} !
+    Merci de votre intérêt pour la République démocratique du Congo. Votre technologie a fait ses
+    preuves ailleurs ; elle peut maintenant être produite ici, sous licence, par une entreprise
+    congolaise.
+
+    Le Guichet de transfert de technologie vous met en relation avec des besoins industriels réels et
+    avec des PME capables de produire, dans un cadre conforme à la réglementation congolaise. Les
+    conditions de chaque transfert sont définies au cas par cas.
+
+    Toutes les informations techniques que vous nous confiez sont traitées de manière
+    confidentielle.
+
+    Pour bien commencer :
+     1. Complétez votre profil et celui de votre organisation.
+     2. Présentez votre technologie : maturité, applications, références industrielles.
+     3. Consultez les verrous des entreprises congolaises qui pourraient en avoir besoin.
+     4. Indiquez vos conditions de licence et de transfert.
+    Votre technologie, produite au Congo, par des Congolais.
+    [Présenter ma technologie] [Consulter les verrous]
+
+
+
+Message des connexions suivantes
+
+    Bon retour, {Nom}. {Information prioritaire}.
+
+        • Votre technologie correspond à 2 verrous déposés. Prochaine action : consulter les besoins.
+        • Une PME a manifesté son intérêt pour votre licence. Prochaine action : accepter la mise en
+          relation.
+        • Votre dossier technique est en cours d'examen par le Guichet.
+
+
+
+
+Page 92 / 107
+PLATEFORME GÉNÉRATION CONTENU LOCAL — CONTENUS DES TABLEAUX DE BORD
+
+Espace « Mes documents » de chaque tableau de
+bord
+Chaque tableau de bord comporte un espace « Mes documents » organisé en trois rubriques :
+
+    • À consulter : les documents que le Programme met à la disposition de l'utilisateur ;
+    • À déposer : les pièces que l'utilisateur doit fournir ;
+    • Mes documents officiels : les documents que l'Incubateur délivre à l'utilisateur par la
+      plateforme.
+
+Tableau de bord Étudiants et chercheurs indépendants
+
+  À consulter                            À déposer                             Mes documents officiels
+
+  Guide « Les marchés qui vous           Fiche d'identification (FE-GCL-       Accusé de réception de candidature
+  attendent »                            ETUDIANT-2026)
+
+  Guide de l'étudiant-chercheur          Pièce d'identité                      Convention tripartite signée
+
+  Manuel de méthodologie du              Résumé du projet (1 à 2 pages)        Décision du Jury Spécial
+  mémoire-projet d'entreprise
+
+  Dossier des 12 guichets sectoriels     Accord de principe du directeur de    Certificat du Bootcamp de
+                                         mémoire                               renforcement des capacités, le cas
+                                                                               échéant
+
+  Calculateur de viabilité (indicatif)   Attestation d'inscription et relevé   Attestation de participation au
+                                         de notes (ou CV pour un chercheur)    Programme
+
+  Modèle de plan de recherche (D1)       Engagement de confidentialité
+                                         signé
+
+                                         Plan de recherche, rapport à mi-
+                                         parcours, mémoire final, livrable
+                                         technique
+
+
+
+
+Page 93 / 107
+Tableau de bord PME
+
+  À consulter                        À déposer                             Mes documents officiels
+
+  Manuel PME                         Fiche entreprise (FE-GCL-PME-         Rapport de diagnostic IVP-PME
+                                     2026)                                 avec la classe obtenue
+
+  Grille IVP-PME                     Statuts, RCCM, Id. Nat., NIF          Plan de mise à niveau
+
+  Argumentaire TCO PME (indicatif)   Attestations fiscale et CNSS à jour   Attestation GCL (valable 2 ans)
+
+  Liste des verrous de son secteur   Attestation d'enregistrement à        Dossier de référencement
+                                     l'ARSP, obtenue par la PME elle-      fournisseur
+                                     même
+
+                                     États financiers récents              Rapports de suivi annuel
+
+                                     Références clients, CV des
+                                     dirigeants, certificats qualité
+
+                                     Déclaration d'origine des produits
+                                     importés, le cas échéant
+
+
+
+Tableau de bord Entreprises donneuses d'ordre
+
+  À consulter                        À déposer                             Mes documents officiels
+
+  Pack Maturité 2027                 Fiche entreprise (FE-GCL-             Rapport de diagnostic préventif
+                                     DONNEUR-ORDRES-2026)
+
+  Offre de services conformité       Désignation des interlocuteurs        Rapports TCO
+  contenu local                      (achats, contenu local, technique)
+
+  Calculateur TCO et sa note         Fiches verrous : spécifications,      Rapport Score GCL / IVP
+  méthodologique (indicatifs)        volumes, normes
+
+  Présentation de la co-incubation   Accord de confidentialité signé       Plan triennal de localisation
+
+                                     Données d'achats pour le              Conventions de co-incubation et
+                                     diagnostic (facultatif)               pacte d'impact
+
+
+
+
+Page 94 / 107
+Tableau de bord Encadreurs scientifiques
+
+  À consulter                           À déposer                                Mes documents officiels
+
+  Manuel de méthodologie du             CV académique                            Conventions tripartites de ses
+  mémoire-projet d'entreprise                                                    étudiants
+
+  Guide de l'étudiant-chercheur         Attestation de fonction (grade,          Attestation d'encadrement
+                                        institution)
+
+  Grille d'évaluation du Jury Spécial   Accord d'encadrement pour
+                                        chaque étudiant
+
+  Modèle de plan de recherche (D1)      Engagement de confidentialité
+
+                                        Fiches de validation des étapes
+                                        (sujet, plan, mi-parcours)
+
+
+
+Tableau de bord Laboratoires et centres de recherche
+
+  À consulter                           À déposer                                Mes documents officiels
+
+  Manuel de méthodologie du             Fiche laboratoire (FE-GCL-               Conventions d'accueil des
+  mémoire-projet d'entreprise           LABORATOIRE-2026)                        étudiants-chercheurs
+
+  Modèle de convention d'accueil        Liste des équipements et des             Attestation de laboratoire
+  laboratoire (D2)                      analyses réalisables                     partenaire
+
+  Liste des verrous de ses domaines     Accréditations ou certifications, s'il
+                                        y en a
+
+                                        Accord de l'institution de tutelle
+
+                                        Règles d'hygiène et de sécurité ;
+                                        grille tarifaire des analyses
+
+                                        Rapports d'essais des projets
+                                        accueillis
+
+
+
+
+Page 95 / 107
+Tableau de bord Détenteurs de technologies et de brevets
+
+  À consulter                              À déposer                                Mes documents officiels
+
+  Présentation du Guichet                  Fiche détenteur (FE-GCL-BREVET-          Accord de confidentialité
+  international                            2026)                                    contresigné
+
+  Modèle d'accord de confidentialité       Accord de confidentialité signé,         Rapport d'appariement avec les
+                                           avant tout autre dépôt                   verrous
+
+  Verrous compatibles avec sa              Titre ou demande de brevet               Proposition de conditions de
+  technologie                                                                       licence
+
+                                           Fiche technique et preuves de
+                                           maturité (références industrielles)
+
+                                           Conditions de licence envisagées ;
+                                           documents de la société
+
+
+
+Règles communes
+    • Statut de chaque pièce déposée : « à déposer », « en vérification », « validée » ou « à corriger
+      », avec le motif en cas de correction.
+    • Formats : PDF pour les pièces administratives, formats bureautiques ou PDF pour les travaux ;
+      taille maximale indiquée à côté du bouton de dépôt.
+    • Documents officiels : délivrés par l'Incubateur Génération Contenu Local via la plateforme, au
+      format numérique, numérotés, datés et non modifiables par l'utilisateur. Chacun porte un
+      code et un QR code de vérification : toute personne peut en vérifier l'authenticité sur une
+      page publique « Vérifier une attestation » (generationcontenulocal.cd/verifier), qui affiche le
+      titulaire, l'objet, la date de délivrance, la validité et le statut (valide, expirée ou révoquée).
+    • Confidentialité : les verrous et les dossiers techniques ne sont visibles que par les personnes
+      autorisées, conformément à la Charte de confidentialité ; chaque consultation est enregistrée.
+    • Modèles D1 et D2 : le plan de recherche et la convention d'accueil laboratoire figurent dans la
+      Partie D du dossier ; ils sont proposés en téléchargement au format Word.
+Note pour l'intégration web : la page publique de vérification ne demande aucune connexion et n'affiche aucune autre
+donnée personnelle que celles listées ci-dessus. Une attestation révoquée ou expirée reste vérifiable, avec son statut.
+
+
+
+
+Page 96 / 107
+PLATEFORME GÉNÉRATION CONTENU LOCAL — CONTENUS DES TABLEAUX DE BORD
+
+Outils intégrés : classeurs et calculateurs TCO
+Les classeurs d'évaluation et les calculateurs du coût complet de possession (TCO) font partie
+intégrante de chaque tableau de bord. Ils ne sont pas de simples fichiers à télécharger : l'utilisateur
+les ouvre et les remplit dans son espace, selon son profil et son besoin, et ses résultats y sont
+conservés.
+
+Quel outil dans quel tableau de bord
+
+  Tableau de bord            Outils intégrés                             Usage
+
+  Étudiants et chercheurs    Calculateur de viabilité des étudiants-     Estimer, à titre indicatif, l'intérêt
+                             chercheurs                                  économique de la solution
+                                                                         étudiée (section 10 du plan de
+                                                                         recherche).
+
+  PME                        Classeur IVP-PME (grille de l'Indice de     Auto-diagnostic et classe A, B, C
+                             Valeur Partagée) ; Argumentaire TCO         ou D ; préparer et défendre une
+                             PME, y compris les volets « PME             offre face au coût complet de
+                             importatrice » et « Service ou              l'importé.
+                             consultance »
+
+  Entreprises donneuses      Calculateur TCO donneur d'ordre             Comparer les offres locales et
+  d'ordre                    (biens, services, consultance) ; Classeur   importées sur leur coût réel ;
+                             IVP — Plan de conformité au contenu         évaluer et suivre son plan de
+                             local                                       conformité.
+
+  Encadreurs                 Calculateur de viabilité (consultation)     Consulter et commenter les
+  scientifiques                                                          simulations de leurs étudiants.
+
+  Laboratoires et centres    Calculateur de viabilité (consultation      Suivre l'intérêt économique des
+  de recherche               des projets accueillis)                     projets dont ils réalisent les
+                                                                         essais.
+
+  Détenteurs de              Calculateur TCO (simulation de              Vérifier, avec le Programme,
+  technologies               production locale)                          qu'une production locale sous
+                                                                         licence serait compétitive face à
+                                                                         l'importation.
+
+
+
+Règles d'intégration
+    • Affichage selon le profil : chaque utilisateur ne voit que les outils de son profil ; un utilisateur
+      ayant plusieurs profils voit les outils correspondants. L'équipe du Programme accède à tous les
+      outils en lecture.
+
+
+
+
+Page 97 / 107
+    • Pré-remplissage : les informations déjà connues du profil (raison sociale, secteur, guichet,
+      projet) sont reprises automatiquement.
+    • Sauvegarde : chaque simulation ou évaluation est enregistrée, datée et versionnée ;
+      l'utilisateur peut la reprendre, la dupliquer et comparer ses versions.
+    • Résultats : chaque résultat validé produit un rapport PDF, rangé dans « Mes documents »,
+      avec l'empreinte et la version de l'outil utilisées ; export possible en CSV (calculateurs) ou en
+      Excel (classeurs).
+    • Fidélité aux sources : les formules, pondérations et barèmes sont repris à l'identique des
+      fichiers de référence — les trois calculateurs HTML et leurs sources (archive
+      Sources_calculateurs_TCO_GCL, avec le test de contre-calcul), le classeur Grille_IVP_PME
+      (version 3) et le classeur IVP_Plan_Conformite_Contenu_Local. Aucun coefficient ne peut être
+      modifié sans validation écrite de la direction. Barème commun : A ≥ 85, B de 60 à 84, C de 35 à
+      59, D < 35.
+    • Mention obligatoire : les calculateurs TCO affichent en permanence « Outil indicatif — en
+      attente de revue indépendante », conformément à la note méthodologique version 2026.10.
+    • Liens entre outils : les résultats peuvent être joints à un dossier (plan de recherche, offre de
+      PME, dossier du Jury Spécial) ; une entreprise donneuse d'ordre ne voit les résultats d'une
+      PME que si celle-ci les lui partage.
+Note pour l'intégration web : les données saisies dans les outils sont confidentielles et soumises à la Charte de
+confidentialité. Les exemples de démonstration contenus dans les fichiers de référence (raisons sociales et numéros fictifs)
+ne doivent jamais apparaître pour un utilisateur réel : chaque outil s'ouvre vide ou pré-rempli avec ses propres données.
+
+
+
+
+Page 98 / 107
+                         PARTIE D
+                Modèles à mettre en téléchargement
+
+
+
+
+Page 99 / 107
+ D1 Modèle de plan de recherche | Tableaux de bord Étudiants et Encadreurs › À consulter | téléchargement (.docx)
+MODÈLE D1 — À TÉLÉCHARGER SUR LA PLATEFORME
+
+Plan de recherche du mémoire-projet d'entreprise
+Modèle à compléter par l'étudiant-chercheur avec son directeur de mémoire et le tuteur industriel
+
+Le plan de recherche traduit le verrou de l'entreprise en un projet scientifique précis, mesurable et
+réalisable en six mois. Il est déposé sur la plateforme avant la signature de la convention tripartite et
+sert de référence pour le suivi, le rapport à mi-parcours et l'évaluation par le Jury Spécial. Longueur
+conseillée : 6 à 10 pages. Les textes en gris sont des consignes : supprimez-les avant le dépôt.
+
+1. Identification
+
+  Titre provisoire du projet
+
+  Étudiant-chercheur (nom, prénom)
+
+  Université / institut, faculté, niveau
+  d'études
+
+  Directeur de mémoire (nom, grade,
+  institution)
+
+  Entreprise partenaire et tuteur
+  industriel
+
+  Laboratoire d'accueil
+
+  Guichet sectoriel
+
+  Référence du verrou sur la plateforme
+
+  Source du sujet (parrainé par une
+  entreprise / financé par l'Incubateur)
+
+
+
+2. Le verrou à lever
+Décrivez le problème de l'entreprise tel qu'elle l'a exprimé : quel produit, service ou procédé est aujourd'hui importé
+ou mal maîtrisé ? En quelles quantités ? À quel coût et avec quelles contraintes (délais, qualité, change, ruptures) ?
+Pourquoi une solution locale serait-elle utile ?
+
+
+
+
+Page 100 / 107
+3. Objectif technique et indicateurs de réussite
+Formulez un objectif unique, mesurable et vérifiable à la fin des six mois. Exemple : « Mettre au point un liant à base
+de matières premières locales atteignant une résistance de X MPa à 28 jours, pour un coût inférieur de 15 % au
+produit importé ».
+
+  Objectif technique
+
+  Indicateur 1 (valeur cible)
+
+  Indicateur 2 (valeur cible)
+
+  Indicateur 3 (valeur cible)
+
+  Niveau de maturité technologique de
+  départ (TRL)
+
+  Niveau de maturité visé en fin de
+  projet (TRL)
+
+
+
+4. État des connaissances
+Résumez en une page ce qui existe déjà : solutions disponibles à l'étranger, travaux scientifiques, brevets, savoir-faire
+local. Indiquez ce que votre projet apporte de nouveau ou d'adapté au contexte congolais. Citez vos sources.
+
+
+
+
+5. Méthodologie
+Décrivez les étapes de travail, les matériaux et matières premières, les méthodes d'essai ou de calcul, les normes de
+référence et la manière dont les résultats seront mesurés et validés.
+
+
+
+
+Page 101 / 107
+6. Moyens nécessaires
+
+  Moyen                                           Où / auprès de qui                           Disponible ou à obtenir
+
+
+
+
+7. Calendrier sur six mois
+La durée type est de six mois, renouvelable une fois si les résultats intermédiaires le justifient et si les trois parties en
+sont d'accord.
+
+  Mois             Activités                                                        Résultat attendu
+
+  Mois 1
+
+  Mois 2
+
+  Mois 3
+
+  Mois 4
+
+  Mois 5
+
+  Mois 6
+
+
+
+
+Page 102 / 107
+8. Livrables
+
+  Livrable                          Contenu                                                        Échéance
+
+
+
+
+Livrables minimaux : rapport à mi-parcours ; mémoire ou chapitre de thèse ; livrable technique pour l'entreprise
+(prototype, protocole, modèle, plan d'optimisation).
+
+
+
+
+9. Budget prévisionnel
+Le montant de la bourse d'amorçage n'est pas fixe : il dépend du sujet et est arrêté dans la convention tripartite.
+Indiquez ici les autres besoins.
+
+  Poste                                  Détail                                                  Montant estimé
+                                                                                                 (USD)
+
+
+
+
+Postes possibles : analyses et essais de laboratoire, matières premières et consommables, déplacements sur site,
+équipements de protection, documentation.
+
+
+
+
+10. Intérêt économique de la solution
+Estimez, à titre indicatif, ce que la solution locale coûterait par rapport à l'importation (vous pouvez utiliser le
+calculateur de viabilité de la plateforme) et qui pourrait la produire : l'entreprise elle-même, une PME existante ou
+une PME à créer.
+
+
+
+
+Page 103 / 107
+11. Risques et solutions de repli
+
+  Risque                                       Probabilité (faible /         Mesure prévue
+                                               moyenne / forte)
+
+
+
+
+12. Sécurité, éthique et confidentialité
+Précisez les risques pour la santé, la sécurité ou l'environnement et les précautions prévues ; les données
+confidentielles de l'entreprise que vous utiliserez et la façon dont elles seront protégées ; les éventuelles questions de
+propriété intellectuelle à régler dans la convention.
+
+
+
+
+13. Validation
+Le plan de recherche est validé par les trois signataires avant la signature de la convention tripartite.
+
+  Signataire                         Nom                                 Date                  Signature
+
+  Étudiant-chercheur
+
+
+
+  Directeur de mémoire
+
+
+
+  Tuteur industriel
+
+
+
+
+Programme Génération Contenu Local — initiative portée par l'Incubateur Génération Contenu Local. Cadre de référence :
+Loi n° 26/031 du 6 août 2026 relative à la recherche scientifique, technologique et à l'innovation ; Loi n° 26/018 du 30 juin
+2026 relative au contenu local.
+
+
+
+
+Page 104 / 107
+ D2 Modèle de convention d'accueil laboratoire | Tableau de bord Laboratoires › À consulter | téléchargement (.docx)
+MODÈLE D2 — À TÉLÉCHARGER SUR LA PLATEFORME
+
+Convention d'accueil d'un étudiant-chercheur en
+laboratoire
+Modèle type — Programme Génération Contenu Local
+
+Les passages entre crochets sont à compléter. Cette convention complète la convention tripartite (étudiant-
+chercheur, directeur de mémoire, entreprise partenaire) du projet ; en cas de contradiction, la convention tripartite
+prévaut sur les points qu'elle règle. Elle doit être relue par les services juridiques des parties avant signature.
+
+
+Entre les soussignés
+L'Incubateur Génération Contenu Local (IGCL-ASBL), association sans but lucratif de droit congolais,
+dont le siège est situé Boulevard Sendwe n° 5058, Kalamu, Kinshasa, représenté par [nom et fonction],
+ci-après « l'Incubateur » ;
+
+[Nom du laboratoire ou du centre de recherche], relevant de [institution de tutelle], dont le siège est
+situé [adresse], représenté par [nom et fonction], dûment habilité, ci-après « le Laboratoire » ;
+
+[Nom et prénom de l'étudiant-chercheur], inscrit en [niveau] à [université / institut], ci-après «
+l'Étudiant-chercheur » ;
+
+ensemble « les Parties ».
+
+Préambule
+Le Programme Génération Contenu Local relie les besoins techniques des entreprises à la recherche
+universitaire congolaise, dans le cadre de la Loi n° 26/031 du 6 août 2026 relative à la recherche
+scientifique, technologique et à l'innovation et de la Loi n° 26/018 du 30 juin 2026 relative au contenu
+local. Dans ce cadre, l'Étudiant-chercheur conduit le projet « [titre du projet] », répondant au verrou
+[référence] de l'entreprise [nom de l'entreprise partenaire], sous la direction de [nom du directeur de
+mémoire]. Le projet nécessite l'accès aux installations et à l'expertise du Laboratoire. Les Parties
+conviennent de ce qui suit.
+
+Article 1 — Objet
+La présente convention fixe les conditions dans lesquelles le Laboratoire accueille l'Étudiant-chercheur
+pour la réalisation des travaux décrits dans le plan de recherche validé, joint en annexe 1.
+
+Article 2 — Durée et lieu
+L'accueil a lieu du [date] au [date], dans les locaux du Laboratoire situés [adresse], selon les horaires
+d'ouverture du Laboratoire. Il peut être prolongé par avenant, notamment en cas de renouvellement
+du projet.
+
+
+
+
+Page 105 / 107
+Article 3 — Encadrement au sein du Laboratoire
+Le Laboratoire désigne [nom, fonction] comme responsable de l'accueil. Celui-ci organise l'accès aux
+équipements, forme l'Étudiant-chercheur à leur utilisation et aux règles de sécurité, et veille à la
+qualité des essais. L'encadrement scientifique du mémoire reste assuré par le directeur de mémoire.
+
+Article 4 — Équipements, analyses et essais
+Le Laboratoire met à disposition les équipements et réalise les analyses listés en annexe 2, selon le
+calendrier convenu. Toute analyse supplémentaire fait l'objet d'un accord préalable écrit de
+l'Incubateur.
+
+Article 5 — Conditions financières
+Les analyses, essais et consommables listés en annexe 2 sont pris en charge selon le budget du projet,
+au tarif indiqué dans cette annexe, sur présentation de factures ou de justificatifs. Le versement est
+effectué par [l'Incubateur / l'entreprise partenaire via l'Incubateur] dans un délai de [30] jours.
+L'accueil ne donne lieu à aucun frais à la charge de l'Étudiant-chercheur.
+
+Article 6 — Obligations de l'Étudiant-chercheur
+L'Étudiant-chercheur respecte le règlement intérieur et les règles d'hygiène, de sécurité et
+d'environnement du Laboratoire, utilise les équipements avec soin et uniquement pour le projet, tient
+un cahier de laboratoire daté, et signale sans délai tout incident.
+
+Article 7 — Sécurité et assurance
+Le Laboratoire fournit les consignes de sécurité et, le cas échéant, les équipements de protection
+collectifs. L'Étudiant-chercheur est couvert par [l'assurance de son établissement / une assurance
+souscrite pour le projet] pour les accidents et les dommages qu'il pourrait causer pendant l'accueil ;
+l'attestation est jointe en annexe 3.
+
+Article 8 — Confidentialité
+Les Parties gardent confidentielles les informations de l'entreprise partenaire, les résultats non publiés
+et le savoir-faire du Laboratoire dont elles ont connaissance, conformément à la Charte de
+confidentialité du Programme, pendant la durée de la convention et [5] ans après son terme. Les
+personnes du Laboratoire ayant accès à ces informations signent un engagement de confidentialité.
+
+Article 9 — Propriété intellectuelle et publications
+Chaque Partie reste propriétaire de ses connaissances et savoir-faire antérieurs. Les droits sur les
+résultats du projet sont régis par la convention tripartite. Le Laboratoire est cité dans le mémoire et
+dans toute publication issue des travaux réalisés dans ses locaux. Toute publication est soumise au
+préalable aux parties concernées, qui peuvent demander le retrait d'informations confidentielles ou
+un report raisonnable, sans empêcher la soutenance du mémoire.
+
+
+
+
+Page 106 / 107
+Article 10 — Données
+Les données d'essais sont conservées par le Laboratoire et communiquées à l'Étudiant-chercheur et à
+l'Incubateur. Les données personnelles sont traitées conformément à la Politique de confidentialité
+du Programme.
+
+Article 11 — Résiliation
+La convention peut être résiliée par une Partie en cas de manquement grave d'une autre Partie, non
+corrigé dans les [15] jours suivant une mise en demeure écrite, ou de plein droit en cas d'arrêt du
+projet. Les analyses réalisées avant la résiliation restent dues.
+
+Article 12 — Règlement des différends
+Les Parties recherchent d'abord une solution amiable. À défaut, le différend est porté devant les
+juridictions compétentes de Kinshasa. La présente convention est régie par le droit congolais.
+
+Article 13 — Annexes
+Annexe 1 : plan de recherche validé. Annexe 2 : équipements, analyses, calendrier et tarifs. Annexe 3
+: attestation d'assurance. Annexe 4 : engagements de confidentialité.
+
+
+Fait à [lieu], le [date], en trois exemplaires originaux.
+
+  Pour l'Incubateur                  Pour le Laboratoire                  L'Étudiant-chercheur
+
+  Nom, fonction, signature           Nom, fonction, signature et cachet   Nom, signature
+
+
+
+
+Visa du directeur de mémoire (pour information) : ____________________
+
+
+
+
+Page 107 / 107
+

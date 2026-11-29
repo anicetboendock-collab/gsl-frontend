@@ -1,0 +1,105 @@
+---
+- name: Garde-fou d'isolement - aucun lien avec le maillage de la plateforme
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname not in groups.get('wireguard_mesh', [])
+      - inventory_hostname not in groups.get('app_nodes', [])
+      - inventory_hostname not in groups.get('db_nodes', [])
+    fail_msg: "Le portail de signalement doit rester sur un VPS isole (MoU 14.1)."
+
+- name: Cle du depot GlobaLeaks
+  ansible.builtin.get_url:
+    url: "{{ globaleaks_key_url }}"
+    dest: /usr/share/keyrings/globaleaks.asc
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Depot GlobaLeaks
+  ansible.builtin.deb822_repository:
+    name: globaleaks
+    types: [deb]
+    uris: "{{ globaleaks_repo_url }}"
+    suites: ["{{ ansible_facts['distribution_release'] }}/"]
+    signed_by: /usr/share/keyrings/globaleaks.asc
+  register: globaleaks_repo
+
+- name: Installer GlobaLeaks
+  ansible.builtin.apt:
+    name: [globaleaks, python3-munkres]
+    state: present
+    install_recommends: false
+    update_cache: "{{ globaleaks_repo is changed }}"
+
+- name: GlobaLeaks actif
+  ansible.builtin.systemd_service:
+    name: globaleaks
+    enabled: true
+    state: started
+
+# GlobaLeaks gere lui-meme TLS (Let's Encrypt integre, assistant de
+# configuration) et redirige 80/443 vers ses ports internes par ses propres
+# regles de pare-feu, preservees par notre table nftables dediee.
+- name: Ouvertures du pare-feu (HTTP/HTTPS publics)
+  ansible.builtin.copy:
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-40-globaleaks.nft"
+    owner: root
+    group: root
+    mode: "0640"
+    content: |
+      # Gere par Ansible (role globaleaks)
+      tcp dport { 80, 443, 8080, 8443 } accept
+  notify: Recharger nftables (globaleaks)
+
+- name: Repertoire des sauvegardes locales
+  ansible.builtin.file:
+    path: "{{ globaleaks_backup_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Sauvegarde quotidienne GlobaLeaks
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/{{ item.name }}"
+    owner: root
+    group: root
+    mode: "0644"
+    content: "{{ item.content }}"
+  loop:
+    - name: gcl-globaleaks-backup.service
+      content: |
+        # Gere par Ansible (role globaleaks)
+        [Unit]
+        Description=Sauvegarde locale GlobaLeaks
+
+        [Service]
+        Type=oneshot
+        WorkingDirectory={{ globaleaks_backup_dir }}
+        ExecStart=/usr/bin/gl-admin backup
+        # Rotation : suppression des archives de plus de {{ globaleaks_backup_keep_days }} jours,
+        # limitee aux fichiers produits par gl-admin dans ce repertoire.
+        ExecStartPost=/usr/bin/find {{ globaleaks_backup_dir }} -maxdepth 1 -type f \
+          -name 'globaleaks-*.tar.gz' -mtime +{{ globaleaks_backup_keep_days }} -delete
+    - name: gcl-globaleaks-backup.timer
+      content: |
+        # Gere par Ansible (role globaleaks)
+        [Unit]
+        Description=Sauvegarde quotidienne GlobaLeaks
+
+        [Timer]
+        OnCalendar={{ globaleaks_backup_calendar }}
+        Persistent=true
+
+        [Install]
+        WantedBy=timers.target
+  loop_control:
+    label: "{{ item.name }}"
+  register: globaleaks_units
+
+- name: Activer la sauvegarde quotidienne
+  ansible.builtin.systemd_service:
+    name: gcl-globaleaks-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: "{{ globaleaks_units is changed }}"

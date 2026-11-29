@@ -1,0 +1,944 @@
+                                                                                 GCL-SITE-2026-11-EF · 1
+
+
+
+
+   INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL)
+
+
+   Note au développeur : parcours « Elle
+   Fournit 2027 »
+   Spécification fonctionnelle des pages, du formulaire de candidature, des
+   espaces participante, acheteur et partenaire, et de l’Indice Genre du Contenu
+   Local sur la plateforme generationcontenulocal.cd
+
+   Référence GCL-SITE-2026-11-EF · Novembre 2026
+
+
+
+
+PRIORITÉ ET ÉCHÉANCE
+Priorité très haute. Les candidatures ouvrent le vendredi 20 novembre 2026 et ferment le
+vendredi 5 février 2027 à 23 h 59, heure de Kinshasa.
+Minimum attendu le 20 novembre : la page Elle Fournit, l’onglet « Devenir partenaire », le
+formulaire de candidature, le formulaire partenaire et un back-office simple pour consulter et
+exporter les dossiers. Le reste est livré par phases (chapitre 11).
+
+
+Élément                    Information
+
+Référence                  GCL-SITE-2026-11-EF
+
+Documents de               Document de projet Elle Fournit (GCL-EF-2026-01) ; dossier de partenariat
+référence                  (GCL-EF-2026-02) ; textes des pages « Elle Fournit » et « Devenir
+                           partenaire » (annexes A et B) ; listes de référence (annexe C)
+
+Modules liés               Inscription et profils MPME ; Index des Licences Sociales d’Opérer ;
+                           service Cash-Flow Direct (à partir du 31 décembre 2027) ; QR codes par
+                           canal
+
+Langues                    Pages publiques en français, anglais et chinois ; espaces connectés en
+                           français et en anglais
+
+Contact interne            Animatrice ou animateur Elle Fournit —
+                           ellefournit@generationcontenulocal.cd (adresse interne, ne pas afficher sur
+                           le site)
+                                                                             GCL-SITE-2026-11-EF · 2
+
+
+
+
+CHAPITRE 1
+
+Arborescence et pages publiques
+Page               Adresse proposée            Contenu
+
+Elle Fournit       /elle-fournit               Texte de l’annexe A : présentation, parcours en
+                                               huit étapes, catégories, Bootcamp 2027,
+                                               Engagements, Indice, valeurs, questions
+                                               fréquentes, contact
+
+Candidature        /elle-fournit/candidature   Formulaire en plusieurs étapes (chapitre 2)
+
+Devenir            /elle-fournit/partenaires   Texte de l’annexe B et formulaire partenaire
+partenaire                                     (chapitre 6)
+
+Acheteurs          /elle-fournit/acheteurs     Présentation des Engagements et demande
+                                               d’inscription acheteur (chapitre 5)
+
+Indice Genre       /elle-fournit/indice        Méthode de l’Indice ; à partir du 30 juin 2028,
+                                               résultats publiés (chapitre 7)
+
+Répertoire         /elle-fournit/repertoire    Réservé aux acheteurs connectés (chapitre 4)
+ • Ajouter « Elle Fournit » au menu principal ou au menu « Opportunités », avec un
+   bandeau sur la page d’accueil pendant la période de candidature.
+ • Compte à rebours jusqu’à la clôture des candidatures sur la page Elle Fournit.
+ • Contacts affichés : téléphone et WhatsApp +243 829 990 005 (lien cliquable
+   WhatsApp), réseaux sociaux @generationcontenulocal et cellule d’écoute 0999 900
+   057 (chapitre 10). Ne pas afficher l’adresse ellefournit@.
+ • Aucun montant ni nom de partenaire non confirmé sur les pages publiques.
+ • Enregistrement du paramètre ?canal= des adresses d’accès, comme pour les autres
+   profils.
+ • QR code de l’affiche : il pointe vers https://generationcontenulocal.cd/elle-fournit?
+   canal=AFF. Cette adresse doit être en ligne avant l’impression des affiches, et le canal
+   « AFF » (affiche) doit être reconnu dans les statistiques.
+                                                                                   GCL-SITE-2026-11-EF · 3
+
+
+
+
+CHAPITRE 2
+
+Le formulaire de candidature
+Formulaire en plusieurs étapes, enregistrable à chaque étape (brouillon), accessible sur
+téléphone et léger en données. Clôture automatique le 5 février 2027 à 23 h 59, heure de
+Kinshasa (UTC+1) ; les brouillons non soumis ne sont pas pris en compte.
+
+ Étape              Champs                                          Règles
+
+ 1. Catégorie       Catégorie A (entreprise de femmes) ou B         Choix obligatoire ; conditionne les
+                    (jeune entrepreneure de 18 à 35 ans)            étapes suivantes
+
+ 2. Candidate       Nom, prénom, date de naissance, sexe,           Catégorie B : âge de 18 à 35 ans
+                    téléphone, WhatsApp, courriel, province et      au 8 mars 2027, contrôlé
+                    ville de résidence                              automatiquement
+
+ 3. Entreprise      Raison sociale ou nom du projet, forme          Catégorie B : entreprise facultative
+                    juridique (y compris coopérative), date de      (projet accepté)
+                    création, secteur (11 catégories d’achats),
+                    activités, effectif dont femmes, chiffre
+                    d’affaires par tranche
+
+ 4. Propriété et    Part du capital détenue par des femmes ;        Catégorie A : 51 % au moins,
+ direction          nom et fonction des dirigeantes ; déclaration   sinon message d’inéligibilité
+                    de contrôle et d’indépendance
+
+ 5. Documents       Registre du commerce, numéro d’impôt,           PDF ou image, 10 Mo au plus par
+                    CNSS, attestation ARSP, quitus fiscal, pièce    fichier ; pour chaque document
+                    d’identité                                      absent, case « je m’engage à
+                                                                    l’obtenir avec la clinique de
+                                                                    conformité »
+
+ 6. Profil          Femme d’une communauté riveraine (site ou       Tous facultatifs ; la case « peuple
+ d’inclusion        entreprise voisine à préciser) ; coopérative    autochtone » n’apparaît qu’après
+                    de l’exploitation minière artisanale ; femme    un consentement spécifique
+                    vivant avec un handicap ; zone rurale ;
+                    appartenance à un peuple autochtone
+
+ 7. Bootcamp        Choix : Kolwezi (8-12 mars 2027) ou             Message : transport et
+                    Kinshasa (29-31 mars 2027) ; besoins            hébergement à la charge des
+                    particuliers (accessibilité)                    candidates venant d’autres
+                                                                    provinces
+                                                                                  GCL-SITE-2026-11-EF · 4
+
+
+
+
+Étape             Champs                                          Règles
+
+8. Engagements    Engagement « zéro travail des enfants » ;       Cases obligatoires, non pré-
+et consentement   déclaration d’exactitude ; consentement au      cochées, horodatées
+                  traitement des données
+ • Accusé de réception à la soumission, par courriel et SMS, avec un numéro de dossier
+   (format EF27-000001).
+ • Une candidate peut modifier son dossier jusqu’à la clôture ; chaque modification est
+   journalisée.
+ • Contrôle des doublons : téléphone, courriel et numéro d’impôt.
+
+
+CHAPITRE 3
+
+Le circuit de sélection et le back-office
+Statut             Déclenché par                       Effet
+
+Brouillon          Candidate                           Visible seulement par elle
+
+Soumise            Candidate                           Accusé de réception ; visible par l’équipe
+
+Incomplète         Équipe                              Notification avec la liste des pièces ou
+                                                       informations manquantes
+
+Éligible           Équipe, après contrôle              Entre dans le diagnostic
+
+Diagnostiquée      Équipe, grille de diagnostic        Score et plan d’action provisoires
+                   saisie
+
+Sélectionnée       Comité de sélection                 Notification ; accès à l’espace participante ;
+                                                       invitation au Bootcamp
+
+Liste d’attente    Comité de sélection                 Notification ; remontée automatique en cas de
+                                                       désistement
+
+Non retenue        Comité de sélection                 Notification motivée et proposition de rester
+                                                       informée
+
+Exclue             Coordination (fraude, travail des   Accès fermé ; motif enregistré
+                   enfants)
+ • Tableau de bord des quotas : 50 % catégorie A, 50 % catégorie B, par site de
+   Bootcamp ; suivi des profils d’inclusion (riveraines, coopératives minières, handicap,
+   rural).
+                                                                                  GCL-SITE-2026-11-EF · 5
+
+
+
+
+  • Grille de diagnostic : celle du classeur GCL-EF-CL-2026-02 (23 critères, 5 axes
+    pondérés 25, 20, 20, 15 et 20 %) ; profils Prête à fournir (70 et plus), En consolidation
+    (50 à 69), À accompagner (30 à 49), Démarrage (moins de 30) ; score calculé
+    automatiquement.
+  • Rôles : administrateur, animatrice Elle Fournit, équipe de sélection, comité de sélection
+    (lecture et décision), clinique de conformité, mentores (accès limité à leurs mentorées),
+    cellule de mesure de l’Indice (accès séparé).
+  • Exports en tableur avec filtres (statut, catégorie, province, secteur, profil d’inclusion),
+    sans les données sensibles sauf pour les rôles autorisés.
+  • Modèles de messages modifiables par l’équipe pour chaque statut, en français et en
+    anglais.
+
+
+CHAPITRE 4
+
+L’espace participante et le répertoire
+Le tableau de bord de la candidate Elle Fournit, qui reprend les éléments du Parcours MPME et
+ajoute le contenu propre à Elle Fournit, est décrit au chapitre 8.
+
+ Rubrique                  Fonction
+
+ Mon plan d’action         Objectifs fixés avec l’équipe ; avancement
+
+ Ma conformité             Liste des documents (registre du commerce, impôt, CNSS, ARSP, quitus)
+                           avec statut : manquant, en cours, obtenu ; dépôt des pièces ; rendez-vous
+                           avec la clinique
+
+ Académie                  Modules (qualité, sécurité, appels d’offres, prix de revient, trésorerie,
+                           numérique, santé et sécurité des femmes) ; présence ; attestations avec
+                           QR code de vérification
+
+ Ma mentore                Coordonnées, calendrier des rencontres, comptes rendus
+
+ Groupements               Création ou adhésion à un groupement de fournisseuses ; fiche du
+                           groupement
+
+ Opportunités              Consultations publiées par les acheteurs engagés ; dépôt d’une offre ou
+                           d’une manifestation d’intérêt
+
+ Mes contrats              Déclaration des contrats obtenus (acheteur, objet, montant, dates) avec
+                           justificatif ; sert aux indicateurs
+                                                                                  GCL-SITE-2026-11-EF · 6
+
+
+
+
+ Rubrique                 Fonction
+
+ Financement              Mise en relation avec les institutions financières ; à partir du 31 décembre
+                          2027, lien vers le service Cash-Flow Direct
+
+4.1. Le répertoire des fournisseuses
+  • Fiche créée pour chaque participante ayant terminé le parcours ou validée par l’équipe :
+    nom, secteurs, produits et services, province, capacités, documents de conformité à
+    jour (oui/non), badge « Elle Fournit ».
+  • Consultable uniquement par les acheteurs connectés et validés. Recherche par
+    secteur, province, produit, conformité.
+  • La participante choisit les informations visibles ; aucune donnée d’inclusion n’est
+    affichée.
+
+
+CHAPITRE 5
+
+L’espace acheteur et les Engagements
+  • Inscription acheteur : organisation, type (privée ou publique), secteur, sites d’activité,
+    contact achats ; validation par l’équipe avant accès. La participation au Bootcamp se
+    fait sur invitation.
+  • Signature des Engagements Elle Fournit : liste à cocher de neuf engagements
+    (objectif d’achats auprès d’entreprises de femmes, part réservée aux femmes
+    riveraines, marchés en lots, délais de paiement, mentores, transfert de compétences,
+    absence de travail des enfants chez les fournisseurs, sécurité des femmes sur les sites,
+    participation à l’Indice) ; champ pour l’objectif chiffré fixé par l’acheteur ; signature
+    électronique horodatée ; certificat téléchargeable avec QR code.
+  • Publication de consultations destinées aux participantes ; réception des offres ; suivi
+    des suites données.
+  • Rencontres d’affaires du Bootcamp : l’acheteur indique ses besoins ; le système
+    propose des fournisseuses ; prise de rendez-vous avec créneaux par site (Kolwezi,
+    Kinshasa) et confirmation des deux côtés.
+  • Accès au répertoire des fournisseuses.
+                                                                                  GCL-SITE-2026-11-EF · 7
+
+
+
+
+CHAPITRE 6
+
+Les partenaires
+  • Formulaire « Je deviens partenaire » : organisation, secteur, type d’organisation,
+    contact (nom, fonction, téléphone et WhatsApp, courriel), formule envisagée (officiel,
+    activité à préciser, pavillon Kolwezi ou Kinshasa, en nature, média, à discuter),
+    message, consentement.
+  • Suivi interne des demandes : nouvelle, contactée, dossier envoyé, en négociation,
+    convention signée, refusée.
+  • Publication des logos uniquement si le statut est « convention signée » et que la case
+    « supports validés » est cochée.
+  • Espace partenaire : tableau de bord des résultats du projet et de l’activité soutenue,
+    rapports téléchargeables ; aucun montant visible publiquement.
+
+
+CHAPITRE 7
+
+L’Indice Genre du Contenu Local
+Module à livrer pour l’édition pilote en 2027 et la première publication le 30 juin 2028. Il est
+accessible à la seule cellule de mesure pour le calcul, distincte de l’équipe d’accompagnement.
+
+ Fonction                  Détail
+
+ Déclaration annuelle      Formulaire pour chaque acheteur participant : achats totaux et achats
+                           auprès d’entreprises de femmes par catégorie d’achats (11) ; achats
+                           auprès de femmes riveraines ; nombre de fournisseuses ; emplois par
+                           sexe, encadrement, recrutements locaux ; formations techniques, stages,
+                           transferts de technologies ; délais de paiement, lots, mentorat ; contrôles
+                           du travail des enfants ; mesures de sécurité des femmes
+
+ Pièces justificatives     Dépôt par composante ; contrôle par échantillon tracé dans l’outil
+
+ Calcul                    Huit composantes pondérées (25, 15, 10, 10, 10, 10, 10, 10 points),
+                           pondérations paramétrables ; score sur 100 ; classes A (75 et plus), B (60
+                           à 74), C (40 à 59), D (moins de 40) ; cibles et seuils validés le 18 novembre
+                           2026, repris du classeur GCL-EF-CL-2026-01
+
+ Règle éliminatoire        Case « cas avéré de travail des enfants non corrigé » : classe D forcée,
+                           quel que soit le score
+                                                                                    GCL-SITE-2026-11-EF · 8
+
+
+
+
+ Fonction                  Détail
+
+ Publication               Seules les classes A et B sont publiées sur /elle-fournit/indice ; les classes
+                           C et D sont visibles par l’entreprise seule, avec des recommandations
+
+ Rapport national          Tableaux et graphiques par province, secteur des acheteurs, catégorie
+                           d’achats, type d’entreprise (publique ou privée), avec un volet sur les
+                           femmes riveraines
+
+ Lien avec l’Index LSO     Même logique de classes et de publication ; prévoir un champ de liaison
+                           par entreprise
+
+
+
+CHAPITRE 8
+
+Les tableaux de bord
+Elle Fournit est un parcours distinct du Parcours MPME, avec son propre profil « Candidate
+Elle Fournit » et son propre tableau de bord. Ce tableau de bord reprend les éléments constitutifs
+du tableau de bord du Parcours MPME, auxquels s’ajoute le contenu propre à Elle Fournit. Les
+donneurs d’ordre, les institutions et les partenaires gardent leur tableau de bord, enrichi d’une
+rubrique Elle Fournit.
+
+8.1. Le tableau de bord de la candidate Elle Fournit : éléments du Parcours MPME
++ contenu Elle Fournit
+  • Un tableau de bord propre : il est construit à partir des mêmes composants que celui
+    du Parcours MPME (rubriques, classeurs, formulaires), adaptés au parcours Elle
+    Fournit, puis complété des rubriques propres à Elle Fournit.
+  • Les deux parcours restent séparés : statuts, sélection, suivi et indicateurs d’Elle
+    Fournit sont distincts de ceux du Parcours MPME.
+ Rubrique                      Provenance          Contenu
+
+ Mon profil et mon             Repris du           Identité, entreprise, documents, profil femme ou
+ entreprise                    Parcours MPME       jeune
+
+ Mon diagnostic IVP-MPME       Repris du           Classeur d’auto-évaluation, score par pilier, classe,
+                               Parcours MPME       historique
+
+ Mon Attestation GCL           Repris du           Demande (formulaire ATL-01), statut, attestation
+                               Parcours MPME       avec QR code
+
+ Fonds de mise à niveau        Repris du           Appels, demande d’aide (formulaire FMN-01), suivi
+                               Parcours MPME
+                                                                            GCL-SITE-2026-11-EF · 9
+
+
+
+
+Rubrique                    Provenance      Contenu
+
+Opportunités et appels      Repris du       Appels d’offres publiés sur la plateforme et
+d’offres                    Parcours MPME   consultations réservées aux participantes Elle
+                            et complété     Fournit
+
+Technologies et sujets de   Repris du       Technologies du Guichet Brevets et sujets de
+recherche                   Parcours MPME   Mémoire-projet de son secteur
+
+Financement                 Repris du       Mises en relation avec les institutions financières ;
+                            Parcours MPME   service Cash-Flow Direct à partir du 31 décembre
+                            et complété     2027
+
+Mes contrats                Repris du       Contrats et bons de commande déclarés, avec
+                            Parcours MPME   justificatifs
+                            et complété
+
+Mes documents               Repris du       Procédures, règlements et guides de l’espace
+                            Parcours MPME   bénéficiaires ; classeurs avec QR code
+
+Ma candidature Elle         Propre à Elle   Statut, pièces, messages de l’équipe, choix du
+Fournit                     Fournit         Bootcamp
+
+Mon plan d’action           Propre à Elle   Objectifs fixés avec l’équipe et avancement
+                            Fournit
+
+Ma conformité               Propre à Elle   Registre du commerce, impôt, CNSS, ARSP, quitus
+                            Fournit         : manquant, en cours, obtenu ; rendez-vous avec la
+                                            clinique
+
+Académie Elle Fournit       Propre à Elle   Modules, présence, attestations
+                            Fournit
+
+Ma mentore                  Propre à Elle   Coordonnées, rendez-vous, comptes rendus
+                            Fournit
+
+Mon groupement              Propre à Elle   Création ou adhésion, membres, fiche du
+                            Fournit         groupement
+
+Bootcamp                    Propre à Elle   Programme, convocation, rendez-vous d’affaires
+                            Fournit
+
+Ma fiche au répertoire      Propre à Elle   Informations visibles par les acheteurs, choisies par
+                            Fournit         la participante
+
+Besoin de parler ?          Service du      Lien WhatsApp vers la cellule d’écoute, 0999 900
+                            Programme       057 (chapitre 10)
+                                                                              GCL-SITE-2026-11-EF · 10
+
+
+
+
+8.2. Le tableau de bord des donneurs d’ordre
+Aux rubriques existantes (technologies du Guichet Brevets rapprochées de leurs verrous
+techniques, sujets de Mémoire-projet à valider, publication d’appels d’offres, résultat à l’Index des
+Licences Sociales d’Opérer) s’ajoute une rubrique Elle Fournit :
+  • Mes Engagements Elle Fournit : engagements signés, objectif d’achats fixé, certificat
+    avec QR code.
+  • Mes consultations réservées aux participantes : publication, offres reçues, suites
+    données.
+  • Répertoire des fournisseuses : recherche par secteur, province, produit et conformité.
+  • Bootcamp : besoins d’achats déclarés, rendez-vous d’affaires, pavillon le cas échéant.
+  • Mentores : cadres proposées comme mentores et suivi des binômes.
+  • Indice Genre : déclaration annuelle, pièces justificatives, score, classe et
+    recommandations ; comparaison avec l’Index LSO.
+  • Mes achats auprès d’entreprises de femmes : contrats confirmés avec les
+    participantes et évolution dans le temps.
+  • Calculateur TCO Elle Fournit (classeur GCL-EF-CL-2026-03) : téléchargeable, pour
+    comparer le coût total d’un fournisseur actuel et d’une fournisseuse Elle Fournit, et
+    estimer les points gagnés à l’Indice Genre.
+
+8.3. Le tableau de bord des institutions
+Aux indicateurs agrégés du Programme, province par province, s’ajoute une rubrique Elle
+Fournit, sans aucune donnée nominative :
+  • candidatures et participantes par catégorie, province, secteur et profil d’inclusion ;
+  • entreprises de femmes mises en conformité, dont attestation ARSP ; coopératives
+    minières artisanales accompagnées ;
+  • acheteurs signataires des Engagements, publics et privés ; contrats gagnés par les
+    participantes (nombre et valeur) ;
+  • rapport national de l’Indice Genre : résultats par province, secteur, catégorie d’achats et
+    type d’entreprise, volet femmes riveraines ;
+  • pour l’ARSP et l’ARMP : sous-traitantes enregistrées grâce au parcours et entreprises
+    de femmes ayant accédé à des marchés publics.
+
+8.4. Le tableau de bord des partenaires
+Au suivi existant de l’usage des fonds et aux documents de l’espace partenaires s’ajoute une
+rubrique Elle Fournit :
+  • Résultats du projet : indicateurs du cadre logique, mis à jour en continu.
+                                                                          GCL-SITE-2026-11-EF · 11
+
+
+
+
+  • Mon activité soutenue (clinique, Académie, mentorat, fonds de transport, coopératives
+    minières, Indice, Prix) : résultats propres à l’activité et utilisation de la contribution.
+  • Ma visibilité : statut de la convention, validation des supports, publication du logo.
+  • Événements : invitations au Bootcamp et au Local Content Share Award ; réservation
+    du pavillon.
+  • Rapports : rapports semestriels et annuel téléchargeables, avec QR code de
+    vérification.
+Les droits d’accès restent ceux de la convention de chaque partenaire ; aucun montant n’est
+visible hors des espaces autorisés.
+
+
+
+CHAPITRE 9
+
+Données, sécurité et notifications
+  • Consentement explicite et horodaté ; politique de confidentialité accessible depuis
+    chaque formulaire.
+  • Données sensibles (handicap, appartenance à un peuple autochtone) : champs
+    facultatifs, chiffrés, visibles seulement des rôles autorisés, exportés sous forme
+    agrégée.
+  • Conservation : dix ans après la clôture du dossier, comme pour les autres dossiers du
+    Programme.
+  • Documents téléchargeables (attestations, certificats d’engagement, rapports) : QR
+    code et code-barres de vérification, comme pour les classeurs du Programme.
+  • Notifications par courriel et SMS ; lien WhatsApp vers le +243 829 990 005 pour
+    l’assistance. L’expéditeur des messages automatiques est une adresse de la
+    plateforme, sans réponse.
+  • Journalisation de toutes les actions du back-office.
+  • Accessibilité : affichage sur téléphone en priorité, pages légères, compatibilité avec
+    les lecteurs d’écran.
+                                                                                 GCL-SITE-2026-11-EF · 12
+
+
+
+
+CHAPITRE 10
+
+Le service d’accompagnement en santé
+mentale (cellule d’écoute)
+Pour rappel, l’accompagnement en santé mentale fait partie des services du Programme
+Génération Contenu Local offerts gratuitement à tous ses bénéficiaires, y compris les
+participantes d’Elle Fournit. Le Programme veut briser le tabou qui entoure la santé mentale en
+RDC : le service doit donc être visible, simple d’accès et rassurant.
+
+ Élément                 Contenu
+
+ Nom                     Cellule d’écoute du Programme Génération Contenu Local
+
+ Numéro                  0999 900 057 (+243 999 900 057), joignable sur WhatsApp, 24 h sur 24
+
+ Équipe                  Équipe interne au Programme : psychologues, assistants sociaux et
+                         conseillers spirituels formés à la santé mentale (pasteurs, théologiens et
+                         imams)
+
+ Conditions              Gratuit et confidentiel
+
+10.1. Où l’afficher dans le parcours Elle Fournit
+  • Page Elle Fournit : bloc « Nos engagements » (annexe A, bloc 8), avec le numéro et
+    un lien WhatsApp cliquable.
+  • Espace participante : un bouton permanent « Besoin de parler ? » qui ouvre
+    WhatsApp vers le 0999 900 057, visible sur toutes les pages.
+  • Messages automatiques : le numéro de la cellule figure en pied de chaque courriel
+    envoyé aux candidates et aux participantes, en particulier dans les messages « Non
+    retenue » et « Exclue ».
+  • Espace mentore : rappel du service, pour que les mentores puissent y orienter leurs
+    mentorées.
+
+10.2. Règles de confidentialité
+  • Le recours à la cellule d’écoute n’est jamais enregistré dans la plateforme Elle Fournit
+    : aucun champ, aucune statistique individuelle, aucun suivi des clics vers le lien
+    WhatsApp.
+  • Aucune information sur la santé mentale d’une participante n’est visible par l’équipe de
+    sélection, les mentores, les acheteurs ou les partenaires.
+                                                                                GCL-SITE-2026-11-EF · 13
+
+
+
+
+  • Le service doit aussi être ajouté aux pages générales du site, où il manquait encore sur
+    le site de test.
+
+
+CHAPITRE 11
+
+Les indicateurs à produire
+Le tableau de bord interne calcule automatiquement les indicateurs du cadre logique du projet :
+  • candidatures par catégorie, province, secteur et profil d’inclusion ; sélectionnées ;
+    abandons ;
+  • entreprises mises en conformité, dont attestation ARSP ; coopératives minières
+    accompagnées ;
+  • femmes formées par l’Académie et en formation technique ; engagements « zéro travail
+    des enfants » signés et contrôlés ;
+  • fiches au répertoire ; groupements ; financements obtenus ;
+  • acheteurs signataires des Engagements (publics et privés) ; consultations publiées ;
+    contrats déclarés (nombre et valeur) ;
+  • acheteurs participant à l’Indice ; scores et classes.
+
+
+CHAPITRE 12
+
+Le phasage
+ Phase    Échéance              Livrables
+
+ 1        20 novembre 2026      Pages Elle Fournit et Devenir partenaire (FR, EN, ZH) ; formulaire de
+                                candidature ; formulaire partenaire ; back-office de consultation et
+                                d’export ; accusés de réception
+
+ 2        6 février 2027        Statuts et circuit de sélection ; grille de diagnostic ; quotas ;
+                                notifications ; inscription acheteur et signature des Engagements ;
+                                prise de rendez-vous des rencontres d’affaires du Bootcamp
+
+ 3        Avril 2027            Espace participante complet ; Académie ; mentorat ; groupements ;
+                                opportunités ; déclaration des contrats ; répertoire
+
+ 4        Septembre 2027        Module Indice Genre (édition pilote) ; espace partenaire
+
+ 5        31 décembre 2027      Lien avec le service Cash-Flow Direct
+                                                                                GCL-SITE-2026-11-EF · 14
+
+
+
+
+Phase    Échéance             Livrables
+
+6        30 juin 2028         Publication de la première édition de l’Indice et du rapport national
+
+
+
+CHAPITRE 13
+
+Critères de recette de la phase 1
+ • Une candidate de catégorie A ou B peut soumettre un dossier complet depuis un
+   téléphone, en moins de quinze minutes.
+ • Les règles d’éligibilité (âge, 51 %) bloquent correctement et affichent un message clair.
+ • Un fichier de plus de 10 Mo est refusé avec un message explicite.
+ • L’accusé de réception arrive par courriel et par SMS avec le numéro de dossier.
+ • Le formulaire se ferme automatiquement le 5 février 2027 à 23 h 59, heure de
+   Kinshasa.
+ • L’équipe consulte, filtre et exporte les dossiers ; les données sensibles ne sont visibles
+   que des rôles autorisés.
+ • Les pages publiques s’affichent dans les trois langues, sans montant, sans partenaire
+   non confirmé et sans l’adresse ellefournit@.
+
+
+CHAPITRE 14
+
+Points à valider
+Point                          Proposition
+
+Rubriques existantes des       Le chapitre 8 reprend les éléments du tableau de bord MPME et les
+tableaux de bord               rubriques des donneurs d’ordre, institutions et partenaires décrits
+                               dans les documents du Programme ; le développeur complète la
+                               liste avec ceux déjà en place sur le site
+
+Fournisseur SMS                À choisir ; à défaut, courriel seul en phase 1
+
+Traduction chinoise            Relecture par un locuteur natif avant mise en ligne
+
+Hébergement des pièces         Vérifier la capacité de stockage (pièces de 10 Mo, volume de
+                               candidatures)
+                                                                            GCL-SITE-2026-11-EF · 15
+
+
+
+
+ANNEXE A
+
+Texte de la page « Elle Fournit »
+Les intertitres correspondent aux blocs de la page. Les éléments entre crochets sont des
+boutons.
+
+Bloc 1 — En-tête
+Elle Fournit
+
+Femmes au cœur des chaînes d’approvisionnement, pour une participation inclusive, équitable et
+responsable
+
+Un projet de Génération Contenu Local
+
+[Je dépose ma candidature] [Je suis acheteur]
+
+Bloc 2 — Introduction
+La femme n’est pas seulement bénéficiaire de l’économie : elle en est fournisseur.
+
+La loi sur le contenu local ouvre aux entreprises congolaises les marchés des grandes
+entreprises et des acheteurs publics. Elle Fournit veut que les femmes en prennent toute leur
+part.
+
+Dans le monde, les femmes possèdent une entreprise sur trois, mais leurs entreprises
+remportent à peine 1 % des achats des grandes entreprises et des États. Au Congo, nous
+voulons changer cela.
+
+Elle Fournit accompagne les entreprises de femmes pendant un an, du premier diagnostic
+jusqu’aux premiers contrats.
+
+Bloc 3 — Votre parcours en huit étapes
+1. Candidature et diagnostic. Nous évaluons votre entreprise et nous fixons ensemble votre
+plan d’action.
+
+2. Clinique de conformité. Nous vous aidons à obtenir les documents exigés par les acheteurs :
+registre du commerce, numéro d’impôt, CNSS, attestation de l’ARSP, quitus fiscal.
+
+3. Académie Elle Fournit. Des formations courtes et pratiques : qualité, hygiène et sécurité,
+réponse aux appels d’offres, prix de revient, trésorerie, numérique.
+
+4. Mentorat. Une femme cadre des achats ou des opérations d’une grande entreprise vous
+accompagne.
+                                                                              GCL-SITE-2026-11-EF · 16
+
+
+
+
+5. Groupements de fournisseuses. Vous vous associez à d’autres entreprises pour atteindre
+les volumes demandés par les acheteurs.
+
+6. Financement. Nous vous mettons en relation avec les banques et les fonds de garantie, puis
+avec notre service Cash-Flow Direct dès le 31 décembre 2027.
+
+7. Rencontres d’affaires. Le Bootcamp chaque année en mars, des rencontres d’acheteurs
+chaque trimestre, et votre fiche dans le répertoire des fournisseuses Elle Fournit.
+
+8. Premiers contrats. Nous vous suivons pendant l’exécution de vos commandes.
+
+Bloc 4 — Qui peut participer ?
+Catégorie A : les entreprises de femmes. Entreprises de droit congolais détenues à au moins
+51 % par une ou plusieurs femmes, qui les dirigent, les contrôlent et en sont indépendantes. Les
+coopératives de femmes, y compris celles de l’exploitation minière artisanale, sont les
+bienvenues.
+
+Catégorie B : les jeunes entrepreneures. Femmes de 18 à 35 ans qui portent une entreprise
+ou un projet d’entreprise de fourniture ou de sous-traitance.
+
+La moitié des places revient à chaque catégorie. Nous portons une attention particulière aux
+femmes des communautés qui vivent près des sites miniers et industriels, aux femmes
+autochtones, aux femmes vivant avec un handicap et aux femmes des zones rurales.
+
+Participation gratuite pour les entreprises sélectionnées.
+
+Bloc 5 — Bootcamp Elle Fournit 2027
+  • Kolwezi (Lualaba) : du 8 au 12 mars 2027
+  • Kinshasa : du 29 au 31 mars 2027
+Ateliers pour les acheteurs, ateliers pour les fournisseuses, rencontres d’affaires et signature des
+Engagements Elle Fournit.
+
+Candidatures : du 20 novembre 2026 au 5 février 2027, uniquement en ligne.
+
+Les frais de transport et d’hébergement des candidates venant d’autres provinces sont à leur
+charge.
+
+[Je dépose ma candidature]
+
+Bloc 6 — Vous êtes acheteur ? Signez les Engagements Elle Fournit
+Entreprise privée ou publique, ouvrez vos achats aux entreprises de femmes. Vous choisissez
+vous-même vos engagements parmi les suivants :
+  • fixer un objectif d’achats auprès d’entreprises de femmes ;
+  • réserver une part de vos achats aux femmes des communautés voisines de vos sites ;
+                                                                            GCL-SITE-2026-11-EF · 17
+
+
+
+
+  • découper certains marchés en lots accessibles aux petites entreprises ;
+  • payer vos fournisseuses rapidement ;
+  • proposer des mentores parmi vos cadres ;
+  • former les femmes et leur transmettre vos savoir-faire ;
+  • exiger qu’aucun enfant ne travaille chez vos fournisseurs ;
+  • garantir la sécurité des femmes sur vos sites ;
+  • participer à l’Indice Genre du Contenu Local ;
+Les acheteurs participent au Bootcamp sur invitation.
+
+[Je suis acheteur, je veux participer]
+
+Bloc 7 — L’Indice Genre du Contenu Local
+Chaque année, l’Indice mesure la place que chaque entreprise, publique ou privée, fait aux
+femmes dans :
+  • ses achats, dans tous les secteurs ;
+  • ses achats auprès des femmes qui vivent près de ses sites ;
+  • ses emplois, y compris aux postes d’encadrement ;
+  • le transfert de technologies et de compétences ;
+  • ses pratiques : délais de paiement, sécurité des femmes, absence de travail des
+    enfants chez ses fournisseurs.
+Chaque entreprise reçoit une note sur 100 et une classe, de A à D. Une entreprise chez qui l’on
+constate du travail des enfants, sans correction, est classée D.
+
+Première édition publique : le 30 juin 2028, au Local Content Share Award, à Kinshasa.
+
+Bloc 8 — Nos engagements
+  • Zéro travail des enfants. Chaque participante s’engage à ne jamais faire travailler
+    d’enfants.
+  • La sécurité des femmes. Équipements adaptés, sanitaires séparés, tolérance zéro
+    pour le harcèlement.
+  • L’écoute. Les participantes ont accès gratuitement à la cellule d’écoute du
+    Programme : psychologues, assistants sociaux et conseillers spirituels, au 0999 900
+    057 sur WhatsApp, 24 h sur 24, en toute confidentialité.
+  • La transparence. Nos résultats sont publiés chaque année.
+
+Bloc 9 — Questions fréquentes
+La participation est-elle payante ? Non, elle est gratuite pour les entreprises sélectionnées.
+                                                                            GCL-SITE-2026-11-EF · 18
+
+
+
+
+Mon entreprise n’a pas encore tous ses documents. Puis-je postuler ? Oui. La clinique de
+conformité vous aide à les obtenir pendant le parcours.
+
+Je n’ai qu’un projet d’entreprise. Puis-je participer ? Oui, si vous avez entre 18 et 35 ans
+(catégorie B).
+
+Comment postuler ? Uniquement en ligne, sur cette plateforme, avant le 5 février 2027.
+
+Bloc 10 — Nous contacter
+Téléphone et WhatsApp : +243 829 990 005 · Réseaux sociaux : @generationcontenulocal
+
+Cellule d’écoute (santé mentale, gratuit et confidentiel) : 0999 900 057, sur WhatsApp, 24 h sur
+24
+                                                                                GCL-SITE-2026-11-EF · 19
+
+
+
+
+ANNEXE B
+
+Texte de l’onglet « Devenir partenaire »
+Bloc 1 — En-tête
+Devenir partenaire d’Elle Fournit 2027
+
+Investissez dans les femmes qui fournissent l’économie congolaise
+
+Elle Fournit 2027 prépare les entreprises de femmes à devenir fournisseurs des grandes
+entreprises et des acheteurs publics, dans le cadre de la loi sur le contenu local. En devenant
+partenaire ou sponsor, vous contribuez à une participation inclusive, équitable et responsable des
+femmes aux chaînes d’approvisionnement, et vous associez votre nom à un projet mesurable et
+transparent.
+
+[Je deviens partenaire]
+
+Bloc 2 — Pourquoi nous rejoindre ?
+  • Un impact concret et mesuré. Des contrats gagnés par des entreprises de femmes,
+    des emplois créés, des compétences transmises, publiés chaque année.
+  • Un accès direct à des fournisseuses qualifiées. Vous rencontrez des entreprises de
+    femmes préparées, en règle et prêtes à livrer.
+  • Votre conformité renforcée. Vous répondez aux attentes de vos clients et de vos
+    investisseurs sur la responsabilité de vos chaînes d’approvisionnement et sur la loi sur
+    le contenu local.
+  • Une visibilité nationale et internationale. Le Bootcamp à Kolwezi et à Kinshasa, des
+    supports en français, en anglais et en chinois, le Local Content Share Award 2028.
+
+Bloc 3 — Les formules de partenariat
+1. Partenaire officiel d’Elle Fournit 2027. Vous soutenez l’ensemble du projet pendant toute
+l’année. Contreparties : logo sur tous les supports, prise de parole aux cérémonies d’ouverture,
+pavillon au Bootcamp, place au comité de pilotage, rapport annuel détaillé.
+
+2. Partenaire d’une activité. Vous choisissez l’activité que vous soutenez et vous lui donnez
+votre nom : Clinique de conformité, Académie Elle Fournit, programme de mentorat, fonds de
+transport des candidates venant des provinces, Indice Genre du Contenu Local, Prix Elle Fournit.
+Contreparties : votre nom associé à l’activité, visibilité sur ses supports, rapport sur ses résultats.
+
+3. Pavillon partenaire au Bootcamp. Vous disposez d’un espace où vos responsables des
+achats reçoivent les fournisseuses et présentent vos engagements en faveur des femmes.
+Contreparties : rencontres d’affaires dédiées, accès au répertoire des fournisseuses Elle Fournit.
+                                                                            GCL-SITE-2026-11-EF · 20
+
+
+
+
+4. Partenaire en nature. Salles, transport, hébergement, connectivité, équipements, formateurs
+ou couverture médiatique. Contreparties : mention comme partenaire et visibilité proportionnée à
+votre apport.
+
+5. Partenaire média. Vous relayez l’appel à candidatures, le Bootcamp et les résultats de
+l’Indice.
+
+Le dossier de partenariat, avec le détail des formules et des contreparties, vous est envoyé sur
+demande.
+
+Bloc 4 — Nos engagements envers nos partenaires
+  • Transparence. Vous recevez un compte rendu de l’utilisation de votre contribution et
+    des résultats obtenus, et vous les suivez depuis votre espace partenaire.
+  • Indépendance. Les partenaires n’interviennent pas dans la sélection des participantes
+    ni dans le calcul de l’Indice Genre.
+  • Validation. Votre nom et votre logo ne sont publiés qu’après la confirmation écrite de
+    votre partenariat.
+  • Valeurs partagées. Aucun travail des enfants, sécurité et dignité des femmes, achats
+    responsables.
+
+Bloc 5 — Qui peut devenir partenaire ?
+Entreprises privées (mines, énergie, télécommunications, banques, BTP, agro-industrie,
+commerce, hôtellerie) ; entreprises et établissements publics ; partenaires techniques et
+financiers et institutions internationales ; fondations, ambassades et chambres de commerce ;
+médias et organisations de la société civile.
+
+Bloc 6 — Comment devenir partenaire ?
+1. Remplissez le formulaire ci-dessous.
+
+2. Notre équipe vous contacte sous sept jours et vous envoie le dossier de partenariat.
+
+3. Nous choisissons ensemble la formule qui vous convient.
+
+4. Nous signons une convention de partenariat.
+
+Bloc 7 — Formulaire et contact
+Champs du formulaire : voir le chapitre 6 de la présente note. Bouton : [Envoyer ma demande].
+
+Téléphone et WhatsApp : +243 829 990 005 · Réseaux sociaux : @generationcontenulocal
+                                                                                 GCL-SITE-2026-11-EF · 21
+
+
+
+
+ANNEXE C
+
+Listes de référence
+C.1 — Les onze catégories d’achats (champ « secteur »)
+ Catégorie                            Exemples
+
+ Alimentation et restauration         Vivres frais, restauration du personnel, eau
+
+ Agriculture et élevage               Produits agricoles, maraîchage, volaille, poisson
+
+ Textile et équipements de            Uniformes, tenues de travail, équipements de protection
+ protection                           individuelle
+
+ Nettoyage, entretien et hygiène      Nettoyage, gestion des déchets, blanchisserie
+
+ Transport et logistique              Transport du personnel et des marchandises, entreposage,
+                                      transit
+
+ Bâtiment et travaux                  Petits travaux, menuiserie, matériaux
+
+ Fournitures et équipements           Fournitures de bureau, quincaillerie, pièces, matériel électrique
+
+ Industrie et transformation          Pièces usinées, produits transformés, emballages
+
+ Santé                                Médicaments, consommables, santé au travail
+
+ Services aux entreprises             Numérique, comptabilité, communication, événementiel,
+                                      traduction, formation
+
+ Énergie et environnement             Solaire, maintenance électrique, reboisement, suivi
+                                      environnemental
+
+C.2 — Les neuf Engagements Elle Fournit (cases à cocher)
+1. Fixer un objectif d’achats auprès d’entreprises de femmes
+
+2. Réserver une part de vos achats aux femmes des communautés voisines de vos sites
+
+3. Découper certains marchés en lots accessibles aux petites entreprises
+
+4. Payer vos fournisseuses rapidement
+
+5. Proposer des mentores parmi vos cadres
+
+6. Former les femmes et leur transmettre vos savoir-faire
+
+7. Exiger qu’aucun enfant ne travaille chez vos fournisseurs
+                                                                             GCL-SITE-2026-11-EF · 22
+
+
+
+
+8. Garantir la sécurité des femmes sur vos sites
+
+9. Participer à l’Indice Genre du Contenu Local
+
+C.3 — Les huit composantes de l’Indice Genre
+ Composante                                                                     Points
+
+ 1. Achats auprès d’entreprises de femmes                                       25
+
+ 2. Femmes des communautés riveraines                                           15
+
+ 3. Diversité sectorielle                                                       10
+
+ 4. Fournisseuses actives                                                       10
+
+ 5. Emploi des femmes                                                           10
+
+ 6. Transfert de technologies et de compétences                                 10
+
+ 7. Pratiques d’achat inclusives et responsables                                10
+
+ 8. Transparence                                                                10
+
+C.4 — Les statuts de candidature
+Brouillon · Soumise · Incomplète · Éligible · Diagnostiquée · Sélectionnée · Liste d’attente · Non
+retenue · Exclue
+
+C.5 — Les statuts des demandes de partenariat
+Nouvelle · Contactée · Dossier envoyé · En négociation · Convention signée · Refusée
+

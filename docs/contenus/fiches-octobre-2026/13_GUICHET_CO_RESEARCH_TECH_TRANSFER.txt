@@ -1,0 +1,65 @@
+
+NOTE DE PRÉSENTATION
+Programme Génération Contenu Local (GCL RDC)
+GUICHET CO-RESEARCH & TECH TRANSFER
+(Guichet Co-R&D & Transfert Technologique)
+
+1. Dénomination et vision du guichet
+Nom du Guichet
+Guichet Co-Research & Tech Transfer (Guichet Co-R&D & Transfert Technologique)
+Concept
+« Binôme d'Innovation & Co-Création de PME Technologiques »
+
+Objectif stratégique
+Attirer des talents académiques et des chercheurs internationaux détenteurs de brevets, de savoir-faire ou de verrous technologiques complexes indisponibles localement, et les associer obligatoirement à des jeunes chercheurs ou diplômés congolais, en vue de fonder une PME de droit congolais qualifiée pour la sous-traitance industrielle.
+2. Architecture de conformité à la loi sur le Contenu Local
+Pour que la PME co-créée par le binôme (chercheur congolais et chercheur étranger) soit éligible aux marchés réservés de la sous-traitance (Loi n° 026/018 du 30 juin 2026), le montage doit respecter la règle stricte du Score VPI / 100 et de l'actionnariat national.
+Répartition du capital et gouvernance (conformité légale)
+Élément
+Règle applicable
+Actionnariat congolais (seuil légal obligatoire)
+51 % minimum détenus par le jeune chercheur / diplômé RDC (ou en copropriété avec l'incubateur / le Fonds R&D).
+Actionnariat étranger (apport en industrie / brevet)
+49 % maximum détenus par le chercheur étranger partenaire (valorisation de la propriété intellectuelle / du brevet).
+Management et direction
+Direction Générale / Gérance assurée par le congolais, ou Direction Technique assurée par le chercheur étranger.
+
+Consolidation juridique de l'apport technologique
+Apport en industrie / cession de licence : le chercheur étranger apporte son savoir-faire via un contrat de licence d'exploitation exclusive au profit de la PME congolaise, ou un apport en industrie valorisé au capital, dans la limite des 49 %.
+Obligation de transfert de compétences : le contrat d'incubation exige un plan rigoureux de compagnonnage technique sur 12 à 24 mois pour garantir que l'équipe locale maîtrise intégralement la technologie.
+3. Parcours d'incubation du binôme (workflow du guichet)
+1
+Sourcing des verrous
+Collecte des problèmes techniques complexes des géants industriels (Mines, BTP, Énergie) par l'ICL-ASBL.
+
+2
+Appel à candidatures international & matching
+Publication de l'offre sur la plateforme gcl-api. Sélection du chercheur étranger et matching avec un chercheur ou étudiant congolais qualifié.
+
+3
+Immersion & co-création (Bootcamp Kinshasa/Province)
+Accueil du chercheur étranger sous visa scientifique/professionnel. Rédaction commune du mémoire d'entreprise appliqué.
+
+4
+Création de la PME & bourse R&D
+Immatriculation (RCCM/NIF/ARSP) à 51 % RDC / 49 % international. Octroi de la bourse de R&D (Fonds ICL-ASBL : 2 500 $ à 10 000 $).
+
+5
+Passation du contrat de sous-traitance
+Signature du contrat avec l'industriel et éligibilité à l'escompte de bon à payer (BAP) sous 48 heures via GCL CashFlow Invest.
+
+4. Avantages compétitifs du guichet
+Pour les industriels donneurs d'ordres : ils obtiennent une solution technique sur mesure développée localement par des experts internationaux, tout en respectant à 100 % leurs obligations légales de Contenu Local.
+Pour la jeunesse congolaise : les jeunes diplômés ne sont plus de simples sous-traitants de services de base, mais deviennent copropriétaires de PME de haute technologie (chimie minière, génie des procédés, automatisation, énergies renouvelables).
+Pour les chercheurs étrangers : accès direct à un marché industriel captif de 2,5 milliards USD, avec accès garanti au capital d'amorçage du Fonds R&D d'ICL-ASBL et protection de leur propriété intellectuelle (OMPI).
+5. Incitation pour les chercheurs étrangers (le « Welcoming Package »)
+Pour attirer les meilleurs profils internationaux (doctorants, ingénieurs, inventeurs de la diaspora ou internationaux) :
+Dispositif
+Description
+Prise en charge de la mobilité
+Bourse de séjour et d'installation couverte par le Guichet R&D d'ICL-ASBL.
+Facilitation administrative & visas
+Partenariat institutionnel avec les services de l'immigration pour l'obtention rapide de visas de long séjour et des permis de travail associés au projet d'incubation.
+Accès privilégié au financement
+Éligibilité prioritaire aux bourses de démarrage et à la ligne d'escompte GCL CashFlow Invest.
+

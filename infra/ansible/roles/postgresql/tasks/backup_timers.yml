@@ -1,0 +1,40 @@
+---
+- name: Scripts de sauvegarde et de metriques pgBackRest
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/usr/local/sbin/{{ item }}"
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - gcl-pgbackrest-backup
+    - gcl-pgbackrest-metrics
+
+- name: Unites systemd (sauvegardes, verification, metriques)
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - gcl-pgbackrest-backup@.service
+    - gcl-pgbackrest-full.timer
+    - gcl-pgbackrest-diff.timer
+    - gcl-pgbackrest-verify.service
+    - gcl-pgbackrest-verify.timer
+    - gcl-pgbackrest-metrics.service
+    - gcl-pgbackrest-metrics.timer
+  register: pg_timer_units
+
+- name: Activer les minuteries
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    daemon_reload: "{{ pg_timer_units is changed }}"
+  loop:
+    - gcl-pgbackrest-full.timer
+    - gcl-pgbackrest-diff.timer
+    - gcl-pgbackrest-verify.timer
+    - gcl-pgbackrest-metrics.timer

@@ -1,0 +1,130 @@
+---
+- name: Installer Nginx, le pare-feu applicatif et certbot
+  ansible.builtin.apt:
+    name: "{{ ['nginx', 'certbot', 'ssl-cert'] + (['libnginx-mod-http-modsecurity', 'modsecurity-crs'] if waf_enabled | bool else []) }}"
+    state: present
+
+- name: Repertoires servis par Nginx
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - /var/www/acme
+    - /var/www/gcl-maintenance
+    - /srv/gcl/web-static
+    - /etc/ssl/gcl
+    - /etc/nginx/modsec
+
+- name: Page de maintenance
+  ansible.builtin.template:
+    src: maintenance.html.j2
+    dest: /var/www/gcl-maintenance/index.html
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Certificats TLS
+  ansible.builtin.import_tasks: tls.yml
+
+- name: Pare-feu applicatif (ModSecurity + OWASP CRS)
+  ansible.builtin.template:
+    src: modsec-main.conf.j2
+    dest: /etc/nginx/modsec/main.conf
+    owner: root
+    group: root
+    mode: "0644"
+  when: waf_enabled | bool
+  notify: Recharger Nginx
+
+- name: En-tetes de securite des reponses de l'API
+  ansible.builtin.copy:
+    dest: /etc/nginx/snippets/gcl-api-headers.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role edge_nginx). Un add_header de niveau location
+      # annule l'heritage du niveau server : HSTS est donc repete ici.
+      add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header X-Frame-Options "DENY" always;
+      add_header Referrer-Policy "no-referrer" always;
+      add_header Cache-Control "no-store" always;
+  notify: Recharger Nginx
+
+- name: Parametres globaux HTTP (limites, IP reelle, WAF)
+  ansible.builtin.template:
+    src: gcl-http.conf.j2
+    dest: /etc/nginx/conf.d/gcl-http.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger Nginx
+
+- name: Site GCL
+  ansible.builtin.template:
+    src: gcl-site.conf.j2
+    dest: /etc/nginx/sites-available/gcl.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger Nginx
+
+- name: Activer le site GCL
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/gcl.conf
+    dest: /etc/nginx/sites-enabled/gcl.conf
+    state: link
+  notify: Recharger Nginx
+
+- name: Retirer le site par defaut
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Recharger Nginx
+
+- name: Verifier la configuration Nginx
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Nginx actif
+  ansible.builtin.systemd_service:
+    name: nginx
+    enabled: true
+    state: started
+
+- name: Prison fail2ban pour les depassements de limite de debit
+  ansible.builtin.copy:
+    dest: /etc/fail2ban/jail.d/20-gcl-nginx.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role edge_nginx)
+      [nginx-limit-req]
+      enabled = true
+      backend = auto
+      logpath = /var/log/nginx/error.log
+      maxretry = 20
+      findtime = 5m
+      bantime = 30m
+  notify: Redemarrer fail2ban (edge)
+
+- name: Ouvertures du pare-feu (HTTP/HTTPS, relais ACME entre pairs)
+  ansible.builtin.template:
+    src: nft-input-edge.nft.j2
+    dest: "/etc/nftables.d/input-{{ gcl_env }}-40-edge.nft"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Recharger nftables (edge)
+
+- name: Appliquer pare-feu et configuration avant le defi ACME
+  ansible.builtin.meta: flush_handlers
+
+- name: Obtenir ou renouveler le certificat Let's Encrypt
+  ansible.builtin.import_tasks: letsencrypt.yml
+  when: tls_mode == 'letsencrypt'

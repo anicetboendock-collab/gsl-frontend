@@ -1,0 +1,8 @@
+# Gere par Ansible (role redis, environnement {{ gcl_env }}).
+{% set redis_ips = groups['redis_nodes'] | map('extract', hostvars, 'wg_ip') | list %}
+{% set app_ips = groups['app_nodes'] | map('extract', hostvars, 'wg_ip') | list %}
+{% set sentinel_ips = groups['sentinel_nodes'] | map('extract', hostvars, 'wg_ip') | list %}
+{% if inventory_hostname in groups['redis_nodes'] %}
+iifname "{{ wg_interface }}" ip saddr { {{ (redis_ips + app_ips + sentinel_ips) | unique | join(', ') }} } tcp dport { {{ redis_instances | map(attribute='port') | join(', ') }} } accept
+{% endif %}
+iifname "{{ wg_interface }}" ip saddr { {{ sentinel_ips | join(', ') }} } tcp dport {{ redis_sentinel_port }} accept

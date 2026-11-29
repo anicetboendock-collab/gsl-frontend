@@ -1,0 +1,63 @@
+NOTE DE SPÉCIFICATION
+NS-GCL-PORTAIL-ACCUEIL-2026
+Architecture de la Page d'Accueil — Portail Génération Contenu Local (GCL)
+1. Objet du document
+Cette note spécifie la structure de la page d'accueil du portail www.generationcontenulocal.cd, en particulier la hiérarchie entre les catégories d'utilisateurs professionnels du dispositif GCL et la campagne de financement participatif « Soutenir la Santé ». Elle complète les Fiches d'Enregistrement déjà transmises pour chaque profil, en précisant comment ces profils doivent être présentés et priorisés visuellement sur la page d'accueil.
+2. Structure générale : deux blocs distincts
+La page d'accueil s'organise en deux blocs de nature différente, non en une grille unique à six entrées :
+	•	Bloc 1 — Bandeau « Soutenir la Santé » : en tête de page, visuellement distinct, orienté conversion immédiate.
+	•	Bloc 2 — Grille des rôles professionnels : sous le bandeau, présentant les cinq catégories de participants au dispositif GCL.
+POURQUOI CETTE HIÉRARCHIE
+Un visiteur sans intention précise doit distinguer immédiatement deux logiques d'engagement différentes : rejoindre le dispositif professionnellement (engagement de moyen à long terme, dossier à constituer), ou soutenir une cause sanitaire immédiatement (aucun engagement de long terme, conversion rapide). Mélanger les deux dans une grille unique dilue la conversion sur la campagne santé, qui capitalise sur l'urgence et l'émotion propres à une cause sanitaire.
+
+3. Bloc 1 — Spécifications du bandeau « Soutenir la Santé »
+	•	Position : en tête de page (« hero »), au-dessus de la ligne de flottaison.
+	•	Identité visuelle : distincte de la charte GCL standard (vert), propre à la campagne — à définir séparément.
+	•	Bouton d'action : libellé « Je contribue » ou « Soutenir maintenant », menant à la Fiche d'Enregistrement Contributeur (FE-GCL-CONTRIBUTEUR-SANTE-2026).
+	•	Indicateur de progression ou d'impact : à afficher si les données sont disponibles (montant collecté, nombre de contributeurs, ou idéalement un indicateur d'impact concret tel que le nombre de personnes touchées par la lutte antipaludique à ce jour).
+ENCADRÉ DE VÉRIFICATION — référence à confirmer avant publication
+L'identité visuelle propre à la campagne santé (couleurs, visuel) et la source de données pour l'indicateur de progression ou d'impact ne sont pas encore définies. Ces éléments doivent être arrêtés avant le développement de ce bloc.
+
+4. Bloc 2 — Grille des rôles professionnels
+Présentée sous le bandeau santé, sous une forme de menu ou de grille plus sobre que le bloc 1. Chaque entrée renvoie à la Fiche d'Enregistrement correspondante.
+Intitulé sur le portail
+Fiche d'enregistrement correspondante
+PME
+FE-GCL-PME-2026
+Étudiants & Chercheurs
+FE-GCL-ETUDIANT-2026
+Chercheurs Indépendants
+FE-GCL-ETUDIANT-2026 (fiche commune, statut à sélectionner en section 1)
+Encadreurs Scientifiques
+FE-GCL-ENCADREUR-2026
+Laboratoires & Centres de Recherche
+FE-GCL-LABORATOIRE-2026
+Entreprises & Donneurs d'Ordres
+FE-GCL-DONNEUR-ORDRES-2026
+Détenteurs de Brevet Clé en Main
+FE-GCL-BREVET-2026
+Partenaires & Sponsors
+À construire — voir encadré ci-dessous
+
+PRÉCISION TECHNIQUE — entrée double vers une même fiche
+« Étudiants & Chercheurs » et « Chercheurs Indépendants » sont deux entrées distinctes sur le portail, pour des raisons de repérage par le visiteur, mais renvoient à la même Fiche d'Enregistrement (FE-GCL-ETUDIANT-2026). Le candidat y déclare son statut dès la première section ; le parcours de candidature, de recommandation et d'accompagnement reste identique pour les deux profils, à l'exception du parcours académique (section 2), qui s'adapte à l'absence d'inscription universitaire active pour un chercheur indépendant. Techniquement, les deux liens du portail peuvent pointer vers le même formulaire, avec pré-sélection du statut correspondant selon le lien cliqué.
+
+ENCADRÉ DE VÉRIFICATION — fiche à construire avant publication
+« Partenaires & Sponsors » désigne les contributeurs institutionnels de long terme (proches du Collège des Parrains Institutionnels), distincts des Entreprises & Donneurs d'Ordres qui déposent des verrous techniques précis — leur relation à GCL est plus large et moins transactionnelle. Ce profil doit être précisément défini et sa fiche construite avant que cette entrée ne soit rendue cliquable sur le portail.
+
+5. Bandeau santé — tableau de correspondance
+Intitulé sur le portail
+Fiche d'enregistrement correspondante
+Soutenir la Santé
+FE-GCL-CONTRIBUTEUR-SANTE-2026
+
+6. Priorités d'affichage
+	•	Priorité 1 : le bandeau santé doit être visible sans défilement (« above the fold ») sur ordinateur comme sur mobile.
+	•	Priorité 2 : la grille des rôles professionnels reste accessible en un seul défilement depuis le bandeau, sans navigation supplémentaire.
+	•	Priorité 3 : les deux blocs restent indépendants dans leur charte visuelle — aucun élément du bandeau santé ne doit être réutilisé pour les rôles professionnels, et inversement.
+7. Points encore ouverts
+ENCADRÉ DE VÉRIFICATION — référence à confirmer avant publication
+Trois points restent à trancher avant le développement complet du portail : (1) l'entité juridique destinataire des contributions de la campagne santé (Incubateur GCL ASBL, GCL Group SAS, ou structure propre à l'ECSM) ; (2) le seuil de vigilance renforcée pour l'origine des fonds (Fiche Contributeur, section 3) ; (3) l'éventualité d'un palier de contribution institutionnelle distinct pour les grandes entreprises ou bailleurs.
+
+8. Contact
+Incubateur Génération Contenu Local ASBL — www.generationcontenulocal.cd

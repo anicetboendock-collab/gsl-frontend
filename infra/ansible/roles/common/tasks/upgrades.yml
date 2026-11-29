@@ -1,0 +1,35 @@
+---
+- name: Activer les mises a jour automatiques
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+      APT::Periodic::AutocleanInterval "7";
+
+- name: Politique - correctifs de securite uniquement
+  ansible.builtin.template:
+    src: 52gcl-unattended-upgrades.j2
+    dest: /etc/apt/apt.conf.d/52gcl-unattended-upgrades
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Needrestart - redemarrage automatique des services concernes
+  ansible.builtin.copy:
+    dest: /etc/needrestart/conf.d/10-gcl.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Gere par Ansible (role common). "a" : redemarre automatiquement les
+      # services utilisant une bibliotheque mise a jour, SAUF PostgreSQL et
+      # Redis (redemarrage d'un primaire = coupure : fait lors de la fenetre
+      # de maintenance, apres bascule si necessaire).
+      $nrconf{restart} = 'a';
+      $nrconf{override_rc}{qr(^postgresql)} = 0;
+      $nrconf{override_rc}{qr(^gcl-redis)} = 0;
+      $nrconf{override_rc}{qr(^gcl-sentinel)} = 0;

@@ -1,0 +1,83 @@
+FICHE D'ENREGISTREMENT LABORATOIRE OU CENTRE DE RECHERCHE
+FE-GCL-LABORATOIRE-2026
+Triade d'Innovation — Structure d'accueil de la recherche — Programme Génération Contenu Local (GCL)
+N° de dossier (réservé GCL) :  
+Source de la candidature : ☐ Recommandation d'un encadreur scientifique déjà enregistré   ☐ Candidature institutionnelle spontanée   ☐ Sollicitation directe par GCL   ☐ Autre : ______________
+Type de candidature : ☐ Première soumission   ☐ Resoumission après ajournement (dossier précédent n°) : ______________
+CONFIDENTIALITÉ ET UTILISATION DES DONNÉES
+Les informations fournies dans cette fiche sont traitées de façon confidentielle par GCL et utilisées exclusivement pour l'examen de la candidature de la structure et l'affectation des binômes de la Triade d'Innovation.
+
+1. Identification de la structure — Obligatoire
+Nom du laboratoire ou centre de recherche :  
+Université ou institution de rattachement : ☐ UNIKIN   ☐ UPC   ☐ UNILU   ☐ UNIGA   ☐ Structure indépendante   ☐ Autre : ______________
+Faculté ou département de rattachement, le cas échéant :  
+Adresse complète du site :  
+Année de création de la structure :  
+2. Direction et point de contact — Obligatoire
+Nom et fonction du directeur ou responsable de la structure :  
+Nom et fonction du point de contact opérationnel pour GCL, si différent :  
+Téléphone / e-mail :  
+3. Domaine de recherche — Obligatoire
+Domaine principal : ☐ Ingénierie / Mines   ☐ Informatique   ☐ Agronomie   ☐ Chimie / Environnement   ☐ Gestion / Finance   ☐ Génie civil   ☐ Autre : ______________
+Axes ou thématiques de recherche précis couverts par la structure :  
+4. Maîtrise de la méthodologie GCL — Obligatoire
+L'accueil d'un binôme de la Triade d'Innovation diffère de l'accueil d'un étudiant dans le cadre d'un mémoire académique classique : les travaux menés visent une trajectoire entrepreneuriale (plan d'affaires, alignement IVP, commande ferme), non une production académique isolée. Cette section évalue la connaissance actuelle de la structure sur ce point, indépendamment de sa réputation scientifique.
+Concept propre à la méthodologie GCL
+Connaissance actuelle de la structure
+Finalité entrepreneuriale du Mémoire de Projet d'Entreprise (au-delà de la production scientifique classique)
+☐ Maîtrisée ☐ Partielle ☐ Inconnue à ce jour
+Triple encadrement (encadreur scientifique, parrain institutionnel, GCL) et rôle du laboratoire dans ce dispositif
+☐ Maîtrisée ☐ Partielle ☐ Inconnue à ce jour
+Jalons du parcours (J0 à J6) et calendrier associé
+☐ Maîtrisée ☐ Partielle ☐ Inconnue à ce jour
+
+La structure a-t-elle déjà accueilli un projet à visée entrepreneuriale ou d'incubation, distinct d'un encadrement académique classique ? ☐ Oui — préciser : ______________   ☐ Non
+5. Capacité d'accueil — Obligatoire
+Nombre de binômes GCL pouvant être accueillis simultanément, de façon réaliste :  
+Nombre de projets ou travaux actuellement en cours dans la structure, hors dispositif GCL :  
+Amplitude horaire d'accès habituelle : ☐ Heures ouvrées uniquement   ☐ Accès élargi (soir, week-end) possible sur demande   ☐ Accès continu
+La structure a-t-elle déjà accueilli un binôme GCL par le passé ? ☐ Oui   ☐ Non
+Si oui, combien de fois, et quelle a été l'issue de chaque accueil (mémoire soutenu, projet interrompu, autre) :  
+6. Infrastructure et équipements — Obligatoire
+Principaux équipements disponibles et pertinents pour les travaux de la Triade d'Innovation :  
+État général des équipements : ☐ Bon état, opérationnels   ☐ État mixte (préciser) : ______________   ☐ Besoins de mise à niveau identifiés
+Connexion internet disponible sur site : ☐ Oui, stable   ☐ Oui, instable   ☐ Non
+Alimentation électrique : ☐ Stable   ☐ Coupures fréquentes, avec solution de secours (groupe électrogène, autre)   ☐ Coupures fréquentes, sans solution de secours
+7. Sécurité, hygiène et conformité environnementale — Obligatoire
+La structure manipule-t-elle des produits chimiques, biologiques ou tout autre matériau à risque ? ☐ Oui   ☐ Non
+Si oui, des protocoles de sécurité écrits sont-ils en vigueur ? ☐ Oui, formalisés et affichés   ☐ Oui, mais informels   ☐ Non
+Équipements de protection individuelle disponibles pour les étudiants accueillis : ☐ Oui, en nombre suffisant   ☐ Partiellement   ☐ Non
+La structure dispose-t-elle d'une assurance responsabilité civile couvrant les accidents éventuels des personnes accueillies ? ☐ Oui   ☐ Non   ☐ À vérifier
+8. Vigilance et sauvegarde — Obligatoire
+☐ Le responsable de la structure certifie sur l'honneur qu'aucun signalement ou procédure liés à un comportement inapproprié envers des étudiants ou des mineurs n'a été porté à sa connaissance concernant le personnel de la structure.
+POURQUOI CETTE DÉCLARATION EXISTE
+Certains candidats admis à la Voie Recherche du dispositif GCL sont mineurs (Fiche d'Enregistrement Étudiant-Chercheur, section 1). Une structure d'accueil reçoit ces candidats sur son site, parfois en dehors des heures habituelles d'encadrement académique. Cette déclaration protège les étudiants accueillis et la crédibilité de l'ensemble du dispositif.
+
+9. Conflits d'intérêts institutionnels — Obligatoire
+La structure a-t-elle un accord d'exclusivité, de financement ou de partenariat avec une entreprise susceptible d'être à l'origine d'un verrou GCL ? ☐ Oui — préciser : ______________   ☐ Non
+Si oui, cet accord impose-t-il des restrictions sur la diffusion ou la propriété des résultats de recherche menés dans la structure :  
+10. Coordonnées de versement
+La structure sollicite-t-elle une compensation pour la mise à disposition de ses locaux ou équipements (frais d'utilisation, maintenance) ? ☐ Oui   ☐ Non, mise à disposition gracieuse
+Si oui, mode de versement souhaité : ☐ Compte bancaire institutionnel   ☐ Autre : ______________
+Numéro de compte :  
+Nom de la banque :  
+ENCADRÉ DE VÉRIFICATION — référence à confirmer avant publication
+La base de compensation éventuelle des structures d'accueil (frais forfaitaires, prise en charge des consommables, autre modalité) n'est pas encore arbitrée dans le corpus GCL et doit être tranchée avant toute diffusion externe de cette fiche.
+
+11. Documents à joindre
+	•	Attestation d'accréditation institutionnelle ou statuts de la structure
+	•	Inventaire des équipements disponibles
+	•	Attestation de fonction du responsable désigné en section 2
+	•	Copie de l'attestation d'assurance responsabilité civile, si disponible
+	•	Protocoles de sécurité écrits, si la structure manipule des produits à risque (section 7)
+12. Déclaration et engagement — Obligatoire
+☐ La structure accepte la devise « Incubateur des prospérités et valeurs partagées » et le principe de transparence du Programme GCL.
+☐ Le responsable certifie sur l'honneur l'exactitude des informations fournies dans la présente fiche, notamment concernant les équipements et la sécurité (sections 6 et 7).
+☐ Le responsable autorise GCL à vérifier les informations fournies, y compris par une visite du site si nécessaire.
+☐ Le responsable autorise GCL à traiter les données fournies aux fins décrites dans l'encadré de confidentialité en tête de document.
+Nom et signature du responsable :  
+Date :  
+Cachet de la structure :  
+Cadre réservé à GCL (usage interne)
+USAGE INTERNE — NE PAS REMPLIR PAR LE CANDIDAT
+Recevabilité : ☐ Recevable ☐ Ajournée ☐ Rejetée — Domaine confirmé : ______________ — Visite de site : ☐ Requise ☐ Effectuée, favorable ☐ Effectuée, réserves (préciser) : ______________ — Historique GCL vérifié : ☐ Oui ☐ Non ☐ Sans objet — Capacité d'accueil confirmée : ______________ binômes — Conformité sécurité jugée : ☐ Satisfaisante ☐ À améliorer avant accueil ☐ Bloquante — Conflit d'intérêts jugé bloquant : ☐ Oui ☐ Non — Suite donnée : ______________

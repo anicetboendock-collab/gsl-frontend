@@ -1,0 +1,446 @@
+    INCUBATEUR GÉNÉRATION CONTENU LOCAL (IGCL-ASBL) — PROGRAMME
+                     GÉNÉRATION CONTENU LOCAL
+
+            Spécification du dispositif de contrôle des classeurs du
+                                 Programme
+Identité des exemplaires · QR code et code-barres · Empreintes numériques · Comparaison au dépôt · Recalcul
+  par la plateforme · Vérification en ligne · Référence GCL-CLS-2026-01-DEV · Version 1, novembre 2026
+
+ Fiche du document
+ Intitulé                                                  Spécification du dispositif de contrôle des
+                                                           classeurs du Programme
+ Référence                                                 GCL-CLS-2026-01-DEV
+ Destinataire                                              Équipe de développement de la plateforme du
+                                                           Programme
+ Émetteur                                                  Incubateur Génération Contenu Local (IGCL-
+                                                           ASBL)
+ Pièces jointes                                            Classeur pilote GCL-DTI-2026-01-CLS déjà
+                                                           équipé du dispositif ; code de référence
+                                                           gcl_empreinte.py et gcl_verifier.py (annexes A
+                                                           et B)
+ Objet                                                     Garder le contrôle des classeurs téléchargés :
+                                                           savoir qui détient quel exemplaire, détecter toute
+                                                           modification et savoir exactement ce qui a été
+                                                           changé, ne retenir que les résultats recalculés
+                                                           par la plateforme
+ Propriété                                                 Contenu propriété de Génération Contenu Local
+
+
+ Lecture des encadrés
+ Les encadrés ambre rappellent une règle propre au Programme, à respecter strictement. Les
+ encadrés rouges signalent un point à valider par l’Incubateur : le développeur prévoit le
+ paramètre, la valeur par défaut est indiquée.
+
+
+1. Le principe
+Un utilisateur qui télécharge un classeur peut en modifier le contenu. Aucune protection d’Excel n’est
+inviolable, un QR code se copie, et des chiffres peuvent toujours être ressaisis dans un autre fichier.
+Le contrôle ne repose donc pas sur le fichier, mais sur le registre tenu par la plateforme. Le
+dispositif repose sur quatre éléments :
+  1.     une identité unique pour chaque exemplaire téléchargé, portée par une feuille « Contrôle »
+         (numéro, QR code, code-barres) et une feuille technique masquée ;
+  2.     la conservation par la plateforme de l’original de chaque exemplaire et de ses empreintes
+         numériques ;
+  3.     la comparaison cellule par cellule de tout fichier déposé avec l’original, qui dit exactement
+         ce qui a changé ;
+  4.     le recalcul de tous les résultats par la plateforme, à partir des seules données saisies, avec
+         les formules du modèle officiel.
+
+                        Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 1
+ Règle du Programme
+ Seuls les résultats recalculés par la plateforme font foi. Les classes, notes, indices (IVP, IPR…),
+ coûts et décisions affichés dans un fichier déposé ne sont jamais repris. Un classeur dont le numéro
+ ou les empreintes ne correspondent pas au registre de la plateforme n’a aucune valeur pour le
+ Programme. Les attestations sont délivrées sur les résultats de la plateforme.
+
+
+2. Les classeurs concernés
+Le dispositif s’applique à tous les classeurs téléchargeables depuis la plateforme, notamment :
+  •     le classeur du Dossier technique d’industrialisation (GCL-DTI-2026-01-CLS), déjà équipé et
+        fourni comme pilote ;
+  •     les classeurs de la Grille IVP-MPME ;
+  •     les calculateurs TCO (étudiants, MPME, donneurs d’ordres) ;
+  •     les classeurs ISF et IIAC du Pack Maturité ;
+  •     le classeur de simulation économique annexé à la Note technique ;
+  •     tout nouveau classeur produit par le Programme.
+L’équipe de développement établit, avec l’Incubateur, l’inventaire complet des classeurs et attribue à
+chacun un code d’outil (par exemple DTI-2026-01, IVP-MPME-V4, TCO-MPME).
+
+
+3. Les trois types d’exemplaires
+ Type                                 Définition                                Ce qui est contrôlé au dépôt
+ Modèle                               Exemplaire de référence d’un              Sert de référence pour la
+                                      outil, pour une version donnée.           structure et les formules
+                                      Il n’est jamais remis à un
+                                      utilisateur tel quel
+ Exemplaire de travail                Copie numérotée remise à un               La structure doit être identique
+                                      utilisateur pour qu’il saisisse           au modèle ; les données saisies
+                                      ses données (cas du classeur              peuvent changer et chaque
+                                      DTI, des calculateurs)                    changement est historisé
+ Résultat officiel                    Classeur produit par la                   Ni la structure ni les données
+                                      plateforme à partir de données            ne doivent changer ; toute
+                                      validées, remis comme pièce               modification rend le classeur «
+                                      d’un dossier ou d’une                     non conforme »
+                                      attestation
+
+
+4. La préparation d’un modèle
+Les auteurs des classeurs et l’équipe de développement respectent les règles suivantes pour chaque
+modèle :
+  •     format .xlsx uniquement, sans macro ni lien vers d’autres fichiers ;
+  •     fonctions compatibles avec Excel 2007 (SUMIFS, INDEX, MATCH, IFERROR,
+        SUMPRODUCT…), pour que le recalcul par la plateforme soit fiable ;
+  •     cellules de saisie déverrouillées (fond jaune clair, texte bleu) ; toutes les autres cellules
+        verrouillées, y compris les seuils et paramètres fixés par le Programme ;
+  •     une feuille « Contrôle », en deuxième position, selon la maquette du classeur pilote ;
+
+                        Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 2
+  •      une feuille « _identite » au statut très masqué (veryHidden), qui contient en colonne A les
+         clés et en colonne B les valeurs du tableau ci-dessous ;
+  •      un numéro de version de l’outil, incrémenté à chaque modification du modèle.
+ Clé (_identite, colonne A)                        Contenu
+ id_exemplaire                                     Identifiant unique de l’exemplaire
+                                                   (section 5.1)
+ outil                                             Code de l’outil
+ version_outil                                     Version du modèle
+ type                                              MODELE, TRAVAIL ou RESULTAT
+ delivre_le                                        Date et heure de délivrance (heure de
+                                                   Kinshasa)
+ titulaire                                         Identifiant interne du compte titulaire
+ empreinte_structure                               Empreinte de structure (section 6)
+ empreinte_donnees                                 Empreinte des données à la délivrance
+ algorithme                                        GCL-EMP-1
+ url_verification                                  Adresse de la page de vérification
+
+L’enregistrement du modèle. Chaque nouvelle version d’un modèle est déposée dans
+l’administration par un compte autorisé de l’Incubateur. La plateforme calcule et conserve son
+empreinte de structure de référence. Aucun exemplaire ne peut être délivré à partir d’un modèle
+non enregistré.
+
+
+5. La délivrance d’un exemplaire
+5.1 L’identifiant
+Format : GCL-CLS-[code de l’outil]-[numéro séquentiel sur 6 chiffres], par exemple GCL-CLS-
+DTI-2026-01-000123. Le numéro est attribué par la plateforme, unique et jamais réutilisé. Le modèle
+porte le suffixe MODELE.
+
+5.2 Les opérations, à chaque téléchargement
+  1.     Partir du modèle enregistré de la version en vigueur.
+  2.     Attribuer l’identifiant et renseigner la feuille « _identite » et la feuille « Contrôle » :
+         identifiant, outil, version, type, date de délivrance, titulaire (nom affiché en clair dans le
+         fichier, identifiant interne dans « _identite »), empreintes, adresse de vérification.
+  3.     Générer le QR code, qui encode l’adresse
+         https://generationcontenulocal.cd/verifier/classeur/{id_exemplaire}, et le code-barres Code
+         128, qui encode l’identifiant. Les insérer dans la feuille « Contrôle ».
+  4.     Protéger chaque feuille et la structure du classeur avec un mot de passe aléatoire propre à
+         l’exemplaire, conservé chiffré par la plateforme et jamais communiqué à l’utilisateur.
+         Autoriser seulement : la sélection des cellules, le redimensionnement des lignes et des
+         colonnes.
+  5.     Calculer l’empreinte des données à la délivrance et vérifier que l’empreinte de structure est
+         égale à celle du modèle enregistré.
+  6.     Conserver une copie exacte du fichier délivré et inscrire l’exemplaire au registre :
+         identifiant, outil, version, type, titulaire, date, empreintes, statut « délivré ».
+  7.     Journaliser l’opération.
+
+
+
+                        Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 3
+ Règle du Programme
+ Attention au recalcul après génération. Un fichier écrit par une bibliothèque comme openpyxl ne
+ contient pas les valeurs calculées des formules ; s’il est recalculé par LibreOffice, celui-ci
+ supprime la protection de la structure du classeur et ramène la feuille « _identite » de l’état
+ très masqué à l’état masqué. Après recalcul, la plateforme doit rétablir ces deux réglages dans le
+ fichier xl/workbook.xml, comme cela a été fait pour le classeur pilote, puis revérifier les
+ empreintes. LibreOffice réécrit aussi les formules (guillemets autour des noms de feuilles) : c’est
+ pourquoi l’algorithme d’empreinte normalise les formules (section 6).
+
+
+6. Les empreintes numériques (algorithme GCL-EMP-1)
+Une empreinte est un code de 64 caractères calculé à partir du contenu du classeur. Le moindre
+changement d’un caractère change l’empreinte. Deux empreintes sont calculées, avec l’algorithme
+SHA-256 :
+  •     l’empreinte de structure : la liste ordonnée des noms de feuilles, puis le contenu de toutes
+        les cellules verrouillées non vides (formules, libellés, seuils, paramètres) ;
+  •     l’empreinte des données : le contenu de toutes les cellules déverrouillées non vides (les
+        saisies de l’utilisateur).
+Les règles de calcul :
+  •     les feuilles « Contrôle » et « _identite » sont exclues ;
+  •     les cellules sont parcourues feuille par feuille, dans l’ordre du classeur, puis ligne par ligne et
+        colonne par colonne ;
+  •     chaque cellule produit une ligne Feuille!Cellule=valeur, encodée en UTF-8 ;
+  •     les nombres sont écrits sans décimale s’ils sont entiers, sinon avec 15 chiffres significatifs au
+        plus ;
+  •     les dates sont écrites au format ISO ;
+  •     les textes sont normalisés en Unicode (forme NFC) ;
+  •     les formules sont normalisées : guillemets simples autour des noms de feuilles supprimés,
+        préfixe _xlfn. supprimé, espaces supprimés et lettres en majuscules hors des chaînes de
+        caractères.
+Le code de référence figure en annexe A. Toute implémentation de la plateforme doit donner
+exactement les mêmes empreintes que ce code sur le classeur pilote :
+
+ Classeur pilote GCL-DTI-2026-01-CLS
+ (modèle)                                                   Empreinte attendue
+ Structure                                                  7c7b8fefba96e97b348196b0c2065f5f34b9890cc
+                                                            315ecf9a165a5fd4aee12d2
+ Données à la délivrance                                    b042673f0b85977df290ce49fe396362daa41692
+                                                            c47665ab8bcfd891d0bc9cf0
+
+
+7. Le dépôt d’un classeur
+7.1 Les contrôles, dans l’ordre
+  1.    Le fichier : format .xlsx, taille de 10 Mo au plus, aucune macro, aucun lien externe. Sinon :
+        refus.
+
+
+
+                         Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 4
+  2.    L’identité : présence de la feuille « _identite » et d’un identifiant connu du registre. Sinon :
+        refus, avec le message « Exemplaire inconnu : téléchargez un exemplaire depuis votre compte
+        ».
+  3.    Le titulaire : l’exemplaire appartient au compte qui dépose, ou ce compte a reçu une
+        délégation du titulaire. Sinon : refus.
+  4.    Le statut : l’exemplaire n’est ni révoqué ni d’une version d’outil retirée. Sinon : refus, avec
+        l’invitation à télécharger un nouvel exemplaire.
+  5.    La structure : l’empreinte de structure du fichier déposé est égale à celle du modèle
+        enregistré. Sinon : refus, avec la liste des cellules verrouillées modifiées.
+  6.    Les données : comparaison cellule par cellule avec la dernière version enregistrée de
+        l’exemplaire.
+
+7.2 Les issues
+ Situation                             Exemplaire de travail                     Résultat officiel
+ Structure modifiée                    Refus ; rapport des cellules en           Statut « non conforme » ;
+                                       cause ; l’utilisateur repart d’un         rapport des écarts
+                                       exemplaire neuf
+ Données modifiées, structure          Accepté : nouvelle version                Statut « non conforme » ;
+ intacte                               enregistrée, avec la liste des            rapport des écarts
+                                       cellules modifiées (avant,
+                                       après)
+ Aucune modification                   Accepté, sans nouvelle version            Statut « conforme »
+
+7.3 Le rapport de comparaison
+Pour chaque écart, le rapport indique : la nature (STRUCTURE ou DONNÉE), la feuille, la cellule, le
+libellé de la ligne et de la colonne (lu dans les en-têtes du tableau), la valeur avant et la valeur après.
+Il est affiché à l’écran, téléchargeable en PDF et conservé avec la version. Exemple produit par le
+code de référence (annexe B) sur un exemplaire pilote dont on a modifié une formule et un prix :
+Identifiant : GCL-CLS-DTI-2026-01-MODELE | structure conforme : False | données identiques :
+False
+STRUCTURE Gamme!H8 : '=IF(G8="","",G8+N(F8)/PARAMÈTRES!$B$5)' -> '=G8'
+DONNEE Nomenclature!M11 : '38' -> '30'
+
+
+8. Le recalcul par la plateforme
+La plateforme ne lit jamais les résultats calculés dans le fichier déposé. Elle procède par
+réinjection :
+  1.    elle prend le modèle enregistré de la même version d’outil ;
+  2.    elle y recopie uniquement les valeurs des cellules déverrouillées du fichier déposé ;
+  3.    elle recalcule le classeur avec son propre moteur, dans un environnement isolé ;
+  4.    elle lit les résultats (coûts, IPR, décisions, synthèse, classes) et les enregistre comme résultats
+        officiels de la version ;
+  5.    elle compare ces résultats à ceux affichés dans le fichier déposé : un écart est signalé dans le
+        rapport comme « Résultat affiché différent du résultat recalculé » et alerte le responsable du
+        suivi.
+ Règle du Programme
+ Sécurité. Les fichiers déposés sont des données non fiables. Ils sont traités dans un environnement
+ isolé, sans accès au réseau, avec des limites de temps et de mémoire (protection contre les archives
+
+                         Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 5
+ Règle du Programme
+ piégées). Aucune formule du fichier déposé n’est exécutée : seules les valeurs saisies sont reprises.
+ Lors de tout export (CSV, tableur), les valeurs commençant par =, +, - ou @ sont neutralisées pour
+ éviter l’injection de formules.
+
+
+9. La page de vérification en ligne
+L’adresse. /verifier/classeur/{id_exemplaire}, ouverte par le QR code.
+Pour le public, la page affiche seulement :
+  •     « Exemplaire authentique » ou « Aucun exemplaire ne porte ce numéro » ;
+  •     l’outil, la version, le type, la date de délivrance ;
+  •     le statut : délivré, déposé (version n), résultat officiel conforme, non conforme, révoqué ;
+  •     les initiales du titulaire, jamais son nom complet ni le contenu du classeur.
+Pour le titulaire, l’Incubateur et les partenaires autorisés (connexion obligatoire), la page permet
+en plus de déposer un fichier pour le comparer à l’exemplaire enregistré, de consulter l’historique
+des versions et de télécharger les rapports de comparaison.
+Limiter les vérifications à 30 par minute et par adresse IP. Un numéro révoqué affiche « Exemplaire
+révoqué le [date] ».
+
+
+10. L’historique, la révocation et les nouvelles versions
+  •     L’historique : chaque version déposée est conservée avec ses empreintes, la date, l’auteur du
+        dépôt et son rapport de comparaison. Le titulaire et les responsables du suivi peuvent
+        comparer deux versions quelconques.
+  •     La révocation : l’Incubateur peut révoquer un exemplaire (soupçon de fraude, compte
+        clôturé, erreur de délivrance), avec un motif. Le statut apparaît sur la page de vérification.
+  •     Une nouvelle version d’outil : la plateforme propose au titulaire de transférer ses données
+        de l’ancien exemplaire vers un nouvel exemplaire de la nouvelle version, par réinjection des
+        cellules de saisie, avec un rapport des cellules transférées et de celles qui n’ont pas
+        d’équivalent.
+ Point à valider
+ Paramètres à confirmer par l’Incubateur, avec leurs valeurs par défaut proposées : durée
+ d’acceptation des exemplaires d’une version d’outil remplacée : 90 jours après la mise en ligne de
+ la nouvelle version (delai_version_precedente_jours = 90) ; durée de conservation des
+ exemplaires, versions et rapports : 10 ans après la clôture du dossier, comme le registre des preuves
+ (conservation_annees = 10) ; taille maximale d’un fichier déposé : 10 Mo (taille_max_mo = 10).
+
+
+11. Les limites du dispositif
+Le dispositif ne peut pas empêcher un utilisateur de lire son classeur, de le copier, ni de ressaisir ses
+chiffres dans un autre fichier. Il ne cherche pas à le faire. Il garantit en revanche que tout fichier
+présenté au Programme est rapproché de son original, que toute modification est détectée et
+décrite, et que seuls les résultats recalculés par la plateforme comptent. C’est cette règle,
+appliquée sans exception, qui protège la valeur des attestations du Programme.
+
+
+
+
+                         Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 6
+12. Les tests de recette
+ N°                              Scénario                                  Résultat attendu
+ T1                              Calculer les empreintes du                Empreintes identiques à celles
+                                 classeur pilote avec                      de la section 6
+                                 l’implémentation de la
+                                 plateforme
+ T2                              Télécharger deux exemplaires              Deux identifiants différents ;
+                                 du même outil depuis deux                 QR codes et codes-barres
+                                 comptes                                   différents ; deux lignes au
+                                                                           registre
+ T3                              Scanner le QR code d’un                   Ouverture de sa page de
+                                 exemplaire                                vérification
+ T4                              Ouvrir un exemplaire dans                 Refus d’Excel (feuille
+                                 Excel et tenter de modifier une           protégée)
+                                 formule
+ T5                              Déposer un exemplaire dont un             Accepté ; nouvelle version ;
+                                 prix a été modifié                        rapport : 1 écart DONNÉE
+                                                                           avec l’ancienne et la nouvelle
+                                                                           valeur
+ T6                              Déposer un exemplaire dont                Refusé ; rapport : 1 écart
+                                 une formule a été modifiée                STRUCTURE
+                                 (protection retirée par un outil
+                                 externe)
+ T7                              Déposer un exemplaire dont la             Refusé : exemplaire inconnu
+                                 feuille « _identite » a été
+                                 supprimée
+ T8                              Déposer l’exemplaire d’un                 Refusé
+                                 autre titulaire, sans délégation
+ T9                              Déposer un fichier .xlsm ou               Refusé
+                                 contenant un lien externe
+ T10                             Déposer un exemplaire dont un             Refusé pour modification de
+                                 résultat affiché a été falsifié           structure ; le résultat officiel est
+                                 (valeur tapée à la place d’une            celui recalculé par la
+                                 formule)                                  plateforme
+ T11                             Modifier les données d’un                 Statut « non conforme » ;
+                                 résultat officiel et le faire             rapport des écarts
+                                 vérifier
+ T12                             Vérifier un numéro inconnu et             « Aucun exemplaire ne porte
+                                 un numéro révoqué                         ce numéro » ; « Exemplaire
+                                                                           révoqué le [date] »
+ T13                             Publier une nouvelle version              Transfert des données
+                                 d’outil                                   proposé ; ancienne version
+                                                                           acceptée pendant le délai
+                                                                           paramétré, puis refusée
+ T14                             Exporter un tableau contenant             Valeur neutralisée dans
+                                 une valeur commençant par « =             l’export
+                                 »
+
+
+
+                   Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 7
+Annexe A — Code de référence : calcul des empreintes (gcl_empreinte.py)
+"""Empreintes de contrôle des classeurs GCL (algorithme de référence).
+Structure : noms et ordre des feuilles + contenu de toutes les cellules verrouillées non vides.
+Données : contenu de toutes les cellules déverrouillées (cellules de saisie) non vides.
+Feuilles exclues : 'Contrôle' et '_identite'. Hachage SHA-256, encodage UTF-8."""
+import hashlib, unicodedata, datetime
+EXCLUES = {'Contrôle', '_identite'}
+
+import re
+def _norm_formule(f):
+  """Forme canonique d'une formule : sans guillemets simples autour des noms de feuilles,
+  sans espaces et en majuscules hors des chaînes de caractères, sans préfixe _xlfn."""
+  parts = re.split(r'("(?:[^"]|"")*")', f)
+  out = []
+  for i, p in enumerate(parts):
+     if i % 2 == 1:
+         out.append(p)
+     else:
+         p = re.sub(r"'((?:[^']|'')+)'!", lambda m: m.group(1).replace("''", "'") + '!', p)
+         p = p.replace('_xlfn.', '')
+         out.append(re.sub(r'\s+', '', p).upper())
+  return ''.join(out)
+
+def _norm(v):
+  if isinstance(v, str) and v.startswith('='):
+      return unicodedata.normalize('NFC', _norm_formule(v))
+  if isinstance(v, bool):
+      return 'TRUE' if v else 'FALSE'
+  if isinstance(v, (int, float)):
+      f = float(v)
+      return str(int(f)) if f.is_integer() else format(f, '.15g')
+  if isinstance(v, (datetime.datetime, datetime.date)):
+      return v.isoformat()
+  return unicodedata.normalize('NFC', str(v))
+
+def empreintes(wb):
+  s, d = hashlib.sha256(), hashlib.sha256()
+  feuilles = [ws for ws in wb.worksheets if ws.title not in EXCLUES]
+  s.update(('FEUILLES|' + '|'.join(ws.title for ws in feuilles) + '\n').encode())
+  for ws in feuilles:
+     for row in ws.iter_rows():
+        for c in row:
+          if c.value is None or (isinstance(c.value, str) and c.value == ''):
+             continue
+          ligne = f'{ws.title}!{c.coordinate}={_norm(c.value)}\n'.encode()
+          (s if c.protection.locked else d).update(ligne)
+  return s.hexdigest(), d.hexdigest()
+
+def cellules(wb):
+  """Dictionnaire {(feuille, cellule): (verrouillée, valeur normalisée)} pour la comparaison cellule
+par cellule."""
+  out = {}
+  for ws in wb.worksheets:
+
+                         Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 8
+    if ws.title in EXCLUES: continue
+    for row in ws.iter_rows():
+       for c in row:
+         if c.value is None or c.value == '': continue
+         out[(ws.title, c.coordinate)] = (c.protection.locked, _norm(c.value))
+  return out
+
+
+Annexe B — Code de référence : comparaison au dépôt (gcl_verifier.py)
+"""Vérification d'un classeur déposé par rapport à l'original conservé par la plateforme
+(référence)."""
+import sys
+from openpyxl import load_workbook
+from gcl_empreinte import empreintes, cellules
+
+def verifier(original, depose):
+  wo, wd = load_workbook(original), load_workbook(depose)
+  rapport = {'id_original': wo['_identite']['B1'].value if '_identite' in wo.sheetnames else None,
+          'id_depose': wd['_identite']['B1'].value if '_identite' in wd.sheetnames else None}
+  so, do_ = empreintes(wo); sd, dd = empreintes(wd)
+  rapport['structure_conforme'] = (so == sd)
+  rapport['donnees_identiques'] = (do_ == dd)
+  co, cd = cellules(wo), cellules(wd)
+  ecarts = []
+  for k in sorted(set(co) | set(cd)):
+     a, b = co.get(k), cd.get(k)
+     if a == b: continue
+     verrou = (a or b)[0]
+     ecarts.append({'feuille': k[0], 'cellule': k[1], 'nature': 'STRUCTURE' if verrou else 'DONNEE',
+               'avant': a[1] if a else None, 'apres': b[1] if b else None})
+  rapport['ecarts'] = ecarts
+  return rapport
+
+if __name__ == '__main__':
+   r = verifier(sys.argv[1], sys.argv[2])
+   print('Identifiant :', r['id_depose'], '| structure conforme :', r['structure_conforme'], '| données
+identiques :', r['donnees_identiques'])
+   for e in r['ecarts']:
+      print(f"{e['nature']:9} {e['feuille']}!{e['cellule']} : {e['avant']!r} -> {e['apres']!r}")
+
+
+
+
+                          Dispositif de contrôle des classeurs — GCL-CLS-2026-01-DEV — page 9
+

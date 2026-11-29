@@ -1,0 +1,149 @@
+---
+# Restauration pgBackRest dans le repertoire de donnees LOCAL. Utilise par :
+#   - la reconstruction complete (rebuild.yml, pg_bootstrap_from_backup) ;
+#   - playbooks/restore-postgres.yml (instant donne, exercice ou production).
+# Variables : pg_restore_target_time (optionnelle, "AAAA-MM-JJ HH:MM:SS+00").
+#
+# REGLE : on ne presume JAMAIS qu'une sauvegarde existe. L'inventaire du
+# depot est lu et verifie AVANT toute etape destructive ; l'ancien repertoire
+# de donnees est deplace, jamais supprime.
+
+- name: Inventaire du depot pgBackRest (avant toute action destructive)
+  ansible.builtin.command: >-
+    pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf
+    --stanza={{ pgbackrest_stanza }} info --output=json
+  become: true
+  become_user: postgres
+  register: pg_restore_info
+  changed_when: false
+
+- name: Lire l'inventaire
+  ansible.builtin.set_fact:
+    pg_restore_stanza: "{{ pg_restore_info.stdout | from_json | first }}"
+
+- name: Exiger un depot sain et au moins une sauvegarde
+  ansible.builtin.assert:
+    that:
+      - pg_restore_stanza.status.code == 0
+      - pg_restore_stanza.backup | default([]) | length > 0
+    fail_msg: >-
+      Depot pgBackRest inutilisable ou vide (statut {{ pg_restore_stanza.status.code }} :
+      {{ pg_restore_stanza.status.message }}). Restauration ANNULEE, rien n'a ete modifie.
+
+- name: Convertir l'instant cible en horodatage
+  ansible.builtin.command: date -u -d "{{ pg_restore_target_time }}" +%s
+  register: pg_restore_target_epoch
+  changed_when: false
+  when: pg_restore_target_time | default('') | length > 0
+
+- name: Exiger une sauvegarde terminee AVANT l'instant cible
+  ansible.builtin.assert:
+    that:
+      - pg_restore_stanza.backup | map(attribute='timestamp') | map(attribute='stop') | select('le', pg_restore_target_epoch.stdout | int) | list | length > 0
+    fail_msg: >-
+      Aucune sauvegarde ne se termine avant {{ pg_restore_target_time }} : la
+      restauration a cet instant est impossible. Rien n'a ete modifie.
+  when: pg_restore_target_time | default('') | length > 0
+
+- name: Resume de la sauvegarde disponible la plus recente
+  ansible.builtin.debug:
+    msg: >-
+      {{ pg_restore_stanza.backup | length }} sauvegarde(s) ; plus recente :
+      {{ (pg_restore_stanza.backup | last).label }} ;
+      WAL archive jusqu'a {{ (pg_restore_stanza.archive | last).max | default('?') }}
+
+- name: Arreter PostgreSQL local
+  ansible.builtin.systemd_service:
+    name: "{{ pg_service }}"
+    state: stopped
+
+- name: Taille du repertoire de donnees actuel et espace libre
+  ansible.builtin.shell: |
+    set -o pipefail
+    used=$(du -sk {{ pg_data_dir }} 2>/dev/null | cut -f1 || echo 0)
+    free=$(df -Pk {{ pg_data_dir | dirname }} | awk 'NR==2 {print $4}')
+    echo "${used:-0} ${free}"
+  args:
+    executable: /bin/bash
+  register: pg_restore_space
+  changed_when: false
+
+- name: Refuser si l'ancien repertoire ne peut pas etre conserve
+  ansible.builtin.assert:
+    that: >-
+      (pg_restore_space.stdout.split()[0] | int) * 2 < (pg_restore_space.stdout.split()[1] | int)
+      or (pg_restore_discard_old_data | default(false) | bool)
+    fail_msg: >-
+      Espace disque insuffisant pour conserver l'ancien repertoire de donnees a cote de la
+      restauration. Liberer de l'espace, ou copier ailleurs {{ pg_data_dir }} puis relancer
+      avec -e pg_restore_discard_old_data=true.
+
+- name: Mettre de cote l'ancien repertoire de donnees
+  ansible.builtin.command: >-
+    mv {{ pg_data_dir }} {{ pg_data_dir }}.pre-restore-{{ ansible_facts['date_time']['iso8601_basic_short'] }}
+  args:
+    removes: "{{ pg_data_dir }}"
+  changed_when: true
+  when: not (pg_restore_discard_old_data | default(false) | bool)
+
+- name: Vider le repertoire (uniquement si explicitement autorise)
+  ansible.builtin.file:
+    path: "{{ pg_data_dir }}"
+    state: absent
+  when: pg_restore_discard_old_data | default(false) | bool
+
+- name: Repertoire de donnees vide
+  ansible.builtin.file:
+    path: "{{ pg_data_dir }}"
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: "0700"
+
+- name: Restaurer (derniere sauvegarde + WAL, ou instant donne)
+  ansible.builtin.command: >-
+    pgbackrest --config=/etc/pgbackrest/pgbackrest-local.conf
+    --stanza={{ pgbackrest_stanza }}
+    {% if pg_restore_target_time | default('') | length > 0 %}
+    --type=time "--target={{ pg_restore_target_time }}" --target-action=promote
+    {% endif %}
+    restore
+  become: true
+  become_user: postgres
+  changed_when: true
+
+- name: Demarrer PostgreSQL (rejeu du WAL puis promotion)
+  ansible.builtin.systemd_service:
+    name: "{{ pg_service }}"
+    state: started
+
+- name: Attendre la fin du rejeu et la promotion
+  ansible.builtin.command: psql -p {{ pg_port }} -tAXc "select pg_is_in_recovery()"
+  become: true
+  become_user: postgres
+  register: pg_restore_recovery
+  until: pg_restore_recovery.rc == 0 and pg_restore_recovery.stdout | trim == 'f'
+  retries: 180
+  delay: 10
+  changed_when: false
+
+- name: Controle d'integrite rapide apres restauration
+  ansible.builtin.command: >-
+    psql -p {{ pg_port }} -d {{ pg_app_db }} -tAXc
+    "select count(*) from pg_class where relkind = 'r' and relnamespace = 'public'::regnamespace"
+  become: true
+  become_user: postgres
+  register: pg_restore_tables
+  changed_when: false
+
+- name: Resultat
+  ansible.builtin.debug:
+    msg: "Restauration terminee : {{ pg_restore_tables.stdout | trim }} table(s) dans {{ pg_app_db }}."
+
+- name: Marquer le cluster comme initialise par GCL
+  ansible.builtin.copy:
+    dest: "/var/lib/postgresql/.gcl-{{ pg_version }}-{{ pg_cluster }}-initialized"
+    owner: postgres
+    group: postgres
+    mode: "0640"
+    content: "restaure le {{ ansible_facts['date_time']['iso8601'] }}\n"
