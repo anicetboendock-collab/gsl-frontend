@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -36,6 +37,8 @@ export interface ModalProps {
   locked?: boolean;
   /** Fermer en cliquant sur le fond. Désactivé par défaut : on évite de perdre une saisie. */
   closeOnBackdrop?: boolean;
+  /** Icône décorative (lucide) affichée à gauche du titre, dans une pastille aux couleurs de la charte. */
+  icon?: ReactNode;
   className?: string;
 }
 
@@ -49,8 +52,10 @@ export function Modal({
   size = "md",
   locked = false,
   closeOnBackdrop = false,
+  icon,
   className,
 }: ModalProps) {
+  const reduceMotion = useReducedMotion();
   const titleId = useId();
   const descId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -109,57 +114,85 @@ export function Modal({
     };
   }, [open]);
 
-  if (!open || typeof document === "undefined") return null;
+  if (typeof document === "undefined") return null;
+
+  // Transitions courtes ; sans mouvement (opacité seule, quasi instantanée) si l'utilisateur le demande.
+  const fade = { duration: reduceMotion ? 0 : 0.18, ease: "easeOut" } as const;
+  const panelInitial = reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 };
+  const panelShown = reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 };
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
-      onMouseDown={(event) => {
-        if (closeOnBackdrop && !locked && event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={description ? descId : undefined}
-        tabIndex={-1}
-        className={cn(
-          "flex h-full w-full flex-col overflow-hidden bg-surface text-foreground shadow-xl outline-none sm:h-auto sm:max-h-[90vh] sm:rounded-2xl",
-          SIZE_CLASSES[size],
-          className,
-        )}
-      >
-        <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-          <div>
-            <h2 id={titleId} className="font-serif text-xl font-semibold">
-              {title}
-            </h2>
-            {description && (
-              <p id={descId} className="mt-1 text-sm text-muted-foreground">
-                {description}
-              </p>
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={fade}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
+          onMouseDown={(event) => {
+            if (closeOnBackdrop && !locked && event.target === event.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            aria-describedby={description ? descId : undefined}
+            tabIndex={-1}
+            initial={panelInitial}
+            animate={panelShown}
+            exit={panelInitial}
+            transition={fade}
+            className={cn(
+              "flex h-full w-full flex-col overflow-hidden border-t-4 border-accent bg-surface text-foreground shadow-xl outline-none sm:h-auto sm:max-h-[90vh] sm:rounded-2xl",
+              SIZE_CLASSES[size],
+              className,
             )}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={locked}
-            aria-label="Fermer"
-            className="focus-ring -mr-2 rounded-lg p-2 text-muted-foreground hover:bg-surface-muted disabled:opacity-50 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
           >
-            <X className="h-5 w-5" aria-hidden />
-          </button>
-        </header>
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
-        {footer && (
-          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-surface px-5 py-3">
-            {footer}
-          </footer>
-        )}
-      </div>
-    </div>,
+            <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
+              <div className="flex min-w-0 items-start gap-3">
+                {icon && (
+                  <span
+                    aria-hidden
+                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary [&_svg]:h-5 [&_svg]:w-5"
+                  >
+                    {icon}
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <h2 id={titleId} className="font-display text-xl font-semibold leading-snug text-heading">
+                    {title}
+                  </h2>
+                  {description && (
+                    <p id={descId} className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {description}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={locked}
+                aria-label="Fermer"
+                className="focus-ring -mr-2 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground disabled:opacity-50 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11"
+              >
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            </header>
+            <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
+            {footer && (
+              <footer className="flex flex-col-reverse gap-2 border-t border-border bg-surface px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_12px_-8px_rgba(0,0,0,0.25)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:px-6 sm:shadow-none">
+                {footer}
+              </footer>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
     document.body,
   );
 }

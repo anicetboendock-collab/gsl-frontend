@@ -96,7 +96,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <p className="mt-5 font-semibold text-foreground">Incubateur Génération Contenu Local</p>
             <p className="text-muted-foreground">Boulevard Sendwe n° 5058, Kalamu, Kinshasa, République démocratique du Congo</p>
             <div className="mt-6 overflow-hidden rounded-lg border border-border">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-left text-sm [&_tbody_tr:hover]:bg-surface-muted/60">
                 <thead className="bg-ink text-ink-foreground">
                   <tr>
                     <th scope="col" className="w-2/5 px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em]">
@@ -183,13 +183,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section id="ecrivez-nous" className="scroll-mt-24 bg-surface-muted py-16 sm:py-20">
+      <section id="ecrivez-nous" className="scroll-mt-24 border-t-4 border-accent bg-surface-muted py-16 sm:py-20">
         <div className="container max-w-3xl">
           <Kicker />
           <h2 className="font-display text-display-md font-bold text-foreground">Écrivez-nous</h2>
           <p className="mt-3 text-muted-foreground">
             Un court formulaire en trois étapes s&apos;ouvre dans une fenêtre : choisissez l&apos;objet de votre message,
-            il sera transmis directement à la bonne personne.
+            il sera transmis directement à la bonne personne. Nous lisons chaque message avec attention.
           </p>
           <div className="mt-8">
             <ContactFormModal
