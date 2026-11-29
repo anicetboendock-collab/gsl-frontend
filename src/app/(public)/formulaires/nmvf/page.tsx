@@ -35,7 +35,7 @@ export default function NmvfPage() {
         </>
       }
     >
-      <ConfiguredForm slug="nmvf" />
+      <ConfiguredForm slug="nmvf" defaultOpen />
     </FormPage>
   );
 }

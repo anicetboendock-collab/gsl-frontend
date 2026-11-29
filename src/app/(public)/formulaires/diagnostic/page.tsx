@@ -30,7 +30,7 @@ export default function DiagnosticPage() {
         </>
       }
     >
-      <ConfiguredForm slug="diagnostic" />
+      <ConfiguredForm slug="diagnostic" defaultOpen />
     </FormPage>
   );
 }

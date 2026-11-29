@@ -20,7 +20,7 @@ export default function PartenariatPage() {
         </>
       }
     >
-      <ConfiguredForm slug="partenariat" />
+      <ConfiguredForm slug="partenariat" defaultOpen />
     </FormPage>
   );
 }

@@ -22,7 +22,7 @@ export default function CampusTourPage() {
         </>
       }
     >
-      <ConfiguredForm slug="campus-tour" />
+      <ConfiguredForm slug="campus-tour" defaultOpen />
     </FormPage>
   );
 }

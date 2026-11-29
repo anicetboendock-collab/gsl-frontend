@@ -39,7 +39,7 @@ export default function SignalerSollicitationPage() {
         </>
       }
     >
-      <SolicitationReportForm />
+      <SolicitationReportForm defaultOpen />
     </FormPage>
   );
 }

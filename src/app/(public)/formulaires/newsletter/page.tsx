@@ -12,7 +12,7 @@ export default async function NewsletterPage({ searchParams }: { searchParams: P
   const list = liste === "agenda" ? "agenda" : "actualites";
   return (
     <FormPage title={list === "agenda" ? "Recevoir l'agenda par courriel" : "Recevoir les actualités par courriel"}>
-      <NewsletterForm initialList={list} />
+      <NewsletterForm initialList={list} defaultOpen />
     </FormPage>
   );
 }

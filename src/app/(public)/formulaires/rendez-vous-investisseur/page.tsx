@@ -26,7 +26,7 @@ export default function RendezVousInvestisseurPage() {
         </>
       }
     >
-      <ConfiguredForm slug="rendez-vous-investisseur" />
+      <ConfiguredForm slug="rendez-vous-investisseur" defaultOpen />
     </FormPage>
   );
 }

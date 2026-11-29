@@ -49,7 +49,7 @@ export default function CashFlowInvestisseursPage() {
         </>
       }
     >
-      <ConfiguredForm slug="cash-flow-direct-investisseurs" />
+      <ConfiguredForm slug="cash-flow-direct-investisseurs" defaultOpen />
     </FormPage>
   );
 }

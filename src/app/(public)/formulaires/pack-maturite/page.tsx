@@ -36,7 +36,7 @@ export default function PackMaturitePage() {
         </>
       }
     >
-      <ConfiguredForm slug="pack-maturite" />
+      <ConfiguredForm slug="pack-maturite" defaultOpen />
     </FormPage>
   );
 }

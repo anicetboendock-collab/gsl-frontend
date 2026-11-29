@@ -58,7 +58,7 @@ export default function DonnerVotreAvisPage() {
               </p>
             </Callout>
             <div className="min-w-0">
-              <NewsletterForm initialList="actualites" />
+              <NewsletterForm initialList="actualites" label="Être prévenu de l'ouverture" />
             </div>
           </div>
         </Section>

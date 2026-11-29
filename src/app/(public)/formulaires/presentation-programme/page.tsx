@@ -26,7 +26,7 @@ export default function PresentationProgrammePage() {
         </>
       }
     >
-      <ConfiguredForm slug="presentation-programme" />
+      <ConfiguredForm slug="presentation-programme" defaultOpen />
     </FormPage>
   );
 }

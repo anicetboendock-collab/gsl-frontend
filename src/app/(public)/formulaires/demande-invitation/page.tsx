@@ -88,7 +88,7 @@ export default async function DemandeInvitationPage({ searchParams }: { searchPa
         </div>
       }
     >
-      <InvitationForm eventId={event.id} />
+      <InvitationForm eventId={event.id} defaultOpen />
     </FormPage>
   );
 }

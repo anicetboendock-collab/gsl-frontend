@@ -29,7 +29,7 @@ export default function DemandePresentationPage() {
         </>
       }
     >
-      <ConfiguredForm slug="demande-presentation" />
+      <ConfiguredForm slug="demande-presentation" defaultOpen />
     </FormPage>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import { Download, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
+import { FormLauncher } from "@/components/public-forms/form-launcher";
 import {
   CFD_INVESTOR_TYPES,
   COMPANY_STATUSES,
@@ -57,6 +58,10 @@ export interface FormReceipt {
 
 interface FormConfig {
   endpoint: string;
+  /** Titre de la modale. */
+  title: string;
+  /** Formulaire long : étapes (noms de champs) ; sans `steps`, une seule étape. */
+  steps?: { label: string; fields: string[] }[];
   submitLabel: string;
   successTitle: string;
   fields: FieldDef[];
@@ -95,6 +100,7 @@ const standardSuccess = () => (
 export const FORM_CONFIGS = {
   "pack-maturite": {
     endpoint: "/formulaires/pack-maturite",
+    title: "Recevoir le Pack Maturité 2027",
     submitLabel: "Recevoir le Pack Maturité 2027",
     successTitle: "Votre demande est enregistrée",
     fields: [NAME, COMPANY, { ...EMAIL, wide: true }],
@@ -115,6 +121,7 @@ export const FORM_CONFIGS = {
   },
   "demande-presentation": {
     endpoint: "/formulaires/demande-presentation",
+    title: "Demande de présentation",
     submitLabel: "Demander une présentation",
     successTitle: "Votre demande de présentation est enregistrée",
     fields: [NAME, COMPANY, FUNCTION, EMAIL, PHONE, { ...MESSAGE, label: "Vos attentes" }],
@@ -122,6 +129,8 @@ export const FORM_CONFIGS = {
   },
   diagnostic: {
     endpoint: "/formulaires/diagnostic",
+    title: "Demande de diagnostic",
+    steps: [{ label: "Vous", fields: "fullName company function email phone".split(" ") }, { label: "Votre demande", fields: "sector message".split(" ") }],
     submitLabel: "Demander un diagnostic",
     successTitle: "Votre demande de diagnostic est enregistrée",
     fields: [
@@ -137,6 +146,8 @@ export const FORM_CONFIGS = {
   },
   "rendez-vous-investisseur": {
     endpoint: "/formulaires/rendez-vous-investisseur",
+    title: "Rendez-vous investisseur",
+    steps: [{ label: "Vous", fields: "fullName organization investorType email phone".split(" ") }, { label: "Votre demande", fields: "preferredPeriod message".split(" ") }],
     submitLabel: "Prendre rendez-vous",
     successTitle: "Votre demande de rendez-vous est enregistrée",
     fields: [
@@ -152,6 +163,7 @@ export const FORM_CONFIGS = {
   },
   "presentation-programme": {
     endpoint: "/formulaires/presentation-programme",
+    title: "Présentation du Programme",
     submitLabel: "Recevoir la présentation du Programme",
     successTitle: "Votre demande est enregistrée",
     fields: [
@@ -164,6 +176,8 @@ export const FORM_CONFIGS = {
   },
   "campus-tour": {
     endpoint: "/formulaires/campus-tour",
+    title: "Inviter le Campus Tour",
+    steps: [{ label: "Établissement", fields: "institutionName province studentCount".split(" ") }, { label: "Contact", fields: "fullName function email phone preferredPeriod".split(" ") }],
     submitLabel: "Inviter le Campus Tour",
     successTitle: "Votre invitation est enregistrée",
     fields: [
@@ -198,6 +212,8 @@ export const FORM_CONFIGS = {
   },
   ambassadeur: {
     endpoint: "/formulaires/ambassadeur",
+    title: "Candidature ambassadeur",
+    steps: [{ label: "Vous", fields: "fullName email phone".split(" ") }, { label: "Votre parcours", fields: "province university faculty studyLevel motivation".split(" ") }],
     submitLabel: "Envoyer ma candidature",
     successTitle: "Votre candidature est enregistrée",
     fields: [
@@ -214,6 +230,8 @@ export const FORM_CONFIGS = {
   },
   nmvf: {
     endpoint: "/formulaires/nmvf",
+    title: "Candidature au NMVF",
+    steps: [{ label: "Vous", fields: "fullName email phone profile".split(" ") }, { label: "Le projet", fields: "projectName projectDescription technologyValidation".split(" ") }, { label: "L'équipe", fields: "strategicPole zone team companyStatus".split(" ") }],
     submitLabel: "Candidater au NMVF",
     successTitle: "Votre candidature au NMVF est enregistrée",
     fields: [
@@ -264,6 +282,8 @@ export const FORM_CONFIGS = {
   },
   partenariat: {
     endpoint: "/formulaires/partenariat",
+    title: "Proposition de partenariat",
+    steps: [{ label: "Vous", fields: "fullName organization organizationType function email phone".split(" ") }, { label: "Votre proposition", fields: "partnershipType city message".split(" ") }],
     submitLabel: "Proposer un partenariat",
     successTitle: "Votre proposition est enregistrée",
     fields: [
@@ -281,6 +301,7 @@ export const FORM_CONFIGS = {
   },
   "cash-flow-direct-investisseurs": {
     endpoint: "/formulaires/cash-flow-direct-investisseurs",
+    title: "Cash-Flow Direct : inscription investisseur",
     submitLabel: "M'inscrire",
     successTitle: "Votre inscription est enregistrée",
     fields: [
@@ -319,7 +340,17 @@ function fieldError(field: FieldDef, value: string): string | undefined {
   return checkText(value, { required: field.required, min: field.min ?? 2, max: field.max });
 }
 
-export function ConfiguredForm({ slug }: { slug: FormSlug }) {
+/** Bouton + modale du formulaire `slug` (voir `FormLauncher`) : `defaultOpen` l'ouvre d'emblée sur les pages dédiées. */
+export function ConfiguredForm({ slug, defaultOpen = false }: { slug: FormSlug; defaultOpen?: boolean }) {
+  const config: FormConfig = FORM_CONFIGS[slug];
+  return (
+    <FormLauncher defaultOpen={defaultOpen} label="Ouvrir le formulaire" icon={Send} testId={`open-${slug}`}>
+      {(onClose) => <ConfiguredFormModal slug={slug} title={config.title} onClose={onClose} />}
+    </FormLauncher>
+  );
+}
+
+function ConfiguredFormModal({ slug, title, onClose }: { slug: FormSlug; title: string; onClose: () => void }) {
   const config: FormConfig = FORM_CONFIGS[slug];
   const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(config.fields.map((f) => [f.name, ""])));
   const [consent, setConsent] = useState(false);
@@ -329,18 +360,45 @@ export function ConfiguredForm({ slug }: { slug: FormSlug }) {
   const { submit, sending, failure } = usePublicSubmit<FormReceipt>();
   const fieldId = (name: string) => `${slug}-${name}`;
 
-  async function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  // Étapes : celles de la configuration, sinon une seule. Un champ non listé rejoint la dernière étape.
+  const groups = (config.steps ?? [{ label: "Vos informations", fields: config.fields.map((f) => f.name) }]).map((step) => ({
+    label: step.label,
+    fields: config.fields.filter((f) => step.fields.includes(f.name)),
+  }));
+  const listed = new Set(groups.flatMap((g) => g.fields.map((f) => f.name)));
+  groups[groups.length - 1]!.fields.push(...config.fields.filter((f) => !listed.has(f.name)));
+
+  /** Valide les champs d'une étape (et le consentement sur la dernière) ; les erreurs des autres étapes sont conservées. */
+  function validateStep(index: number): boolean {
+    const group = groups[index]!;
     const next: FieldErrors = {};
-    for (const field of config.fields) {
+    for (const field of group.fields) {
       const error = fieldError(field, values[field.name] ?? "");
       if (error) next[fieldId(field.name)] = error;
     }
-    if (!consent) next.consent = "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité.";
-    setErrors(next);
+    const keys = group.fields.map((f) => fieldId(f.name));
+    if (index === groups.length - 1) {
+      keys.push("consent");
+      if (!consent) next.consent = "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité.";
+    }
+    setErrors((prev) => ({ ...Object.fromEntries(Object.entries(prev).filter(([key]) => !keys.includes(key))), ...next }));
     if (Object.keys(next).length) {
       focusFirstError(next);
-      return;
+      return false;
+    }
+    return true;
+  }
+
+  const stepErrors = (index: number): FieldErrors => {
+    const keys = groups[index]!.fields.map((f) => fieldId(f.name));
+    if (index === groups.length - 1) keys.push("consent");
+    return Object.fromEntries(Object.entries(errors).filter(([key]) => keys.includes(key)));
+  };
+
+  async function onSubmit() {
+    // Dernier filet : toutes les étapes sont revalidées avant l'envoi.
+    for (let i = 0; i < groups.length; i++) {
+      if (!validateStep(i)) return;
     }
     const body: Record<string, unknown> = { consent: true, website };
     for (const field of config.fields) {
@@ -351,50 +409,69 @@ export function ConfiguredForm({ slug }: { slug: FormSlug }) {
     if (data) setReceipt(data);
   }
 
-  if (receipt) {
-    return (
-      <SuccessPanel title={config.successTitle} reference={receipt.reference}>
-        {config.success(receipt)}
-      </SuccessPanel>
-    );
-  }
+  const steps: ModalStep[] = groups.map((group, index) => {
+    const isLast = index === groups.length - 1;
+    return {
+      id: `step-${index}`,
+      label: group.label,
+      validate: () => validateStep(index),
+      content: (
+        <div className="relative grid gap-5 sm:grid-cols-2" data-testid={index === 0 ? `form-${slug}` : undefined}>
+          <ErrorSummary errors={stepErrors(index)} message={isLast ? failure : null} />
+          {group.fields.map((field) => {
+            const common = {
+              id: fieldId(field.name),
+              label: field.label,
+              required: field.required,
+              value: values[field.name] ?? "",
+              onChange: (value: string) => setValues((v) => ({ ...v, [field.name]: value })),
+              error: errors[fieldId(field.name)],
+              help: field.help,
+              className: field.wide ? "sm:col-span-2" : undefined,
+            };
+            if (field.kind === "textarea") return <TextAreaField key={field.name} {...common} maxLength={field.max} />;
+            if (field.kind === "select") return <SelectField key={field.name} {...common} options={field.options ?? []} />;
+            return (
+              <TextField
+                key={field.name}
+                {...common}
+                type={field.kind}
+                maxLength={field.kind === "number" ? undefined : field.max}
+                min={field.kind === "number" ? field.min : undefined}
+                max={field.kind === "number" ? field.max : undefined}
+                inputMode={field.kind === "number" ? "numeric" : field.kind === "email" ? "email" : field.kind === "tel" ? "tel" : undefined}
+                autoComplete={field.autoComplete}
+              />
+            );
+          })}
+          {isLast && (
+            <>
+              <ConsentField checked={consent} onChange={setConsent} error={errors.consent} />
+              <Honeypot value={website} onChange={setWebsite} />
+            </>
+          )}
+        </div>
+      ),
+    };
+  });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-5 sm:grid-cols-2" data-testid={`form-${slug}`}>
-      <ErrorSummary errors={errors} message={failure} />
-      {config.fields.map((field) => {
-        const common = {
-          id: fieldId(field.name),
-          label: field.label,
-          required: field.required,
-          value: values[field.name] ?? "",
-          onChange: (value: string) => setValues((v) => ({ ...v, [field.name]: value })),
-          error: errors[fieldId(field.name)],
-          help: field.help,
-          className: field.wide ? "sm:col-span-2" : undefined,
-        };
-        if (field.kind === "textarea") return <TextAreaField key={field.name} {...common} maxLength={field.max} />;
-        if (field.kind === "select") return <SelectField key={field.name} {...common} options={field.options ?? []} />;
-        return (
-          <TextField
-            key={field.name}
-            {...common}
-            type={field.kind}
-            maxLength={field.kind === "number" ? undefined : field.max}
-            min={field.kind === "number" ? field.min : undefined}
-            max={field.kind === "number" ? field.max : undefined}
-            inputMode={field.kind === "number" ? "numeric" : field.kind === "email" ? "email" : field.kind === "tel" ? "tel" : undefined}
-            autoComplete={field.autoComplete}
-          />
-        );
-      })}
-      <ConsentField checked={consent} onChange={setConsent} error={errors.consent} />
-      <Honeypot value={website} onChange={setWebsite} />
-      <div className="sm:col-span-2">
-        <Button type="submit" size="lg" loading={sending} className="w-full sm:w-auto">
-          <Send className="h-4 w-4" aria-hidden /> {config.submitLabel}
-        </Button>
-      </div>
-    </form>
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title={title}
+      size="lg"
+      steps={steps}
+      onSubmit={onSubmit}
+      submitLabel={config.submitLabel}
+      submitting={sending}
+      success={
+        receipt ? (
+          <SuccessPanel title={config.successTitle} reference={receipt.reference}>
+            {config.success(receipt)}
+          </SuccessPanel>
+        ) : undefined
+      }
+    />
   );
 }

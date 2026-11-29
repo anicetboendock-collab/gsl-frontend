@@ -19,7 +19,7 @@ export default function AmbassadeurPage() {
         </>
       }
     >
-      <ConfiguredForm slug="ambassadeur" />
+      <ConfiguredForm slug="ambassadeur" defaultOpen />
     </FormPage>
   );
 }
