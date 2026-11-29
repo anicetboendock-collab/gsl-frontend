@@ -102,8 +102,9 @@ test.describe("Baromètre citoyen de l'acceptabilité (GCL-SITE-2026-11-BAR)", (
       expect((await request.get(href.split("#")[0]!)).status()).toBe(200);
       await ethics.click();
       await expect(page).toHaveURL(/\/contact\?objet=manquement/);
-      await expect(page.locator("#ecrivez-nous")).toBeVisible();
-      await expect(page.locator("#ecrivez-nous")).toContainText("Signaler un manquement");
+      // Le formulaire s'ouvre en modale avec l'objet présélectionné.
+      await expect(page.getByRole("dialog", { name: "Écrivez-nous" })).toBeVisible();
+      await expect(page.locator("#contact-subject")).toHaveValue("MANQUEMENT");
     } else {
       expect((await request.get(href)).ok()).toBe(true);
     }

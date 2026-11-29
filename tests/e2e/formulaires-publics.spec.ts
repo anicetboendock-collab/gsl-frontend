@@ -42,32 +42,53 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   test.setTimeout(240_000);
   const stamp = Date.now();
 
-  // --- 1. « Signaler un abus » ouvre le formulaire de contact avec l'objet pre-rempli -------------------
+  // --- 1. « Signaler un abus » ouvre le formulaire de contact (modale à étapes) avec l'objet pre-rempli ---
   await page.goto("/contact?objet=abus");
   await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Écrivez-nous" });
+  await expect(dialog).toBeVisible();
   await expect(page.locator("#contact-subject")).toHaveValue("ABUS");
-  const consent = page.getByRole("checkbox", { name: /J'accepte la Politique de confidentialité/ });
-  await expect(consent).not.toBeChecked();
+  const next = dialog.getByRole("button", { name: "Suivant" });
+  const previous = dialog.getByRole("button", { name: "Précédent" });
 
-  // Envoi sans rien remplir : erreurs accessibles, focus sur le premier champ.
-  await page.getByRole("button", { name: "Envoyer mon message" }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "à corriger" })).toContainText("à corriger");
+  // Étape 1 sans rien remplir : erreurs accessibles, focus sur le premier champ, on reste sur l'étape.
+  await expect(dialog).toContainText("Étape 1 sur 3");
+  await next.click();
+  await expect(dialog.getByRole("alert").filter({ hasText: "à corriger" })).toContainText("à corriger");
   await expect(page.locator("#contact-fullName")).toBeFocused();
+  await expect(dialog).toContainText("Étape 1 sur 3");
 
   const reporter = `Signalement E2E ${stamp}`;
   await page.locator("#contact-fullName").fill(reporter);
   await page.locator("#contact-email").fill(uniqueEmail("abus"));
+  await next.click();
+
+  // Étape 2 : « Je suis… » ne remplace pas l'objet pre-rempli ; « Précédent » conserve la saisie.
+  await expect(dialog).toContainText("Étape 2 sur 3");
   await page.locator("#contact-audience").selectOption("PME");
-  // Le choix du « Vous êtes… » ne remplace pas l'objet pre-rempli.
   await expect(page.locator("#contact-subject")).toHaveValue("ABUS");
+  await previous.click();
+  await expect(dialog).toContainText("Étape 1 sur 3");
+  await expect(page.locator("#contact-fullName")).toHaveValue(reporter);
+  await next.click();
   await page.locator("#contact-message").fill("Une personne demande 50 dollars pour inscrire mon entreprise au Parcours PME.");
+  await next.click();
+
+  // Étape 3 : consentement obligatoire.
+  await expect(dialog).toContainText("Étape 3 sur 3");
+  const consent = dialog.getByRole("checkbox", { name: /J'accepte la Politique de confidentialité/ });
+  await expect(consent).not.toBeChecked();
+  await dialog.getByRole("button", { name: "Envoyer mon message" }).click();
+  await expect(dialog.getByRole("alert").filter({ hasText: "à corriger" })).toBeVisible();
   await consent.check();
-  await page.getByRole("button", { name: "Envoyer mon message" }).click();
+  await dialog.getByRole("button", { name: "Envoyer mon message" }).click();
   const success = page.getByTestId("form-success");
   await expect(success).toContainText("Votre message a bien été envoyé", { timeout: 60_000 });
   await expect(success).toContainText("Nous répondons sous 5 jours ouvrables.");
   const reference = (await success.locator(".font-mono").innerText()).trim();
   expect(reference).toMatch(/^MSG-\d{4}-[0-9A-F]{6}$/);
+  await dialog.getByRole("button", { name: "Fermer" }).last().click();
+  await expect(dialog).toBeHidden();
 
   // --- 2. Abonnement a l'agenda : double consentement -----------------------------------------------------
   const subscriber = uniqueEmail("agenda");
