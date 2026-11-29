@@ -23,7 +23,7 @@ export default function PartenaireSponsorPage() {
         </>
       }
     >
-      <PartnerForm />
+      <PartnerForm defaultOpen />
     </FormPage>
   );
 }

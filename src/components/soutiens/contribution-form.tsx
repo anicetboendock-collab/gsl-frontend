@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { HandHeart } from "lucide-react";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
+import { FormLauncher } from "@/components/public-forms/form-launcher";
 import { apiClient } from "@/lib/api-client";
 import {
   ALLOCATIONS,
@@ -27,10 +30,11 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
-import { Declarations, Notice, parseAmount, RadioGroup, Section, StepNav, Stepper, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
+import { Declarations, Notice, parseAmount, RadioGroup, Section, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
 
 const DRAFT_KEY = "gcl:fiche-contributeur-sante";
 const STEPS = ["Type et identification", "Montant et modalité", "Origine des fonds", "Affectation", "Transparence", "Déclaration"];
+const LAST = STEPS.length - 1;
 const ID = (name: string) => `contrib-${name}`;
 
 interface Draft {
@@ -58,7 +62,6 @@ interface Draft {
   publicListing: "" | "true" | "false";
   declarations: string[];
   signatureName: string;
-  step: number;
 }
 
 const INITIAL: Draft = {
@@ -87,7 +90,6 @@ const INITIAL: Draft = {
   publicListing: "",
   declarations: [],
   signatureName: "",
-  step: 0,
 };
 
 interface Threshold {
@@ -99,16 +101,27 @@ const REQUIRED_CHOICE = "Choisissez une réponse.";
 const formatAmount = (value: string, currency: string) =>
   `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(Number(value))} ${currency}`;
 
-export function ContributionForm() {
+/** Bouton + modale « Fiche d'enregistrement contributeur » ; `defaultOpen` ouvre la modale d'emblée sur la page dédiée. */
+export function ContributionForm({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  return (
+    <FormLauncher defaultOpen={defaultOpen} label="Ouvrir la fiche" icon={HandHeart} testId="contribution-open">
+      {(onClose) => <ContributionModal onClose={onClose} />}
+    </FormLauncher>
+  );
+}
+
+/** Modale à 6 étapes ; brouillon conservé dans l'onglet, un seul envoi après la preuve de travail ALTCHA. */
+function ContributionModal({ onClose }: { onClose: () => void }) {
   const { value: d, setValue, restored, clear } = useSessionDraft<Draft>(DRAFT_KEY, INITIAL, ["declarations"]);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [errorStep, setErrorStep] = useState(0);
+  const [recheck, setRecheck] = useState<string | null>(null);
   const [thresholds, setThresholds] = useState<Threshold[] | null>(null);
   const [receipt, setReceipt] = useState<{ reference: string; enhancedRequired?: boolean } | null>(null);
   const { submit, sending, failure } = usePublicSubmit<{ reference: string; enhancedRequired?: boolean }>();
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) => setValue((prev) => ({ ...prev, [key]: v }));
-  const step = Math.min(Math.max(d.step, 0), STEPS.length - 1);
 
   useEffect(() => {
     let alive = true;
@@ -175,29 +188,24 @@ export function ContributionForm() {
     return e;
   }
 
-  function goTo(index: number) {
-    set("step", index);
-    window.requestAnimationFrame(() => document.getElementById("fiche-contributeur")?.scrollIntoView({ block: "start" }));
-  }
-
-  async function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    const e = validate(step);
+  /** Valide une étape, affiche ses erreurs et place le focus sur le premier champ fautif. */
+  function check(index: number): boolean {
+    const e = validate(index);
     setErrors(e);
+    setErrorStep(index);
+    setRecheck(null);
     if (Object.keys(e).length) {
       focusFirstError(e);
-      return;
+      return false;
     }
-    if (step < STEPS.length - 1) {
-      goTo(step + 1);
-      return;
-    }
-    // Revalidation complete avant l'envoi (brouillon restaure, etapes sautees).
-    for (let i = 0; i < STEPS.length; i++) {
-      const all = validate(i);
-      if (Object.keys(all).length) {
-        setErrors(all);
-        goTo(i);
+    return true;
+  }
+
+  async function onSubmit() {
+    // Dernier filet : les étapes précédentes sont revalidées avant l'envoi (brouillon restauré, réponses modifiées).
+    for (let i = 0; i < LAST; i++) {
+      if (Object.keys(validate(i)).length) {
+        setRecheck(`L'étape « ${STEPS[i]} » contient une erreur : revenez-y avec « Précédent ».`);
         return;
       }
     }
@@ -237,76 +245,66 @@ export function ContributionForm() {
     }
   }
 
-  if (receipt) {
-    return (
-      <SuccessPanel title="Votre contribution est enregistrée" reference={receipt.reference}>
-        <p>Merci pour votre soutien à la campagne « Soutenir la Santé ».</p>
-        <p>Cette fiche enregistre votre engagement : elle ne déclenche aucun paiement. Un accusé de réception vous a été adressé par courriel.</p>
-        {receipt.enhancedRequired && (
-          <p>Au regard du montant indiqué, GCL vous adressera un lien sécurisé pour transmettre les pièces justificatives (section 5).</p>
-        )}
-        <p>L&apos;Incubateur ne vous demandera jamais de verser de l&apos;argent sur un compte personnel.</p>
-      </SuccessPanel>
-    );
-  }
-
   const field = (name: keyof Draft) => ({
     id: ID(name),
     value: String(d[name] ?? ""),
     onChange: (v: string) => set(name, v as never),
     error: errors[ID(name)],
   });
+  const summary = (i: number) => <ErrorSummary errors={errorStep === i ? errors : {}} message={i === LAST ? (failure ?? recheck) : null} />;
 
-  return (
-    <div id="fiche-contributeur" className="scroll-mt-24 space-y-6">
-      <Notice title="Confidentialité et utilisation des données">
-        <p>{CONFIDENTIALITY_CONTRIBUTION}</p>
-      </Notice>
-      <Notice title="À lire avant de contribuer" tone="muted">
-        <p>
-          Cette fiche s&apos;adapte au montant de votre contribution. Les contributeurs de petits montants remplissent uniquement les sections
-          1 à 3, 6, 7 et 9. Les sections 4 et 5, plus détaillées, ne s&apos;appliquent qu&apos;au-delà du seuil indiqué en section 3 : une
-          exigence standard de toute collecte de fonds sérieuse, non spécifique à votre situation personnelle.
-        </p>
-        <p>Cette fiche ne comporte aucun paiement : elle enregistre votre engagement.</p>
-      </Notice>
-      {restored && <p className="text-xs text-muted-foreground">Vos réponses enregistrées dans cet onglet ont été restaurées.</p>}
-
-      <Stepper steps={STEPS} current={step} />
-
-      <form onSubmit={onSubmit} noValidate className="relative space-y-6" data-testid="form-contribution-sante">
-        <ErrorSummary errors={errors} message={failure} />
-
-        {step === 0 && (
-          <>
-            <RadioGroup legend="Source de la contribution" options={CONTRIBUTION_SOURCES} {...field("source")} />
-            {d.source === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("sourceOther")} />}
-            <Section title="1. Type de contributeur" badge="Obligatoire">
-              <RadioGroup legend="Vous êtes" options={CONTRIBUTOR_TYPES} {...field("contributorType")} />
-              {d.contributorType === "AUTRE" && (
-                <TextField label="Autre : préciser" required maxLength={200} {...field("contributorTypeOther")} />
-              )}
-            </Section>
-            <Section title="2. Identification" badge="Obligatoire">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <TextField
-                  label="Nom et prénom, ou raison sociale"
-                  required
-                  maxLength={200}
-                  autoComplete="name"
-                  className="sm:col-span-2"
-                  {...field("fullName")}
-                />
-                <TextField label="Pays de résidence" required maxLength={120} autoComplete="country-name" {...field("country")} />
-                <TextField label="Ville de résidence" required maxLength={120} autoComplete="address-level2" {...field("city")} />
-                <TextField label="E-mail" type="email" required maxLength={255} autoComplete="email" inputMode="email" {...field("email")} />
-                <TextField label="Téléphone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" {...field("phone")} />
-              </div>
-            </Section>
-          </>
-        )}
-
-        {step === 1 && (
+  const steps: ModalStep[] = [
+    {
+      id: "type",
+      label: STEPS[0]!,
+      validate: () => check(0),
+      content: (
+        <div className="space-y-6" data-testid="form-contribution-sante">
+          {summary(0)}
+          <Notice title="Confidentialité et utilisation des données">
+            <p>{CONFIDENTIALITY_CONTRIBUTION}</p>
+          </Notice>
+          <Notice title="À lire avant de contribuer" tone="muted">
+            <p>
+              Cette fiche s&apos;adapte au montant de votre contribution. Les contributeurs de petits montants remplissent uniquement les
+              sections 1 à 3, 6, 7 et 9. Les sections 4 et 5, plus détaillées, ne s&apos;appliquent qu&apos;au-delà du seuil indiqué en section
+              3 : une exigence standard de toute collecte de fonds sérieuse, non spécifique à votre situation personnelle.
+            </p>
+            <p>Cette fiche ne comporte aucun paiement : elle enregistre votre engagement.</p>
+          </Notice>
+          {restored && <p className="text-xs text-muted-foreground">Vos réponses enregistrées dans cet onglet ont été restaurées.</p>}
+          <RadioGroup legend="Source de la contribution" options={CONTRIBUTION_SOURCES} {...field("source")} />
+          {d.source === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("sourceOther")} />}
+          <Section title="1. Type de contributeur" badge="Obligatoire">
+            <RadioGroup legend="Vous êtes" options={CONTRIBUTOR_TYPES} {...field("contributorType")} />
+            {d.contributorType === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("contributorTypeOther")} />}
+          </Section>
+          <Section title="2. Identification" badge="Obligatoire">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <TextField
+                label="Nom et prénom, ou raison sociale"
+                required
+                maxLength={200}
+                autoComplete="name"
+                className="sm:col-span-2"
+                {...field("fullName")}
+              />
+              <TextField label="Pays de résidence" required maxLength={120} autoComplete="country-name" {...field("country")} />
+              <TextField label="Ville de résidence" required maxLength={120} autoComplete="address-level2" {...field("city")} />
+              <TextField label="E-mail" type="email" required maxLength={255} autoComplete="email" inputMode="email" {...field("email")} />
+              <TextField label="Téléphone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" {...field("phone")} />
+            </div>
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "montant",
+      label: STEPS[1]!,
+      validate: () => check(1),
+      content: (
+        <div className="space-y-6">
+          {summary(1)}
           <Section title="3. Montant et modalité de la contribution" badge="Obligatoire">
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField
@@ -329,61 +327,69 @@ export function ContributionForm() {
               <TextField label="Périodicité" required maxLength={120} help="Par exemple : mensuelle, trimestrielle." {...field("periodicity")} />
             )}
           </Section>
-        )}
-
-        {step === 2 && (
-          <>
-            <Section
-              title="4. Origine des fonds"
-              badge={enhanced ? "Obligatoire au-delà du seuil défini en section 3" : "Peut être demandé par GCL"}
-            >
-              {enhanced && (
-                <p className="rounded-lg bg-warning/10 p-3 text-sm text-foreground">
-                  Le montant indiqué atteint le seuil défini par GCL : les sections 4 et 5 sont obligatoires.
-                </p>
-              )}
-              <RadioGroup
-                legend="Origine principale des fonds contribués"
-                options={FUNDS_ORIGINS}
-                required={enhanced}
-                {...field("fundsOrigin")}
-              />
-              {d.fundsOrigin === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("fundsOriginOther")} />}
-              {(d.contributorType === "ENTREPRISE" || d.contributorType === "ASSOCIATION") && (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <p className="text-sm text-muted-foreground sm:col-span-2">
-                    Pour les entreprises et institutions : secteur d&apos;activité et numéro d&apos;immatriculation, si applicable.
-                  </p>
-                  <TextField label="Secteur d'activité" maxLength={200} {...field("companySector")} />
-                  <TextField label="Numéro d'immatriculation" maxLength={120} {...field("companyRegistration")} />
-                </div>
-              )}
-            </Section>
-            <Section
-              title="5. Pièce justificative"
-              badge={enhanced ? "Obligatoire au-delà du seuil défini en section 3" : "Peut être demandé par GCL"}
-            >
-              <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
-                {CONTRIBUTION_PIECES.map((p) => (
-                  <li key={p.value}>{p.label}</li>
-                ))}
-              </ul>
-              <p className="text-sm text-muted-foreground">
-                Aucune pièce n&apos;est jointe sur ce formulaire : si elles sont nécessaires, GCL vous adressera par courriel un lien sécurisé
-                et personnel pour les transmettre.
+        </div>
+      ),
+    },
+    {
+      id: "origine",
+      label: STEPS[2]!,
+      validate: () => check(2),
+      content: (
+        <div className="space-y-6">
+          {summary(2)}
+          <Section title="4. Origine des fonds" badge={enhanced ? "Obligatoire au-delà du seuil défini en section 3" : "Peut être demandé par GCL"}>
+            {enhanced && (
+              <p className="rounded-lg bg-warning/10 p-3 text-sm text-foreground">
+                Le montant indiqué atteint le seuil défini par GCL : les sections 4 et 5 sont obligatoires.
               </p>
-            </Section>
-          </>
-        )}
-
-        {step === 3 && (
+            )}
+            <RadioGroup legend="Origine principale des fonds contribués" options={FUNDS_ORIGINS} required={enhanced} {...field("fundsOrigin")} />
+            {d.fundsOrigin === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("fundsOriginOther")} />}
+            {(d.contributorType === "ENTREPRISE" || d.contributorType === "ASSOCIATION") && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <p className="text-sm text-muted-foreground sm:col-span-2">
+                  Pour les entreprises et institutions : secteur d&apos;activité et numéro d&apos;immatriculation, si applicable.
+                </p>
+                <TextField label="Secteur d'activité" maxLength={200} {...field("companySector")} />
+                <TextField label="Numéro d'immatriculation" maxLength={120} {...field("companyRegistration")} />
+              </div>
+            )}
+          </Section>
+          <Section title="5. Pièce justificative" badge={enhanced ? "Obligatoire au-delà du seuil défini en section 3" : "Peut être demandé par GCL"}>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
+              {CONTRIBUTION_PIECES.map((p) => (
+                <li key={p.value}>{p.label}</li>
+              ))}
+            </ul>
+            <p className="text-sm text-muted-foreground">
+              Aucune pièce n&apos;est jointe sur ce formulaire : si elles sont nécessaires, GCL vous adressera par courriel un lien sécurisé et
+              personnel pour les transmettre.
+            </p>
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "affectation",
+      label: STEPS[3]!,
+      validate: () => check(3),
+      content: (
+        <div className="space-y-6">
+          {summary(3)}
           <Section title="6. Affectation souhaitée de la contribution" badge="Obligatoire">
             <RadioGroup legend="Affectation souhaitée" options={ALLOCATIONS} {...field("allocation")} />
             {d.allocation === "AUTRE" && <TextField label="Thématique : préciser" required maxLength={200} {...field("allocationOther")} />}
           </Section>
-        )}
-
-        {step === 4 && (
+        </div>
+      ),
+    },
+    {
+      id: "transparence",
+      label: STEPS[4]!,
+      validate: () => check(4),
+      content: (
+        <div className="space-y-6">
+          {summary(4)}
           <Section title="7. Transparence et reconnaissance">
             <YesNo
               id={ID("wantsReport")}
@@ -408,9 +414,16 @@ export function ContributionForm() {
               error={errors[ID("publicListing")]}
             />
           </Section>
-        )}
-
-        {step === 5 && (
+        </div>
+      ),
+    },
+    {
+      id: "declaration",
+      label: STEPS[5]!,
+      validate: () => check(5),
+      content: (
+        <div className="relative space-y-6">
+          {summary(5)}
           <Section title="9. Déclaration et engagement" badge="Obligatoire">
             <Declarations
               id={ID("declarations")}
@@ -436,19 +449,34 @@ export function ContributionForm() {
             <ConsentField checked={consent} onChange={setConsent} error={errors.consent} />
             <Honeypot value={website} onChange={setWebsite} />
           </Section>
-        )}
+        </div>
+      ),
+    },
+  ];
 
-        <StepNav
-          step={step}
-          last={step === STEPS.length - 1}
-          sending={sending}
-          onBack={() => {
-            setErrors({});
-            goTo(step - 1);
-          }}
-          submitLabel="Enregistrer ma contribution"
-        />
-      </form>
-    </div>
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Fiche d'enregistrement contributeur"
+      description="Campagne « Soutenir la Santé » : cette fiche enregistre votre engagement, sans paiement."
+      size="lg"
+      steps={steps}
+      onSubmit={onSubmit}
+      submitLabel="Enregistrer ma contribution"
+      submitting={sending}
+      success={
+        receipt ? (
+          <SuccessPanel title="Votre contribution est enregistrée" reference={receipt.reference}>
+            <p>Merci pour votre soutien à la campagne « Soutenir la Santé ».</p>
+            <p>Cette fiche enregistre votre engagement : elle ne déclenche aucun paiement. Un accusé de réception vous a été adressé par courriel.</p>
+            {receipt.enhancedRequired && (
+              <p>Au regard du montant indiqué, GCL vous adressera un lien sécurisé pour transmettre les pièces justificatives (section 5).</p>
+            )}
+            <p>L&apos;Incubateur ne vous demandera jamais de verser de l&apos;argent sur un compte personnel.</p>
+          </SuccessPanel>
+        ) : undefined
+      }
+    />
   );
 }

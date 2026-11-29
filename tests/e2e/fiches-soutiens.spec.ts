@@ -22,7 +22,9 @@ function readLine(output: string, prefix: string): string {
   return line.slice(prefix.length).trim();
 }
 
-const next = (page: Page) => page.getByRole("button", { name: "Étape suivante" }).click();
+// Les fiches s'ouvrent en modale d'emblée : les boutons sont ceux de la boîte de dialogue.
+const dialog = (page: Page) => page.getByRole("dialog");
+const next = (page: Page) => dialog(page).getByRole("button", { name: "Suivant" }).click();
 
 test("contributeur santé : fiche sans paiement, déclarations obligatoires, décision de GCL", async ({ page, browser }) => {
   test.setTimeout(240_000);
@@ -39,11 +41,12 @@ test("contributeur santé : fiche sans paiement, déclarations obligatoires, dé
   await expect(page.getByText("Mode de versement")).toHaveCount(0);
   await expect(page.getByText("Référence de transaction")).toHaveCount(0);
   await expect(page.getByText("ENCADRÉ DE VÉRIFICATION")).toHaveCount(0);
+  await expect(dialog(page)).toBeVisible();
   await expect(page.getByRole("radio", { name: "Portail en ligne" })).toBeChecked();
 
   // Etape 1 : erreurs accessibles puis saisie.
   await next(page);
-  await expect(page.getByRole("alert").filter({ hasText: "à corriger" })).toBeVisible();
+  await expect(dialog(page).getByRole("alert").filter({ hasText: "à corriger" })).toBeVisible();
   await page.getByRole("radio", { name: "Membre de la diaspora congolaise" }).check();
   await page.locator("#contrib-fullName").fill(name);
   await page.locator("#contrib-country").fill("Belgique");
@@ -59,9 +62,12 @@ test("contributeur santé : fiche sans paiement, déclarations obligatoires, dé
   await next(page);
   await expect(page.getByText("Peut être demandé par GCL").first()).toBeVisible();
 
-  // Le brouillon survit a un rechargement de l'onglet.
+  // Le brouillon survit a un rechargement de l'onglet : la modale se rouvre a la premiere etape, reponses restaurees.
   await page.reload();
+  await expect(dialog(page)).toBeVisible();
   await expect(page.getByText("Vos réponses enregistrées dans cet onglet ont été restaurées.")).toBeVisible();
+  await next(page);
+  await next(page);
   await next(page);
 
   await page.getByRole("radio", { name: "Lutte antipaludique" }).check();
@@ -77,10 +83,10 @@ test("contributeur santé : fiche sans paiement, déclarations obligatoires, dé
   for (const box of await declarations.all()) await expect(box).not.toBeChecked();
   await page.locator("#contrib-signatureName").fill(name);
   await page.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation/ }).check();
-  await page.getByRole("button", { name: "Enregistrer ma contribution" }).click();
+  await dialog(page).getByRole("button", { name: "Enregistrer ma contribution" }).click();
   await expect(page.getByText("Toutes les déclarations doivent être cochées.").first()).toBeVisible();
   for (const box of await declarations.all()) await box.check();
-  await page.getByRole("button", { name: "Enregistrer ma contribution" }).click();
+  await dialog(page).getByRole("button", { name: "Enregistrer ma contribution" }).click();
   const success = page.getByTestId("form-success");
   await expect(success).toContainText("Votre contribution est enregistrée", { timeout: 60_000 });
   const reference = (await success.locator(".font-mono").innerText()).trim();
@@ -115,6 +121,7 @@ test("partenaire et sponsor : soutien financier, coordonnées chiffrées, décis
   await expect(page.getByText("est estimé à")).toHaveCount(0);
   await page.getByRole("link", { name: "Devenir partenaire" }).first().click();
   await expect(page).toHaveURL(/\/formulaires\/partenaire-sponsor$/);
+  await expect(dialog(page)).toBeVisible();
   await expect(page.getByText("ENCADRÉ DE VÉRIFICATION")).toHaveCount(0);
   await expect(page.getByText("Incubateur GCL ASBL, GCL Group SAS")).toHaveCount(0);
 
@@ -144,7 +151,7 @@ test("partenaire et sponsor : soutien financier, coordonnées chiffrées, décis
   for (const box of await page.getByRole("group", { name: "Cochez chacune des déclarations" }).getByRole("checkbox").all()) await box.check();
   await page.locator("#partner-signatureName").fill(name);
   await page.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation/ }).check();
-  await page.getByRole("button", { name: "Envoyer ma candidature" }).click();
+  await dialog(page).getByRole("button", { name: "Envoyer ma candidature" }).click();
   const success = page.getByTestId("form-success");
   await expect(success).toContainText("Votre candidature est enregistrée", { timeout: 60_000 });
   const reference = (await success.locator(".font-mono").innerText()).trim();

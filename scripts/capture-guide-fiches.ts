@@ -159,7 +159,7 @@ async function adminFiches(browser: Browser) {
 // --- Contributeur sante et Partenaire/Sponsor ---------------------------------------------------
 
 async function next(page: Page) {
-  await page.getByRole("button", { name: "Étape suivante" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Suivant" }).click();
   await page.waitForTimeout(600);
 }
 
@@ -202,9 +202,9 @@ async function soutiens(browser: Browser) {
     await page.locator("#contrib-currency").selectOption("USD");
     await page.getByRole("radio", { name: /Engagement récurrent/ }).check();
     await page.locator("#contrib-periodicity").fill("Mensuelle, pendant un an");
-    await shoot(page, "cs-02-montant", { element: page.locator("form").first() });
+    await shoot(page, "cs-02-montant", { element: page.getByRole("dialog") });
     await next(page);
-    await shoot(page, "cs-03-origine-facultative", { element: page.locator("form").first() });
+    await shoot(page, "cs-03-origine-facultative", { element: page.getByRole("dialog") });
     await next(page);
     await page.getByRole("radio", { name: "Lutte antipaludique" }).check();
     await next(page);
@@ -215,8 +215,8 @@ async function soutiens(browser: Browser) {
     for (const box of await page.getByRole("group", { name: "Cochez chacune des déclarations" }).getByRole("checkbox").all()) await box.check();
     await page.locator("#contrib-signatureName").fill(CONTRIBUTOR.name);
     await page.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation/ }).check();
-    await shoot(page, "cs-04-declarations", { element: page.locator("form").first() });
-    await page.getByRole("button", { name: "Enregistrer ma contribution" }).click();
+    await shoot(page, "cs-04-declarations", { element: page.getByRole("dialog") });
+    await page.getByRole("dialog").getByRole("button", { name: "Enregistrer ma contribution" }).click();
     await page.getByTestId("form-success").waitFor({ timeout: 90_000 });
     await shoot(page, "cs-05-enregistree", { element: page.getByTestId("form-success") });
   }
@@ -232,7 +232,7 @@ async function soutiens(browser: Browser) {
     await page.getByRole("radio", { name: /^Soutien financier/ }).check();
     await page.getByRole("radio", { name: /^Sponsor ponctuel/ }).check();
     await page.locator("#partner-engagementDuration").fill("Un an, renouvelable");
-    await shoot(page, "ps-02-nature-niveau", { element: page.locator("form").first() });
+    await shoot(page, "ps-02-nature-niveau", { element: page.getByRole("dialog") });
     await next(page);
     await page.locator("#partner-supportAmount").fill("20000");
     await page.locator("#partner-supportCurrency").selectOption("USD");
@@ -247,12 +247,12 @@ async function soutiens(browser: Browser) {
     await page.getByRole("radio", { name: "Virement bancaire" }).check();
     await page.locator("#partner-accountNumber").fill("CD05 0001 2345 6789 0123");
     await page.locator("#partner-bankNameCountry").fill("Banque de démonstration, République démocratique du Congo");
-    await shoot(page, "ps-03-coordonnees-versement", { element: page.locator("form").first() });
+    await shoot(page, "ps-03-coordonnees-versement", { element: page.getByRole("dialog") });
     await next(page);
     for (const box of await page.getByRole("group", { name: "Cochez chacune des déclarations" }).getByRole("checkbox").all()) await box.check();
     await page.locator("#partner-signatureName").fill(PARTNER.name);
     await page.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation/ }).check();
-    await page.getByRole("button", { name: "Envoyer ma candidature" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Envoyer ma candidature" }).click();
     await page.getByTestId("form-success").waitFor({ timeout: 90_000 });
     await shoot(page, "ps-04-enregistree", { element: page.getByTestId("form-success") });
   }

@@ -24,7 +24,7 @@ export default function ContributionSantePage() {
         </>
       }
     >
-      <ContributionForm />
+      <ContributionForm defaultOpen />
     </FormPage>
   );
 }

@@ -16,7 +16,7 @@ export default function PiecesPage() {
       intro={<p>Lien personnel envoyé par GCL, valable 14 jours. Les fichiers sont analysés, chiffrés et consultés uniquement par GCL.</p>}
     >
       <Suspense fallback={null}>
-        <PiecesUpload />
+        <PiecesUpload defaultOpen />
       </Suspense>
     </FormPage>
   );

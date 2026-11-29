@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Handshake } from "lucide-react";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
+import { FormLauncher } from "@/components/public-forms/form-launcher";
 import {
   COMBINABLE_SUPPORTS,
   CONFIDENTIALITY_PARTNER,
@@ -31,10 +34,11 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
-import { CheckGroup, Declarations, Notice, parseAmount, RadioGroup, Section, StepNav, Stepper, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
+import { CheckGroup, Declarations, Notice, parseAmount, RadioGroup, Section, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
 
 const DRAFT_KEY = "gcl:fiche-partenaire-sponsor";
 const STEPS = ["Identification", "Soutien et engagement", "Valeur et contrepartie", "Réputation et conflits d'intérêts", "Versement et documents", "Déclaration"];
+const LAST = STEPS.length - 1;
 const ID = (name: string) => `partner-${name}`;
 const ACCOUNT = /^[A-Za-z0-9][A-Za-z0-9 .\-/]{3,49}$/;
 const REQUIRED_CHOICE = "Choisissez une réponse.";
@@ -73,7 +77,6 @@ interface Draft {
   bankNameCountry: string;
   declarations: string[];
   signatureName: string;
-  step: number;
 }
 
 const INITIAL: Draft = {
@@ -110,21 +113,31 @@ const INITIAL: Draft = {
   bankNameCountry: "",
   declarations: [],
   signatureName: "",
-  step: 0,
 };
 
 // Jamais dans le brouillon de session : coordonnees bancaires et declarations (a recocher a chaque visite).
 const NOT_SAVED: (keyof Draft)[] = ["accountNumber", "bankNameCountry", "paymentMethodOther", "declarations", "integrityCertified"];
 
-export function PartnerForm() {
+/** Bouton + modale « Fiche partenaire et sponsor » ; `defaultOpen` ouvre la modale d'emblée sur la page dédiée. */
+export function PartnerForm({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  return (
+    <FormLauncher defaultOpen={defaultOpen} label="Ouvrir la fiche" icon={Handshake} testId="partner-open">
+      {(onClose) => <PartnerModal onClose={onClose} />}
+    </FormLauncher>
+  );
+}
+
+/** Modale à 6 étapes ; brouillon conservé dans l'onglet (jamais les coordonnées bancaires), un seul envoi après ALTCHA. */
+function PartnerModal({ onClose }: { onClose: () => void }) {
   const { value: d, setValue, restored, clear } = useSessionDraft<Draft>(DRAFT_KEY, INITIAL, NOT_SAVED);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [errorStep, setErrorStep] = useState(0);
+  const [recheck, setRecheck] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
   const { submit, sending, failure } = usePublicSubmit<{ reference: string }>();
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) => setValue((prev) => ({ ...prev, [key]: v }));
-  const step = Math.min(Math.max(d.step, 0), STEPS.length - 1);
 
   const forms = d.supportNature === "COMBINAISON" ? d.supportCombination : d.supportNature ? [d.supportNature] : [];
   const financial = forms.includes("FINANCIER");
@@ -193,28 +206,24 @@ export function PartnerForm() {
     return e;
   }
 
-  function goTo(index: number) {
-    set("step", index);
-    window.requestAnimationFrame(() => document.getElementById("fiche-partenaire")?.scrollIntoView({ block: "start" }));
-  }
-
-  async function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    const e = validate(step);
+  /** Valide une étape, affiche ses erreurs et place le focus sur le premier champ fautif. */
+  function check(index: number): boolean {
+    const e = validate(index);
     setErrors(e);
+    setErrorStep(index);
+    setRecheck(null);
     if (Object.keys(e).length) {
       focusFirstError(e);
-      return;
+      return false;
     }
-    if (step < STEPS.length - 1) {
-      goTo(step + 1);
-      return;
-    }
-    for (let i = 0; i < STEPS.length; i++) {
-      const all = validate(i);
-      if (Object.keys(all).length) {
-        setErrors(all);
-        goTo(i);
+    return true;
+  }
+
+  async function onSubmit() {
+    // Dernier filet : les étapes précédentes sont revalidées avant l'envoi.
+    for (let i = 0; i < LAST; i++) {
+      if (Object.keys(validate(i)).length) {
+        setRecheck(`L'étape « ${STEPS[i]} » contient une erreur : revenez-y avec « Précédent ».`);
         return;
       }
     }
@@ -265,18 +274,6 @@ export function PartnerForm() {
     }
   }
 
-  if (reference) {
-    return (
-      <SuccessPanel title="Votre candidature est enregistrée" reference={reference}>
-        <p>Merci pour votre intérêt pour le Programme Génération Contenu Local.</p>
-        <p>
-          GCL examine chaque candidature et vous adressera, le cas échéant, un lien sécurisé pour joindre les documents demandés. Un accusé de
-          réception vous a été adressé par courriel.
-        </p>
-      </SuccessPanel>
-    );
-  }
-
   const field = (name: keyof Draft) => ({
     id: ID(name),
     value: String(d[name] ?? ""),
@@ -284,198 +281,220 @@ export function PartnerForm() {
     error: errors[ID(name)],
   });
 
-  return (
-    <div id="fiche-partenaire" className="scroll-mt-24 space-y-6">
-      <Notice title="Confidentialité et utilisation des données">
-        <p>{CONFIDENTIALITY_PARTNER}</p>
-      </Notice>
-      <Notice title="À lire avant de remplir" tone="muted">
-        <p>
-          Ce profil couvre un soutien de nature large (financier, en nature, ou de caution institutionnelle et morale), distinct des
-          Entreprises &amp; Donneurs d&apos;Ordres qui déposent des verrous techniques précis en vue d&apos;une commande ferme. Il inclut
-          notamment les membres pressentis du Collège des Parrains Institutionnels, dont le rôle engage la crédibilité éthique du Programme.
-        </p>
-      </Notice>
-      {restored && <p className="text-xs text-muted-foreground">Vos réponses enregistrées dans cet onglet ont été restaurées.</p>}
+  const summary = (i: number) => <ErrorSummary errors={errorStep === i ? errors : {}} message={i === LAST ? (failure ?? recheck) : null} />;
 
-      <Stepper steps={STEPS} current={step} />
-
-      <form onSubmit={onSubmit} noValidate className="relative space-y-6" data-testid="form-partenaire-sponsor">
-        <ErrorSummary errors={errors} message={failure} />
-
-        {step === 0 && (
-          <>
-            <RadioGroup legend="Source de la candidature" options={PARTNER_SOURCES} {...field("source")} />
-            {d.source === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("sourceOther")} />}
-            <Section title="1. Type de partenaire" badge="Obligatoire">
-              <RadioGroup legend="Vous êtes" options={PARTNER_TYPES} {...field("partnerType")} />
-              {d.partnerType === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("partnerTypeOther")} />}
-            </Section>
-            <Section title="2. Identification" badge="Obligatoire">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <TextField
-                  label="Nom et prénom, ou raison sociale"
+  const steps: ModalStep[] = [
+    {
+      id: "identification",
+      label: STEPS[0]!,
+      validate: () => check(0),
+      content: (
+        <div className="space-y-6" data-testid="form-partenaire-sponsor">
+          {summary(0)}
+          <Notice title="Confidentialité et utilisation des données">
+            <p>{CONFIDENTIALITY_PARTNER}</p>
+          </Notice>
+          <Notice title="À lire avant de remplir" tone="muted">
+            <p>
+              Ce profil couvre un soutien de nature large (financier, en nature, ou de caution institutionnelle et morale), distinct des
+              Entreprises &amp; Donneurs d&apos;Ordres qui déposent des verrous techniques précis en vue d&apos;une commande ferme. Il inclut
+              notamment les membres pressentis du Collège des Parrains Institutionnels, dont le rôle engage la crédibilité éthique du Programme.
+            </p>
+          </Notice>
+          {restored && <p className="text-xs text-muted-foreground">Vos réponses enregistrées dans cet onglet ont été restaurées.</p>}
+          <RadioGroup legend="Source de la candidature" options={PARTNER_SOURCES} {...field("source")} />
+          {d.source === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("sourceOther")} />}
+          <Section title="1. Type de partenaire" badge="Obligatoire">
+            <RadioGroup legend="Vous êtes" options={PARTNER_TYPES} {...field("partnerType")} />
+            {d.partnerType === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("partnerTypeOther")} />}
+          </Section>
+          <Section title="2. Identification" badge="Obligatoire">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <TextField
+                label="Nom et prénom, ou raison sociale"
+                required
+                maxLength={200}
+                autoComplete="name"
+                className="sm:col-span-2"
+                {...field("fullName")}
+              />
+              <TextField label="Fonction actuelle, si personnalité" maxLength={200} {...field("currentFunction")} />
+              <TextField label="Institution ou structure de rattachement, le cas échéant" maxLength={200} {...field("institution")} />
+              <TextField label="E-mail" type="email" required maxLength={255} autoComplete="email" inputMode="email" {...field("email")} />
+              <TextField label="Téléphone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" {...field("phone")} />
+            </div>
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "soutien",
+      label: STEPS[1]!,
+      validate: () => check(1),
+      content: (
+        <div className="space-y-6">
+          {summary(1)}
+          <Section title="3. Nature du soutien apporté" badge="Obligatoire">
+            <RadioGroup legend="Nature du soutien" options={SUPPORT_NATURES} {...field("supportNature")} />
+            {d.supportNature === "COMBINAISON" && (
+              <>
+                <CheckGroup
+                  id={ID("supportCombination")}
+                  legend="Formes de soutien combinées"
+                  options={COMBINABLE_SUPPORTS}
+                  values={d.supportCombination}
+                  onChange={(v) => set("supportCombination", v)}
                   required
-                  maxLength={200}
-                  autoComplete="name"
-                  className="sm:col-span-2"
-                  {...field("fullName")}
+                  error={errors[ID("supportCombination")]}
                 />
-                <TextField label="Fonction actuelle, si personnalité" maxLength={200} {...field("currentFunction")} />
-                <TextField label="Institution ou structure de rattachement, le cas échéant" maxLength={200} {...field("institution")} />
-                <TextField label="E-mail" type="email" required maxLength={255} autoComplete="email" inputMode="email" {...field("email")} />
-                <TextField label="Téléphone" type="tel" maxLength={30} autoComplete="tel" inputMode="tel" {...field("phone")} />
+                <TextField label="Préciser" maxLength={500} {...field("supportCombinationDetails")} />
+              </>
+            )}
+          </Section>
+          <Section title="4. Niveau d'engagement souhaité" badge="Obligatoire">
+            <RadioGroup legend="Niveau d'engagement" options={ENGAGEMENT_LEVELS} {...field("engagementLevel")} />
+            <TextField label="Durée envisagée de l'engagement" required maxLength={200} {...field("engagementDuration")} />
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "valeur",
+      label: STEPS[2]!,
+      validate: () => check(2),
+      content: (
+        <div className="space-y-6">
+          {summary(2)}
+          <Section title="5. Valeur du soutien, si financier ou en nature" badge={valued ? "Obligatoire" : "Sans objet pour le soutien choisi"}>
+            {valued ? (
+              <>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <TextField label="Montant ou valeur estimée du soutien apporté" required inputMode="numeric" maxLength={20} {...field("supportAmount")} />
+                  <SelectField label="Devise" required options={[...CURRENCIES]} {...field("supportCurrency")} />
+                </div>
+                <TextField label="Précisions sur la valeur estimée" maxLength={500} {...field("supportValueDetails")} />
+                <RadioGroup legend="Nature de la contribution" options={SUPPORT_FREQUENCIES} {...field("supportFrequency")} />
+                {d.supportFrequency === "RECURRENTE" && <TextField label="Périodicité" required maxLength={120} {...field("supportPeriodicity")} />}
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">Cette section ne concerne que les soutiens financiers ou en nature.</p>
+            )}
+          </Section>
+          <Section title="6. Contrepartie attendue" badge="Facultatif">
+            <CheckGroup
+              id={ID("expectedReturns")}
+              legend="Contrepartie attendue"
+              options={EXPECTED_RETURNS}
+              values={d.expectedReturns}
+              onChange={(v) => set("expectedReturns", v)}
+              error={errors[ID("expectedReturns")]}
+            />
+            {d.expectedReturns.includes("AUTRE") && <TextField label="Autre : préciser" required maxLength={300} {...field("expectedReturnOther")} />}
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "reputation",
+      label: STEPS[3]!,
+      validate: () => check(3),
+      content: (
+        <div className="space-y-6">
+          {summary(3)}
+          <Section title="7. Réputation et intégrité" badge="Obligatoire">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Le Collège des Parrains Institutionnels a vocation à incarner une boussole éthique pour l&apos;ensemble du dispositif GCL. Cette
+              section s&apos;applique avec une rigueur particulière aux candidats visant ce niveau d&apos;engagement (section 4), et de façon
+              adaptée aux autres profils de soutien.
+            </p>
+            <Declarations
+              id={ID("integrityCertified")}
+              legend="Déclaration sur l'honneur"
+              options={[{ value: "OUI", label: INTEGRITY_DECLARATION }]}
+              values={d.integrityCertified ? ["OUI"] : []}
+              onChange={(v) => set("integrityCertified", v.includes("OUI"))}
+              error={errors[ID("integrityCertified")]}
+            />
+            <TextAreaField
+              label="Si applicable, précisions volontaires sur tout élément que GCL devrait connaître avant validation"
+              maxLength={3000}
+              rows={4}
+              {...field("integrityDetails")}
+            />
+          </Section>
+          <Section title="8. Conflits d'intérêts" badge="Obligatoire">
+            <YesNo
+              id={ID("hasFinancialInterest")}
+              legend="Avez-vous, ou une structure que vous représentez, un intérêt financier direct dans une entreprise, une MPME ou un projet actuellement candidat au dispositif GCL ?"
+              value={d.hasFinancialInterest}
+              onChange={(v) => set("hasFinancialInterest", v)}
+              yesLabel="Oui, préciser"
+              error={errors[ID("hasFinancialInterest")]}
+            />
+            {d.hasFinancialInterest === "true" && (
+              <TextAreaField label="Préciser" required maxLength={1000} rows={3} {...field("financialInterestDetails")} />
+            )}
+            <YesNo
+              id={ID("hasPublicFunction")}
+              legend="Occupez-vous, ou avez-vous occupé récemment, une fonction publique susceptible de créer une situation de conflit d'intérêts avec votre rôle de partenaire GCL ?"
+              value={d.hasPublicFunction}
+              onChange={(v) => set("hasPublicFunction", v)}
+              yesLabel="Oui, préciser"
+              error={errors[ID("hasPublicFunction")]}
+            />
+            {d.hasPublicFunction === "true" && (
+              <TextAreaField label="Préciser" required maxLength={1000} rows={3} {...field("publicFunctionDetails")} />
+            )}
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "versement",
+      label: STEPS[4]!,
+      validate: () => check(4),
+      content: (
+        <div className="space-y-6">
+          {summary(4)}
+          {financial ? (
+            <Section title="9. Coordonnées de versement" badge="Obligatoire si soutien financier">
+              <p className="text-sm text-muted-foreground">
+                Ces coordonnées sont chiffrées dès leur réception et consultées uniquement par les personnes habilitées de GCL. Elles ne
+                sont pas conservées dans votre navigateur.
+              </p>
+              <RadioGroup legend="Mode de versement" options={PAYMENT_METHODS} {...field("paymentMethod")} />
+              {d.paymentMethod === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("paymentMethodOther")} />}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <TextField label="Numéro de compte" required maxLength={50} autoComplete="off" {...field("accountNumber")} />
+                <TextField label="Nom de la banque et pays" required maxLength={200} {...field("bankNameCountry")} />
               </div>
             </Section>
-          </>
-        )}
-
-        {step === 1 && (
-          <>
-            <Section title="3. Nature du soutien apporté" badge="Obligatoire">
-              <RadioGroup legend="Nature du soutien" options={SUPPORT_NATURES} {...field("supportNature")} />
-              {d.supportNature === "COMBINAISON" && (
-                <>
-                  <CheckGroup
-                    id={ID("supportCombination")}
-                    legend="Formes de soutien combinées"
-                    options={COMBINABLE_SUPPORTS}
-                    values={d.supportCombination}
-                    onChange={(v) => set("supportCombination", v)}
-                    required
-                    error={errors[ID("supportCombination")]}
-                  />
-                  <TextField label="Préciser" maxLength={500} {...field("supportCombinationDetails")} />
-                </>
-              )}
+          ) : (
+            <Section title="9. Coordonnées de versement" badge="Sans objet">
+              <p className="text-sm text-muted-foreground">Cette section ne concerne que les soutiens financiers.</p>
             </Section>
-            <Section title="4. Niveau d'engagement souhaité" badge="Obligatoire">
-              <RadioGroup legend="Niveau d'engagement" options={ENGAGEMENT_LEVELS} {...field("engagementLevel")} />
-              <TextField label="Durée envisagée de l'engagement" required maxLength={200} {...field("engagementDuration")} />
-            </Section>
-          </>
-        )}
-
-        {step === 2 && (
-          <>
-            <Section title="5. Valeur du soutien, si financier ou en nature" badge={valued ? "Obligatoire" : "Sans objet pour le soutien choisi"}>
-              {valued ? (
-                <>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <TextField label="Montant ou valeur estimée du soutien apporté" required inputMode="numeric" maxLength={20} {...field("supportAmount")} />
-                    <SelectField label="Devise" required options={[...CURRENCIES]} {...field("supportCurrency")} />
-                  </div>
-                  <TextField label="Précisions sur la valeur estimée" maxLength={500} {...field("supportValueDetails")} />
-                  <RadioGroup legend="Nature de la contribution" options={SUPPORT_FREQUENCIES} {...field("supportFrequency")} />
-                  {d.supportFrequency === "RECURRENTE" && (
-                    <TextField label="Périodicité" required maxLength={120} {...field("supportPeriodicity")} />
-                  )}
-                </>
-              ) : (
-                <p className="text-sm text-muted-foreground">Cette section ne concerne que les soutiens financiers ou en nature.</p>
-              )}
-            </Section>
-            <Section title="6. Contrepartie attendue" badge="Facultatif">
-              <CheckGroup
-                id={ID("expectedReturns")}
-                legend="Contrepartie attendue"
-                options={EXPECTED_RETURNS}
-                values={d.expectedReturns}
-                onChange={(v) => set("expectedReturns", v)}
-                error={errors[ID("expectedReturns")]}
-              />
-              {d.expectedReturns.includes("AUTRE") && (
-                <TextField label="Autre : préciser" required maxLength={300} {...field("expectedReturnOther")} />
-              )}
-            </Section>
-          </>
-        )}
-
-        {step === 3 && (
-          <>
-            <Section title="7. Réputation et intégrité" badge="Obligatoire">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Le Collège des Parrains Institutionnels a vocation à incarner une boussole éthique pour l&apos;ensemble du dispositif GCL. Cette
-                section s&apos;applique avec une rigueur particulière aux candidats visant ce niveau d&apos;engagement (section 4), et de façon
-                adaptée aux autres profils de soutien.
-              </p>
-              <Declarations
-                id={ID("integrityCertified")}
-                legend="Déclaration sur l'honneur"
-                options={[{ value: "OUI", label: INTEGRITY_DECLARATION }]}
-                values={d.integrityCertified ? ["OUI"] : []}
-                onChange={(v) => set("integrityCertified", v.includes("OUI"))}
-                error={errors[ID("integrityCertified")]}
-              />
-              <TextAreaField
-                label="Si applicable, précisions volontaires sur tout élément que GCL devrait connaître avant validation"
-                maxLength={3000}
-                rows={4}
-                {...field("integrityDetails")}
-              />
-            </Section>
-            <Section title="8. Conflits d'intérêts" badge="Obligatoire">
-              <YesNo
-                id={ID("hasFinancialInterest")}
-                legend="Avez-vous, ou une structure que vous représentez, un intérêt financier direct dans une entreprise, une MPME ou un projet actuellement candidat au dispositif GCL ?"
-                value={d.hasFinancialInterest}
-                onChange={(v) => set("hasFinancialInterest", v)}
-                yesLabel="Oui, préciser"
-                error={errors[ID("hasFinancialInterest")]}
-              />
-              {d.hasFinancialInterest === "true" && (
-                <TextAreaField label="Préciser" required maxLength={1000} rows={3} {...field("financialInterestDetails")} />
-              )}
-              <YesNo
-                id={ID("hasPublicFunction")}
-                legend="Occupez-vous, ou avez-vous occupé récemment, une fonction publique susceptible de créer une situation de conflit d'intérêts avec votre rôle de partenaire GCL ?"
-                value={d.hasPublicFunction}
-                onChange={(v) => set("hasPublicFunction", v)}
-                yesLabel="Oui, préciser"
-                error={errors[ID("hasPublicFunction")]}
-              />
-              {d.hasPublicFunction === "true" && (
-                <TextAreaField label="Préciser" required maxLength={1000} rows={3} {...field("publicFunctionDetails")} />
-              )}
-            </Section>
-          </>
-        )}
-
-        {step === 4 && (
-          <>
-            {financial ? (
-              <Section title="9. Coordonnées de versement" badge="Obligatoire si soutien financier">
-                <p className="text-sm text-muted-foreground">
-                  Ces coordonnées sont chiffrées dès leur réception et consultées uniquement par les personnes habilitées de GCL. Elles ne
-                  sont pas conservées dans votre navigateur.
-                </p>
-                <RadioGroup legend="Mode de versement" options={PAYMENT_METHODS} {...field("paymentMethod")} />
-                {d.paymentMethod === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("paymentMethodOther")} />}
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <TextField label="Numéro de compte" required maxLength={50} autoComplete="off" {...field("accountNumber")} />
-                  <TextField label="Nom de la banque et pays" required maxLength={200} {...field("bankNameCountry")} />
-                </div>
-              </Section>
-            ) : (
-              <Section title="9. Coordonnées de versement" badge="Sans objet">
-                <p className="text-sm text-muted-foreground">Cette section ne concerne que les soutiens financiers.</p>
-              </Section>
-            )}
-            <Section title="10. Documents à joindre">
-              <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
-                {PARTNER_PIECES.map((p) => (
-                  <li key={p.value}>{p.label}</li>
-                ))}
-              </ul>
-              <p className="text-sm text-muted-foreground">
-                Préparez ces documents : après l&apos;enregistrement de votre fiche, GCL vous adressera par courriel un lien sécurisé et
-                personnel pour les joindre à votre dossier.
-              </p>
-            </Section>
-          </>
-        )}
-
-        {step === 5 && (
+          )}
+          <Section title="10. Documents à joindre">
+            <ul className="list-disc space-y-1 pl-5 text-sm text-foreground">
+              {PARTNER_PIECES.map((p) => (
+                <li key={p.value}>{p.label}</li>
+              ))}
+            </ul>
+            <p className="text-sm text-muted-foreground">
+              Préparez ces documents : après l&apos;enregistrement de votre fiche, GCL vous adressera par courriel un lien sécurisé et
+              personnel pour les joindre à votre dossier.
+            </p>
+          </Section>
+        </div>
+      ),
+    },
+    {
+      id: "declaration",
+      label: STEPS[5]!,
+      validate: () => check(5),
+      content: (
+        <div className="relative space-y-6">
+          {summary(5)}
           <Section title="11. Déclaration et engagement" badge="Obligatoire">
             <Declarations
               id={ID("declarations")}
@@ -495,19 +514,33 @@ export function PartnerForm() {
             <ConsentField checked={consent} onChange={setConsent} error={errors.consent} />
             <Honeypot value={website} onChange={setWebsite} />
           </Section>
-        )}
+        </div>
+      ),
+    },
+  ];
 
-        <StepNav
-          step={step}
-          last={step === STEPS.length - 1}
-          sending={sending}
-          onBack={() => {
-            setErrors({});
-            goTo(step - 1);
-          }}
-          submitLabel="Envoyer ma candidature"
-        />
-      </form>
-    </div>
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Fiche d'enregistrement partenaire et sponsor"
+      description="Collège des Parrains Institutionnels et Soutiens au Programme, Génération Contenu Local (GCL)."
+      size="lg"
+      steps={steps}
+      onSubmit={onSubmit}
+      submitLabel="Envoyer ma candidature"
+      submitting={sending}
+      success={
+        reference ? (
+          <SuccessPanel title="Votre candidature est enregistrée" reference={reference}>
+            <p>Merci pour votre intérêt pour le Programme Génération Contenu Local.</p>
+            <p>
+              GCL examine chaque candidature et vous adressera, le cas échéant, un lien sécurisé pour joindre les documents demandés. Un accusé
+              de réception vous a été adressé par courriel.
+            </p>
+          </SuccessPanel>
+        ) : undefined
+      }
+    />
   );
 }
