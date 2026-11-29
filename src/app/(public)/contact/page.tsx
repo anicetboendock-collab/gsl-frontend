@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Kicker, PageHero } from "@/components/public/ui";
 import { ExternalLink, HeartHandshake, MapPin, ShieldAlert, UserCheck } from "lucide-react";
-import { ContactForm } from "@/components/public-forms/contact-form";
+import { ContactFormModal } from "@/components/public-forms/contact-form";
 import { CONTACT_SLUGS } from "@/lib/public-forms";
 import { PARTNERS_CONTACT, SPONSORING_CONTACT } from "@/components/public/contact-blocks";
 import { CelluleEcouteBoutons } from "@/components/public/ecoute-blocks";
@@ -188,10 +188,16 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <Kicker />
           <h2 className="font-display text-display-md font-bold text-foreground">Écrivez-nous</h2>
           <p className="mt-3 text-muted-foreground">
-            Choisissez l&apos;objet de votre message : il sera transmis directement à la bonne personne.
+            Un court formulaire en trois étapes s&apos;ouvre dans une fenêtre : choisissez l&apos;objet de votre message,
+            il sera transmis directement à la bonne personne.
           </p>
-          <div className="relative mt-8 rounded-lg border border-border bg-surface p-5 shadow-[0_24px_48px_-28px_rgba(28,28,28,0.35)] sm:p-8">
-            <ContactForm key={objet ?? "aucun"} initialAudience={preset?.audience} initialSubject={preset?.subject} />
+          <div className="mt-8">
+            <ContactFormModal
+              key={objet ?? "aucun"}
+              defaultOpen={Boolean(preset)}
+              initialAudience={preset?.audience}
+              initialSubject={preset?.subject}
+            />
           </div>
         </div>
       </section>
