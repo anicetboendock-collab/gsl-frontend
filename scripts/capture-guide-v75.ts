@@ -89,7 +89,7 @@ async function publicPages(browser: Browser) {
   await goto(page, "/investisseurs");
   await shoot(page, "v75-06-investisseurs-cash-flow-direct", { element: page.locator("#cash-flow-direct") });
   await goto(page, "/formulaires/cash-flow-direct-investisseurs");
-  await shoot(page, "v75-07-formulaire-cash-flow-direct", { fullPage: true, maxHeight: 1900 });
+  await shoot(page, "v75-07-formulaire-cash-flow-direct", { element: page.getByRole("dialog") });
   await goto(page, "/contact");
   await shoot(page, "v75-08-contact-besoin-de-parler", { element: page.locator("#besoin-de-parler") });
   await shoot(page, "v75-09-pied-de-page-ecoute", { element: page.locator("footer").first() });

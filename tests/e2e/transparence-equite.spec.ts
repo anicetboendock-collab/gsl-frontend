@@ -105,22 +105,30 @@ test.describe("Transparence et équité (GCL-SITE-2026-11-TRA)", () => {
     await page.goto("/transparence");
     await page.locator("main").getByRole("link", { name: "Signaler une sollicitation suspecte" }).click();
     await expect(page).toHaveURL(/\/transparence\/signaler$/);
-    const form = page.getByTestId("sollicitation-form");
-    await form.getByLabel("Lieu").fill("Kinshasa, Limete");
-    await form.getByLabel("Date").fill(new Date(Date.now() - 86_400_000).toISOString().slice(0, 10));
-    await form.getByLabel("Description de la sollicitation").fill("On m'a demandé 20 dollars pour être sélectionné au bootcamp.");
-    await form.getByLabel("Nom ou numéro utilisé par la personne").fill(marker);
+    // Le formulaire s'ouvre en modale à 3 étapes : Vous / La sollicitation / Pièce jointe.
+    const dialog = page.getByRole("dialog", { name: "Signaler une sollicitation" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Étape 1 sur 3");
+    // Signalement anonyme : nom et coordonnées facultatifs, on passe directement.
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await expect(dialog).toContainText("Étape 2 sur 3");
+    await dialog.getByLabel("Lieu").fill("Kinshasa, Limete");
+    await dialog.getByLabel("Date").fill(new Date(Date.now() - 86_400_000).toISOString().slice(0, 10));
+    await dialog.getByLabel("Description de la sollicitation").fill("On m'a demandé 20 dollars pour être sélectionné au bootcamp.");
+    await dialog.getByLabel("Nom ou numéro utilisé par la personne").fill(marker);
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await expect(dialog).toContainText("Étape 3 sur 3");
     // Capture d'écran : image PNG minimale (1 x 1 pixel).
     const png = Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
       "base64",
     );
-    await form.getByLabel("Pièce jointe (capture d'écran, photo)").setInputFiles({ name: "capture.png", mimeType: "image/png", buffer: png });
+    await dialog.getByLabel("Pièce jointe (capture d'écran, photo)").setInputFiles({ name: "capture.png", mimeType: "image/png", buffer: png });
     // Anonyme : aucune case de consentement n'est demandée.
-    await expect(form.locator("#consent")).toHaveCount(0);
-    await form.getByRole("button", { name: "Envoyer le signalement" }).click();
-    await expect(page.getByTestId("form-success")).toContainText("Coordination Générale", { timeout: 30_000 });
-    const reference = (await page.getByTestId("form-success").locator(".font-mono").textContent())?.trim();
+    await expect(dialog.locator("#consent")).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Envoyer le signalement" }).click();
+    await expect(dialog.getByTestId("form-success")).toContainText("Coordination Générale", { timeout: 30_000 });
+    const reference = (await dialog.getByTestId("form-success").locator(".font-mono").textContent())?.trim();
     expect(reference).toMatch(/^SIG-\d{4}-[0-9A-F]{6}$/);
 
     const [account] = createArbitrageAccounts(["ADMIN"], "sollicitation");

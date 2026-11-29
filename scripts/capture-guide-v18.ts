@@ -157,8 +157,14 @@ function header(title: string) {
   console.log(`\n== ${title} ==`);
 }
 
+/** Les formulaires publics s'ouvrent en modale : la case de consentement se cherche dans le dialogue. */
 async function consent(page: Page) {
-  await page.getByRole("checkbox", { name: /J'accepte/ }).first().check();
+  await page.getByRole("dialog").getByRole("checkbox", { name: /J'accepte/ }).first().check();
+}
+
+/** Bouton « Suivant » du dialogue ouvert (formulaires à étapes). */
+async function nextStep(page: Page) {
+  await page.getByRole("dialog").getByRole("button", { name: "Suivant" }).click();
 }
 
 // --- Visiteur : bandeau cookies, verification, formulaires ---------------------------------------
@@ -204,11 +210,13 @@ async function publicVisitor(browser: Browser) {
   await page.fill("#contact-function", c.function);
   await page.fill("#contact-email", c.email);
   await page.fill("#contact-phone", c.phone);
+  await nextStep(page);
   await page.fill("#contact-message", c.message);
+  await shoot(page, "87-contact-formulaire", { element: page.getByRole("dialog") });
+  await nextStep(page);
   await consent(page);
-  await shoot(page, "87-contact-formulaire", { fullPage: true, maxHeight: 1700 });
   if (!q.contact()) {
-    await page.getByRole("button", { name: "Envoyer mon message" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Envoyer mon message" }).click();
     await page.getByTestId("form-success").waitFor({ timeout: 90_000 });
     await shoot(page, "92-contact-envoye", { element: page.getByTestId("form-success") });
   }
@@ -219,9 +227,9 @@ async function publicVisitor(browser: Browser) {
   await page.fill("#pack-maturite-company", DATA.pack.company);
   await page.fill("#pack-maturite-email", DATA.pack.email);
   await consent(page);
-  await shoot(page, "93-formulaire-pack-maturite", { fullPage: true, maxHeight: 1300 });
+  await shoot(page, "93-formulaire-pack-maturite", { element: page.getByRole("dialog") });
   if (!q.pack()) {
-    await page.getByRole("button", { name: "Recevoir le Pack Maturité 2027" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Recevoir le Pack Maturité 2027" }).click();
     await page.getByTestId("form-success").waitFor({ timeout: 90_000 });
   }
 
@@ -230,9 +238,9 @@ async function publicVisitor(browser: Browser) {
   await page.fill("#newsletter-email", DATA.newsletter);
   await consent(page);
   if (!q.newsletter()) {
-    await page.getByRole("button", { name: "M'inscrire" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "M'inscrire" }).click();
     await page.getByTestId("form-success").waitFor({ timeout: 90_000 });
-    await shoot(page, "94-newsletter-verifiez", { fullPage: true, maxHeight: 1000 });
+    await shoot(page, "94-newsletter-verifiez", { element: page.getByRole("dialog") });
   }
   await context.close();
 }
@@ -285,9 +293,9 @@ async function adminSide(browser: Browser) {
       await p.fill("#invitation-email", inv.email);
       await p.fill("#invitation-motive", inv.motive);
       await consent(p);
-      await shoot(p, "95-demande-invitation", { fullPage: true, maxHeight: 1500 });
+      await shoot(p, "95-demande-invitation", { element: p.getByRole("dialog") });
       if (!q.invitation()) {
-        await p.getByRole("button", { name: "Demander une invitation" }).click();
+        await p.getByRole("dialog").getByRole("button", { name: "Demander une invitation" }).click();
         await p.getByTestId("form-success").waitFor({ timeout: 90_000 });
       }
     }

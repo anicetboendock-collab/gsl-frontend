@@ -164,7 +164,13 @@ test.describe("Baromètre citoyen de l'acceptabilité (GCL-SITE-2026-11-BAR)", (
     await expect(page.getByTestId("enquete-bientot")).toHaveText(
       "La première enquête du Baromètre sera bientôt ouverte. Inscrivez-vous pour être prévenu.",
     );
-    await expect(page.getByTestId("newsletter-form")).toBeVisible();
+    // Le formulaire d'inscription s'ouvre en modale depuis le bouton « Être prévenu de l'ouverture ».
+    await page.getByTestId("newsletter-open").click();
+    const dialog = page.getByRole("dialog", { name: "Recevoir nos messages" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByTestId("newsletter-form")).toBeVisible();
+    await dialog.getByRole("button", { name: "Annuler" }).click();
+    await expect(dialog).toBeHidden();
     await page.goto("/barometre/resultats");
     await expect(page.getByRole("heading", { level: 2, name: "Ce qui est publié" })).toBeVisible();
     await expect(page.getByTestId("resultats-bientot")).toHaveText(

@@ -98,7 +98,7 @@ async function publicPages(browser: Browser) {
   await goto(page, "/transparence");
   await top(page, "l13-01-transparence", 1500);
   await goto(page, "/transparence/signaler");
-  await top(page, "l13-02-transparence-signaler", 1700);
+  await shoot(page, "l13-02-transparence-signaler", { element: page.getByRole("dialog") });
   await goto(page, "/agenda");
   await top(page, "l13-03-agenda", 1700);
   await goto(page, "/agenda/elle-fournit-2027");
@@ -226,12 +226,16 @@ async function sollicitations(browser: Browser) {
     const context = await newContext(browser);
     const page = await context.newPage();
     await goto(page, "/transparence/signaler");
+    // Modale à 3 étapes : Vous (facultatif, anonyme) / La sollicitation / Pièce jointe.
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Suivant" }).click();
     await page.fill("#sig-place", SOLICITATION.place);
     await page.fill("#sig-incidentDate", "2026-11-10");
     await page.fill("#sig-description", SOLICITATION.description);
     await page.fill("#sig-impersonator", SOLICITATION.impersonator);
-    await shoot(page, "l13-02b-signaler-rempli", { element: page.getByTestId("sollicitation-form") });
-    await page.getByRole("button", { name: "Envoyer le signalement" }).click();
+    await shoot(page, "l13-02b-signaler-rempli", { element: dialog });
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await dialog.getByRole("button", { name: "Envoyer le signalement" }).click();
     await page.getByTestId("form-success").waitFor({ state: "visible", timeout: 60_000 });
     await shoot(page, "l13-02c-signaler-envoye", { element: page.getByTestId("form-success") });
     await context.close();

@@ -94,10 +94,15 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   const subscriber = uniqueEmail("agenda");
   await page.goto("/formulaires/newsletter?liste=agenda");
   await expect(page.getByRole("heading", { level: 1, name: "Recevoir l'agenda par courriel" })).toBeVisible();
-  await page.locator("#newsletter-email").fill(subscriber);
-  await page.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation et la Politique de confidentialité/ }).check();
-  await page.getByRole("button", { name: "M'inscrire" }).click();
-  await expect(page.getByTestId("form-success")).toContainText("Vérifiez votre boîte de réception", { timeout: 60_000 });
+  // Le formulaire s'ouvre en modale (une seule étape) dès le chargement de la page.
+  const newsletterDialog = page.getByRole("dialog", { name: "Recevoir nos messages" });
+  await expect(newsletterDialog).toBeVisible();
+  await newsletterDialog.locator("#newsletter-email").fill(subscriber);
+  await newsletterDialog.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation et la Politique de confidentialité/ }).check();
+  await newsletterDialog.getByRole("button", { name: "M'inscrire" }).click();
+  await expect(newsletterDialog.getByTestId("form-success")).toContainText("Vérifiez votre boîte de réception", { timeout: 60_000 });
+  await newsletterDialog.getByRole("button", { name: "Fermer" }).last().click();
+  await expect(newsletterDialog).toBeHidden();
 
   const token = readLine(djangoShell(CONFIRMATION_TOKEN, { E2E_EMAIL: subscriber }), "E2E_TOKEN=");
   await page.goto(`/formulaires/newsletter/confirmation?jeton=${encodeURIComponent(token)}`);
@@ -109,15 +114,18 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   const eventId = readLine(djangoShell(SEED_EVENT, { E2E_EVENT_NAME: eventName }), "E2E_EVENT_ID=");
   await page.goto(`/formulaires/demande-invitation?evenement=${eventId}`);
   await expect(page.getByTestId("invitation-event")).toContainText(eventName);
+  // Le formulaire s'ouvre en modale (une seule étape) dès le chargement de la page.
+  const invitationDialog = page.getByRole("dialog", { name: "Votre demande d'invitation" });
+  await expect(invitationDialog).toBeVisible();
   const guest = `Invitée E2E ${stamp}`;
-  await page.locator("#invitation-fullName").fill(guest);
-  await page.locator("#invitation-institution").fill("Gécamines");
-  await page.locator("#invitation-function").fill("Directrice des achats");
-  await page.locator("#invitation-email").fill(uniqueEmail("invitation"));
-  await page.locator("#invitation-motive").fill("Présenter nos besoins d'achat aux PME congolaises.");
-  await page.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation/ }).check();
-  await page.getByRole("button", { name: "Demander une invitation" }).click();
-  await expect(page.getByTestId("form-success")).toContainText("Votre demande d'invitation est enregistrée", { timeout: 60_000 });
+  await invitationDialog.locator("#invitation-fullName").fill(guest);
+  await invitationDialog.locator("#invitation-institution").fill("Gécamines");
+  await invitationDialog.locator("#invitation-function").fill("Directrice des achats");
+  await invitationDialog.locator("#invitation-email").fill(uniqueEmail("invitation"));
+  await invitationDialog.locator("#invitation-motive").fill("Présenter nos besoins d'achat aux PME congolaises.");
+  await invitationDialog.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation/ }).check();
+  await invitationDialog.getByRole("button", { name: "Demander une invitation" }).click();
+  await expect(invitationDialog.getByTestId("form-success")).toContainText("Votre demande d'invitation est enregistrée", { timeout: 60_000 });
 
   // Un evenement inconnu est refuse.
   await page.goto("/formulaires/demande-invitation?evenement=00000000-0000-0000-0000-000000000000");

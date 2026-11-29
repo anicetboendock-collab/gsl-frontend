@@ -144,7 +144,19 @@ async function horizontalOverflow(page: Page, path: string, width: number): Prom
   await page.setViewportSize({ width, height: 900 });
   await page.goto(path);
   await page.waitForLoadState("networkidle");
-  return page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const pageOverflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  // Les pages /formulaires/* ouvrent leur formulaire en modale : on mesure aussi le dialogue (contenu des
+  // étapes, pied de page), puis on le ferme (Échap) pour mesurer la page elle-même.
+  const dialog = page.getByRole("dialog");
+  let overflow = await pageOverflow();
+  if (await dialog.count()) {
+    const panel = await dialog.first().evaluate((el) => el.scrollWidth - el.clientWidth);
+    overflow = Math.max(overflow, panel);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    overflow = Math.max(overflow, await pageOverflow());
+  }
+  return overflow;
 }
 
 test("public pages never scroll horizontally on phone and tablet", async ({ page }) => {
