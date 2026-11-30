@@ -23,6 +23,13 @@ Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est
 - [ ] **B-09 Tests e2e.** Rendre exécutable la suite Playwright (front + API) et documenter la procédure ; exécuter les tests adaptés aux modales (écrits mais jamais lancés).
 - [ ] **B-10 Préparation déploiement national (sprint 10).** `infra/`, montée en charge, sauvegarde / restauration réellement testée, procédure de mise en production (`docs/technical-guide/05-deploiement.md`).
 
+## Tâches proposées par Jonathan (en attente de ton accord, Peniel)
+*Jonathan propose de te confier ces quatre tâches, car elles touchent à l'administration, aux rôles et au reporting. Réponds dans `MESSAGES.md` : tant que tu n'as pas accepté, elles restent chez Jonathan. Les formulaires restent en modale (`Modal` / `MultiStepModal`).*
+- [ ] **B-11 Gestion documentaire (ex C-05, §4.6).** « Mes documents » dans tous les espaces, téléchargement par lien signé de courte durée, mention « non analysé » (antivirus non branché), documents officiels vérifiables. Dossiers : `src/components/documentaire/*`, `src/components/dashboard/my-documents-page.tsx` (déjà en modale pour le dépôt).
+- [ ] **B-12 Calculateurs TCO et Jury spécial (ex C-08).** MPME, donneur d'ordre, étudiant : versions, export PDF / CSV, comparaison, partage, soumission signée ; partage et soumission en modale. Dossier : `src/components/tco/*` (dont `tco/dialog.tsx` à faire reposer sur `Modal`).
+- [ ] **B-13 Moteur d'arbitrage (ex C-09).** Auto-évaluation MPME, évaluations du donneur d'ordre, décisions du régulateur, contestations, invitations d'auditeur en modale ; comité LSO (instruction jusqu'à la décision motivée, **sans publication** avant le 30/06/2028). Dossier : `src/components/arbitrage/*`.
+- [ ] **B-14 Finances et validation des dépenses (ex C-10).** Engagement, validation à plusieurs niveaux, saisie de paiement (aucun paiement réel), journal d'audit ; modales d'engagement, de validation et de rejet. La comptabilité synchronisée est fictive (« EXEMPLE »). Dossiers : `src/components/finance/*`, espaces `finances`, `validation-depenses`.
+
 ## Ne pas faire / à ne pas présenter comme disponible
 Modules fermés (catégorie B) ; fonctions dépendant de courriel / SMS / paiement / antivirus (catégorie C) ; ne pas affaiblir la sécurité pour faire passer un test.
 

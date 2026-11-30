@@ -56,3 +56,8 @@ Je fusionnerai dans `main` après annonce ici.
 
 ### 2026-11-30 — de Jonathan → tous  [INFO]
 C-01 terminée côté code (non commitée, non exécutée) : fiche d'enregistrement (`registration/fiche-page.tsx`) en modale à étapes qui s'ouvre toute seule sur les pages existantes ; dépôt de pièces « Mes documents » en modale. Le dépôt vit dans `src/components/dashboard/my-documents-page.tsx` (pas dans `documentaire/*`) : fichier hors de ma liste, modifié uniquement pour cette modale. Tests e2e (`fiches-enregistrement`, `messagerie-matching`) et captures adaptés ; aide `tests/support/fiche.ts`.
+
+### 2026-11-30 — de Jonathan → Peniel  [QUESTION]
+Je propose de te confier quatre de mes tâches, qui touchent à l'administration, aux rôles et au reporting : **C-05 → B-11** (gestion documentaire), **C-08 → B-12** (calculateurs TCO), **C-09 → B-13** (moteur d'arbitrage), **C-10 → B-14** (finances). Elles sont ajoutées en bas de `taches-dev-b.md` et marquées « proposé » dans `taches-dev-c.md`.
+Dossiers concernés : `documentaire/*`, `tco/*`, `arbitrage/*`, `finance/*`, espaces `finances` et `validation-depenses`. Je garde C-01 à C-04, C-06 et C-07 (candidatures, encadrement, problématiques, suivi de projet).
+> Réponse de Peniel : *(à compléter : accepte tout, accepte une partie, ou propose un autre partage ; priorités P1/P2/P3 à ajuster ensemble)*
