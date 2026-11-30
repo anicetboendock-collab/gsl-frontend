@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Lock, Send } from "lucide-react";
+import { Lock } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Option } from "@/lib/soutiens";
-import { Button } from "@/components/ui/button";
 
 /*
  * Briques des fiches d'enregistrement en plusieurs etapes (Contributeur santé, Partenaire et Sponsor) :
@@ -59,34 +58,6 @@ export function useSessionDraft<T extends object>(key: string, initial: T, exclu
   }, [key]);
 
   return { value, setValue, restored, clear };
-}
-
-export function Stepper({ steps, current }: { steps: string[]; current: number }) {
-  const percent = Math.round(((current + 1) / steps.length) * 100);
-  return (
-    <nav aria-label="Progression" className="mb-6">
-      <p className="text-sm font-medium text-foreground" aria-live="polite">
-        Étape {current + 1} sur {steps.length} : {steps[current]}
-      </p>
-      <div
-        className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-muted"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percent}
-        aria-label="Avancement de la fiche"
-      >
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percent}%` }} />
-      </div>
-      <ol className="mt-3 hidden flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground sm:flex">
-        {steps.map((label, i) => (
-          <li key={label} aria-current={i === current ? "step" : undefined} className={cn(i === current && "font-semibold text-foreground")}>
-            {i + 1}. {label}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
 }
 
 export function Section({ title, badge, children }: { title: string; badge?: string; children: ReactNode }) {
@@ -272,43 +243,6 @@ export function Declarations({
   error?: string;
 }) {
   return <CheckGroup id={id} legend={legend} options={options} values={values} onChange={onChange} required error={error} />;
-}
-
-export function StepNav({
-  step,
-  last,
-  sending,
-  onBack,
-  submitLabel,
-}: {
-  step: number;
-  last: boolean;
-  sending: boolean;
-  onBack: () => void;
-  submitLabel: string;
-}) {
-  return (
-    <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-between">
-      {step > 0 ? (
-        <Button type="button" variant="outline" onClick={onBack} className="w-full sm:w-auto">
-          <ArrowLeft className="h-4 w-4" aria-hidden /> Étape précédente
-        </Button>
-      ) : (
-        <span />
-      )}
-      <Button type="submit" size="lg" loading={sending} className="w-full sm:w-auto">
-        {last ? (
-          <>
-            <Send className="h-4 w-4" aria-hidden /> {submitLabel}
-          </>
-        ) : (
-          <>
-            Étape suivante <ArrowRight className="h-4 w-4" aria-hidden />
-          </>
-        )}
-      </Button>
-    </div>
-  );
 }
 
 export function todayLabel(): string {

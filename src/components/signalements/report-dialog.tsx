@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Flag, Phone, X } from "lucide-react";
+import { Flag, Phone } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { CELLULE_ECOUTE, formatDateTime } from "@/lib/ecoute";
 import { RUP_CATEGORY_LABELS, RUP_MODE_LABELS, RUP_ORGAN_LABELS, RUP_STATUS_LABELS, type RupTracking } from "@/lib/signalements";
 import { Button } from "@/components/ui/button";
+import { Modal } from "@/components/ui/modal";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
 
@@ -63,21 +64,26 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
   });
   const organ = form.category === "HARASSMENT" ? "ETHICS" : form.category === "CORRUPTION" ? "ANTICORRUPTION" : "INCUBATOR";
 
+  const showSubmit = tab === "new" && !done;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/40 p-4" role="dialog" aria-modal="true" aria-labelledby="rup-title">
-      <div className="mt-10 w-full max-w-2xl rounded-2xl bg-surface p-6 shadow-xl">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id="rup-title" className="font-display text-xl font-bold">
-              Signaler
-            </h2>
-            <p className="text-sm text-muted-foreground">Registre unique des plaintes et signalements (RUP)</p>
-          </div>
-          <button onClick={onClose} className="focus-ring rounded-lg p-1" aria-label="Fermer">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <p className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-primary-50 px-3 py-2 text-sm">
+    <Modal
+      open
+      onClose={onClose}
+      title="Signaler"
+      description="Registre unique des plaintes et signalements (RUP)"
+      size="lg"
+      locked={submit.isPending}
+      footer={
+        showSubmit ? (
+          <Button type="submit" form="rup-form" loading={submit.isPending}>
+            Envoyer le signalement
+          </Button>
+        ) : undefined
+      }
+    >
+      <div>
+        <p className="flex flex-wrap items-center gap-2 rounded-lg bg-primary-50 px-3 py-2 text-sm">
           {/* Cellule d'écoute (note GCL-SITE-2026-11-SM) : numéro dédié, distinct du numéro général du Programme. */}
           <Phone className="h-4 w-4 text-primary" /> Cellule d&apos;écoute, WhatsApp 24 h/24 :{" "}
           <a className="font-semibold text-primary" href={CELLULE_ECOUTE.whatsappHref} target="_blank" rel="noopener noreferrer">
@@ -110,6 +116,7 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
             </div>
           ) : (
             <form
+              id="rup-form"
               className="mt-4 grid gap-4"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -162,11 +169,6 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
                 Aucun nom n&apos;apparaît dans le registre. Seul l&apos;organe compétent connaît votre identité ; vous pouvez signaler anonymement. Pour une
                 personne majeure victime de harcèlement, la plainte pénale reste à son choix.
               </p>
-              <div>
-                <Button type="submit" loading={submit.isPending}>
-                  Envoyer le signalement
-                </Button>
-              </div>
             </form>
           ))}
         {tab === "mine" && (
@@ -201,6 +203,6 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
           </div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 }
