@@ -27,6 +27,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - 2026-11-30 — La branche `Axl` (nouvelle charte, accueil, `tailwind.config.ts`, `globals.css`) a été fusionnée dans `main` ; en cas de désaccord de contenu à cette fusion, la branche Axl primait. (Fusion sans conflit.)
 - 2026-11-30 — Le périmètre de travail est le **cahier des charges complet** réparti dans les trois fichiers de tâches (et non plus « les 19 premiers »).
 
+- 2026-11-30 — **Le message de commit porte le nom du développeur qui commite**, pas seulement « Jonathan » : `YY/MM/DD h:i:s v1.0.2 Axl`, `… v1.0.2 Peniel` ou `… v1.0.2 Jonathan`. Aucune mention d'outil d'IA dans les messages de commit (pas de « Co-Authored-By »).
+
 ## Questions ouvertes
 - **Q1 — Issues GitHub** : où est la liste des issues (« 19 premiers ») ? À exporter ou à copier ici. *(Jonathan)*
 - **Q2 — Source de vérité** : le cahier des charges (v1.0, 19/09/2026) parle de 13 guichets et 7 rôles ; la plateforme actuelle en a 12 et de nombreux autres rôles (`docs/livrables/fonctions-plateforme-2026-11-25.md`, `docs/mou/rapport-ecarts.md`). On suit la plateforme actuelle sauf avis contraire. *(tous)*
@@ -41,3 +43,7 @@ Fusion de la branche `Axl` dans `main` (avance rapide, aucun conflit), puis `mai
 Livré côté Jonathan : composants `Modal` / `MultiStepModal`, formulaires publics (contact, formulaires configurés, newsletter, invitation, signalement, contribution santé, partenaire/sponsor, pièces) passés en modale, tests e2e adaptés (non exécutés : il faut le front et l'API).
 Reste (tâche C-01) : formulaires des espaces connectés (candidature, problématiques, doléances, fiche d'enregistrement, « Mes documents ») — travail en cours mis de côté, à reprendre.
 Plan à trois développeurs et fichiers de tâches ajoutés. Merci de relire votre fichier de tâches et de répondre aux questions ouvertes.
+
+### 2026-11-30 — de Jonathan → tous  [DÉCISION]
+Règle de commit confirmée : le titre porte la date, l'heure, la version **v1.0.2** et **le nom du développeur qui commite** (Axl, Peniel ou Jonathan), par exemple `26/11/30 14:05:09 v1.0.2 Peniel`. Commande : `date +"%y/%m/%d %H:%M:%S"`, puis ajouter ` v1.0.2 <Prénom>`.
+`main` contient maintenant le plan et les fichiers de tâches : faire `git fetch && git merge origin/main` sur sa branche.
