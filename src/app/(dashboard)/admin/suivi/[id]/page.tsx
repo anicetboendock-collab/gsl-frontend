@@ -47,7 +47,7 @@ export default function AdminSuiviDetailPage() {
           followUp={data}
           renderActions={(d) => (
             <div className="space-y-3">
-              {d.canDecide && <DecisionForm deliverable={d} onChange={onChange} />}
+              {d.canDecide && <DecisionForm followUp={data} deliverable={d} onChange={onChange} />}
               <PaymentRequestStatus followUp={data} deliverable={d} />
               {(d.payments ?? [])
                 .filter((p) => p.kind === "VERSEMENT" && !p.isReversed)

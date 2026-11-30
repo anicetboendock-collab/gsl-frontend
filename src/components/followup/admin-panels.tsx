@@ -20,9 +20,10 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
-import { Modal } from "@/components/tco/dialog";
+import { Modal } from "@/components/ui/modal";
+import { canShowAmounts, validateDecision, type DecisionOutcome } from "@/lib/followup-logic";
 
 type OnChange = (detail: FollowUpDetail) => void;
 
@@ -607,31 +608,48 @@ export function SupervisionStatus({ deliverable }: { deliverable: Deliverable })
 }
 
 /**
- * Controle de conformite (dossier v3.1) : valider la tranche (la demande de paiement est creee dans le
- * circuit de la depense, sans saisie de montant) ou refuser avec les corrections attendues.
+ * Contrôle de conformité (dossier v3.1), en modale : valider la tranche (la demande de paiement est créée dans le
+ * circuit de la dépense, sans saisie de montant) ou refuser avec les corrections attendues.
  */
 export function DecisionForm({
+  followUp,
   deliverable,
   onChange,
   endpoint = "admin",
 }: {
+  followUp: FollowUpDetail;
   deliverable: Deliverable;
   onChange: OnChange;
   endpoint?: "admin" | "officer";
 }) {
   const id = useId();
   const { push } = useToast();
-  const [outcome, setOutcome] = useState<"VALIDE" | "A_CORRIGER" | "REJETE">(deliverable.canValidateTranche ? "VALIDE" : "A_CORRIGER");
+  const [open, setOpen] = useState(false);
+  const [outcome, setOutcome] = useState<DecisionOutcome>(deliverable.canValidateTranche ? "VALIDE" : "A_CORRIGER");
   const [motivation, setMotivation] = useState("");
   const [corrections, setCorrections] = useState("");
   const [newDueDate, setNewDueDate] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const url =
     endpoint === "officer" ? `/suivi-memoire/livrables/${deliverable.id}/validation` : `/admin/suivis/livrables/${deliverable.id}/decision`;
-  const invalid = motivation.trim().length < 5 || (outcome === "A_CORRIGER" && corrections.trim().length < 5) || (outcome === "VALIDE" && !deliverable.canValidateTranche);
+  const version = deliverable.versions[deliverable.versions.length - 1]?.number;
+  const showAmount = canShowAmounts(followUp) && deliverable.trancheAmount !== undefined;
+
+  function close() {
+    if (busy) return;
+    setOpen(false);
+    setError(null);
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const problem = validateDecision({ outcome, motivation, corrections, canValidateTranche: deliverable.canValidateTranche });
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setError(null);
     setBusy(true);
     try {
       const res = await apiClient.post<FollowUpDetail>(url, {
@@ -650,59 +668,85 @@ export function DecisionForm({
       });
       setMotivation("");
       setCorrections("");
+      setOpen(false);
       onChange(res.data!);
-    } catch (error) {
-      push({ variant: "error", title: "Décision impossible", description: errorMessage(error) });
+    } catch (err) {
+      setError(errorMessage(err));
+      push({ variant: "error", title: "Décision impossible", description: errorMessage(err) });
     } finally {
       setBusy(false);
     }
   }
 
+  const formId = `${id}-decision`;
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-xl bg-primary-50/40 p-3" data-testid={`decision-form-${deliverable.order}`}>
+    <div className="space-y-2 rounded-xl bg-primary-50/40 p-3">
       <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-        <Gavel className="h-4 w-4" aria-hidden /> Contrôle de conformité (version {deliverable.versions[deliverable.versions.length - 1]?.number})
+        <Gavel className="h-4 w-4" aria-hidden /> Contrôle de conformité (version {version})
       </p>
       <SupervisionStatus deliverable={deliverable} />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="min-w-0">
-          <Label htmlFor={`${id}-outcome`}>Décision</Label>
-          <Select id={`${id}-outcome`} value={outcome} onChange={(e) => setOutcome(e.target.value as typeof outcome)}>
-            <option value="VALIDE" disabled={!deliverable.canValidateTranche}>
-              Valider la tranche{deliverable.trancheAmount ? ` (${formatMoney(deliverable.trancheAmount)} prévus)` : ""}
-            </option>
-            <option value="A_CORRIGER">Refuser : corrections attendues</option>
-            <option value="REJETE">Rejeter le livrable</option>
-          </Select>
-        </div>
-        {outcome === "A_CORRIGER" && (
-          <div className="min-w-0">
-            <Label htmlFor={`${id}-due`}>Nouvelle échéance (facultatif)</Label>
-            <Input id={`${id}-due`} type="date" value={newDueDate} onChange={(e) => setNewDueDate(e.target.value)} />
-          </div>
-        )}
-      </div>
-      <div>
-        <Label htmlFor={`${id}-motivation`}>Motivation</Label>
-        <Textarea id={`${id}-motivation`} rows={2} value={motivation} onChange={(e) => setMotivation(e.target.value)} maxLength={5000} required />
-      </div>
-      {outcome !== "VALIDE" && (
-        <div>
-          <Label htmlFor={`${id}-corrections`}>Corrections attendues{outcome === "A_CORRIGER" ? "" : " (facultatif)"}</Label>
-          <Textarea id={`${id}-corrections`} rows={2} value={corrections} onChange={(e) => setCorrections(e.target.value)} maxLength={5000} />
-          <HelpText>Notifiées à l&apos;étudiant et à son directeur de mémoire.</HelpText>
-        </div>
-      )}
-      <Button type="submit" size="sm" loading={busy} disabled={invalid}>
+      <Button type="button" size="sm" onClick={() => setOpen(true)} data-testid={`decision-open-${deliverable.order}`}>
         Enregistrer la décision
       </Button>
-    </form>
+      <Modal
+        open={open}
+        onClose={close}
+        locked={busy}
+        title="Contrôle de conformité"
+        description={`Livrable ${deliverable.order} : ${deliverable.title} · version ${version}`}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={close} disabled={busy} className="text-muted-foreground">
+              Annuler
+            </Button>
+            <Button type="submit" form={formId} loading={busy}>
+              Enregistrer la décision
+            </Button>
+          </>
+        }
+      >
+        <form id={formId} onSubmit={submit} className="space-y-4" data-testid={`decision-form-${deliverable.order}`} noValidate>
+          <SupervisionStatus deliverable={deliverable} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="min-w-0">
+              <Label htmlFor={`${id}-outcome`}>Décision</Label>
+              <Select id={`${id}-outcome`} value={outcome} onChange={(e) => setOutcome(e.target.value as DecisionOutcome)}>
+                <option value="VALIDE" disabled={!deliverable.canValidateTranche}>
+                  Valider la tranche{showAmount ? ` (${formatMoney(deliverable.trancheAmount, followUp.currency)} prévus)` : ""}
+                </option>
+                <option value="A_CORRIGER">Refuser : corrections attendues</option>
+                <option value="REJETE">Rejeter le livrable</option>
+              </Select>
+            </div>
+            {outcome === "A_CORRIGER" && (
+              <div className="min-w-0">
+                <Label htmlFor={`${id}-due`}>Nouvelle échéance (facultatif)</Label>
+                <Input id={`${id}-due`} type="date" value={newDueDate} onChange={(e) => setNewDueDate(e.target.value)} />
+              </div>
+            )}
+          </div>
+          <div>
+            <Label htmlFor={`${id}-motivation`}>Motivation</Label>
+            <Textarea id={`${id}-motivation`} rows={3} value={motivation} onChange={(e) => setMotivation(e.target.value)} maxLength={5000} />
+          </div>
+          {outcome !== "VALIDE" && (
+            <div>
+              <Label htmlFor={`${id}-corrections`}>Corrections attendues{outcome === "A_CORRIGER" ? "" : " (facultatif)"}</Label>
+              <Textarea id={`${id}-corrections`} rows={3} value={corrections} onChange={(e) => setCorrections(e.target.value)} maxLength={5000} />
+              <HelpText>Notifiées à l&apos;étudiant et à son directeur de mémoire.</HelpText>
+            </div>
+          )}
+          <FieldError message={error ?? undefined} />
+        </form>
+      </Modal>
+    </div>
   );
 }
 
 /** Demande de paiement transmise au circuit de la depense : le paiement n'est jamais saisi ici. */
 export function PaymentRequestStatus({ followUp, deliverable }: { followUp: FollowUpDetail; deliverable: Deliverable }) {
   if (!deliverable.paymentRequest) return null;
+  const showAmount = canShowAmounts(followUp) && deliverable.trancheAmount !== undefined;
   const paid = deliverable.trancheStatus === "PAYE";
   return (
     <div className="space-y-1 rounded-xl border border-border bg-muted/40 p-3 text-sm" data-testid={`payment-request-${deliverable.order}`}>
@@ -711,7 +755,7 @@ export function PaymentRequestStatus({ followUp, deliverable }: { followUp: Foll
         <Badge tone={paid ? "success" : "accent"}>{paid ? "Payée" : "Dans le circuit de la dépense"}</Badge>
       </p>
       <p className="text-xs text-muted-foreground">
-        Montant prévu {formatMoney(deliverable.trancheAmount, followUp.currency)}
+        {showAmount ? `Montant prévu ${formatMoney(deliverable.trancheAmount, followUp.currency)}` : "Montant confidentiel"}
         {deliverable.paymentRequest.requestedAt ? ` · transmise le ${formatDate(deliverable.paymentRequest.requestedAt)}` : ""}. La validation
         financière et le paiement sont faits par les fonctions financières ; le versement apparaît ici dès son exécution.
       </p>

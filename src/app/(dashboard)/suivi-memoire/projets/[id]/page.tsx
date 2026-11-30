@@ -10,6 +10,7 @@ import { DeliverableTimeline } from "@/components/followup/deliverable-timeline"
 import { FollowUpHeaderCard } from "@/components/followup/follow-up-header";
 import { useFollowUp } from "@/components/followup/participant-pages";
 import { DecisionForm, EventHistory, PaymentRequestStatus, SupervisionStatus } from "@/components/followup/admin-panels";
+import { ProjectJourney } from "@/components/followup/project-journey";
 import { OutcomeBanner, ProjectThread } from "@/components/followup/project-thread";
 
 /**
@@ -35,6 +36,7 @@ export default function SuiviMemoireProjectPage() {
       </Link>
       <FollowUpHeaderCard followUp={data} level={1} />
       <OutcomeBanner followUp={data} />
+      <ProjectJourney followUp={data} />
       <p className="text-sm text-muted-foreground">
         Étape : <span className="font-medium text-foreground">{data.stepLabel}</span>
         {data.promotion ? ` · promotion ${data.promotion}` : ""}
@@ -54,7 +56,7 @@ export default function SuiviMemoireProjectPage() {
           renderActions={(d) => (
             <div className="space-y-3">
               {d.canDecide ? (
-                <DecisionForm deliverable={d} onChange={onChange} endpoint="officer" />
+                <DecisionForm followUp={data} deliverable={d} onChange={onChange} endpoint="officer" />
               ) : (
                 d.versions.length > 0 &&
                 ["DEPOSE", "EN_EVALUATION"].includes(d.status) && (

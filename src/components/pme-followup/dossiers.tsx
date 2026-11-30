@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { ClassBadge, FileLink, FilePicker, SubmitRow, useAction } from "@/components/pme-followup/shared";
+import { ClassBadge, FileLink, FilePicker, ModalSection, SubmitRow, useAction } from "@/components/pme-followup/shared";
 
 /** Décision de l'Incubateur : réservée à `pme-followup:decide`, jamais à qui a préparé, soumis ou alimenté le dossier. */
 function DecisionForm({ dossier, onChanged }: { dossier: AttestationDossier; onChanged: () => void }) {
@@ -149,7 +149,9 @@ export function DossierCard({
       )}
       {canManage && dossier.status === "PREPARE" && (
         <div className="space-y-3">
-          <DossierPieceForm dossier={dossier} onChanged={onChanged} />
+          <ModalSection summary="Verser une pièce au dossier" title="Verser une pièce">
+            <DossierPieceForm dossier={dossier} onChanged={onChanged} />
+          </ModalSection>
           <Button
             size="sm"
             variant="accent"
@@ -163,7 +165,9 @@ export function DossierCard({
       )}
       {dossier.status === "SOUMIS" &&
         (dossier.canDecide ? (
-          <DecisionForm dossier={dossier} onChanged={onChanged} />
+          <ModalSection summary="Décider de l'attestation" title="Décision de l'Incubateur" variant="primary">
+            <DecisionForm dossier={dossier} onChanged={onChanged} />
+          </ModalSection>
         ) : (
           <p className="text-xs text-muted-foreground">En attente de la décision de l&apos;Incubateur (une personne qui n&apos;a ni préparé, ni soumis, ni alimenté ce dossier).</p>
         ))}

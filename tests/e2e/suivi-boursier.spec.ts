@@ -124,7 +124,9 @@ test("le Programme suit un boursier, valide la tranche d'un livrable (paiement p
   await student.page.goto("/etudiant/suivi");
   await expect(student.page.getByRole("heading", { level: 1, name: "Mon projet et ma bourse" })).toBeVisible({ timeout: 20_000 });
   await expect(student.page.getByTestId("tranche-summary")).toBeVisible();
-  const deposit = student.page.getByTestId("deposit-form-1");
+  // Le depot se fait dans une modale ouverte depuis le livrable.
+  await student.page.getByTestId("deposit-open-1").click();
+  const deposit = student.page.getByRole("dialog");
   await deposit.getByLabel("Fichier (PDF, Word…)").setInputFiles({ name: "plan-recherche.pdf", mimeType: "application/pdf", buffer: await makeValidPdf("Plan de recherche") });
   await deposit.getByLabel("Note aux évaluateurs (facultatif)").fill("Plan validé avec mon encadreur.");
   await deposit.getByRole("button", { name: "Déposer" }).click();
@@ -138,12 +140,15 @@ test("le Programme suit un boursier, valide la tranche d'un livrable (paiement p
   await expect(item).toHaveCount(1, { timeout: 20_000 });
   await item.click();
   await professor.page.waitForURL(/\/professeur\/suivi\/[0-9a-f-]{36}$/);
-  const opinion = professor.page.getByTestId("opinion-form-1");
-  await expect(opinion).toBeVisible({ timeout: 15_000 });
+  await expect(professor.page.getByTestId("opinion-open-1")).toBeVisible({ timeout: 15_000 });
   await expectNoAmount(professor.page);
+  // Avis en modale a deux etapes : notes de la grille, puis commentaire et recommandation.
+  await professor.page.getByTestId("opinion-open-1").click();
+  const opinion = professor.page.getByRole("dialog");
   for (const label of [/Conformité au plan/, /Qualité scientifique/, /Utilité pour l'entreprise/, /Respect des délais/]) {
     await opinion.getByLabel(label).selectOption("4");
   }
+  await opinion.getByRole("button", { name: "Suivant" }).click();
   await opinion.getByLabel("Commentaire").fill("Plan rigoureux, indicateurs mesurables.");
   await opinion.getByLabel("Recommandation").selectOption("VALIDER");
   await opinion.getByRole("button", { name: "Envoyer mon avis" }).click();
@@ -154,7 +159,8 @@ test("le Programme suit un boursier, valide la tranche d'un livrable (paiement p
   await admin.page.reload();
   await expect(admin.page.getByTestId("deliverable-status-1")).toHaveText("En évaluation", { timeout: 15_000 });
   await expect(admin.page.getByTestId("payment-form-1")).toHaveCount(0);
-  const decision = admin.page.getByTestId("decision-form-1");
+  await admin.page.getByTestId("decision-open-1").click();
+  const decision = admin.page.getByRole("dialog");
   await decision.getByLabel("Décision").selectOption("VALIDE");
   await decision.getByLabel("Motivation").fill("Plan de recherche conforme au modèle D1.");
   await decision.getByRole("button", { name: "Enregistrer la décision" }).click();
