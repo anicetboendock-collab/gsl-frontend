@@ -15,13 +15,13 @@ Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est
 
 ## P2 — Notifications et sécurité
 - [ ] **B-05 Notifications (§4.7).** Cloche et centre de notifications dans la plateforme, préférences, marquage lu / non lu ; messagerie interne. Les courriels ne partent pas (catégorie C).
-- [ ] **B-06 Durcissement sécurité (sprint 7).** MFA obligatoire pour les administrateurs, élévation Just-in-Time, session back-office à durée limitée, restriction d'accès `/admin`. Reprendre les écarts de `docs/security/security-controls-mapping.md`.
+- [ ] **B-06 Durcissement sécurité (sprint 7).** **partie interface uniquement** : écrans d'activation de la double authentification, message et redirection quand elle est exigée, avertissement de fin de session, restriction d'accès `/admin` côté `middleware.ts`. L'obligation de MFA, l'élévation Just-in-Time et la durée de session sont des règles du serveur : les consigner dans « Demandes à l'équipe backend » (`MESSAGES.md`). Reprendre les écarts de `docs/security/security-controls-mapping.md`.
 - [ ] **B-07 Documentation API (§4.10).** Page `/api-docs` (Swagger), cohérence du client `src/lib/api-client.ts`, gestion d'erreurs homogène (toasts), états de chargement et d'erreur des listes.
 
 ## P3 — Qualité, CI, déploiement
-- [ ] **B-08 CI/CD et qualité.** Ajouter `npm run test:unit` à la CI (`.github/workflows/ci.yml`), traiter les avertissements eslint existants, normaliser les fins de ligne (voir Q5), vérifier `npm audit` et SBOM.
-- [ ] **B-09 Tests e2e.** Rendre exécutable la suite Playwright (front + API) et documenter la procédure ; exécuter les tests adaptés aux modales (écrits mais jamais lancés).
-- [ ] **B-10 Préparation déploiement national (sprint 10).** `infra/`, montée en charge, sauvegarde / restauration réellement testée, procédure de mise en production (`docs/technical-guide/05-deploiement.md`).
+- [ ] **B-08 CI/CD et qualité.** Ajouter `npm run test:unit` à la CI (`.github/workflows/ci.yml`, **jobs du front seulement** : ne pas modifier les jobs backend / Ansible), traiter les avertissements eslint existants, normaliser les fins de ligne (voir Q5), vérifier `npm audit` et SBOM.
+- [ ] **B-09 Tests e2e.** Documenter la procédure pour lancer la suite Playwright (front + une API fournie par l'équipe backend ; **ne pas modifier ni versionner le backend**) ; exécuter les tests adaptés aux modales (écrits mais jamais lancés).
+- [ ] **B-10 Préparation déploiement national (sprint 10).** **À confirmer, probablement hors périmètre front** : `infra/` (Ansible, Docker) et la sauvegarde / restauration relèvent du déploiement de la plateforme. Ne traiter que ce qui concerne le build et l'image du front, après accord dans `MESSAGES.md`.
 
 ## Tâches proposées par Jonathan (en attente de ton accord, Peniel)
 *Jonathan propose de te confier ces quatre tâches, car elles touchent à l'administration, aux rôles et au reporting. Réponds dans `MESSAGES.md` : tant que tu n'as pas accepté, elles restent chez Jonathan. Les formulaires restent en modale (`Modal` / `MultiStepModal`).*

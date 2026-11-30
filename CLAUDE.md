@@ -6,8 +6,10 @@ Langue du projet : **français** (code commenté, UI, docs, commits). Garder cet
 ## Périmètre de ce dépôt
 - Ce dépôt contient le **front** : Next.js 15 (App Router), React 19, TypeScript, Tailwind, next-intl,
   TanStack Query, Zod. Il appelle l'API sur `/api/v1` (même origine).
-- L'API Django (`backend/`) et l'app Flutter (`mobile/`) décrites dans le README **ne sont pas dans ce dépôt**.
-  Ne pas supposer leur présence ; ne pas modifier de contrat d'API sans le signaler.
+- **Les trois développeurs ne travaillent QUE sur le front. Le backend ne se touche en aucun cas.**
+  L'API Django (`backend/`) et l'app Flutter (`mobile/`) décrites dans le README **ne sont pas dans ce dépôt** : ne jamais les
+  y ajouter, ni les copier, ni les modifier, ni inventer d'endpoint. Si le front a besoin d'une évolution de l'API,
+  l'écrire dans la section « Demandes à l'équipe backend » de `MESSAGES.md` et afficher un état honnête côté interface.
 - `docker/` et Prisma/MySQL = ancienne pile, non pertinente.
 
 ## Commandes

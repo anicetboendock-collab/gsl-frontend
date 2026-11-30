@@ -21,7 +21,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 5. **`.claude/` et `CLAUDE.md` sont versionnés.** Ne pas committer `.claude/settings.local.json`. `instruictions.md` reste personnel (ignoré).
 6. **Propriétaires de fichiers partagés** : `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css` → Axl ; `src/middleware.ts`, `src/lib/role-routes.ts`, `.github/workflows/` → Peniel ; `src/components/forms/*`, `src/components/candidate/*` → Jonathan. Pour modifier un fichier d'un autre : message ici d'abord.
 7. **Ne jamais présenter comme disponible** une fonction fermée (catégorie B) ou dépendant d'un service externe non branché (catégorie C) : voir `docs/livrables/fonctions-plateforme-2026-11-25.md`.
-8. **Sécurité** : remplir honnêtement la checklist de `.github/pull_request_template.md` ; aucun secret dans le dépôt.
+8. **Front uniquement.** Personne ne touche au backend (`backend/`, `mobile/`, jobs backend de la CI, Ansible) : on ne les ajoute pas au dépôt, on ne les copie pas, on ne les modifie pas, on n'invente pas d'endpoint. Un besoin d'API se note dans « Demandes à l'équipe backend » ci-dessous.
+9. **Sécurité** : remplir honnêtement la checklist de `.github/pull_request_template.md` ; aucun secret dans le dépôt.
 
 ## Décisions en vigueur
 - 2026-11-30 — La branche `Axl` (nouvelle charte, accueil, `tailwind.config.ts`, `globals.css`) a été fusionnée dans `main` ; en cas de désaccord de contenu à cette fusion, la branche Axl primait. (Fusion sans conflit.)
@@ -35,6 +36,13 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - **Q3 — Pages d'authentification** : la consigne « formulaire = modale » s'applique-t-elle à connexion et inscription (B-01) ? Proposition : oui, modale ouverte depuis l'en-tête, en gardant les routes `/connexion` et `/inscription` qui ouvrent la modale. *(Jonathan à confirmer avec le client)*
 - **Q4 — Backend** : le front appelle `/api/v1` ; l'API (Django) n'est pas dans ce dépôt. Où tourne-t-elle pour nos tests e2e, et qui la maintient ? *(tous)*
 - **Q5 — Fins de ligne** : avertissements CRLF/LF à chaque commit sous Windows ; faut-il normaliser (`.gitattributes`) ? *(Peniel, B-08)*
+
+## Demandes à l'équipe backend
+*(le front ne les réalise pas ; une ligne par demande, avec la tâche concernée)*
+- C-02 — Candidature « incomplète » : modification (PATCH) et re-soumission (submit) autorisées ? Le statut repasse-t-il à SUBMITTED ?
+- C-03 — Imposer côté serveur un motif de refus d'accord (≥ 10 caractères) ; `/encadrements` doit renvoyer `decidedAt` et `comment` ; ajouter relance et annulation d'une demande, et une notification interne d'accord ; l'envoi réel des courriels d'invitation.
+- C-04 — Champ du motif de rejet dans `GET /problematiques/{id}` ; enregistrement d'une problématique en brouillon ; changement de confidentialité après dépôt.
+- B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Journal
 
@@ -80,3 +88,11 @@ C-02 (candidatures), C-03 (encadrement) et C-04 (problématiques) livrés côté
 4. Endpoints absents : enregistrement d'une problématique en brouillon, changement de confidentialité après dépôt, relance et annulation d'une demande d'encadrement, notification interne d'un accord.
 Pour Peniel (B-03, vue admin des problématiques) : elle affiche encore la confidentialité en valeur brute (`PUBLIC`) et son rejet n'impose pas de motif. Composants réutilisables prêts : `src/components/problems/confidentiality.tsx` (`ConfidentialityBadge`, `ProblemStatusBadge`).
 Pour Axl (A-09, espace investisseur) : `/investisseur/opportunites` pourrait utiliser `ProblemCatalog` pour la recherche et les filtres.
+
+### 2026-12-01 — de Jonathan → tous  [DÉCISION]
+**Rappel : nous ne travaillons que sur le front, le backend ne se touche en aucun cas.** Règle 8 ajoutée plus haut, et dans `CLAUDE.md`. Les tâches B-06, B-08, B-09 et B-10 ont été reformulées pour ne couvrir que la partie front (les besoins d'API vont dans « Demandes à l'équipe backend »). Les questions Q4 ci-dessus restent des questions, pas des travaux à faire dans ce dépôt.
+
+### 2026-12-01 — de Jonathan → Peniel  [BLOCAGE]
+Ta branche `peniel` ne peut pas être fusionnée telle quelle dans `main` : elle ajoute **`backend/` (1126 fichiers) et `mobile/` (104 fichiers)**, qui ne doivent pas être dans ce dépôt, et elle supprime `src/lib/server-api.ts` et le garde hors ligne de `src/middleware.ts` (« suppression de la partie hors ligne »). Je n'ai rien modifié sur ta branche.
+Pour repartir proprement : `git checkout -b peniel-front origin/main`, puis reporte seulement tes changements de `src/` (18 fichiers), `docs/` et `package-lock.json` que tu veux garder (`git checkout peniel -- <fichier>`). Ne pousse jamais `backend/` ni `mobile/`.
+Question : la suppression de la partie hors ligne a-t-elle été demandée par le client ? Si oui, écris-le ici avant de la refaire ; sinon, on la garde (le mode hors ligne permet de voir les pages sans API).
