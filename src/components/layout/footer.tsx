@@ -66,10 +66,14 @@ const LEGAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="tone-ink relative overflow-hidden">
-      <PatternStrip className="text-sun/90" />
-      <LatticeCorner corner="bottom-right" className="h-96 w-96 text-ink-foreground/[0.05]" />
-      <div className="container relative grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:py-20">
+    
+    <footer className="">
+      <div className='flex h-2 w-full px-8'>
+        <span className='w-1/3 bg-gcl-blue' />
+        <span className='w-1/3 bg-gcl-red' />
+        <span className='w-1/3 bg-gcl-yellow' />
+      </div>
+      <div className="container tone-ink relative grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:py-20">
         <div className="sm:col-span-3 lg:col-span-1">
           <Link href="/" className="focus-ring inline-flex rounded-md">
             <GclLogo variant="blanc" height={96} large />

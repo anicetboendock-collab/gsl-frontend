@@ -12,6 +12,11 @@
 
 /* 01. ROOT DESIGN TOKENS */
 
+
+/* ============================================
+   01. GCL BRAND & DESIGN SYSTEM
+   ============================================ */
+
 :root {
   color-scheme: light;
 
@@ -19,8 +24,10 @@
   --gcl-blue: #0050B8;
   --gcl-blue-dark: #003F92;
   --gcl-blue-light: #1D64C1;
+
   --gcl-red: #E80000;
   --gcl-red-dark: #B80000;
+
   --gcl-yellow: #F0C000;
   --gcl-yellow-light: #FFF5CC;
 
@@ -31,11 +38,13 @@
   /* Base */
   --background: 48 100% 98%;
   --foreground: 0 0% 11%;
+
   --surface: 0 0% 100%;
   --surface-muted: 217 61.9% 95.9%;
 
   --card: 0 0% 100%;
   --card-foreground: 0 0% 11%;
+
   --popover: 0 0% 100%;
   --popover-foreground: 0 0% 11%;
 
@@ -61,6 +70,7 @@
   /* Public Website Tokens */
   --heading: 214 100% 36.1%;
   --kicker: 0 100% 36.1%;
+
   --ink: 214 100% 36.1%;
   --ink-foreground: 0 0% 100%;
 
@@ -100,7 +110,10 @@
   --tco-blue: #2e74b5;
 }
 
-/* 02. DARK MODE */
+
+/* ============================================
+   02. DARK MODE
+   ============================================ */
 
 .dark {
   color-scheme: dark;
@@ -151,6 +164,7 @@
   --cta-foreground: 0 0% 11%;
   --cta-hover: 47 100% 65.1%;
 
+  /* TCO Chart Colors */
   --tco-navy: #8ea6d9;
   --tco-navy-2: #6b93e0;
   --tco-copper: #d98a52;
@@ -162,13 +176,17 @@
   --tco-slate: #a3b1bf;
   --tco-blue: #64a8e6;
 
+  /* Shadows */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* 03. BLUE BRAND SECTIONS */
+
+/* ============================================
+   03. BLUE BRAND SECTIONS
+   ============================================ */
 
 .tone-ink {
   --background: var(--ink);
@@ -200,6 +218,127 @@
   background-color: hsl(var(--ink));
   color: hsl(var(--foreground));
 }
+
+
+/* ============================================
+   04. TAILWIND CSS V4 THEME MAPPINGS
+   ============================================ */
+
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* GCL Brand Colors */
+  --color-gcl-blue: var(--gcl-blue);
+  --color-gcl-blue-dark: var(--gcl-blue-dark);
+  --color-gcl-blue-light: var(--gcl-blue-light);
+
+  --color-gcl-red: var(--gcl-red);
+  --color-gcl-red-dark: var(--gcl-red-dark);
+
+  --color-gcl-yellow: var(--gcl-yellow);
+  --color-gcl-yellow-light: var(--gcl-yellow-light);
+
+  /* Semantic Colors */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-surface: hsl(var(--surface));
+  --color-surface-muted: hsl(var(--surface-muted));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-ring: hsl(var(--ring));
+
+  /* Public Website Colors */
+  --color-heading: hsl(var(--heading));
+  --color-kicker: hsl(var(--kicker));
+
+  --color-ink: hsl(var(--ink));
+  --color-ink-foreground: hsl(var(--ink-foreground));
+
+  --color-sun: hsl(var(--sun));
+  --color-flame: hsl(var(--flame));
+  --color-mark: hsl(var(--mark));
+
+  --color-line: hsl(var(--line));
+  --color-dot: hsl(var(--dot));
+
+  --color-malachite: hsl(var(--malachite));
+  --color-malachite-tint: hsl(var(--malachite-tint));
+
+  --color-cta: hsl(var(--cta));
+  --color-cta-foreground: hsl(var(--cta-foreground));
+  --color-cta-hover: hsl(var(--cta-hover));
+
+  /* TCO Chart Colors */
+  --color-tco-navy: var(--tco-navy);
+  --color-tco-navy-2: var(--tco-navy-2);
+
+  --color-tco-copper: var(--tco-copper);
+  --color-tco-copper-2: var(--tco-copper-2);
+  --color-tco-copper-3: var(--tco-copper-3);
+
+  --color-tco-malachite: var(--tco-malachite);
+  --color-tco-alert: var(--tco-alert);
+  --color-tco-violet: var(--tco-violet);
+  --color-tco-slate: var(--tco-slate);
+  --color-tco-blue: var(--tco-blue);
+
+  /* Border Radius */
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+}
+
+
+/* ============================================
+   05. GLOBAL STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: hsl(var(--heading));
+    font-family: var(--font-display);
+  }
+}
+
 
 /* 04. GLOBAL BASE */
 
