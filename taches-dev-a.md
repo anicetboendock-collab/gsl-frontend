@@ -1,34 +1,36 @@
 # Tâches dev-a — Axl
 
-**Domaine : site public, design system, guichets, événements, investisseurs et partenaires.**
-Branche : `Axl` · Messages : [MESSAGES.md](./MESSAGES.md) · Règles communes : voir `MESSAGES.md` (formulaires en modale, format de commit, branches).
-Cahier des charges : §4.1 Portail public, §4.3 Guichets sectoriels, §5 Ergonomie et cohérence visuelle ; feuille de route sprints 8 et 9 (`docs/SPRINT_PLAN.md`).
+**Domaine front : site public, design system, guichets, calculateurs TCO, espaces investisseur / partenaire / institution / détenteur, Foi et Prospérité, espaces parrain / particulier / « Elle fournit » / ingénieur.**
+Branche : `Axl` · Messages : [MESSAGES.md](./MESSAGES.md)
 
-**Fichiers dont Axl est propriétaire** : `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css`, `src/app/(public)/**` (pages d'information), `src/components/layout/*`, `public/`.
+Règles communes : voir [MESSAGES.md](./MESSAGES.md) — **front uniquement (le backend ne se touche pas)**, formulaires en modale (`Modal` / `MultiStepModal`, « Précédent » / « Suivant »), titre de commit `YY/MM/DD h:i:s v1.0.2 <Prénom>`, une branche par développeur, `npm run typecheck` et `npm run lint` avant chaque push.
+Tout besoin d'API se note dans « Demandes à l'équipe backend » de `MESSAGES.md` ; on n'invente pas d'endpoint et on affiche un état honnête côté interface.
 Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est livré et poussé.
 
+Cahier des charges : §4.1 Portail public, §4.3 Guichets, §5 Ergonomie ; sprints 8 et 9 (`docs/SPRINT_PLAN.md`) ; fonctions en service (catégorie A).
+
+**Dossiers dont Axl est propriétaire** : `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css`, `public/`, `src/components/layout/*`, `src/app/(public)/**` (pages d'information), `src/components/{guichets,fiches,technologies,guichet-brevets,tco,verification,public}/*`, espaces `investisseur`, `partenaire`, `institution`, `detenteur`, `parrain`, `particulier`, `foi-et-prosperite`, `elle-fournit-espace`, `ingenieur`.
+
 ## P1 — Socle et site public
-- [ ] **A-01 Design system et charte.** Finaliser la nouvelle charte (jetons, typographie Lora / Public Sans, composants `ui`). Vérifier que les `Modal` / `MultiStepModal` (utilisent `accent`, `heading`, `font-display`) s'accordent à la nouvelle charte ; ajouter variantes (états, mode sombre si prévu). *Critère : aucune page n'utilise de couleur hors jetons ; typecheck et lint passent.*
-- [ ] **A-02 Accueil et pages d'information (§4.1).** Accueil (proposition de valeur, indicateurs clés, accès aux guichets), à propos, piliers, gouvernance, transparence, méthode contenu local, résultats, pages par public (MPME, entreprises, étudiants et chercheurs, universités et laboratoires, investisseurs).
-- [ ] **A-03 Guichets sectoriels (§4.3).** Liste et fiche de chaque guichet (objectifs, sous-guichets, ressources téléchargeables, statistiques), verrous publiés filtrables (`/verrous`), 46 documents PDF de `/ressources`. Le guichet sensible GCL-DSEC n'apparaît jamais dans les listes publiques. *Attention : 12 guichets dans la plateforme actuelle (voir Q2).*
-- [ ] **A-04 Actualités et agenda.** Liste et détail par catégorie, agenda des événements, lien vers la demande d'invitation (formulaire en modale, déjà fait).
+- [ ] **A-01 Design system et charte.** Finaliser la charte (jetons, Lora / Public Sans, composants `ui`) ; vérifier que `Modal` / `MultiStepModal` s'y accordent. *Critère : aucune couleur hors jetons.*
+- [ ] **A-02 Accueil et pages d'information (§4.1).** Accueil, à propos, piliers, gouvernance, transparence, méthode, résultats, pages par public.
+- [ ] **A-03 Guichets sectoriels (§4.3).** Liste et fiche des guichets, verrous filtrables, ressources téléchargeables ; le guichet sensible GCL-DSEC jamais public (12 guichets, voir Q2).
+- [ ] **A-04 Actualités, agenda et Campus Tour (sprint 8).** Liste et détail, agenda, inscriptions et statistiques par campus (interface).
 
-## P2 — Événements, international, qualité
-- [ ] **A-05 Campus Tour complet (sprint 8).** Gestion des événements, inscriptions, statistiques par campus (côté interface ; dépend de l'API). Formulaires en modale.
-- [ ] **A-06 Pages en anglais et chinois, SEO.** `(public)/en`, `(public)/zh`, métadonnées, `sitemap`, `robots`, cohérence des liens.
-- [ ] **A-07 Responsive et accessibilité.** Audit des pages publiques à 375 / 768 / 1024 px (`tests/e2e/responsive.spec.ts`), contrastes AA, navigation clavier, `prefers-reduced-motion`, focus visibles. Régénérer les tests visuels (`npm run test:visual`) quand la charte est stable.
-- [ ] **A-08 Performance.** Images auto-hébergées optimisées (aucune dépendance externe : CSP stricte), poids des pages, rendu serveur des pages publiques.
+## P2 — International, qualité, calculateurs
+- [ ] **A-05 Pages en anglais et chinois, SEO.** `(public)/en`, `(public)/zh`, métadonnées, `sitemap`, `robots`.
+- [ ] **A-06 Responsive et accessibilité.** Audit 375 / 768 / 1024 px, contrastes AA, clavier, `prefers-reduced-motion` ; régénérer les tests visuels une fois la charte stable.
+- [ ] **A-07 Performance.** Images auto-hébergées optimisées (CSP stricte), poids des pages, rendu serveur.
+- [ ] **A-08 Calculateurs TCO (MPME, donneur d'ordre, étudiant).** Versions, comparaison, export PDF / CSV, partage et soumission signée **en modale** ; pages publiques de vérification d'un rapport TCO.
 
-## P3 — Espaces investisseur, partenaire, institution (sprint 9)
-- [ ] **A-09 Espace investisseur (`/investisseur`).** Consultation des problématiques publiées, manifestations d'intérêt, tableau de bord enrichi (dépend de l'API).
-- [ ] **A-10 Espace partenaire (`/partenaire`) et institution (`/institution`).** Reporting de leur périmètre (composants de reporting fournis par B-04), formulaires en modale.
-- [ ] **A-11 Demandes de financement structurées (sprint 9).** Formulaire multi-étapes en modale ; ne pas afficher de paiement en ligne (il n'y en a pas).
-- [ ] **A-12 Foi et Prospérité — pages publiques.** Présentation, Dimanche / Vendredi / Sabbat du Contenu Local, liste publique des projets, inscriptions (déjà en modale côté formulaires configurés : vérifier).
+## P3 — Espaces secondaires
+- [ ] **A-09 Espace investisseur.** Opportunités (réutiliser `ProblemCatalog` : recherche et filtres), manifestations d'intérêt, demandes de financement en modale à étapes (sprint 9).
+- [ ] **A-10 Partenaire, institution, détenteur de technologie.** Reporting de leur périmètre (composants fournis par B-04), profils et dépôt de verrous en modale, guichet des détenteurs.
+- [ ] **A-11 Foi et Prospérité.** Pages publiques (Dimanche / Vendredi / Sabbat du Contenu Local), espaces fidèle, communauté, équipe, jury ; formulaires en modale.
+- [ ] **A-12 Parrain, particulier, « Elle fournit », ingénieur.** Déclarations, engagement, frais, fiche, idée, mentorat, candidatures : tous les formulaires en modale.
 
 ## Ne pas faire / à ne pas présenter comme disponible
-Module Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct, page Santé mentale (catégorie B) ; tout ce qui repose sur courriel / SMS (catégorie C).
+Backend (`backend/`, `mobile/`, Ansible, jobs backend de la CI) ; modules fermés (Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct, page Santé mentale) ; tout ce qui repose sur courriel, SMS, paiement en ligne ou antivirus (voir `docs/livrables/fonctions-plateforme-2026-11-25.md`, catégories B et C).
 
 ## Dépendances
-- A-01 avant A-07 (régénération des captures visuelles).
-- A-10 dépend de B-04 (composants de reporting).
-- A-09 et A-11 dépendent de l'API (voir Q4).
+A-01 avant A-06 · B-04 avant A-10 · `ProblemCatalog` vient de C-04 (déjà livrée).

@@ -19,7 +19,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 3. **Branches** : Axl sur `Axl`, Peniel sur `Peniel`, Jonathan sur `Jonathan`. `main` = intégration, on y fusionne après annonce ici. Récupérer `main` souvent (`git fetch && git merge origin/main`).
 4. **Avant chaque push** : `npm run typecheck` et `npm run lint` passent. Les tests e2e concernés sont adaptés.
 5. **`.claude/` et `CLAUDE.md` sont versionnés.** Ne pas committer `.claude/settings.local.json`. `instruictions.md` reste personnel (ignoré).
-6. **Propriétaires de fichiers partagés** : `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css` → Axl ; `src/middleware.ts`, `src/lib/role-routes.ts`, `.github/workflows/` → Peniel ; `src/components/forms/*`, `src/components/candidate/*` → Jonathan. Pour modifier un fichier d'un autre : message ici d'abord.
+6. **Propriétaires de dossiers** (détail dans chaque fichier de tâches) : **Axl** — `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css`, site public, TCO, espaces investisseur / partenaire / institution / détenteur / parrain / particulier / Foi et Prospérité. **Peniel** — `src/middleware.ts`, `src/lib/role-routes.ts`, `(auth)`, `admin/**`, jurys, arbitrage, KYU, écoute, notifications, jobs front de la CI. **Jonathan** — parcours étudiant / chercheur / professeur / centre / entreprise, candidatures, encadrement, problématiques, suivi, documents, finances, formulaires publics déjà migrés. Pour modifier un dossier d'un autre : message ici d'abord.
 7. **Ne jamais présenter comme disponible** une fonction fermée (catégorie B) ou dépendant d'un service externe non branché (catégorie C) : voir `docs/livrables/fonctions-plateforme-2026-11-25.md`.
 8. **Front uniquement.** Personne ne touche au backend (`backend/`, `mobile/`, jobs backend de la CI, Ansible) : on ne les ajoute pas au dépôt, on ne les copie pas, on ne les modifie pas, on n'invente pas d'endpoint. Un besoin d'API se note dans « Demandes à l'équipe backend » ci-dessous.
 9. **Sécurité** : remplir honnêtement la checklist de `.github/pull_request_template.md` ; aucun secret dans le dépôt.
@@ -29,6 +29,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - 2026-11-30 — Le périmètre de travail est le **cahier des charges complet** réparti dans les trois fichiers de tâches (et non plus « les 19 premiers »).
 
 - 2026-11-30 — **Le message de commit porte le nom du développeur qui commite**, pas seulement « Jonathan » : `YY/MM/DD h:i:s v1.0.2 Axl`, `… v1.0.2 Peniel` ou `… v1.0.2 Jonathan`. Aucune mention d'outil d'IA dans les messages de commit (pas de « Co-Authored-By »).
+
+- 2026-12-01 — **Plan refait, front uniquement**, réparti entre les trois développeurs (voir `taches-dev-a.md`, `taches-dev-b.md`, `taches-dev-c.md`). Il remplace le plan du 2026-11-30 : la proposition de transférer C-05, C-08, C-09 et C-10 à Peniel est **annulée** (les arbitrages de ces blocs sont redistribués dans le nouveau plan). Le backend ne se touche en aucun cas.
 
 ## Questions ouvertes
 - **Q1 — Issues GitHub** : où est la liste des issues (« 19 premiers ») ? À exporter ou à copier ici. *(Jonathan)*
@@ -96,3 +98,11 @@ Pour Axl (A-09, espace investisseur) : `/investisseur/opportunites` pourrait uti
 Ta branche `peniel` ne peut pas être fusionnée telle quelle dans `main` : elle ajoute **`backend/` (1126 fichiers) et `mobile/` (104 fichiers)**, qui ne doivent pas être dans ce dépôt, et elle supprime `src/lib/server-api.ts` et le garde hors ligne de `src/middleware.ts` (« suppression de la partie hors ligne »). Je n'ai rien modifié sur ta branche.
 Pour repartir proprement : `git checkout -b peniel-front origin/main`, puis reporte seulement tes changements de `src/` (18 fichiers), `docs/` et `package-lock.json` que tu veux garder (`git checkout peniel -- <fichier>`). Ne pousse jamais `backend/` ni `mobile/`.
 Question : la suppression de la partie hors ligne a-t-elle été demandée par le client ? Si oui, écris-le ici avant de la refaire ; sinon, on la garde (le mode hors ligne permet de voir les pages sans API).
+
+### 2026-12-01 — de Jonathan → Axl, Peniel  [DÉCISION]
+**Le plan a été refait et les tâches redistribuées, front uniquement.** Relisez votre fichier : `git fetch && git merge origin/main`, puis `taches-dev-a.md` (Axl) ou `taches-dev-b.md` (Peniel). Numérotation entièrement nouvelle (A-01…A-12, B-01…B-12, C-01…C-12) : ignorez les anciens numéros (B-11 à B-14 de la proposition précédente n'existent plus).
+Répartition par domaine :
+- **Axl** : design system, site public et guichets, actualités / agenda / Campus Tour, anglais et chinois, accessibilité, performance, **calculateurs TCO**, puis espaces investisseur, partenaire, institution, détenteur, Foi et Prospérité, parrain, particulier, « Elle fournit », ingénieur.
+- **Peniel** : authentification, garde d'accès, **tout le back-office admin**, reporting, notifications et messagerie, **moteur d'arbitrage**, jurys, KYU, écoute et cellules, sécurité côté interface, qualité et CI du front.
+- **Jonathan** : parcours étudiant / chercheur / professeur / centre / entreprise, suivi des mémoires et des boursiers, documents, finances ; déjà livrés : formulaires en modale, candidatures, encadrement, problématiques.
+Rappels : **jamais de backend** (ni ajout, ni copie, ni modification) ; formulaires en modale avec « Précédent » / « Suivant » ; titre de commit `YY/MM/DD h:i:s v1.0.2 <Prénom>`. Axl : tu peux commencer par A-01. Peniel : commence par B-02 puis B-03 une fois ta branche nettoyée (voir le message de blocage plus haut).

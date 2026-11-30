@@ -1,39 +1,37 @@
 # Tâches dev-b — Peniel
 
-**Domaine : authentification, contrôle d'accès, back-office administrateur, reporting, notifications, sécurité, qualité et déploiement.**
-Branche : `Peniel` · Messages : [MESSAGES.md](./MESSAGES.md) · Règles communes : voir `MESSAGES.md` (formulaires en modale, format de commit, branches).
-Cahier des charges : §4.2 Authentification, §4.7 Notifications, §4.8 Reporting, §4.9 Back-office, §4.10 Documentation API, §5 non fonctionnel, §8 Sécurité, §9 Déploiement ; feuille de route sprints 7 et 10.
+**Domaine front : authentification, accès par rôle, administration, jurys, moteur d'arbitrage, KYU, écoute et signalements, notifications et messagerie, qualité du front.**
+Branche : `peniel` (déjà poussée ; les fichiers disent `Peniel`, à aligner) · Messages : [MESSAGES.md](./MESSAGES.md)
 
-**Fichiers dont Peniel est propriétaire** : `src/middleware.ts`, `src/lib/role-routes.ts`, `src/lib/admin-access.ts`, `src/app/(auth)/**`, `src/app/(dashboard)/admin/**`, `src/components/admin-v75/*`, `src/components/auth/*`, `src/components/notifications/*`, `.github/workflows/`, `infra/`, `scripts/` (hors captures du guide).
+Règles communes : voir [MESSAGES.md](./MESSAGES.md) — **front uniquement (le backend ne se touche pas)**, formulaires en modale (`Modal` / `MultiStepModal`, « Précédent » / « Suivant »), titre de commit `YY/MM/DD h:i:s v1.0.2 <Prénom>`, une branche par développeur, `npm run typecheck` et `npm run lint` avant chaque push.
+Tout besoin d'API se note dans « Demandes à l'équipe backend » de `MESSAGES.md` ; on n'invente pas d'endpoint et on affiche un état honnête côté interface.
 Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est livré et poussé.
 
+Cahier des charges : §4.2 Authentification, §4.7 Notifications, §4.8 Reporting, §4.9 Back-office ; sprint 7 (partie interface) ; fonctions en service (catégorie A).
+
+**Dossiers dont Peniel est propriétaire** : `src/middleware.ts`, `src/lib/role-routes.ts`, `src/lib/admin-access.ts`, `src/app/(auth)/**`, `src/app/(dashboard)/admin/**`, `src/components/{admin-v75,auth,notifications,messagerie,arbitrage,juries,kyu,ecoute,signalements,barometre}/*`, espaces `espace-administrateurs`, `jury`, `espace-jury`, `suivi-jurys`, `comite-lso`, `kyu`, `kyu-revue`, `espace-ecoute`, `cellule-ethique`, `cellule-anticorruption`, `tableau-de-bord/{regulateur,auditeur,brigade}`, `.github/workflows/` (jobs du front seulement), `tests/support/`.
+
 ## P1 — Accès et administration
-- [ ] **B-01 Authentification (§4.2).** Inscription par rôle, connexion, double authentification TOTP, verrouillage après 5 échecs, mot de passe oublié, vérification d'adresse. *Les parcours par courriel sont de catégorie C : ils s'arrêtent sans service de messagerie, ne pas les présenter comme fonctionnels.* Voir Q3 : formulaires de connexion / inscription en modale (routes conservées).
-- [ ] **B-02 Garde d'accès.** Revoir `SPACE_ACCESS` (`role-routes.ts`) et le middleware : refus par défaut, tests de refus par rôle (un rôle ne voit pas l'espace d'un autre), cohérence des 18 rôles avec le menu de chaque espace. Ne jamais affaiblir la CSP à nonce.
-- [ ] **B-03 Back-office administrateur (§4.9).** Gestion des utilisateurs (rôles, statut, déblocage), des guichets, universités et hubs, modération des actualités, journal d'audit consultable. Toutes les créations / éditions / décisions en **modale** (décision de revue : validée / rejetée / incomplète avec score et commentaire).
-- [ ] **B-04 Reporting (§4.8).** Tableau de bord administrateur (candidatures reçues / validées, problématiques à réviser, répartition par guichet) et **composants de reporting réutilisables** pour partenaire et institution (consommés par A-10).
+- [ ] **B-01 Authentification (§4.2).** Connexion, inscription par rôle, TOTP, verrouillage, mot de passe oublié (interface). Parcours par courriel = catégorie C. Voir Q3 (modales).
+- [ ] **B-02 Garde d'accès.** `SPACE_ACCESS`, middleware, refus par défaut, tests de refus par rôle, cohérence des menus. Ne jamais affaiblir la CSP.
+- [ ] **B-03 Back-office administrateur (§4.9).** Tous les formulaires des pages `admin/**` en modale (guichets, institutions, parrains, équipe, événements, actualités, bibliothèque, candidatures/[id], problematiques/[id], suivi/[id], campagnes et seuils d'arbitrage) ; décisions de revue avec score et motif obligatoire ; confidentialité affichée en clair (pas `PUBLIC`). Réutiliser `ConfidentialityBadge`, `ProblemStatusBadge`.
+- [ ] **B-04 Reporting (§4.8).** Tableau de bord administrateur et composants de reporting réutilisables (consommés par A-10).
 
-## P2 — Notifications et sécurité
-- [ ] **B-05 Notifications (§4.7).** Cloche et centre de notifications dans la plateforme, préférences, marquage lu / non lu ; messagerie interne. Les courriels ne partent pas (catégorie C).
-- [ ] **B-06 Durcissement sécurité (sprint 7).** **partie interface uniquement** : écrans d'activation de la double authentification, message et redirection quand elle est exigée, avertissement de fin de session, restriction d'accès `/admin` côté `middleware.ts`. L'obligation de MFA, l'élévation Just-in-Time et la durée de session sont des règles du serveur : les consigner dans « Demandes à l'équipe backend » (`MESSAGES.md`). Reprendre les écarts de `docs/security/security-controls-mapping.md`.
-- [ ] **B-07 Documentation API (§4.10).** Page `/api-docs` (Swagger), cohérence du client `src/lib/api-client.ts`, gestion d'erreurs homogène (toasts), états de chargement et d'erreur des listes.
+## P2 — Arbitrage, jurys, notifications
+- [ ] **B-05 Notifications et messagerie.** Cloche, centre de notifications, préférences, lu / non lu ; messagerie interne. Les courriels ne partent pas (catégorie C).
+- [ ] **B-06 Moteur d'arbitrage (interface).** Auto-évaluation MPME, évaluations du donneur d'ordre, décisions du régulateur, auditeur, contestations et invitations en modale ; comité LSO jusqu'à la décision motivée, **sans publication** avant le 30/06/2028.
+- [ ] **B-07 Jurys.** Jury spécial TCO (`/jury`), jurys de l'Incubateur (`/espace-jury`), suivi des jurys (`/suivi-jurys`) : sessions, notation, procès-verbal, formulaires en modale.
+- [ ] **B-08 KYU.** Parcours du demandeur (`/kyu`) et revue (`/kyu-revue`), en modale à étapes.
 
-## P3 — Qualité, CI, déploiement
-- [ ] **B-08 CI/CD et qualité.** Ajouter `npm run test:unit` à la CI (`.github/workflows/ci.yml`, **jobs du front seulement** : ne pas modifier les jobs backend / Ansible), traiter les avertissements eslint existants, normaliser les fins de ligne (voir Q5), vérifier `npm audit` et SBOM.
-- [ ] **B-09 Tests e2e.** Documenter la procédure pour lancer la suite Playwright (front + une API fournie par l'équipe backend ; **ne pas modifier ni versionner le backend**) ; exécuter les tests adaptés aux modales (écrits mais jamais lancés).
-- [ ] **B-10 Préparation déploiement national (sprint 10).** **À confirmer, probablement hors périmètre front** : `infra/` (Ansible, Docker) et la sauvegarde / restauration relèvent du déploiement de la plateforme. Ne traiter que ce qui concerne le build et l'image du front, après accord dans `MESSAGES.md`.
-
-## Tâches proposées par Jonathan (en attente de ton accord, Peniel)
-*Jonathan propose de te confier ces quatre tâches, car elles touchent à l'administration, aux rôles et au reporting. Réponds dans `MESSAGES.md` : tant que tu n'as pas accepté, elles restent chez Jonathan. Les formulaires restent en modale (`Modal` / `MultiStepModal`).*
-- [ ] **B-11 Gestion documentaire (ex C-05, §4.6).** « Mes documents » dans tous les espaces, téléchargement par lien signé de courte durée, mention « non analysé » (antivirus non branché), documents officiels vérifiables. Dossiers : `src/components/documentaire/*`, `src/components/dashboard/my-documents-page.tsx` (déjà en modale pour le dépôt).
-- [ ] **B-12 Calculateurs TCO et Jury spécial (ex C-08).** MPME, donneur d'ordre, étudiant : versions, export PDF / CSV, comparaison, partage, soumission signée ; partage et soumission en modale. Dossier : `src/components/tco/*` (dont `tco/dialog.tsx` à faire reposer sur `Modal`).
-- [ ] **B-13 Moteur d'arbitrage (ex C-09).** Auto-évaluation MPME, évaluations du donneur d'ordre, décisions du régulateur, contestations, invitations d'auditeur en modale ; comité LSO (instruction jusqu'à la décision motivée, **sans publication** avant le 30/06/2028). Dossier : `src/components/arbitrage/*`.
-- [ ] **B-14 Finances et validation des dépenses (ex C-10).** Engagement, validation à plusieurs niveaux, saisie de paiement (aucun paiement réel), journal d'audit ; modales d'engagement, de validation et de rejet. La comptabilité synchronisée est fictive (« EXEMPLE »). Dossiers : `src/components/finance/*`, espaces `finances`, `validation-depenses`.
+## P3 — Écoute, sécurité, qualité
+- [ ] **B-09 Écoute, cellules éthique et anticorruption, signalements.** Espaces et formulaires en modale.
+- [ ] **B-10 Sécurité côté front.** Écrans d'activation de la double authentification, redirection quand elle est exigée, avertissement de fin de session, restriction d'accès `/admin` (`middleware.ts`). L'obligation de MFA, l'élévation Just-in-Time et la durée de session sont des règles du serveur : à noter dans « Demandes à l'équipe backend ».
+- [ ] **B-11 Qualité du front.** Ajouter `npm run test:unit` à la CI (**jobs front seulement**), traiter les avertissements eslint, normaliser les fins de ligne (Q5), documenter comment lancer Playwright avec une API fournie par l'équipe backend.
+- [ ] **B-12 Client API et états.** `src/lib/api-client.ts`, gestion d'erreurs homogène, états de chargement et d'erreur des listes, page `/api-docs`.
 
 ## Ne pas faire / à ne pas présenter comme disponible
-Modules fermés (catégorie B) ; fonctions dépendant de courriel / SMS / paiement / antivirus (catégorie C) ; ne pas affaiblir la sécurité pour faire passer un test.
+Backend (`backend/`, `mobile/`, Ansible, jobs backend de la CI) ; modules fermés (Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct, page Santé mentale) ; tout ce qui repose sur courriel, SMS, paiement en ligne ou antivirus (voir `docs/livrables/fonctions-plateforme-2026-11-25.md`, catégories B et C).
 
 ## Dépendances
-- B-04 avant A-10 (composants de reporting).
-- B-09 avant de considérer les tests e2e de tous comme validés (tâches A-07, C-01).
-- B-02 touche à tous : prévenir dans `MESSAGES.md` avant de modifier `role-routes.ts`.
+B-04 avant A-10 (Axl) · B-02 touche tout le monde : prévenir avant de modifier `role-routes.ts` ou `middleware.ts` · Q3 décide la forme de B-01.
+*Ta branche actuelle contient `backend/` et `mobile/` : voir le message de blocage dans `MESSAGES.md` avant tout push.*
