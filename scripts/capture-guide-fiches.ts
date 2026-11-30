@@ -15,7 +15,7 @@
  * Aucune decision n'est prise sur les fiches d'enregistrement du seed : le formulaire du Cadre réservé
  * est rempli pour la capture, jamais envoye.
  */
-import { chromium, type Browser, type Page } from "@playwright/test";
+import { chromium, type Browser, type Locator, type Page } from "@playwright/test";
 import { ADMIN, BASE_URL, cardByTitle, captured, djangoShell, goto, loadTestIds, newContext, sessionFor, shoot } from "./guide-capture-lib";
 
 const STUDENT_DRAFT = "sarah.kayembe@etu.unikin.ac.cd";
@@ -50,6 +50,15 @@ async function topShot(page: Page, name: string) {
   await shoot(page, name);
 }
 
+/** Avance avec « Suivant » jusqu'a ce que `target` soit visible (s'arrete si une etape refuse d'avancer). */
+async function reachStep(page: Page, target: Locator) {
+  const dialog = page.getByRole("dialog");
+  for (let i = 0; i < 20 && !(await target.first().isVisible()); i++) {
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await page.waitForTimeout(500);
+  }
+}
+
 const card = (page: Page, title: string | RegExp) =>
   page.locator("div.rounded-2xl").filter({ has: page.locator("h2, h3", { hasText: title }) }).first();
 
@@ -75,26 +84,34 @@ async function fiches(browser: Browser) {
   await goto(s.page, "/etudiant");
   await topShot(s.page, "fe-02-etudiant-tableau-de-bord");
   await goto(s.page, "/etudiant/fiche-enregistrement");
-  await topShot(s.page, "fe-03-etudiant-fiche-haut");
-  // Enregistrement automatique : un champ du brouillon, puis sortie du champ.
+  // La fiche s'ouvre d'elle-meme en modale a etapes (« Suivant » / « Precedent ») : captures de la boite de dialogue.
+  const dialog = s.page.getByRole("dialog", { name: "Ma fiche d'enregistrement" });
+  await dialog.waitFor({ timeout: 15_000 });
+  await shoot(s.page, "fe-03-etudiant-fiche-haut", { element: dialog });
+  // Enregistrement automatique : un champ du brouillon (etape qui le contient), puis sortie du champ.
   const field = s.page.locator("#fiche-contact_urgence");
-  if (await field.count()) {
+  await reachStep(s.page, field);
+  if (await field.isVisible()) {
     // Valeur modifiee a chaque passage, pour declencher l'enregistrement automatique.
     await field.fill(`Jeanne Kayembe, mère, +243 998 200 3${String(Date.now() % 100).padStart(2, "0")}`);
     await field.blur();
     await s.page.getByTestId("fiche-autosave").filter({ hasText: "Brouillon enregistré à" }).waitFor({ timeout: 15_000 }).catch(() => {});
-    await shoot(s.page, "fe-04-etudiant-section-enregistree", { element: field.locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]") });
+    await shoot(s.page, "fe-04-etudiant-section-enregistree", { element: dialog });
   }
+  // Progression : carte de la page, modale fermee (Echap) puis rouverte.
+  await s.page.keyboard.press("Escape");
   await s.page.evaluate(() => window.scrollTo(0, 0));
   await shoot(s.page, "fe-05-etudiant-progression", { element: s.page.getByTestId("fiche-editor").locator("div.rounded-2xl").first() });
-  await shoot(s.page, "fe-06-etudiant-documents", { element: card(s.page, "Documents à joindre") });
-  await shoot(s.page, "fe-07-etudiant-declarations", { element: card(s.page, "Déclaration et engagement") });
-  // Soumission refusee tant que la fiche est incomplete : liste des rubriques manquantes.
-  await s.page.getByTestId("fiche-submit").click();
-  await s.page.getByTestId("fiche-missing").waitFor({ timeout: 15_000 });
-  // Le message « Soumission impossible » (notification) disparait seul : il masquerait la liste.
-  await s.page.waitForTimeout(8000);
-  await shoot(s.page, "fe-08-etudiant-rubriques-manquantes", { element: s.page.getByTestId("fiche-missing") });
+  await s.page.getByTestId("fiche-open").click();
+  await reachStep(s.page, s.page.getByText(/Étape \d+ sur \d+ : Pièces/));
+  await shoot(s.page, "fe-06-etudiant-documents", { element: dialog });
+  // Soumission refusee tant que la fiche est incomplete : liste des rubriques manquantes (« Suivant » refuse la piece manquante).
+  await dialog.getByRole("button", { name: "Suivant" }).click();
+  await s.page.getByTestId("fiche-missing").waitFor({ timeout: 15_000 }).catch(() => {});
+  await shoot(s.page, "fe-08-etudiant-rubriques-manquantes", { element: dialog });
+  // Declarations : derniere etape, atteinte seulement si les pieces sont deja fournies.
+  await dialog.getByRole("button", { name: "Suivant" }).click().catch(() => {});
+  if (await s.page.getByText(/Étape \d+ sur \d+ : Déclarations/).isVisible()) await shoot(s.page, "fe-07-etudiant-declarations", { element: dialog });
   await s.context.close();
 
   // Fiche soumise (Grace Kalala) : N° de dossier, lecture seule.

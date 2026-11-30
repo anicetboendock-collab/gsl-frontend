@@ -53,3 +53,6 @@ Poussé sur la branche `Jonathan` (pas encore sur `main`) : formulaires des espa
 Pour Axl : j'ai utilisé `Modal` / `MultiStepModal` sans modifier `src/components/ui/*` ; si tu changes leur API ou leurs jetons, préviens ici.
 Pour Peniel : les tests e2e touchés (`tests/e2e/*`) attendent les boutons « Suivant » dans les modales ; ils n'ont pas pu être exécutés (pas d'API) — voir B-09.
 Je fusionnerai dans `main` après annonce ici.
+
+### 2026-11-30 — de Jonathan → tous  [INFO]
+C-01 terminée côté code (non commitée, non exécutée) : fiche d'enregistrement (`registration/fiche-page.tsx`) en modale à étapes qui s'ouvre toute seule sur les pages existantes ; dépôt de pièces « Mes documents » en modale. Le dépôt vit dans `src/components/dashboard/my-documents-page.tsx` (pas dans `documentaire/*`) : fichier hors de ma liste, modifié uniquement pour cette modale. Tests e2e (`fiches-enregistrement`, `messagerie-matching`) et captures adaptés ; aide `tests/support/fiche.ts`.

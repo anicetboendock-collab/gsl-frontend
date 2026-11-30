@@ -17,7 +17,7 @@ Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est
   - [x] Candidature : `candidate/new-application-modal.tsx`, `forms/dynamic-form-steps.ts` (étapes par section, 8 tests unitaires).
   - [x] Problématiques (`problems/own-problems.tsx`), doléances et suivi par code (`doleances/*`), réponse d'encadreur (`supervision/endorsement-requests.tsx`).
   - [x] Tests e2e et scripts de capture adaptés (non exécutés : il faut le front et l'API).
-  - [ ] Fiche d'enregistrement (`registration/*`) et dépôt de pièces « Mes documents » (`documentaire/*`).
+  - [x] Fiche d'enregistrement (`registration/fiche-page.tsx` : modale à étapes Candidature / sections / Pièces / Déclarations) et dépôt de pièces « Mes documents » (modale dans `dashboard/my-documents-page.tsx`, hors `documentaire/*`). e2e et captures adaptés (non exécutés).
   - Les anciennes pages dédiées gardent leur URL et ouvrent la modale.
 - [ ] **C-02 Candidatures (§4.4).** Brouillon persistant entre sessions, pièces requises (CV obligatoire, mémoire optionnel), contrôle de complétude avant « soumise », suivi du cycle soumise → en revue → incomplète / validée / rejetée avec score et commentaire (côté étudiant et chercheur).
 - [ ] **C-03 Encadrement.** Désignation et accord de l'encadreur (professeur / expert) et du centre de recherche, espaces `professeur`, `centre-recherche`, `chercheur`. *Les invitations par courriel sont de catégorie C.*

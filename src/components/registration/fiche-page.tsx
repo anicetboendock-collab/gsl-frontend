@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, CheckCircle2, ClipboardList, Paperclip, RotateCcw, Send, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ClipboardList, FilePenLine, Paperclip, RotateCcw, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
 import { FieldError, HelpText, Input, Label } from "@/components/ui/form-fields";
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
@@ -26,6 +27,7 @@ import {
   type FicheDefinition,
   type FicheSlug,
   type FicheState,
+  type FicheSectionDef,
   type MyFiche,
 } from "@/lib/registration";
 import { FicheField, FicheNote, REQUIRED_MARK, SectionHeading } from "@/components/registration/fiche-fields";
@@ -205,11 +207,16 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [server, setServer] = useState<FicheState>(data.fiche);
+  /** Dernier état serveur, lisible juste après un enregistrement (avant le prochain rendu) : sert à valider une étape. */
+  const serverRef = useRef<FicheState>(data.fiche);
+  /** La fiche s'ouvre d'elle-même en modale ; fermée, la page garde un bouton pour la rouvrir. */
+  const [open, setOpen] = useState(true);
+  /** Étapes dont les erreurs sont affichées (après un « Suivant » refusé ou un envoi refusé). */
+  const [errorSteps, setErrorSteps] = useState<Set<string>>(() => new Set());
   const [values, setValues] = useState<Answers>(() => ({ ...data.fiche.linkedAnswers, ...data.fiche.answers }));
   const [header, setHeader] = useState<Header>(() => headerOf(data.fiche));
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [savedAt, setSavedAt] = useState<string | null>(null);
-  const [showErrors, setShowErrors] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   /** Code de la pièce en cours d'envoi (un seul envoi à la fois) : sur réseau lent, la personne voit que ça travaille. */
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
@@ -227,6 +234,11 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
   const readonly = useMemo(() => new Set(server.readonlyFields), [server.readonlyFields]);
   const origins = useMemo(() => Object.fromEntries(server.linkedOrigins.map((o) => [o.field, o.label])), [server.linkedOrigins]);
   const ctx = useMemo(() => ({ ...values, candidate_status: server.candidateStatus }), [values, server.candidateStatus]);
+
+  const applyServer = useCallback((next: FicheState) => {
+    serverRef.current = next;
+    setServer(next);
+  }, []);
 
   const flush = useCallback(async (): Promise<boolean> => {
     if (timer.current) {
@@ -253,7 +265,7 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
     setSaveState("saving");
     try {
       const res = await apiClient.patch<MyFiche>(`/fiches-enregistrement/${slug}`, payload);
-      if (res.data) setServer(res.data.fiche);
+      if (res.data) applyServer(res.data.fiche);
       setSaveState("saved");
       setSavedAt(new Date().toISOString());
       return true;
@@ -264,7 +276,7 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
       push({ title: "Enregistrement automatique impossible", description: errorMessage(error), variant: "error" });
       return false;
     }
-  }, [slug, push]);
+  }, [slug, push, applyServer]);
 
   useEffect(
     () => () => {
@@ -301,10 +313,10 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
       push({ title: "Fiche soumise", description: "Votre fiche d'enregistrement a été transmise au Programme GCL.", variant: "success" });
       scrollToTop();
     } catch (error) {
-      setShowErrors(true);
+      setErrorSteps(new Set(["*"]));
       push({ title: "Soumission impossible", description: errorMessage(error), variant: "error" });
       const refreshed = await apiClient.get<MyFiche>(`/fiches-enregistrement/${slug}`).catch(() => null);
-      if (refreshed?.data) setServer(refreshed.data.fiche);
+      if (refreshed?.data) applyServer(refreshed.data.fiche);
       window.setTimeout(() => summaryRef.current?.focus(), 50);
     } finally {
       setSubmitting(false);
@@ -322,7 +334,7 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
         const uploaded = await apiClient.upload<{ id: string }>("/documents", form);
         if (uploaded.data) {
           const res = await apiClient.post<MyFiche>(`/fiches-enregistrement/${slug}/pieces`, { documentId: uploaded.data.id, slot });
-          if (res.data) setServer(res.data.fiche);
+          if (res.data) applyServer(res.data.fiche);
         }
       }
       push({ title: "Pièce ajoutée", variant: "success" });
@@ -336,15 +348,15 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
   async function removeDocument(linkId: string) {
     try {
       const res = await apiClient.delete<MyFiche>(`/fiches-enregistrement/${slug}/pieces/${linkId}`);
-      if (res.data) setServer(res.data.fiche);
+      if (res.data) applyServer(res.data.fiche);
     } catch (error) {
       push({ title: "Retrait impossible", description: errorMessage(error), variant: "error" });
     }
   }
 
   const missing = server.missing;
-  const errors = showErrors ? missing : [];
-  const hasError = (field: string) => errors.some((m) => m.field === field);
+  const stepHasErrors = (stepId: string) => errorSteps.has("*") || errorSteps.has(stepId);
+  const fieldMissing = (stepId: string, field: string) => stepHasErrors(stepId) && missing.some((m) => m.field === field);
   const saveLabel =
     saveState === "saving"
       ? "Enregistrement…"
@@ -355,6 +367,281 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
           : "Brouillon enregistré automatiquement à chaque modification";
   const sigNameId = fieldDomId("signatory_name");
   const sigFunctionId = fieldDomId("signatory_function");
+
+  /** Validation d'une étape : enregistre le brouillon, puis refuse si une rubrique de l'étape manque encore (selon le serveur). */
+  function validator(stepId: string, names: Set<string>) {
+    return async (): Promise<boolean> => {
+      if (!(await flush())) return false;
+      if (!serverRef.current.missing.some((m) => names.has(m.field))) return true;
+      setErrorSteps((current) => new Set(current).add(stepId));
+      return false;
+    };
+  }
+
+  /** Rubriques manquantes listées dans une étape (`names` nul : l'étape finale liste tout ce qui manque, pour un envoi refusé). */
+  function missingSummary(stepId: string, names: Set<string> | null) {
+    const items = missing.filter((m) => names === null || names.has(m.field));
+    if (!stepHasErrors(stepId) || items.length === 0) return null;
+    return (
+      <div ref={summaryRef} tabIndex={-1} role="alert" className="rounded-lg border border-danger/40 bg-surface p-4 text-sm" data-testid="fiche-missing">
+        <p className="font-medium text-danger">
+          {names === null ? "Votre fiche ne peut pas encore être soumise. Rubriques à compléter :" : "Complétez ces rubriques pour passer à l'étape suivante :"}
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          {items.slice(0, MISSING_LIST_MAX).map((m) => (
+            <li key={`${m.field}-${m.label}`}>
+              {m.section ? `${m.section} : ` : ""}
+              {m.label}
+            </li>
+          ))}
+          {items.length > MISSING_LIST_MAX && <li className="text-muted-foreground">et {items.length - MISSING_LIST_MAX} autres rubriques.</li>}
+        </ul>
+      </div>
+    );
+  }
+
+  // Une étape par section de premier niveau ; les sous-sections suivent leur section parente.
+  const groups: FicheSectionDef[][] = [];
+  for (const section of definition.sections.filter((s) => holds(s.showIf, ctx))) {
+    if (section.level > 1 && groups.length > 0) groups[groups.length - 1]!.push(section);
+    else groups.push([section]);
+  }
+
+  const headerNames = new Set(["source", "source_precision", "application_type", "previous_reference"]);
+  const documentNames = new Set(definition.documents.map((slot) => `document:${slot.code}`));
+  const finalNames = new Set([
+    ...definition.declarations.map((d) => d.name),
+    ...definition.declarationFields.map((f) => f.name),
+    "signatory_name",
+    "signatory_function",
+  ]);
+
+  const steps: ModalStep[] = [
+    {
+      id: "candidature",
+      label: "Candidature",
+      validate: validator("candidature", headerNames),
+      content: (
+        <div className="space-y-5">
+          {missingSummary("candidature", headerNames)}
+          <HeaderBlock definition={definition} fiche={server} header={header} onChange={setHeaderValue} onBlur={() => void flush()} />
+        </div>
+      ),
+    },
+    ...groups.map((group): ModalStep => {
+      const id = `section-${group[0]!.id}`;
+      const names = new Set(group.flatMap((section) => section.fields.map((field) => field.name)));
+      return {
+        id,
+        label: group[0]!.title,
+        validate: validator(id, names),
+        content: (
+          <div className="space-y-6">
+            {missingSummary(id, names)}
+            {group.map((section) => (
+              <div key={section.id} className={cn("space-y-4", section.level > 1 && "border-t border-border pt-5")}>
+                <div className="space-y-2">
+                  <SectionHeading section={section} />
+                  {section.intro && <p className="whitespace-pre-line text-sm text-muted-foreground">{section.intro}</p>}
+                </div>
+                {section.notice && <FicheNote text={section.notice} />}
+                {section.id === "1" && server.candidateStatus && (
+                  <p className="text-sm text-muted-foreground">
+                    Statut déclaré : <strong>{CANDIDATE_STATUS_LABELS[server.candidateStatus]}</strong>
+                    {server.kyuReference ? `, identité vérifiée par le KYU (dossier ${server.kyuReference}).` : "."}
+                  </p>
+                )}
+                {section.fields.map((field) => (
+                  <FicheField
+                    key={field.name}
+                    field={field}
+                    ctx={ctx}
+                    onChange={setAnswer}
+                    onBlur={() => void flush()}
+                    readonly={readonly.has(field.name)}
+                    origin={readonly.has(field.name) ? origins[field.name] : undefined}
+                    error={stepHasErrors(id) ? errorFor(field.name, missing, field.label) : undefined}
+                  />
+                ))}
+                {section.notes.map((note) => (
+                  <FicheNote key={note.title} title={note.title} text={note.text} />
+                ))}
+              </div>
+            ))}
+          </div>
+        ),
+      };
+    }),
+    {
+      id: "pieces",
+      label: "Pièces",
+      validate: validator("pieces", documentNames),
+      content: (
+        <div className="space-y-4">
+          {missingSummary("pieces", documentNames)}
+          <div className="space-y-1">
+            <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
+              <Paperclip className="h-4 w-4 text-primary" aria-hidden="true" />
+              {definition.documentsTitle}
+            </h3>
+            <p className="text-sm text-muted-foreground">PDF, JPEG, PNG ou Word (.docx). Chaque pièce est chiffrée et analysée par l&apos;antivirus.</p>
+          </div>
+          <div className="divide-y divide-border">
+            {definition.documents.map((slot) => {
+              const links = server.documents.filter((d) => d.slot === slot.code);
+              const reused = server.reusedDocuments.find((r) => r.slot === slot.code);
+              const required = isSlotRequired(slot, ctx);
+              const error = fieldMissing("pieces", `document:${slot.code}`);
+              const inputId = `fiche-doc-input-${slot.code}`;
+              const uploadingHere = uploadingSlot === slot.code;
+              return (
+                <div key={slot.code} id={`fiche-doc-${slot.code}`} className="min-w-0 scroll-mt-24 py-3">
+                  <p className="text-sm font-medium text-foreground">
+                    {slot.label}
+                    {required && !reused && REQUIRED_MARK}
+                  </p>
+                  {reused ? (
+                    <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                      {reused.label}
+                    </p>
+                  ) : (
+                    <>
+                      {links.length > 0 && (
+                        <ul className="mt-1">
+                          {links.map((link) => (
+                            <DocumentLine key={link.id} link={link} onRemove={() => void removeDocument(link.id)} />
+                          ))}
+                        </ul>
+                      )}
+                      <div className="mt-2" aria-live="polite">
+                        {/* Le champ fichier est masqué : `peer` permet d'afficher le focus clavier sur le libellé qui sert de bouton. */}
+                        <input
+                          id={inputId}
+                          type="file"
+                          accept={DOCUMENT_ACCEPT}
+                          className="peer sr-only"
+                          disabled={uploadingSlot !== null}
+                          data-testid={`fiche-file-${slot.code}`}
+                          onChange={(e) => {
+                            void uploadTo(slot.code, e.target.files);
+                            e.target.value = "";
+                          }}
+                        />
+                        <label
+                          htmlFor={inputId}
+                          className={cn(
+                            "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-surface-muted [@media(pointer:coarse)]:min-h-11",
+                            "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--ring))]",
+                            uploadingSlot !== null && "cursor-wait opacity-60",
+                          )}
+                        >
+                          {uploadingHere ? <Spinner className="h-3.5 w-3.5" /> : <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />}
+                          {uploadingHere ? "Envoi en cours…" : links.length ? "Ajouter une autre pièce" : "Joindre la pièce"}
+                          <span className="sr-only"> : {slot.label}</span>
+                        </label>
+                      </div>
+                      {error && <FieldError message="Pièce obligatoire." />}
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "declarations",
+      label: "Déclarations",
+      validate: validator("declarations", finalNames),
+      content: (
+        <div className="space-y-4">
+          {missingSummary("declarations", null)}
+          <div className="space-y-1">
+            <h3 className="font-display text-lg font-semibold text-foreground">{definition.declarationsTitle}</h3>
+            <p className="text-sm text-muted-foreground">Chaque déclaration se coche une à une ; aucune n&apos;est pré-cochée.</p>
+          </div>
+          <div className="space-y-3">
+            {definition.declarations.map((d) => {
+              const id = fieldDomId(d.name);
+              const error = fieldMissing("declarations", d.name);
+              return (
+                <div key={d.name} id={`${id}-wrapper`} className="scroll-mt-24">
+                  <label htmlFor={id} className={cn(CHOICE_ROW, error && "border-danger/60")}>
+                    <input
+                      id={id}
+                      type="checkbox"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                      checked={values[d.name] === true}
+                      aria-required="true"
+                      aria-invalid={error || undefined}
+                      aria-describedby={error ? `${id}-erreur` : undefined}
+                      onChange={(e) => setAnswer(d.name, e.target.checked)}
+                    />
+                    <span className="min-w-0 break-words text-foreground">
+                      {d.label}
+                      {REQUIRED_MARK}
+                    </span>
+                  </label>
+                  {error && <FieldError id={`${id}-erreur`} message="Cette déclaration est obligatoire." />}
+                </div>
+              );
+            })}
+            {definition.declarationFields.map((field) => (
+              <FicheField key={field.name} field={field} ctx={ctx} onChange={setAnswer} />
+            ))}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="min-w-0 scroll-mt-24" id={`${sigNameId}-wrapper`}>
+                <Label htmlFor={sigNameId}>
+                  {definition.signatureLabel}
+                  {REQUIRED_MARK}
+                </Label>
+                <Input
+                  id={sigNameId}
+                  value={header.signatoryName}
+                  maxLength={200}
+                  autoComplete="name"
+                  aria-required="true"
+                  aria-invalid={fieldMissing("declarations", "signatory_name") || undefined}
+                  aria-describedby={`${sigNameId}-aide${fieldMissing("declarations", "signatory_name") ? ` ${sigNameId}-erreur` : ""}`}
+                  onChange={(e) => setHeaderValue("signatoryName", e.target.value)}
+                  onBlur={() => void flush()}
+                />
+                <HelpText id={`${sigNameId}-aide`}>Votre nom saisi vaut signature électronique ; la date est celle de la soumission.</HelpText>
+                {fieldMissing("declarations", "signatory_name") && <FieldError id={`${sigNameId}-erreur`} message="Signature obligatoire." />}
+              </div>
+              {definition.signatureFunctionLabel && (
+                <div className="min-w-0 scroll-mt-24" id={`${sigFunctionId}-wrapper`}>
+                  <Label htmlFor={sigFunctionId}>
+                    {definition.signatureFunctionLabel}
+                    {REQUIRED_MARK}
+                  </Label>
+                  <Input
+                    id={sigFunctionId}
+                    value={header.signatoryFunction}
+                    maxLength={200}
+                    aria-required="true"
+                    aria-invalid={fieldMissing("declarations", "signatory_function") || undefined}
+                    aria-describedby={fieldMissing("declarations", "signatory_function") ? `${sigFunctionId}-erreur` : undefined}
+                    onChange={(e) => setHeaderValue("signatoryFunction", e.target.value)}
+                    onBlur={() => void flush()}
+                  />
+                  {fieldMissing("declarations", "signatory_function") && <FieldError id={`${sigFunctionId}-erreur`} message="Fonction obligatoire." />}
+                </div>
+              )}
+            </div>
+          </div>
+          <p className="text-sm text-muted-foreground">Une fois soumise, la fiche n&apos;est plus modifiable ; un N° de dossier vous est attribué.</p>
+        </div>
+      ),
+    },
+  ];
+
+  function closeModal() {
+    setOpen(false);
+    void flush();
+  }
 
   return (
     <div className="space-y-6" data-testid="fiche-editor">
@@ -381,241 +668,31 @@ function FicheEditor({ data, slug }: { data: MyFiche; slug: FicheSlug }) {
               ? "Toutes les rubriques obligatoires sont renseignées : vous pouvez soumettre votre fiche."
               : `${missing.length} rubrique${missing.length > 1 ? "s" : ""} obligatoire${missing.length > 1 ? "s" : ""} à compléter. Les rubriques marquées d'un astérisque sont obligatoires.`}
           </p>
+          <Button onClick={() => setOpen(true)} data-testid="fiche-open">
+            <FilePenLine className="h-4 w-4" aria-hidden="true" />
+            {server.progress > 0 ? "Reprendre ma fiche" : "Compléter ma fiche"}
+          </Button>
         </CardContent>
       </Card>
 
-      {showErrors && missing.length > 0 && (
-        <div
-          ref={summaryRef}
-          tabIndex={-1}
-          role="alert"
-          className="rounded-lg border border-danger/40 bg-surface p-4 text-sm"
-          data-testid="fiche-missing"
-        >
-          <p className="font-medium text-danger">Votre fiche ne peut pas encore être soumise. Rubriques à compléter :</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {missing.slice(0, MISSING_LIST_MAX).map((m) => (
-              <li key={`${m.field}-${m.label}`}>
-                <a className="text-foreground underline underline-offset-2" href={`#${anchorFor(m.field)}`}>
-                  {m.section ? `${m.section} : ` : ""}
-                  {m.label}
-                </a>
-              </li>
-            ))}
-            {missing.length > MISSING_LIST_MAX && (
-              <li className="text-muted-foreground">et {missing.length - MISSING_LIST_MAX} autres rubriques, à retrouver en parcourant la fiche.</li>
-            )}
-          </ul>
-        </div>
-      )}
-
-      <HeaderCard definition={definition} fiche={server} header={header} onChange={setHeaderValue} onBlur={() => void flush()} />
-
-      {definition.sections
-        .filter((section) => holds(section.showIf, ctx))
-        .map((section) => (
-          <Card key={section.id} className={section.level > 1 ? "sm:ml-4" : undefined}>
-            <CardHeader className="space-y-2">
-              <SectionHeading section={section} />
-              {section.intro && <CardDescription className="whitespace-pre-line">{section.intro}</CardDescription>}
-            </CardHeader>
-            {(section.fields.length > 0 || section.notes.length > 0 || section.notice) && (
-              <CardContent className="space-y-5">
-                {section.notice && <FicheNote text={section.notice} />}
-                {section.id === "1" && server.candidateStatus && (
-                  <p className="text-sm text-muted-foreground">
-                    Statut déclaré : <strong>{CANDIDATE_STATUS_LABELS[server.candidateStatus]}</strong>
-                    {server.kyuReference ? `, identité vérifiée par le KYU (dossier ${server.kyuReference}).` : "."}
-                  </p>
-                )}
-                {section.fields.map((field) => (
-                  <FicheField
-                    key={field.name}
-                    field={field}
-                    ctx={ctx}
-                    onChange={setAnswer}
-                    onBlur={() => void flush()}
-                    readonly={readonly.has(field.name)}
-                    origin={readonly.has(field.name) ? origins[field.name] : undefined}
-                    error={errors.length ? errorFor(field.name, errors, field.label) : undefined}
-                  />
-                ))}
-                {section.notes.map((note) => (
-                  <FicheNote key={note.title} title={note.title} text={note.text} />
-                ))}
-              </CardContent>
-            )}
-          </Card>
-        ))}
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Paperclip className="h-4 w-4 text-primary" aria-hidden="true" />
-            {definition.documentsTitle}
-          </CardTitle>
-          <CardDescription>PDF, JPEG, PNG ou Word (.docx). Chaque pièce est chiffrée et analysée par l&apos;antivirus.</CardDescription>
-        </CardHeader>
-        <CardContent className="divide-y divide-border">
-          {definition.documents.map((slot) => {
-            const links = server.documents.filter((d) => d.slot === slot.code);
-            const reused = server.reusedDocuments.find((r) => r.slot === slot.code);
-            const required = isSlotRequired(slot, ctx);
-            const error = errors.find((m) => m.field === `document:${slot.code}`);
-            const inputId = `fiche-doc-input-${slot.code}`;
-            const uploadingHere = uploadingSlot === slot.code;
-            return (
-              <div key={slot.code} id={`fiche-doc-${slot.code}`} className="min-w-0 scroll-mt-24 py-3">
-                <p className="text-sm font-medium text-foreground">
-                  {slot.label}
-                  {required && !reused && REQUIRED_MARK}
-                </p>
-                {reused ? (
-                  <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
-                    <ShieldCheck className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                    {reused.label}
-                  </p>
-                ) : (
-                  <>
-                    {links.length > 0 && (
-                      <ul className="mt-1">
-                        {links.map((link) => (
-                          <DocumentLine key={link.id} link={link} onRemove={() => void removeDocument(link.id)} />
-                        ))}
-                      </ul>
-                    )}
-                    <div className="mt-2" aria-live="polite">
-                      {/* Le champ fichier est masqué : `peer` permet d'afficher le focus clavier sur le libellé qui sert de bouton. */}
-                      <input
-                        id={inputId}
-                        type="file"
-                        accept={DOCUMENT_ACCEPT}
-                        className="peer sr-only"
-                        disabled={uploadingSlot !== null}
-                        data-testid={`fiche-file-${slot.code}`}
-                        onChange={(e) => {
-                          void uploadTo(slot.code, e.target.files);
-                          e.target.value = "";
-                        }}
-                      />
-                      <label
-                        htmlFor={inputId}
-                        className={cn(
-                          "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-surface-muted [@media(pointer:coarse)]:min-h-11",
-                          "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[hsl(var(--ring))]",
-                          uploadingSlot !== null && "cursor-wait opacity-60",
-                        )}
-                      >
-                        {uploadingHere ? <Spinner className="h-3.5 w-3.5" /> : <Paperclip className="h-3.5 w-3.5" aria-hidden="true" />}
-                        {uploadingHere ? "Envoi en cours…" : links.length ? "Ajouter une autre pièce" : "Joindre la pièce"}
-                        <span className="sr-only"> : {slot.label}</span>
-                      </label>
-                    </div>
-                    {error && <FieldError message="Pièce obligatoire." />}
-                  </>
-                )}
-              </div>
-            );
-          })}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">{definition.declarationsTitle}</CardTitle>
-          <CardDescription>Chaque déclaration se coche une à une ; aucune n&apos;est pré-cochée.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {definition.declarations.map((d) => {
-            const id = fieldDomId(d.name);
-            const error = hasError(d.name);
-            return (
-              <div key={d.name} id={`${id}-wrapper`} className="scroll-mt-24">
-                <label htmlFor={id} className={cn(CHOICE_ROW, error && "border-danger/60")}>
-                  <input
-                    id={id}
-                    type="checkbox"
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
-                    checked={values[d.name] === true}
-                    aria-required="true"
-                    aria-invalid={error || undefined}
-                    aria-describedby={error ? `${id}-erreur` : undefined}
-                    onChange={(e) => setAnswer(d.name, e.target.checked)}
-                  />
-                  <span className="min-w-0 break-words text-foreground">
-                    {d.label}
-                    {REQUIRED_MARK}
-                  </span>
-                </label>
-                {error && <FieldError id={`${id}-erreur`} message="Cette déclaration est obligatoire." />}
-              </div>
-            );
-          })}
-          {definition.declarationFields.map((field) => (
-            <FicheField key={field.name} field={field} ctx={ctx} onChange={setAnswer} />
-          ))}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0 scroll-mt-24" id={`${sigNameId}-wrapper`}>
-              <Label htmlFor={sigNameId}>
-                {definition.signatureLabel}
-                {REQUIRED_MARK}
-              </Label>
-              <Input
-                id={sigNameId}
-                value={header.signatoryName}
-                maxLength={200}
-                autoComplete="name"
-                aria-required="true"
-                aria-invalid={hasError("signatory_name") || undefined}
-                aria-describedby={`${sigNameId}-aide${hasError("signatory_name") ? ` ${sigNameId}-erreur` : ""}`}
-                onChange={(e) => setHeaderValue("signatoryName", e.target.value)}
-                onBlur={() => void flush()}
-              />
-              <HelpText id={`${sigNameId}-aide`}>Votre nom saisi vaut signature électronique ; la date est celle de la soumission.</HelpText>
-              {hasError("signatory_name") && <FieldError id={`${sigNameId}-erreur`} message="Signature obligatoire." />}
-            </div>
-            {definition.signatureFunctionLabel && (
-              <div className="min-w-0 scroll-mt-24" id={`${sigFunctionId}-wrapper`}>
-                <Label htmlFor={sigFunctionId}>
-                  {definition.signatureFunctionLabel}
-                  {REQUIRED_MARK}
-                </Label>
-                <Input
-                  id={sigFunctionId}
-                  value={header.signatoryFunction}
-                  maxLength={200}
-                  aria-required="true"
-                  aria-invalid={hasError("signatory_function") || undefined}
-                  aria-describedby={hasError("signatory_function") ? `${sigFunctionId}-erreur` : undefined}
-                  onChange={(e) => setHeaderValue("signatoryFunction", e.target.value)}
-                  onBlur={() => void flush()}
-                />
-                {hasError("signatory_function") && <FieldError id={`${sigFunctionId}-erreur`} message="Fonction obligatoire." />}
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">Une fois soumise, la fiche n&apos;est plus modifiable ; un N° de dossier vous est attribué.</p>
-        <Button onClick={() => void submit()} loading={submitting} size="lg" className="sm:shrink-0" data-testid="fiche-submit">
-          {!submitting && <Send className="h-4 w-4" aria-hidden="true" />}
-          Soumettre ma fiche
-        </Button>
-      </div>
+      <MultiStepModal
+        open={open}
+        onClose={closeModal}
+        size="lg"
+        icon={<ClipboardList />}
+        title="Ma fiche d'enregistrement"
+        description={`${definition.formCode} : votre brouillon est enregistré automatiquement à chaque modification.`}
+        steps={steps}
+        submitLabel="Soumettre ma fiche"
+        submitting={submitting || uploadingSlot !== null}
+        onSubmit={submit}
+      />
     </div>
   );
 }
 
-function anchorFor(field: string): string {
-  if (field.startsWith("document:")) return `fiche-doc-${field.slice("document:".length)}`;
-  if (field === "previous_reference") return "fiche-previous-reference";
-  return `${fieldDomId(field)}-wrapper`;
-}
-
-/** En-tete de la fiche : N° de dossier (reserve GCL), source et type de candidature. */
-function HeaderCard({
+/** En-tete de la fiche : N° de dossier (reserve GCL), source et type de candidature (première étape de la modale). */
+function HeaderBlock({
   definition,
   fiche,
   header,
@@ -630,14 +707,12 @@ function HeaderCard({
 }) {
   const sourceOption = definition.sourceOptions.find((o) => o.value === header.source);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
-          <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
-          Votre candidature
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-5">
+    <div className="space-y-5">
+      <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-foreground">
+        <ClipboardList className="h-4 w-4 text-primary" aria-hidden="true" />
+        Votre candidature
+      </h3>
+      <div className="space-y-5">
         <div>
           <p className="text-xs font-medium text-muted-foreground">N° de dossier (réservé GCL)</p>
           <p className="text-sm text-foreground">{fiche.reference ?? "Attribué à la soumission de la fiche"}</p>
@@ -716,7 +791,7 @@ function HeaderCard({
             )}
           </fieldset>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

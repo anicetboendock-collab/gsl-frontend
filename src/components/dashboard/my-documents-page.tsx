@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BadgeCheck, BookOpen, Download, ExternalLink, FileText, FolderOpen, HelpCircle, Lock, Mail, Upload, Wrench } from "lucide-react";
@@ -19,6 +19,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 
@@ -136,18 +137,47 @@ function ConsultRow({ item }: { item: ConsultItem }) {
   );
 }
 
-function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: DashboardSpace; onChanged: () => Promise<void> }) {
-  const inputRef = useRef<HTMLInputElement>(null);
+/** Dépôt d'une pièce en modale : choix du fichier (contrôle de taille), puis « Déposer ». */
+function PieceDepositModal({
+  piece,
+  space,
+  open,
+  onClose,
+  onChanged,
+}: {
+  piece: RequiredPiece;
+  space: DashboardSpace;
+  open: boolean;
+  onClose: () => void;
+  onChanged: () => Promise<void>;
+}) {
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const toast = useToast();
-  const inputId = `piece-${piece.code}`;
+  const inputId = `piece-file-${piece.code}`;
 
-  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (inputRef.current) inputRef.current.value = "";
-    if (!file) return;
-    if (file.size > piece.maxBytes) {
-      toast.push({ variant: "error", title: "Fichier trop volumineux", description: `${piece.maxSizeLabel} au plus pour cette pièce.` });
+  function close() {
+    setFile(null);
+    setError("");
+    onClose();
+  }
+
+  function choose(e: React.ChangeEvent<HTMLInputElement>) {
+    const chosen = e.target.files?.[0] ?? null;
+    setError("");
+    if (chosen && chosen.size > piece.maxBytes) {
+      setFile(null);
+      e.target.value = "";
+      setError(`Fichier trop volumineux : ${piece.maxSizeLabel} au plus pour cette pièce.`);
+      return;
+    }
+    setFile(chosen);
+  }
+
+  async function submit() {
+    if (!file) {
+      setError("Choisissez le fichier à déposer.");
       return;
     }
     setBusy(true);
@@ -158,13 +188,63 @@ function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: Da
       const uploaded = await apiClient.upload<{ id: string }>("/documents", form);
       await apiClient.post(`/tableau-de-bord/${space}/pieces/${piece.code}`, { documentId: uploaded.data!.id });
       toast.push({ variant: "success", title: "Pièce déposée", description: "Elle est en vérification par l'équipe du Programme." });
+      setFile(null);
+      onClose();
       await onChanged();
-    } catch (error) {
-      toast.push({ variant: "error", title: "Dépôt impossible", description: errorMessage(error) });
+    } catch (err) {
+      toast.push({ variant: "error", title: "Dépôt impossible", description: errorMessage(err) });
     } finally {
       setBusy(false);
     }
   }
+
+  return (
+    <Modal
+      open={open}
+      onClose={close}
+      locked={busy}
+      icon={<Upload />}
+      title={piece.status === "TO_SUBMIT" ? "Déposer une pièce" : "Déposer à nouveau"}
+      description={piece.label}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={close} disabled={busy} className="text-muted-foreground">
+            Annuler
+          </Button>
+          <Button type="button" onClick={() => void submit()} loading={busy} className="sm:min-w-32">
+            Déposer
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <label htmlFor={inputId} className="block text-sm font-medium text-foreground">
+          Fichier ({piece.formatsLabel}, {piece.maxSizeLabel} maximum)
+        </label>
+        <input
+          id={inputId}
+          type="file"
+          accept={piece.formats.join(",")}
+          onChange={choose}
+          disabled={busy}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${inputId}-erreur` : undefined}
+          className="block w-full text-sm text-foreground file:mr-3 file:rounded-lg file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium"
+        />
+        {error && (
+          <p id={`${inputId}-erreur`} role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        )}
+        {piece.status === "CORRECTION" && piece.reason && <p className="text-sm text-danger">Motif de la demande de correction : {piece.reason}</p>}
+        {piece.hint && <p className="text-xs text-muted-foreground">{piece.hint}</p>}
+      </div>
+    </Modal>
+  );
+}
+
+function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: DashboardSpace; onChanged: () => Promise<void> }) {
+  const [depositOpen, setDepositOpen] = useState(false);
 
   return (
     <li className="flex flex-col gap-3 py-3 lg:flex-row lg:items-start lg:justify-between" data-testid={`piece-${piece.code}`}>
@@ -203,19 +283,11 @@ function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: Da
       </div>
       {piece.canUpload && (
         <div className="flex flex-col gap-1 lg:items-end">
-          <input
-            ref={inputRef}
-            id={inputId}
-            type="file"
-            accept={piece.formats.join(",")}
-            className="sr-only"
-            onChange={handleFile}
-            disabled={busy}
-          />
-          <Button type="button" size="sm" variant={piece.status === "TO_SUBMIT" || piece.status === "CORRECTION" ? "primary" : "outline"} loading={busy} onClick={() => inputRef.current?.click()}>
+          <Button type="button" size="sm" variant={piece.status === "TO_SUBMIT" || piece.status === "CORRECTION" ? "primary" : "outline"} onClick={() => setDepositOpen(true)}>
             <Upload className="h-4 w-4" aria-hidden />
             {piece.status === "TO_SUBMIT" ? "Déposer" : "Déposer à nouveau"}
           </Button>
+          <PieceDepositModal piece={piece} space={space} open={depositOpen} onClose={() => setDepositOpen(false)} onChanged={onChanged} />
           <span className="text-xs text-muted-foreground">
             {piece.formatsLabel} · {piece.maxSizeLabel} maximum
           </span>
