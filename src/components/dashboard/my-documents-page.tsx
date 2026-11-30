@@ -22,6 +22,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { TelechargementProtege } from "@/components/documentaire/telechargement";
+import { formatVerificationCode, scanNotice } from "@/lib/documents-ui";
 
 export function useMyDocuments(space: DashboardSpace) {
   return useQuery({
@@ -238,6 +240,9 @@ function PieceDepositModal({
         )}
         {piece.status === "CORRECTION" && piece.reason && <p className="text-sm text-danger">Motif de la demande de correction : {piece.reason}</p>}
         {piece.hint && <p className="text-xs text-muted-foreground">{piece.hint}</p>}
+        <p className="text-xs text-muted-foreground" data-testid="piece-scan-notice">
+          {scanNotice(null).hint} Votre fichier sera relu par l&apos;équipe du Programme.
+        </p>
       </div>
     </Modal>
   );
@@ -261,6 +266,11 @@ function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: Da
             <span className="min-w-0 truncate text-xs text-muted-foreground">
               {piece.document.originalName} · {formatBytes(piece.document.sizeBytes)} · déposé le {formatDate(piece.submittedAt)}
             </span>
+          )}
+          {piece.document && (
+            <Badge tone={scanNotice(piece.document.scanStatus).tone} title={scanNotice(piece.document.scanStatus).hint} data-testid={`piece-scan-${piece.code}`}>
+              {scanNotice(piece.document.scanStatus).label}
+            </Badge>
           )}
         </div>
         {piece.status === "CORRECTION" && piece.reason && (
@@ -309,7 +319,7 @@ function OfficialRow({ doc }: { doc: OfficialDocument }) {
           <p className="mt-1 text-sm text-foreground [overflow-wrap:anywhere]">{doc.object}</p>
           {doc.status === "REVOKED" && doc.revocationReason && <p className="mt-1 text-xs text-danger">Révoqué : {doc.revocationReason}</p>}
           <p className="mt-1 text-xs text-muted-foreground">
-            Code de vérification : <code className="font-mono text-foreground">{doc.verificationCode}</code>
+            Code de vérification : <code className="font-mono text-foreground">{formatVerificationCode(doc.verificationCode)}</code>
           </p>
         </div>
         <Badge tone={OFFICIAL_STATUS_TONE[doc.status]} className="self-start" data-testid="official-status">
@@ -317,18 +327,22 @@ function OfficialRow({ doc }: { doc: OfficialDocument }) {
         </Badge>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <a href={`/api/v1/documents-officiels/${doc.id}/pdf`} download className={linkCls}>
-          <Download className="h-4 w-4" aria-hidden /> Télécharger le PDF
-        </a>
+        <TelechargementProtege href={`/api/v1/documents-officiels/${doc.id}/pdf`} label="Télécharger le PDF" fallbackName={`${doc.number}.pdf`} />
         {doc.hasAttachment && (
-          <a href={`/api/v1/documents-officiels/${doc.id}/piece-jointe`} download className={linkCls}>
-            <FileText className="h-4 w-4" aria-hidden /> Pièce signée
-          </a>
+          <TelechargementProtege
+            href={`/api/v1/documents-officiels/${doc.id}/piece-jointe`}
+            label="Pièce signée"
+            fallbackName={`${doc.number}-signe.pdf`}
+            icon={<FileText className="h-4 w-4" aria-hidden />}
+          />
         )}
         <Link href={`/verifier/${doc.verificationCode}`} className={linkCls}>
           <BadgeCheck className="h-4 w-4" aria-hidden /> Vérifier
         </Link>
       </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Toute personne peut contrôler ce document sur la page de vérification avec son code, sans connexion.
+      </p>
     </li>
   );
 }
@@ -351,7 +365,17 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
     );
   }
   if (query.error || !query.data) {
-    return <EmptyState title="Espace indisponible" description={errorMessage(query.error)} />;
+    return (
+      <EmptyState
+        title="Vos documents ne peuvent pas être affichés"
+        description={errorMessage(query.error, "Le chargement a échoué.")}
+        action={
+          <Button type="button" variant="outline" onClick={() => void query.refetch()} loading={query.isFetching}>
+            Réessayer
+          </Button>
+        }
+      />
+    );
   }
   const data = query.data;
   const issued = data.official.sections.some((s) => s.documents.length > 0) || data.official.others.length > 0;
@@ -381,11 +405,15 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
           <CardTitle>À consulter</CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="divide-y divide-border">
-            {data.consult.map((item) => (
-              <ConsultRow key={item.code} item={item} />
-            ))}
-          </ul>
+          {data.consult.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Aucun document à consulter pour le moment.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {data.consult.map((item) => (
+                <ConsultRow key={item.code} item={item} />
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 
@@ -397,11 +425,15 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ul className="divide-y divide-border">
-            {data.pieces.map((piece) => (
-              <PieceRow key={piece.code} piece={piece} space={space} onChanged={refresh} />
-            ))}
-          </ul>
+          {data.pieces.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Aucune pièce n&apos;est demandée pour votre profil.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {data.pieces.map((piece) => (
+                <PieceRow key={piece.code} piece={piece} space={space} onChanged={refresh} />
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 
@@ -425,10 +457,9 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
                       <p className="text-xs text-muted-foreground">
                         {w.fileName} · déposé le {formatDate(w.submittedAt)} · {w.statusLabel}
                       </p>
+                      <p className="text-xs text-muted-foreground">{scanNotice(null).label} : {scanNotice(null).hint}</p>
                     </div>
-                    <a href={w.href} download className={linkCls}>
-                      <Download className="h-4 w-4" aria-hidden /> Télécharger
-                    </a>
+                    <TelechargementProtege href={w.href} label="Télécharger" fallbackName={w.fileName} />
                   </li>
                 ))}
               </ul>
