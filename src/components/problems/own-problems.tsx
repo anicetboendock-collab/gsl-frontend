@@ -32,7 +32,6 @@ import {
 } from "lucide-react";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { createProblemSchema } from "@/modules/problems/schemas";
-import { PROBLEM_STATUS_LABELS } from "@/lib/status-labels";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,6 +41,14 @@ import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { AnonymityField, AnonymitySettings, AnonymousBadge } from "@/components/problems/anonymity";
+import {
+  ConfidentialityBadge,
+  ConfidentialityExplainer,
+  ConfidentialityGuide,
+  ProblemLifecycle,
+  ProblemStatusBadge,
+} from "@/components/problems/confidentiality";
+import { STATUS_FILTERS, confidentialityLabel, countByStatus, filterByStatus } from "@/lib/problems";
 
 export type OwnProblemsVariant = "default" | "institution";
 
@@ -127,9 +134,10 @@ export function OwnProblemList({
   /** Ouvre la modale de dépôt d'emblée (route `…/nouvelle`, qui garde son URL). */
   defaultFormOpen?: boolean;
 }) {
-  const { data, isLoading } = useOwnProblems();
+  const { data, isLoading, isError, refetch } = useOwnProblems();
   const router = useRouter();
   const [formOpen, setFormOpen] = useState(defaultFormOpen);
+  const [statusFilter, setStatusFilter] = useState("");
   const t = TEXTS[variant];
   // Fermée depuis la route « nouvelle » : retour à la liste (l'adresse ne reste pas sur le formulaire).
   const closeForm = () => {
@@ -137,7 +145,9 @@ export function OwnProblemList({
     if (defaultFormOpen) router.replace(basePath);
   };
 
-  const problems = (data ?? []).slice().sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const allProblems = (data ?? []).slice().sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const problems = filterByStatus(allProblems, statusFilter);
+  const counts = countByStatus(allProblems);
 
   return (
     <div className="space-y-6">
@@ -159,6 +169,29 @@ export function OwnProblemList({
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
         </div>
+      ) : isError ? (
+        <EmptyState
+          title="Chargement impossible"
+          description="Vos problématiques n'ont pas pu être récupérées. Vérifiez votre connexion puis réessayez."
+          action={
+            <Button type="button" variant="outline" onClick={() => void refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
+      ) : allProblems.length > 0 && problems.length === 0 ? (
+        <>
+          <StatusFilter value={statusFilter} onChange={setStatusFilter} counts={counts} />
+          <EmptyState
+            title="Aucune problématique avec ce statut"
+            description="Choisissez un autre statut pour voir le reste de vos problématiques."
+            action={
+              <Button type="button" variant="outline" onClick={() => setStatusFilter("")}>
+                Voir toutes
+              </Button>
+            }
+          />
+        </>
       ) : problems.length === 0 ? (
         <EmptyState
           title={t.emptyTitle}
@@ -171,9 +204,10 @@ export function OwnProblemList({
           }
         />
       ) : (
+        <>
+        <StatusFilter value={statusFilter} onChange={setStatusFilter} counts={counts} />
         <RevealGroup className="grid gap-4">
           {problems.map((problem) => {
-            const status = PROBLEM_STATUS_LABELS[problem.status] ?? { label: problem.status, tone: "default" as const };
             return (
               <RevealItem key={problem.id}>
                 <Link href={`${basePath}/${problem.id}`}>
@@ -190,7 +224,8 @@ export function OwnProblemList({
                           <p className="mt-1 text-sm text-muted-foreground">{problem.guichet.name}</p>
                         </div>
                         <div className="flex shrink-0 flex-col items-end gap-1.5">
-                          <Badge tone={status.tone}>{status.label}</Badge>
+                          <ProblemStatusBadge status={problem.status} />
+                          <ConfidentialityBadge value={problem.confidentiality} />
                           {problem.isAnonymous && <AnonymousBadge />}
                           {problem.isPublicInstitution && <PublicInstitutionBadge />}
                         </div>
@@ -220,7 +255,32 @@ export function OwnProblemList({
             );
           })}
         </RevealGroup>
+        </>
       )}
+    </div>
+  );
+}
+
+function StatusFilter({
+  value,
+  onChange,
+  counts,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  counts: Record<string, number>;
+}) {
+  return (
+    <div className="max-w-xs">
+      <Label htmlFor="problem-status-filter">Statut</Label>
+      <Select id="problem-status-filter" value={value} onChange={(event) => onChange(event.target.value)}>
+        {STATUS_FILTERS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+            {option.value ? ` (${counts[option.value] ?? 0})` : ""}
+          </option>
+        ))}
+      </Select>
     </div>
   );
 }
@@ -313,6 +373,7 @@ function NewProblemModal({
     register,
     handleSubmit,
     trigger,
+    watch,
     formState: { errors },
   } = useForm<ProblemFormValues>({
     resolver: zodResolver(problemFormSchema),
@@ -379,8 +440,10 @@ function NewProblemModal({
 
       const res = await apiClient.post<{ id: string }>("/problematiques", payload);
       push({
-        title: institution ? "Verrou déposé" : "Problématique publiée",
-        description: institution ? "Il a été soumis pour revue." : "Elle a été soumise pour revue.",
+        title: institution ? "Verrou déposé" : "Problématique soumise",
+        description: institution
+          ? "Il a été soumis à l'administration pour revue ; il ne sera visible qu'une fois publié."
+          : "Elle a été soumise à l'administration pour revue ; elle ne sera visible qu'une fois publiée.",
         variant: "success",
       });
       if (res.data?.id) {
@@ -507,6 +570,10 @@ function NewProblemModal({
               ))}
             </Select>
             <FieldError message={errors.confidentiality?.message} />
+            <ConfidentialityExplainer value={watch("confidentiality")} />
+            <HelpText>
+              Dans tous les cas, l&apos;administration relit la problématique avant toute publication.
+            </HelpText>
           </div>
 
           <AnonymityField {...register("isAnonymous")} />
@@ -708,12 +775,6 @@ function RetainedCandidates({ candidates }: { candidates: RetainedCandidate[] })
   );
 }
 
-const CONFIDENTIALITY_LABELS: Record<string, string> = {
-  PUBLIC: "Publique",
-  RESTRICTED: "Restreinte",
-  CONFIDENTIAL: "Confidentielle",
-};
-
 /** Detail d'une problematique de l'appelant, avec les candidats retenus. */
 export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: string; variant?: OwnProblemsVariant }) {
   const t = TEXTS[variant];
@@ -744,7 +805,10 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
           <Spinner />
         </div>
       ) : isError || !problem ? (
-        <EmptyState title="Problématique introuvable" description="Elle n'existe pas ou vous n'y avez pas accès." />
+        <EmptyState
+          title="Problématique introuvable"
+          description="Elle n'existe pas, vous n'y avez pas accès, ou le chargement a échoué. Retournez à la liste puis réessayez."
+        />
       ) : (
         <>
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -754,9 +818,8 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
               <p className="mt-1 text-sm text-muted-foreground">{problem.guichet.name}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5">
-              <Badge tone={(PROBLEM_STATUS_LABELS[problem.status] ?? { tone: "default" as const }).tone}>
-                {PROBLEM_STATUS_LABELS[problem.status]?.label ?? problem.status}
-              </Badge>
+              <ProblemStatusBadge status={problem.status} />
+              <ConfidentialityBadge value={problem.confidentiality} />
               {problem.isPublicInstitution && <PublicInstitutionBadge />}
             </div>
           </div>
@@ -784,11 +847,24 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
                 {problem.location}
               </span>
             )}
-            <span className="flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5" />
-              {CONFIDENTIALITY_LABELS[problem.confidentiality] ?? problem.confidentiality}
-            </span>
           </div>
+
+          <ProblemLifecycle problem={problem as unknown as Parameters<typeof ProblemLifecycle>[0]["problem"]} />
+
+          <Card data-testid="confidentiality-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Lock className="h-4 w-4 text-primary" />
+                Niveau de confidentialité : {confidentialityLabel(problem.confidentiality)}
+              </CardTitle>
+              <CardDescription>
+                Le niveau se choisit au dépôt. Pour le modifier, contactez l&apos;équipe du programme.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ConfidentialityGuide />
+            </CardContent>
+          </Card>
 
           <AnonymitySettings problemId={problem.id} isAnonymous={!!problem.isAnonymous} />
 

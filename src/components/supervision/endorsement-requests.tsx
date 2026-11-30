@@ -9,7 +9,14 @@ import { ENDORSEMENT_STATUS_LABELS } from "@/lib/status-labels";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import {
+  countByStatus,
+  filterRequests,
+  validateDecision,
+  type EndorsementDecision,
+  type RequestFilter,
+} from "@/components/supervision/endorsement-logic";
 import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
@@ -61,8 +68,13 @@ export function useEndorsementRequests(status = "") {
 }
 
 export function EndorsementRequestList({ basePath, title, description }: { basePath: string; title: string; description: string }) {
-  const [status, setStatus] = useState("PENDING");
-  const { data, isLoading } = useEndorsementRequests(status);
+  const [filter, setFilter] = useState<RequestFilter>("PENDING");
+  const [search, setSearch] = useState("");
+  // Toutes les demandes sont chargées une fois : compteurs et filtre se calculent côté client.
+  const { data: all, isLoading, isError, refetch, isFetching } = useEndorsementRequests("");
+  const counts = countByStatus(all ?? []);
+  const data = filterRequests(all ?? [], filter, search);
+  const emptyTitle = search.trim() !== "" ? "Aucun résultat" : filter === "PENDING" ? "Aucune demande en attente" : "Aucune demande";
 
   return (
     <div className="min-w-0 space-y-6">
@@ -70,24 +82,46 @@ export function EndorsementRequestList({ basePath, title, description }: { baseP
         <h1 className="font-display text-2xl font-bold text-foreground">{title}</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{description}</p>
       </Reveal>
-      <div className="max-w-xs">
-        <Label htmlFor="request-status">Afficher</Label>
-        <Select id="request-status" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="PENDING">En attente de réponse</option>
-          <option value="ACCEPTED">Acceptées</option>
-          <option value="DECLINED">Refusées</option>
-          <option value="">Toutes</option>
-        </Select>
+      <div className="grid max-w-2xl gap-4 sm:grid-cols-2">
+        <div className="min-w-0">
+          <Label htmlFor="request-status">Afficher</Label>
+          <Select id="request-status" value={filter} onChange={(e) => setFilter(e.target.value as RequestFilter)}>
+            <option value="PENDING">En attente de réponse ({counts.PENDING})</option>
+            <option value="ACCEPTED">Acceptées ({counts.ACCEPTED})</option>
+            <option value="DECLINED">Refusées ({counts.DECLINED})</option>
+            <option value="ALL">Toutes ({counts.ALL})</option>
+          </Select>
+        </div>
+        <div className="min-w-0">
+          <Label htmlFor="request-search">Rechercher</Label>
+          <Input
+            id="request-search"
+            type="search"
+            placeholder="Candidat, sujet ou guichet"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
       </div>
       {isLoading ? (
-        <div className="space-y-3">
+        <div className="space-y-3" aria-busy="true">
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
         </div>
-      ) : !data || data.length === 0 ? (
+      ) : isError ? (
         <EmptyState
-          title={status === "PENDING" ? "Aucune demande en attente" : "Aucune demande"}
-          description="Les candidats qui vous désignent dans leur candidature apparaîtront ici ; vous êtes aussi prévenu par e-mail."
+          title="Impossible de charger les demandes"
+          description="Une erreur est survenue. Vérifiez votre connexion puis réessayez."
+          action={
+            <Button variant="outline" onClick={() => void refetch()} loading={isFetching}>
+              Réessayer
+            </Button>
+          }
+        />
+      ) : data.length === 0 ? (
+        <EmptyState
+          title={emptyTitle}
+          description="Les candidats qui vous désignent dans leur candidature apparaîtront ici. Aucun courriel n'est envoyé automatiquement : consultez cette liste régulièrement."
         />
       ) : (
         <RevealGroup className="grid gap-4">
@@ -100,6 +134,7 @@ export function EndorsementRequestList({ basePath, title, description }: { baseP
                       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
                         <span className="min-w-0 break-words">{request.application.candidate.fullName}</span>
                         <Badge tone="muted">{PROFILE_LABEL[request.application.candidate.profileType]}</Badge>
+                        <Badge tone="default">{KIND_LABEL[request.kind]}</Badge>
                       </p>
                       <p className="mt-1 flex min-w-0 items-center gap-1.5 text-sm text-foreground">
                         <Lightbulb className="h-3.5 w-3.5 shrink-0 text-kicker" />
@@ -112,6 +147,7 @@ export function EndorsementRequestList({ basePath, title, description }: { baseP
                       <p className="mt-1 text-xs text-muted-foreground">
                         {request.researchCenter ? `Pour ${request.researchCenter.name} · ` : ""}
                         Reçue le {new Date(request.createdAt).toLocaleDateString("fr-FR")}
+                        {request.decidedAt ? ` · répondue le ${new Date(request.decidedAt).toLocaleDateString("fr-FR")}` : ""}
                       </p>
                     </div>
                     <StatusBadge status={request.status} />
@@ -131,6 +167,7 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
   const queryClient = useQueryClient();
   const [comment, setComment] = useState("");
   const [deciding, setDeciding] = useState<string | null>(null);
+  const [reasonError, setReasonError] = useState<string | null>(null);
   const [replyOpen, setReplyOpen] = useState(false);
   const { data: request, isLoading, isError } = useQuery({
     queryKey: ["encadrement", id],
@@ -138,13 +175,19 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
     enabled: !!id,
   });
 
-  async function decide(decision: "ACCEPTED" | "DECLINED") {
+  async function decide(decision: EndorsementDecision) {
+    const problem = validateDecision(decision, comment);
+    setReasonError(problem);
+    if (problem) return;
     setDeciding(decision);
     try {
       await apiClient.post(`/encadrements/${id}/decision`, { decision, comment: comment.trim() });
       push({
         title: "Réponse enregistrée",
-        description: decision === "ACCEPTED" ? "Le candidat est informé de votre accord." : "Le candidat est informé de votre refus.",
+        description:
+          decision === "ACCEPTED"
+            ? "Votre accord apparaît dans le suivi du candidat (aucun courriel n'est envoyé automatiquement)."
+            : "Votre refus et son motif apparaissent dans le suivi du candidat (aucun courriel n'est envoyé automatiquement).",
         variant: "success",
       });
       setReplyOpen(false);
@@ -295,7 +338,10 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
               <Button onClick={() => setReplyOpen(true)}>Répondre à la demande</Button>
               <Modal
                 open={replyOpen}
-                onClose={() => setReplyOpen(false)}
+                onClose={() => {
+                  setReplyOpen(false);
+                  setReasonError(null);
+                }}
                 locked={deciding !== null}
                 size="md"
                 icon={<Inbox />}
@@ -324,14 +370,24 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
                   </>
                 }
               >
-                <Label htmlFor="endorsement-comment">Commentaire pour le candidat (facultatif)</Label>
+                <Label htmlFor="endorsement-comment">Message pour le candidat (obligatoire en cas de refus : indiquez le motif)</Label>
                 <Textarea
                   id="endorsement-comment"
                   rows={4}
                   maxLength={2000}
                   value={comment}
-                  onChange={(e) => setComment(e.target.value)}
+                  aria-invalid={reasonError ? true : undefined}
+                  aria-describedby={reasonError ? "endorsement-comment-error" : undefined}
+                  onChange={(e) => {
+                    setComment(e.target.value);
+                    if (reasonError) setReasonError(null);
+                  }}
                 />
+                {reasonError && (
+                  <p id="endorsement-comment-error" role="alert" className="mt-1 text-sm text-danger">
+                    {reasonError}
+                  </p>
+                )}
               </Modal>
             </>
           ) : (
@@ -341,7 +397,11 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
                   ? "La candidature a été soumise : cette demande n'est plus modifiable."
                   : `Réponse donnée le ${request.decidedAt ? new Date(request.decidedAt).toLocaleDateString("fr-FR") : "-"}.`}
               </p>
-              {request.comment && <p className="whitespace-pre-wrap break-words text-muted-foreground">« {request.comment} »</p>}
+              {request.comment && (
+                <p className="whitespace-pre-wrap break-words text-muted-foreground">
+                  {request.status === "DECLINED" ? "Motif : " : ""}« {request.comment} »
+                </p>
+              )}
             </div>
           )}
         </CardContent>

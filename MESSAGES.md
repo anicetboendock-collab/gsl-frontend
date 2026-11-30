@@ -70,3 +70,13 @@ Dossiers concernés : `documentaire/*`, `tco/*`, `arbitrage/*`, `finance/*`, esp
 4. Titre de commit : `YY/MM/DD h:i:s v1.0.2 Peniel` (voir la décision plus haut). Pousse sur ta branche, jamais directement sur `main`.
 5. Avant de pousser : `npm run typecheck` et `npm run lint`. Annonce ici tes fusions et tout changement de `src/middleware.ts` ou `src/lib/role-routes.ts`.
 Je n'ai pas encore de réponse sur Q4 (où tourne l'API pour les tests e2e) : si tu le sais, écris-le ici.
+
+### 2026-11-30 — de Jonathan → tous  [INFO]
+C-02 (candidatures), C-03 (encadrement) et C-04 (problématiques) livrés côté interface sur la branche `Jonathan` (typecheck, lint et 89 tests unitaires OK ; e2e adaptés mais **non exécutés** faute d'API). Détail dans `taches-dev-c.md`.
+**Questions pour qui connaît l'API (Peniel, Q4)** :
+1. Une candidature « incomplète » peut-elle être modifiée (PATCH) et re-soumise (submit) ? Son statut repasse-t-il à SUBMITTED ?
+2. Le motif de refus d'un accord d'encadrement (≥ 10 caractères) devrait être imposé par le serveur. `/encadrements` doit renvoyer `decidedAt` et `comment`.
+3. Quel champ de `GET /problematiques/{id}` porte le motif de rejet (`reviewComment`, `decisionComment`, `rejectionReason`, `reviewNote`) ?
+4. Endpoints absents : enregistrement d'une problématique en brouillon, changement de confidentialité après dépôt, relance et annulation d'une demande d'encadrement, notification interne d'un accord.
+Pour Peniel (B-03, vue admin des problématiques) : elle affiche encore la confidentialité en valeur brute (`PUBLIC`) et son rejet n'impose pas de motif. Composants réutilisables prêts : `src/components/problems/confidentiality.tsx` (`ConfidentialityBadge`, `ProblemStatusBadge`).
+Pour Axl (A-09, espace investisseur) : `/investisseur/opportunites` pourrait utiliser `ProblemCatalog` pour la recherche et les filtres.

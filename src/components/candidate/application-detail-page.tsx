@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Building2, FileText, Lightbulb, Pencil, Send } from "lucide-react";
+import { AlertTriangle, ArrowRight, Building2, CheckCircle2, Circle, FileText, Info, Lightbulb, Pencil, Send, XCircle } from "lucide-react";
 import { useCandidateBase } from "@/components/candidate/candidate-space";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
@@ -12,7 +12,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { Spinner } from "@/components/ui/misc";
+import { EmptyState, Spinner } from "@/components/ui/misc";
+import { cn } from "@/lib/cn";
 import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
 import { Reveal } from "@/components/motion/reveal";
 import { DynamicFormRenderer } from "@/components/forms/dynamic-form-renderer";
@@ -32,6 +33,14 @@ import {
   type EndorsementRequirements,
   type SupervisorChoice,
 } from "@/components/candidate/encadrement";
+import {
+  checkApplicationCompleteness,
+  decisionNotice,
+  documentChecklist,
+  reviewStages,
+  type DecisionNotice,
+  type ReviewStage,
+} from "@/components/candidate/application-review";
 import { APPLICATION_STATUS_LABELS } from "@/lib/status-labels";
 import { usePublishedProblems } from "@/components/problems/problem-views";
 
@@ -106,6 +115,73 @@ function LinkedProblemCard({ problem }: { problem: ApplicationDetail["problem"] 
   );
 }
 
+/** Cycle de revue : soumise → en revue → décision (incomplète | validée | rejetée). */
+function ReviewTimeline({ stages }: { stages: ReviewStage[] }) {
+  return (
+    <ol className="flex flex-wrap items-center gap-x-2 gap-y-2" aria-label="Cycle de revue" data-testid="review-timeline">
+      {stages.map((stage, index) => {
+        const Icon = stage.state === "done" ? CheckCircle2 : stage.state === "failed" ? XCircle : Circle;
+        return (
+          <li
+            key={stage.id}
+            aria-current={stage.state === "current" ? "step" : undefined}
+            className={cn(
+              "flex items-center gap-1.5 text-sm",
+              stage.state === "pending" && "text-muted-foreground",
+              stage.state === "current" && "font-semibold text-foreground",
+              stage.state === "done" && "text-success",
+              stage.state === "failed" && "font-semibold text-danger",
+            )}
+          >
+            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {stage.label}
+            {index < stages.length - 1 && <ArrowRight className="ml-1 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+const NOTICE_STYLES: Record<DecisionNotice["tone"], string> = {
+  info: "bg-primary-50 border-primary-200",
+  warning: "bg-warning/10 border-warning/30",
+  success: "bg-success/10 border-success/30",
+  danger: "bg-danger/10 border-danger/30",
+};
+
+/** Décision du guichet : message selon le statut, score et commentaire (visibles du candidat, étudiant ou chercheur). */
+function DecisionPanel({ notice, score, comment }: { notice: DecisionNotice; score: number | null; comment: string | null }) {
+  const Icon = notice.tone === "warning" ? AlertTriangle : notice.tone === "danger" ? XCircle : notice.tone === "success" ? CheckCircle2 : Info;
+  return (
+    <div
+      className={cn("rounded-xl border p-4 text-sm", NOTICE_STYLES[notice.tone])}
+      role={notice.tone === "warning" || notice.tone === "danger" ? "alert" : "status"}
+      data-testid="decision-panel"
+    >
+      <p className="flex items-center gap-2 font-medium text-foreground">
+        <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {notice.title}
+      </p>
+      <p className="mt-1 text-muted-foreground">{notice.body}</p>
+      {score !== null && (
+        <p className="mt-3 text-foreground">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Score : </span>
+          <span data-testid="decision-score">{score}/100</span>
+        </p>
+      )}
+      {comment && (
+        <div className="mt-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Commentaire du guichet</p>
+          <p className="mt-1 whitespace-pre-wrap text-foreground" data-testid="decision-comment">
+            {comment}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function CandidateApplicationDetailPage() {
   return (
     <Suspense>
@@ -125,7 +201,7 @@ function CandidateApplicationDetail() {
   const { push } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: application, isLoading } = useQuery({
+  const { data: application, isLoading, isError, refetch } = useQuery({
     queryKey: ["application", id],
     queryFn: async () => {
       const res = await apiClient.get<ApplicationDetail>(`/candidatures/${id}`);
@@ -162,6 +238,19 @@ function CandidateApplicationDetail() {
     }
   }, [application?.status, hydrated, openRequested, pathname, router]);
 
+  if (isError || (!isLoading && !application)) {
+    return (
+      <EmptyState
+        title="Candidature introuvable"
+        description="Elle n'existe pas, ne vous appartient pas, ou le chargement a échoué."
+        action={
+          <Button variant="outline" onClick={() => refetch()}>
+            Réessayer
+          </Button>
+        }
+      />
+    );
+  }
   if (isLoading || !application) {
     return (
       <div className="flex items-center justify-center py-24">
@@ -176,7 +265,14 @@ function CandidateApplicationDetail() {
   const endorsements = application.endorsements ?? [];
   const requirements = application.endorsementRequirements ?? null;
   const hasUnsavedChoice = supervisorChoice !== undefined || centerChoice !== undefined;
-  const canSubmit = !!requirements?.ready && !hasUnsavedChoice;
+  const currentData = hydrated ? formData : (application.formData ?? {});
+  const completeness = checkApplicationCompleteness(schema, currentData);
+  const documents = documentChecklist(schema, currentData);
+  const notice = decisionNotice(application.status, application.decisionComment, application.score);
+  const hasUnsavedText =
+    hydrated &&
+    (motivation !== (application.motivation ?? "") || JSON.stringify(formData) !== JSON.stringify(application.formData ?? {}));
+  const canSubmit = !!requirements?.ready && !hasUnsavedChoice && completeness.complete;
   const statusMeta = APPLICATION_STATUS_LABELS[application.status] ?? {
     label: application.status,
     tone: "default" as const,
@@ -379,6 +475,13 @@ function CandidateApplicationDetail() {
         </div>
       </Reveal>
 
+      {!isDraft && (
+        <Reveal delay={0.02} className="mt-6 space-y-4">
+          <ReviewTimeline stages={reviewStages(application.status)} />
+          {notice && <DecisionPanel notice={notice} score={application.score} comment={application.decisionComment} />}
+        </Reveal>
+      )}
+
       <Reveal delay={0.03} className="mt-6">
         <LinkedProblemCard problem={application.problem} />
       </Reveal>
@@ -430,20 +533,6 @@ function CandidateApplicationDetail() {
               </div>
             )}
 
-            {application.score !== null && (
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Score</p>
-                <p className="mt-1 text-sm text-foreground">{application.score}</p>
-              </div>
-            )}
-
-            {application.decisionComment && (
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Commentaire du guichet</p>
-                <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{application.decisionComment}</p>
-              </div>
-            )}
-
             {isDraft && (
               <>
                 {issueEntries.length > 0 && (
@@ -459,7 +548,45 @@ function CandidateApplicationDetail() {
                   </div>
                 )}
 
-                {!canSubmit && (
+                <div data-testid="documents-checklist">
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Pièces du dossier</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {documents.map((doc) => (
+                      <li key={doc.name} className="flex flex-wrap items-center gap-2 text-sm text-foreground" data-testid={`document-${doc.name}`}>
+                        {doc.attached ? (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                        ) : (
+                          <Circle className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                        )}
+                        <span className="min-w-0">{doc.label}</span>
+                        <Badge tone={doc.attached ? "success" : doc.required ? "warning" : "muted"}>
+                          {doc.attached ? "Joint" : doc.required ? "Obligatoire" : "Facultatif"}
+                        </Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {hasUnsavedText && (
+                  <p className="text-sm text-muted-foreground" role="status" data-testid="unsaved-changes">
+                    Des modifications ne sont pas encore enregistrées : ouvrez la fenêtre de saisie et enregistrez le brouillon.
+                  </p>
+                )}
+
+                {!completeness.complete && (
+                  <div className="rounded-xl bg-warning/10 p-4 text-sm text-foreground" data-testid="submit-incomplete" role="status">
+                    <p className="font-medium">Dossier incomplet : à compléter avant la soumission.</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                      {completeness.missing.map((item) => (
+                        <li key={item.name}>
+                          {item.label} : {item.message}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {(!requirements?.ready || hasUnsavedChoice) && (
                   <div className="rounded-xl bg-warning/10 p-4 text-sm text-foreground" data-testid="submit-blocked" role="status">
                     <p className="font-medium">Soumission possible après l&apos;accord de votre encadrement.</p>
                     <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">

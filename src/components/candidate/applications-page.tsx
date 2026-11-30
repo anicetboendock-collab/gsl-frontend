@@ -58,7 +58,7 @@ export function CandidateApplications({
     setNewOpen(false);
     onNewClosed?.();
   }
-  const { data: applications, isLoading } = useQuery({
+  const { data: applications, isLoading, isError, refetch } = useQuery({
     queryKey: ["applications", "own"],
     queryFn: async () => {
       const res = await apiClient.get<Application[]>("/candidatures?scope=own");
@@ -94,6 +94,16 @@ export function CandidateApplications({
             <Skeleton className="h-20 w-full" />
             <Skeleton className="h-20 w-full" />
           </div>
+        ) : isError ? (
+          <EmptyState
+            title="Impossible de charger vos candidatures"
+            description="Vérifiez votre connexion puis réessayez."
+            action={
+              <Button variant="outline" onClick={() => refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
         ) : sorted.length === 0 ? (
           <EmptyState
             title="Aucune candidature pour l'instant"
@@ -125,6 +135,14 @@ export function CandidateApplications({
                               </span>
                             </p>
                           )}
+                          {application.status === "INCOMPLETE" && (
+                            <p className="mt-1 text-xs font-medium text-warning" data-testid="incomplete-hint">
+                              Le guichet demande des compléments : ouvrez la candidature pour lire son commentaire.
+                            </p>
+                          )}
+                          {application.status === "DRAFT" && (
+                            <p className="mt-1 text-xs text-muted-foreground">Brouillon enregistré : reprenez-le à tout moment.</p>
+                          )}
                           <p className="mt-1 text-xs text-muted-foreground">
                             {application.submittedAt
                               ? `Soumise le ${new Date(application.submittedAt).toLocaleDateString("fr-FR")}`
@@ -133,7 +151,7 @@ export function CandidateApplications({
                         </div>
                         <div className="flex shrink-0 items-center gap-3">
                           {application.score !== null && (
-                            <span className="text-sm text-muted-foreground">Score : {application.score}</span>
+                            <span className="text-sm text-muted-foreground">Score : {application.score}/100</span>
                           )}
                           <Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>
                         </div>

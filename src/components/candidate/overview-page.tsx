@@ -52,7 +52,8 @@ export default function CandidateOverviewPage() {
 
   const stats = {
     total: applications?.length ?? 0,
-    submitted: applications?.filter((a) => a.status === "SUBMITTED").length ?? 0,
+    submitted: applications?.filter((a) => a.status === "SUBMITTED" || a.status === "UNDER_REVIEW").length ?? 0,
+    incomplete: applications?.filter((a) => a.status === "INCOMPLETE") ?? [],
     validated: applications?.filter((a) => a.status === "VALIDATED").length ?? 0,
     rejected: applications?.filter((a) => a.status === "REJECTED").length ?? 0,
   };
@@ -101,7 +102,7 @@ export default function CandidateOverviewPage() {
           <StatCard icon={FileText} label="Total" value={stats.total} loading={isLoading} />
         </RevealItem>
         <RevealItem>
-          <StatCard icon={Send} label="Soumises" value={stats.submitted} loading={isLoading} />
+          <StatCard icon={Send} label="Soumises ou en revue" value={stats.submitted} loading={isLoading} />
         </RevealItem>
         <RevealItem>
           <StatCard icon={CheckCircle2} label="Validées" value={stats.validated} loading={isLoading} tone="success" />
@@ -110,6 +111,23 @@ export default function CandidateOverviewPage() {
           <StatCard icon={XCircle} label="Rejetées" value={stats.rejected} loading={isLoading} tone="danger" />
         </RevealItem>
       </RevealGroup>
+
+      {stats.incomplete.length > 0 && (
+        <div className="mt-6 rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm text-foreground" role="alert" data-testid="incomplete-alert">
+          <p className="font-medium">
+            {stats.incomplete.length === 1
+              ? "Une candidature est jugée incomplète par le guichet."
+              : `${stats.incomplete.length} candidatures sont jugées incomplètes par le guichet.`}
+          </p>
+          <p className="mt-1 text-muted-foreground">Ouvrez-la pour lire le commentaire de décision.</p>
+          <Link
+            href={`${base}/candidatures/${stats.incomplete[0]!.id}`}
+            className="focus-ring mt-2 inline-flex rounded font-medium text-primary hover:underline"
+          >
+            Voir la candidature
+          </Link>
+        </div>
+      )}
 
       <div className="mt-8">
         <ToolsPanel space={space} />
