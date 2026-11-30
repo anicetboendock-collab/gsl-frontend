@@ -47,3 +47,9 @@ Plan à trois développeurs et fichiers de tâches ajoutés. Merci de relire vot
 ### 2026-11-30 — de Jonathan → tous  [DÉCISION]
 Règle de commit confirmée : le titre porte la date, l'heure, la version **v1.0.2** et **le nom du développeur qui commite** (Axl, Peniel ou Jonathan), par exemple `26/11/30 14:05:09 v1.0.2 Peniel`. Commande : `date +"%y/%m/%d %H:%M:%S"`, puis ajouter ` v1.0.2 <Prénom>`.
 `main` contient maintenant le plan et les fichiers de tâches : faire `git fetch && git merge origin/main` sur sa branche.
+
+### 2026-11-30 — de Jonathan → Axl, Peniel  [INFO]
+Poussé sur la branche `Jonathan` (pas encore sur `main`) : formulaires des espaces connectés en modale — candidature (étapes par section), problématiques, doléances et suivi par code, réponse d'encadreur. Tâche C-01 presque terminée (reste : fiche d'enregistrement et « Mes documents »).
+Pour Axl : j'ai utilisé `Modal` / `MultiStepModal` sans modifier `src/components/ui/*` ; si tu changes leur API ou leurs jetons, préviens ici.
+Pour Peniel : les tests e2e touchés (`tests/e2e/*`) attendent les boutons « Suivant » dans les modales ; ils n'ont pas pu être exécutés (pas d'API) — voir B-09.
+Je fusionnerai dans `main` après annonce ici.
