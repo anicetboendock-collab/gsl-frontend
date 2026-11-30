@@ -34,6 +34,8 @@ test("company submits a problem, admin publishes it, and it becomes publicly vis
   // confidentiality reste sur la valeur par defaut "Publique" pour que la
   // problematique soit eligible a la visibilite publique une fois publiee.
 
+  await company.page.getByRole("button", { name: "Suivant" }).click();
+  await company.page.getByRole("button", { name: "Suivant" }).click();
   await company.page.getByRole("button", { name: "Publier la problématique" }).click();
   // Regex specifique a un UUID : la page de depart .../problematiques/nouvelle
   // satisferait aussi un motif generique [^/]+$ et ferait resoudre

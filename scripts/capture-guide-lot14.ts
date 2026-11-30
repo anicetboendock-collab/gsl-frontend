@@ -149,6 +149,8 @@ async function publicPages(browser: Browser) {
   await cleanEntityOptions(page);
   await page.selectOption("#g-entity", "__autre__");
   await page.waitForTimeout(300);
+  // Formulaire en modale a etapes : on passe a l'etape « Les faits » pour montrer les categories.
+  await page.getByRole("button", { name: "Suivant" }).click();
   // Liste deroulante affichee ouverte (attribut size) : les dix categories et « Autre » sont visibles sur la capture.
   await page.evaluate(() => {
     const select = document.querySelector<HTMLSelectElement>("#g-category");
@@ -187,12 +189,14 @@ async function citoyen(browser: Browser) {
     await page.selectOption("#g-entity", "__autre__");
     await page.fill("#g-other-entity", OTHER_SITE.entity);
     await page.fill("#g-chefferie", OTHER_SITE.place);
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.selectOption("#g-category", "SALAIRES");
     await page.fill("#g-description", OTHER_SITE.description);
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.setInputFiles("#g-photo", await demoPhoto());
     await staticHeader(page);
     await shoot(page, "l14-02b-barometre-rempli", {
-      element: page.getByTestId("barometre-form"),
+      element: page.getByRole("dialog"),
     });
     await page.getByRole("button", { name: "Envoyer le signalement" }).click();
     await page.getByTestId("tracking-code").waitFor({ timeout: 90_000 });
@@ -217,6 +221,7 @@ async function citoyen(browser: Browser) {
     value: (await option.getAttribute("value"))!,
   });
   await page.fill("#g-chefferie", KASULO.chefferie);
+  await page.getByRole("button", { name: "Suivant" }).click();
   await page.selectOption("#g-category", KASULO.category);
   await page.fill("#g-description", KASULO.description);
   await shoot(page, "63-citoyen-doleance-formulaire", {
@@ -293,8 +298,10 @@ async function parcours6(browser: Browser) {
       value: (await option.getAttribute("value"))!,
     });
     await page.fill("#g-chefferie", PARCOURS6.place);
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.selectOption("#g-category", "EMPLOI");
     await page.fill("#g-description", PARCOURS6.description);
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.fill("#g-contact", PARCOURS6.contact);
     await shoot(page, "s4-01-depot-doleance", {
       fullPage: true,

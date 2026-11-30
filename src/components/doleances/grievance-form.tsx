@@ -6,8 +6,8 @@ import { CheckCircle2, Send } from "lucide-react";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
 import { useToast } from "@/components/ui/toast";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
+import { FormLauncher } from "@/components/public-forms/form-launcher";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { GRIEVANCE_CATEGORY_LABELS } from "@/lib/arbitrage";
 import { suiviHref } from "@/lib/barometre";
@@ -25,12 +25,34 @@ function failureMessage(err: unknown): string {
   return errorMessage(err);
 }
 
+type Concessions = { id: string; name: string; territory: string }[];
+
+const STEP_FIELDS = {
+  site: ["entityId", "otherEntity", "chefferie"],
+  faits: ["category", "description"],
+  envoi: ["photo"],
+} as const;
+type StepId = keyof typeof STEP_FIELDS;
+
+/**
+ * Bouton + modale « Faire entendre votre voix » (règle : tout formulaire s'ouvre en modale). `defaultOpen` ouvre la
+ * modale d'emblée sur la page dédiée, qui garde son URL.
+ */
+export function GrievanceForm({ concessions, defaultOpen = true }: { concessions: Concessions; defaultOpen?: boolean }) {
+  return (
+    <FormLauncher defaultOpen={defaultOpen} label="Ouvrir le formulaire" icon={Send} testId="barometre-open">
+      {(onClose) => <GrievanceModal concessions={concessions} onClose={onClose} />}
+    </FormLauncher>
+  );
+}
+
 /**
  * Formulaire « Faire entendre votre voix » du Baromètre citoyen (note GCL-SITE-2026-11-BAR, section 3) : sans compte,
  * un code de suivi par signalement. L'entreprise ou le site se choisit dans la liste des concessions enregistrées
  * (lien avec le moteur d'arbitrage et la LSO) ou se saisit librement (« Autre entreprise ou site »).
+ * Modale à 3 étapes (Le site / Les faits / Photo et contact) ; le code de suivi s'affiche à la fin, dans la modale.
  */
-export function GrievanceForm({ concessions }: { concessions: { id: string; name: string; territory: string }[] }) {
+function GrievanceModal({ concessions, onClose }: { concessions: Concessions; onClose: () => void }) {
   const { push } = useToast();
   const [form, setForm] = useState({ entityId: "", otherEntity: "", chefferie: "", category: "", description: "", contact: "" });
   const [photo, setPhoto] = useState<File | null>(null);
@@ -42,19 +64,34 @@ export function GrievanceForm({ concessions }: { concessions: { id: string; name
     setForm((f) => ({ ...f, [k]: e.target.value }));
   const other = form.entityId === OTHER || concessions.length === 0;
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (inFlight.current) return;
+  /** Valide les champs d'une étape ; les erreurs des autres étapes sont conservées. */
+  function validateStep(stepId: StepId): boolean {
     const next: Record<string, string> = {};
-    if (!other && !form.entityId) next.entityId = "Choisissez l'entreprise ou le site concerné.";
-    if (other && form.otherEntity.trim().length < 2) next.otherEntity = "Indiquez le nom de l'entreprise ou du site.";
-    if (form.chefferie.trim().length < 2) next.chefferie = "Indiquez le lieu.";
-    if (!form.category) next.category = "Choisissez une catégorie.";
-    if (form.description.trim().length < 20) next.description = "Décrivez les faits (20 caractères au moins).";
-    if (photo && photo.size > MAX_BYTES) next.photo = "La photo dépasse 10 Mo.";
-    else if (photo && !ACCEPT.split(",").includes(photo.type)) next.photo = "Joignez une image JPEG ou PNG, ou un PDF.";
-    setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    if (stepId === "site") {
+      if (!other && !form.entityId) next.entityId = "Choisissez l'entreprise ou le site concerné.";
+      if (other && form.otherEntity.trim().length < 2) next.otherEntity = "Indiquez le nom de l'entreprise ou du site.";
+      if (form.chefferie.trim().length < 2) next.chefferie = "Indiquez le lieu.";
+    } else if (stepId === "faits") {
+      if (!form.category) next.category = "Choisissez une catégorie.";
+      if (form.description.trim().length < 20) next.description = "Décrivez les faits (20 caractères au moins).";
+    } else {
+      if (photo && photo.size > MAX_BYTES) next.photo = "La photo dépasse 10 Mo.";
+      else if (photo && !ACCEPT.split(",").includes(photo.type)) next.photo = "Joignez une image JPEG ou PNG, ou un PDF.";
+    }
+    const fields: readonly string[] = STEP_FIELDS[stepId];
+    setErrors((prev) => ({ ...Object.fromEntries(Object.entries(prev).filter(([key]) => !fields.includes(key))), ...next }));
+    return Object.keys(next).length === 0;
+  }
+
+  async function onSubmit() {
+    if (inFlight.current) return;
+    // Dernier filet : les étapes précédentes sont revalidées avant l'envoi.
+    for (const stepId of ["site", "faits"] as const) {
+      if (!validateStep(stepId)) {
+        push({ title: "Formulaire incomplet", description: "Revenez en arrière pour corriger les champs signalés.", variant: "error" });
+        return;
+      }
+    }
     inFlight.current = true;
     setBusy(true);
     try {
@@ -77,29 +114,14 @@ export function GrievanceForm({ concessions }: { concessions: { id: string; name
     }
   }
 
-  if (code) {
-    return (
-      <Card>
-        <CardContent className="p-8 text-center">
-          <CheckCircle2 className="mx-auto h-12 w-12 text-success" />
-          <h2 className="mt-4 font-display text-xl font-bold text-foreground">Signalement enregistré</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Conservez précieusement votre code de suivi :</p>
-          <p className="mt-4 select-all font-mono text-3xl font-bold tracking-widest text-primary" data-testid="tracking-code">
-            {code}
-          </p>
-          <Link href={suiviHref(code)} className="mt-6 inline-block text-sm font-medium text-primary hover:underline">
-            Suivre mon dossier
-          </Link>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  return (
-    <Card>
-      <CardContent className="p-6">
-        <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2" data-testid="barometre-form">
-          <div className="sm:col-span-2">
+  const steps: ModalStep[] = [
+    {
+      id: "site",
+      label: "Le site",
+      validate: () => validateStep("site"),
+      content: (
+        <div className="grid gap-5" data-testid="barometre-form">
+          <div>
             <Label htmlFor="g-entity">Entreprise ou site concerné</Label>
             {concessions.length > 0 && (
               <Select id="g-entity" value={form.entityId} onChange={set("entityId")}>
@@ -131,12 +153,21 @@ export function GrievanceForm({ concessions }: { concessions: { id: string; name
               </div>
             )}
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <Label htmlFor="g-chefferie">Province, ville ou territoire, commune, quartier, chefferie ou village</Label>
             <Input id="g-chefferie" maxLength={200} value={form.chefferie} onChange={set("chefferie")} />
             <FieldError message={errors.chefferie} />
           </div>
-          <div className="sm:col-span-2">
+        </div>
+      ),
+    },
+    {
+      id: "faits",
+      label: "Les faits",
+      validate: () => validateStep("faits"),
+      content: (
+        <div className="grid gap-5">
+          <div>
             <Label htmlFor="g-category">Catégorie</Label>
             <Select id="g-category" value={form.category} onChange={set("category")}>
               <option value="">Choisir…</option>
@@ -148,7 +179,7 @@ export function GrievanceForm({ concessions }: { concessions: { id: string; name
             </Select>
             <FieldError message={errors.category} />
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <Label htmlFor="g-description">Description</Label>
             <Textarea
               id="g-description"
@@ -163,7 +194,16 @@ export function GrievanceForm({ concessions }: { concessions: { id: string; name
             </p>
             <FieldError message={errors.description} />
           </div>
-          <div className="sm:col-span-2">
+        </div>
+      ),
+    },
+    {
+      id: "envoi",
+      label: "Photo et contact",
+      validate: () => validateStep("envoi"),
+      content: (
+        <div className="grid gap-5">
+          <div>
             <Label htmlFor="g-photo">Photo (facultatif)</Label>
             <input
               id="g-photo"
@@ -179,18 +219,42 @@ export function GrievanceForm({ concessions }: { concessions: { id: string; name
             </p>
             <FieldError message={errors.photo} />
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <Label htmlFor="g-contact">Contact (facultatif)</Label>
             <Input id="g-contact" maxLength={120} placeholder="Téléphone ou e-mail" value={form.contact} onChange={set("contact")} />
             <HelpText>Chiffré, jamais affiché ; utilisé seulement pour vous recontacter si nécessaire.</HelpText>
           </div>
-          <div className="sm:col-span-2">
-            <Button type="submit" size="lg" loading={busy}>
-              <Send className="h-4 w-4" /> Envoyer le signalement
-            </Button>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Faire entendre votre voix"
+      description="Sans compte, gratuitement. Vous recevez un code de suivi."
+      size="lg"
+      steps={steps}
+      onSubmit={onSubmit}
+      submitLabel="Envoyer le signalement"
+      submitting={busy}
+      success={
+        code ? (
+          <div className="p-2 text-center">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-success" aria-hidden />
+            <h3 className="mt-4 font-display text-xl font-bold text-foreground">Signalement enregistré</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Conservez précieusement votre code de suivi :</p>
+            <p className="mt-4 select-all font-mono text-3xl font-bold tracking-widest text-primary" data-testid="tracking-code">
+              {code}
+            </p>
+            <Link href={suiviHref(code)} className="mt-6 inline-block text-sm font-medium text-primary hover:underline">
+              Suivre mon dossier
+            </Link>
           </div>
-        </form>
-      </CardContent>
-    </Card>
+        ) : undefined
+      }
+    />
   );
 }

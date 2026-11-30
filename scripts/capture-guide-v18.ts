@@ -417,6 +417,13 @@ async function spaces(browser: Browser) {
   {
     const { context, page } = await sessionFor(browser, ACCOUNTS.company);
     await goto(page, "/entreprise/problematiques/nouvelle");
+    // Modale à étapes : on remplit l'étape « Le besoin » (valeurs minimales, jamais envoyées) pour atteindre la case d'anonymat.
+    await page.locator("#guichetId").selectOption({ index: 1 });
+    await page.fill("#title", "Capture du verrou anonyme");
+    await page.fill("#description", "Description de démonstration pour la capture d'écran.");
+    await page.fill("#challenge", "Défi de démonstration pour la capture d'écran.");
+    await page.getByRole("button", { name: "Suivant" }).click();
+    await page.getByRole("button", { name: "Suivant" }).click();
     const box = page.locator("#isAnonymous");
     if (await box.count()) {
       await box.check();

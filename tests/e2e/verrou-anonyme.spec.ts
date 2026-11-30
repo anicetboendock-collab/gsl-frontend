@@ -18,6 +18,8 @@ test("un verrou anonyme apparaît comme « Entreprise confidentielle » dans le 
   await company.page.locator("#title").fill(title);
   await company.page.locator("#description").fill("Nous importons ce réactif et l'achèterions localement s'il existait.");
   await company.page.locator("#challenge").fill("Formuler et produire localement un réactif équivalent au même coût complet.");
+  await company.page.getByRole("button", { name: "Suivant" }).click();
+  await company.page.getByRole("button", { name: "Suivant" }).click();
   await company.page.getByLabel("Publier sans le nom de l'entreprise").check();
   await company.page.getByRole("button", { name: "Publier la problématique" }).click();
   await company.page.waitForURL(/\/entreprise\/problematiques\/[0-9a-f-]{36}$/i, { timeout: 15_000 });

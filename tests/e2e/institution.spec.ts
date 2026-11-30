@@ -95,7 +95,8 @@ test("institution : invitation par l'administration, verrou « institution publi
 
   // --- 4. Depot d'un verrou : case « institution publique » cochee d'office --------------------------------
   await page.goto("/institution/verrous/nouvelle");
-  await expect(page.getByRole("heading", { level: 1, name: "Déposer un verrou" })).toBeVisible();
+  // La route « nouvelle » ouvre la modale de dépôt (3 étapes) ; la case « institution publique » est à la dernière étape.
+  await expect(page.getByRole("dialog", { name: "Déposer un verrou" })).toBeVisible();
   await expect(page.getByTestId("public-institution-fixed")).toContainText("Institution publique");
   // Une seule entree de menu active : « Déposer un verrou », pas aussi « Mes verrous » (prefixe commun).
   await expect(sidebar.locator("a[aria-current='page']")).toHaveCount(1);
@@ -104,6 +105,8 @@ test("institution : invitation par l'administration, verrou « institution publi
   await page.locator("#title").fill("Compteurs d'eau importés (E2E)");
   await page.locator("#description").fill("Nos bâtiments sont équipés de compteurs d'eau entièrement importés.");
   await page.locator("#challenge").fill("Produire localement des compteurs d'eau étalonnés et réparables.");
+  await page.getByRole("button", { name: "Suivant" }).click();
+  await page.getByRole("button", { name: "Suivant" }).click();
   await page.getByRole("button", { name: "Déposer le verrou" }).click();
   await page.waitForURL(/\/institution\/verrous\/[0-9a-f-]{36}$/);
   await expect(page.getByTestId("public-institution-badge")).toBeVisible();

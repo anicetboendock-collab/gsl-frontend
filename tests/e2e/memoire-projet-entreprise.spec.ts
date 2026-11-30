@@ -50,6 +50,8 @@ test("a student proposes his thesis on a published company problem, and the comp
   await company.page
     .locator("#challenge")
     .fill("Predire les pannes a partir des vibrations et temperatures relevees sur les equipements critiques.");
+  await company.page.getByRole("button", { name: "Suivant" }).click();
+  await company.page.getByRole("button", { name: "Suivant" }).click();
   await company.page.getByRole("button", { name: "Publier la problématique" }).click();
   await company.page.waitForURL(/\/entreprise\/problematiques\/[0-9a-f-]{36}$/i, { timeout: 15_000 });
   const problemUrl = company.page.url();

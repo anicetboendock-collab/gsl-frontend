@@ -13,7 +13,12 @@ Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est
 - [x] Tests e2e et scripts de capture adaptés à ces modales (non exécutés).
 
 ## P1 — Formulaires des espaces connectés et candidatures
-- [ ] **C-01 Formulaires des espaces connectés en modale.** Candidature (`candidate/new-application-page.tsx`, `forms/dynamic-form-renderer.tsx` découpé en étapes par section), problématiques (`problems/own-problems.tsx`), doléances (`doleances/*`), fiche d'enregistrement (`registration/*`), dépôt de pièces « Mes documents » (`documentaire/*`), invitations d'encadreur (`supervision/*`). *Un travail partiel existe dans le stash Git « WIP modales espaces connectes » : à relire, vérifier (typecheck, lint) puis reprendre ou refaire ; aucun commit à ce jour.* Les anciennes pages dédiées gardent leur URL et ouvrent la modale.
+- [ ] **C-01 Formulaires des espaces connectés en modale** *(en cours)*.
+  - [x] Candidature : `candidate/new-application-modal.tsx`, `forms/dynamic-form-steps.ts` (étapes par section, 8 tests unitaires).
+  - [x] Problématiques (`problems/own-problems.tsx`), doléances et suivi par code (`doleances/*`), réponse d'encadreur (`supervision/endorsement-requests.tsx`).
+  - [x] Tests e2e et scripts de capture adaptés (non exécutés : il faut le front et l'API).
+  - [ ] Fiche d'enregistrement (`registration/*`) et dépôt de pièces « Mes documents » (`documentaire/*`).
+  - Les anciennes pages dédiées gardent leur URL et ouvrent la modale.
 - [ ] **C-02 Candidatures (§4.4).** Brouillon persistant entre sessions, pièces requises (CV obligatoire, mémoire optionnel), contrôle de complétude avant « soumise », suivi du cycle soumise → en revue → incomplète / validée / rejetée avec score et commentaire (côté étudiant et chercheur).
 - [ ] **C-03 Encadrement.** Désignation et accord de l'encadreur (professeur / expert) et du centre de recherche, espaces `professeur`, `centre-recherche`, `chercheur`. *Les invitations par courriel sont de catégorie C.*
 

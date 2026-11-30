@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Building2, FileText, Lightbulb, Save, Send } from "lucide-react";
+import { ArrowRight, Building2, FileText, Lightbulb, Pencil, Send } from "lucide-react";
 import { useCandidateBase } from "@/components/candidate/candidate-space";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
@@ -13,8 +13,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
 import { Reveal } from "@/components/motion/reveal";
 import { DynamicFormRenderer } from "@/components/forms/dynamic-form-renderer";
+import { groupFieldsIntoSteps, validateStepFields } from "@/components/forms/dynamic-form-steps";
 import {
   DEFAULT_APPLICATION_FORM_SCHEMA,
   fieldsForProfile,
@@ -105,8 +107,21 @@ function LinkedProblemCard({ problem }: { problem: ApplicationDetail["problem"] 
 }
 
 export default function CandidateApplicationDetailPage() {
+  return (
+    <Suspense>
+      <CandidateApplicationDetail />
+    </Suspense>
+  );
+}
+
+function CandidateApplicationDetail() {
   const params = useParams<{ id: string }>();
   const id = params.id;
+  const router = useRouter();
+  const pathname = usePathname();
+  const openRequested = useSearchParams().get("completer") === "1";
+  const autoOpened = useRef(false);
+  const [editOpen, setEditOpen] = useState(false);
   const { push } = useToast();
   const queryClient = useQueryClient();
 
@@ -137,6 +152,15 @@ export default function CandidateApplicationDetailPage() {
       setHydrated(true);
     }
   }, [application, hydrated]);
+
+  // Brouillon tout juste créé (?completer=1) : la modale de saisie s'ouvre d'elle-même, puis l'adresse est nettoyée.
+  useEffect(() => {
+    if (application?.status === "DRAFT" && hydrated && openRequested && !autoOpened.current) {
+      autoOpened.current = true;
+      setEditOpen(true);
+      router.replace(pathname, { scroll: false });
+    }
+  }, [application?.status, hydrated, openRequested, pathname, router]);
 
   if (isLoading || !application) {
     return (
@@ -186,6 +210,7 @@ export default function CandidateApplicationDetailPage() {
         variant: "success",
       });
       afterSave();
+      setEditOpen(false);
     } catch (error) {
       push({
         title: "Échec de l'enregistrement",
@@ -237,6 +262,111 @@ export default function CandidateApplicationDetailPage() {
     }
   }
 
+  // --- Modale de saisie : une étape par groupe de champs du formulaire dynamique ---------------------------------
+  const fieldGroups = groupFieldsIntoSteps(schema);
+
+  function clearErrors(names: string[]) {
+    setErrors((prev) => {
+      const next = { ...prev };
+      for (const name of names) delete next[name];
+      return next;
+    });
+  }
+
+  const editSteps: ModalStep[] = [
+    {
+      id: "candidature",
+      label: "Votre candidature",
+      content: (
+        <div className="space-y-6">
+          <div>
+            <Label htmlFor="problemId">Problématique d&apos;entreprise visée (facultatif)</Label>
+            <Select id="problemId" value={problemId} onChange={(e) => setProblemId(e.target.value)}>
+              <option value="">Aucune : candidature libre au guichet</option>
+              {application.problem && !guichetProblems?.some((p) => p.id === application.problem?.id) && (
+                <option value={application.problem.id}>
+                  {application.problem.title} · {application.problem.company.name}
+                </option>
+              )}
+              {(guichetProblems ?? []).map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.title} · {p.company.name}
+                </option>
+              ))}
+            </Select>
+            <HelpText>
+              Problématiques publiées dans ce guichet. En choisissant l&apos;une d&apos;elles, vous indiquez que votre
+              mémoire ou votre projet y répond ; l&apos;entreprise verra votre profil si votre candidature est validée.
+            </HelpText>
+            {errors.problemId && <p className="mt-1 text-sm text-danger">{errors.problemId}</p>}
+          </div>
+
+          <div>
+            <Label htmlFor="motivation">Lettre de motivation</Label>
+            <Textarea
+              id="motivation"
+              value={motivation}
+              onChange={(e) => setMotivation(e.target.value)}
+              rows={6}
+              placeholder={
+                problemId
+                  ? "Expliquez en quoi votre mémoire répond à cette problématique..."
+                  : "Expliquez votre motivation pour ce guichet..."
+              }
+            />
+            {errors.motivation && <p className="mt-1 text-sm text-danger">{errors.motivation}</p>}
+          </div>
+        </div>
+      ),
+    },
+    ...fieldGroups.map<ModalStep>((group) => ({
+      id: group.id,
+      label: group.label,
+      // Validation Zod des champs de l'étape avant de passer à la suivante (le brouillon reste, lui, enregistrable).
+      validate: () => {
+        const stepErrors = validateStepFields(group.fields, formData);
+        clearErrors(group.fields.map((f) => f.name));
+        if (Object.keys(stepErrors).length > 0) {
+          setErrors((prev) => ({ ...prev, ...stepErrors }));
+          return false;
+        }
+        return true;
+      },
+      content: (
+        <DynamicFormRenderer
+          schema={group.fields}
+          values={formData}
+          onChange={(name, value) => setFormData((prev) => ({ ...prev, [name]: value }))}
+          errors={errors}
+        />
+      ),
+    })),
+    {
+      id: "encadrement",
+      label: "Encadrement",
+      content: (
+        <EncadrementSection
+          endorsements={endorsements}
+          requirements={requirements}
+          editable
+          supervisorChoice={supervisorChoice}
+          centerChoice={centerChoice}
+          onSupervisorChange={setSupervisorChoice}
+          onCenterChange={setCenterChoice}
+        />
+      ),
+    },
+  ];
+
+  // Erreurs renvoyées par le serveur à la soumission : rappelées sur la page.
+  const labelOf = (name: string) =>
+    name === "motivation"
+      ? "Lettre de motivation"
+      : name === "problemId"
+        ? "Problématique"
+        : (schema.find((f) => f.name === name)?.label ?? name);
+  const issueEntries = Object.entries(errors);
+
   return (
     <div>
       <Reveal>
@@ -253,179 +383,128 @@ export default function CandidateApplicationDetailPage() {
         <LinkedProblemCard problem={application.problem} />
       </Reveal>
 
-      {isDraft ? (
-        <Reveal delay={0.05} className="mt-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>Ma candidature</CardTitle>
+      <Reveal delay={0.05} className="mt-8 space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>{isDraft ? "Ma candidature (brouillon)" : "Résumé de la candidature"}</CardTitle>
+            {isDraft && (
               <CardDescription>
-                Complétez les informations ci-dessous puis soumettez votre candidature. Vous pouvez enregistrer un
-                brouillon à tout moment.
+                Complétez votre candidature dans la fenêtre de saisie, étape par étape, puis soumettez-la. Vous pouvez
+                enregistrer un brouillon à tout moment.
               </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+            )}
+          </CardHeader>
+          <CardContent className="space-y-5">
+            {application.motivation && (
               <div>
-                <Label htmlFor="problemId">Problématique d&apos;entreprise visée (facultatif)</Label>
-                <Select id="problemId" value={problemId} onChange={(e) => setProblemId(e.target.value)}>
-                  <option value="">Aucune : candidature libre au guichet</option>
-                  {application.problem && !guichetProblems?.some((p) => p.id === application.problem?.id) && (
-                    <option value={application.problem.id}>
-                      {application.problem.title} · {application.problem.company.name}
-                    </option>
-                  )}
-                  {(guichetProblems ?? []).map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.title} · {p.company.name}
-                    </option>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Lettre de motivation</p>
+                <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{application.motivation}</p>
+              </div>
+            )}
+
+            {schema.map((field) => {
+              const value = application.formData?.[field.name];
+              if (value === undefined || value === null || value === "") return null;
+              if (field.type === "file") return null;
+              return (
+                <div key={field.name}>
+                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{field.label}</p>
+                  <p className="mt-1 text-sm text-foreground">{Array.isArray(value) ? value.join(", ") : String(value)}</p>
+                </div>
+              );
+            })}
+
+            <EndorsementSummary endorsements={endorsements} />
+
+            {application.documents.length > 0 && (
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Documents joints</p>
+                <ul className="mt-2 space-y-1.5">
+                  {application.documents.map((d) => (
+                    <li key={d.document.id} className="flex items-center gap-2 text-sm text-foreground">
+                      <FileText className="h-4 w-4 text-primary" />
+                      {d.document.originalName}
+                    </li>
                   ))}
-                </Select>
-                <HelpText>
-                  Problématiques publiées dans ce guichet. En choisissant l&apos;une d&apos;elles, vous indiquez que votre
-                  mémoire ou votre projet y répond ; l&apos;entreprise verra votre profil si votre candidature est validée.
-                </HelpText>
-                {errors.problemId && <p className="mt-1 text-sm text-danger">{errors.problemId}</p>}
+                </ul>
               </div>
+            )}
 
+            {application.score !== null && (
               <div>
-                <Label htmlFor="motivation">Lettre de motivation</Label>
-                <Textarea
-                  id="motivation"
-                  value={motivation}
-                  onChange={(e) => setMotivation(e.target.value)}
-                  rows={6}
-                  placeholder={
-                    problemId
-                      ? "Expliquez en quoi votre mémoire répond à cette problématique..."
-                      : "Expliquez votre motivation pour ce guichet..."
-                  }
-                />
-                {errors.motivation && <p className="mt-1 text-sm text-danger">{errors.motivation}</p>}
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Score</p>
+                <p className="mt-1 text-sm text-foreground">{application.score}</p>
               </div>
+            )}
 
-              <DynamicFormRenderer
-                schema={schema}
-                values={formData}
-                onChange={(name, value) => setFormData((prev) => ({ ...prev, [name]: value }))}
-                errors={errors}
-              />
-
-              <div className="border-t border-border pt-5">
-                <EncadrementSection
-                  endorsements={endorsements}
-                  requirements={requirements}
-                  editable
-                  supervisorChoice={supervisorChoice}
-                  centerChoice={centerChoice}
-                  onSupervisorChange={setSupervisorChoice}
-                  onCenterChange={setCenterChoice}
-                />
+            {application.decisionComment && (
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Commentaire du guichet</p>
+                <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{application.decisionComment}</p>
               </div>
+            )}
 
-              {!canSubmit && (
-                <div
-                  className="rounded-xl bg-warning/10 p-4 text-sm text-foreground"
-                  data-testid="submit-blocked"
-                  role="status"
-                >
-                  <p className="font-medium">Soumission possible après l&apos;accord de votre encadrement.</p>
-                  <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
-                    {hasUnsavedChoice && <li>Enregistrez le brouillon pour envoyer vos demandes.</li>}
-                    {(requirements?.missing ?? []).map((message) => (
-                      <li key={message}>{message}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
-                <Button
-                  variant="outline"
-                  onClick={handleSaveDraft}
-                  loading={saving}
-                  className="inline-flex items-center gap-2"
-                >
-                  <Save className="h-4 w-4" />
-                  Enregistrer le brouillon
-                </Button>
-                <Button
-                  onClick={handleSubmitApplication}
-                  loading={submitting}
-                  disabled={!canSubmit}
-                  className="inline-flex items-center gap-2"
-                >
-                  <Send className="h-4 w-4" />
-                  Soumettre ma candidature
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </Reveal>
-      ) : (
-        <Reveal delay={0.05} className="mt-8 space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Résumé de la candidature</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              {application.motivation && (
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Lettre de motivation
-                  </p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{application.motivation}</p>
-                </div>
-              )}
-
-              {schema.map((field) => {
-                const value = application.formData?.[field.name];
-                if (value === undefined || value === null || value === "") return null;
-                if (field.type === "file") return null;
-                return (
-                  <div key={field.name}>
-                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{field.label}</p>
-                    <p className="mt-1 text-sm text-foreground">
-                      {Array.isArray(value) ? value.join(", ") : String(value)}
-                    </p>
+            {isDraft && (
+              <>
+                {issueEntries.length > 0 && (
+                  <div className="rounded-xl bg-danger/10 p-4 text-sm text-foreground" role="alert" data-testid="submit-errors">
+                    <p className="font-medium">Formulaire incomplet : corrigez les champs signalés.</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                      {issueEntries.map(([name, message]) => (
+                        <li key={name}>
+                          {labelOf(name)} : {message}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                );
-              })}
+                )}
 
-              <EndorsementSummary endorsements={endorsements} />
+                {!canSubmit && (
+                  <div className="rounded-xl bg-warning/10 p-4 text-sm text-foreground" data-testid="submit-blocked" role="status">
+                    <p className="font-medium">Soumission possible après l&apos;accord de votre encadrement.</p>
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                      {hasUnsavedChoice && <li>Enregistrez le brouillon pour envoyer vos demandes.</li>}
+                      {(requirements?.missing ?? []).map((message) => (
+                        <li key={message}>{message}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {application.documents.length > 0 && (
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Documents joints
-                  </p>
-                  <ul className="mt-2 space-y-1.5">
-                    {application.documents.map((d) => (
-                      <li key={d.document.id} className="flex items-center gap-2 text-sm text-foreground">
-                        <FileText className="h-4 w-4 text-primary" />
-                        {d.document.originalName}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="flex flex-col gap-3 border-t border-border pt-5 sm:flex-row">
+                  <Button variant="outline" onClick={() => setEditOpen(true)} className="inline-flex items-center gap-2">
+                    <Pencil className="h-4 w-4" />
+                    Compléter ma candidature
+                  </Button>
+                  <Button
+                    onClick={handleSubmitApplication}
+                    loading={submitting}
+                    disabled={!canSubmit}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <Send className="h-4 w-4" />
+                    Soumettre ma candidature
+                  </Button>
                 </div>
-              )}
+              </>
+            )}
+          </CardContent>
+        </Card>
+      </Reveal>
 
-              {application.score !== null && (
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Score</p>
-                  <p className="mt-1 text-sm text-foreground">{application.score}</p>
-                </div>
-              )}
-
-              {application.decisionComment && (
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Commentaire du guichet
-                  </p>
-                  <p className="mt-1 whitespace-pre-wrap text-sm text-foreground">{application.decisionComment}</p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </Reveal>
+      {isDraft && (
+        <MultiStepModal
+          open={editOpen}
+          onClose={() => setEditOpen(false)}
+          size="lg"
+          icon={<Pencil />}
+          title="Compléter ma candidature"
+          description={`Guichet ${application.guichet.code} · ${application.guichet.name}`}
+          steps={editSteps}
+          submitLabel="Enregistrer le brouillon"
+          submitting={saving}
+          onSubmit={handleSaveDraft}
+        />
       )}
     </div>
   );

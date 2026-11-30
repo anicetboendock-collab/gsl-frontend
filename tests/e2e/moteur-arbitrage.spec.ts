@@ -292,8 +292,10 @@ test("Baromètre citoyen (ancienne doléance) : dépôt sans compte, traitement 
   await page.goto("/barometre/faire-entendre-votre-voix");
   await page.locator("#g-entity").selectOption(journey!.entityId);
   await page.locator("#g-chefferie").fill("Kawama");
+  await page.getByRole("button", { name: "Suivant" }).click();
   await page.locator("#g-category").selectOption("ENVIRONNEMENT");
   await page.locator("#g-description").fill("Le forage du village est à sec depuis trois semaines, les familles marchent 5 km.");
+  await page.getByRole("button", { name: "Suivant" }).click();
   await page.getByRole("button", { name: "Envoyer le signalement" }).click();
   const code = (await page.getByTestId("tracking-code").textContent({ timeout: 30_000 }))!.trim();
   expect(code.length).toBeGreaterThan(3);

@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { useToast } from "@/components/ui/toast";
@@ -130,6 +131,7 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
   const queryClient = useQueryClient();
   const [comment, setComment] = useState("");
   const [deciding, setDeciding] = useState<string | null>(null);
+  const [replyOpen, setReplyOpen] = useState(false);
   const { data: request, isLoading, isError } = useQuery({
     queryKey: ["encadrement", id],
     queryFn: async () => (await apiClient.get<EndorsementRequest>(`/encadrements/${id}`)).data ?? null,
@@ -145,6 +147,7 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
         description: decision === "ACCEPTED" ? "Le candidat est informé de votre accord." : "Le candidat est informé de votre refus.",
         variant: "success",
       });
+      setReplyOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["encadrement", id] });
       void queryClient.invalidateQueries({ queryKey: ["encadrements"] });
     } catch (error) {
@@ -289,29 +292,47 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
         <CardContent className="space-y-4">
           {canDecide ? (
             <>
-              <div>
+              <Button onClick={() => setReplyOpen(true)}>Répondre à la demande</Button>
+              <Modal
+                open={replyOpen}
+                onClose={() => setReplyOpen(false)}
+                locked={deciding !== null}
+                size="md"
+                icon={<Inbox />}
+                title="Votre réponse"
+                description={
+                  request.kind === "SUPERVISOR"
+                    ? "Acceptez-vous d'encadrer ce mémoire pour ce sujet ?"
+                    : "Votre centre accepte-t-il d'accueillir ce travail ?"
+                }
+                footer={
+                  <>
+                    <Button variant="ghost" onClick={() => setReplyOpen(false)} disabled={deciding !== null}>
+                      Annuler
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => decide("DECLINED")}
+                      loading={deciding === "DECLINED"}
+                      disabled={deciding !== null}
+                    >
+                      Décliner
+                    </Button>
+                    <Button onClick={() => decide("ACCEPTED")} loading={deciding === "ACCEPTED"} disabled={deciding !== null}>
+                      Accepter
+                    </Button>
+                  </>
+                }
+              >
                 <Label htmlFor="endorsement-comment">Commentaire pour le candidat (facultatif)</Label>
                 <Textarea
                   id="endorsement-comment"
-                  rows={3}
+                  rows={4}
                   maxLength={2000}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                 />
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button onClick={() => decide("ACCEPTED")} loading={deciding === "ACCEPTED"} disabled={deciding !== null}>
-                  Accepter
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => decide("DECLINED")}
-                  loading={deciding === "DECLINED"}
-                  disabled={deciding !== null}
-                >
-                  Décliner
-                </Button>
-              </div>
+              </Modal>
             </>
           ) : (
             <div className="space-y-2 text-sm text-foreground">

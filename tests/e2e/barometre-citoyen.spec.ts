@@ -79,9 +79,10 @@ test.describe("Baromètre citoyen de l'acceptabilité (GCL-SITE-2026-11-BAR)", (
     ).toBeVisible();
     await expect(page.getByText("Entreprise ou site concerné", { exact: true })).toBeVisible();
     await expect(page.getByText("Province, ville ou territoire, commune, quartier, chefferie ou village", { exact: true })).toBeVisible();
+    // Étape « Les faits » : présente dans la modale, visible une fois l'étape atteinte.
     await expect(
       page.getByText("Que s'est-il passé ? Décrivez les faits : quoi, où, quand, qui est touché. Joignez une photo si vous le pouvez."),
-    ).toBeVisible();
+    ).toHaveCount(1);
     const options = (await page.locator("#g-category option").allTextContents()).slice(1);
     expect(options).toEqual(CATEGORIES);
     const main = (await page.locator("main").textContent()) ?? "";
@@ -114,6 +115,9 @@ test.describe("Baromètre citoyen de l'acceptabilité (GCL-SITE-2026-11-BAR)", (
     test.setTimeout(120_000);
     const site = `Supermarché E2E ${Date.now()}`;
     await page.goto("/barometre/faire-entendre-votre-voix");
+    // Le formulaire s'ouvre en modale à 3 étapes (Le site / Les faits / Photo et contact).
+    const dialog = page.getByRole("dialog", { name: "Faire entendre votre voix" });
+    await expect(dialog).toBeVisible();
     const select = page.locator("select#g-entity");
     if (await select.count()) {
       await select.selectOption({ label: "Autre entreprise ou site" });
@@ -122,14 +126,16 @@ test.describe("Baromètre citoyen de l'acceptabilité (GCL-SITE-2026-11-BAR)", (
       await page.locator("#g-entity").fill(site);
     }
     await page.locator("#g-chefferie").fill("Haut-Katanga, Lubumbashi, commune Kampemba, quartier Bel-Air");
+    await dialog.getByRole("button", { name: "Suivant" }).click();
     await page.locator("#g-category").selectOption({ label: "Sous-traitance et achats locaux" });
     await page.locator("#g-description").fill("Le supermarché importe des légumes que les maraîchers du quartier produisent toute l'année.");
+    await dialog.getByRole("button", { name: "Suivant" }).click();
     await page.locator("#g-photo").setInputFiles({ name: "etal.png", mimeType: "image/png", buffer: PNG_1PX });
-    await page.getByRole("button", { name: "Envoyer le signalement" }).click();
+    await dialog.getByRole("button", { name: "Envoyer le signalement" }).click();
     const code = (await page.getByTestId("tracking-code").textContent({ timeout: 30_000 }))!.trim();
     expect(code).toMatch(/^DOL-/);
 
-    await page.getByRole("link", { name: "Suivre mon dossier" }).first().click();
+    await dialog.getByRole("link", { name: "Suivre mon dossier" }).click();
     await expect(page).toHaveURL(/\/barometre\/suivi\?code=/);
     const steps = page.getByTestId("suivi-etapes");
     await expect(steps).toContainText("Réception", { timeout: 15_000 });
