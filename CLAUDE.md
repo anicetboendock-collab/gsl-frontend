@@ -10,6 +10,9 @@ Langue du projet : **français** (code commenté, UI, docs, commits). Garder cet
   L'API Django (`backend/`) et l'app Flutter (`mobile/`) décrites dans le README **ne sont pas dans ce dépôt** : ne jamais les
   y ajouter, ni les copier, ni les modifier, ni inventer d'endpoint. Si le front a besoin d'une évolution de l'API,
   l'écrire dans la section « Demandes à l'équipe backend » de `MESSAGES.md` et afficher un état honnête côté interface.
+- **Les endpoints existants ne changent pas.** Les appels du front pointent vers un backend qui n'est pas dans ce dépôt :
+  ne jamais modifier un chemin (`/candidatures`, `/problematiques/{id}`…), ses paramètres ni le format de ses requêtes
+  et réponses, et ne pas appeler de route nouvelle. On adapte l'interface, jamais le contrat d'API.
 - `docker/` et Prisma/MySQL = ancienne pile, non pertinente.
 
 ## Commandes

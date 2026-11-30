@@ -22,7 +22,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 6. **Propriétaires de dossiers** (détail dans chaque fichier de tâches) : **Axl** — `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css`, site public, TCO, espaces investisseur / partenaire / institution / détenteur / parrain / particulier / Foi et Prospérité. **Peniel** — `src/middleware.ts`, `src/lib/role-routes.ts`, `(auth)`, `admin/**`, jurys, arbitrage, KYU, écoute, notifications, jobs front de la CI. **Jonathan** — parcours étudiant / chercheur / professeur / centre / entreprise, candidatures, encadrement, problématiques, suivi, documents, finances, formulaires publics déjà migrés. Pour modifier un dossier d'un autre : message ici d'abord.
 7. **Ne jamais présenter comme disponible** une fonction fermée (catégorie B) ou dépendant d'un service externe non branché (catégorie C) : voir `docs/livrables/fonctions-plateforme-2026-11-25.md`.
 8. **Front uniquement.** Personne ne touche au backend (`backend/`, `mobile/`, jobs backend de la CI, Ansible) : on ne les ajoute pas au dépôt, on ne les copie pas, on ne les modifie pas, on n'invente pas d'endpoint. Un besoin d'API se note dans « Demandes à l'équipe backend » ci-dessous.
-9. **Sécurité** : remplir honnêtement la checklist de `.github/pull_request_template.md` ; aucun secret dans le dépôt.
+9. **Endpoints inchangés.** Les appels du front pointent vers un backend qui n'est pas ici : on ne modifie jamais un chemin d'endpoint, ses paramètres ni le format des requêtes et réponses, et on n'appelle aucune route nouvelle. Vérification faite le 2026-12-01 : les 614 chemins d'appel présents au départ sont identiques aujourd'hui (aucun ajouté, aucun retiré).
+10. **Sécurité** : remplir honnêtement la checklist de `.github/pull_request_template.md` ; aucun secret dans le dépôt.
 
 ## Décisions en vigueur
 - 2026-11-30 — La branche `Axl` (nouvelle charte, accueil, `tailwind.config.ts`, `globals.css`) a été fusionnée dans `main` ; en cas de désaccord de contenu à cette fusion, la branche Axl primait. (Fusion sans conflit.)
@@ -106,3 +107,6 @@ Répartition par domaine :
 - **Peniel** : authentification, garde d'accès, **tout le back-office admin**, reporting, notifications et messagerie, **moteur d'arbitrage**, jurys, KYU, écoute et cellules, sécurité côté interface, qualité et CI du front.
 - **Jonathan** : parcours étudiant / chercheur / professeur / centre / entreprise, suivi des mémoires et des boursiers, documents, finances ; déjà livrés : formulaires en modale, candidatures, encadrement, problématiques.
 Rappels : **jamais de backend** (ni ajout, ni copie, ni modification) ; formulaires en modale avec « Précédent » / « Suivant » ; titre de commit `YY/MM/DD h:i:s v1.0.2 <Prénom>`. Axl : tu peux commencer par A-01. Peniel : commence par B-02 puis B-03 une fois ta branche nettoyée (voir le message de blocage plus haut).
+
+### 2026-12-01 — de Jonathan → tous  [DÉCISION]
+**Les endpoints du début ne changent pas** (règle 9) : ils pointent vers un backend qui n'est pas dans ce dépôt. Contrôle effectué sur tout `src/`, `tests/` et `scripts/` entre le commit de départ et aujourd'hui : 614 chemins d'appel API, aucune différence. Chacun applique la même règle : on adapte l'interface, jamais le contrat d'API.
