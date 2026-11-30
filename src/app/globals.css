@@ -1,44 +1,93 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================
+   GCL DESIGN SYSTEM
+   Modern Corporate / Institutional / Engineering
+   ========================================================= */
+
+/* 01. ROOT DESIGN TOKENS */
+
 :root {
-  /* Charte GCL : uniquement les couleurs du logo (dossier v3.1) : bleu #0050B8, rouge #E80000,
-     jaune #F0C000, blanc. Texte courant en quasi-noir neutre, bandeaux sombres en bleu logo.
-     Contrastes (WCAG, texte) : #1C1C1C/fond 16.7:1, #5C5C5C/fond 6.6:1, bleu #0050B8/fond 7.3:1,
-     rouge texte #B80000/fond 6.8:1, quasi-noir sur jaune 9.9:1.
-     Le rouge #E80000 et le jaune #F0C000 ne portent jamais de petit texte sur fond clair. */
-  --background: 48 100% 98%; /* #FFFDF5 */
-  --foreground: 0 0% 11%; /* #1C1C1C */
+  color-scheme: light;
+
+  /* GCL Brand */
+  --gcl-blue: #0050B8;
+  --gcl-blue-dark: #003F92;
+  --gcl-blue-light: #1D64C1;
+  --gcl-red: #E80000;
+  --gcl-red-dark: #B80000;
+  --gcl-yellow: #F0C000;
+  --gcl-yellow-light: #FFF5CC;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Base */
+  --background: 48 100% 98%;
+  --foreground: 0 0% 11%;
   --surface: 0 0% 100%;
-  --surface-muted: 217 61.9% 95.9%; /* #EEF3FB */
-  --border: 217 34.6% 89.8%; /* #DCE3EE */
-  --ring: 214 100% 36.1%; /* #0050B8 */
+  --surface-muted: 217 61.9% 95.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 11%;
+
+  /* Borders */
+  --border: 217 34.6% 89.8%;
+  --input: 217 34.6% 89.8%;
+
+  /* Primary */
   --primary: 214 100% 36.1%;
   --primary-foreground: 0 0% 100%;
-  --accent: 48 100% 47.1%; /* #F0C000 */
-  --accent-foreground: 0 0% 11%;
-  --muted: 218 35.5% 93.9%; /* #EAEEF5 */
-  --muted-foreground: 0 0% 36.1%; /* #5C5C5C */
 
-  /* Jetons du site public (redefinis dans les bandeaux bleus). */
+  /* Accent */
+  --accent: 48 100% 47.1%;
+  --accent-foreground: 0 0% 11%;
+
+  /* Muted */
+  --muted: 218 35.5% 93.9%;
+  --muted-foreground: 0 0% 36.1%;
+
+  /* Focus */
+  --ring: 214 100% 36.1%;
+
+  /* Public Website Tokens */
   --heading: 214 100% 36.1%;
-  --kicker: 0 100% 36.1%; /* rouge texte #B80000 */
+  --kicker: 0 100% 36.1%;
   --ink: 214 100% 36.1%;
   --ink-foreground: 0 0% 100%;
+
   --sun: 48 100% 47.1%;
-  --flame: 0 100% 45.5%; /* decor uniquement */
+  --flame: 0 100% 45.5%;
   --mark: 48 100% 47.1%;
+
   --line: 214 100% 36.1%;
   --dot: 0 100% 45.5%;
-  --malachite: 44 100% 21.6%; /* or texte #6E5400 (nom historique, c'est un or) */
-  --malachite-tint: 48 100% 90%; /* #FFF5CC */
+
+  --malachite: 44 100% 21.6%;
+  --malachite-tint: 48 100% 90%;
+
   --cta: 214 100% 36.1%;
   --cta-foreground: 0 0% 100%;
-  --cta-hover: 214 100% 28.6%; /* #003F92 */
+  --cta-hover: 214 100% 28.6%;
 
-  /* Calculateurs TCO : couleurs categorielles des graphiques, distinctes de la charte
-     parce qu'un graphique a besoin de plus de trois teintes. */
+  /* Shape */
+  --radius: 0.25rem;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 35, 65, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 35, 65, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 35, 65, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 35, 65, 0.10);
+
+  /* TCO Chart Colors */
   --tco-navy: #1f3864;
   --tco-navy-2: #2f5597;
   --tco-copper: #b4652f;
@@ -51,31 +100,53 @@
   --tco-blue: #2e74b5;
 }
 
+/* 02. DARK MODE */
+
 .dark {
+  color-scheme: dark;
+
   --background: 0 0% 7.1%;
   --foreground: 0 0% 94.9%;
+
   --surface: 0 0% 11%;
   --surface-muted: 0 0% 14.9%;
+
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 94.9%;
+
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 94.9%;
+
   --border: 0 0% 22.7%;
+  --input: 0 0% 22.7%;
+
   --ring: 48 100% 47.1%;
-  --primary: 214 79% 72%; /* #7FB0F0 */
+
+  --primary: 214 79% 72%;
   --primary-foreground: 0 0% 7.1%;
+
   --accent: 48 100% 47.1%;
   --accent-foreground: 0 0% 11%;
+
   --muted: 0 0% 14.9%;
   --muted-foreground: 0 0% 70.2%;
 
-  --heading: 216 79.2% 81.2%; /* #A9C8F5 */
-  --kicker: 4 100% 72%; /* #FF7A70 */
-  --ink: 214 100% 28.6%; /* #003F92 */
+  --heading: 216 79.2% 81.2%;
+  --kicker: 4 100% 72%;
+
+  --ink: 214 100% 28.6%;
   --ink-foreground: 0 0% 100%;
+
   --sun: 48 100% 47.1%;
   --flame: 5 100% 68.4%;
   --mark: 48 100% 47.1%;
+
   --line: 48 100% 47.1%;
   --dot: 48 100% 47.1%;
+
   --malachite: 46 90% 62.5%;
   --malachite-tint: 48 100% 8.2%;
+
   --cta: 48 100% 47.1%;
   --cta-foreground: 0 0% 11%;
   --cta-hover: 47 100% 65.1%;
@@ -90,89 +161,254 @@
   --tco-violet: #a98fd9;
   --tco-slate: #a3b1bf;
   --tco-blue: #64a8e6;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Bandeau bleu logo : les jetons sont redefinis localement, le contenu s'adapte sans classe.
-   Sur #0050B8 : blanc 7.4:1, texte attenue #D6E6FA 5.83:1, liens #FFE380 5.83:1,
-   sur-titres et filets #FFD84D 5.35:1, bouton jaune + quasi-noir 9.9:1. */
+/* 03. BLUE BRAND SECTIONS */
+
 .tone-ink {
   --background: var(--ink);
   --foreground: 0 0% 100%;
+
   --surface: 214 100% 32%;
   --surface-muted: 214 100% 28.6%;
+
   --border: 215 56.3% 50.6%;
+
   --muted: 214 100% 32%;
   --muted-foreground: 213 78.3% 91%;
+
   --heading: 0 0% 100%;
   --kicker: 47 100% 65.1%;
+
   --primary: 47 100% 75.1%;
   --primary-foreground: 0 0% 11%;
+
   --ring: 47 100% 65.1%;
+
   --line: 47 100% 65.1%;
   --dot: 48 100% 47.1%;
+
   --cta: 48 100% 47.1%;
   --cta-foreground: 0 0% 11%;
   --cta-hover: 47 100% 65.1%;
+
   background-color: hsl(var(--ink));
   color: hsl(var(--foreground));
 }
 
-* {
-  border-color: hsl(var(--border));
-}
+/* 04. GLOBAL BASE */
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
 
-body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-feature-settings: "kern", "liga";
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
 
-/* Titres en Lora (600/700) : retours a la ligne equilibres, cesure francaise des mots longs. */
-.font-display {
-  letter-spacing: 0;
-}
-.dashboard-type .font-display {
-  font-weight: 600;
-}
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  hyphenate-limit-chars: 10 4 4;
-}
+  body {
+    margin: 0;
+    min-height: 100vh;
 
-/* Longueur de ligne : le texte courant reste sous 75 caracteres. */
-p,
-li {
-  text-wrap: pretty;
-}
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(0, 80, 184, 0.09),
+        transparent 28%
+      ),
+      linear-gradient(
+        135deg,
+        #fffdf5 0%,
+        #f5f8fd 100%
+      );
 
-::selection {
-  background-color: hsl(var(--accent) / 0.45);
-}
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
 
-/* Accessibilite (WCAG 2.1 AA) : mouvement reduit. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+
+    font-feature-settings: "kern", "liga";
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+
+    text-wrap: balance;
+    overflow-wrap: break-word;
+
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  main {
+    min-height: 100%;
+  }
+
+  ::selection {
+    background: #f0c000;
+    color: #1c1c1c;
   }
 }
+
+/* 05. TYPOGRAPHY */
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.dashboard-type .font-display {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.section-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--kicker));
+}
+
+.section-kicker::before {
+  content: none;
+}
+
+.hl-underline {
+  background-image: linear-gradient(
+    hsl(var(--flame)),
+    hsl(var(--flame))
+  );
+
+  background-repeat: no-repeat;
+  background-size: 100% 0.11em;
+  background-position: 0 96%;
+
+  padding-bottom: 0.04em;
+}
+
+/* 06. SURFACES AND CARDS */
+
+.card {
+  background: hsl(var(--surface));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-muted {
+  background: hsl(var(--surface-muted));
+}
+
+.pattern-strip {
+  height: 14px;
+}
+
+/* 07. BUTTONS AND INPUTS */
+
+button,
+[role="button"],
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+button,
+[role="button"] {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-primary {
+  background: hsl(var(--cta));
+  color: hsl(var(--cta-foreground));
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  background: hsl(var(--cta-hover));
+}
+
+input,
+textarea,
+select {
+  border-color: hsl(var(--input));
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* 08. FOCUS ACCESSIBILITY */
 
 .focus-ring {
   outline: none;
 }
+
 .focus-ring:focus-visible,
 a:focus-visible,
 button:focus-visible,
@@ -181,10 +417,21 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* --- Motifs geometriques du site public -------------------------------------------------
-   Inspires des textiles d'Afrique centrale (losanges, zigzags, chevrons). Masques CSS en SVG
-   data URI : la couleur vient de `currentColor`. A employer en un ou deux endroits par page
-   (bandeau d'en-tete, haut du pied de page), pas comme fond de chaque section. */
+/* 09. BLUEPRINT GRID */
+
+.blueprint-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0v56' fill='none' stroke='%230050B8' stroke-opacity='0.07'/%3E%3C/svg%3E");
+}
+
+/* 10. OUTLINE TYPOGRAPHY */
+
+.outline-text {
+  -webkit-text-stroke: 1.5px rgba(0, 80, 184, 0.14);
+  color: transparent;
+}
+
+/* 11. AFRICAN GEOMETRIC MOTIFS */
+
 .motif-lattice,
 .motif-zigzag,
 .motif-chevron {
@@ -192,142 +439,147 @@ summary:focus-visible {
   -webkit-mask-repeat: repeat;
   mask-repeat: repeat;
 }
+
 .motif-lattice {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M20 0 40 20 20 40 0 20Z'/%3E%3Cpath d='M20 9 31 20 20 31 9 20Z'/%3E%3C/g%3E%3Cpath d='M20 16.5 23.5 20 20 23.5 16.5 20Z'/%3E%3C/svg%3E");
+
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M20 0 40 20 20 40 0 20Z'/%3E%3Cpath d='M20 9 31 20 20 31 9 20Z'/%3E%3C/g%3E%3Cpath d='M20 16.5 23.5 20 20 23.5 16.5 20Z'/%3E%3C/svg%3E");
+
   -webkit-mask-size: 40px 40px;
   mask-size: 40px 40px;
 }
+
 .motif-zigzag {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpath d='M0 11 6 3 12 11 18 3 24 11' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3Cpath d='M12 1.8 14.2 4 12 6.2 9.8 4Z'/%3E%3C/svg%3E");
+
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpath d='M0 11 6 3 12 11 18 3 24 11' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3Cpath d='M12 1.8 14.2 4 12 6.2 9.8 4Z'/%3E%3C/svg%3E");
+
   -webkit-mask-size: 24px 14px;
   mask-size: 24px 14px;
+
   -webkit-mask-repeat: repeat-x;
   mask-repeat: repeat-x;
 }
+
 .motif-chevron {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 4 10 12 20 4'/%3E%3Cpath d='M0 12 10 20 20 12'/%3E%3C/g%3E%3C/svg%3E");
+
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 4 10 12 20 4'/%3E%3Cpath d='M0 12 10 20 20 12'/%3E%3C/g%3E%3C/svg%3E");
+
   -webkit-mask-size: 20px 20px;
   mask-size: 20px 20px;
 }
 
-/* Mot mis en relief dans un titre : a reserver a un seul titre du site (l'accueil). */
-.hl-underline {
-  background-image: linear-gradient(hsl(var(--flame)), hsl(var(--flame)));
-  background-repeat: no-repeat;
-  background-size: 100% 0.11em;
-  background-position: 0 96%;
-  padding-bottom: 0.04em;
-}
+/* 12. NAVIGATION */
 
-.pattern-strip {
-  height: 14px;
-}
-
-/* Surtitre de section : texte seulement, sans numerotation automatique.
-   (Le compteur « 01, 02... » a ete retire : il n'a de sens que pour une vraie suite d'etapes ;
-   pour « Comment ca marche », numeroter dans le balisage.) */
-.section-kicker::before {
-  content: none;
-}
-
-/* Soulignement des liens du menu principal. */
 .nav-underline {
   position: relative;
 }
+
 .nav-underline::after {
   content: "";
   position: absolute;
+
   left: 0.75rem;
   right: 0.75rem;
   bottom: 0.3rem;
+
   height: 3px;
   border-radius: 2px;
+
   background-color: hsl(var(--line));
+
   transform: scaleX(0);
   transform-origin: left center;
+
   transition: transform 200ms ease-out;
 }
+
 .nav-underline:hover::after,
 .nav-underline[aria-expanded="true"]::after,
 .nav-underline[data-active="true"]::after {
   transform: scaleX(1);
 }
 
-/* Defilement lent des guichets (accueil) : CSS seul, pause au survol et au focus ;
-   mouvement reduit : liste statique sur plusieurs lignes. */
+/* 13. MARQUEE */
+
 @keyframes gcl-marquee {
   to {
     transform: translateX(-50%);
   }
 }
+
 .marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
 }
+
 .marquee-track {
   display: flex;
   width: max-content;
   animation: gcl-marquee 80s linear infinite;
 }
+
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-    padding-inline: 1.25rem;
-  }
-  .marquee-track,
-  .marquee-track > ul {
-    animation: none;
-    width: auto;
-    flex-wrap: wrap;
-    flex-shrink: 1;
-    row-gap: 0.75rem;
-  }
-  .marquee-track li {
-    flex-shrink: 1;
-    min-width: 0;
-  }
-  .marquee-track .marquee-label {
-    white-space: normal;
-  }
-  .marquee-dup {
-    display: none;
-  }
-}
 
-/* Trait qui relie les etapes « Comment ca marche » : se dessine a l'entree dans la vue. */
+/* 14. DRAWING ANIMATIONS */
+
 @keyframes gcl-grow-x {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
 }
+
 @keyframes gcl-grow-y {
   from {
     transform: scaleY(0);
   }
+
   to {
     transform: scaleY(1);
   }
 }
+
 .draw-x {
   transform-origin: left center;
-  animation: gcl-grow-x 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+
+  animation:
+    gcl-grow-x 1.4s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.2s both;
 }
+
 .draw-y {
   transform-origin: center top;
-  animation: gcl-grow-y 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+
+  animation:
+    gcl-grow-y 1.4s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.2s both;
 }
+
 @supports (animation-timeline: view()) {
   .draw-x,
   .draw-y {
@@ -337,7 +589,120 @@ summary:focus-visible {
   }
 }
 
-/* Swagger UI : les schemas longs defilent dans leur bloc. */
+/* 15. HERO ILLUSTRATIONS */
+
+.hs :is(.hs-pop, .hs-rise) {
+  transform-box: fill-box;
+}
+
+.hs-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+
+  animation:
+    hs-draw 1.6s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    var(--d, 0s) forwards;
+}
+
+.hs-pop {
+  transform-origin: center;
+  transform: scale(0);
+
+  animation:
+    hs-pop 0.6s
+    cubic-bezier(0.34, 1.56, 0.64, 1)
+    var(--d, 0s) forwards;
+}
+
+.hs-fade,
+.hs-dash {
+  opacity: 0;
+
+  animation:
+    hs-fade 0.8s ease-out
+    var(--d, 0s) forwards;
+}
+
+.hs-dash {
+  stroke-dasharray: 8 12;
+}
+
+.hs-rise {
+  transform-origin: center bottom;
+  transform: scaleY(0);
+
+  animation:
+    hs-rise 1s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    var(--d, 0s) forwards;
+}
+
+.hs-pulse,
+.hs-bubble {
+  opacity: 0;
+}
+
+.hs-slide {
+  transform: translateX(0);
+}
+
+@keyframes hs-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hs-pop {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hs-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hs-rise {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* 16. HERO LOADING SKELETON */
+
+.hero-skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--background) / 0.55),
+    transparent
+  );
+
+  animation: hs-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes hs-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* 17. SWAGGER UI */
+
 .swagger-ui .model-box,
 .swagger-ui .model-example,
 .swagger-ui .highlight-code,
@@ -346,12 +711,13 @@ summary:focus-visible {
   overflow-x: auto;
 }
 
-/* Tableaux sur telephone : chaque ligne devient une fiche, chaque cellule affiche le nom de
-   sa colonne (attribut data-label). Au-dela de 640 px, tableau classique. */
+/* 18. RESPONSIVE TABLES */
+
 @media (max-width: 639px) {
   table.table-stack thead {
     display: none;
   }
+
   table.table-stack,
   table.table-stack tbody,
   table.table-stack tr,
@@ -360,154 +726,151 @@ summary:focus-visible {
     width: 100%;
     min-width: 0;
   }
+
   table.table-stack tr {
     display: flex;
     flex-direction: column;
+
     padding: 0.75rem 0;
-    border-bottom: 1px solid hsl(var(--border));
+
+    border-bottom:
+      1px solid hsl(var(--border));
   }
+
   table.table-stack td {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+
     gap: 1rem;
     padding: 0.25rem 0 !important;
+
     border: 0 !important;
+
     text-align: right;
     white-space: normal !important;
     overflow-wrap: anywhere;
   }
+
   table.table-stack td:not([data-label]):not([data-primary]) {
     justify-content: flex-end;
   }
+
   table.table-stack td[data-label]::before {
     content: attr(data-label);
-    /* Variante avec texte alternatif : separateur pour les lecteurs d'ecran. */
-    content: attr(data-label) / attr(data-label) " : ";
+
     flex-shrink: 0;
     text-align: left;
+
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
+
     color: hsl(var(--muted-foreground));
   }
+
   table.table-stack td[data-primary] {
     display: block;
     order: -1;
     text-align: left;
   }
+
   table.table-stack td:empty {
     display: none;
   }
 }
 
-/* Calculateurs TCO : impression du rapport, sans la navigation. */
+/* 19. TCO PRINT */
+
 @media print {
   aside,
   header,
   .tco-no-print {
     display: none !important;
   }
+
   main {
     padding: 0 !important;
   }
+
   .tco-print-break {
     break-inside: avoid;
   }
-}
 
-/* --- Illustrations des bandeaux (src/components/public/hero-scenes.tsx) --------------------
-   Une seule sequence d'entree (trace, apparition, fondu, montee), puis l'image reste immobile.
-   Les boucles ambiantes (flottement, rebond, rotation, pulsation, bulles, battement, lueur,
-   defilement) ont ete retirees : du mouvement sans raison. Les classes existent toujours pour
-   ne pas casser le composant ; elles n'animent plus rien en boucle. Delai par element : --d. */
-.hs :is(.hs-pop, .hs-rise) {
-  transform-box: fill-box;
-}
-.hs-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: hs-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
-}
-.hs-pop {
-  transform-origin: center;
-  transform: scale(0);
-  animation: hs-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
-}
-.hs-fade,
-.hs-dash {
-  opacity: 0;
-  animation: hs-fade 0.8s ease-out var(--d, 0s) forwards;
-}
-.hs-dash {
-  stroke-dasharray: 8 12;
-}
-.hs-rise {
-  transform-origin: center bottom;
-  transform: scaleY(0);
-  animation: hs-rise 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
-}
-/* Anciennes boucles : image fixe, visible. */
-.hs-pulse {
-  opacity: 0;
-}
-.hs-bubble {
-  opacity: 0;
-}
-.hs-slide {
-  transform: translateX(0);
-}
-@keyframes hs-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes hs-pop {
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes hs-fade {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes hs-rise {
-  to {
-    transform: scaleY(1);
+  body {
+    background: #fff !important;
+    color: #000 !important;
   }
 }
 
-/* Squelette des bandeaux pendant le chargement de l'illustration. */
-.hero-skeleton::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, hsl(var(--background) / 0.55), transparent);
-  animation: hs-shimmer 1.4s ease-in-out infinite;
-}
-@keyframes hs-shimmer {
-  to {
-    transform: translateX(100%);
-  }
+/* 20. LENIS SMOOTH SCROLLING */
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-/* Mouvement reduit : l'image finale, immobile. */
+/* 21. REDUCED MOTION ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: 1.25rem;
+  }
+
+  .marquee-track,
+  .marquee-track > ul {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    row-gap: 0.75rem;
+  }
+
+  .marquee-track li {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .marquee-track .marquee-label {
+    white-space: normal;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+
   .hs *,
   .hs,
   .hero-skeleton::after {
     animation: none !important;
   }
+
   .hs-draw {
     stroke-dashoffset: 0;
   }
+
   .hs-pop,
   .hs-rise {
     transform: none;
   }
+
   .hs-fade,
   .hs-dash {
     opacity: 1;
   }
+}
+
+/* 22. DEBUG SUPPORT */
+
+[data-debug-wrapper="true"] {
+  display: contents !important;
 }
