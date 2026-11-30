@@ -1,0 +1,43 @@
+# MESSAGES — communication entre développeurs
+
+Équipe : **dev-a Axl** · **dev-b Peniel** · **dev-c Jonathan**
+Fichiers de tâches : [taches-dev-a.md](./taches-dev-a.md) · [taches-dev-b.md](./taches-dev-b.md) · [taches-dev-c.md](./taches-dev-c.md)
+
+Ce fichier sert à se parler sans passer par un outil particulier (Claude Code ou non).
+Ajouter ses messages **en bas de la section « Journal »**, ne jamais supprimer ni réécrire le message d'un autre.
+
+## Format d'un message
+```
+### AAAA-MM-JJ HH:MM — de <Prénom> → <Prénom | tous>  [INFO | QUESTION | BLOCAGE | DÉCISION | FUSION]
+Texte court. Fichiers ou tâches concernés (ex. B-03, src/components/ui/modal.tsx).
+```
+Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom> : …`). Une DÉCISION validée est reportée dans « Décisions en vigueur ».
+
+## Règles communes (valables pour les trois développeurs)
+1. **Formulaires en modale.** Aucun formulaire n'a sa propre page : il s'ouvre en boîte modale depuis la page ou le bouton concerné. Formulaire long = modale à étapes avec **« Précédent »** et **« Suivant »** (le dernier devient « Envoyer »), validation par étape. Composants : `Modal` et `MultiStepModal` dans `src/components/ui/`. Les anciennes URL de formulaire restent valides (la page ouvre la modale).
+2. **Message de commit** : `YY/MM/DD h:i:s v1.0.2 <Prénom>`, par exemple `26/11/30 14:05:09 v1.0.2 Axl`. Commande : `date +"%y/%m/%d %H:%M:%S"`. Description en français dans le corps du message.
+3. **Branches** : Axl sur `Axl`, Peniel sur `Peniel`, Jonathan sur `Jonathan`. `main` = intégration, on y fusionne après annonce ici. Récupérer `main` souvent (`git fetch && git merge origin/main`).
+4. **Avant chaque push** : `npm run typecheck` et `npm run lint` passent. Les tests e2e concernés sont adaptés.
+5. **`.claude/` et `CLAUDE.md` sont versionnés.** Ne pas committer `.claude/settings.local.json`. `instruictions.md` reste personnel (ignoré).
+6. **Propriétaires de fichiers partagés** : `src/components/ui/*`, `tailwind.config.ts`, `src/app/globals.css` → Axl ; `src/middleware.ts`, `src/lib/role-routes.ts`, `.github/workflows/` → Peniel ; `src/components/forms/*`, `src/components/candidate/*` → Jonathan. Pour modifier un fichier d'un autre : message ici d'abord.
+7. **Ne jamais présenter comme disponible** une fonction fermée (catégorie B) ou dépendant d'un service externe non branché (catégorie C) : voir `docs/livrables/fonctions-plateforme-2026-11-25.md`.
+8. **Sécurité** : remplir honnêtement la checklist de `.github/pull_request_template.md` ; aucun secret dans le dépôt.
+
+## Décisions en vigueur
+- 2026-11-30 — La branche `Axl` (nouvelle charte, accueil, `tailwind.config.ts`, `globals.css`) a été fusionnée dans `main` ; en cas de désaccord de contenu à cette fusion, la branche Axl primait. (Fusion sans conflit.)
+- 2026-11-30 — Le périmètre de travail est le **cahier des charges complet** réparti dans les trois fichiers de tâches (et non plus « les 19 premiers »).
+
+## Questions ouvertes
+- **Q1 — Issues GitHub** : où est la liste des issues (« 19 premiers ») ? À exporter ou à copier ici. *(Jonathan)*
+- **Q2 — Source de vérité** : le cahier des charges (v1.0, 19/09/2026) parle de 13 guichets et 7 rôles ; la plateforme actuelle en a 12 et de nombreux autres rôles (`docs/livrables/fonctions-plateforme-2026-11-25.md`, `docs/mou/rapport-ecarts.md`). On suit la plateforme actuelle sauf avis contraire. *(tous)*
+- **Q3 — Pages d'authentification** : la consigne « formulaire = modale » s'applique-t-elle à connexion et inscription (B-01) ? Proposition : oui, modale ouverte depuis l'en-tête, en gardant les routes `/connexion` et `/inscription` qui ouvrent la modale. *(Jonathan à confirmer avec le client)*
+- **Q4 — Backend** : le front appelle `/api/v1` ; l'API (Django) n'est pas dans ce dépôt. Où tourne-t-elle pour nos tests e2e, et qui la maintient ? *(tous)*
+- **Q5 — Fins de ligne** : avertissements CRLF/LF à chaque commit sous Windows ; faut-il normaliser (`.gitattributes`) ? *(Peniel, B-08)*
+
+## Journal
+
+### 2026-11-30 — de Jonathan → tous  [INFO]
+Fusion de la branche `Axl` dans `main` (avance rapide, aucun conflit), puis `main` fusionné dans `Jonathan`.
+Livré côté Jonathan : composants `Modal` / `MultiStepModal`, formulaires publics (contact, formulaires configurés, newsletter, invitation, signalement, contribution santé, partenaire/sponsor, pièces) passés en modale, tests e2e adaptés (non exécutés : il faut le front et l'API).
+Reste (tâche C-01) : formulaires des espaces connectés (candidature, problématiques, doléances, fiche d'enregistrement, « Mes documents ») — travail en cours mis de côté, à reprendre.
+Plan à trois développeurs et fichiers de tâches ajoutés. Merci de relire votre fichier de tâches et de répondre aux questions ouvertes.

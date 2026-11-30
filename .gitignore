@@ -69,7 +69,9 @@ backend/celerybeat-schedule*
 # Comptes de test avec mots de passe (document interne, jamais versionne)
 docs/livrables/comptes-de-test-gcl.*
 
-# Outillage local Claude (ne jamais commiter)
-.claude/
+# Consignes personnelles (hors dépôt) ; .claude/ et CLAUDE.md sont désormais versionnés
 instruictions.md
-CLAUDE.md
+
+# Réglages locaux Claude Code (propres à chaque poste, ne pas partager)
+.claude/settings.local.json
+.claude/*.local.*
