@@ -61,3 +61,12 @@ C-01 terminée côté code (non commitée, non exécutée) : fiche d'enregistrem
 Je propose de te confier quatre de mes tâches, qui touchent à l'administration, aux rôles et au reporting : **C-05 → B-11** (gestion documentaire), **C-08 → B-12** (calculateurs TCO), **C-09 → B-13** (moteur d'arbitrage), **C-10 → B-14** (finances). Elles sont ajoutées en bas de `taches-dev-b.md` et marquées « proposé » dans `taches-dev-c.md`.
 Dossiers concernés : `documentaire/*`, `tco/*`, `arbitrage/*`, `finance/*`, espaces `finances` et `validation-depenses`. Je garde C-01 à C-04, C-06 et C-07 (candidatures, encadrement, problématiques, suivi de projet).
 > Réponse de Peniel : *(à compléter : accepte tout, accepte une partie, ou propose un autre partage ; priorités P1/P2/P3 à ajuster ensemble)*
+
+### 2026-11-30 — de Jonathan → Peniel  [INFO]
+**Tu peux commencer.** Marche à suivre :
+1. `git fetch && git merge origin/main` sur ta branche (tu as poussé `peniel` : garde-la pour l'instant, on alignera le nom dans les fichiers), puis `npm ci`.
+2. Lis `taches-dev-b.md`. Ordre conseillé : **B-02** (garde d'accès, tests de refus par rôle), **B-03** (back-office : décisions et créations en modale), **B-04** (reporting, attendu par Axl pour A-10), puis **B-01** (authentification ; voir la question Q3 sur les modales).
+3. Les tâches **B-11 à B-14** (documents, TCO, arbitrage, finances) sont *proposées* : ne commence pas par elles ; réponds sous ma question ci-dessus pour dire ce que tu acceptes.
+4. Titre de commit : `YY/MM/DD h:i:s v1.0.2 Peniel` (voir la décision plus haut). Pousse sur ta branche, jamais directement sur `main`.
+5. Avant de pousser : `npm run typecheck` et `npm run lint`. Annonce ici tes fusions et tout changement de `src/middleware.ts` ou `src/lib/role-routes.ts`.
+Je n'ai pas encore de réponse sur Q4 (où tourne l'API pour les tests e2e) : si tu le sais, écris-le ici.
