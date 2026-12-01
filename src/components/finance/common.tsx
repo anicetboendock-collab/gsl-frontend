@@ -161,6 +161,10 @@ export function SyncBanner({ sync, lastUpdate }: { sync?: SyncStatus | null; las
           Dernière mise à jour : <strong className="font-semibold text-foreground">{formatDateTime(lastUpdate)}</strong>
         </span>
       )}
+      <span className="inline-flex items-center gap-1.5" data-testid="sync-example-notice">
+        <Badge tone="warning">EXEMPLE</Badge>
+        Comptabilité synchronisée : connecteur de démonstration, données fictives.
+      </span>
       {sync?.concordance && (
         <span>
           Concordance :{" "}
@@ -329,7 +333,7 @@ export function RowsTable({ rows, label }: { rows: { label: string; planned: str
 }
 
 export function ExpenseTable({ rows, basePath, empty = "Aucune dépense." }: { rows: ExpenseBrief[]; basePath: string; empty?: string }) {
-  if (rows.length === 0) return <p className="text-sm text-muted-foreground">{empty}</p>;
+  if (rows.length === 0) return <EmptyState title={empty} description="Rien à afficher pour ce filtre." />;
   return (
     <TableWrap label="Dépenses">
       <table className="w-full min-w-[720px] text-sm">
@@ -360,7 +364,10 @@ export function ExpenseTable({ rows, basePath, empty = "Aucune dépense." }: { r
               <td className={td}>
                 <StatusBadge status={e.status} />
               </td>
-              <td className={td}>{e.hasSupportingDocument ? <Badge tone="success">jointe</Badge> : <Badge tone="warning">manquante</Badge>}</td>
+              <td className={td}>
+                {e.hasSupportingDocument ? <Badge tone="success">jointe</Badge> : <Badge tone="warning">manquante</Badge>}
+                {e.isExample && <Badge tone="muted" className="ml-1">EXEMPLE</Badge>}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -379,9 +386,23 @@ export function LoadingBlock() {
   );
 }
 
-export function ErrorBlock({ error }: { error: unknown }) {
+export function ErrorBlock({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const message = error instanceof ApiClientError ? error.message : "Les données financières sont momentanément indisponibles.";
-  return <EmptyState title="Accès impossible" description={message} />;
+  return (
+    <div role="alert">
+      <EmptyState
+        title="Accès impossible"
+        description={message}
+        action={
+          onRetry ? (
+            <Button variant="outline" onClick={onRetry}>
+              Réessayer
+            </Button>
+          ) : undefined
+        }
+      />
+    </div>
+  );
 }
 
 export function Section({ title, description, children, actions }: { title: string; description?: string; children: ReactNode; actions?: ReactNode }) {
