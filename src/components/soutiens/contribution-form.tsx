@@ -112,7 +112,7 @@ export function ContributionForm({ defaultOpen = false }: { defaultOpen?: boolea
 
 /** Modale à 6 étapes ; brouillon conservé dans l'onglet, un seul envoi après la preuve de travail ALTCHA. */
 function ContributionModal({ onClose }: { onClose: () => void }) {
-  const { value: d, setValue, restored, clear } = useSessionDraft<Draft>(DRAFT_KEY, INITIAL, ["declarations"]);
+  const { value: d, setValue, restored, clear } = useSessionDraft<Draft>(DRAFT_KEY, INITIAL, ["declarations", "fundsOrigin", "fundsOriginOther", "signatureName"]);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -272,7 +272,14 @@ function ContributionModal({ onClose }: { onClose: () => void }) {
             </p>
             <p>Cette fiche ne comporte aucun paiement : elle enregistre votre engagement.</p>
           </Notice>
-          {restored && <p className="text-xs text-muted-foreground">Vos réponses enregistrées dans cet onglet ont été restaurées.</p>}
+          {restored && (
+            <p className="text-xs text-muted-foreground">
+              Vos réponses enregistrées dans cet onglet ont été restaurées.{" "}
+              <button type="button" className="underline" onClick={() => { setValue(INITIAL); clear(); }}>
+                Effacer le brouillon
+              </button>
+            </p>
+          )}
           <RadioGroup legend="Source de la contribution" options={CONTRIBUTION_SOURCES} {...field("source")} />
           {d.source === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("sourceOther")} />}
           <Section title="1. Type de contributeur" badge="Obligatoire">

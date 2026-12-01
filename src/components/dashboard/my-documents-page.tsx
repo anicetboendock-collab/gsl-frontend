@@ -336,7 +336,7 @@ function OfficialRow({ doc }: { doc: OfficialDocument }) {
             icon={<FileText className="h-4 w-4" aria-hidden />}
           />
         )}
-        <Link href={`/verifier/${doc.verificationCode}`} className={linkCls}>
+        <Link href={`/verifier/${encodeURIComponent(doc.verificationCode)}`} className={linkCls}>
           <BadgeCheck className="h-4 w-4" aria-hidden /> Vérifier
         </Link>
       </div>

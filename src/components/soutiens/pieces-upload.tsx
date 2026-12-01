@@ -32,7 +32,7 @@ export function PiecesUpload({ defaultOpen = false }: { defaultOpen?: boolean })
 }
 
 /**
- * Depot des pieces par lien signe (aucun compte) : une piece a la fois, analysee par l'antivirus cote serveur.
+ * Depot des pieces par lien signe (aucun compte) : une piece a la fois (aucune analyse antivirus n'est garantie par le front : mention « non analysé »).
  * Pas d'etapes : chaque fichier part des son choix ; la liste des pieces recues se met a jour dans la modale.
  */
 function PiecesModal({ token, onClose }: { token: string; onClose: () => void }) {
@@ -85,7 +85,7 @@ function PiecesModal({ token, onClose }: { token: string; onClose: () => void })
       open
       onClose={onClose}
       title="Joindre les documents de votre dossier"
-      description="Les fichiers sont analysés, chiffrés et consultés uniquement par GCL."
+      description="Les fichiers sont transmis à GCL. Ils ne sont pas analysés par un antivirus à ce stade : ils portent la mention « non analysé »."
       size="lg"
       locked={busy !== null}
       footer={footer}

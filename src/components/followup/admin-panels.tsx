@@ -502,6 +502,10 @@ export function StatusActions({ followUp, onChange }: { followUp: FollowUpDetail
   const [target, setTarget] = useState<FollowUpStatus | null>(null);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const closeTarget = () => {
+    setTarget(null);
+    setReason("");
+  };
   const transitions = followUp.allowedTransitions ?? [];
   if (!transitions.length) return null;
   const reasonRequired = target !== null && (NEEDS_REASON.includes(target) || (followUp.status === "SUSPENDU" && target === "EN_COURS"));
@@ -512,7 +516,7 @@ export function StatusActions({ followUp, onChange }: { followUp: FollowUpDetail
     try {
       const res = await apiClient.post<FollowUpDetail>(`/admin/suivis/${followUp.id}/statut`, { status: target, reason: reason.trim() });
       push({ variant: "success", title: `Statut : ${FOLLOWUP_STATUS[target].label}` });
-      setTarget(null);
+      closeTarget();
       setReason("");
       onChange(res.data!);
     } catch (error) {
@@ -548,7 +552,7 @@ export function StatusActions({ followUp, onChange }: { followUp: FollowUpDetail
       </CardContent>
       <Modal
         open={target !== null}
-        onClose={() => setTarget(null)}
+        onClose={closeTarget}
         title={target ? STATUS_ACTIONS[target] : ""}
         description={target === "CONVENTION_SIGNEE" ? "La convention sera rangée dans « Mes documents officiels » du boursier ; le suivi des livrables commence." : undefined}
       >
@@ -564,7 +568,7 @@ export function StatusActions({ followUp, onChange }: { followUp: FollowUpDetail
             <Textarea id="status-reason" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} required={reasonRequired} maxLength={2000} />
           </div>
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => setTarget(null)}>
+            <Button type="button" variant="outline" onClick={closeTarget}>
               Annuler
             </Button>
             <Button type="submit" loading={busy} disabled={reasonRequired && reason.trim().length < 5}>
