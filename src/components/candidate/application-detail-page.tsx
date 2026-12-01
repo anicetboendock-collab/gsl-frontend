@@ -519,11 +519,11 @@ function CandidateApplicationDetail() {
 
             <EndorsementSummary endorsements={endorsements} />
 
-            {application.documents.length > 0 && (
+            {(application.documents?.length ?? 0) > 0 && (
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Documents joints</p>
                 <ul className="mt-2 space-y-1.5">
-                  {application.documents.map((d) => (
+                  {(application.documents ?? []).map((d) => (
                     <li key={d.document.id} className="flex items-center gap-2 text-sm text-foreground">
                       <FileText className="h-4 w-4 text-primary" />
                       {d.document.originalName}
