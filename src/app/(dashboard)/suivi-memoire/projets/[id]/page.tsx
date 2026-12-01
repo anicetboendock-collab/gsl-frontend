@@ -27,7 +27,9 @@ export default function SuiviMemoireProjectPage() {
     void queryClient.invalidateQueries({ queryKey: ["suivi-memoire"] });
   };
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (isError || !data) return <EmptyState title="Projet introuvable" description="Ce projet n'existe pas." />;
+  if (isError || !data) {
+    return <EmptyState title="Projet introuvable" description="Ce projet n'existe pas, ou il n'a pas pu être chargé. Retournez à la liste des projets." />;
+  }
 
   return (
     <div className="min-w-0 space-y-6">
@@ -51,6 +53,10 @@ export default function SuiviMemoireProjectPage() {
         <h2 id="tranches-title" className="font-display text-lg font-semibold text-foreground">
           Livrables et tranches de bourse
         </h2>
+        <p className="text-sm text-muted-foreground">
+          Valider la conformité d&apos;une tranche crée une demande de paiement dans le module financier. Aucun paiement réel n&apos;est
+          effectué depuis cette page.
+        </p>
         <DeliverableTimeline
           followUp={data}
           renderActions={(d) => (

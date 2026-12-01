@@ -707,6 +707,12 @@ export function DecisionForm({
       >
         <form id={formId} onSubmit={submit} className="space-y-4" data-testid={`decision-form-${deliverable.order}`} noValidate>
           <SupervisionStatus deliverable={deliverable} />
+          {outcome === "VALIDE" && (
+            <p className="rounded-xl bg-primary-50 px-3 py-2 text-sm text-foreground" role="note">
+              Valider la tranche crée une <strong>demande de paiement</strong> dans le module financier. Aucun paiement réel n&apos;est
+              effectué ici : le versement est saisi ensuite par les fonctions financières.
+            </p>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="min-w-0">
               <Label htmlFor={`${id}-outcome`}>Décision</Label>

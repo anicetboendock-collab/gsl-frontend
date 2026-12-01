@@ -3,7 +3,7 @@
 import { Award, CheckCircle2, GraduationCap, Wallet } from "lucide-react";
 import { formatMoney } from "@/lib/followup";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/misc";
+import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { StatTile, useOfficerIndicators } from "@/components/followup/officer-overview";
 
 function Bars({ rows, label }: { rows: { key: string; label: string; count: number }[]; label: string }) {
@@ -27,8 +27,11 @@ function Bars({ rows, label }: { rows: { key: string; label: string; count: numb
 
 /** Indicateurs du Mémoire-projet : étapes, guichets, retards, livrables validés, bourses versées / prévues, issues. */
 export default function SuiviMemoireIndicatorsPage() {
-  const { data: k, isLoading } = useOfficerIndicators();
-  if (isLoading || !k) return <Skeleton className="h-96 w-full" />;
+  const { data: k, isLoading, isError } = useOfficerIndicators();
+  if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (isError || !k) {
+    return <EmptyState title="Indicateurs indisponibles" description="Les indicateurs n'ont pas pu être chargés. Actualisez la page ou réessayez plus tard." />;
+  }
   const outcomes = k.outcomes.reduce((sum, o) => sum + o.count, 0);
   return (
     <div className="min-w-0 space-y-6">
@@ -108,7 +111,11 @@ export default function SuiviMemoireIndicatorsPage() {
             <CardDescription>Décisions publiées par le Jury Spécial.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Bars label="Issues obtenues" rows={k.outcomes.map((o) => ({ key: o.outcome, label: o.label, count: o.count }))} />
+            {k.outcomes.length ? (
+              <Bars label="Issues obtenues" rows={k.outcomes.map((o) => ({ key: o.outcome, label: o.label, count: o.count }))} />
+            ) : (
+              <p className="text-sm text-muted-foreground">Aucune issue publiée pour le moment.</p>
+            )}
           </CardContent>
         </Card>
       </div>

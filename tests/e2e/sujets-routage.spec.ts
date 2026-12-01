@@ -51,11 +51,13 @@ test("le professeur se propose comme encadreur, puis retire sa proposition", asy
   await expect(page.getByText("Proposition retirée")).toBeVisible();
 });
 
-test("le responsable de suivi voit les sujets de son guichet avec leurs critères TRL", async ({ page }) => {
+test("la page Sujets du suivi des mémoires est fermée et absente du menu", async ({ page }) => {
   const officer = INTERNAL_OFFICERS.memoire;
   await loginInternalOfficer(page, officer.email, officer.secret);
   await page.goto("/suivi-memoire/sujets");
   await expect(page.getByRole("heading", { name: "Sujets du guichet" })).toBeVisible();
+  await expect(page.getByText("Fonction fermée")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sujets du guichet" })).toHaveCount(0);
 });
 
 for (const width of [375, 768, 1280]) {

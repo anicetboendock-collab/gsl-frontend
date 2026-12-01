@@ -8,7 +8,8 @@ import { apiClient } from "@/lib/api-client";
 import { STEP_TONE, type DirectoryEntry } from "@/lib/followup";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label, Select } from "@/components/ui/form-fields";
+import { Input, Label, Select } from "@/components/ui/form-fields";
+import { filterDirectory } from "@/lib/suivi-memoire-logic";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 
 const KINDS = {
@@ -20,11 +21,13 @@ const KINDS = {
 /** Annuaire des interlocuteurs par université, entreprise et centre de recherche, avec les projets communs. */
 export default function SuiviMemoireDirectoryPage() {
   const [kind, setKind] = useState("");
-  const { data, isLoading } = useQuery({
+  const [search, setSearch] = useState("");
+  const { data: all, isLoading, isError } = useQuery({
     queryKey: ["suivi-memoire", "annuaire", kind],
     queryFn: async () => (await apiClient.get<DirectoryEntry[]>(`/suivi-memoire/annuaire${kind ? `?type=${kind}` : ""}`)).data ?? [],
     retry: false,
   });
+  const data = all ? filterDirectory(all, search) : all;
   return (
     <div className="min-w-0 space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -32,20 +35,33 @@ export default function SuiviMemoireDirectoryPage() {
           <h1 className="font-display text-2xl font-bold text-foreground">Annuaire des interlocuteurs</h1>
           <p className="mt-1 text-sm text-muted-foreground">Données personnelles réservées au suivi : consultation journalisée.</p>
         </div>
-        <div className="w-full sm:w-64">
-          <Label htmlFor="directory-kind">Type d&apos;organisation</Label>
-          <Select id="directory-kind" value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="">Toutes</option>
-            <option value="UNIVERSITE">Universités</option>
-            <option value="ENTREPRISE">Entreprises</option>
-            <option value="CENTRE">Centres de recherche</option>
-          </Select>
+        <div className="grid w-full gap-3 sm:w-auto sm:grid-cols-2">
+          <div className="min-w-0 sm:w-64">
+            <Label htmlFor="directory-search">Recherche</Label>
+            <Input id="directory-search" type="search" placeholder="Nom, projet, interlocuteur" value={search} onChange={(e) => setSearch(e.target.value)} />
+          </div>
+          <div className="min-w-0 sm:w-64">
+            <Label htmlFor="directory-kind">Type d&apos;organisation</Label>
+            <Select id="directory-kind" value={kind} onChange={(e) => setKind(e.target.value)}>
+              <option value="">Toutes</option>
+              <option value="UNIVERSITE">Universités</option>
+              <option value="ENTREPRISE">Entreprises</option>
+              <option value="CENTRE">Centres de recherche</option>
+            </Select>
+          </div>
         </div>
       </div>
       {isLoading ? (
         <Skeleton className="h-64 w-full" />
+      ) : isError ? (
+        <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+          L&apos;annuaire n&apos;a pas pu être chargé. Actualisez la page ou réessayez plus tard.
+        </p>
       ) : !data || data.length === 0 ? (
-        <EmptyState title="Aucun interlocuteur" description="L'annuaire se remplit avec les projets suivis." />
+        <EmptyState
+          title="Aucun interlocuteur"
+          description={search.trim() ? "Aucun interlocuteur ne correspond à cette recherche." : "L'annuaire se remplit avec les projets suivis."}
+        />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {data.map((entry) => {
