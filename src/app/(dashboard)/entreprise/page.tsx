@@ -30,7 +30,7 @@ interface Problem {
 export default function EntrepriseOverviewPage() {
   const { user } = useSession();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["problematiques", "own"],
     queryFn: async () => {
       const res = await apiClient.get<Problem[]>("/problematiques?scope=own");
@@ -70,13 +70,13 @@ export default function EntrepriseOverviewPage() {
 
       <RevealGroup className="grid gap-5 sm:grid-cols-3">
         <RevealItem>
-          <StatCard icon={ClipboardList} label="Problématiques" value={isLoading ? undefined : total} />
+          <StatCard icon={ClipboardList} label="Problématiques" value={isLoading || isError ? undefined : total} />
         </RevealItem>
         <RevealItem>
-          <StatCard icon={CheckCircle2} label="Publiées" value={isLoading ? undefined : published} />
+          <StatCard icon={CheckCircle2} label="Publiées" value={isLoading || isError ? undefined : published} />
         </RevealItem>
         <RevealItem>
-          <StatCard icon={Clock3} label="En attente / en revue" value={isLoading ? undefined : pending} />
+          <StatCard icon={Clock3} label="En attente / en revue" value={isLoading || isError ? undefined : pending} />
         </RevealItem>
       </RevealGroup>
 
@@ -93,6 +93,16 @@ export default function EntrepriseOverviewPage() {
               <Skeleton className="h-14 w-full" />
               <Skeleton className="h-14 w-full" />
             </div>
+          ) : isError ? (
+            <EmptyState
+              title="Impossible de charger vos problématiques"
+              description="La liste n'a pas pu être récupérée. Vérifiez votre connexion puis réessayez."
+              action={
+                <Button variant="outline" onClick={() => refetch()}>
+                  Réessayer
+                </Button>
+              }
+            />
           ) : recent.length === 0 ? (
             <EmptyState
               title="Aucune problématique pour le moment"
@@ -148,7 +158,7 @@ function StatCard({
     <Card>
       <CardContent className="flex items-center gap-4 p-5">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
-          <Icon className="h-5 w-5" />
+          <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
           <p className="text-2xl font-bold text-foreground">{value ?? "–"}</p>

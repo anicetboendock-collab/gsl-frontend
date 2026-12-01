@@ -6,6 +6,8 @@ import { ShieldCheck } from "lucide-react";
 import { IdCard } from "lucide-react";
 import type { ReactNode } from "react";
 import { LayoutDashboard, ClipboardList, PlusCircle, Building2, Calculator, FolderOpen, GraduationCap } from "lucide-react";
+import { useRegistryState } from "@/components/ownership-registry/shared";
+import { withoutClosedRegistry } from "@/lib/registry-nav";
 import { DashboardShell, type DashboardNavItem } from "@/components/layout/dashboard-shell";
 // Lot 1 (Sujets) : rubriques ajoutees seulement si le module est ouvert (SUJETS_ENABLED).
 import { useWithSujetsNav } from "@/components/sujets/use-sujets";
@@ -30,7 +32,8 @@ const NAV_ITEMS: DashboardNavItem[] = [
 ];
 
 export default function EntrepriseLayout({ children }: { children: ReactNode }) {
-  const navItems = useWithSujetsNav(NAV_ITEMS, "entreprise"); // Lot 1
+  const registry = useRegistryState();
+  const navItems = withoutClosedRegistry(useWithSujetsNav(NAV_ITEMS, "entreprise"), registry.data?.enabled); // Lot 1
   return (
     <DashboardShell roleLabel="Espace entreprise" navItems={navItems}>
       {children}

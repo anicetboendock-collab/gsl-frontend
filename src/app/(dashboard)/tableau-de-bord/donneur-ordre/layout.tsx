@@ -1,5 +1,7 @@
 "use client";
 
+import { useRegistryState } from "@/components/ownership-registry/shared";
+import { withoutClosedRegistry } from "@/lib/registry-nav";
 import { Mail, Wrench } from "lucide-react";
 import { IdCard } from "lucide-react";
 import type { ReactNode } from "react";
@@ -44,7 +46,8 @@ const NAV_ITEMS: DashboardNavItem[] = [
 ];
 
 export default function DonneurOrdreLayout({ children }: { children: ReactNode }) {
-  const navItems = useWithSujetsNav(NAV_ITEMS, "donneur-ordre"); // Lot 1
+  const registry = useRegistryState();
+  const navItems = withoutClosedRegistry(useWithSujetsNav(NAV_ITEMS, "donneur-ordre"), registry.data?.enabled); // Lot 1
   return (
     <DashboardShell roleLabel="Espace donneur d'ordre" navItems={navItems}>
       {children}
