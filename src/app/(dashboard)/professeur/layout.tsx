@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 // Module Sujets, Lot 2a.
 import { Library } from "lucide-react";
 import { HeartHandshake } from "lucide-react";
-import { ClipboardCheck, FolderCheck, FolderOpen, Inbox, LayoutDashboard, Lightbulb, UserCog } from "lucide-react";
+import { ClipboardCheck, FolderCheck, FolderOpen, Inbox, LayoutDashboard, Lightbulb, UserCog, Grid3x3 } from "lucide-react";
 import { useWithoutClosedSujets } from "@/components/sujets/use-sujets";
 import {
   DashboardShell,
@@ -41,6 +41,7 @@ const NAV_ITEMS: DashboardNavItem[] = [
   { href: "/professeur/documents", label: "Mes documents", icon: FolderOpen },
   // Dossier v7.5 : rubrique « Vos outils » (sigles, ce que mesure chaque outil, qui voit quoi).
   { href: "/professeur/outils", label: "Vos outils", icon: Wrench },
+  { href: "/guichets", label: "Guichets", icon: Grid3x3 },
   { href: "/professeur/profil", label: "Mon profil", icon: UserCog },
 ];
 

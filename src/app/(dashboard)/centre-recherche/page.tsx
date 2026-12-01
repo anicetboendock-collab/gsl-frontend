@@ -6,7 +6,8 @@ import { useSession } from "@/hooks/use-session";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/misc";
+import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { pluralize } from "@/components/candidate/candidate-stats";
 import { useEndorsementRequests } from "@/components/supervision/endorsement-requests";
 import { CenterStatusBadge, PendingVerificationNotice, useMyCenters } from "@/components/supervision/research-center";
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
@@ -15,7 +16,7 @@ import { ToolsPanel } from "@/components/dashboard/tools-panel";
 
 export default function CentreRechercheOverviewPage() {
   const { user } = useSession();
-  const { data: centers, isLoading } = useMyCenters();
+  const { data: centers, isLoading, isError, refetch } = useMyCenters();
   const { data: pending } = useEndorsementRequests("PENDING");
   const firstName = user?.fullName?.split(" ")[0] ?? "";
 
@@ -42,7 +43,7 @@ export default function CentreRechercheOverviewPage() {
                   ? "Demandes d'accueil"
                   : pending.length === 0
                     ? "Aucune demande en attente"
-                    : `${pending.length} demande${pending.length > 1 ? "s" : ""} en attente de réponse`}
+                    : `${pluralize(pending.length, "demande")} en attente de réponse`}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">Le candidat ne peut soumettre sa candidature qu&apos;après votre accord.</p>
             </div>
@@ -57,6 +58,18 @@ export default function CentreRechercheOverviewPage() {
 
       {isLoading ? (
         <Skeleton className="h-32 w-full" />
+      ) : isError ? (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-foreground">
+          <p>Impossible de charger votre centre de recherche.</p>
+          <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
+        </div>
+      ) : (centers ?? []).length === 0 ? (
+        <EmptyState
+          title="Aucun centre rattaché à votre compte"
+          description="Votre compte sera rattaché à un centre dès l'acceptation d'une invitation, ou par l'administration."
+        />
       ) : (
         (centers ?? []).map((center) => (
           <Card key={center.id}>

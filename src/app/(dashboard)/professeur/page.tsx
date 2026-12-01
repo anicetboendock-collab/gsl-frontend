@@ -3,7 +3,8 @@
 import { ProfessorMatchingPanel } from "@/components/matching/matching-panels";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Inbox, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowRight, ClipboardCheck, Inbox, Lightbulb } from "lucide-react";
+import { mostRecent, pluralize } from "@/components/candidate/candidate-stats";
 import { useEndorsementRequests } from "@/components/supervision/endorsement-requests";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/api-client";
@@ -48,17 +49,12 @@ function usePublishedProblems() {
 
 export default function ProfesseurOverviewPage() {
   const { user } = useSession();
-  const { data: problems, isLoading } = usePublishedProblems();
+  const { data: problems, isLoading, isError, refetch } = usePublishedProblems();
   const { data: pendingRequests } = useEndorsementRequests("PENDING");
 
   const displayName = user?.fullName?.split(" ")[0] || "";
 
-  const recent = [...(problems ?? [])]
-    .sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    )
-    .slice(0, 4);
+  const recent = mostRecent(problems, 4);
 
   return (
     <div className="space-y-8">
@@ -89,7 +85,7 @@ export default function ProfesseurOverviewPage() {
                     ? "Demandes d'encadrement"
                     : pendingRequests.length === 0
                       ? "Aucune demande d'encadrement en attente"
-                      : `${pendingRequests.length} demande${pendingRequests.length > 1 ? "s" : ""} d'encadrement en attente`}
+                      : `${pluralize(pendingRequests.length, "demande")} d'encadrement en attente`}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Les candidats qui vous désignent comme encadreur attendent votre accord pour soumettre leur mémoire.
@@ -112,22 +108,25 @@ export default function ProfesseurOverviewPage() {
       </div>
 
       <Reveal delay={0.05}>
-        <Card className="bg-primary-50/50">
-          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
-              <Sparkles className="h-5 w-5" />
+        <Card>
+          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
+                <ClipboardCheck className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-base font-semibold text-foreground">Suivi des boursiers que vous encadrez</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Consultez le projet, les livrables et les tranches des étudiants et chercheurs dont vous avez accepté
+                  l&apos;encadrement.
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="font-display text-base font-semibold text-foreground">
-                Le suivi des projets encadrés arrive dans une prochaine phase
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                L&apos;évaluation des projets que vous encadrez sera ouverte
-                avec le module projets et jurys. En attendant, les
-                problématiques publiées par les entreprises sont autant de
-                sujets à proposer à vos étudiants.
-              </p>
-            </div>
+            <Link href="/professeur/suivi" className="shrink-0">
+              <Button variant="outline" className="w-full sm:w-auto">
+                Ouvrir le suivi
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       </Reveal>
@@ -153,6 +152,13 @@ export default function ProfesseurOverviewPage() {
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />
         </div>
+      ) : isError ? (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-foreground">
+          <p>Impossible de charger les problématiques publiées.</p>
+          <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
+        </div>
       ) : recent.length === 0 ? (
         <EmptyState
           title="Aucune problématique publiée pour l'instant"
@@ -162,7 +168,7 @@ export default function ProfesseurOverviewPage() {
         <RevealGroup className="grid gap-4 sm:grid-cols-2">
           {recent.map((problem) => (
             <RevealItem key={problem.id}>
-              <Link href="/professeur/problematiques">
+              <Link href={`/professeur/problematiques/${problem.id}`} className="focus-ring block rounded-xl">
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg hover:shadow-primary/5">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-3">
