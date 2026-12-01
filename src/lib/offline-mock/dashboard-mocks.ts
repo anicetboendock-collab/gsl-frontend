@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { MockProfileEntry } from "./profiles";
 import registrationFichesRaw from "./registration-fiches.json";
+import { handleFinanceMockRequest } from "./finance-mocks";
 
 const REGISTRATION_FICHES = registrationFichesRaw as unknown as Record<string, Record<string, unknown>>;
 
@@ -494,6 +495,8 @@ export function handleDashboardMockRequest(
   }
 
   // 7. Finance & Gouvernance (/finances)
+  const financeResponse = handleFinanceMockRequest(norm, _method, activeProfile);
+  if (financeResponse) return financeResponse;
   if (norm === "/finances/contexte") {
     return NextResponse.json({
       data: {
