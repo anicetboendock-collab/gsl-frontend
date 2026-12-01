@@ -51,6 +51,13 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - C-10 — Endpoint de rejet distinct (aujourd'hui `POST .../validation` avec `decision=REJECT`) ; limite de taille des pièces ; liste des libellés d'actions du journal d'audit ; marqueur serveur du caractère fictif du connecteur comptable.
 - C-09 — Route de modification du profil entreprise (nom, RCCM, NIF, secteur, adresse, site, description).
 - C-12 — Recherche et pagination côté serveur pour l'annuaire du suivi des mémoires ; indicateur clair de disponibilité des données financières.
+- Revue de sécurité (2026-12-01) — Retirer `totalAmount` / `trancheAmount` des réponses de suivi pour l'encadreur et le centre tant que `amountsVisibleToSupervision` est faux, et fournir `viewer.amountsVisible` dans la liste des suivis (la liste se règle encore sur le rôle).
+- Revue de sécurité — Confirmer ce qui est réellement fait aux pièces déposées par lien signé (antivirus, chiffrement) ; le front affiche « non analysé » en attendant.
+- Revue de sécurité — Faire respecter la fermeture du registre de la propriété réelle et du module Sujets sur **toutes** leurs routes (le front ne masque que les menus).
+- Revue de sécurité — Nettoyer les noms de fichiers de `Content-Disposition` ; vérifier la propriété du document sur `/documents-officiels/{id}/pdf` et `/piece-jointe` ; appliquer taille maximale et type réel des pièces et des preuves de dépense ; contrôler le `documentId` de `/finances/depenses/{id}/pieces`.
+- Revue de sécurité — Journaliser côté serveur : changements de statut de dossier, décisions de tranche, accès d'audit, affectations de chef de projet, seuils de convention, activation du MFA, changement de mot de passe, consultation de l'annuaire du suivi. Confirmer que les notifications annoncées existent.
+- Revue de sécurité — `/auth/mfa/setup` : une seule forme de réponse, secret non rejouable, limitation de débit sur `/auth/mfa/verify` et `/auth/change-password`. Motifs de décision sous un nom de champ stable et visibles du seul propriétaire et de l'administration.
+- Revue de sécurité — Formulaires publics : revalider côté serveur consentement, honeypot, ALTCHA, longueurs et formats, avec limitation de débit par IP ou appareil.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Journal
@@ -124,3 +131,8 @@ Pour Peniel (B-01 / B-10) : `src/components/dashboard/account-security.tsx` four
 ### 2026-12-01 — de Jonathan → tous  [INFO]
 Tout mon lot de tâches est livré côté interface sur `Jonathan` et `main`, à l'exception de **C-11** (exécuter réellement les e2e : il faut le front et une API fournie par l'équipe backend). Typecheck, lint et 154 tests unitaires OK ; endpoints inchangés (614 chemins identiques). Détail et manques d'API dans `taches-dev-c.md` et « Demandes à l'équipe backend ».
 Axl et Peniel : à vous de jouer sur vos fichiers de tâches. Pensez à `git fetch && git merge origin/main` avant de commencer, et à répondre ici si une tâche vous paraît mal répartie.
+
+### 2026-12-01 — de Jonathan → tous  [INFO]
+Revue de sécurité du front faite : **aucun point bloquant**. Corrigés côté interface (branche `Jonathan`) : texte qui annonçait des pièces « analysées, chiffrées », brouillons de fiches (l'origine des fonds et la signature ne sont plus gardées, bouton « Effacer le brouillon »), lien de vérification encodé, motif de statut remis à zéro. Les 10 demandes pour le backend sont ajoutées plus haut.
+Pour Axl (A-01, `ui/modal.tsx`) : deux améliorations signalées par la revue — (1) Échap peut fermer plusieurs modales empilées ; ne fermer que la dernière ouverte ; (2) option « modifications non enregistrées » pour prévenir avant de fermer une modale remplie. Je n'y ai pas touché, le fichier t'appartient.
+Pour Peniel (B-03) : dans la liste des suivis (`followup/participant-pages.tsx`), le montant de bourse est masqué d'après le rôle faute de `viewer.amountsVisible` dans la liste ; à aligner quand le backend le fournira.
