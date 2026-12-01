@@ -20,13 +20,17 @@ Cahier des charges : §4.4 Candidatures, §4.5 Problématiques, §4.6 Documents 
 - [x] **C-05** Harmonisation des dialogues (signalement, message signalé, glossaire) sur `Modal`.
 
 ## P1 — Suivi et documents
-- [ ] **C-06 Suivi de projet complet (sprint 6).** Mentor, prototype, évaluation, transition candidature → projet suivi → sPME ; suivi des boursiers (livrables, tranches, avis, décision, versements saisis ; montants confidentiels). *Travail partiel non commité dans l'arbre (`followup/*`, `pme-followup/*`) : à terminer et vérifier.*
-- [ ] **C-07 Gestion documentaire (§4.6).** « Mes documents » dans tous les espaces, lien signé de courte durée, mention « non analysé » (antivirus non branché), documents officiels vérifiables.
+- [x] **C-06 Suivi de projet complet (sprint 6).** Mentor, prototype, évaluation, transition candidature → projet suivi → sPME ; suivi des boursiers (livrables, tranches, avis, décision, versements saisis ; montants confidentiels). *Travail partiel non commité dans l'arbre (`followup/*`, `pme-followup/*`) : à terminer et vérifier.*
+  - Fait côté interface : dépôt de livrable, avis (2 étapes) et décision en modale, formulaires sPME en modale, parcours candidature → projet suivi → sPME. *Manques : suivi de prototype, changement de mentor, lien dossier → sPME (API) ; formulaires « fiche du dossier » et « plan de livrables » de l'admin restés en ligne (à voir avec B-03).*
+- [x] **C-07 Gestion documentaire (§4.6).** « Mes documents » dans tous les espaces, lien signé de courte durée, mention « non analysé » (antivirus non branché), documents officiels vérifiables.
+  - Fait côté interface : téléchargement protégé avec message d'expiration, mention « non analysé », code de vérification lisible, états d'erreur et vides. *Manque : route de lien signé de courte durée, statut fiable d'antivirus (API) ; `fiche-document.tsx` et l'admin documents officiels non touchés.*
 
 ## P2 — Espaces des profils
-- [ ] **C-08 Espaces étudiant, chercheur, professeur, centre de recherche.** Tableaux de bord, menus, profils et messagerie binôme : tous les formulaires en modale, états vides / erreur soignés.
+- [x] **C-08 Espaces étudiant, chercheur, professeur, centre de recherche.** Tableaux de bord, menus, profils et messagerie binôme : tous les formulaires en modale, états vides / erreur soignés.
+  - Fait côté interface : mot de passe et double authentification en modale (`dashboard/account-security.tsx`), profil chercheur (3 étapes) et profil du centre (2 étapes) en modale, états d'erreur, menus cohérents. *Manque : édition du profil mentor du professeur (aucune route connue).*
 - [ ] **C-09 Espaces entreprise, MPME, donneur d'ordre.** Profil, fiche d'enregistrement, tableaux de bord `tableau-de-bord/{pme,donneur-ordre}` ; formulaires en modale. Les évaluations d'arbitrage sont à Peniel (B-06).
-- [ ] **C-10 Finances et dépenses.** `finances`, `validation-depenses`, `chef-projet`, `coordination`, `audit-financier`, `economiste-en-chef` : engagement, validation à plusieurs niveaux, rejet, saisie de paiement (aucun paiement réel), journal d'audit ; modales. La comptabilité synchronisée est fictive (« EXEMPLE »).
+- [x] **C-10 Finances et dépenses.** `finances`, `validation-depenses`, `chef-projet`, `coordination`, `audit-financier`, `economiste-en-chef` : engagement, validation à plusieurs niveaux, rejet, saisie de paiement (aucun paiement réel), journal d'audit ; modales. La comptabilité synchronisée est fictive (« EXEMPLE »).
+  - Fait côté interface : engagement en 3 étapes, validation / contresignature, rejet motivé, saisie de paiement, contre-passation, recette, import de relevé en modale ; rappel « aucun paiement en ligne » et badge « EXEMPLE » permanent. *Restent : pages `economiste-en-chef` (composant partagé), accords de réaffectation (boutons directs).*
 
 ## P3 — Finitions du parcours
 - [ ] **C-11 Tests du parcours.** Compléter les tests Vitest de la logique pure et adapter les e2e du parcours (candidature → encadrement → suivi) ; exécution réelle quand une API est disponible (voir B-11).

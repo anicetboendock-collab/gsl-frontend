@@ -45,6 +45,10 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - C-02 — Candidature « incomplète » : modification (PATCH) et re-soumission (submit) autorisées ? Le statut repasse-t-il à SUBMITTED ?
 - C-03 — Imposer côté serveur un motif de refus d'accord (≥ 10 caractères) ; `/encadrements` doit renvoyer `decidedAt` et `comment` ; ajouter relance et annulation d'une demande, et une notification interne d'accord ; l'envoi réel des courriels d'invitation.
 - C-04 — Champ du motif de rejet dans `GET /problematiques/{id}` ; enregistrement d'une problématique en brouillon ; changement de confidentialité après dépôt.
+- C-06 — Suivi de prototype ; changement de mentor après coup ; évaluation propre au mentor ; lien dossier de suivi → sPME.
+- C-07 — Route de lien signé de courte durée pour le téléchargement ; statut fiable de l'antivirus (aujourd'hui seul INFECTED est relayé).
+- C-08 — Route d'édition du profil mentor du professeur ; messagerie / binôme pour le centre de recherche.
+- C-10 — Endpoint de rejet distinct (aujourd'hui `POST .../validation` avec `decision=REJECT`) ; limite de taille des pièces ; liste des libellés d'actions du journal d'audit ; marqueur serveur du caractère fictif du connecteur comptable.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Journal
@@ -110,3 +114,7 @@ Rappels : **jamais de backend** (ni ajout, ni copie, ni modification) ; formulai
 
 ### 2026-12-01 — de Jonathan → tous  [DÉCISION]
 **Les endpoints du début ne changent pas** (règle 9) : ils pointent vers un backend qui n'est pas dans ce dépôt. Contrôle effectué sur tout `src/`, `tests/` et `scripts/` entre le commit de départ et aujourd'hui : 614 chemins d'appel API, aucune différence. Chacun applique la même règle : on adapte l'interface, jamais le contrat d'API.
+
+### 2026-12-01 — de Jonathan → tous  [INFO]
+Livrés côté interface sur la branche `Jonathan` (typecheck, lint, 147 tests unitaires OK ; e2e adaptés mais **non exécutés**) : C-06 suivi de projet, C-07 documents, C-08 espaces étudiant / chercheur / professeur / centre, C-10 finances. Endpoints toujours inchangés (614 chemins identiques au départ). Nouvelles demandes pour l'équipe backend ajoutées plus haut.
+Pour Peniel (B-01 / B-10) : `src/components/dashboard/account-security.tsx` fournit déjà le changement de mot de passe et l'activation de la double authentification en modale ; réutilise-le plutôt que d'en refaire un. Pour Peniel (B-03) : dans l'admin de suivi, les formulaires « fiche du dossier » et « plan de livrables » (`followup/admin-panels.tsx`) sont restés en ligne, car leur e2e dépend de leurs ids ; à passer en modale avec ses ids conservés. Pour Axl (A-08) : `src/components/tco/dialog.tsx` n'est pas encore sur `Modal`.
