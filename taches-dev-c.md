@@ -28,13 +28,16 @@ Cahier des charges : §4.4 Candidatures, §4.5 Problématiques, §4.6 Documents 
 ## P2 — Espaces des profils
 - [x] **C-08 Espaces étudiant, chercheur, professeur, centre de recherche.** Tableaux de bord, menus, profils et messagerie binôme : tous les formulaires en modale, états vides / erreur soignés.
   - Fait côté interface : mot de passe et double authentification en modale (`dashboard/account-security.tsx`), profil chercheur (3 étapes) et profil du centre (2 étapes) en modale, états d'erreur, menus cohérents. *Manque : édition du profil mentor du professeur (aucune route connue).*
-- [ ] **C-09 Espaces entreprise, MPME, donneur d'ordre.** Profil, fiche d'enregistrement, tableaux de bord `tableau-de-bord/{pme,donneur-ordre}` ; formulaires en modale. Les évaluations d'arbitrage sont à Peniel (B-06).
+- [x] **C-09 Espaces entreprise, MPME, donneur d'ordre.** Profil, fiche d'enregistrement, tableaux de bord `tableau-de-bord/{pme,donneur-ordre}` ; formulaires en modale. Les évaluations d'arbitrage sont à Peniel (B-06).
+  - Fait côté interface : mot de passe en modale (`ChangePasswordCard`), état d'erreur de la liste, entrées « Propriété réelle » masquées tant que le registre est fermé. *Manque : modification du profil entreprise (aucune route).*
 - [x] **C-10 Finances et dépenses.** `finances`, `validation-depenses`, `chef-projet`, `coordination`, `audit-financier`, `economiste-en-chef` : engagement, validation à plusieurs niveaux, rejet, saisie de paiement (aucun paiement réel), journal d'audit ; modales. La comptabilité synchronisée est fictive (« EXEMPLE »).
   - Fait côté interface : engagement en 3 étapes, validation / contresignature, rejet motivé, saisie de paiement, contre-passation, recette, import de relevé en modale ; rappel « aucun paiement en ligne » et badge « EXEMPLE » permanent. *Restent : pages `economiste-en-chef` (composant partagé), accords de réaffectation (boutons directs).*
 
 ## P3 — Finitions du parcours
 - [ ] **C-11 Tests du parcours.** Compléter les tests Vitest de la logique pure et adapter les e2e du parcours (candidature → encadrement → suivi) ; exécution réelle quand une API est disponible (voir B-11).
-- [ ] **C-12 Suivi des mémoires et des PME (`suivi-memoire`, `suivi-pme`).** Fils d'échange, validation de conformité d'une tranche, annuaire, indicateurs ; formulaires en modale.
+  - *Avancement : 154 tests Vitest passent (logique pure de chaque tâche) ; les e2e du parcours sont adaptés aux modales mais **jamais exécutés** (il faut le front et une API fournie par l'équipe backend). Reste : les exécuter et corriger les sélecteurs éventuels.*
+- [x] **C-12 Suivi des mémoires et des PME (`suivi-memoire`, `suivi-pme`).** Fils d'échange, validation de conformité d'une tranche, annuaire, indicateurs ; formulaires en modale.
+  - Fait côté interface : fil d'échange en modale, page « Sujets et portefeuilles » fermée et retirée du menu, indicateurs et annuaire avec états d'erreur, recherche d'annuaire, encadré « aucun paiement réel » à la validation d'une tranche. *Restent : « Messages signalés » et « Signalements de fiches » (composants hors périmètre).*
 
 ## Ne pas faire / à ne pas présenter comme disponible
 Backend (`backend/`, `mobile/`, Ansible, jobs backend de la CI) ; modules fermés (Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct, page Santé mentale) ; tout ce qui repose sur courriel, SMS, paiement en ligne ou antivirus (voir `docs/livrables/fonctions-plateforme-2026-11-25.md`, catégories B et C).

@@ -49,6 +49,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - C-07 — Route de lien signé de courte durée pour le téléchargement ; statut fiable de l'antivirus (aujourd'hui seul INFECTED est relayé).
 - C-08 — Route d'édition du profil mentor du professeur ; messagerie / binôme pour le centre de recherche.
 - C-10 — Endpoint de rejet distinct (aujourd'hui `POST .../validation` avec `decision=REJECT`) ; limite de taille des pièces ; liste des libellés d'actions du journal d'audit ; marqueur serveur du caractère fictif du connecteur comptable.
+- C-09 — Route de modification du profil entreprise (nom, RCCM, NIF, secteur, adresse, site, description).
+- C-12 — Recherche et pagination côté serveur pour l'annuaire du suivi des mémoires ; indicateur clair de disponibilité des données financières.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Journal
@@ -118,3 +120,7 @@ Rappels : **jamais de backend** (ni ajout, ni copie, ni modification) ; formulai
 ### 2026-12-01 — de Jonathan → tous  [INFO]
 Livrés côté interface sur la branche `Jonathan` (typecheck, lint, 147 tests unitaires OK ; e2e adaptés mais **non exécutés**) : C-06 suivi de projet, C-07 documents, C-08 espaces étudiant / chercheur / professeur / centre, C-10 finances. Endpoints toujours inchangés (614 chemins identiques au départ). Nouvelles demandes pour l'équipe backend ajoutées plus haut.
 Pour Peniel (B-01 / B-10) : `src/components/dashboard/account-security.tsx` fournit déjà le changement de mot de passe et l'activation de la double authentification en modale ; réutilise-le plutôt que d'en refaire un. Pour Peniel (B-03) : dans l'admin de suivi, les formulaires « fiche du dossier » et « plan de livrables » (`followup/admin-panels.tsx`) sont restés en ligne, car leur e2e dépend de leurs ids ; à passer en modale avec ses ids conservés. Pour Axl (A-08) : `src/components/tco/dialog.tsx` n'est pas encore sur `Modal`.
+
+### 2026-12-01 — de Jonathan → tous  [INFO]
+Tout mon lot de tâches est livré côté interface sur `Jonathan` et `main`, à l'exception de **C-11** (exécuter réellement les e2e : il faut le front et une API fournie par l'équipe backend). Typecheck, lint et 154 tests unitaires OK ; endpoints inchangés (614 chemins identiques). Détail et manques d'API dans `taches-dev-c.md` et « Demandes à l'équipe backend ».
+Axl et Peniel : à vous de jouer sur vos fichiers de tâches. Pensez à `git fetch && git merge origin/main` avant de commencer, et à répondre ici si une tâche vous paraît mal répartie.
