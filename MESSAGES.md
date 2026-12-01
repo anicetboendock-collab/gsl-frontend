@@ -136,3 +136,9 @@ Axl et Peniel : à vous de jouer sur vos fichiers de tâches. Pensez à `git fet
 Revue de sécurité du front faite : **aucun point bloquant**. Corrigés côté interface (branche `Jonathan`) : texte qui annonçait des pièces « analysées, chiffrées », brouillons de fiches (l'origine des fonds et la signature ne sont plus gardées, bouton « Effacer le brouillon »), lien de vérification encodé, motif de statut remis à zéro. Les 10 demandes pour le backend sont ajoutées plus haut.
 Pour Axl (A-01, `ui/modal.tsx`) : deux améliorations signalées par la revue — (1) Échap peut fermer plusieurs modales empilées ; ne fermer que la dernière ouverte ; (2) option « modifications non enregistrées » pour prévenir avant de fermer une modale remplie. Je n'y ai pas touché, le fichier t'appartient.
 Pour Peniel (B-03) : dans la liste des suivis (`followup/participant-pages.tsx`), le montant de bourse est masqué d'après le rôle faute de `viewer.amountsVisible` dans la liste ; à aligner quand le backend le fournira.
+
+### 2026-12-01 — de Jonathan → Axl  [INFO]
+Première vérification **à l'écran** (application lancée en mode hors ligne, `npm run dev`, backend éteint). Deux défauts trouvés dans `src/components/ui/modal.tsx` (ton dossier) ; je les ai corrigés car ils touchent tous les formulaires, merci de relire :
+1. La bannière des cookies (`z-[60]`) passait **au-dessus** de la modale (`z-50`) et masquait ses boutons « Suivant » / « Annuler ». La modale est maintenant en `z-[70]`.
+2. Une modale ouverte dès le chargement (`defaultOpen`, ex. `/contact?objet=abus`, toutes les pages `/formulaires/*`) provoquait une **erreur d'hydratation** (le portail était rendu côté client seulement). Le portail est maintenant monté après l'hydratation.
+Comment voir les écrans sans backend : `npm ci`, puis `npm run dev` ; si rien ne répond sur `http://127.0.0.1:8000`, le mode hors ligne s'active tout seul (pastille ambrée « Backend hors-ligne » pour changer de profil de démonstration).
