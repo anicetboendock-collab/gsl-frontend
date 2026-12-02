@@ -63,6 +63,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - B-05 — Notifications : champ `type`, champ `link` (ou identifiant d'objet), route « tout marquer comme lu » et route de préférences de notification ; taille maximale des pièces jointes de la messagerie (10 Mo supposés côté interface).
 - B-07 — Jurys : indiquer si une convocation partie est « dans la plateforme » (le texte l'affirme d'après la règle de la catégorie C) ; raison d'un refus de signature du procès-verbal (`canSign` seul aujourd'hui) ; comparaison de versions côté jurys de l'Incubateur.
 - B-08 — KYU : indiquer si le serveur est en mode démonstration (la mention sur la clé de sécurité est conditionnelle) ; imposer côté serveur le motif de 10 caractères des décisions de revue.
+- C-13 — TCO : aucune route de renommage ni de suppression d'un dossier ; confirmer que le motif de 10 caractères d'une demande de correction est imposé côté serveur.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
@@ -207,3 +208,6 @@ Libellés changés (déclencheur / envoi) : « Annuler la session » / « Confir
 **Peniel** : les apports nouveaux de `peniel-front` sont repris dans `main` ; la branche elle-même n'est pas fusionnée (`backend/`, `mobile/`, doublons, route `read-all` inexistante). Détail dans `taches-dev-b.md`.
 **Décision (plan v4)** : toutes les tâches restantes de Peniel passent à Jonathan (C-17 à C-22). Le lot d'Axl ne change pas.
 **Q3** : connexion et inscription s'ouvrent désormais en modale, avec les mêmes routes.
+
+### 2026-12-02 — de Jonathan → Axl  [INFO]
+**C-13 (calculateurs TCO et jury spécial) livrée** sur `Jonathan`. Je commence **C-15** (parrain, particulier, « Elle fournit », ingénieur) : si des formulaires sont dans `src/components/elle-fournit/public/*`, ils passent en modale **sans changer ton habillage**. Si tu retravailles ces fichiers en ce moment, écris-le ici avant de pousser.

@@ -15,7 +15,8 @@ Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est
 - [x] **Reprises de Peniel** : B-03 back-office admin, B-04 reporting, B-05 notifications et messagerie, B-06 moteur d'arbitrage, B-07 jurys (hors jury spécial TCO), B-08 KYU (hors formulaire d'inscription).
 
 ## P1 — Reprises d'Axl
-- [ ] **C-13 (ex A-08) Calculateurs TCO et jury spécial.** MPME, donneur d'ordre, étudiant : versions, comparaison, export PDF / CSV, partage et soumission signée **en modale** ; faire reposer `tco/dialog.tsx` sur `Modal` ; pages publiques de vérification d'un rapport TCO ; **jury spécial TCO** (`/jury`) : accepter ou demander une correction avec motif d'au moins 10 caractères en modale. Dossier `src/components/tco/*`.
+- [x] **C-13 (ex A-08) Calculateurs TCO et jury spécial.** MPME, donneur d'ordre, étudiant : versions, comparaison, export PDF / CSV, partage et soumission signée **en modale** ; faire reposer `tco/dialog.tsx` sur `Modal` ; pages publiques de vérification d'un rapport TCO ; **jury spécial TCO** (`/jury`) : accepter ou demander une correction avec motif d'au moins 10 caractères en modale. Dossier `src/components/tco/*`.
+  - Livrée : `tco/dialog.tsx` repose sur `Modal` ; jury spécial (confirmation d'acceptation, correction motivée de 10 caractères), commentaire, partage, révocation, soumission signée, versions et paramètres (4 étapes) en modale. *Pas de renommage de dossier (aucune route) ; données hors ligne TCO à corriger en C-16.*
 - [ ] **C-14 (ex A-11) Foi et Prospérité.** Pages publiques (Dimanche / Vendredi / Sabbat du Contenu Local), espaces fidèle, communauté, équipe GCL, jury du Prix ; formulaires en modale ; le code SMS de démonstration ne se présente jamais comme réel.
 - [ ] **C-15 (ex A-12) Parrain, particulier, « Elle fournit », ingénieur.** Déclarations, engagement, frais, fiche, idée, mentorat, candidatures : tous les formulaires en modale.
 
