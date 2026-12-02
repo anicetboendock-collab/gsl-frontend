@@ -1,17 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, Copy, Download, Eye, FileText, MessageSquare, ShieldCheck } from "lucide-react";
+import { FormError, QueryState } from "@/components/admin-programme/kit";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/tco/dialog";
 import { useTcoComments, useTcoHistory, useTcoVersions } from "@/components/tco/queries";
+import { MIN_CORRECTION_REASON, validateComment, validateDecision, type TcoDecision } from "@/lib/tco-forms";
 import {
   DECLARATION_TEXT,
   flattenFields,
@@ -81,9 +82,22 @@ export function VersionsPanel({
   viewing: number | null;
   onView: (n: number | null) => void;
 }) {
-  const { data, isLoading } = useTcoVersions(dossier.id);
-  if (isLoading) return <Skeleton className="h-32 w-full" />;
-  if (!data?.length) return <EmptyState title="Aucune version enregistrée" description="Chaque enregistrement crée une version figée, jamais modifiée." />;
+  const { data, isLoading, error, refetch } = useTcoVersions(dossier.id);
+  if (isLoading || error || !data?.length) {
+    return (
+      <QueryState
+        isLoading={isLoading}
+        error={error}
+        onRetry={() => void refetch()}
+        isEmpty
+        emptyTitle="Aucune version enregistrée"
+        emptyDescription="Chaque enregistrement crée une version figée, jamais modifiée."
+        skeletonCount={2}
+      >
+        {null}
+      </QueryState>
+    );
+  }
   return (
     <ol className="space-y-3">
       {data.map((v) => (
@@ -132,9 +146,22 @@ export function VersionsPanel({
 // --- Historique -------------------------------------------------------------------------------
 
 export function HistoryPanel({ dossierId }: { dossierId: string }) {
-  const { data, isLoading } = useTcoHistory(dossierId);
-  if (isLoading) return <Skeleton className="h-32 w-full" />;
-  if (!data?.length) return <EmptyState title="Aucun historique" description="L'historique se remplit à chaque version enregistrée." />;
+  const { data, isLoading, error, refetch } = useTcoHistory(dossierId);
+  if (isLoading || error || !data?.length) {
+    return (
+      <QueryState
+        isLoading={isLoading}
+        error={error}
+        onRetry={() => void refetch()}
+        isEmpty
+        emptyTitle="Aucun historique"
+        emptyDescription="L'historique se remplit à chaque version enregistrée."
+        skeletonCount={2}
+      >
+        {null}
+      </QueryState>
+    );
+  }
   return (
     <div className="overflow-x-auto rounded-xl border border-border bg-surface">
       <table className="table-stack w-full text-sm" data-testid="tco-history">
@@ -180,19 +207,23 @@ export function HistoryPanel({ dossierId }: { dossierId: string }) {
 // --- Echanges -------------------------------------------------------------------------------
 
 export function CommentsPanel({ dossier, schema }: { dossier: TcoDossierDetail; schema: TcoSchema | undefined }) {
-  const { data, isLoading } = useTcoComments(dossier.id);
+  const { data, isLoading, error, refetch } = useTcoComments(dossier.id);
   const queryClient = useQueryClient();
   const toast = useToast();
+  const [open, setOpen] = useState(false);
   const [body, setBody] = useState("");
   const [fieldPath, setFieldPath] = useState("");
   const [onVersion, setOnVersion] = useState(true);
   const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const fields = useMemo(() => (schema ? flattenFields(schema) : []), [schema]);
   const labelOf = useMemo(() => new Map(fields.map((f) => [f.path, f.label])), [fields]);
+  const invalid = validateComment(body);
 
   async function send() {
-    if (body.trim().length < 2) return;
+    if (invalid) return;
     setSending(true);
+    setFailure(null);
     try {
       await apiClient.post(`/tco/dossiers/${dossier.id}/commentaires`, {
         body: body.trim(),
@@ -201,10 +232,12 @@ export function CommentsPanel({ dossier, schema }: { dossier: TcoDossierDetail; 
       });
       setBody("");
       setFieldPath("");
+      setOpen(false);
       toast.push({ variant: "success", title: "Commentaire publié" });
       await queryClient.invalidateQueries({ queryKey: ["tco", "dossier", dossier.id, "commentaires"] });
-    } catch (error) {
-      toast.push({ variant: "error", title: "Commentaire non publié", description: errorMessage(error) });
+    } catch (err) {
+      setFailure(errorMessage(err));
+      toast.push({ variant: "error", title: "Commentaire non publié", description: errorMessage(err) });
     } finally {
       setSending(false);
     }
@@ -212,13 +245,31 @@ export function CommentsPanel({ dossier, schema }: { dossier: TcoDossierDetail; 
 
   return (
     <div className="space-y-4">
-      {isLoading ? (
-        <Skeleton className="h-24 w-full" />
-      ) : !data?.length ? (
-        <EmptyState title="Aucun échange pour l'instant" description="Le porteur, l'encadrement et le Jury Spécial échangent ici sur les hypothèses." />
-      ) : (
+      {dossier.canComment && (
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            onClick={() => {
+              setFailure(null);
+              setOpen(true);
+            }}
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden />
+            Ajouter un commentaire
+          </Button>
+        </div>
+      )}
+      <QueryState
+        isLoading={isLoading}
+        error={error}
+        onRetry={() => void refetch()}
+        isEmpty={!data?.length}
+        emptyTitle="Aucun échange pour l'instant"
+        emptyDescription="Le porteur, l'encadrement et le Jury Spécial échangent ici sur les hypothèses."
+        skeletonCount={1}
+      >
         <ol className="space-y-3" data-testid="tco-comments">
-          {data.map((c) => (
+          {(data ?? []).map((c) => (
             <li key={c.id} className="rounded-xl border border-border bg-surface p-4">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
                 <span className="font-semibold text-foreground">{c.authorName}</span>
@@ -226,29 +277,44 @@ export function CommentsPanel({ dossier, schema }: { dossier: TcoDossierDetail; 
                 <span className="text-xs text-muted-foreground">{formatDateTime(c.createdAt)}</span>
                 {c.versionNumber && <span className="text-xs text-muted-foreground">· version {c.versionNumber}</span>}
               </div>
-              {c.fieldPath && (
-                <p className="mt-1 text-xs text-primary-700">
-                  À propos de : {labelOf.get(c.fieldPath) ?? c.fieldPath}
-                </p>
-              )}
+              {c.fieldPath && <p className="mt-1 text-xs text-primary-700">À propos de : {labelOf.get(c.fieldPath) ?? c.fieldPath}</p>}
               <p className="mt-2 whitespace-pre-line text-sm text-foreground">{c.body}</p>
             </li>
           ))}
         </ol>
-      )}
+      </QueryState>
       {dossier.canComment && (
-        <div className="rounded-xl border border-border bg-surface p-4">
-          <label htmlFor="tco-comment" className="text-sm font-medium text-foreground">
-            Votre commentaire
-          </label>
-          <textarea
-            id="tco-comment"
-            value={body}
-            maxLength={4000}
-            onChange={(e) => setBody(e.target.value)}
-            className="focus-ring mt-1 min-h-[96px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
-          />
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          locked={sending}
+          title="Ajouter un commentaire"
+          description="Un commentaire publié ne peut pas être modifié : pour le corriger, publiez-en un nouveau."
+          footer={
+            <>
+              <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={sending}>
+                Annuler
+              </Button>
+              <Button type="button" onClick={send} loading={sending} disabled={Boolean(invalid)}>
+                <MessageSquare className="h-4 w-4" aria-hidden />
+                Publier le commentaire
+              </Button>
+            </>
+          }
+        >
+          <div className="space-y-3">
+            <div>
+              <label htmlFor="tco-comment" className="text-sm font-medium text-foreground">
+                Votre commentaire
+              </label>
+              <textarea
+                id="tco-comment"
+                value={body}
+                maxLength={4000}
+                onChange={(e) => setBody(e.target.value)}
+                className="focus-ring mt-1 min-h-[96px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+              />
+            </div>
             <div className="min-w-0">
               <label htmlFor="tco-comment-field" className="text-sm font-medium text-foreground">
                 Hypothèse concernée (facultatif)
@@ -257,7 +323,7 @@ export function CommentsPanel({ dossier, schema }: { dossier: TcoDossierDetail; 
                 id="tco-comment-field"
                 value={fieldPath}
                 onChange={(e) => setFieldPath(e.target.value)}
-                className="focus-ring mt-1 h-9 w-full min-w-0 rounded-lg border border-border bg-surface px-2.5 text-sm"
+                className="focus-ring mt-1 h-10 w-full min-w-0 rounded-lg border border-border bg-surface px-2.5 text-sm"
               >
                 <option value="">Le dossier dans son ensemble</option>
                 {fields.map((f) => (
@@ -268,19 +334,14 @@ export function CommentsPanel({ dossier, schema }: { dossier: TcoDossierDetail; 
               </select>
             </div>
             {dossier.latestVersionNumber && (
-              <label className="flex items-center gap-2 self-end text-sm text-foreground">
+              <label className="flex items-center gap-2 text-sm text-foreground">
                 <input type="checkbox" checked={onVersion} onChange={(e) => setOnVersion(e.target.checked)} className="h-4 w-4" />
                 Viser la version {dossier.latestVersionNumber}
               </label>
             )}
           </div>
-          <div className="mt-3 flex justify-end">
-            <Button type="button" onClick={send} loading={sending} disabled={body.trim().length < 2}>
-              <MessageSquare className="h-4 w-4" aria-hidden />
-              Publier le commentaire
-            </Button>
-          </div>
-        </div>
+          <FormError message={failure} />
+        </Modal>
       )}
     </div>
   );
@@ -347,25 +408,42 @@ export function SignaturesPanel({ dossier }: { dossier: TcoDossierDetail }) {
 
 export function DecisionPanel({ dossier, onDone }: { dossier: TcoDossierDetail; onDone: () => void }) {
   const toast = useToast();
-  const [comment, setComment] = useState("");
-  const [pending, setPending] = useState<"REQUEST_CHANGES" | "ACCEPT" | null>(null);
-  const tooShort = comment.trim().length < 10;
+  const [decision, setDecision] = useState<TcoDecision>("ACCEPT");
+  const [open, setOpen] = useState(false);
+  // Un texte par type de décision : un motif de correction n'est jamais repris à l'acceptation.
+  const [comments, setComments] = useState<Record<TcoDecision, string>>({ ACCEPT: "", REQUEST_CHANGES: "" });
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const comment = comments[decision];
+  const correction = decision === "REQUEST_CHANGES";
+  const invalid = validateDecision(decision, comment);
+  const missing = MIN_CORRECTION_REASON - comment.trim().length;
 
-  async function decide(decision: "REQUEST_CHANGES" | "ACCEPT") {
-    setPending(decision);
+  function start(next: TcoDecision) {
+    setDecision(next);
+    setFailure(null);
+    setOpen(true);
+  }
+
+  async function decide() {
+    if (invalid) return;
+    setSending(true);
+    setFailure(null);
     try {
       await apiClient.post(`/tco/dossiers/${dossier.id}/decision`, { decision, comment: comment.trim() });
       toast.push({
         variant: "success",
-        title: decision === "ACCEPT" ? "Dossier accepté" : "Correction demandée",
-        description: "Le porteur est prévenu.",
+        title: correction ? "Correction demandée" : "Dossier accepté",
+        description: "La décision est enregistrée ; le porteur est prévenu dans la plateforme.",
       });
-      setComment("");
+      setComments({ ACCEPT: "", REQUEST_CHANGES: "" });
+      setOpen(false);
       onDone();
     } catch (error) {
+      setFailure(errorMessage(error));
       toast.push({ variant: "error", title: "Décision non enregistrée", description: errorMessage(error) });
     } finally {
-      setPending(null);
+      setSending(false);
     }
   }
 
@@ -377,27 +455,55 @@ export function DecisionPanel({ dossier, onDone }: { dossier: TcoDossierDetail; 
       <p className="mt-1 text-sm text-muted-foreground">
         Une demande de correction rouvre le dossier au porteur ; son motif (10 caractères au moins) lui est transmis.
       </p>
-      <label htmlFor="tco-decision-comment" className="mt-3 block text-sm font-medium text-foreground">
-        Motif ou observations
-      </label>
-      <textarea
-        id="tco-decision-comment"
-        value={comment}
-        maxLength={4000}
-        onChange={(e) => setComment(e.target.value)}
-        className="focus-ring mt-1 min-h-[88px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
-      />
-      {tooShort && comment.length > 0 && (
-        <p className="mt-1 text-xs text-warning">Encore {10 - comment.trim().length} caractère(s) pour motiver une demande de correction.</p>
-      )}
       <div className="mt-3 flex flex-wrap justify-end gap-2">
-        <Button type="button" variant="outline" onClick={() => decide("REQUEST_CHANGES")} disabled={tooShort || pending !== null} loading={pending === "REQUEST_CHANGES"}>
+        <Button type="button" variant="outline" onClick={() => start("REQUEST_CHANGES")}>
           Demander une correction
         </Button>
-        <Button type="button" onClick={() => decide("ACCEPT")} disabled={pending !== null} loading={pending === "ACCEPT"}>
+        <Button type="button" onClick={() => start("ACCEPT")}>
           Accepter le dossier
         </Button>
       </div>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        locked={sending}
+        title={`${correction ? "Correction de" : "Acceptation de"} la version ${dossier.latestVersionNumber}`}
+        description={
+          correction
+            ? "Le dossier est rouvert au porteur, qui devra enregistrer et signer une nouvelle version."
+            : "L'acceptation est définitive : le dossier ne pourra plus être modifié."
+        }
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={sending}>
+              Annuler
+            </Button>
+            <Button type="button" onClick={decide} loading={sending} disabled={Boolean(invalid)}>
+              {correction ? "Envoyer la demande de correction" : "Confirmer l'acceptation"}
+            </Button>
+          </>
+        }
+      >
+        <label htmlFor="tco-decision-comment" className="block text-sm font-medium text-foreground">
+          Motif ou observations
+        </label>
+        <textarea
+          id="tco-decision-comment"
+          value={comment}
+          maxLength={4000}
+          onChange={(e) => setComments((c) => ({ ...c, [decision]: e.target.value }))}
+          aria-describedby="tco-decision-help"
+          className="focus-ring mt-1 min-h-[112px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+        />
+        <p id="tco-decision-help" className="mt-1 text-xs text-muted-foreground">
+          {!correction
+            ? "Facultatif pour une acceptation."
+            : missing > 0
+              ? `Obligatoire : encore ${missing} caractère(s) pour motiver la demande de correction.`
+              : "Ce motif sera transmis au porteur."}
+        </p>
+        <FormError message={failure} />
+      </Modal>
     </section>
   );
 }
@@ -420,18 +526,28 @@ export function SubmitDialog({
   const toast = useToast();
   const [accepted, setAccepted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const latest = dossier.latestVersion;
 
+  // La déclaration doit être cochée à chaque ouverture : jamais de consentement mémorisé.
+  useEffect(() => {
+    if (open) {
+      setAccepted(false);
+      setFailure(null);
+    }
+  }, [open]);
+
   async function submit() {
-    if (!latest) return;
+    if (!latest || !accepted) return;
     setSending(true);
+    setFailure(null);
     try {
       await apiClient.post(`/tco/dossiers/${dossier.id}/soumettre`, { version: latest.number, declaration: true });
       toast.push({ variant: "success", title: "Dossier soumis au Jury Spécial", description: `Version ${latest.number} signée.` });
-      setAccepted(false);
       onSubmitted();
       onClose();
     } catch (error) {
+      setFailure(errorMessage(error));
       toast.push({ variant: "error", title: "Soumission refusée", description: errorMessage(error) });
     } finally {
       setSending(false);
@@ -439,7 +555,23 @@ export function SubmitDialog({
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Signer et soumettre au Jury Spécial">
+    <Modal
+      open={open}
+      onClose={onClose}
+      locked={sending}
+      title="Signer et soumettre au Jury Spécial"
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose} disabled={sending}>
+            Annuler
+          </Button>
+          <Button type="button" onClick={submit} disabled={!accepted || !latest} loading={sending}>
+            <ShieldCheck className="h-4 w-4" aria-hidden />
+            Signer et soumettre
+          </Button>
+        </>
+      }
+    >
       {latest && (
         <div className="space-y-4 text-sm">
           <p className="text-muted-foreground">
@@ -462,17 +594,9 @@ export function SubmitDialog({
             <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
             <span>{DECLARATION_TEXT}</span>
           </label>
-          <div className="flex flex-wrap justify-end gap-2">
-            <Button type="button" variant="ghost" onClick={onClose}>
-              Annuler
-            </Button>
-            <Button type="button" onClick={submit} disabled={!accepted} loading={sending}>
-              <ShieldCheck className="h-4 w-4" aria-hidden />
-              Signer et soumettre
-            </Button>
-          </div>
         </div>
       )}
+      <FormError message={failure} />
     </Modal>
   );
 }

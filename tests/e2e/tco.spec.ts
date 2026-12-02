@@ -77,15 +77,18 @@ test("donneur d'ordre : versions, historique, exports, signature, correction du 
   // Le Jury lit les resultats enregistres avec la version soumise (cout d'arret 1 200 USD/h).
   await expect(reviewer.page.getByTestId("tco-verdict").first()).toContainText(fr("1 138 498"));
   await reviewer.page.getByRole("tab", { name: "Échanges" }).click();
+  await reviewer.page.getByRole("button", { name: "Ajouter un commentaire" }).click();
   await reviewer.page.getByLabel("Votre commentaire").fill("Le coût horaire d'arrêt a doublé entre les versions 1 et 2 : sur quelle base ?");
   await reviewer.page.getByLabel("Hypothèse concernée (facultatif)").selectOption("hypotheses.settings.arret");
   await reviewer.page.getByRole("button", { name: "Publier le commentaire" }).click();
   await expect(reviewer.page.getByTestId("tco-comments")).toContainText("À propos de : Coût d'une heure d'arrêt");
-  const decision = reviewer.page.getByLabel("Motif ou observations");
-  await decision.fill("Incomplet");
-  await expect(reviewer.page.getByRole("button", { name: "Demander une correction" })).toBeDisabled();
-  await decision.fill("Justifiez le coût d'une heure d'arrêt par les données de production de l'usine.");
   await reviewer.page.getByRole("button", { name: "Demander une correction" }).click();
+  const decision = reviewer.page.getByLabel("Motif ou observations");
+  const send = reviewer.page.getByRole("button", { name: "Envoyer la demande de correction" });
+  await decision.fill("Incomplet");
+  await expect(send).toBeDisabled();
+  await decision.fill("Justifiez le coût d'une heure d'arrêt par les données de production de l'usine.");
+  await send.click();
   await expect(reviewer.page.getByTestId("tco-status")).toHaveText("Correction demandée");
 
   // Le porteur voit la demande, corrige, enregistre la version 3 et soumet a nouveau.
@@ -103,6 +106,7 @@ test("donneur d'ordre : versions, historique, exports, signature, correction du 
   await reviewer.page.reload();
   await expect(reviewer.page.getByTestId("tco-status")).toHaveText("Soumis au Jury Spécial");
   await reviewer.page.getByRole("button", { name: "Accepter le dossier" }).click();
+  await reviewer.page.getByRole("button", { name: "Confirmer l'acceptation" }).click();
   await expect(reviewer.page.getByTestId("tco-status")).toHaveText("Accepté");
 
   const final = await readDossier(page, id);
@@ -180,6 +184,8 @@ test("paramètres de référence : une nouvelle version s'applique aux nouveaux 
   const current = Number((await active.textContent())!.slice(1));
   expect(current).toBeGreaterThanOrEqual(before);
   await adminSession.page.getByRole("button", { name: "Publier une nouvelle version" }).click();
+  // Modale à étapes : surcoûts, risques locaux, valeurs de référence, puis motif.
+  for (let step = 0; step < 3; step++) await adminSession.page.getByRole("button", { name: "Suivant" }).click();
   await adminSession.page.getByLabel("Motif de la nouvelle version (obligatoire)").fill("Recette E2E : republication à valeurs identiques");
   await adminSession.page.getByRole("button", { name: `Publier la version ${current + 1}` }).click();
   await expect(active).toHaveText(`v${current + 1}`);

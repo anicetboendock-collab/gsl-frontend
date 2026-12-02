@@ -2,8 +2,10 @@
 
 import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
-import { Skeleton } from "@/components/ui/misc";
+import { Button } from "@/components/ui/button";
+import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useTcoTools } from "@/components/tco/queries";
+import { ApiClientError, errorMessage } from "@/lib/api-client";
 import type { TcoTool } from "@/lib/tco";
 
 export function AccessDenied({ title, description }: { title: string; description: string }) {
@@ -22,8 +24,22 @@ export function AccessDenied({ title, description }: { title: string; descriptio
  * (`GET /tco/outils`). Le controle reel reste celui de l'API (403 sur le calcul et la creation).
  */
 export function TcoAccessGuard({ tool, children }: { tool: TcoTool; children: ReactNode }) {
-  const { data, isLoading } = useTcoTools();
+  const { data, isLoading, error, refetch } = useTcoTools();
   if (isLoading) return <Skeleton className="h-64 w-full" />;
+  // Une panne n'est pas un refus d'accès : on le dit et on propose de réessayer.
+  if (error && !(error instanceof ApiClientError && error.status === 403)) {
+    return (
+      <EmptyState
+        title="Calculateur indisponible"
+        description={errorMessage(error)}
+        action={
+          <Button type="button" variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
+        }
+      />
+    );
+  }
   const tools = Array.isArray(data) ? data : [];
   if (!tools.some((t) => t.tool === tool)) {
     const label = { DO: "au calculateur TCO des donneurs d'ordre", PME: "à l'argumentaire TCO des MPME", ETU: "au calculateur de viabilité" }[tool];

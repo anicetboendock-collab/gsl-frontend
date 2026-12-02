@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, Info, Share2, UserMinus } from "lucide-react";
+import { ConfirmModal, FormError, QueryState } from "@/components/admin-programme/kit";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { TCO_INDICATIVE_NOTICE, TCO_TOOL_VERSION } from "@/lib/dashboard";
 import { formatDateTime, type TcoComparison, type TcoDossierDetail, type TcoShare } from "@/lib/tco";
@@ -13,6 +14,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/tco/dialog";
 import { useTcoVersions } from "@/components/tco/queries";
+import { validateDossierTitle } from "@/lib/tco-forms";
 
 /** Mention obligatoire et permanente des calculateurs TCO (dossier des contenus, Partie C). */
 export function IndicativeNotice() {
@@ -52,6 +54,13 @@ export function ComparePanel({ dossier }: { dossier: TcoDossierDetail }) {
   });
 
   if (versions.isLoading) return <Skeleton className="h-32 w-full" />;
+  if (versions.error) {
+    return (
+      <QueryState isLoading={false} error={versions.error} onRetry={() => void versions.refetch()} isEmpty={false} emptyTitle="">
+        {null}
+      </QueryState>
+    );
+  }
   if (numbers.length < 2) {
     return <EmptyState title="Une seule version" description="Enregistrez au moins deux versions pour les comparer." />;
   }
@@ -83,6 +92,10 @@ export function ComparePanel({ dossier }: { dossier: TcoDossierDetail }) {
       </div>
       {left === right ? (
         <p className="text-sm text-muted-foreground">Choisissez deux versions différentes.</p>
+      ) : comparison.error ? (
+        <QueryState isLoading={false} error={comparison.error} onRetry={() => void comparison.refetch()} isEmpty={false} emptyTitle="">
+          {null}
+        </QueryState>
       ) : comparison.isLoading || !data ? (
         <Skeleton className="h-40 w-full" />
       ) : (
@@ -160,22 +173,34 @@ export function ComparePanel({ dossier }: { dossier: TcoDossierDetail }) {
 /** « Dupliquer » : nouveau dossier dont la version 1 reprend la version choisie. */
 export function DuplicateButton({ dossier, basePath }: { dossier: TcoDossierDetail; basePath: string }) {
   const [open, setOpen] = useState(false);
-  const [title, setTitle] = useState(`${dossier.title} (copie)`);
-  const [version, setVersion] = useState<number>(dossier.latestVersionNumber ?? 1);
+  const [title, setTitle] = useState("");
+  const [version, setVersion] = useState<number>(1);
   const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const router = useRouter();
   const toast = useToast();
   const queryClient = useQueryClient();
   const versions = Array.from({ length: dossier.latestVersionNumber ?? 0 }, (_, i) => i + 1);
+  const invalid = validateDossierTitle(title);
+
+  function start() {
+    setTitle(`${dossier.title} (copie)`.slice(0, 200));
+    setVersion(dossier.latestVersionNumber ?? 1);
+    setFailure(null);
+    setOpen(true);
+  }
 
   async function duplicate() {
+    if (invalid) return;
     setBusy(true);
+    setFailure(null);
     try {
       const res = await apiClient.post<TcoDossierDetail>(`/tco/dossiers/${dossier.id}/dupliquer`, { version, title: title.trim() });
       await queryClient.invalidateQueries({ queryKey: ["tco", "dossiers"] });
       toast.push({ variant: "success", title: "Dossier dupliqué", description: `La version ${version} est la version 1 du nouveau dossier.` });
       router.push(`${basePath}/${res.data!.id}`);
     } catch (error) {
+      setFailure(errorMessage(error));
       toast.push({ variant: "error", title: "Duplication impossible", description: errorMessage(error) });
       setBusy(false);
     }
@@ -183,12 +208,29 @@ export function DuplicateButton({ dossier, basePath }: { dossier: TcoDossierDeta
 
   return (
     <>
-      <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}>
+      <Button type="button" variant="outline" size="sm" onClick={start}>
         <Copy className="h-4 w-4" aria-hidden />
         Dupliquer
       </Button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Dupliquer le dossier" description="Un nouveau dossier repart des hypothèses de la version choisie.">
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        locked={busy}
+        title="Dupliquer le dossier"
+        description="Un nouveau dossier repart des hypothèses de la version choisie."
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form="tco-duplicate-form" loading={busy} disabled={Boolean(invalid)}>
+              Créer la copie
+            </Button>
+          </>
+        }
+      >
         <form
+          id="tco-duplicate-form"
           className="space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
@@ -226,15 +268,8 @@ export function DuplicateButton({ dossier, basePath }: { dossier: TcoDossierDeta
               className="focus-ring mt-1 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm"
             />
           </div>
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-              Annuler
-            </Button>
-            <Button type="submit" loading={busy} disabled={title.trim().length < 2}>
-              Dupliquer
-            </Button>
-          </div>
         </form>
+        <FormError message={failure} />
       </Modal>
     </>
   );
@@ -242,42 +277,56 @@ export function DuplicateButton({ dossier, basePath }: { dossier: TcoDossierDeta
 
 /** Partage d'un argumentaire MPME avec un donneur d'ordre (revocable). */
 export function SharePanel({ dossier }: { dossier: TcoDossierDetail }) {
+  const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
-  const [busy, setBusy] = useState<string | null>(null);
+  const [selected, setSelected] = useState<{ userId: string; name: string } | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [revoking, setRevoking] = useState<TcoShare | null>(null);
+  const [revokeOpen, setRevokeOpen] = useState(false);
   const toast = useToast();
   const queryClient = useQueryClient();
+  const search = q.trim();
   const recipients = useQuery({
-    queryKey: ["tco", "destinataires", q.trim()],
-    queryFn: async () => (await apiClient.get<{ userId: string; name: string }[]>(`/tco/destinataires?q=${encodeURIComponent(q.trim())}`)).data ?? [],
-    enabled: q.trim().length >= 2,
+    queryKey: ["tco", "destinataires", search],
+    queryFn: async () => (await apiClient.get<{ userId: string; name: string }[]>(`/tco/destinataires?q=${encodeURIComponent(search)}`)).data ?? [],
+    enabled: open && search.length >= 2,
   });
-  const shares: TcoShare[] = dossier.shares ?? [];
+  const shares: TcoShare[] = (dossier.shares ?? []).filter((s) => !s.revokedAt);
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["tco", "dossier", dossier.id] });
 
-  async function share(userId: string, name: string) {
-    setBusy(userId);
+  function start() {
+    setQ("");
+    setSelected(null);
+    setFailure(null);
+    setOpen(true);
+  }
+
+  async function share() {
+    if (!selected) return;
+    setSharing(true);
+    setFailure(null);
     try {
-      await apiClient.post(`/tco/dossiers/${dossier.id}/partages`, { recipientId: userId });
-      toast.push({ variant: "success", title: "Argumentaire partagé", description: `${name} peut le lire et le commenter.` });
-      setQ("");
+      await apiClient.post(`/tco/dossiers/${dossier.id}/partages`, { recipientId: selected.userId });
+      toast.push({ variant: "success", title: "Argumentaire partagé", description: `${selected.name} peut le lire et le commenter.` });
+      setOpen(false);
       await refresh();
     } catch (error) {
+      setFailure(errorMessage(error));
       toast.push({ variant: "error", title: "Partage impossible", description: errorMessage(error) });
     } finally {
-      setBusy(null);
+      setSharing(false);
     }
   }
 
   async function revoke(s: TcoShare) {
-    setBusy(s.id);
     try {
       await apiClient.post(`/tco/dossiers/${dossier.id}/partages/${s.id}/revocation`);
       toast.push({ variant: "success", title: "Partage révoqué", description: `${s.recipientName} n'y a plus accès.` });
+      setRevokeOpen(false);
       await refresh();
     } catch (error) {
       toast.push({ variant: "error", title: "Révocation impossible", description: errorMessage(error) });
-    } finally {
-      setBusy(null);
     }
   }
 
@@ -287,31 +336,10 @@ export function SharePanel({ dossier }: { dossier: TcoDossierDetail }) {
         Une entreprise donneuse d&apos;ordre ne voit vos résultats que si vous les lui partagez. Elle lit le dossier et peut le commenter, sans
         pouvoir le modifier ; vous pouvez révoquer le partage à tout moment.
       </p>
-      <div>
-        <label htmlFor="tco-share-search" className="text-sm font-medium text-foreground">
-          Donneur d&apos;ordre
-        </label>
-        <input
-          id="tco-share-search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Raison sociale (2 caractères au moins)"
-          className="focus-ring mt-1 h-10 w-full min-w-0 rounded-lg border border-border bg-surface px-3 text-sm"
-        />
-        {(recipients.data ?? []).length > 0 && (
-          <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
-            {(recipients.data ?? []).map((r) => (
-              <li key={r.userId} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
-                <span className="min-w-0 truncate">{r.name}</span>
-                <Button size="sm" onClick={() => share(r.userId, r.name)} loading={busy === r.userId}>
-                  <Share2 className="h-4 w-4" aria-hidden /> Partager
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {q.trim().length >= 2 && recipients.data?.length === 0 && <p className="mt-2 text-xs text-muted-foreground">Aucun donneur d&apos;ordre trouvé.</p>}
-      </div>
+      <Button type="button" onClick={start}>
+        <Share2 className="h-4 w-4" aria-hidden />
+        Partager avec un donneur d&apos;ordre
+      </Button>
       <div>
         <h3 className="text-sm font-semibold text-foreground">Partages en cours</h3>
         {shares.length === 0 ? (
@@ -324,7 +352,15 @@ export function SharePanel({ dossier }: { dossier: TcoDossierDetail }) {
                   <span className="font-medium text-foreground">{s.recipientName}</span>{" "}
                   <Badge tone="muted">depuis le {formatDateTime(s.createdAt)}</Badge>
                 </span>
-                <Button size="sm" variant="outline" onClick={() => revoke(s)} loading={busy === s.id}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setRevoking(s);
+                    setRevokeOpen(true);
+                  }}
+                >
                   <UserMinus className="h-4 w-4" aria-hidden /> Révoquer
                 </Button>
               </li>
@@ -332,6 +368,88 @@ export function SharePanel({ dossier }: { dossier: TcoDossierDetail }) {
           </ul>
         )}
       </div>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        locked={sharing}
+        title="Partager l'argumentaire"
+        description="Choisissez le donneur d'ordre qui pourra lire et commenter ce dossier."
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={sharing}>
+              Annuler
+            </Button>
+            <Button type="button" onClick={share} loading={sharing} disabled={!selected}>
+              Confirmer le partage
+            </Button>
+          </>
+        }
+      >
+        <label htmlFor="tco-share-search" className="text-sm font-medium text-foreground">
+          Donneur d&apos;ordre
+        </label>
+        <input
+          id="tco-share-search"
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setSelected(null);
+          }}
+          placeholder="Raison sociale (2 caractères au moins)"
+          className="focus-ring mt-1 h-10 w-full min-w-0 rounded-lg border border-border bg-surface px-3 text-sm"
+        />
+        <div className="mt-3" aria-live="polite">
+          {search.length < 2 ? (
+            <p className="text-xs text-muted-foreground">Saisissez au moins 2 caractères.</p>
+          ) : recipients.isLoading ? (
+            <Skeleton className="h-10 w-full" />
+          ) : recipients.error ? (
+            <p className="text-sm text-danger">Recherche impossible : {errorMessage(recipients.error)}</p>
+          ) : !recipients.data?.length ? (
+            <p className="text-xs text-muted-foreground">Aucun donneur d&apos;ordre trouvé.</p>
+          ) : (
+            <fieldset className="space-y-2">
+              <legend className="sr-only">Résultats de la recherche</legend>
+              {recipients.data.map((r) => {
+                const already = shares.some((s) => s.recipientId === r.userId);
+                return (
+                  <label
+                    key={r.userId}
+                    className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2 text-sm has-[:checked]:border-primary-300 has-[:checked]:bg-primary-50/60"
+                  >
+                    <input
+                      type="radio"
+                      name="tco-share-recipient"
+                      className="h-4 w-4"
+                      disabled={already}
+                      checked={selected?.userId === r.userId}
+                      onChange={() => setSelected(r)}
+                    />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {r.name}
+                      {already && <span className="text-xs text-muted-foreground"> (déjà partagé)</span>}
+                    </span>
+                  </label>
+                );
+              })}
+            </fieldset>
+          )}
+        </div>
+        <FormError message={failure} />
+      </Modal>
+
+      <ConfirmModal
+        open={revokeOpen}
+        onClose={() => setRevokeOpen(false)}
+        onConfirm={async () => {
+          if (revoking) await revoke(revoking);
+        }}
+        title="Révoquer le partage"
+        description={revoking ? `${revoking.recipientName} n'aura plus accès à ce dossier, immédiatement.` : ""}
+        confirmLabel="Confirmer la révocation"
+        danger
+      />
     </div>
   );
 }

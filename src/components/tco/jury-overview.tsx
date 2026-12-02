@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { QueryState } from "@/components/admin-programme/kit";
 import { ApiClientError } from "@/lib/api-client";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -45,7 +46,7 @@ export function TcoReviewOverview({
   doneHref?: string;
   children?: ReactNode;
 }) {
-  const { data, isLoading, error } = useTcoDossiers("jury");
+  const { data, isLoading, error, refetch } = useTcoDossiers("jury");
   if (error instanceof ApiClientError && error.status === 403) {
     return <AccessDenied title="Accès refusé" description="Cet espace est réservé aux membres du Jury Spécial et à l'administration." />;
   }
@@ -60,7 +61,12 @@ export function TcoReviewOverview({
         <h1 className="font-display text-2xl font-bold text-foreground">{title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       </div>
-      {isLoading ? (
+      {error ? (
+        // Jamais de compteurs à zéro quand la liste n'a pas pu être lue.
+        <QueryState isLoading={false} error={error} onRetry={() => void refetch()} isEmpty={false} emptyTitle="">
+          {null}
+        </QueryState>
+      ) : isLoading ? (
         <div className="grid gap-4 sm:grid-cols-3">
           <Skeleton className="h-24" />
           <Skeleton className="h-24" />
@@ -74,7 +80,7 @@ export function TcoReviewOverview({
         </div>
       )}
       {children}
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className={error ? "hidden" : "grid gap-4 lg:grid-cols-3"}>
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>En attente d&apos;examen</CardTitle>

@@ -14,6 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/tco/dialog";
+import { FormError, QueryState } from "@/components/admin-programme/kit";
 import {
   CommentsPanel,
   CopyFingerprint,
@@ -181,15 +182,32 @@ export function TcoDossierEditor({ basePath, tool }: { basePath: string; tool?: 
           title={notFound ? "Dossier introuvable" : "Dossier indisponible"}
           description={notFound ? "Ce dossier n'existe pas ou ne vous est pas accessible." : errorMessage(dossierQ.error)}
           action={
-            <Link href={basePath}>
-              <Button variant="outline">Retour à la liste</Button>
-            </Link>
+            <div className="flex flex-wrap justify-center gap-2">
+              {!notFound && (
+                <Button type="button" onClick={() => void dossierQ.refetch()}>
+                  Réessayer
+                </Button>
+              )}
+              <Link href={basePath}>
+                <Button variant="outline">Retour à la liste</Button>
+              </Link>
+            </div>
           }
         />
       );
     }
     if (formQ.error || !formQ.data) {
-      return <EmptyState title="Formulaire indisponible" description={errorMessage(formQ.error, "Le schéma du formulaire n'a pas pu être chargé.")} />;
+      return (
+        <EmptyState
+          title="Formulaire indisponible"
+          description={errorMessage(formQ.error, "Le schéma du formulaire n'a pas pu être chargé.")}
+          action={
+            <Button type="button" variant="outline" onClick={() => void formQ.refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
+      );
     }
     return <Workspace key={dossierQ.data.id} dossier={dossierQ.data} form={formQ.data} basePath={basePath} />;
   })();
@@ -215,6 +233,8 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
   const [conflict, setConflict] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [exampleLoaded, setExampleLoaded] = useState(false);
   const draftChecked = useRef(false);
   const lastBaseKey = useRef(canonical(base));
   const forceReload = useRef(false);
@@ -280,6 +300,7 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
 
   async function saveVersion(fromVersion: number) {
     setSaving(true);
+    setSaveError(null);
     try {
       const res = await apiClient.post<TcoVersion>(`/tco/dossiers/${dossier.id}/versions`, {
         baseVersion: fromVersion,
@@ -304,6 +325,7 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
         setSaveOpen(false);
         setConflict(error.details.latestVersion as number);
       } else {
+        setSaveError(errorMessage(error));
         toast.push({ variant: "error", title: "Version non enregistrée", description: errorMessage(error) });
         if (error instanceof ApiClientError && error.status === 409) await refresh();
       }
@@ -362,7 +384,7 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
     { id: "historique", label: "Historique" },
     { id: "echanges", label: "Échanges" },
     { id: "signatures", label: `Signatures et décisions (${dossier.signatures.length + dossier.reviews.length})` },
-    ...(dossier.canShare ? [{ id: "partage" as const, label: `Partage (${dossier.shares?.length ?? 0})` }] : []),
+    ...(dossier.canShare ? [{ id: "partage" as const, label: `Partage (${dossier.shares?.filter((s) => !s.revokedAt).length ?? 0})` }] : []),
   ];
   const isOwner = !!user && dossier.ownerId === user.id;
   const exampleVariants = user?.demoFeaturesEnabled ? Object.keys(form.examples) : [];
@@ -389,7 +411,14 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
             </div>
             <div className="tco-no-print flex flex-wrap gap-2 lg:justify-end">
               {dossier.canEdit && (
-                <Button type="button" onClick={() => setSaveOpen(true)} disabled={!dirty && baseVersion > 0}>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setSaveError(null);
+                    setSaveOpen(true);
+                  }}
+                  disabled={!dirty && baseVersion > 0}
+                >
                   <Save className="h-4 w-4" aria-hidden />
                   Enregistrer une version
                 </Button>
@@ -519,6 +548,19 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
                 </div>
               </Banner>
             )}
+            {exampleLoaded && editable && (
+              <Banner tone="warning" icon={<AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden />}>
+                <p data-testid="tco-example-notice">
+                  Exemple de démonstration chargé : raisons sociales et chiffres fictifs. Remplacez-les par vos données avant de soumettre le
+                  dossier.
+                </p>
+              </Banner>
+            )}
+            {rates.error && (
+              <Banner tone="warning">
+                <p>Les taux de change n&apos;ont pas pu être chargés : la saisie en CDF et les équivalents sont indisponibles pour le moment.</p>
+              </Banner>
+            )}
             {live.error && editable && (
               <Banner
                 tone={live.error.kind === "offline" ? "warning" : "danger"}
@@ -530,6 +572,10 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
             <p className="text-sm text-muted-foreground">{form.schema.intro}</p>
             {viewing !== null && viewedQ.isLoading ? (
               <Skeleton className="h-96 w-full" />
+            ) : viewing !== null && viewedQ.error ? (
+              <QueryState isLoading={false} error={viewedQ.error} onRetry={() => void viewedQ.refetch()} isEmpty={false} emptyTitle="">
+                {null}
+              </QueryState>
             ) : !dossier.canEdit && !latest && viewing === null ? (
               <EmptyState title="Aucune version enregistrée" description="Le porteur n'a pas encore enregistré d'hypothèses." />
             ) : (
@@ -550,8 +596,12 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
                     if (!example) return;
                     const factor = work.currency === "CDF" && latestRate ? parseNumber(latestRate.rate) : 1;
                     setWork((w) => ({ ...w, hypotheses: factor !== 1 ? convertMonetary(form.schema, example, factor) : example }));
+                    setExampleLoaded(true);
                   }}
-                  onReset={() => setWork((w) => ({ ...w, hypotheses: form.blank }))}
+                  onReset={() => {
+                    setWork((w) => ({ ...w, hypotheses: form.blank }));
+                    setExampleLoaded(false);
+                  }}
                   exampleVariants={exampleVariants}
                   results={computation?.results ?? null}
                 />
@@ -593,8 +643,20 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
       <Modal
         open={saveOpen}
         onClose={() => setSaveOpen(false)}
+        locked={saving}
         title={`Enregistrer la version ${baseVersion + 1}`}
         description="La version est figée et horodatée : elle ne pourra plus être modifiée, seulement suivie d'une nouvelle version."
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setSaveOpen(false)} disabled={saving}>
+              Annuler
+            </Button>
+            <Button type="button" onClick={() => saveVersion(baseVersion)} loading={saving}>
+              <Save className="h-4 w-4" aria-hidden />
+              Enregistrer
+            </Button>
+          </>
+        }
       >
         <label htmlFor="tco-version-note" className="text-sm font-medium text-foreground">
           Note de version (facultatif)
@@ -607,27 +669,20 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
           placeholder="Ex. : prix actualisés après la visite du fournisseur"
           className="focus-ring mt-1 min-h-[80px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
         />
-        <div className="mt-4 flex justify-end gap-2">
-          <Button type="button" variant="ghost" onClick={() => setSaveOpen(false)}>
-            Annuler
-          </Button>
-          <Button type="button" onClick={() => saveVersion(baseVersion)} loading={saving}>
-            <Save className="h-4 w-4" aria-hidden />
-            Enregistrer
-          </Button>
-        </div>
+        <FormError message={saveError} />
       </Modal>
 
-      <Modal open={conflict !== null} onClose={() => setConflict(null)} title="Une version plus récente existe">
-        <div className="space-y-3 text-sm">
-          <p>
-            La version {conflict} a été enregistrée entre-temps (depuis un autre appareil ou une autre session). Vos saisies n&apos;ont pas été
-            perdues : elles restent conservées sur cet appareil.
-          </p>
-          <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <Modal
+        open={conflict !== null}
+        onClose={() => setConflict(null)}
+        locked={saving}
+        title="Une version plus récente existe"
+        footer={
+          <>
             <Button
               type="button"
               variant="outline"
+              disabled={saving}
               onClick={async () => {
                 // Les saisies restent proposees a la reprise ; la saisie affichee devient la derniere version.
                 setRestore(readDraft(dossier.id) ?? { baseVersion, work, savedAt: new Date().toISOString() });
@@ -641,8 +696,14 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
             <Button type="button" onClick={() => conflict !== null && saveVersion(conflict)} loading={saving}>
               Enregistrer mes saisies comme version {(conflict ?? 0) + 1}
             </Button>
-          </div>
-        </div>
+          </>
+        }
+      >
+        <p className="text-sm">
+          La version {conflict} a été enregistrée entre-temps (depuis un autre appareil ou une autre session). Vos saisies n&apos;ont pas été
+          perdues : elles restent conservées sur cet appareil.
+        </p>
+        <FormError message={saveError} />
       </Modal>
 
       {dossier.canSubmit && (

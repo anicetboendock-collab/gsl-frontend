@@ -2,12 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { History, Plus, Send } from "lucide-react";
+import { History, Plus } from "lucide-react";
+import { FormError } from "@/components/admin-programme/kit";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FieldError } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
 import { useExchangeRates, useParameterSets } from "@/components/tco/queries";
 import {
@@ -19,6 +23,7 @@ import {
   type TcoParameterSet,
   type TcoParameterValues,
 } from "@/lib/tco";
+import { validateExchangeRate, validateParamsNote, validateRanges, validateReferenceValues } from "@/lib/tco-forms";
 
 // --- Parametres de reference -------------------------------------------------------------------
 
@@ -142,15 +147,36 @@ function RangesEditor({
   );
 }
 
-function PublishForm({ active, onDone }: { active: TcoParameterSet; onDone: () => void }) {
+/** Erreurs d'une étape, annoncées ensemble. */
+function StepErrors({ errors }: { errors: string[] }) {
+  if (!errors.length) return null;
+  return (
+    <ul role="alert" className="mb-3 space-y-1 rounded-lg border border-danger/30 bg-danger/5 p-3 text-sm text-danger">
+      {errors.map((e) => (
+        <li key={e}>{e}</li>
+      ))}
+    </ul>
+  );
+}
+
+function PublishModal({ open, active, onClose }: { open: boolean; active: TcoParameterSet; onClose: () => void }) {
   const toast = useToast();
   const queryClient = useQueryClient();
   const [values, setValues] = useState<TcoParameterValues>(() => structuredClone(active.values));
   const [note, setNote] = useState("");
+  const [errors, setErrors] = useState<{ step: string; list: string[] }>({ step: "", list: [] });
+  const [failure, setFailure] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+
+  function check(step: string, list: string[]): boolean {
+    setErrors({ step, list });
+    return list.length === 0;
+  }
+  const errorsOf = (step: string) => <StepErrors errors={errors.step === step ? errors.list : []} />;
 
   async function publish() {
     setSending(true);
+    setFailure(null);
     const num = (v: unknown) => parseNumber(v);
     const range = (r: TcoParameterRange) => ({ ...r, lo: num(r.lo), hi: num(r.hi) });
     try {
@@ -166,8 +192,9 @@ function PublishForm({ active, onDone }: { active: TcoParameterSet; onDone: () =
       });
       toast.push({ variant: "success", title: `Version ${res.data?.version} publiée`, description: "Elle s'applique aux nouveaux calculs ; les versions de dossier déjà enregistrées gardent la leur." });
       await queryClient.invalidateQueries({ queryKey: ["tco"] });
-      onDone();
+      onClose();
     } catch (error) {
+      setFailure(errorMessage(error));
       toast.push({ variant: "error", title: "Publication refusée", description: errorMessage(error) });
     } finally {
       setSending(false);
@@ -175,76 +202,120 @@ function PublishForm({ active, onDone }: { active: TcoParameterSet; onDone: () =
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Nouvelle version des paramètres</CardTitle>
-        <CardDescription>Pré-remplie avec la version active (v{active.version}). Elle deviendra active dès sa publication.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <RangesEditor title="Surcoûts de l'importation (f1 à f10)" items={values.factors} onChange={(factors) => setValues((v) => ({ ...v, factors }))} />
-        <RangesEditor title="Risques de l'offre locale (r1 à r4)" items={values.localRisks} onChange={(localRisks) => setValues((v) => ({ ...v, localRisks }))} />
-        <fieldset className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <legend className="mb-2 text-sm font-semibold text-foreground">Valeurs de référence</legend>
-          {SCALARS.map((s) => (
-            <div key={s.key} className="min-w-0">
-              <label htmlFor={`tco-param-${s.key}`} className="text-sm font-medium text-foreground">
-                {s.label}
-                {s.unit ? ` (${s.unit})` : ""}
+    <MultiStepModal
+      open={open}
+      onClose={onClose}
+      title="Nouvelle version des paramètres"
+      description={`Pré-remplie avec la version active (v${active.version}). Elle deviendra active dès sa publication.`}
+      size="lg"
+      submitLabel={`Publier la version ${active.version + 1}`}
+      submitting={sending}
+      onSubmit={publish}
+      steps={[
+        {
+          id: "factors",
+          label: "Surcoûts d'importation",
+          validate: () => check("factors", validateRanges(values.factors)),
+          content: (
+            <>
+              {errorsOf("factors")}
+              <RangesEditor title="Surcoûts de l'importation (f1 à f10)" items={values.factors} onChange={(factors) => setValues((v) => ({ ...v, factors }))} />
+            </>
+          ),
+        },
+        {
+          id: "risks",
+          label: "Risques locaux",
+          validate: () => check("risks", validateRanges(values.localRisks)),
+          content: (
+            <>
+              {errorsOf("risks")}
+              <RangesEditor title="Risques de l'offre locale (r1 à r4)" items={values.localRisks} onChange={(localRisks) => setValues((v) => ({ ...v, localRisks }))} />
+            </>
+          ),
+        },
+        {
+          id: "scalars",
+          label: "Valeurs de référence",
+          validate: () =>
+            check("scalars", validateReferenceValues(SCALARS.map((s) => ({ label: s.label, value: values[s.key] })), values.etuRiskDiscount)),
+          content: (
+            <>
+              {errorsOf("scalars")}
+              <fieldset className="grid gap-3 sm:grid-cols-2">
+                <legend className="mb-2 text-sm font-semibold text-foreground">Valeurs de référence</legend>
+                {SCALARS.map((s) => (
+                  <div key={s.key} className="min-w-0">
+                    <label htmlFor={`tco-param-${s.key}`} className="text-sm font-medium text-foreground">
+                      {s.label}
+                      {s.unit ? ` (${s.unit})` : ""}
+                    </label>
+                    <input
+                      id={`tco-param-${s.key}`}
+                      className={`${inputCls} mt-1 text-right`}
+                      inputMode="decimal"
+                      value={String(values[s.key])}
+                      onChange={(e) => setValues((v) => ({ ...v, [s.key]: e.target.value }))}
+                    />
+                  </div>
+                ))}
+                {(["lo", "hi"] as const).map((k) => (
+                  <div key={k} className="min-w-0">
+                    <label htmlFor={`tco-param-etu-${k}`} className="text-sm font-medium text-foreground">
+                      Décote de risque ETU : borne {k === "lo" ? "basse" : "haute"} (%)
+                    </label>
+                    <input
+                      id={`tco-param-etu-${k}`}
+                      className={`${inputCls} mt-1 text-right`}
+                      inputMode="decimal"
+                      value={String(values.etuRiskDiscount[k])}
+                      onChange={(e) => setValues((v) => ({ ...v, etuRiskDiscount: { ...v.etuRiskDiscount, [k]: e.target.value as unknown as number } }))}
+                    />
+                  </div>
+                ))}
+              </fieldset>
+            </>
+          ),
+        },
+        {
+          id: "note",
+          label: "Motif et publication",
+          validate: () => {
+            const problem = validateParamsNote(note);
+            return check("note", problem ? [problem] : []);
+          },
+          content: (
+            <>
+              {errorsOf("note")}
+              <label htmlFor="tco-param-note" className="text-sm font-medium text-foreground">
+                Motif de la nouvelle version (obligatoire)
               </label>
-              <input
-                id={`tco-param-${s.key}`}
-                className={`${inputCls} mt-1 text-right`}
-                inputMode="decimal"
-                value={String(values[s.key])}
-                onChange={(e) => setValues((v) => ({ ...v, [s.key]: e.target.value }))}
+              <textarea
+                id="tco-param-note"
+                value={note}
+                maxLength={1000}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Ex. : fourchettes f7 à f10 confirmées par l'étude 2026 du Programme"
+                className="focus-ring mt-1 min-h-[80px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
               />
-            </div>
-          ))}
-          {(["lo", "hi"] as const).map((k) => (
-            <div key={k} className="min-w-0">
-              <label htmlFor={`tco-param-etu-${k}`} className="text-sm font-medium text-foreground">
-                Décote de risque ETU : borne {k === "lo" ? "basse" : "haute"} (%)
-              </label>
-              <input
-                id={`tco-param-etu-${k}`}
-                className={`${inputCls} mt-1 text-right`}
-                inputMode="decimal"
-                value={String(values.etuRiskDiscount[k])}
-                onChange={(e) => setValues((v) => ({ ...v, etuRiskDiscount: { ...v.etuRiskDiscount, [k]: e.target.value as unknown as number } }))}
-              />
-            </div>
-          ))}
-        </fieldset>
-        <div>
-          <label htmlFor="tco-param-note" className="text-sm font-medium text-foreground">
-            Motif de la nouvelle version (obligatoire)
-          </label>
-          <textarea
-            id="tco-param-note"
-            value={note}
-            maxLength={1000}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="Ex. : fourchettes f7 à f10 confirmées par l'étude 2026 du Programme"
-            className="focus-ring mt-1 min-h-[80px] w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
-          />
-        </div>
-        <div className="flex flex-wrap justify-end gap-2">
-          <Button type="button" variant="ghost" onClick={onDone}>
-            Annuler
-          </Button>
-          <Button type="button" onClick={publish} loading={sending} disabled={note.trim().length < 5}>
-            <Send className="h-4 w-4" aria-hidden />
-            Publier la version {active.version + 1}
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
+              <p className="mt-2 text-xs text-muted-foreground">Une version publiée ne peut être ni modifiée ni supprimée.</p>
+              <FormError message={failure} />
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }
 
 export function TcoParametersAdmin() {
-  const { data, isLoading, error } = useParameterSets();
+  const query = useParameterSets();
+  const { isLoading, error } = query;
+  // Réponse inattendue : état d'erreur plutôt qu'une page cassée.
+  const data = Array.isArray(query.data) ? query.data : undefined;
   const [editing, setEditing] = useState(false);
+  // Chaque ouverture repart de la version active (la clé change).
+  const [session, setSession] = useState(0);
   const active = data?.find((p) => p.isActive) ?? data?.[0];
   const history = useMemo(() => (data ?? []).map((p, i) => ({ set: p, changes: data![i + 1] ? diff(p.values, data![i + 1]!.values) : null })), [data]);
 
@@ -258,8 +329,15 @@ export function TcoParametersAdmin() {
             indiquent la version utilisée pour chacun de leurs calculs.
           </p>
         </div>
-        {active && !editing && (
-          <Button type="button" onClick={() => setEditing(true)} className="shrink-0">
+        {active && (
+          <Button
+            type="button"
+            onClick={() => {
+              setSession((n) => n + 1);
+              setEditing(true);
+            }}
+            className="shrink-0"
+          >
             <Plus className="h-4 w-4" aria-hidden />
             Publier une nouvelle version
           </Button>
@@ -269,10 +347,18 @@ export function TcoParametersAdmin() {
       {isLoading ? (
         <Skeleton className="h-64 w-full" />
       ) : error || !active ? (
-        <EmptyState title="Paramètres indisponibles" description={errorMessage(error, "Aucune version de paramètres.")} />
+        <EmptyState
+          title="Paramètres indisponibles"
+          description={errorMessage(error, "Aucune version de paramètres.")}
+          action={
+            <Button type="button" variant="outline" onClick={() => void query.refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
       ) : (
         <>
-          {editing && <PublishForm active={active} onDone={() => setEditing(false)} />}
+          {session > 0 && <PublishModal key={session} open={editing} active={active} onClose={() => setEditing(false)} />}
           <Card>
             <CardHeader>
               <div className="flex flex-wrap items-center gap-2">
@@ -362,7 +448,10 @@ function today(): string {
 }
 
 export function TcoRatesAdmin() {
-  const { data, isLoading, error } = useExchangeRates();
+  const { data, isLoading, error, refetch } = useExchangeRates();
+  const [open, setOpen] = useState(false);
+  const [errors, setErrors] = useState<{ date?: string; rate?: string }>({});
+  const [failure, setFailure] = useState<string | null>(null);
   const toast = useToast();
   const queryClient = useQueryClient();
   const [date, setDate] = useState(today);
@@ -370,16 +459,29 @@ export function TcoRatesAdmin() {
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
 
+  function start() {
+    setDate(today());
+    setErrors({});
+    setFailure(null);
+    setOpen(true);
+  }
+
   async function record() {
+    const problems = validateExchangeRate({ date, rate }, today());
+    setErrors(problems);
+    if (problems.date || problems.rate) return;
     setSending(true);
+    setFailure(null);
     const value = parseNumber(rate.replace(/\s/g, ""));
     try {
       await apiClient.post("/tco/taux-change", { date, rate: String(value), note: note.trim() });
       toast.push({ variant: "success", title: "Taux enregistré", description: `${formatNumber(value)} CDF pour 1 USD au ${formatDate(date)}.` });
       setRate("");
       setNote("");
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["tco", "taux-change"] });
     } catch (err) {
+      setFailure(errorMessage(err));
       toast.push({ variant: "error", title: "Taux non enregistré", description: errorMessage(err) });
     } finally {
       setSending(false);
@@ -389,90 +491,128 @@ export function TcoRatesAdmin() {
   const latest = data?.latest;
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-foreground">Taux de change BCC</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Taux publié par la Banque Centrale du Congo (CDF pour 1 USD). Il convertit les montants saisis en francs congolais et figure dans
-          chaque version de dossier ; il n&apos;intervient jamais dans le calcul lui-même.
-        </p>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl font-bold text-foreground">Taux de change BCC</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Taux publié par la Banque Centrale du Congo (CDF pour 1 USD). Il convertit les montants saisis en francs congolais et figure dans
+            chaque version de dossier ; il n&apos;intervient jamais dans le calcul lui-même.
+          </p>
+        </div>
+        <Button type="button" onClick={start} className="shrink-0">
+          <Plus className="h-4 w-4" aria-hidden />
+          Saisir un taux
+        </Button>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Taux en vigueur</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <Skeleton className="h-16 w-full" />
-            ) : latest ? (
-              <div data-testid="tco-latest-rate">
-                <p className="font-display text-3xl font-bold tabular-nums text-foreground">{formatNumber(parseNumber(latest.rate))} CDF</p>
-                <p className="text-sm text-muted-foreground">
-                  pour 1 USD · taux du {formatDate(latest.date)} · {latest.sourceLabel}
-                </p>
-                {latest.note && <p className="mt-1 text-sm text-foreground">« {latest.note} »</p>}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">Aucun taux enregistré : la saisie en CDF est impossible.</p>
-            )}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Saisir un taux</CardTitle>
-            <CardDescription>Un seul taux saisi par date.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form
-              className="grid gap-3 sm:grid-cols-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void record();
-              }}
-            >
-              <div className="min-w-0">
-                <label htmlFor="tco-rate-date" className="text-sm font-medium text-foreground">
-                  Date du taux
-                </label>
-                <input id="tco-rate-date" type="date" required value={date} max={today()} onChange={(e) => setDate(e.target.value)} className={`${inputCls} mt-1`} />
-              </div>
-              <div className="min-w-0">
-                <label htmlFor="tco-rate-value" className="text-sm font-medium text-foreground">
-                  CDF pour 1 USD
-                </label>
-                <input
-                  id="tco-rate-value"
-                  required
-                  inputMode="decimal"
-                  value={rate}
-                  onChange={(e) => setRate(e.target.value)}
-                  placeholder="Ex. : 2 845,50"
-                  className={`${inputCls} mt-1 text-right`}
-                />
-              </div>
-              <div className="min-w-0 sm:col-span-2">
-                <label htmlFor="tco-rate-note" className="text-sm font-medium text-foreground">
-                  Note (facultatif)
-                </label>
-                <input id="tco-rate-note" value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} className={`${inputCls} mt-1`} />
-              </div>
-              <div className="flex justify-end sm:col-span-2">
-                <Button type="submit" loading={sending} disabled={!(parseNumber(rate.replace(/\s/g, "")) >= 1)}>
-                  Enregistrer le taux
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Taux en vigueur</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <Skeleton className="h-16 w-full" />
+          ) : error ? (
+            <p className="text-sm text-muted-foreground">Taux indisponible pour le moment.</p>
+          ) : latest ? (
+            <div data-testid="tco-latest-rate">
+              <p className="font-display text-3xl font-bold tabular-nums text-foreground">{formatNumber(parseNumber(latest.rate))} CDF</p>
+              <p className="text-sm text-muted-foreground">
+                pour 1 USD · taux du {formatDate(latest.date)} · {latest.sourceLabel}
+              </p>
+              {latest.note && <p className="mt-1 text-sm text-foreground">« {latest.note} »</p>}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">Aucun taux enregistré : la saisie en CDF est impossible.</p>
+          )}
+        </CardContent>
+      </Card>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        locked={sending}
+        title="Saisir un taux"
+        description="Un seul taux saisi par date."
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={sending}>
+              Annuler
+            </Button>
+            <Button type="submit" form="tco-rate-form" loading={sending}>
+              Enregistrer le taux
+            </Button>
+          </>
+        }
+      >
+        <form
+          id="tco-rate-form"
+          noValidate
+          className="grid gap-3 sm:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void record();
+          }}
+        >
+          <div className="min-w-0">
+            <label htmlFor="tco-rate-date" className="text-sm font-medium text-foreground">
+              Date du taux
+            </label>
+            <input
+              id="tco-rate-date"
+              type="date"
+              required
+              value={date}
+              max={today()}
+              onChange={(e) => setDate(e.target.value)}
+              aria-invalid={Boolean(errors.date)}
+              aria-describedby={errors.date ? "tco-rate-date-error" : undefined}
+              className={`${inputCls} mt-1`}
+            />
+            <FieldError id="tco-rate-date-error" message={errors.date} />
+          </div>
+          <div className="min-w-0">
+            <label htmlFor="tco-rate-value" className="text-sm font-medium text-foreground">
+              CDF pour 1 USD
+            </label>
+            <input
+              id="tco-rate-value"
+              required
+              inputMode="decimal"
+              value={rate}
+              onChange={(e) => setRate(e.target.value)}
+              placeholder="Ex. : 2 845,50"
+              aria-invalid={Boolean(errors.rate)}
+              aria-describedby={errors.rate ? "tco-rate-value-error" : undefined}
+              className={`${inputCls} mt-1 text-right`}
+            />
+            <FieldError id="tco-rate-value-error" message={errors.rate} />
+          </div>
+          <div className="min-w-0 sm:col-span-2">
+            <label htmlFor="tco-rate-note" className="text-sm font-medium text-foreground">
+              Note (facultatif)
+            </label>
+            <input id="tco-rate-note" value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} className={`${inputCls} mt-1`} />
+          </div>
+        </form>
+        <FormError message={failure} />
+      </Modal>
       <Card>
         <CardHeader>
           <CardTitle>Historique</CardTitle>
         </CardHeader>
         <CardContent>
-          {error ? (
-            <EmptyState title="Historique indisponible" description={errorMessage(error)} />
-          ) : !data?.items.length ? (
+          {isLoading ? (
+            <Skeleton className="h-24 w-full" />
+          ) : error ? (
+            <EmptyState
+              title="Historique indisponible"
+              description={errorMessage(error)}
+              action={
+                <Button type="button" variant="outline" onClick={() => void refetch()}>
+                  Réessayer
+                </Button>
+              }
+            />
+          ) : !data?.items?.length ? (
             <p className="text-sm text-muted-foreground">Aucun taux.</p>
           ) : (
             <table className="table-stack w-full text-sm">

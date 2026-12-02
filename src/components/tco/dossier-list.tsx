@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormError } from "@/components/admin-programme/kit";
 import { AccessDenied, TcoAccessGuard } from "@/components/tco/access";
 import { Modal } from "@/components/tco/dialog";
 import { IndicativeNotice } from "@/components/tco/dossier-tools";
@@ -25,6 +26,7 @@ import {
   type TcoTab,
   type TcoTool,
 } from "@/lib/tco";
+import { validateDossierTitle } from "@/lib/tco-forms";
 
 interface OwnApplication {
   id: string;
@@ -43,6 +45,8 @@ function NewDossierDialog({ open, onClose, tool, basePath }: { open: boolean; on
   const [title, setTitle] = useState("");
   const [applicationId, setApplicationId] = useState("");
   const [creating, setCreating] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+  const invalid = validateDossierTitle(title);
   const applications = useQuery({
     queryKey: ["applications", "own"],
     queryFn: async () => (await apiClient.get<OwnApplication[]>("/candidatures?scope=own")).data ?? [],
@@ -51,8 +55,9 @@ function NewDossierDialog({ open, onClose, tool, basePath }: { open: boolean; on
   const chosenTab = tab || tabs[0]?.tab || "";
 
   async function create() {
-    if (!chosenTab || title.trim().length < 2) return;
+    if (!chosenTab || invalid) return;
     setCreating(true);
+    setFailure(null);
     try {
       const res = await apiClient.post<TcoDossierDetail>("/tco/dossiers", {
         tool,
@@ -64,14 +69,32 @@ function NewDossierDialog({ open, onClose, tool, basePath }: { open: boolean; on
       toast.push({ variant: "success", title: "Dossier créé", description: "Saisissez les hypothèses puis enregistrez une première version." });
       router.push(`${basePath}/${res.data!.id}`);
     } catch (error) {
+      setFailure(errorMessage(error));
       toast.push({ variant: "error", title: "Création impossible", description: errorMessage(error) });
       setCreating(false);
     }
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Nouveau dossier" description="Un dossier regroupe les versions successives de vos hypothèses.">
+    <Modal
+      open={open}
+      onClose={onClose}
+      locked={creating}
+      title="Nouveau dossier"
+      description="Un dossier regroupe les versions successives de vos hypothèses."
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose} disabled={creating}>
+            Annuler
+          </Button>
+          <Button type="submit" form="tco-new-form" loading={creating} disabled={Boolean(invalid) || !chosenTab}>
+            Créer le dossier
+          </Button>
+        </>
+      }
+    >
       <form
+        id="tco-new-form"
         className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
@@ -124,20 +147,18 @@ function NewDossierDialog({ open, onClose, tool, basePath }: { open: boolean; on
                 </option>
               ))}
             </select>
+            {applications.error && (
+              <p role="alert" className="mt-1 text-xs text-danger">
+                Vos candidatures n&apos;ont pas pu être chargées : le dossier peut être créé sans rattachement.
+              </p>
+            )}
             <p className="mt-1 text-xs text-muted-foreground">
               Rattachée à votre mémoire, la fiche est visible de votre encadreur et de votre centre de recherche.
             </p>
           </div>
         )}
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="ghost" onClick={onClose}>
-            Annuler
-          </Button>
-          <Button type="submit" loading={creating} disabled={title.trim().length < 2 || !chosenTab}>
-            Créer le dossier
-          </Button>
-        </div>
       </form>
+      <FormError message={failure} />
     </Modal>
   );
 }
@@ -161,6 +182,12 @@ function ListBody({ scope, basePath, title, description, tool, statuses, emptyTi
   const [status, setStatus] = useState<string>("");
   const [toolFilter, setToolFilter] = useState<string>("");
   const [creating, setCreating] = useState(false);
+  // Chaque ouverture repart d'une saisie vide (la clé change).
+  const [session, setSession] = useState(0);
+  const openCreation = () => {
+    setSession((n) => n + 1);
+    setCreating(true);
+  };
   const uid = useId();
   const query = useTcoDossiers(scope);
   const allowed = statuses ?? (Object.keys(DOSSIER_STATUS_LABELS) as DossierStatus[]);
@@ -196,7 +223,7 @@ function ListBody({ scope, basePath, title, description, tool, statuses, emptyTi
           )}
         </div>
         {tool && scope === "own" && (
-          <Button type="button" onClick={() => setCreating(true)} className="shrink-0">
+          <Button type="button" onClick={openCreation} className="shrink-0">
             <FilePlus2 className="h-4 w-4" aria-hidden />
             Nouveau dossier
           </Button>
@@ -248,19 +275,27 @@ function ListBody({ scope, basePath, title, description, tool, statuses, emptyTi
 
       <div className="mt-4">
         {query.isLoading ? (
-          <div className="space-y-3">
+          <div className="space-y-3" role="status" aria-label="Chargement en cours">
             <Skeleton className="h-16 w-full" />
             <Skeleton className="h-16 w-full" />
           </div>
         ) : query.error ? (
-          <EmptyState title="Liste indisponible" description={errorMessage(query.error)} />
+          <EmptyState
+            title="Liste indisponible"
+            description={errorMessage(query.error)}
+            action={
+              <Button type="button" variant="outline" onClick={() => void query.refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
         ) : rows.length === 0 ? (
           <EmptyState
             title={emptyTitle ?? "Aucun dossier"}
             description={emptyDescription}
             action={
               tool && scope === "own" ? (
-                <Button type="button" onClick={() => setCreating(true)}>
+                <Button type="button" onClick={openCreation}>
                   Nouveau dossier
                 </Button>
               ) : undefined
@@ -313,7 +348,9 @@ function ListBody({ scope, basePath, title, description, tool, statuses, emptyTi
         )}
       </div>
 
-      {tool && scope === "own" && <NewDossierDialog open={creating} onClose={() => setCreating(false)} tool={tool} basePath={basePath} />}
+      {tool && scope === "own" && (
+        <NewDossierDialog key={session} open={creating} onClose={() => setCreating(false)} tool={tool} basePath={basePath} />
+      )}
     </div>
   );
 }
