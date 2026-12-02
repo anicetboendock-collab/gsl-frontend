@@ -81,6 +81,20 @@ test("libellés selon la tradition : mosquée et Église adventiste, jamais « v
 
 test("inscription du fidèle : case des politiques non pré-cochée, comme /auth/register", async ({ page }) => {
   await page.goto("/foi-et-prosperite/dimanche-du-contenu-local/inscription");
+  // Formulaire en modale à étapes : la case se trouve à la dernière étape (aucun envoi n'est fait ici).
+  const dialog = page.getByRole("dialog", { name: /Inscription du fidèle/ });
+  const next = dialog.getByRole("button", { name: "Suivant" });
+  await dialog.locator("#dcl-nonpart").fill("Communauté de test");
+  await next.click();
+  for (const [id, value] of [["nom", "Test"], ["an", "1990"], ["depuis", "2015"], ["commune", "Gombe"], ["ville", "Kinshasa"]]) {
+    await dialog.locator(`#dcl-${id}`).fill(value!);
+  }
+  await next.click();
+  await dialog.locator("#dcl-fidele-tel").fill("+243810000000");
+  await dialog.locator("#dcl-fidele-code").fill("123456");
+  await dialog.locator("#dcl-email").fill("e2e.fidele@exemple.cd");
+  await dialog.locator("#dcl-pwd").fill("MotDePasse-2027!");
+  await next.click();
   const policies = page.locator("#acceptPolicies");
   await expect(policies).toBeVisible();
   await expect(policies).not.toBeChecked();
@@ -106,6 +120,7 @@ test("frise du projet : une étape non franchie n'est jamais marquée faite", as
 test("PV de comptage : seules les levées de fonds passées ou du jour sont proposées", async ({ page }) => {
   await loginViaUi(page, TRESORIER, DEMO_PASSWORD);
   await page.goto(`${await paroisseHref(page)}/collectes`);
+  await page.locator("main").getByRole("button", { name: "Saisir le PV", exact: true }).click();
   const select = page.locator("#pv-dim");
   await expect(select).toBeVisible();
   const labels = await select.locator("option:not([value=''])").allInnerTexts();

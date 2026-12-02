@@ -60,7 +60,8 @@ test("4.1 : choix du volet avant l'inscription, pour le fidèle et pour la commu
     await expect(choices.nth(2)).toContainText("(communautés adventistes)");
     await choices.filter({ hasText: "Vendredi du Contenu Local" }).click();
     await expect(page).toHaveURL(new RegExp(`/foi-et-prosperite/vendredi-du-contenu-local/${suffix}$`));
-    // Le formulaire s'ouvre sur le volet choisi : il est enregistré avec l'inscription.
+    // Le formulaire s'ouvre en modale sur le volet choisi : il est enregistré avec l'inscription.
+    await expect(page.getByRole("dialog", { name: /^Inscription/ })).toBeVisible();
     await expect(page.locator(select)).toHaveValue("MUSULMAN_VENDREDI");
   }
 });
@@ -75,16 +76,21 @@ test("désignation par le fidèle confirmé, une seule fois ; le responsable ne 
   await loginViaUi(page, FIDELE, DEMO_PASSWORD, "/foi-et-prosperite/espace");
   await page.goto("/foi-et-prosperite/espace/designation");
   await expect(page.getByRole("heading", { name: "Désigner mon responsable religieux" })).toBeVisible();
-  const form = page.getByRole("form", { name: "Désignation du responsable religieux" });
-  if (await form.isVisible().catch(() => false)) {
+  const dialog = page.getByRole("dialog", { name: "Ma désignation" });
+  await expect(dialog.or(page.getByTestId("designation-faite"))).toBeVisible();
+  if (await dialog.isVisible()) {
+    const form = dialog.getByRole("form", { name: "Désignation du responsable religieux" });
     await expect(page.getByLabel(/Votre responsable religieux vous a-t-il encouragé/)).toBeVisible();
     const fields = form.getByRole("textbox");
     await expect(fields).toHaveCount(3);
     await fields.nth(0).fill("Il m'a encouragé à m'inscrire après le culte.");
     await fields.nth(1).fill("Oui, il a relayé le rendez-vous mensuel.");
-    await expect(form.getByRole("button", { name: "Envoyer ma désignation" })).toBeDisabled();
+    // Les trois réponses sont obligatoires : « Suivant » reste sur l'étape.
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await expect(form.getByRole("alert")).toBeVisible();
     await fields.nth(2).fill("J'ai ouvert mon atelier.");
-    await form.getByRole("button", { name: "Envoyer ma désignation" }).click();
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await dialog.getByRole("button", { name: "Envoyer ma désignation" }).click();
   }
   await expect(page.getByTestId("designation-faite")).toBeVisible();
   // Une seconde désignation est refusée par le serveur.

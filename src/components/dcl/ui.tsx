@@ -6,7 +6,8 @@ import { apiClient, errorMessage } from "@/lib/api-client";
 import { STATUT_PROJET_LABELS, STATUT_PROJET_TONES, FRISE, type StatutProjet } from "@/lib/dcl";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/form-fields";
+import { Button } from "@/components/ui/button";
+import { FieldError, Label } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
@@ -41,12 +42,13 @@ export function useDclAction<TBody = unknown, TResult = unknown>(
   });
 }
 
-export function Field({ label, htmlFor, children, hint, className }: { label: string; htmlFor?: string; children: ReactNode; hint?: ReactNode; className?: string }) {
+export function Field({ label, htmlFor, children, hint, error, className }: { label: string; htmlFor?: string; children: ReactNode; hint?: ReactNode; error?: string; className?: string }) {
   return (
     <div className={cn("min-w-0", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      <FieldError id={htmlFor ? `${htmlFor}-error` : undefined} message={error} />
     </div>
   );
 }
@@ -83,13 +85,31 @@ export function Loading({ className }: { className?: string }) {
   return <Skeleton className={cn("h-32", className)} />;
 }
 
-export function ErrorNote({ error }: { error: unknown }) {
+export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   if (!error) return null;
   return (
-    <p role="alert" className="rounded-xl bg-danger/10 p-3 text-sm text-danger">
-      {errorMessage(error)}
-    </p>
+    <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl bg-danger/10 p-3 text-sm text-danger">
+      <p className="min-w-0">{errorMessage(error)}</p>
+      {onRetry && (
+        <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+          Réessayer
+        </Button>
+      )}
+    </div>
   );
+}
+
+/** Chargement et erreur (avec « Réessayer ») d'une lecture ; les états vides restent à la charge du contenu. */
+export function QueryBlock<T>({
+  query,
+  children,
+}: {
+  query: { isLoading: boolean; error: unknown; data: T | undefined; refetch: () => unknown };
+  children: (data: T) => ReactNode;
+}) {
+  if (query.isLoading) return <Loading />;
+  if (query.error || query.data === undefined) return <ErrorNote error={query.error ?? new Error("Aucune donnée reçue.")} onRetry={() => void query.refetch()} />;
+  return <>{children(query.data)}</>;
 }
 
 export function GratuiteBanner({ text }: { text: string }) {

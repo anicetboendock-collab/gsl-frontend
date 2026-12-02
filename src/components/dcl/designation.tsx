@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { ApiClientError } from "@/lib/api-client";
 import { DCL_BASE, TRADITIONS, TRADITION_META, fmtDateTime, type EgliseResume, type Tradition } from "@/lib/dcl";
+import { designationErrors, type Errors } from "@/lib/dcl-forms";
 import { Button } from "@/components/ui/button";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { run } from "@/components/dcl/modals";
 import { Select, Textarea } from "@/components/ui/form-fields";
 import { Block, ErrorNote, Field, Loading, PageTitle, useDcl, useDclAction } from "@/components/dcl/ui";
 
@@ -30,23 +33,104 @@ interface DesignationState {
 const CONFIDENTIALITE =
   "Votre désignation est confidentielle : votre responsable ne sait pas qui l'a désigné ni ce que vous avez écrit. Chaque fidèle ne désigne qu'une fois.";
 
-export function DesignationForm() {
-  const q = useDcl<DesignationState>("/dcl/moi/designation-bon-berger");
+function DesignationModal({ d, open, onClose }: { d: DesignationState; open: boolean; onClose: () => void }) {
   const action = useDclAction<{ responsableId: string; reponses: string[] }>("post", "/dcl/moi/designation-bon-berger", "Désignation enregistrée. Merci.");
   const [choix, setChoix] = useState("");
   const [reponses, setReponses] = useState(["", "", ""]);
-  if (q.isLoading) return <Loading />;
-  if (q.error || !q.data) return <ErrorNote error={q.error} />;
-  const d = q.data;
+  const [errors, setErrors] = useState<Errors>({});
   const seul = d.responsables.length === 1 ? d.responsables[0] : undefined;
   const responsableId = choix || seul?.id || "";
-  const complete = !!responsableId && reponses.every((r) => r.trim());
+  const nom = d.responsables.find((r) => r.id === responsableId)?.nom ?? "-";
 
-  function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!complete) return;
-    action.mutate({ responsableId, reponses: reponses.map((r) => r.trim()) });
+  const validate = () => {
+    const found = designationErrors(responsableId, reponses);
+    setErrors(found);
+    return Object.keys(found).length === 0;
+  };
+
+  async function submit() {
+    if (!validate()) return;
+    if (await run(action, { responsableId, reponses: reponses.map((r) => r.trim()) })) onClose();
   }
+
+  const answers = (
+    <div role="form" aria-label="Désignation du responsable religieux" className="space-y-5">
+      <Block title={d.eglise ? `${d.eglise.nom} (${d.eglise.ville})` : "Ma communauté"} description="Communauté qui vous a confirmé.">
+        {seul ? (
+          <p>
+            Responsable religieux : <strong data-testid="responsable-propose">{seul.nom}</strong>
+          </p>
+        ) : (
+          <Field label="Responsable religieux" htmlFor="designation-responsable" error={errors.responsableId}>
+            <Select id="designation-responsable" required value={choix} onChange={(e) => setChoix(e.target.value)}>
+              <option value="">Choisir</option>
+              {d.responsables.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.nom}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
+      </Block>
+      {d.questions.map((question, i) => (
+        <Field key={question} label={`${i + 1}. ${question}`} htmlFor={`designation-q${i + 1}`} error={errors[`q${i}`]}>
+          <Textarea
+            id={`designation-q${i + 1}`}
+            required
+            maxLength={2000}
+            rows={4}
+            aria-invalid={errors[`q${i}`] ? true : undefined}
+            value={reponses[i]}
+            onChange={(e) => setReponses(reponses.map((r, j) => (j === i ? e.target.value : r)))}
+          />
+        </Field>
+      ))}
+      <p className="text-sm text-muted-foreground">Les trois réponses sont obligatoires. {CONFIDENTIALITE}</p>
+    </div>
+  );
+
+  const confirmation = (
+    <div className="space-y-4 text-sm">
+      <p>
+        Responsable désigné : <strong>{nom}</strong>.
+      </p>
+      <dl className="space-y-2">
+        {d.questions.map((question, i) => (
+          <div key={question}>
+            <dt className="font-medium">{question}</dt>
+            <dd className="whitespace-pre-line text-foreground/85">{reponses[i]}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="rounded-lg bg-warning/10 p-3">Envoi définitif : chaque fidèle ne désigne qu&apos;une fois.</p>
+      <ErrorNote error={action.error} />
+    </div>
+  );
+
+  return (
+    <MultiStepModal
+      open={open}
+      onClose={onClose}
+      title="Ma désignation"
+      size="lg"
+      submitLabel="Envoyer ma désignation"
+      submitting={action.isPending}
+      onSubmit={submit}
+      steps={[
+        { id: "reponses", label: "Mes réponses", validate, content: answers },
+        { id: "confirmation", label: "Confirmation", content: confirmation },
+      ]}
+    />
+  );
+}
+
+export function DesignationForm() {
+  const q = useDcl<DesignationState>("/dcl/moi/designation-bon-berger");
+  const [open, setOpen] = useState(true);
+  if (q.isLoading) return <Loading />;
+  if (q.error || !q.data) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
+  const d = q.data;
 
   return (
     <div className="min-w-0 max-w-3xl space-y-6">
@@ -76,42 +160,13 @@ export function DesignationForm() {
           )}
         </Block>
       ) : (
-        <form onSubmit={submit} className="space-y-6" aria-label="Désignation du responsable religieux">
-          <Block title={d.eglise ? `${d.eglise.nom} (${d.eglise.ville})` : "Ma communauté"} description="Communauté qui vous a confirmé.">
-            {seul ? (
-              <p>
-                Responsable religieux : <strong data-testid="responsable-propose">{seul.nom}</strong>
-              </p>
-            ) : (
-              <Field label="Responsable religieux" htmlFor="designation-responsable">
-                <Select id="designation-responsable" required value={choix} onChange={(e) => setChoix(e.target.value)}>
-                  <option value="">Choisir</option>
-                  {d.responsables.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.nom}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            )}
-          </Block>
-          {d.questions.map((question, i) => (
-            <Field key={question} label={`${i + 1}. ${question}`} htmlFor={`designation-q${i + 1}`}>
-              <Textarea
-                id={`designation-q${i + 1}`}
-                required
-                maxLength={2000}
-                rows={4}
-                value={reponses[i]}
-                onChange={(e) => setReponses(reponses.map((r, j) => (j === i ? e.target.value : r)))}
-              />
-            </Field>
-          ))}
-          <p className="text-sm text-muted-foreground">Les trois réponses sont obligatoires. {CONFIDENTIALITE}</p>
-          <Button type="submit" disabled={!complete || action.isPending}>
-            Envoyer ma désignation
+        <>
+          <p className="text-sm text-muted-foreground">{CONFIDENTIALITE}</p>
+          <Button type="button" size="lg" onClick={() => setOpen(true)}>
+            Remplir ma désignation
           </Button>
-        </form>
+          <DesignationModal d={d} open={open} onClose={() => setOpen(false)} />
+        </>
       )}
     </div>
   );
@@ -152,7 +207,7 @@ export function TemoignagesComite() {
       {q.error instanceof ApiClientError && q.error.status === 403 && q.error.code !== "MFA_REQUIRED" ? (
         <p className="text-sm text-muted-foreground">Cette rubrique est réservée au Comité du Prix.</p>
       ) : (
-        <ErrorNote error={q.error} />
+        <ErrorNote error={q.error} onRetry={() => void q.refetch()} />
       )}
       {q.data && (
         <>

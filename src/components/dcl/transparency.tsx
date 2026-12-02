@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { apiClient, errorMessage } from "@/lib/api-client";
+import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
 import { useSession } from "@/hooks/use-session";
 import {
@@ -23,7 +23,8 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { Callout, H3 } from "@/components/public/ui";
-import { Field, StatutBadge } from "@/components/dcl/ui";
+import { FormModal } from "@/components/admin/motif-modal";
+import { ErrorNote, Field, StatutBadge } from "@/components/dcl/ui";
 
 export function PublicProjects() {
   const [tradition, setTradition] = useState<Tradition | "">("");
@@ -47,6 +48,8 @@ export function PublicProjects() {
       </div>
       {query.isLoading ? (
         <Skeleton className="h-40" />
+      ) : query.isError ? (
+        <ErrorNote error={query.error} onRetry={() => void query.refetch()} />
       ) : !query.data?.length ? (
         <p className="text-muted-foreground">Aucun projet n&apos;est encore présenté à une levée de fonds.</p>
       ) : (
@@ -83,7 +86,9 @@ export function TransparencyView({ id }: { id: string }) {
     retry: false,
   });
   if (query.isLoading) return <Skeleton className="h-72" />;
-  if (query.isError || !query.data) return <p className="text-muted-foreground">Projet introuvable.</p>;
+  if (query.error && !(query.error instanceof ApiClientError && query.error.status === 404))
+    return <ErrorNote error={query.error} onRetry={() => void query.refetch()} />;
+  if (!query.data?.eglise) return <p className="text-muted-foreground">Projet introuvable.</p>;
   const p = query.data;
   const r = p.montantReuniPublie;
   return (
@@ -127,6 +132,9 @@ export function TransparencyView({ id }: { id: string }) {
         <Callout tone="primary">
           <p>{p.mention}</p>
           <p className="text-sm">{p.regleExcedent}</p>
+          <p className="text-sm">
+            La plateforme n&apos;effectue aucun paiement : les montants affichés sont des saisies de dons faits hors de la plateforme.
+          </p>
         </Callout>
       </section>
 
@@ -170,25 +178,62 @@ export function TransparencyView({ id }: { id: string }) {
   );
 }
 
-export function ReportAbuse({ projetId, egliseId }: { projetId?: string; egliseId?: string }) {
+function ReportAbuseModal({ projetId, egliseId, onClose, onSent }: { projetId?: string; egliseId?: string; onClose: () => void; onSent: (reference: string) => void }) {
   const { user } = useSession();
-  const [open, setOpen] = useState(false);
   const [nature, setNature] = useState("PRESSION");
   const [description, setDescription] = useState("");
   const [contact, setContact] = useState("");
-  const [state, setState] = useState<{ busy?: boolean; ref?: string; error?: string }>({});
+  const [error, setError] = useState<string | null>(null);
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setState({ busy: true });
+  async function submit() {
+    setError(null);
     try {
       const altcha = user ? undefined : await solveAltcha().catch(() => "");
       const res = await apiClient.post<{ reference: string }>("/dcl/signalements", { projetId, egliseId, nature, description, contact, altcha });
-      setState({ ref: res.data?.reference });
-    } catch (error) {
-      setState({ error: errorMessage(error) });
+      onSent(res.data?.reference ?? "-");
+    } catch (e) {
+      setError(errorMessage(e));
     }
   }
+
+  return (
+    <FormModal
+      open
+      onClose={onClose}
+      title="Signalement d'un abus"
+      submitLabel="Envoyer le signalement"
+      canSubmit={description.trim().length >= 5}
+      onSubmit={submit}
+    >
+      <div className="grid gap-3">
+        <Field label="Nature" htmlFor="sig-nature">
+          <Select id="sig-nature" value={nature} onChange={(e) => setNature(e.target.value)}>
+            {NATURE_SIGNALEMENT.map((n) => (
+              <option key={n.value} value={n.value}>
+                {n.label}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Description" htmlFor="sig-desc" hint="5 caractères au moins.">
+          <Textarea id="sig-desc" required rows={5} value={description} onChange={(e) => setDescription(e.target.value)} />
+        </Field>
+        <Field label="Contact (facultatif)" htmlFor="sig-contact">
+          <Input id="sig-contact" value={contact} onChange={(e) => setContact(e.target.value)} />
+        </Field>
+        {error && (
+          <p role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        )}
+      </div>
+    </FormModal>
+  );
+}
+
+export function ReportAbuse({ projetId, egliseId }: { projetId?: string; egliseId?: string }) {
+  const [open, setOpen] = useState(false);
+  const [reference, setReference] = useState<string | null>(null);
 
   return (
     <section aria-labelledby="t-signaler" className="max-w-3xl rounded-lg border border-border p-5">
@@ -196,40 +241,25 @@ export function ReportAbuse({ projetId, egliseId }: { projetId?: string; egliseI
       <p className="mt-1 text-sm text-muted-foreground">
         Pression sur les fidèles, faux agent GCL, détournement : signalez-le ici ou au {DCL_PHONE}.
       </p>
-      {state.ref ? (
+      {reference ? (
         <p role="status" className="mt-3 text-sm font-medium text-success">
-          Signalement enregistré (référence {state.ref}). L&apos;équipe GCL le traite.
+          Signalement enregistré (référence {reference}). L&apos;équipe GCL le traite.
         </p>
-      ) : !open ? (
+      ) : (
         <Button className="mt-3" variant="danger" onClick={() => setOpen(true)}>
           Signaler un abus
         </Button>
-      ) : (
-        <form onSubmit={submit} className="mt-3 grid gap-3">
-          <Field label="Nature" htmlFor="sig-nature">
-            <Select id="sig-nature" value={nature} onChange={(e) => setNature(e.target.value)}>
-              {NATURE_SIGNALEMENT.map((n) => (
-                <option key={n.value} value={n.value}>
-                  {n.label}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field label="Description" htmlFor="sig-desc">
-            <Textarea id="sig-desc" required value={description} onChange={(e) => setDescription(e.target.value)} />
-          </Field>
-          <Field label="Contact (facultatif)" htmlFor="sig-contact">
-            <Input id="sig-contact" value={contact} onChange={(e) => setContact(e.target.value)} />
-          </Field>
-          {state.error && (
-            <p role="alert" className="text-sm text-danger">
-              {state.error}
-            </p>
-          )}
-          <Button type="submit" variant="danger" loading={state.busy} disabled={description.trim().length < 5}>
-            Envoyer le signalement
-          </Button>
-        </form>
+      )}
+      {open && !reference && (
+        <ReportAbuseModal
+          projetId={projetId}
+          egliseId={egliseId}
+          onClose={() => setOpen(false)}
+          onSent={(ref) => {
+            setReference(ref);
+            setOpen(false);
+          }}
+        />
       )}
     </section>
   );

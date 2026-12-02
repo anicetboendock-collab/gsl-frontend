@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { CELLULE_ECOUTE } from "@/lib/ecoute";
 import {
@@ -22,8 +22,13 @@ import {
   type Ressource,
   type Tradition,
 } from "@/lib/dcl";
+import { changeCommunitySchema, fideleCommunitySchema, projectIdeaSchema, projectNeedSchema, zodErrors, type Errors } from "@/lib/dcl-forms";
 import { Button } from "@/components/ui/button";
-import { Input, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, Input, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { FormModal } from "@/components/admin/motif-modal";
+import { ModalTrigger, run } from "@/components/dcl/modals";
 import { EmptyState } from "@/components/ui/misc";
 import {
   Block,
@@ -34,6 +39,7 @@ import {
   KeyValue,
   Loading,
   PageTitle,
+  QueryBlock,
   StatutBadge,
   checkboxClass,
   useDcl,
@@ -86,7 +92,7 @@ export function FideleOverview() {
   const q = useDcl<FideleDashboard>("/dcl/moi/tableau-de-bord");
   if (q.isLoading) return <Loading />;
   if (q.error instanceof ApiClientError && q.error.status === 404) return <NotRegistered />;
-  if (q.error || !q.data) return <ErrorNote error={q.error} />;
+  if (q.error || !q.data) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   const d = q.data;
   const c = d.communaute;
   const projet = d.projets[0];
@@ -178,7 +184,7 @@ export function FideleOverview() {
             ))}
           </ul>
         </Block>
-        <Block title="Mes contributions">
+        <Block title="Mes contributions" description="Dons saisis par le trésorier de la communauté : aucun paiement ne passe par la plateforme.">
           {d.contributions.length ? (
             <ul className="space-y-1">
               {d.contributions.map((c2) => (
@@ -231,8 +237,6 @@ export function FideleOverview() {
 
 // --- Soumettre mon projet ---------------------------------------------------------------------------------
 
-const STEPS = ["Mon idée", "Mon marché", "Mon besoin", "Pièces", "Envoi"];
-
 interface Prochaines {
   sousEntrees: { tradition: Tradition; prochaineLeveeFonds: string; clotureSoumissions: string }[];
 }
@@ -244,31 +248,41 @@ async function uploadFile(file: File): Promise<string> {
   return (await apiClient.upload<{ id: string }>("/documents", form)).data!.id;
 }
 
+/**
+ * Saisie du projet en modale à étapes : « Suivant » enregistre l'étape (mêmes appels qu'avant) et n'avance que si le
+ * serveur l'a acceptée ; la dernière étape enregistre puis ouvre la page du projet, où se fait le dépôt.
+ */
 export function ProjectWizard({ projetId }: { projetId?: string }) {
   const router = useRouter();
-  const [step, setStep] = useState(0);
-  const [id, setId] = useState<string | undefined>(projetId);
+  const [open, setOpen] = useState(true);
   const [form, setForm] = useState({ titre: "", secteur: "", description: "", marcheVise: "", besoinEstimeUsd: "", besoinDetail: "", businessPlanId: "" });
   const [pieceLabel, setPieceLabel] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
+  const idRef = useRef<string | undefined>(projetId);
+  const prefilled = useRef(false);
+  const [ready, setReady] = useState(!projetId);
   const existing = useDcl<ProjetDetail>(projetId ? `/dcl/projets/${projetId}` : null);
   const config = useDcl<Prochaines>("/dcl/configuration");
   const dashboard = useDcl<FideleDashboard>("/dcl/moi/tableau-de-bord");
 
   useEffect(() => {
+    // Une seule fois : un rafraîchissement ne doit pas écraser la saisie en cours.
     const p = existing.data;
-    if (p)
-      setForm({
-        titre: p.titre ?? "",
-        secteur: p.secteur ?? "",
-        description: p.description ?? "",
-        marcheVise: p.marcheVise ?? "",
-        besoinEstimeUsd: p.besoinEstimeUsd ?? "",
-        besoinDetail: p.besoinDetail ?? "",
-        businessPlanId: p.businessPlanId ?? "",
-      });
+    if (!p || prefilled.current) return;
+    prefilled.current = true;
+    setForm({
+      titre: p.titre ?? "",
+      secteur: p.secteur ?? "",
+      description: p.description ?? "",
+      marcheVise: p.marcheVise ?? "",
+      besoinEstimeUsd: p.besoinEstimeUsd ?? "",
+      besoinDetail: p.besoinDetail ?? "",
+      businessPlanId: p.businessPlanId ?? "",
+    });
+    setReady(true);
   }, [existing.data]);
 
   useEffect(() => {
@@ -278,8 +292,8 @@ export function ProjectWizard({ projetId }: { projetId?: string }) {
     if (plan) setForm((f) => ({ ...f, businessPlanId: plan }));
   }, [projetId]);
 
-  const tradition = dashboard.data?.communaute.declaration?.tradition;
-  const dates = config.data?.sousEntrees.find((s) => s.tradition === tradition);
+  const tradition = dashboard.data?.communaute?.declaration?.tradition;
+  const dates = config.data?.sousEntrees?.find((s) => s.tradition === tradition);
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   async function save(): Promise<string> {
@@ -292,39 +306,119 @@ export function ProjectWizard({ projetId }: { projetId?: string }) {
       besoinEstimeUsd: form.besoinEstimeUsd ? form.besoinEstimeUsd : null,
       businessPlanId: form.businessPlanId.trim() || null,
     };
-    if (id) {
-      await apiClient.patch(`/dcl/projets/${id}`, body);
-      return id;
+    if (idRef.current) {
+      await apiClient.patch(`/dcl/projets/${idRef.current}`, body);
+      return idRef.current;
     }
     const created = await apiClient.post<ProjetDetail>("/dcl/projets", body);
-    setId(created.data!.id);
+    idRef.current = created.data!.id;
     return created.data!.id;
   }
 
-  async function next(event?: FormEvent) {
-    event?.preventDefault();
+  function check(found: Errors): boolean {
+    setErrors(found);
+    setError(null);
+    return Object.keys(found).length === 0;
+  }
+
+  async function saveStep(found: Errors): Promise<boolean> {
+    if (!check(found)) return false;
+    try {
+      await save();
+      return true;
+    } catch (e) {
+      setError(e);
+      return false;
+    }
+  }
+
+  async function finish() {
     setError(null);
     setBusy(true);
     try {
-      if (step === 0 && (!form.titre.trim() || !form.description.trim())) throw new Error("Indiquez le titre et la description de votre idée.");
       const pid = await save();
-      if (step === 3 && file) {
+      if (file) {
         const documentId = await uploadFile(file);
         await apiClient.post(`/dcl/projets/${pid}/pieces`, { documentId, libelle: pieceLabel || file.name });
         setFile(null);
         setPieceLabel("");
       }
-      if (step === STEPS.length - 2) {
-        router.push(`${DCL_BASE}/espace/projet/${pid}?depot=1`);
-        return;
-      }
-      setStep((s) => s + 1);
+      router.push(`${DCL_BASE}/espace/projet/${pid}?depot=1`);
     } catch (e) {
       setError(e);
     } finally {
       setBusy(false);
     }
   }
+
+  const ideaStep = (
+    <div className="space-y-4">
+      <GratuiteBanner text={GRATUITE} />
+      <Field label="Titre du projet" htmlFor="pw-titre" error={errors.titre}>
+        <Input id="pw-titre" required aria-invalid={errors.titre ? true : undefined} value={form.titre} onChange={set("titre")} />
+      </Field>
+      <Field label="Secteur d'activité" htmlFor="pw-secteur">
+        <Input id="pw-secteur" value={form.secteur} onChange={set("secteur")} />
+      </Field>
+      <Field label="Mon idée" htmlFor="pw-desc" error={errors.description}>
+        <Textarea id="pw-desc" required rows={6} aria-invalid={errors.description ? true : undefined} value={form.description} onChange={set("description")} />
+      </Field>
+      <ErrorNote error={error} />
+    </div>
+  );
+
+  const marketStep = (
+    <div className="space-y-4">
+      <Field label="Mon marché : clients visés, concurrence, prix" htmlFor="pw-marche">
+        <Textarea id="pw-marche" rows={6} value={form.marcheVise} onChange={set("marcheVise")} />
+      </Field>
+      <ErrorNote error={error} />
+    </div>
+  );
+
+  const needStep = (
+    <div className="space-y-4">
+      <Field label="Besoin estimé (USD)" htmlFor="pw-besoin" error={errors.besoinEstimeUsd}>
+        <Input id="pw-besoin" inputMode="decimal" aria-invalid={errors.besoinEstimeUsd ? true : undefined} value={form.besoinEstimeUsd} onChange={set("besoinEstimeUsd")} />
+      </Field>
+      <Field label="Détail du besoin" htmlFor="pw-detail">
+        <Textarea id="pw-detail" rows={4} value={form.besoinDetail} onChange={set("besoinDetail")} />
+      </Field>
+      <div className="rounded-lg border border-border p-4 text-sm">
+        <Link href={PLAN_AFFAIRES_HREF} className="font-semibold text-primary hover:underline">
+          Préparer mon plan d&apos;affaires
+        </Link>
+        <p className="mt-1 text-muted-foreground">Facultatif : joignez la référence du plan d&apos;affaires préparé avec l&apos;assistant.</p>
+        <Field label="Référence du plan d'affaires (facultatif)" htmlFor="pw-bp" className="mt-3">
+          <Input id="pw-bp" value={form.businessPlanId} onChange={set("businessPlanId")} />
+        </Field>
+      </div>
+      <ErrorNote error={error} />
+    </div>
+  );
+
+  const piecesStep = (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Facultatif : devis, photos, pièces utiles à l&apos;étude. Aucune analyse antivirus n&apos;est branchée : les pièces sont conservées « non analysées ».
+      </p>
+      <Field label="Libellé de la pièce" htmlFor="pw-plib">
+        <Input id="pw-plib" value={pieceLabel} onChange={(e) => setPieceLabel(e.target.value)} />
+      </Field>
+      <Field label="Fichier (PDF ou image)" htmlFor="pw-file" hint={file ? `Fichier choisi : ${file.name}` : undefined}>
+        <Input id="pw-file" type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      </Field>
+      {existing.data?.pieces?.length ? (
+        <ul className="text-sm">
+          {existing.data.pieces.map((p) => (
+            <li key={p.id}>{p.libelle}</li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="text-sm text-muted-foreground">Le dépôt du projet se confirme ensuite sur la page du projet.</p>
+      <ErrorNote error={error} />
+    </div>
+  );
 
   return (
     <div className="min-w-0 max-w-3xl space-y-6">
@@ -336,81 +430,31 @@ export function ProjectWizard({ projetId }: { projetId?: string }) {
           {TRADITION_META[dates.tradition].sousEntree.split(" ")[0]} de la levée de fonds : <strong>{fmtDate(dates.prochaineLeveeFonds)}</strong>.
         </p>
       )}
-      <ol className="flex flex-wrap gap-2 text-sm" aria-label="Étapes">
-        {STEPS.map((s, i) => (
-          <li key={s} aria-current={i === step ? "step" : undefined} className={`rounded-full border px-3 py-1 ${i === step ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>
-            {i + 1}. {s}
-          </li>
-        ))}
-      </ol>
-      <form onSubmit={next} className="space-y-4">
-        {step === 0 && (
-          <>
-            <Field label="Titre du projet" htmlFor="pw-titre">
-              <Input id="pw-titre" required value={form.titre} onChange={set("titre")} />
-            </Field>
-            <Field label="Secteur d'activité" htmlFor="pw-secteur">
-              <Input id="pw-secteur" value={form.secteur} onChange={set("secteur")} />
-            </Field>
-            <Field label="Mon idée" htmlFor="pw-desc">
-              <Textarea id="pw-desc" required rows={6} value={form.description} onChange={set("description")} />
-            </Field>
-          </>
-        )}
-        {step === 1 && (
-          <Field label="Mon marché : clients visés, concurrence, prix" htmlFor="pw-marche">
-            <Textarea id="pw-marche" rows={6} value={form.marcheVise} onChange={set("marcheVise")} />
-          </Field>
-        )}
-        {step === 2 && (
-          <>
-            <Field label="Besoin estimé (USD)" htmlFor="pw-besoin">
-              <Input id="pw-besoin" inputMode="decimal" value={form.besoinEstimeUsd} onChange={set("besoinEstimeUsd")} />
-            </Field>
-            <Field label="Détail du besoin" htmlFor="pw-detail">
-              <Textarea id="pw-detail" rows={4} value={form.besoinDetail} onChange={set("besoinDetail")} />
-            </Field>
-            <div className="rounded-lg border border-border p-4 text-sm">
-              <Link href={PLAN_AFFAIRES_HREF} className="font-semibold text-primary hover:underline">
-                Préparer mon plan d&apos;affaires
-              </Link>
-              <p className="mt-1 text-muted-foreground">Facultatif : joignez la référence du plan d&apos;affaires préparé avec l&apos;assistant.</p>
-              <Field label="Référence du plan d'affaires (facultatif)" htmlFor="pw-bp" className="mt-3">
-                <Input id="pw-bp" value={form.businessPlanId} onChange={set("businessPlanId")} />
-              </Field>
-            </div>
-          </>
-        )}
-        {step === 3 && (
-          <>
-            <p className="text-sm text-muted-foreground">Facultatif : devis, photos, pièces utiles à l&apos;étude.</p>
-            <Field label="Libellé de la pièce" htmlFor="pw-plib">
-              <Input id="pw-plib" value={pieceLabel} onChange={(e) => setPieceLabel(e.target.value)} />
-            </Field>
-            <Field label="Fichier (PDF ou image)" htmlFor="pw-file">
-              <Input id="pw-file" type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-            </Field>
-            {existing.data?.pieces?.length ? (
-              <ul className="text-sm">
-                {existing.data.pieces.map((p) => (
-                  <li key={p.id}>{p.libelle}</li>
-                ))}
-              </ul>
-            ) : null}
-          </>
-        )}
-        <ErrorNote error={error} />
-        <div className="flex gap-2">
-          {step > 0 && (
-            <Button type="button" variant="outline" onClick={() => setStep((s) => s - 1)}>
-              Précédent
-            </Button>
-          )}
-          <Button type="submit" loading={busy}>
-            {step === STEPS.length - 2 ? "Enregistrer et passer à l'envoi" : "Enregistrer et continuer"}
+      {projetId && existing.isLoading && <Loading />}
+      {projetId && <ErrorNote error={existing.error} onRetry={() => void existing.refetch()} />}
+      {ready && (
+        <>
+          <Button type="button" size="lg" onClick={() => setOpen(true)}>
+            {projetId ? "Reprendre la saisie de mon projet" : "Saisir mon projet"}
           </Button>
-        </div>
-      </form>
+          <MultiStepModal
+            open={open}
+            onClose={() => setOpen(false)}
+            title={projetId ? "Modifier mon projet" : "Mon projet"}
+            description="Chaque « Suivant » enregistre votre brouillon."
+            size="lg"
+            submitLabel="Enregistrer et passer à l'envoi"
+            submitting={busy}
+            onSubmit={finish}
+            steps={[
+              { id: "idee", label: "Mon idée", validate: () => saveStep(zodErrors(projectIdeaSchema, form)), content: ideaStep },
+              { id: "marche", label: "Mon marché", validate: () => saveStep({}), content: marketStep },
+              { id: "besoin", label: "Mon besoin", validate: () => saveStep(zodErrors(projectNeedSchema, form)), content: needStep },
+              { id: "pieces", label: "Pièces", content: piecesStep },
+            ]}
+          />
+        </>
+      )}
     </div>
   );
 }
@@ -425,10 +469,10 @@ const DEPOT_ERRORS: Record<string, string> = {
   CODE_TROP_ESSAIS: "Trop d'essais : réessayez dans 30 minutes.",
 };
 
-function DepotPanel({ projet }: { projet: ProjetDetail }) {
+function DepotModal({ projet, onClose }: { projet: ProjetDetail; onClose: () => void }) {
   // Libellés de la tradition (spécification §0.1) : communauté du projet, sinon sous-entrée déclarée du fidèle.
   const dashboard = useDcl<FideleDashboard>("/dcl/moi/tableau-de-bord");
-  const meta = TRADITION_META[projet.eglise?.tradition ?? dashboard.data?.libelles.tradition ?? "CHRETIEN_DIMANCHE"];
+  const meta = TRADITION_META[projet.eglise?.tradition ?? dashboard.data?.libelles?.tradition ?? "CHRETIEN_DIMANCHE"];
   const [code, setCode] = useState("");
   const [preview, setPreview] = useState<{ eglise: EgliseResume; differeDeLaCommunauteDeclaree: boolean; dejaMembreValide: boolean } | null>(null);
   const [confirm, setConfirm] = useState(false);
@@ -460,66 +504,138 @@ function DepotPanel({ projet }: { projet: ProjetDetail }) {
   }
 
   return (
-    <Block title="Déposer mon projet" description="Identité vérifiée requise.">
-      <Field label={`Code de ${meta.votreEglise}`} htmlFor="depot-code" hint={`Demandez-le à ${meta.votreResponsable} ou à l'Ambassadeur GCL de votre communauté.`}>
-        <div className="flex gap-2">
-          <Input id="depot-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="FP-DIM-KIN-0042" />
-          <Button type="button" variant="outline" onClick={verify} loading={busy} disabled={code.length < 6}>
-            Vérifier
+    <Modal
+      open
+      onClose={onClose}
+      locked={deposit.isPending}
+      title="Dépôt de mon projet"
+      description="Identité vérifiée requise. Après le dépôt, le projet n'est plus modifiable tant que GCL ne vous le retourne pas."
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose} disabled={deposit.isPending}>
+            Annuler
           </Button>
-        </div>
-      </Field>
-      <p className="text-xs text-muted-foreground">Déjà membre validé de {meta.votreEglise} ? Déposez sans code.</p>
-      {preview && (
-        <div className="rounded-lg bg-primary/5 p-3">
-          <p>
-            Votre projet sera rattaché à {preview.eglise.nom} ({preview.eglise.sousEntree}). {cap(meta.votreResponsable)} ou l&apos;Ambassadeur GCL confirmera sous 5
-            jours que vous êtes membre de la communauté.
+          <Button
+            type="button"
+            loading={deposit.isPending}
+            disabled={!!preview?.differeDeLaCommunauteDeclaree && !confirm}
+            onClick={async () => {
+              setError(null);
+              if (await run(deposit, { codeEglise: code || undefined, confirmerChangementCommunaute: confirm })) onClose();
+            }}
+          >
+            Confirmer le dépôt
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-3 text-sm">
+        <Field label={`Code de ${meta.votreEglise}`} htmlFor="depot-code" hint={`Demandez-le à ${meta.votreResponsable} ou à l'Ambassadeur GCL de votre communauté.`}>
+          <div className="flex flex-wrap gap-2">
+            <Input
+              id="depot-code"
+              className="min-w-0 flex-1"
+              value={code}
+              onChange={(e) => {
+                setCode(e.target.value.toUpperCase());
+                setPreview(null);
+                setConfirm(false);
+              }}
+              placeholder="FP-DIM-KIN-0042"
+            />
+            <Button type="button" variant="outline" onClick={verify} loading={busy} disabled={code.length < 6}>
+              Vérifier
+            </Button>
+          </div>
+        </Field>
+        <p className="text-xs text-muted-foreground">Déjà membre validé de {meta.votreEglise} ? Déposez sans code.</p>
+        {preview && (
+          <div className="rounded-lg bg-primary/5 p-3">
+            <p>
+              Votre projet sera rattaché à {preview.eglise.nom} ({preview.eglise.sousEntree}). {cap(meta.votreResponsable)} ou l&apos;Ambassadeur GCL confirmera sous 5
+              jours que vous êtes membre de la communauté.
+            </p>
+            {preview.differeDeLaCommunauteDeclaree && (
+              <label className="mt-2 flex items-start gap-2">
+                <input type="checkbox" className={checkboxClass} checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
+                Je confirme ce changement de communauté
+              </label>
+            )}
+          </div>
+        )}
+        {(error || deposit.error) && (
+          <p role="alert" className="text-danger">
+            {error ?? explain(deposit.error)}
           </p>
-          {preview.differeDeLaCommunauteDeclaree && (
-            <label className="mt-2 flex items-start gap-2">
-              <input type="checkbox" className={checkboxClass} checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
-              Je confirme ce changement de communauté
-            </label>
-          )}
-        </div>
-      )}
-      {(error || deposit.error) && (
-        <p role="alert" className="text-sm text-danger">
-          {error ?? explain(deposit.error)}
-        </p>
-      )}
-      <Button
-        onClick={() => deposit.mutate({ codeEglise: code || undefined, confirmerChangementCommunaute: confirm })}
-        loading={deposit.isPending}
-        disabled={!!preview?.differeDeLaCommunauteDeclaree && !confirm}
-      >
+        )}
+      </div>
+    </Modal>
+  );
+}
+
+function DepotPanel({ projet }: { projet: ProjetDetail }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    // Fin de la saisie : `?depot=1` ouvre directement la fenêtre de dépôt.
+    if (new URLSearchParams(window.location.search).get("depot") === "1") setOpen(true);
+  }, []);
+  return (
+    <Block title="Déposer mon projet" description="Identité vérifiée requise.">
+      <Button type="button" onClick={() => setOpen(true)}>
         Déposer mon projet
       </Button>
+      {open && <DepotModal projet={projet} onClose={() => setOpen(false)} />}
     </Block>
   );
 }
 
-function Messages({ projetId }: { projetId: string }) {
-  const q = useDcl<{ id: string; auteur: string; deGcl: boolean; corps: string; le: string }[]>(`/dcl/projets/${projetId}/messages`);
+type Message = { id: string; auteur: string; deGcl: boolean; corps: string; le: string };
+
+function NewMessageModal({ projetId, onClose }: { projetId: string; onClose: () => void }) {
   const [corps, setCorps] = useState("");
   const post = useDclAction<{ corps: string }>("post", `/dcl/projets/${projetId}/messages`, "Message envoyé.");
   return (
+    <FormModal
+      open
+      onClose={onClose}
+      title="Nouveau message à l'équipe GCL"
+      submitLabel="Envoyer"
+      canSubmit={!!corps.trim()}
+      onSubmit={async () => {
+        if (await run(post, { corps })) onClose();
+      }}
+    >
+      <div className="space-y-3">
+        <Textarea aria-label="Votre message" rows={6} value={corps} onChange={(e) => setCorps(e.target.value)} />
+        <ErrorNote error={post.error} />
+      </div>
+    </FormModal>
+  );
+}
+
+function Messages({ projetId }: { projetId: string }) {
+  const q = useDcl<Message[]>(`/dcl/projets/${projetId}/messages`);
+  return (
     <Block title="Échanges avec l'équipe GCL">
-      <ul className="space-y-2">
-        {(q.data ?? []).map((m) => (
-          <li key={m.id} className={`rounded-lg p-2 ${m.deGcl ? "bg-primary/5" : "bg-surface-muted"}`}>
-            <span className="text-xs text-muted-foreground">
-              {m.auteur} {m.deGcl ? "(GCL)" : ""} · {fmtDate(m.le)}
-            </span>
-            <p className="whitespace-pre-line">{m.corps}</p>
-          </li>
-        ))}
-      </ul>
-      <Textarea aria-label="Votre message" value={corps} onChange={(e) => setCorps(e.target.value)} />
-      <Button size="sm" disabled={!corps.trim()} loading={post.isPending} onClick={() => post.mutate({ corps }, { onSuccess: () => setCorps("") })}>
-        Envoyer
-      </Button>
+      <QueryBlock query={q}>
+        {(rows) =>
+          rows.length ? (
+            <ul className="space-y-2">
+              {rows.map((m) => (
+                <li key={m.id} className={`rounded-lg p-2 ${m.deGcl ? "bg-primary/5" : "bg-surface-muted"}`}>
+                  <span className="text-xs text-muted-foreground">
+                    {m.auteur} {m.deGcl ? "(GCL)" : ""} · {fmtDate(m.le)}
+                  </span>
+                  <p className="whitespace-pre-line">{m.corps}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-muted-foreground">Aucun message pour le moment.</p>
+          )
+        }
+      </QueryBlock>
+      <ModalTrigger label="Écrire un message">{(close) => <NewMessageModal projetId={projetId} onClose={close} />}</ModalTrigger>
     </Block>
   );
 }
@@ -527,7 +643,7 @@ function Messages({ projetId }: { projetId: string }) {
 export function MyProject({ id }: { id: string }) {
   const q = useDcl<ProjetDetail>(`/dcl/projets/${id}`);
   if (q.isLoading) return <Loading />;
-  if (!q.data) return <ErrorNote error={q.error} />;
+  if (!q.data) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   const p = q.data;
   const editable = p.statut === "BROUILLON" || p.statut === "A_RETRAVAILLER";
   return (
@@ -549,7 +665,7 @@ export function MyProject({ id }: { id: string }) {
             </Link>
           </Block>
         )}
-        <Block title="Mon financement">
+        <Block title="Mon financement" description="Aucun paiement en ligne : les montants sont des saisies d'opérations faites hors de la plateforme.">
           <KeyValue
             items={[
               ["Montant visé", fmtAmount(p.montantCibleUsd)],
@@ -605,89 +721,144 @@ interface Profil {
   identiteVerifiee: boolean;
 }
 
-export function ChangeCommunity() {
-  const q = useDcl<Profil>("/dcl/moi/communaute");
-  const [tradition, setTradition] = useState<Tradition>("CHRETIEN_DIMANCHE");
-  const [egliseId, setEgliseId] = useState("");
-  const [nonPart, setNonPart] = useState("");
-  const [depuis, setDepuis] = useState("");
-  const [resp, setResp] = useState("MEMBRE_SIMPLE");
+function ChangeCommunityModal({ profil, onClose }: { profil: Profil; onClose: () => void }) {
+  const d = profil.declaration;
+  const [tradition, setTradition] = useState<Tradition>(d?.tradition ?? "CHRETIEN_DIMANCHE");
+  const [egliseId, setEgliseId] = useState(d?.eglise?.id ?? "");
+  const [nonPart, setNonPart] = useState(d?.egliseNonPartenaire ?? "");
+  const [depuis, setDepuis] = useState(d ? String(d.membreDepuisAnnee) : "");
+  const [resp, setResp] = useState(d?.responsabilite ?? "MEMBRE_SIMPLE");
+  const [consent, setConsent] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
   const eglises = useDcl<EgliseResume[]>(`/dcl/eglises?tradition=${tradition}`);
   const save = useDclAction<Record<string, unknown>>("put", "/dcl/moi/communaute", "Communauté mise à jour.");
-  useEffect(() => {
-    const d = q.data?.declaration;
-    if (d) {
-      setTradition(d.tradition);
-      setEgliseId(d.eglise?.id ?? "");
-      setNonPart(d.egliseNonPartenaire);
-      setDepuis(String(d.membreDepuisAnnee));
-      setResp(d.responsabilite);
-    }
-  }, [q.data]);
+  const check = (found: Errors) => {
+    setErrors(found);
+    return Object.keys(found).length === 0;
+  };
+
+  async function submit() {
+    const ok = await run(save, {
+      tradition,
+      egliseId: egliseId || null,
+      egliseNonPartenaire: egliseId ? "" : nonPart,
+      membreDepuisAnnee: Number(depuis),
+      responsabilite: resp,
+      consentementDonnees: consent,
+    });
+    if (ok) onClose();
+  }
+
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Changement de communauté"
+      submitLabel="Enregistrer"
+      submitting={save.isPending}
+      onSubmit={submit}
+      steps={[
+        {
+          id: "communaute",
+          label: "Communauté",
+          validate: () => check(zodErrors(fideleCommunitySchema, { egliseId, egliseNonPartenaire: nonPart })),
+          content: (
+            <div className="space-y-4">
+              <Field label="Sous-entrée" htmlFor="cc-trad">
+                <Select id="cc-trad" value={tradition} onChange={(e) => { setTradition(e.target.value as Tradition); setEgliseId(""); }}>
+                  {TRADITIONS.map((t) => (
+                    <option key={t} value={t}>
+                      {TRADITION_META[t].sousEntree}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="Communauté" htmlFor="cc-eglise">
+                <Select id="cc-eglise" value={egliseId} onChange={(e) => setEgliseId(e.target.value)}>
+                  <option value="">Ma communauté n&apos;est pas encore partenaire</option>
+                  {(eglises.data ?? []).map((e) => (
+                    <option key={e.id} value={e.id}>
+                      {e.nom} · {e.ville}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <ErrorNote error={eglises.error} onRetry={() => void eglises.refetch()} />
+              {!egliseId && (
+                <Field label="Nom de ma communauté" htmlFor="cc-np" error={errors.egliseNonPartenaire}>
+                  <Input id="cc-np" value={nonPart} onChange={(e) => setNonPart(e.target.value)} />
+                </Field>
+              )}
+            </div>
+          ),
+        },
+        {
+          id: "situation",
+          label: "Ma situation",
+          validate: () => check(zodErrors(changeCommunitySchema, { membreDepuisAnnee: depuis, consent })),
+          content: (
+            <div className="space-y-4">
+              <Field label="Membre depuis (année)" htmlFor="cc-depuis" error={errors.membreDepuisAnnee}>
+                <Input id="cc-depuis" inputMode="numeric" value={depuis} onChange={(e) => setDepuis(e.target.value)} />
+              </Field>
+              <Field label="Responsabilité dans la communauté" htmlFor="cc-resp">
+                <Select id="cc-resp" value={resp} onChange={(e) => setResp(e.target.value)}>
+                  {RESPONSABILITES.map((r) => (
+                    <option key={r.value} value={r.value}>
+                      {r.label}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              <label className="flex items-start gap-2 text-sm">
+                <input type="checkbox" className={checkboxClass} checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                <span>
+                  J&apos;accepte que mes données personnelles, y compris mon appartenance à une communauté de foi (donnée religieuse sensible), soient traitées pour le
+                  parcours « Foi et Prospérité ».
+                </span>
+              </label>
+              <FieldError message={errors.consent} />
+              <ErrorNote error={save.error} />
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+}
+
+export function ChangeCommunity() {
+  const q = useDcl<Profil>("/dcl/moi/communaute");
   if (q.isLoading) return <Loading />;
-  if (q.error) return <NotRegistered />;
+  if (q.error instanceof ApiClientError && q.error.status === 404) return <NotRegistered />;
+  if (q.error || !q.data) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
+  const profil = q.data;
+  const d = profil.declaration;
   return (
     <div className="max-w-2xl space-y-6">
       <PageTitle title="Ma communauté" lead="Changement libre à tout moment. Un membre validé devra être validé par sa nouvelle communauté au prochain dépôt." />
-      {q.data?.membreValide && (
+      {profil.membreValide && (
         <p className="text-sm">
-          Membre validé de {q.data.membreValide.eglise.nom} depuis le {fmtDate(q.data.membreValide.depuis)}.
+          Membre validé de {profil.membreValide.eglise.nom} depuis le {fmtDate(profil.membreValide.depuis)}.
         </p>
       )}
-      <form
-        className="space-y-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          save.mutate({
-            tradition,
-            egliseId: egliseId || null,
-            egliseNonPartenaire: egliseId ? "" : nonPart,
-            membreDepuisAnnee: Number(depuis),
-            responsabilite: resp,
-            consentementDonnees: true,
-          });
-        }}
-      >
-        <Field label="Sous-entrée" htmlFor="cc-trad">
-          <Select id="cc-trad" value={tradition} onChange={(e) => { setTradition(e.target.value as Tradition); setEgliseId(""); }}>
-            {TRADITIONS.map((t) => (
-              <option key={t} value={t}>
-                {TRADITION_META[t].sousEntree}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field label="Communauté" htmlFor="cc-eglise">
-          <Select id="cc-eglise" value={egliseId} onChange={(e) => setEgliseId(e.target.value)}>
-            <option value="">Ma communauté n&apos;est pas encore partenaire</option>
-            {(eglises.data ?? []).map((e) => (
-              <option key={e.id} value={e.id}>
-                {e.nom} · {e.ville}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        {!egliseId && (
-          <Field label="Nom de ma communauté" htmlFor="cc-np">
-            <Input id="cc-np" value={nonPart} onChange={(e) => setNonPart(e.target.value)} />
-          </Field>
+      <Block title="Communauté déclarée">
+        {d ? (
+          <KeyValue
+            items={[
+              ["Sous-entrée", TRADITION_META[d.tradition]?.sousEntree ?? "-"],
+              ["Communauté", d.eglise ? `${d.eglise.nom} (${d.eglise.ville})` : d.egliseNonPartenaire || "-"],
+              ["Membre depuis", d.membreDepuisAnnee],
+              ["Responsabilité", RESPONSABILITES.find((r) => r.value === d.responsabilite)?.label ?? d.responsabilite],
+            ]}
+          />
+        ) : (
+          <p className="text-muted-foreground">Aucune communauté déclarée.</p>
         )}
-        <Field label="Membre depuis (année)" htmlFor="cc-depuis">
-          <Input id="cc-depuis" value={depuis} onChange={(e) => setDepuis(e.target.value)} />
-        </Field>
-        <Field label="Responsabilité dans la communauté" htmlFor="cc-resp">
-          <Select id="cc-resp" value={resp} onChange={(e) => setResp(e.target.value)}>
-            {RESPONSABILITES.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.label}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Button type="submit" loading={save.isPending}>
-          Enregistrer
-        </Button>
-      </form>
+        <ModalTrigger label="Changer de communauté" variant="primary" size="md">
+          {(close) => <ChangeCommunityModal profil={profil} onClose={close} />}
+        </ModalTrigger>
+      </Block>
     </div>
   );
 }

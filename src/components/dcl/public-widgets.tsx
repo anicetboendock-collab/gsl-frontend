@@ -39,7 +39,12 @@ export function TraditionCalendar({ tradition }: { tradition: Tradition }) {
       {query.isLoading ? (
         <Skeleton className="mt-4 h-48" />
       ) : query.isError ? (
-        <p className="mt-4 text-sm text-muted-foreground">Le calendrier n&apos;a pas pu être chargé.</p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Le calendrier n&apos;a pas pu être chargé.{" "}
+          <button type="button" className="focus-ring font-medium text-primary underline" onClick={() => void query.refetch()}>
+            Réessayer
+          </button>
+        </p>
       ) : (
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {(query.data ?? []).map((d) => (
@@ -81,6 +86,13 @@ export function PartnerCommunities({ tradition }: { tradition: Tradition }) {
       <Input className="mt-3 max-w-sm" placeholder="Rechercher par nom ou ville" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Rechercher une communauté" />
       {query.isLoading ? (
         <Skeleton className="mt-4 h-24" />
+      ) : query.isError ? (
+        <p role="alert" className="mt-4 text-sm text-muted-foreground">
+          La liste des communautés n&apos;a pas pu être chargée.{" "}
+          <button type="button" className="focus-ring font-medium text-primary underline" onClick={() => void query.refetch()}>
+            Réessayer
+          </button>
+        </p>
       ) : rows.length === 0 ? (
         <p className="mt-4 text-sm text-muted-foreground">Aucune communauté partenaire active pour le moment.</p>
       ) : (

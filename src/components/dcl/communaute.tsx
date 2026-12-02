@@ -26,10 +26,13 @@ import {
   type StatutProjet,
   type TrancheItem,
 } from "@/lib/dcl";
-import { Button } from "@/components/ui/button";
-import { Input, Select, Textarea } from "@/components/ui/form-fields";
+import { QUARTER, donationSchema, parseRoles, pvErrors, pvLines, zodErrors, type Errors, type PvAmounts } from "@/lib/dcl-forms";
+import { FieldError, Input, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { FormModal } from "@/components/admin/motif-modal";
+import { ConfirmButton, ModalTrigger, MotifButton, run } from "@/components/dcl/modals";
 import { EmptyState } from "@/components/ui/misc";
-import { Block, ErrorNote, Field, KeyValue, Loading, PageTitle, SimpleTable, StatutBadge, checkboxClass, useDcl, useDclAction } from "@/components/dcl/ui";
+import { Block, ErrorNote, Field, KeyValue, Loading, PageTitle, QueryBlock, SimpleTable, StatutBadge, checkboxClass, useDcl, useDclAction } from "@/components/dcl/ui";
 
 export const communityHref = (id: string, tab = "") => `${DCL_BASE}/communaute/${id}${tab ? `/${tab}` : ""}`;
 
@@ -73,7 +76,7 @@ const has = (roles: string[] | undefined, ...wanted: string[]) => !!roles?.some(
 export function CommunitySelector() {
   const q = useDcl<MaCommunaute[]>("/dcl/mes-communautes");
   if (q.isLoading) return <Loading />;
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.error) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   const rows = q.data ?? [];
   return (
     <div className="space-y-6">
@@ -131,9 +134,15 @@ function PvSignList({ pvs }: { pvs: PvItem[] }) {
             ))}
           </ul>
           {!pv.verrouilleLe && !pv.signeParMoi && (
-            <Button size="sm" className="mt-2" loading={sign.isPending} onClick={() => sign.mutate({ id: pv.id })}>
-              Signer le PV
-            </Button>
+            <ConfirmButton
+              label="Signer le PV"
+              variant="primary"
+              className="mt-2"
+              title="Signature du PV de comptage"
+              description={`Levée de fonds du ${fmtDate(pv.dimanche.date)}. Votre signature atteste les montants comptés et ne peut pas être retirée.`}
+              confirmLabel="Confirmer la signature"
+              onConfirm={() => run(sign, { id: pv.id })}
+            />
           )}
         </li>
       ))}
@@ -144,7 +153,7 @@ function PvSignList({ pvs }: { pvs: PvItem[] }) {
 export function CommunityDashboard({ id }: { id: string }) {
   const q = useDcl<ChurchDashboard>(`/dcl/eglises/${id}/tableau-de-bord`);
   if (q.isLoading) return <Loading />;
-  if (!q.data) return <ErrorNote error={q.error} />;
+  if (!q.data?.eglise) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   const d = q.data;
   const L = d.libelles;
   if (d.pvASigner) {
@@ -313,9 +322,13 @@ function CodeBlock({ id, code, roles }: { id: string; code: string; roles: strin
     <Block title="Code de l'Église" description="À remettre aux fidèles qui veulent déposer un projet ; jamais affiché publiquement.">
       <p className="font-mono text-lg tracking-wide">{code}</p>
       {has(roles, "PASTEUR", "AMBASSADEUR") && (
-        <Button size="sm" variant="outline" loading={renew.isPending} onClick={() => renew.mutate(undefined)}>
-          Renouveler le code
-        </Button>
+        <ConfirmButton
+          label="Renouveler le code"
+          title="Nouveau code de la communauté"
+          description="Le code actuel sera remplacé : les fidèles devront recevoir le nouveau."
+          confirmLabel="Attribuer un nouveau code"
+          onConfirm={() => run(renew, undefined)}
+        />
       )}
     </Block>
   );
@@ -342,16 +355,25 @@ function TranchesList({ tranches, roles }: { tranches: TrancheItem[]; roles: str
             Pasteur : {t.signePasteurLe ? fmtDate(t.signePasteurLe) : "à signer"} · Trésorier : {t.signeTresorierLe ? fmtDate(t.signeTresorierLe) : "à signer"}
           </p>
           {canAct && t.statut === "DEBLOCABLE" && (
-            <div className="mt-1 flex gap-2">
+            <div className="mt-1 flex flex-wrap gap-2">
               {canSign(t) && (
-                <Button size="sm" variant="outline" loading={sign.isPending} onClick={() => sign.mutate({ id: t.id })}>
-                  Signer
-                </Button>
+                <ConfirmButton
+                  label="Signer"
+                  title={`Signature de la tranche ${t.rang}`}
+                  description={`${fmtAmount(t.montantUsd)} au bénéfice de ${t.beneficiairePaiement}. Votre signature ne peut pas être retirée.`}
+                  confirmLabel="Confirmer la signature"
+                  onConfirm={() => run(sign, { id: t.id })}
+                />
               )}
               {t.signePasteurLe && t.signeTresorierLe && (
-                <Button size="sm" loading={pay.isPending} onClick={() => pay.mutate({ id: t.id })}>
-                  Marquer versée
-                </Button>
+                <ConfirmButton
+                  label="Marquer versée"
+                  variant="primary"
+                  title={`Versement de la tranche ${t.rang}`}
+                  description="La plateforme n'effectue aucun paiement : seul le statut change. Confirmez uniquement si le versement a déjà été fait depuis le compte « Fonds des Bâtisseurs »."
+                  confirmLabel="Confirmer le versement déjà effectué"
+                  onConfirm={() => run(pay, { id: t.id })}
+                />
               )}
             </div>
           )}
@@ -384,7 +406,6 @@ interface Membres {
 }
 
 function DemandeRow({ id, d }: { id: string; d: Demande }) {
-  const [motif, setMotif] = useState("");
   const decide = useDclAction<{ decision: string; motifRefus?: string }>("post", `/dcl/eglises/${id}/demandes/${d.id}/decision`, "Décision enregistrée.");
   const abstain = useDclAction("post", `/dcl/eglises/${id}/demandes/${d.id}/abstention`, "Abstention enregistrée.");
   const pending = d.statut === "EN_ATTENTE" || d.statut === "ESCALADE";
@@ -400,21 +421,32 @@ function DemandeRow({ id, d }: { id: string; d: Demande }) {
       </p>
       {d.motifRefus && <p className="text-xs">Motif : {d.motifRefus}</p>}
       {pending && (
-        <div className="mt-2 space-y-2">
-          <div className="flex flex-wrap gap-2">
-            <Button size="sm" loading={decide.isPending} onClick={() => decide.mutate({ decision: "RECOMMANDER" })}>
-              J&apos;atteste que cette personne est membre de notre communauté
-            </Button>
-            <Button size="sm" variant="outline" onClick={() => abstain.mutate(undefined)}>
-              Conflit d&apos;intérêts : je m&apos;abstiens
-            </Button>
-          </div>
-          <div className="flex gap-2">
-            <Input aria-label="Motif du refus" placeholder="Motif du refus (obligatoire)" value={motif} onChange={(e) => setMotif(e.target.value)} />
-            <Button size="sm" variant="danger" disabled={!motif.trim()} onClick={() => decide.mutate({ decision: "REFUSER", motifRefus: motif })}>
-              Refuser
-            </Button>
-          </div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <ConfirmButton
+            label="J'atteste que cette personne est membre de notre communauté"
+            variant="primary"
+            className="h-auto whitespace-normal py-1.5 text-left"
+            title="Attestation de membre"
+            description={`${d.fidele.nom} sera reconnu(e) membre de votre communauté. Cette décision engage votre responsabilité.`}
+            confirmLabel="Confirmer l'attestation"
+            onConfirm={() => run(decide, { decision: "RECOMMANDER" })}
+          />
+          <ConfirmButton
+            label="Conflit d'intérêts : je m'abstiens"
+            title="Abstention pour conflit d'intérêts"
+            description="Vous ne déciderez pas de cette demande."
+            confirmLabel="Confirmer l'abstention"
+            onConfirm={() => run(abstain, undefined)}
+          />
+          <MotifButton
+            label="Refuser"
+            variant="danger"
+            title={`Refus de la demande de ${d.fidele.nom}`}
+            motifLabel="Motif du refus"
+            confirmLabel="Confirmer le refus"
+            danger
+            onConfirm={(motif) => run(decide, { decision: "REFUSER", motifRefus: motif })}
+          />
         </div>
       )}
       {d.statut === "RECOMMANDE" && (
@@ -429,7 +461,6 @@ function DemandeRow({ id, d }: { id: string; d: Demande }) {
 export function CommunityMembers({ id }: { id: string }) {
   const demandes = useDcl<Demande[]>(`/dcl/eglises/${id}/demandes`);
   const membres = useDcl<Membres>(`/dcl/eglises/${id}/membres`);
-  const [motifs, setMotifs] = useState<Record<string, string>>({});
   const retrait = useDclAction<{ userId: string; motif: string }>("post", (b) => `/dcl/eglises/${id}/adherents/${b.userId}/retrait`, "Retrait enregistré.");
   return (
     <div className="min-w-0 space-y-6">
@@ -439,6 +470,8 @@ export function CommunityMembers({ id }: { id: string }) {
           <Loading />
         ) : demandes.error instanceof ApiClientError && demandes.error.status === 403 ? (
           <p className="text-muted-foreground">Réservé au responsable religieux et à l&apos;Ambassadeur GCL.</p>
+        ) : demandes.error ? (
+          <ErrorNote error={demandes.error} onRetry={() => void demandes.refetch()} />
         ) : (demandes.data ?? []).length ? (
           <ul className="space-y-2">
             {(demandes.data ?? []).map((d) => (
@@ -449,7 +482,11 @@ export function CommunityMembers({ id }: { id: string }) {
           <p className="text-muted-foreground">Aucune demande.</p>
         )}
       </Block>
-      {membres.data && (
+      {membres.isLoading && <Loading />}
+      {membres.error && !(membres.error instanceof ApiClientError && membres.error.status === 403) && (
+        <ErrorNote error={membres.error} onRetry={() => void membres.refetch()} />
+      )}
+      {membres.data?.membresValides && (
         <div className="grid gap-4 lg:grid-cols-2">
           <Block title="Inscrits déclarés (non vérifiés)">
             <p>{membres.data.inscritsDeclares} inscrit(s)</p>
@@ -469,17 +506,16 @@ export function CommunityMembers({ id }: { id: string }) {
                 m.nom,
                 fmtDate(m.depuis),
                 m.identiteVerifiee ? "Oui" : "Non",
-                <div key={m.userId} className="flex gap-1">
-                  <Input
-                    aria-label={`Motif du retrait de ${m.nom}`}
-                    className="h-8"
-                    value={motifs[m.userId] ?? ""}
-                    onChange={(e) => setMotifs((x) => ({ ...x, [m.userId]: e.target.value }))}
-                  />
-                  <Button size="sm" variant="outline" disabled={!motifs[m.userId]?.trim()} onClick={() => retrait.mutate({ userId: m.userId, motif: motifs[m.userId] ?? "" })}>
-                    Retirer
-                  </Button>
-                </div>,
+                <MotifButton
+                  key={m.userId}
+                  label="Retirer"
+                  title={`Retrait de ${m.nom}`}
+                  description="La personne ne sera plus membre validé de votre communauté. Si elle porte un projet en cours, le retrait est soumis à GCL."
+                  motifLabel="Motif du retrait"
+                  confirmLabel="Confirmer le retrait"
+                  danger
+                  onConfirm={(motif) => run(retrait, { userId: m.userId, motif })}
+                />,
               ])}
             />
           </Block>
@@ -495,7 +531,7 @@ export function CommunityProjects({ id }: { id: string }) {
   const q = useDcl<{ parStatut: Record<string, number>; projets: (ProjetResume & { tranches?: TrancheItem[] })[] }>(`/dcl/eglises/${id}/projets`);
   const dash = useDcl<ChurchDashboard>(`/dcl/eglises/${id}/tableau-de-bord`);
   if (q.isLoading) return <Loading />;
-  if (!q.data) return <ErrorNote error={q.error} />;
+  if (!q.data?.projets) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   return (
     <div className="min-w-0 space-y-6">
       <PageTitle title="Projets de mes fidèles" lead="La fiche complète est visible après l'envoi par GCL." />
@@ -520,9 +556,307 @@ export function CommunityProjects({ id }: { id: string }) {
 
 // --- Collectes : PV, dons, presences ----------------------------------------------------------------------------
 
+const check = (set: (e: Errors) => void, found: Errors) => {
+  set(found);
+  return Object.keys(found).length === 0;
+};
+
+function ProjectOptions({ projets }: { projets: ProjetResume[] }) {
+  return (
+    <>
+      <option value="">Choisir un projet</option>
+      {projets.map((p) => (
+        <option key={p.id} value={p.id}>
+          {p.referenceCollecte ?? p.titre}
+        </option>
+      ))}
+    </>
+  );
+}
+
+function PvEntryModal({ egliseId, levees, projets, onClose }: { egliseId: string; levees: Dimanche[]; projets: ProjetResume[]; onClose: () => void }) {
+  const [dimancheId, setDimancheId] = useState("");
+  const [lines, setLines] = useState<PvAmounts>({});
+  const [errors, setErrors] = useState<Errors>({});
+  const createPv = useDclAction<unknown>("post", "/dcl/pv-comptage", "PV enregistré : faites-le signer.");
+  const levee = levees.find((d) => d.id === dimancheId);
+  const lignes = pvLines(lines);
+  const titre = (projetId: string) => {
+    const p = projets.find((x) => x.id === projetId);
+    return p?.referenceCollecte ?? p?.titre ?? projetId;
+  };
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="PV de comptage"
+      description="Saisie des montants comptés le jour de la levée de fonds. La plateforme n'encaisse rien."
+      size="lg"
+      submitLabel="Enregistrer le PV"
+      submitting={createPv.isPending}
+      onSubmit={async () => {
+        if (await run(createPv, { dimancheId, egliseId, lignes })) onClose();
+      }}
+      steps={[
+        {
+          id: "levee",
+          label: "Levée de fonds",
+          validate: () => check(setErrors, dimancheId ? {} : { dimancheId: "Choisissez la levée de fonds." }),
+          content: (
+            <Field
+              label="Levée de fonds"
+              htmlFor="pv-dim"
+              error={errors.dimancheId}
+              hint={levees.length ? undefined : "Aucune levée de fonds n'a encore eu lieu : le PV se saisit le jour même de la levée, pas avant."}
+            >
+              <Select id="pv-dim" value={dimancheId} onChange={(e) => setDimancheId(e.target.value)}>
+                <option value="">Choisir</option>
+                {levees.map((d) => (
+                  <option key={d.id!} value={d.id!}>
+                    {fmtDate(d.date)} ({d.trimestre})
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          ),
+        },
+        {
+          id: "montants",
+          label: "Montants comptés",
+          validate: () => check(setErrors, pvErrors(dimancheId, lines)),
+          content: (
+            <div className="space-y-3 text-sm">
+              {!projets.length && <p className="text-muted-foreground">Aucun projet à présenter : aucune ligne à saisir.</p>}
+              {projets.map((p) => (
+                <div key={p.id} className="grid gap-2 sm:grid-cols-3">
+                  <span className="self-center">{p.referenceCollecte ?? p.titre}</span>
+                  {(["USD", "CDF"] as const).map((dev) => (
+                    <Input
+                      key={dev}
+                      aria-label={`${p.titre} ${dev}`}
+                      placeholder={dev}
+                      inputMode="decimal"
+                      value={lines[p.id]?.[dev] ?? ""}
+                      onChange={(e) => setLines((x) => ({ ...x, [p.id]: { USD: x[p.id]?.USD ?? "", CDF: x[p.id]?.CDF ?? "", [dev]: e.target.value } }))}
+                    />
+                  ))}
+                </div>
+              ))}
+              <FieldError message={errors.lignes} />
+            </div>
+          ),
+        },
+        {
+          id: "recapitulatif",
+          label: "Vérification",
+          content: (
+            <div className="space-y-3 text-sm">
+              <p>Levée de fonds du {fmtDate(levee?.date)}.</p>
+              <ul className="space-y-1">
+                {lignes.map((l) => (
+                  <li key={`${l.projetId}-${l.devise}`}>
+                    {titre(l.projetId)} : {fmtAmount(l.montant, l.devise)}
+                  </li>
+                ))}
+              </ul>
+              <p className="rounded-lg bg-warning/10 p-3">
+                Verrouillage automatique à 3 signatures dont 1 membre extérieur. Vérifiez les montants avant l&apos;enregistrement.
+              </p>
+              <ErrorNote error={createPv.error} />
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+}
+
+function DonationModal({ projets, onClose }: { projets: ProjetResume[]; onClose: () => void }) {
+  const [don, setDon] = useState({ projetId: "", canal: "MOBILE_MONEY", devise: "USD", montant: "", referenceOperateur: "", donateurNom: "", donateurContact: "", affichageNomAutorise: false });
+  const [errors, setErrors] = useState<Errors>({});
+  const recordDon = useDclAction<typeof don>("post", (b) => `/dcl/projets/${b.projetId}/dons`, "Don enregistré.");
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Saisie d'un don reçu"
+      description="Enregistre un don déjà reçu sur le compte « Fonds des Bâtisseurs ». Aucun paiement n'est déclenché."
+      submitLabel="Enregistrer le don"
+      submitting={recordDon.isPending}
+      onSubmit={async () => {
+        if (await run(recordDon, don)) onClose();
+      }}
+      steps={[
+        {
+          id: "don",
+          label: "Le don",
+          validate: () => check(setErrors, zodErrors(donationSchema, don)),
+          content: (
+            <div className="space-y-3">
+              <Field label="Projet" htmlFor="don-projet" error={errors.projetId}>
+                <Select id="don-projet" value={don.projetId} onChange={(e) => setDon({ ...don, projetId: e.target.value })}>
+                  <ProjectOptions projets={projets} />
+                </Select>
+              </Field>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Field label="Canal" htmlFor="don-canal">
+                  <Select id="don-canal" value={don.canal} onChange={(e) => setDon({ ...don, canal: e.target.value })}>
+                    <option value="MOBILE_MONEY">Mobile Money</option>
+                    <option value="VIREMENT">Virement</option>
+                  </Select>
+                </Field>
+                <Field label="Devise" htmlFor="don-devise">
+                  <Select id="don-devise" value={don.devise} onChange={(e) => setDon({ ...don, devise: e.target.value })}>
+                    <option>USD</option>
+                    <option>CDF</option>
+                  </Select>
+                </Field>
+                <Field label="Montant" htmlFor="don-montant" error={errors.montant}>
+                  <Input id="don-montant" inputMode="decimal" value={don.montant} onChange={(e) => setDon({ ...don, montant: e.target.value })} />
+                </Field>
+              </div>
+              <Field label="Référence de l'opérateur" htmlFor="don-ref">
+                <Input id="don-ref" value={don.referenceOperateur} onChange={(e) => setDon({ ...don, referenceOperateur: e.target.value })} />
+              </Field>
+            </div>
+          ),
+        },
+        {
+          id: "donateur",
+          label: "Le donateur",
+          content: (
+            <div className="space-y-3 text-sm">
+              <Field label="Nom du donateur (facultatif)" htmlFor="don-nom">
+                <Input id="don-nom" value={don.donateurNom} onChange={(e) => setDon({ ...don, donateurNom: e.target.value })} />
+              </Field>
+              <Field label="Téléphone du donateur (facultatif)" htmlFor="don-contact">
+                <Input id="don-contact" value={don.donateurContact} onChange={(e) => setDon({ ...don, donateurContact: e.target.value })} />
+              </Field>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" className={checkboxClass} checked={don.affichageNomAutorise} onChange={(e) => setDon({ ...don, affichageNomAutorise: e.target.checked })} />
+                « J&apos;accepte que mon nom soit affiché » (accord recueilli auprès du donateur)
+              </label>
+              <ErrorNote error={recordDon.error} />
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+}
+
+function ImportModal({ projets, onClose }: { projets: ProjetResume[]; onClose: () => void }) {
+  const [csv, setCsv] = useState({ projetId: "", contenuCsv: "" });
+  const importCsv = useDclAction<typeof csv, { importees: number; rejetees: { ligne: number; motif: string }[] }>("post", (b) => `/dcl/projets/${b.projetId}/dons/import`, "Relevé importé.");
+  return (
+    <FormModal
+      open
+      onClose={onClose}
+      title="Import d'un relevé Mobile Money (CSV)"
+      description="Colonnes : date;reference_collecte;reference_operateur;montant;devise;nom;contact;affichage_nom. Saisie de dons déjà reçus."
+      submitLabel="Importer"
+      canSubmit={!!csv.projetId && !!csv.contenuCsv && !importCsv.data}
+      onSubmit={async () => {
+        await run(importCsv, csv);
+      }}
+    >
+      <div className="space-y-3 text-sm">
+        <Field label="Projet" htmlFor="csv-projet">
+          <Select
+            id="csv-projet"
+            value={csv.projetId}
+            onChange={(e) => {
+              setCsv({ ...csv, projetId: e.target.value });
+              importCsv.reset();
+            }}
+          >
+            <ProjectOptions projets={projets} />
+          </Select>
+        </Field>
+        <Field label="Fichier CSV" htmlFor="csv-file">
+          <Input
+            id="csv-file"
+            type="file"
+            accept=".csv,text/csv"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (f) {
+                const text = await f.text();
+                importCsv.reset();
+                setCsv((x) => ({ ...x, contenuCsv: text }));
+              }
+            }}
+          />
+        </Field>
+        {importCsv.data && (
+          <p role="status">
+            {importCsv.data.importees} ligne(s) importée(s) ; {importCsv.data.rejetees.length} rejetée(s)
+            {importCsv.data.rejetees.length ? ` : ${importCsv.data.rejetees.map((r) => `ligne ${r.ligne} (${r.motif})`).join(", ")}` : ""}.
+          </p>
+        )}
+        <ErrorNote error={importCsv.error} />
+      </div>
+    </FormModal>
+  );
+}
+
+function PresenceModal({ egliseId, sessions, slug, onClose }: { egliseId: string; sessions: Dimanche[]; slug: string; onClose: () => void }) {
+  const [scan, setScan] = useState({ dimancheId: "", qrCode: "", inscritSurPlace: false });
+  const presence = useDclAction<typeof scan & { egliseId: string }, { fidele: string; dejaEnregistre: boolean }>("post", (b) => `/dcl/dimanches/${b.dimancheId}/presences`, "Présence enregistrée.");
+  return (
+    <FormModal
+      open
+      onClose={onClose}
+      title="Pointage à la Session"
+      description="La fenêtre reste ouverte pour enregistrer les fidèles l'un après l'autre."
+      submitLabel="Enregistrer la présence"
+      canSubmit={!!scan.dimancheId && !!scan.qrCode.trim()}
+      onSubmit={async () => {
+        if (await run(presence, { ...scan, egliseId })) setScan((x) => ({ ...x, qrCode: "", inscritSurPlace: false }));
+      }}
+    >
+      <div className="space-y-3 text-sm">
+        <Field label="Rendez-vous" htmlFor="pr-dim">
+          <Select id="pr-dim" value={scan.dimancheId} onChange={(e) => setScan({ ...scan, dimancheId: e.target.value })}>
+            <option value="">Choisir</option>
+            {sessions.map((d) => (
+              <option key={d.id!} value={d.id!}>
+                {fmtDate(d.date)} · {d.type === "LEVEE_FONDS" ? "levée de fonds" : "rendez-vous mensuel"}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Code du QR code" htmlFor="pr-qr">
+          <Input id="pr-qr" value={scan.qrCode} onChange={(e) => setScan({ ...scan, qrCode: e.target.value })} />
+        </Field>
+        <label className="flex items-start gap-2">
+          <input type="checkbox" className={checkboxClass} checked={scan.inscritSurPlace} onChange={(e) => setScan({ ...scan, inscritSurPlace: e.target.checked })} />
+          Inscrit sur place
+        </label>
+        {presence.data && (
+          <p role="status">
+            {presence.data.fidele} {presence.data.dejaEnregistre ? "était déjà enregistré(e)." : "est enregistré(e)."}
+          </p>
+        )}
+        {presence.error instanceof ApiClientError && presence.error.code === "QR_INVALIDE" ? (
+          <p role="alert" className="text-danger">
+            QR code invalide : proposez l&apos;inscription sur place (
+            <Link href={`${DCL_BASE}/${slug}/inscription`} className="underline">
+              formulaire d&apos;inscription
+            </Link>
+            ), puis scannez à nouveau.
+          </p>
+        ) : (
+          <ErrorNote error={presence.error} />
+        )}
+      </div>
+    </FormModal>
+  );
+}
+
 export function CommunityCollections({ id }: { id: string }) {
   const dash = useDcl<ChurchDashboard>(`/dcl/eglises/${id}/tableau-de-bord`);
-  const tradition = dash.data?.eglise.tradition;
+  const tradition = dash.data?.eglise?.tradition;
   const year = new Date().getFullYear();
   const cal = useDcl<Dimanche[]>(tradition ? `/dcl/dimanches?tradition=${tradition}&annee=${year}` : null);
   // Le PV d'une levee de fonds de decembre se saisit encore en janvier : l'annee precedente est aussi chargee.
@@ -532,8 +866,7 @@ export function CommunityCollections({ id }: { id: string }) {
     `/dcl/eglises/${id}/dons`,
   );
   const projets = (dash.data?.fichesAPresenter ?? []) as ProjetResume[];
-  const roles = dash.data?.mesRoles ?? [];
-  const treasurer = roles.includes("TRESORIER");
+  const treasurer = dash.data?.mesRoles?.includes("TRESORIER") ?? false;
   // §6.2 : le PV se saisit le jour meme de la levee de fonds, jamais avant (heure de Kinshasa) ; les plus recentes d'abord.
   const today = todayKinshasa();
   const levees = [...(calPrev.data ?? []), ...(cal.data ?? [])]
@@ -541,140 +874,52 @@ export function CommunityCollections({ id }: { id: string }) {
     .sort((a, b) => b.date.localeCompare(a.date));
   const sessions = (cal.data ?? []).filter((d) => d.id && (d.type === "LEVEE_FONDS" || d.egliseHote?.id === id));
 
-  const [dimancheId, setDimancheId] = useState("");
-  const [lines, setLines] = useState<Record<string, { USD: string; CDF: string }>>({});
-  const createPv = useDclAction<unknown>("post", "/dcl/pv-comptage", "PV enregistré : faites-le signer.");
-  const [don, setDon] = useState({ projetId: "", canal: "MOBILE_MONEY", devise: "USD", montant: "", referenceOperateur: "", donateurNom: "", donateurContact: "", affichageNomAutorise: false });
-  const recordDon = useDclAction<typeof don>("post", (b) => `/dcl/projets/${b.projetId}/dons`, "Don enregistré.");
-  const [csv, setCsv] = useState({ projetId: "", contenuCsv: "" });
-  const importCsv = useDclAction<typeof csv, { importees: number; rejetees: { ligne: number; motif: string }[] }>("post", (b) => `/dcl/projets/${b.projetId}/dons/import`, "Relevé importé.");
-  const [scan, setScan] = useState({ dimancheId: "", qrCode: "", inscritSurPlace: false });
-  const presence = useDclAction<typeof scan & { egliseId: string }, { fidele: string; dejaEnregistre: boolean }>("post", (b) => `/dcl/dimanches/${b.dimancheId}/presences`, "Présence enregistrée.");
-
   if (dash.isLoading) return <Loading />;
+  if (dash.error) return <ErrorNote error={dash.error} onRetry={() => void dash.refetch()} />;
   return (
     <div className="min-w-0 space-y-6">
       <PageTitle title="Collectes" lead="GCL ne reçoit jamais l'argent : la plateforme enregistre les montants comptés et les dons déclarés sur le compte « Fonds des Bâtisseurs »." />
+      <ErrorNote
+        error={cal.error ?? calPrev.error}
+        onRetry={() => {
+          void cal.refetch();
+          void calPrev.refetch();
+        }}
+      />
       <Block title="PV de comptage">
-        <PvSignList pvs={pvs.data ?? []} />
+        <QueryBlock query={pvs}>{(rows) => <PvSignList pvs={rows} />}</QueryBlock>
       </Block>
       {treasurer && (
         <Block
           title="Saisir le PV de comptage"
           description="Le jour même de la levée de fonds, après la collecte : une ligne par projet présenté, montant en USD et en CDF. Verrouillage automatique à 3 signatures dont 1 membre extérieur."
         >
-          <Field label="Levée de fonds" htmlFor="pv-dim" hint={levees.length ? undefined : "Aucune levée de fonds n'a encore eu lieu : le PV se saisit le jour même de la levée, pas avant."}>
-            <Select id="pv-dim" value={dimancheId} onChange={(e) => setDimancheId(e.target.value)}>
-              <option value="">Choisir</option>
-              {levees.map((d) => (
-                <option key={d.id!} value={d.id!}>
-                  {fmtDate(d.date)} ({d.trimestre})
-                </option>
-              ))}
-            </Select>
-          </Field>
-          {projets.map((p) => (
-            <div key={p.id} className="grid gap-2 sm:grid-cols-3">
-              <span className="self-center">{p.referenceCollecte ?? p.titre}</span>
-              {(["USD", "CDF"] as const).map((dev) => (
-                <Input
-                  key={dev}
-                  aria-label={`${p.titre} ${dev}`}
-                  placeholder={dev}
-                  inputMode="decimal"
-                  value={lines[p.id]?.[dev] ?? ""}
-                  onChange={(e) => setLines((x) => ({ ...x, [p.id]: { USD: x[p.id]?.USD ?? "", CDF: x[p.id]?.CDF ?? "", [dev]: e.target.value } }))}
-                />
-              ))}
-            </div>
-          ))}
-          <Button
-            disabled={!dimancheId}
-            loading={createPv.isPending}
-            onClick={() =>
-              createPv.mutate({
-                dimancheId,
-                egliseId: id,
-                lignes: Object.entries(lines).flatMap(([projetId, v]) =>
-                  (["USD", "CDF"] as const).filter((dev) => v[dev]).map((dev) => ({ projetId, devise: dev, montant: v[dev] })),
-                ),
-              })
-            }
-          >
-            Enregistrer le PV
-          </Button>
-          <ErrorNote error={createPv.error} />
+          <ModalTrigger label="Saisir le PV" variant="primary" size="md">
+            {(close) => <PvEntryModal egliseId={id} levees={levees} projets={projets} onClose={close} />}
+          </ModalTrigger>
         </Block>
       )}
       {treasurer && (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Block title="Enregistrer un don Mobile Money ou un virement" description="Le nom du donateur n'est jamais affiché sans son accord.">
-            <Select aria-label="Projet" value={don.projetId} onChange={(e) => setDon({ ...don, projetId: e.target.value })}>
-              <option value="">Projet</option>
-              {projets.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.referenceCollecte ?? p.titre}
-                </option>
-              ))}
-            </Select>
-            <div className="grid grid-cols-3 gap-2">
-              <Select aria-label="Canal" value={don.canal} onChange={(e) => setDon({ ...don, canal: e.target.value })}>
-                <option value="MOBILE_MONEY">Mobile Money</option>
-                <option value="VIREMENT">Virement</option>
-              </Select>
-              <Select aria-label="Devise" value={don.devise} onChange={(e) => setDon({ ...don, devise: e.target.value })}>
-                <option>USD</option>
-                <option>CDF</option>
-              </Select>
-              <Input aria-label="Montant" placeholder="Montant" value={don.montant} onChange={(e) => setDon({ ...don, montant: e.target.value })} />
-            </div>
-            <Input aria-label="Référence de l'opérateur" placeholder="Référence de l'opérateur" value={don.referenceOperateur} onChange={(e) => setDon({ ...don, referenceOperateur: e.target.value })} />
-            <Input aria-label="Nom du donateur" placeholder="Nom du donateur (facultatif)" value={don.donateurNom} onChange={(e) => setDon({ ...don, donateurNom: e.target.value })} />
-            <Input aria-label="Contact du donateur" placeholder="Téléphone du donateur (facultatif)" value={don.donateurContact} onChange={(e) => setDon({ ...don, donateurContact: e.target.value })} />
-            <label className="flex items-start gap-2">
-              <input type="checkbox" className={checkboxClass} checked={don.affichageNomAutorise} onChange={(e) => setDon({ ...don, affichageNomAutorise: e.target.checked })} />
-              « J&apos;accepte que mon nom soit affiché »
-            </label>
-            <Button disabled={!don.projetId || !don.montant} loading={recordDon.isPending} onClick={() => recordDon.mutate(don)}>
-              Enregistrer le don
-            </Button>
+          <Block title="Enregistrer un don Mobile Money ou un virement" description="Saisie d'un don déjà reçu. Le nom du donateur n'est jamais affiché sans son accord.">
+            <ModalTrigger label="Saisir un don reçu" variant="primary" size="md">
+              {(close) => <DonationModal projets={projets} onClose={close} />}
+            </ModalTrigger>
           </Block>
           <Block title="Importer un relevé Mobile Money (CSV)" description="Colonnes : date;reference_collecte;reference_operateur;montant;devise;nom;contact;affichage_nom">
-            <Select aria-label="Projet" value={csv.projetId} onChange={(e) => setCsv({ ...csv, projetId: e.target.value })}>
-              <option value="">Projet</option>
-              {projets.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.referenceCollecte ?? p.titre}
-                </option>
-              ))}
-            </Select>
-            <Input
-              type="file"
-              accept=".csv,text/csv"
-              aria-label="Fichier CSV"
-              onChange={async (e) => {
-                const f = e.target.files?.[0];
-                if (f) {
-                  const text = await f.text();
-                  setCsv((x) => ({ ...x, contenuCsv: text }));
-                }
-              }}
-            />
-            <Button disabled={!csv.projetId || !csv.contenuCsv} loading={importCsv.isPending} onClick={() => importCsv.mutate(csv)}>
-              Importer
-            </Button>
-            {importCsv.data && (
-              <p>
-                {importCsv.data.importees} ligne(s) importée(s) ; {importCsv.data.rejetees.length} rejetée(s)
-                {importCsv.data.rejetees.length ? ` : ${importCsv.data.rejetees.map((r) => `ligne ${r.ligne} (${r.motif})`).join(", ")}` : ""}.
-              </p>
-            )}
+            <ModalTrigger label="Importer un relevé" size="md">
+              {(close) => <ImportModal projets={projets} onClose={close} />}
+            </ModalTrigger>
           </Block>
         </div>
       )}
-      <Block title="Dons enregistrés">
-        {dons.error ? (
+      <Block title="Dons enregistrés" description="Saisies faites par la communauté : aucun paiement en ligne n'existe sur la plateforme.">
+        {dons.isLoading ? (
+          <Loading />
+        ) : dons.error instanceof ApiClientError && dons.error.status === 403 ? (
           <p className="text-muted-foreground">Réservé au pasteur et au trésorier.</p>
+        ) : dons.error ? (
+          <ErrorNote error={dons.error} onRetry={() => void dons.refetch()} />
         ) : (
           <SimpleTable
             headers={["Date", "Projet", "Montant", "Référence", "Donateur", "Reçu"]}
@@ -688,36 +933,14 @@ export function CommunityCollections({ id }: { id: string }) {
                 PDF
               </a>,
             ])}
+            empty="Aucun don enregistré."
           />
         )}
       </Block>
       <Block title="Présences à la Session" description="Saisissez le code du QR code présenté par le fidèle. Un fidèle n'est compté qu'une fois par rendez-vous.">
-        <Select aria-label="Rendez-vous" value={scan.dimancheId} onChange={(e) => setScan({ ...scan, dimancheId: e.target.value })}>
-          <option value="">Rendez-vous</option>
-          {sessions.map((d) => (
-            <option key={d.id!} value={d.id!}>
-              {fmtDate(d.date)} · {d.type === "LEVEE_FONDS" ? "levée de fonds" : "rendez-vous mensuel"}
-            </option>
-          ))}
-        </Select>
-        <Input aria-label="Code du QR" placeholder="Code du QR code" value={scan.qrCode} onChange={(e) => setScan({ ...scan, qrCode: e.target.value })} />
-        <label className="flex items-start gap-2">
-          <input type="checkbox" className={checkboxClass} checked={scan.inscritSurPlace} onChange={(e) => setScan({ ...scan, inscritSurPlace: e.target.checked })} />
-          Inscrit sur place
-        </label>
-        <Button disabled={!scan.dimancheId || !scan.qrCode} loading={presence.isPending} onClick={() => presence.mutate({ ...scan, egliseId: id })}>
-          Enregistrer la présence
-        </Button>
-        {presence.data && <p>{presence.data.fidele} {presence.data.dejaEnregistre ? "était déjà enregistré(e)." : "est enregistré(e)."}</p>}
-        {presence.error instanceof ApiClientError && presence.error.code === "QR_INVALIDE" && (
-          <p className="text-sm text-danger">
-            QR code invalide : proposez l&apos;inscription sur place (
-            <Link href={`${DCL_BASE}/${dash.data?.libelles.slug ?? "dimanche-du-contenu-local"}/inscription`} className="underline">
-              formulaire d&apos;inscription
-            </Link>
-            ), puis scannez à nouveau.
-          </p>
-        )}
+        <ModalTrigger label="Pointer une présence" size="md">
+          {(close) => <PresenceModal egliseId={id} sessions={sessions} slug={dash.data?.libelles?.slug ?? "dimanche-du-contenu-local"} onClose={close} />}
+        </ModalTrigger>
       </Block>
     </div>
   );
@@ -741,12 +964,19 @@ export function CommunityResources({ id }: { id: string }) {
     <div className="min-w-0 space-y-6">
       <PageTitle title={`Ressources · ${dash.data?.libelles.kit ?? "Kit Foi et Prospérité"}`} />
       <Block title="Guide du mois">
-        {guide.data ? (
+        {guide.isLoading ? (
+          <Loading />
+        ) : guide.error && !(guide.error instanceof ApiClientError && guide.error.status === 404) ? (
+          <ErrorNote error={guide.error} onRetry={() => void guide.refetch()} />
+        ) : guide.data?.titre ? (
           <GuideView r={guide.data} />
         ) : (
           <p className="text-muted-foreground">Aucun guide validé pour ce mois.</p>
         )}
       </Block>
+      {list.isLoading && <Loading />}
+      <ErrorNote error={list.error} onRetry={() => void list.refetch()} />
+      {list.data && !list.data.length && <p className="text-sm text-muted-foreground">Aucune ressource publiée.</p>}
       {Object.entries(groups).map(([cat, rows]) => (
         <Block key={cat} title={CATEGORIE_LABELS[cat] ?? cat}>
           <ul className="space-y-2">
@@ -797,6 +1027,100 @@ interface EgliseDetail extends EgliseResume {
   roles: { id: string; userId: string; nom: string; email: string; role: string; rang: string; charteAcceptee: boolean }[];
 }
 
+function RolesModal({ egliseId, initial, onClose }: { egliseId: string; initial: string; onClose: () => void }) {
+  const [text, setText] = useState(initial);
+  const [error, setError] = useState<string>();
+  const saveRoles = useDclAction<{ roles: { email: string; role: string }[] }>("put", `/dcl/eglises/${egliseId}/roles`, "Rôles enregistrés.");
+  return (
+    <FormModal
+      open
+      onClose={onClose}
+      size="lg"
+      title="Rôles de la communauté"
+      description="La liste enregistrée remplace les rôles actuels (hors Ambassadeurs) : vérifiez que personne n'y manque."
+      submitLabel="Enregistrer les rôles"
+      onSubmit={async () => {
+        const { roles, invalid } = parseRoles(text);
+        if (invalid.length) return setError(`Ligne(s) à corriger : ${invalid.join(", ")} (adresse;RÔLE).`);
+        if (!roles.length) return setError("Indiquez au moins une personne.");
+        setError(undefined);
+        if (await run(saveRoles, { roles })) onClose();
+      }}
+    >
+      <div className="space-y-3">
+        <Field label="Rôles (une ligne par personne : adresse;RÔLE, où RÔLE vaut PASTEUR, REFERENT, TRESORIER ou COMPTEUR_EXTERNE)" htmlFor="roles-txt" error={error}>
+          <Textarea id="roles-txt" rows={8} value={text} onChange={(e) => setText(e.target.value)} />
+        </Field>
+        <ErrorNote error={saveRoles.error} />
+      </div>
+    </FormModal>
+  );
+}
+
+function AmbassadorsModal({ egliseId, membres, onClose }: { egliseId: string; membres: Membres["membresValides"]; onClose: () => void }) {
+  const [amb, setAmb] = useState({ titulaireId: "", suppleantId: "" });
+  const [error, setError] = useState<string>();
+  const saveAmb = useDclAction<{ titulaireId: string | null; suppleantId: string | null }>("put", `/dcl/eglises/${egliseId}/ambassadeurs`, "Désignation enregistrée.");
+  return (
+    <FormModal
+      open
+      onClose={onClose}
+      title="Désignation des Ambassadeurs"
+      description="Un champ laissé sur « Aucun (révocation) » retire l'Ambassadeur en place."
+      submitLabel="Enregistrer la désignation"
+      onSubmit={async () => {
+        if (amb.titulaireId && amb.titulaireId === amb.suppleantId) return setError("Le titulaire et le suppléant doivent être deux personnes différentes.");
+        setError(undefined);
+        if (await run(saveAmb, { titulaireId: amb.titulaireId || null, suppleantId: amb.suppleantId || null })) onClose();
+      }}
+    >
+      <div className="space-y-3">
+        {(["titulaireId", "suppleantId"] as const).map((k) => (
+          <Field key={k} label={k === "titulaireId" ? "Titulaire" : "Suppléant"} htmlFor={`amb-${k}`}>
+            <Select id={`amb-${k}`} value={amb[k]} onChange={(e) => setAmb({ ...amb, [k]: e.target.value })}>
+              <option value="">Aucun (révocation)</option>
+              {membres
+                .filter((m) => m.identiteVerifiee)
+                .map((m) => (
+                  <option key={m.userId} value={m.userId}>
+                    {m.nom}
+                  </option>
+                ))}
+            </Select>
+          </Field>
+        ))}
+        <FieldError message={error} />
+        <ErrorNote error={saveAmb.error} />
+      </div>
+    </FormModal>
+  );
+}
+
+function ReportModal({ egliseId, onClose }: { egliseId: string; onClose: () => void }) {
+  const [trimestre, setTrimestre] = useState("");
+  const genRapport = useDclAction<{ trimestre: string }>("post", `/dcl/eglises/${egliseId}/rapports`, "Rapport généré.");
+  return (
+    <FormModal
+      open
+      onClose={onClose}
+      size="sm"
+      title="Rapport trimestriel"
+      submitLabel="Générer le rapport"
+      canSubmit={QUARTER.test(trimestre)}
+      onSubmit={async () => {
+        if (await run(genRapport, { trimestre })) onClose();
+      }}
+    >
+      <div className="space-y-3">
+        <Field label="Trimestre" htmlFor="rap-trimestre" hint="Format : 2027T1 (année, T, numéro de 1 à 4).">
+          <Input id="rap-trimestre" placeholder="2027T1" value={trimestre} onChange={(e) => setTrimestre(e.target.value.toUpperCase())} />
+        </Field>
+        <ErrorNote error={genRapport.error} />
+      </div>
+    </FormModal>
+  );
+}
+
 export function CommunityAccount({ id }: { id: string }) {
   const q = useDcl<EgliseDetail>(`/dcl/eglises/${id}`);
   const membres = useDcl<Membres>(`/dcl/eglises/${id}/membres`);
@@ -804,102 +1128,82 @@ export function CommunityAccount({ id }: { id: string }) {
     `/dcl/eglises/${id}/journal`,
   );
   const rapports = useDcl<{ id: string; trimestre: string; afficheLe: string | null; indicateurs: Record<string, unknown> }[]>(`/dcl/eglises/${id}/rapports`);
-  const [rolesText, setRolesText] = useState<string | null>(null);
-  const [amb, setAmb] = useState({ titulaireId: "", suppleantId: "" });
-  const [trimestre, setTrimestre] = useState("");
-  const saveRoles = useDclAction<{ roles: { email: string; role: string }[] }>("put", `/dcl/eglises/${id}/roles`, "Rôles enregistrés.");
-  const saveAmb = useDclAction<{ titulaireId: string | null; suppleantId: string | null }>("put", `/dcl/eglises/${id}/ambassadeurs`, "Désignation enregistrée.");
   const charte = useDclAction("post", `/dcl/eglises/${id}/charte-ambassadeur`, "Charte acceptée.");
-  const genRapport = useDclAction<{ trimestre: string }>("post", `/dcl/eglises/${id}/rapports`, "Rapport généré.");
   const affichage = useDclAction<{ rid: string }>("post", (b) => `/dcl/eglises/${id}/rapports/${b.rid}/affichage`, "Affichage confirmé.");
   if (q.isLoading) return <Loading />;
-  if (!q.data) return <ErrorNote error={q.error} />;
+  if (!q.data?.roles) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   const d = q.data;
   const pastor = d.mesRoles.includes("PASTEUR");
   const myAmb = d.roles.find((r) => r.role === "AMBASSADEUR" && !r.charteAcceptee);
-  const editable = d.roles.filter((r) => r.role !== "AMBASSADEUR");
-  const text = rolesText ?? editable.map((r) => `${r.email};${r.role}`).join("\n");
+  const text = d.roles
+    .filter((r) => r.role !== "AMBASSADEUR")
+    .map((r) => `${r.email};${r.role}`)
+    .join("\n");
   return (
     <div className="min-w-0 space-y-6">
       <PageTitle title="Compte de la communauté" lead={`${d.nom} · ${d.libelles.sousEntree}`} />
       {myAmb && (
         <Block title="Charte de l'Ambassadeur GCL" description="Vos droits d'Ambassadeur s'ouvrent après l'acceptation de la charte (validation des membres sous 5 jours, code, calendrier, annonces, rapports ; jamais de signature financière).">
-          <Button onClick={() => charte.mutate(undefined)} loading={charte.isPending}>
-            J&apos;accepte la charte de l&apos;Ambassadeur GCL
-          </Button>
+          <ConfirmButton
+            label="J'accepte la charte de l'Ambassadeur GCL"
+            variant="primary"
+            size="md"
+            className="h-auto whitespace-normal py-2"
+            title="Acceptation de la charte"
+            description="Votre acceptation est enregistrée à votre nom."
+            confirmLabel="Confirmer l'acceptation"
+            onConfirm={() => run(charte, undefined)}
+          />
         </Block>
       )}
       <Block title="Rôles du compte">
         <SimpleTable headers={["Personne", "Rôle", "Rang"]} rows={d.roles.map((r) => [`${r.nom} (${r.email})`, ROLE_EGLISE_LABELS[r.role] ?? r.role, r.rang || "-"])} />
-        {pastor && (
-          <>
-            <Field label="Rôles (une ligne par personne : adresse;RÔLE, où RÔLE vaut PASTEUR, REFERENT, TRESORIER ou COMPTEUR_EXTERNE)" htmlFor="roles-txt">
-              <Textarea id="roles-txt" value={text} onChange={(e) => setRolesText(e.target.value)} />
-            </Field>
-            <Button
-              size="sm"
-              loading={saveRoles.isPending}
-              onClick={() =>
-                saveRoles.mutate({
-                  roles: text
-                    .split("\n")
-                    .map((l) => l.split(";").map((x) => x.trim()))
-                    .filter(([e, r]) => e && r)
-                    .map(([email, role]) => ({ email: email ?? "", role: (role ?? "").toUpperCase() })),
-                })
-              }
-            >
-              Enregistrer les rôles
-            </Button>
-          </>
-        )}
+        {pastor && <ModalTrigger label="Modifier les rôles">{(close) => <RolesModal egliseId={id} initial={text} onClose={close} />}</ModalTrigger>}
       </Block>
       {pastor && (
         <Block title="Ambassadeur GCL" description="Titulaire et suppléant au plus, choisis parmi les membres validés dont l'identité est vérifiée. Révocable à tout moment.">
-          {(["titulaireId", "suppleantId"] as const).map((k) => (
-            <Field key={k} label={k === "titulaireId" ? "Titulaire" : "Suppléant"} htmlFor={`amb-${k}`}>
-              <Select id={`amb-${k}`} value={amb[k]} onChange={(e) => setAmb({ ...amb, [k]: e.target.value })}>
-                <option value="">Aucun (révocation)</option>
-                {(membres.data?.membresValides ?? [])
-                  .filter((m) => m.identiteVerifiee)
-                  .map((m) => (
-                    <option key={m.userId} value={m.userId}>
-                      {m.nom}
-                    </option>
-                  ))}
-              </Select>
-            </Field>
-          ))}
-          <Button size="sm" loading={saveAmb.isPending} onClick={() => saveAmb.mutate({ titulaireId: amb.titulaireId || null, suppleantId: amb.suppleantId || null })}>
-            Enregistrer la désignation
-          </Button>
+          <ErrorNote error={membres.error} onRetry={() => void membres.refetch()} />
+          <ModalTrigger label="Désigner les Ambassadeurs" disabled={!membres.data?.membresValides}>
+            {(close) => <AmbassadorsModal egliseId={id} membres={membres.data?.membresValides ?? []} onClose={close} />}
+          </ModalTrigger>
         </Block>
       )}
       <Block title="Rapports trimestriels">
-        <ul className="space-y-1">
-          {(rapports.data ?? []).map((r) => (
-            <li key={r.id}>
-              {r.trimestre} · {r.afficheLe ? `affiché le ${fmtDate(r.afficheLe)}` : "affichage à confirmer"}
-              {pastor && !r.afficheLe && (
-                <Button size="sm" variant="outline" className="ml-2" onClick={() => affichage.mutate({ rid: r.id })}>
-                  Confirmer l&apos;affichage
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
-        <div className="flex gap-2">
-          <Input aria-label="Trimestre" placeholder="2027T1" value={trimestre} onChange={(e) => setTrimestre(e.target.value)} />
-          <Button size="sm" disabled={!/^20\d{2}T[1-4]$/.test(trimestre)} onClick={() => genRapport.mutate({ trimestre })}>
-            Générer le rapport
-          </Button>
-        </div>
+        <QueryBlock query={rapports}>
+          {(rows) =>
+            rows.length ? (
+              <ul className="space-y-2">
+                {rows.map((r) => (
+                  <li key={r.id} className="flex flex-wrap items-center gap-2">
+                    <span>
+                      {r.trimestre} · {r.afficheLe ? `affiché le ${fmtDate(r.afficheLe)}` : "affichage à confirmer"}
+                    </span>
+                    {pastor && !r.afficheLe && (
+                      <ConfirmButton
+                        label="Confirmer l'affichage"
+                        title={`Affichage du rapport ${r.trimestre}`}
+                        description="Confirmez que le rapport est bien affiché dans la communauté. La date est enregistrée."
+                        confirmLabel="Oui, le rapport est affiché"
+                        onConfirm={() => run(affichage, { rid: r.id })}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted-foreground">Aucun rapport généré.</p>
+            )
+          }
+        </QueryBlock>
+        <ModalTrigger label="Générer un rapport">{(close) => <ReportModal egliseId={id} onClose={close} />}</ModalTrigger>
       </Block>
-      {journal.data && (
+      <ErrorNote error={journal.error} onRetry={() => void journal.refetch()} />
+      {journal.data?.entrees && (
         <Block title="Journal des décisions" description={`Récapitulatif de la semaine (Ambassadeur) : ${journal.data.recapHebdomadaireAmbassadeur.length} décision(s).`}>
           <SimpleTable
             headers={["Date", "Auteur", "Rôle", "Action"]}
             rows={journal.data.entrees.slice(0, 50).map((e) => [fmtDate(e.le), e.auteur, ROLE_EGLISE_LABELS[e.auteurRole] ?? e.auteurRole, e.action])}
+            empty="Aucune décision journalisée."
           />
         </Block>
       )}
