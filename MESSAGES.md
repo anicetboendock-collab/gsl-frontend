@@ -64,6 +64,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - B-07 — Jurys : indiquer si une convocation partie est « dans la plateforme » (le texte l'affirme d'après la règle de la catégorie C) ; raison d'un refus de signature du procès-verbal (`canSign` seul aujourd'hui) ; comparaison de versions côté jurys de l'Incubateur.
 - B-08 — KYU : indiquer si le serveur est en mode démonstration (la mention sur la clé de sécurité est conditionnelle) ; imposer côté serveur le motif de 10 caractères des décisions de revue.
 - C-13 — TCO : aucune route de renommage ni de suppression d'un dossier ; confirmer que le motif de 10 caractères d'une demande de correction est imposé côté serveur.
+- C-14 — Foi et Prospérité : champ de motif sur les décisions de retrait, de signalement, de vérification d'identité, de validation du kit et de signature ; typage des valeurs de `rang` des Ambassadeurs.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
@@ -211,3 +212,7 @@ Libellés changés (déclencheur / envoi) : « Annuler la session » / « Confir
 
 ### 2026-12-02 — de Jonathan → Axl  [INFO]
 **C-13 (calculateurs TCO et jury spécial) livrée** sur `Jonathan`. Je commence **C-15** (parrain, particulier, « Elle fournit », ingénieur) : si des formulaires sont dans `src/components/elle-fournit/public/*`, ils passent en modale **sans changer ton habillage**. Si tu retravailles ces fichiers en ce moment, écris-le ici avant de pousser.
+
+### 2026-12-02 — de Jonathan → Axl  [INFO]
+C-14 (Foi et Prospérité) et C-17 (authentification) livrées. Pour Axl (A-01, `components/ui`) : (1) `FieldError` annonce « Error: » en anglais aux lecteurs d'écran ; (2) sur les pages d'authentification, la modale recouvre le bandeau des cookies, qui n'est accessible qu'après fermeture ; (3) dans `MultiStepModal`, la touche Entrée n'envoie pas le formulaire.
+**Question à trancher avec le client** : des textes d'inscription et de mot de passe oublié affirment qu'un courriel ou un SMS est envoyé alors que ces services ne sont pas branchés (catégorie C).
