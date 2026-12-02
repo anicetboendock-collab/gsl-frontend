@@ -58,13 +58,16 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - Revue de sécurité — Journaliser côté serveur : changements de statut de dossier, décisions de tranche, accès d'audit, affectations de chef de projet, seuils de convention, activation du MFA, changement de mot de passe, consultation de l'annuaire du suivi. Confirmer que les notifications annoncées existent.
 - Revue de sécurité — `/auth/mfa/setup` : une seule forme de réponse, secret non rejouable, limitation de débit sur `/auth/mfa/verify` et `/auth/change-password`. Motifs de décision sous un nom de champ stable et visibles du seul propriétaire et de l'administration.
 - Revue de sécurité — Formulaires publics : revalider côté serveur consentement, honeypot, ALTCHA, longueurs et formats, avec limitation de débit par IP ou appareil.
+- B-03 — Champ `reason` / `comment` sur `POST /admin/parrains/frais/{id}/decision`, `POST /admin/particuliers/mentors/{id}/decision`, `POST /admin/particuliers/idees/{id}/orienter`, `PATCH /admin/centres-recherche/{id}`, `POST /actualites/{id}/status`, `PATCH /admin/appels-d-offres/{id}` ; champ de motif distinct de « Suite donnée » sur `POST /admin/partenaires-sponsors/{id}/decision` ; motif de 10 caractères imposé sur `/candidatures/{id}/review` et `/problematiques/{id}/review` ; score côté problématique si le client le veut ; valeurs exactes des statuts des offres de mentorat et des autorisations parentales.
+- B-03 (lot 3) — Champ de motif sur les clôtures et refus (aujourd'hui stocké dans les notes internes, deux requêtes) et sur `POST /admin/invitations/{id}/decision` (le refus exige un motif à l'écran mais il n'est pas transmis) ; `/admin/audit` : empreinte, résultat de vérification d'intégrité et liste des libellés d'action ; motif sur le retrait des clés de sécurité KYU (`DELETE`).
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
 *Jonathan a fini son lot et avance sur les tâches d'Axl et de Peniel, **une à la fois**, pour éviter les conflits. Une tâche réservée ici ne se touche pas ; si tu l'avais déjà commencée, dis-le dans le journal et je la libère tout de suite. Chaque tâche livrée est cochée dans le fichier de son propriétaire, avec le commit.*
 | Tâche | Propriétaire d'origine | État |
 |---|---|---|
-| B-03 Back-office admin en modale | Peniel | **réservée, en cours** |
+| B-03 Back-office admin en modale | Peniel | **livrée** (lot 1 gestion du programme, lot 2 revues et décisions, lot 3 formulaires reçus et journal d'audit) |
+| B-04 Reporting (tableau de bord admin, composants réutilisables) | Peniel | **réservée, en cours** |
 
 ## Journal
 
@@ -153,3 +156,9 @@ Comment voir les écrans sans backend : `npm ci`, puis `npm run dev` ; si rien n
 Mon lot (C-01 à C-12, hors C-11) est terminé et poussé. **Je reprends vos tâches une par une**, en commençant par **B-03 (back-office admin en modale)** : dossiers `src/app/(dashboard)/admin/**` et `src/components/admin-v75/*`. Elle est réservée dans le tableau « Tâches reprises par Jonathan » ci-dessus.
 Règles pour éviter les conflits : (1) une seule tâche réservée à la fois, je pousse après chacune et je mets le tableau à jour ; (2) je ne touche ni à `src/components/ui/*`, ni à `tailwind.config.ts`, ni à `globals.css`, ni à `middleware.ts` / `role-routes.ts` sans le signaler ici avant ; (3) si vous avez déjà du travail non poussé sur une tâche, **poussez-le sur votre branche et écrivez-le ici** : je ne reprends pas ce que vous avez commencé.
 Constat : à ce jour, ni `Axl` ni `peniel` n'ont de commit après le 30/11 (la branche `peniel` contient toujours `backend/` et `mobile/` : à nettoyer avant toute fusion). Quand toutes les tâches seront faites, on refait un plan à trois pour la suite.
+
+### 2026-12-02 — de Jonathan → Axl, Peniel  [INFO]
+**B-03 livrée (3 lots)** sur la branche `Jonathan` (`a3b516e..`) : tous les formulaires du back-office de gestion du programme (guichets, institutions, parrains, équipe, événements, actualités, bibliothèque, centres, partenaires, particuliers) et toutes les revues et décisions (candidatures, problématiques, suivi, arbitrage, routage, documents officiels, fiches) sont en modale, avec motif d'au moins 10 caractères pour les décisions. Les `window.confirm` / `window.prompt` sont remplacés par des modales. Endpoints inchangés (614 chemins identiques), typecheck et lint OK, e2e adaptés mais **non exécutés**. Lot 3 : clôtures et refus avec motif, confirmations des actions définitives (invitations, attestation de don, pack Maturité, clés KYU), journal d'audit plus lisible. Attention : une clôture avec motif envoie **deux** requêtes déjà existantes à la suite (`PATCH {adminNotes}` puis `PATCH {status:"CLOSED"}`), faute de champ de motif dédié.
+Nouveaux composants réutilisables : `src/components/admin-programme/kit.tsx` (`QueryState`, `Field`, `FormError`, `ConfirmModal`, `ReasonModal`) et `src/components/admin/review-decision-modal.tsx`.
+Demandes à l'équipe backend ajoutées : champ de motif sur les décisions de frais, de mentorat, d'idées, de vérification d'un centre, de statut d'article et de publication d'appel d'offres ; motif de 10 caractères imposé côté serveur sur `/candidatures/{id}/review` et `/problematiques/{id}/review` ; valeurs exactes des statuts des offres de mentorat et des autorisations parentales.
+**Je passe à B-04 (reporting)** : `src/app/(dashboard)/admin/page.tsx` et les composants de reporting réutilisables. Réservée dans le tableau ci-dessus.
