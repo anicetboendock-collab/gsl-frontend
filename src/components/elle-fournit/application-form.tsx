@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, ArrowRight, CalendarClock, CheckCircle2, Download, FileText, Save, Send, Trash2, Upload } from "lucide-react";
+import { AlertTriangle, CalendarClock, CheckCircle2, Download, FileText, Trash2, Upload } from "lucide-react";
 import { ApiClientError, apiClient, errorMessage } from "@/lib/api-client";
 import { PROVINCES } from "@/lib/public-forms";
+import { elleFournitStepErrors } from "@/lib/dossier-steps";
+import { ServerStepsModal } from "@/components/forms/server-steps-modal";
 import { CELLULE_ECOUTE } from "@/lib/ecoute";
 import {
   AUTOCHTONE_CONSENT,
@@ -94,6 +96,10 @@ export function ElleFournitApplicationForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitIssues, setSubmitIssues] = useState<Issue[] | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
+  // null : la modale s'ouvre d'office tant que le dossier n'est pas soumis.
+  const [open, setOpen] = useState<boolean | null>(null);
+  const [stepErrors, setStepErrors] = useState<string[]>([]);
+  const [confirming, setConfirming] = useState(false);
 
   const overview = query.data;
   const application = overview?.application ?? null;
@@ -147,25 +153,42 @@ export function ElleFournitApplicationForm() {
     }
   }
 
-  async function next() {
-    if (await save(true)) {
-      setStep((s) => Math.min(8, s + 1));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  function jump(target: number) {
+    if (target > step) {
+      const errors = elleFournitStepErrors(step, answers);
+      setStepErrors(errors);
+      if (errors.length) return;
+    } else {
+      setStepErrors([]);
     }
+    setStep(Math.max(1, Math.min(8, target)));
+  }
+
+  async function next() {
+    const errors = elleFournitStepErrors(step, answers);
+    setStepErrors(errors);
+    if (errors.length) return;
+    if (await save(true)) setStep((s) => Math.min(8, s + 1));
+  }
+
+  /** Enregistre d'abord, puis demande confirmation : la soumission est un acte qui ne se retire pas en ligne. */
+  async function requestSubmit() {
+    setSubmitIssues(null);
+    if (await save(true)) setConfirming(true);
   }
 
   async function submit() {
-    setSubmitIssues(null);
-    if (!(await save(true))) return;
     setSubmitting(true);
     try {
       const res = await apiClient.post<Overview>(`${ELLE_FOURNIT_API}/candidature/valider`);
       refresh(res.data);
+      setOpen(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       if (error instanceof ApiClientError && Array.isArray(error.details?.issues)) setSubmitIssues(error.details.issues as Issue[]);
       push({ title: "Candidature non soumise", description: errorMessage(error), variant: "error" });
     } finally {
+      setConfirming(false);
       setSubmitting(false);
     }
   }
@@ -211,8 +234,17 @@ export function ElleFournitApplicationForm() {
     return counts;
   }, [issues]);
 
-  if (query.isLoading || !overview) return <Skeleton className="h-96" />;
-  if (query.isError) return <p className="text-sm text-danger">{errorMessage(query.error)}</p>;
+  if (query.isError && !overview) {
+    return (
+      <div role="alert" className="space-y-3 text-sm">
+        <p className="text-danger">{errorMessage(query.error)}</p>
+        <Button type="button" size="sm" variant="outline" onClick={() => void query.refetch()}>
+          Réessayer
+        </Button>
+      </div>
+    );
+  }
+  if (!overview || !loaded) return <Skeleton className="h-96" />;
 
   const { window: period, catalog } = overview;
   const isA = category === "A";
@@ -252,11 +284,17 @@ export function ElleFournitApplicationForm() {
   const dirigeantes: Dirigeante[] = (answers.dirigeantes as Dirigeante[] | undefined) ?? [];
   const stepIssues = issues.filter((i) => i.step === step);
 
+  const isOpen = open ?? !submitted;
+  const closeModal = () => {
+    setConfirming(false);
+    setOpen(false);
+  };
+
   return (
-    <div className="space-y-6" data-testid="elle-fournit-form">
+    <div className="space-y-6">
       {submitted && <SubmittedNotice overview={overview} />}
       <Card>
-        <CardContent className="space-y-2 pt-5 text-sm text-muted-foreground">
+        <CardContent className="space-y-3 pt-5 text-sm text-muted-foreground">
           <p>
             Candidatures ouvertes jusqu’au <strong className="text-foreground">{period.closesLabel}</strong>, heure de Kinshasa.
             {period.forced && (
@@ -276,36 +314,48 @@ export function ElleFournitApplicationForm() {
             </Link>
             .
           </p>
+          <Button
+            type="button"
+            onClick={() => {
+              setStepErrors([]);
+              setOpen(true);
+            }}
+          >
+            {submitted ? "Modifier mon dossier" : application ? "Continuer ma candidature" : "Commencer ma candidature"}
+          </Button>
         </CardContent>
       </Card>
 
-      <nav aria-label="Étapes du formulaire">
-        <ol className="grid grid-cols-4 gap-2 sm:grid-cols-8" data-testid="elle-fournit-steps">
-          {STEPS.map((label, i) => {
-            const n = i + 1;
-            return (
-              <li key={label}>
-                <button
-                  type="button"
-                  onClick={() => setStep(n)}
-                  aria-current={step === n ? "step" : undefined}
-                  className={cn(
-                    "focus-ring w-full rounded-lg border px-2 py-2 text-left text-xs",
-                    step === n ? "border-primary bg-primary-50 text-foreground" : "border-border text-muted-foreground",
-                  )}
-                >
-                  <span className="block font-semibold">
-                    {n}
-                    {issuesByStep[n] ? <span className="ml-1 text-warning">({issuesByStep[n]})</span> : null}
-                  </span>
-                  <span className="block truncate">{label}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
-
+      <ServerStepsModal
+        open={isOpen}
+        onClose={closeModal}
+        title={submitted ? "Modifier mon dossier Elle Fournit 2027" : "Ma candidature Elle Fournit 2027"}
+        testId="elle-fournit-form"
+        navTestId="elle-fournit-steps"
+        steps={STEPS.map((label, i) => ({ n: i + 1, label, issues: issuesByStep[i + 1] }))}
+        step={step}
+        onJump={jump}
+        onPrevious={() => jump(step - 1)}
+        onNext={() => void next()}
+        onSave={() => void save()}
+        saveLabel={submitted ? "Enregistrer les modifications" : "Enregistrer"}
+        saving={saving}
+        submitting={submitting}
+        errors={stepErrors}
+        submit={
+          submitted
+            ? undefined
+            : {
+                label: "Soumettre ma candidature",
+                confirmLabel: "Confirmer la soumission",
+                confirmText: `La soumission est définitive : un numéro de dossier est attribué et aucun retrait en ligne n’est proposé. Les modifications restent possibles jusqu’au ${period.closesLabel}, heure de Kinshasa.`,
+                confirming,
+                onRequest: () => void requestSubmit(),
+                onCancel: () => setConfirming(false),
+                onConfirm: () => void submit(),
+              }
+        }
+      >
       {step === 1 && (
         <Section n={1} title="Catégorie">
           <fieldset>
@@ -346,7 +396,7 @@ export function ElleFournitApplicationForm() {
             <SelectField id="sexe" label="Sexe" required options={SEXES} value={str("sexe")} onChange={set} flagged={flag("sexe")} />
             <SelectField id="nationalite" label="Nationalité" required options={NATIONALITES} value={str("nationalite")} onChange={set} flagged={flag("nationalite")} />
             <TextField id="fonction" label="Fonction dans l’entreprise" required={isA} value={str("fonction")} onChange={set} flagged={flag("fonction")} />
-            <TextField id="telephone" label="Téléphone" required type="tel" value={str("telephone")} onChange={set} flagged={flag("telephone")} help="L’accusé de réception vous est envoyé par SMS à ce numéro." />
+            <TextField id="telephone" label="Téléphone" required type="tel" value={str("telephone")} onChange={set} flagged={flag("telephone")} help="Numéro utilisé par le Programme pour vous joindre." />
             <TextField id="whatsapp" label="WhatsApp, s’il est différent" type="tel" value={str("whatsapp")} onChange={set} />
             <TextField id="email" label="Adresse électronique" required type="email" value={str("email")} onChange={set} flagged={flag("email")} />
             <SelectField id="province_residence" label="Province de résidence" required options={PROVINCES.map((p) => ({ value: p, label: p }))} value={str("province_residence")} onChange={set} flagged={flag("province_residence")} />
@@ -675,27 +725,7 @@ export function ElleFournitApplicationForm() {
         , 24 h sur 24.
       </p>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap justify-between gap-3 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur lg:-mx-8 lg:px-8">
-        <Button type="button" variant="ghost" onClick={() => setStep((s) => Math.max(1, s - 1))} disabled={step === 1}>
-          <ArrowLeft className="h-4 w-4" aria-hidden /> Précédent
-        </Button>
-        <div className="flex flex-wrap gap-3">
-          <Button type="button" variant="outline" onClick={() => void save()} loading={saving && !submitting}>
-            <Save className="h-4 w-4" aria-hidden /> {submitted ? "Enregistrer les modifications" : "Enregistrer"}
-          </Button>
-          {step < 8 ? (
-            <Button type="button" onClick={() => void next()} loading={saving && !submitting}>
-              Enregistrer et continuer <ArrowRight className="h-4 w-4" aria-hidden />
-            </Button>
-          ) : (
-            !submitted && (
-              <Button type="button" onClick={() => void submit()} loading={submitting}>
-                <Send className="h-4 w-4" aria-hidden /> Soumettre ma candidature
-              </Button>
-            )
-          )}
-        </div>
-      </div>
+      </ServerStepsModal>
     </div>
   );
 }
@@ -730,7 +760,7 @@ function SubmittedNotice({ overview, closed = false }: { overview: Overview; clo
           Numéro de dossier : <span className="font-mono font-semibold" data-testid="elle-fournit-reference">{app.reference}</span>
         </p>
         <p className="text-sm text-muted-foreground">
-          Soumise le {formatKinshasa(app.submittedAt)} (heure de Kinshasa). Un accusé de réception vous a été envoyé par SMS et par courriel.
+          Soumise le {formatKinshasa(app.submittedAt)} (heure de Kinshasa). Notez ce numéro de dossier : ne comptez pas sur un accusé par SMS ou par courriel.
           Bootcamp choisi : {app.edition ? EDITION_LABELS[app.edition] : ""}. Résultats {overview.window.resultsLabel}.
         </p>
         {!closed && app.editable && (

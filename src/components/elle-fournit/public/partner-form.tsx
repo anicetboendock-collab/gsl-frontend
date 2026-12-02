@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, CheckCircle2, Send } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { ApiClientError, apiClient } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
 import { cn } from "@/lib/cn";
 import {
+  EF_HTML_LANG,
   normalizeCanal,
   readStoredCanal,
   type EfLang,
 } from "@/lib/elle-fournit-public";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
+import { PARTNER_STEP_COUNT, firstPartnerErrorStep, partnerStepErrors } from "@/lib/dossier-steps";
 import { EF_TEXTS } from "./texts";
 
 /**
@@ -70,6 +73,16 @@ const EMPTY = {
 type Field = keyof typeof EMPTY;
 type Errors = Record<string, string>;
 
+/** Libellés de la modale à étapes, dans la langue de la page. */
+const STEP_UI: Record<EfLang, { steps: string[]; previous: string; next: string; progress: (n: number, total: number) => string }> = {
+  fr: { steps: ["Organisation", "Contact", "Demande"], previous: "Précédent", next: "Suivant", progress: (n, total) => `Étape ${n} sur ${total}` },
+  en: { steps: ["Organisation", "Contact", "Request"], previous: "Previous", next: "Next", progress: (n, total) => `Step ${n} of ${total}` },
+  zh: { steps: ["机构", "联系人", "申请内容"], previous: "上一步", next: "下一步", progress: (n, total) => `第 ${n} 步，共 ${total} 步` },
+};
+
+/** Habillage rose des pages Elle Fournit, repris sur les boutons de la modale. */
+const ROSE = "rounded-full bg-[#d6336c] text-white hover:bg-[#a61e55]";
+
 export function ElleFournitPartnerForm({
   lang,
   kind,
@@ -88,6 +101,35 @@ export function ElleFournitPartnerForm({
   const [sending, setSending] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const ui = STEP_UI[lang];
+  const formId = `ef-form-${kind.toLowerCase()}`;
+  const last = step === PARTNER_STEP_COUNT - 1;
+  // Le champ en erreur n'est focalisable qu'une fois son étape affichée.
+  useEffect(() => {
+    if (!focusId) return;
+    document.getElementById(focusId)?.focus();
+    setFocusId(null);
+  }, [focusId]);
+  const focusFirst = (found: Errors) => {
+    const first = Object.keys(found)[0] ?? "";
+    setFocusId(first === id("formula") ? id("formula-OFFICIEL") : first);
+  };
+  function goNext() {
+    const found = partnerStepErrors(step, validate());
+    setErrors(found);
+    setFailure(null);
+    if (Object.keys(found).length) focusFirst(found);
+    else goTo(step + 1);
+  }
+  /** Change d'étape et place le focus sur son premier champ. */
+  function goTo(target: number) {
+    const firsts = ["organization", "contactName", kind === "PARTENAIRE" ? "formula-OFFICIEL" : "message"];
+    setStep(target);
+    setFocusId(id(firsts[target]!));
+  }
   const set = (key: Field) => (value: string) =>
     setForm((f) => ({ ...f, [key]: value }));
 
@@ -149,15 +191,16 @@ export function ElleFournitPartnerForm({
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
+    // Touche Entrée avant la dernière étape : même effet que « Suivant ».
+    if (!last) {
+      goNext();
+      return;
+    }
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length) {
-      const first = Object.keys(next)[0] ?? "";
-      document
-        .getElementById(
-          first === id("formula") ? id("formula-OFFICIEL") : first,
-        )
-        ?.focus();
+      setStep(firstPartnerErrorStep(next));
+      focusFirst(next);
       return;
     }
     if (inFlight.current) return;
@@ -219,46 +262,89 @@ export function ElleFournitPartnerForm({
     }
   }
 
-  if (reference) {
-    return (
-      <div
-        role="status"
-        className="rounded-2xl bg-success/5 p-6 text-center sm:p-8"
-        data-testid="ef-form-success"
-      >
-        <CheckCircle2 className="mx-auto h-12 w-12 text-success" aria-hidden />
-        <h3 className="mt-4 font-display text-xl font-bold text-foreground">
-          {t.successTitle}
-        </h3>
-        <p className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          {kind === "PARTENAIRE" ? t.successPartner : t.successBuyer}
-        </p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          {t.reference}
-          {texts.colon}
-          <span className="select-all font-mono font-semibold text-foreground">
-            {reference}
-          </span>
-        </p>
-      </div>
-    );
-  }
+  const success = reference && (
+    <div
+      role="status"
+      className="rounded-2xl bg-success/5 p-6 text-center sm:p-8"
+      data-testid="ef-form-success"
+    >
+      <CheckCircle2 className="mx-auto h-12 w-12 text-success" aria-hidden />
+      <h3 className="mt-4 font-display text-xl font-bold text-foreground">
+        {t.successTitle}
+      </h3>
+      <p className="mx-auto mt-3 max-w-prose text-sm leading-relaxed text-muted-foreground">
+        {kind === "PARTENAIRE" ? t.successPartner : t.successBuyer}
+      </p>
+      <p className="mt-4 text-sm text-muted-foreground">
+        {t.reference}
+        {texts.colon}
+        <span className="select-all font-mono font-semibold text-foreground">
+          {reference}
+        </span>
+      </p>
+    </div>
+  );
 
   const count = Object.keys(errors).length;
   const types = kind === "ACHETEUR" ? BUYER_TYPES : PARTNER_TYPES;
+  const label = kind === "PARTENAIRE" ? texts.buttons.partenaire : texts.buttons.acheteurParticiper;
+  const stepClass = (n: number) => cn("grid gap-5 sm:col-span-2 sm:grid-cols-2", step !== n && "hidden");
+
+  const footer = reference ? undefined : (
+    <>
+      {step > 0 && (
+        <Button type="button" variant="outline" className="rounded-full" disabled={sending} onClick={() => goTo(step - 1)}>
+          <ArrowLeft className="h-4 w-4" aria-hidden /> {ui.previous}
+        </Button>
+      )}
+      {last ? (
+        <Button key="send" type="submit" form={formId} loading={sending} className={ROSE}>
+          <Send className="h-4 w-4" aria-hidden /> {texts.buttons.envoyer}
+        </Button>
+      ) : (
+        <Button key="next" type="button" onClick={goNext} className={ROSE}>
+          {ui.next} <ArrowRight className="h-4 w-4" aria-hidden />
+        </Button>
+      )}
+    </>
+  );
 
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="relative grid max-w-3xl gap-5 sm:grid-cols-2"
-      aria-label={
-        kind === "PARTENAIRE"
-          ? texts.buttons.partenaire
-          : texts.buttons.acheteurParticiper
-      }
-      data-testid={kind === "PARTENAIRE" ? "ef-partner-form" : "ef-buyer-form"}
-    >
+    <div>
+      {reference && !open ? (
+        <p role="status" className="text-sm text-foreground">
+          {t.successTitle} {t.reference}
+          {texts.colon}
+          <span className="select-all font-mono font-semibold">{reference}</span>
+        </p>
+      ) : (
+        <Button
+          type="button"
+          size="lg"
+          className={ROSE}
+          onClick={() => setOpen(true)}
+          data-testid={kind === "PARTENAIRE" ? "ef-open-partner-form" : "ef-open-buyer-form"}
+        >
+          {label}
+        </Button>
+      )}
+      <Modal open={open} onClose={() => setOpen(false)} locked={sending} size="lg" title={label} footer={footer} className="border-[#d6336c]">
+        <div lang={EF_HTML_LANG[lang]}>
+          {success || (
+            <>
+              <p className="mb-4 text-sm font-semibold text-foreground" aria-live="polite">
+                {ui.progress(step + 1, PARTNER_STEP_COUNT)}
+                {texts.colon}
+                {ui.steps[step]}
+              </p>
+              <form
+                id={formId}
+                onSubmit={onSubmit}
+                noValidate
+                className="relative grid gap-5 sm:grid-cols-2"
+                aria-label={label}
+                data-testid={kind === "PARTENAIRE" ? "ef-partner-form" : "ef-buyer-form"}
+              >
       {(failure || count > 0) && (
         <div
           role="alert"
@@ -290,6 +376,7 @@ export function ElleFournitPartnerForm({
         </div>
       )}
 
+      <div className={stepClass(0)}>
       <TextInput
         id={id("organization")}
         label={t.organization}
@@ -345,6 +432,8 @@ export function ElleFournitPartnerForm({
           ))}
         </Select>
       </Shell>
+      </div>
+      <div className={stepClass(1)}>
       <TextInput
         id={id("contactName")}
         label={t.contactName}
@@ -406,6 +495,8 @@ export function ElleFournitPartnerForm({
         className="sm:col-span-2"
       />
 
+      </div>
+      <div className={stepClass(2)}>
       {kind === "PARTENAIRE" && (
         <fieldset
           className="min-w-0 sm:col-span-2"
@@ -553,6 +644,8 @@ export function ElleFournitPartnerForm({
         )}
       </div>
 
+      </div>
+
       {/* Champ piège : invisible et hors tabulation pour un humain. */}
       <div
         aria-hidden="true"
@@ -570,17 +663,12 @@ export function ElleFournitPartnerForm({
         />
       </div>
 
-      <div className="sm:col-span-2">
-        <Button
-          type="submit"
-          size="lg"
-          loading={sending}
-          className="w-full sm:w-auto"
-        >
-          <Send className="h-4 w-4" aria-hidden /> {texts.buttons.envoyer}
-        </Button>
-      </div>
     </form>
+            </>
+          )}
+        </div>
+      </Modal>
+    </div>
   );
 }
 

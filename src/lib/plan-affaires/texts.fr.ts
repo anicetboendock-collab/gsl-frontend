@@ -5,6 +5,10 @@
  */
 export const UI_FR = {
   pageTitle: "Mon plan d'affaires",
+  openEditor: "Reprendre mon plan d'affaires",
+  editorHelp: "Une question à la fois, enregistrement automatique : vous pouvez fermer et reprendre plus tard.",
+  finalizeConfirmText: "La version finalisée ne se modifie plus : pour changer une réponse, il faudra créer une nouvelle version.",
+  finalizeConfirm: "Confirmer la finalisation",
   pageSubtitle: "Assistant plan d'affaires · Foi et Prospérité",
   start: "Commencer mon plan d'affaires",
   resume: "Reprendre là où je me suis arrêté",

@@ -67,9 +67,9 @@ test.describe("Candidature Elle Fournit 2027", () => {
     await expect(page.getByTestId("elle-fournit-steps").getByRole("button")).toHaveCount(8);
     await expect(page.getByRole("link", { name: "politique de confidentialité" })).toHaveAttribute("href", "/confidentialite");
 
-    // Étape 1 par l'interface : catégorie B, puis « Enregistrer et continuer » mène à l'étape 2.
+    // Le formulaire s'ouvre en modale. Étape 1 : catégorie B, puis « Suivant » enregistre et mène à l'étape 2.
     await page.getByRole("radio", { name: /Catégorie B/ }).check();
-    await page.getByRole("button", { name: "Enregistrer et continuer" }).click();
+    await page.getByRole("button", { name: "Suivant" }).click();
     await expect(page.getByText("Étape 2 sur 8")).toBeVisible();
     await expect(page.getByText(/de 18 à 35 ans au 8 mars 2027/)).toBeVisible();
 
@@ -82,6 +82,7 @@ test.describe("Candidature Elle Fournit 2027", () => {
     // Étape 8 : soumission refusée tant que le dossier est incomplet.
     await page.getByTestId("elle-fournit-steps").getByRole("button", { name: /Engagements/ }).click();
     await page.getByRole("button", { name: "Soumettre ma candidature" }).click();
+    await page.getByRole("button", { name: "Confirmer la soumission" }).click();
     await expect(page.getByTestId("elle-fournit-issues")).toContainText("Document manquant");
 
     // Réponses des étapes 2 à 8 par l'API (même contrat que le formulaire), puis rechargement.
@@ -99,6 +100,7 @@ test.describe("Candidature Elle Fournit 2027", () => {
 
     await page.getByTestId("elle-fournit-steps").getByRole("button", { name: /Engagements/ }).click();
     await page.getByRole("button", { name: "Soumettre ma candidature" }).click();
+    await page.getByRole("button", { name: "Confirmer la soumission" }).click();
     await expect(page.getByTestId("elle-fournit-submitted")).toBeVisible();
     const reference = (await page.getByTestId("elle-fournit-reference").innerText()).trim();
     expect(reference).toMatch(/^EF27-\d{6}$/);
@@ -128,6 +130,8 @@ test.describe("Candidature Elle Fournit 2027", () => {
     await expect(detail).toContainText(`Couture Ngalula ${stamp}`);
     await expect(detail).toContainText("Pièce d’identité de la candidate");
     await expect(detail).toContainText("Accès de plain-pied");
+    // Le changement de statut se fait en modale.
+    await officerPage.getByRole("button", { name: "Changer le statut" }).click();
     await officerPage.getByLabel("Nouveau statut").selectOption("ELIGIBLE");
     await officerPage.getByLabel("Motif (obligatoire)").fill("Contrôle des pièces effectué");
     await officerPage.getByRole("button", { name: "Enregistrer le statut" }).click();

@@ -32,6 +32,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 
@@ -330,7 +331,7 @@ export function ElleFournitCommittee() {
         </Card>
       )}
 
-      {selected && <ApplicationDetail id={selected} statuses={data?.statuses ?? []} />}
+      {selected && <ApplicationDetail key={selected} id={selected} statuses={data?.statuses ?? []} />}
     </div>
   );
 }
@@ -368,6 +369,7 @@ function ApplicationDetail({ id, statuses }: { id: string; statuses: { value: St
   const [status, setStatus] = useState("");
   const [reason, setReason] = useState("");
   const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState(false);
   const detail = useQuery({
     queryKey: ["elle-fournit", "comite", "dossier", id],
     queryFn: async () => (await apiClient.get<CommitteeDetail>(`${ELLE_FOURNIT_COMMITTEE_API}/${id}`)).data as CommitteeDetail,
@@ -398,6 +400,7 @@ function ApplicationDetail({ id, statuses }: { id: string; statuses: { value: St
       await queryClient.invalidateQueries({ queryKey: ["elle-fournit", "comite"] });
       setStatus("");
       setReason("");
+      setEditing(false);
       push({ title: "Statut modifié", description: res.data?.statusLabel ?? "", variant: "success" });
     } catch (error) {
       push({ title: "Statut non modifié", description: errorMessage(error), variant: "error" });
@@ -425,26 +428,44 @@ function ApplicationDetail({ id, statuses }: { id: string; statuses: { value: St
         )}
         <section className="rounded-xl border border-border p-4">
           <h3 className="mb-2 text-sm font-semibold text-foreground">Statut</h3>
-          <div className="flex flex-wrap items-end gap-3">
-            <div>
-              <Label htmlFor="ef-new-status">Nouveau statut</Label>
-              <Select id="ef-new-status" value={status} onChange={(e) => setStatus(e.target.value)}>
-                <option value="">Choisir…</option>
-                {statuses.filter((s) => s.value !== d.status).map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </Select>
+          <Button type="button" size="sm" onClick={() => setEditing(true)}>
+            Changer le statut
+          </Button>
+          <Modal
+            open={editing}
+            onClose={() => setEditing(false)}
+            locked={saving}
+            title={`Changer le statut du dossier ${d.reference}`}
+            description={`Statut actuel : ${d.statusLabel}. Le changement et son motif sont inscrits à l'historique du dossier.`}
+            footer={
+              <>
+                <Button type="button" variant="ghost" onClick={() => setEditing(false)} disabled={saving}>
+                  Annuler
+                </Button>
+                <Button type="button" onClick={() => void changeStatus()} loading={saving} disabled={!status || reason.trim().length < 3}>
+                  Enregistrer le statut
+                </Button>
+              </>
+            }
+          >
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="ef-new-status">Nouveau statut</Label>
+                <Select id="ef-new-status" value={status} onChange={(e) => setStatus(e.target.value)}>
+                  <option value="">Choisir…</option>
+                  {statuses.filter((s) => s.value !== d.status).map((s) => (
+                    <option key={s.value} value={s.value}>
+                      {s.label}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="ef-reason">Motif (obligatoire)</Label>
+                <Textarea id="ef-reason" rows={3} maxLength={2000} value={reason} onChange={(e) => setReason(e.target.value)} />
+              </div>
             </div>
-            <div className="min-w-64 flex-1">
-              <Label htmlFor="ef-reason">Motif (obligatoire)</Label>
-              <Textarea id="ef-reason" rows={2} maxLength={2000} value={reason} onChange={(e) => setReason(e.target.value)} />
-            </div>
-            <Button type="button" onClick={() => void changeStatus()} loading={saving} disabled={!status || reason.trim().length < 3}>
-              Enregistrer le statut
-            </Button>
-          </div>
+          </Modal>
           <p className="mt-2 text-xs text-muted-foreground">Phase 1 : aucun message n’est envoyé automatiquement à la candidate.</p>
           <ol className="mt-3 space-y-1 text-sm" data-testid="elle-fournit-history">
             {d.history.map((h, i) => (

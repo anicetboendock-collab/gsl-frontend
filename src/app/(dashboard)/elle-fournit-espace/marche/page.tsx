@@ -5,6 +5,7 @@ import { Briefcase, Building2, CheckCircle2, Eye, FileSpreadsheet, Landmark, Use
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DemoEntryModal } from "@/components/elle-fournit/espace/demo-entry-modal";
 import { useToast } from "@/components/ui/toast";
 
 const OPPORTUNITIES = [
@@ -35,39 +36,20 @@ export default function ElleFournitMarchePage() {
   const [groupements, setGroupements] = useState([
     { id: "GRP-01", name: "Consortium Textile & EPI Lualaba", members: 4, capacity: "10 000 uniformes / an" },
   ]);
-  const [newGroupName, setNewGroupName] = useState("");
   const [contracts, setContracts] = useState([
     { id: "CTR-2026-01", buyer: "Kamoa Copper SA", subject: "Tenues haute visibilité (lot pilote)", amountUsd: 42000, date: "2026-10-18" },
   ]);
-  const [contractBuyer, setContractBuyer] = useState("");
-  const [contractSubject, setContractSubject] = useState("");
-  const [contractAmount, setContractAmount] = useState("");
-
-  const addGroup = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newGroupName.trim()) return;
-    setGroupements((prev) => [{ id: `GRP-0${prev.length + 1}`, name: newGroupName.trim(), members: 1, capacity: "En constitution" }, ...prev]);
-    setNewGroupName("");
-    push({ variant: "success", title: "Groupement créé", description: "Fiche de groupement prête pour vos co-fournisseuses." });
+  const addGroup = (name: string) => {
+    setGroupements((prev) => [{ id: `GRP-0${prev.length + 1}`, name, members: 1, capacity: "En constitution" }, ...prev]);
+    push({ variant: "warning", title: "Groupement affiché (démonstration)", description: "Rien n'est enregistré ni transmis." });
   };
 
-  const addContract = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!contractBuyer.trim() || !contractSubject.trim()) return;
+  const addContract = ({ buyer, subject, amount }: Record<string, string>) => {
     setContracts((prev) => [
-      {
-        id: `CTR-2027-0${prev.length + 1}`,
-        buyer: contractBuyer.trim(),
-        subject: contractSubject.trim(),
-        amountUsd: Number(contractAmount) || 0,
-        date: new Date().toISOString().slice(0, 10),
-      },
+      { id: `CTR-2027-0${prev.length + 1}`, buyer: buyer!, subject: subject!, amountUsd: Number(amount) || 0, date: new Date().toISOString().slice(0, 10) },
       ...prev,
     ]);
-    setContractBuyer("");
-    setContractSubject("");
-    setContractAmount("");
-    push({ variant: "success", title: "Contrat déclaré", description: "Pris en compte pour les indicateurs du parcours Elle Fournit." });
+    push({ variant: "warning", title: "Contrat affiché (démonstration)", description: "Aucune déclaration n'est transmise." });
   };
 
   return (
@@ -109,12 +91,12 @@ export default function ElleFournitMarchePage() {
                   variant={done ? "outline" : "primary"}
                   onClick={() => {
                     if (!done) setAppliedIds((prev) => [...prev, opp.id]);
-                    push({ variant: "success", title: "Manifestation d'intérêt enregistrée", description: opp.title });
+                    push({ variant: "warning", title: "Démonstration : aucune offre n'est déposée", description: opp.title });
                   }}
                 >
                   {done ? (
                     <>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden /> Offre déposée
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden /> Intérêt noté (démonstration)
                     </>
                   ) : (
                     "Manifester mon intérêt"
@@ -137,15 +119,14 @@ export default function ElleFournitMarchePage() {
             <CardDescription>Associez-vous à d&apos;autres entreprises de femmes pour atteindre les volumes demandés.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={addGroup} className="flex gap-2">
-              <input
-                value={newGroupName}
-                onChange={(e) => setNewGroupName(e.target.value)}
-                placeholder="Nom d'un nouveau groupement..."
-                className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm"
-              />
-              <Button type="submit" size="sm">Créer</Button>
-            </form>
+            <DemoEntryModal
+              id="ef-group"
+              trigger="Créer un groupement"
+              title="Créer un groupement"
+              submitLabel="Créer"
+              fields={[{ name: "name", label: "Nom du groupement", required: true }]}
+              onSubmit={(v) => addGroup(v.name!)}
+            />
             <ul className="divide-y divide-border text-sm">
               {groupements.map((g) => (
                 <li key={g.id} className="flex items-center justify-between py-2.5">
@@ -205,30 +186,18 @@ export default function ElleFournitMarchePage() {
             <CardDescription>Déclarez vos contrats et bons de commande avec justificatif.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={addContract} className="grid gap-2 sm:grid-cols-3">
-              <input
-                value={contractBuyer}
-                onChange={(e) => setContractBuyer(e.target.value)}
-                placeholder="Acheteur"
-                className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
-              />
-              <input
-                value={contractSubject}
-                onChange={(e) => setContractSubject(e.target.value)}
-                placeholder="Objet du contrat"
-                className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
-              />
-              <div className="flex gap-2">
-                <input
-                  type="number"
-                  value={contractAmount}
-                  onChange={(e) => setContractAmount(e.target.value)}
-                  placeholder="USD"
-                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-                />
-                <Button type="submit" size="sm">Déclarer</Button>
-              </div>
-            </form>
+            <DemoEntryModal
+              id="ef-contract"
+              trigger="Déclarer un contrat"
+              title="Déclarer un contrat"
+              submitLabel="Déclarer"
+              fields={[
+                { name: "buyer", label: "Acheteur", required: true },
+                { name: "subject", label: "Objet du contrat", required: true },
+                { name: "amount", label: "Montant (USD)", type: "number" },
+              ]}
+              onSubmit={addContract}
+            />
             <ul className="divide-y divide-border text-sm">
               {contracts.map((c) => (
                 <li key={c.id} className="flex items-center justify-between py-2.5">

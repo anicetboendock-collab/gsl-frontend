@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, FileText, Plus, Save, Send, Trash2, Upload } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileText, Plus, Trash2, Upload } from "lucide-react";
 import { ApiClientError, apiClient, errorMessage } from "@/lib/api-client";
 import {
   ENGINEER_SPACE_PATH,
@@ -19,6 +19,8 @@ import {
   type Overview,
   type SlotInfo,
 } from "@/lib/reserve-ingenieurs";
+import { engineerStepErrors } from "@/lib/dossier-steps";
+import { ServerStepsModal } from "@/components/forms/server-steps-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -63,7 +65,7 @@ function toPayload(answers: Answers): Answers {
 export function EngineerForm() {
   const { push } = useToast();
   const router = useRouter();
-  const { data: overview, isLoading, isError, error, refresh } = useEngineerOverview();
+  const { data: overview, isLoading, isError, error, refresh, refetch } = useEngineerOverview();
   const [answers, setAnswers] = useState<Answers>({});
   const [step, setStep] = useState(1);
   const [loaded, setLoaded] = useState(false);
@@ -72,6 +74,9 @@ export function EngineerForm() {
   const [serverIssues, setServerIssues] = useState<Issue[] | null>(null);
   const [uploading, setUploading] = useState<string | null>(null);
   const [canal, setCanal] = useState<string | null>(null);
+  const [open, setOpen] = useState(true);
+  const [stepErrors, setStepErrors] = useState<string[]>([]);
+  const [confirming, setConfirming] = useState(false);
 
   const dossier = overview?.dossier ?? null;
   const submitted = !!dossier && dossier.status !== "DRAFT";
@@ -97,7 +102,17 @@ export function EngineerForm() {
   }, [issues]);
 
   if (isLoading) return <Skeleton className="h-96" />;
-  if (isError || !overview) return <p className="text-sm text-danger">{errorMessage(error)}</p>;
+  if (isError || !overview) {
+    return (
+      <div role="alert" className="space-y-3 text-sm">
+        <p className="text-danger">{errorMessage(error)}</p>
+        <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
+          Réessayer
+        </Button>
+      </div>
+    );
+  }
+  if (!loaded) return <Skeleton className="h-96" />;
   const { catalog } = overview;
 
   if (submitted && !dossier!.editable) {
@@ -151,25 +166,36 @@ export function EngineerForm() {
     }
   }
 
+  /** Change d'étape après enregistrement ; vers l'avant, les valeurs manifestement fausses bloquent. */
   async function goTo(target: number) {
-    if (await save(true)) {
-      setStep(Math.max(1, Math.min(STEP_COUNT, target)));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (target > step) {
+      const errors = engineerStepErrors(step, answers);
+      setStepErrors(errors);
+      if (errors.length) return;
+    } else {
+      setStepErrors([]);
     }
+    if (await save(true)) setStep(Math.max(1, Math.min(STEP_COUNT, target)));
+  }
+
+  /** Enregistre d'abord, puis demande confirmation : la soumission ne se retire pas en ligne. */
+  async function requestSubmit() {
+    if (await save(true)) setConfirming(true);
   }
 
   async function submit() {
-    if (!(await save(true))) return;
     setSubmitting(true);
     try {
       const res = await apiClient.post<Overview>(`${RESERVE_API}/soumettre`);
       refresh(res.data);
-      push({ title: "Dossier soumis", description: "Un accusé de réception vous a été envoyé par courriel.", variant: "success" });
+      setOpen(false);
+      push({ title: "Dossier soumis", description: "Suivez son statut dans votre tableau de bord.", variant: "success" });
       router.push(ENGINEER_SPACE_PATH);
     } catch (e) {
       if (e instanceof ApiClientError && Array.isArray(e.details?.issues)) setServerIssues(e.details.issues as Issue[]);
       push({ title: "Dossier non soumis", description: errorMessage(e), variant: "error" });
     } finally {
+      setConfirming(false);
       setSubmitting(false);
     }
   }
@@ -210,7 +236,7 @@ export function EngineerForm() {
   }
 
   return (
-    <div className="space-y-6" data-testid="engineer-form">
+    <div className="space-y-6">
       {submitted ? (
         <Card>
           <CardContent className="flex items-start gap-3 pt-5 text-sm">
@@ -245,30 +271,57 @@ export function EngineerForm() {
         </Card>
       )}
 
-      <nav aria-label="Étapes du formulaire">
-        <ol className="grid grid-cols-4 gap-2 sm:grid-cols-8">
-          {catalog.steps.map((s) => (
-            <li key={s.step}>
-              <button
-                type="button"
-                onClick={() => goTo(s.step)}
-                aria-current={step === s.step ? "step" : undefined}
-                className={cn(
-                  "focus-ring w-full rounded-lg border px-2 py-2 text-left text-xs",
-                  step === s.step ? "border-primary bg-primary-50 text-foreground" : "border-border text-muted-foreground",
-                )}
-              >
-                <span className="block font-semibold">
-                  {s.step}
-                  {issuesByStep[s.step] ? <span className="ml-1 text-warning">({issuesByStep[s.step]})</span> : null}
-                </span>
-                <span className="block truncate">{s.label}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          type="button"
+          onClick={() => {
+            setStepErrors([]);
+            setOpen(true);
+          }}
+        >
+          {submitted ? "Corriger mon dossier" : dossier ? "Continuer ma candidature" : "Commencer ma candidature"}
+        </Button>
+        <Link href={ENGINEER_SPACE_PATH} className="text-sm text-primary underline">
+          Retour au tableau de bord
+        </Link>
+      </div>
 
+      <ServerStepsModal
+        open={open}
+        onClose={() => {
+          setConfirming(false);
+          setOpen(false);
+        }}
+        title="Fiche d'enregistrement à la Réserve"
+        description="Fiche FE-GCL-INGENIEUR-2026"
+        testId="engineer-form"
+        navTestId="engineer-steps"
+        steps={catalog.steps.map((s) => ({ n: s.step, label: s.label, issues: issuesByStep[s.step] }))}
+        step={step}
+        onJump={(n) => void goTo(n)}
+        onPrevious={() => void goTo(step - 1)}
+        onNext={() => void goTo(step + 1)}
+        onSave={() => void save()}
+        saveLabel="Enregistrer"
+        saving={saving}
+        submitting={submitting}
+        errors={stepErrors}
+        submit={
+          submitted
+            ? undefined
+            : {
+                label: "Soumettre mon dossier",
+                confirmLabel: "Confirmer la soumission",
+                confirmText:
+                  "La soumission transmet votre dossier au Programme et aucun retrait en ligne n'est proposé. Vous pourrez le corriger jusqu'au début de la vérification.",
+                disabled: !overview.window.isOpen,
+                confirming,
+                onRequest: () => void requestSubmit(),
+                onCancel: () => setConfirming(false),
+                onConfirm: () => void submit(),
+              }
+        }
+      >
       {step === 1 && (
         <Section n={1} title="Identité et coordonnées">
           <Grid>
@@ -592,38 +645,15 @@ export function EngineerForm() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-2">
-          {step > 1 && (
-            <Button variant="outline" onClick={() => goTo(step - 1)} disabled={saving}>
-              <ArrowLeft className="h-4 w-4" aria-hidden />
-              Précédent
-            </Button>
-          )}
-          <Button variant="secondary" onClick={() => save()} loading={saving}>
-            <Save className="h-4 w-4" aria-hidden />
-            Enregistrer
-          </Button>
-        </div>
-        {step < STEP_COUNT ? (
-          <Button onClick={() => goTo(step + 1)} loading={saving}>
-            Enregistrer et continuer
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Button>
-        ) : (
-          !submitted && (
-            <Button onClick={submit} loading={submitting} disabled={!overview.window.isOpen}>
-              <Send className="h-4 w-4" aria-hidden />
-              Soumettre mon dossier
-            </Button>
-          )
-        )}
-      </div>
       {step === STEP_COUNT && !submitted && issues.length > 0 && (
         <p className="text-sm text-muted-foreground">
           Il reste {issues.length} point{issues.length > 1 ? "s" : ""} à compléter (le nombre figure à côté de chaque étape).
         </p>
       )}
+      {step === STEP_COUNT && !submitted && !overview.window.isOpen && (
+        <p className="text-sm text-muted-foreground">La soumission sera possible à partir du {overview.window.opensLabel}.</p>
+      )}
+      </ServerStepsModal>
     </div>
   );
 }

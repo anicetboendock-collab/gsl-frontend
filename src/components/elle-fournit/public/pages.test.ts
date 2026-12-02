@@ -76,7 +76,8 @@ describe("pages publiques Elle Fournit", () => {
     const partners = decode(pages.partenaires);
     expect(partners).toContain("Investissez dans les femmes qui fournissent l'économie congolaise");
     expect(partners).toContain("Notre équipe vous contacte sous sept jours et vous envoie le dossier de partenariat.");
-    expect(partners).toContain("Envoyer ma demande");
+    // Formulaire en modale : la page porte le bouton qui l'ouvre.
+    expect(partners).toContain('data-testid="ef-open-partner-form"');
     const buyers = decode(pages.acheteurs);
     expect(buyers).toContain("Je suis acheteur, je veux participer");
     expect(buyers).toContain("Participer à l'Indice Genre du Contenu Local");

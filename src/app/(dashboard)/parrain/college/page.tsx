@@ -2,23 +2,29 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { apiClient } from "@/lib/api-client";
+import { apiClient, errorMessage } from "@/lib/api-client";
 import { formatDate, formatDateTime } from "@/lib/ecoute";
 import { COLLEGE_DOC_LABELS, downloadBlob, type CollegeDocument, type CollegeMeeting } from "@/lib/parrains";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/misc";
+import { QueryState } from "@/components/parrains/query-state";
+import { useToast } from "@/components/ui/toast";
 
 /** Le Collège : calendrier, ordres du jour, comptes rendus, avis et réponses du Conseil d'Administration ; agenda. */
 export default function ParrainCollegePage() {
+  const { push } = useToast();
   const query = useQuery({
     queryKey: ["parrain-college"],
     queryFn: async () => (await apiClient.get<{ meetings: CollegeMeeting[]; documents: CollegeDocument[] }>("/parrain/college")).data,
   });
-  if (!query.data) return <Spinner />;
+  if (!query.data) return <QueryState query={query} />;
   const download = async (d: CollegeDocument) => {
-    const { blob } = await apiClient.getBlob(`/parrain/college/documents/${d.id}/fichier`);
-    await downloadBlob(blob, d.fileName);
+    try {
+      const { blob } = await apiClient.getBlob(`/parrain/college/documents/${d.id}/fichier`);
+      await downloadBlob(blob, d.fileName);
+    } catch (error) {
+      push({ title: "Téléchargement impossible", description: errorMessage(error), variant: "error" });
+    }
   };
   return (
     <div className="space-y-6">

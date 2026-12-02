@@ -5,6 +5,7 @@ import { Calendar, CheckCircle2, Clock, ShieldCheck, Upload } from "lucide-react
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DemoEntryModal } from "@/components/elle-fournit/espace/demo-entry-modal";
 import { useToast } from "@/components/ui/toast";
 
 type DocStatus = "OBTENU" | "EN_COURS" | "MANQUANT";
@@ -29,9 +30,7 @@ const INITIAL_DOCS: ComplianceDoc[] = [
 export default function ElleFournitConformitePage() {
   const { push } = useToast();
   const [docs, setDocs] = useState<ComplianceDoc[]>(INITIAL_DOCS);
-  const [rdvDate, setRdvDate] = useState("2026-12-10");
-  const [rdvSite, setRdvSite] = useState("Kolwezi (Clinique Lualaba)");
-  const [rdvBooked, setRdvBooked] = useState(false);
+  const [rdv, setRdv] = useState<string | null>(null);
 
   const cycleStatus = (code: string) => {
     setDocs((prev) =>
@@ -41,7 +40,7 @@ export default function ElleFournitConformitePage() {
         return { ...d, status: next };
       }),
     );
-    push({ variant: "success", title: "Pièce mise à jour", description: `Statut actualisé pour ${code}.` });
+    push({ variant: "warning", title: "Démonstration : aucun fichier n'est déposé", description: `Seul l'affichage change pour ${code}.` });
   };
 
   const obtainedCount = docs.filter((d) => d.status === "OBTENU").length;
@@ -121,40 +120,22 @@ export default function ElleFournitConformitePage() {
           </CardTitle>
           <CardDescription>Appui personnalisé pour l&apos;immatriculation, la fiscalité, la CNSS, l&apos;ARSP et le quitus.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <label className="text-xs font-medium text-muted-foreground">Date souhaitée</label>
-            <input
-              type="date"
-              value={rdvDate}
-              onChange={(e) => setRdvDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-            />
-          </div>
-          <div>
-            <label className="text-xs font-medium text-muted-foreground">Modalité / Site</label>
-            <select
-              value={rdvSite}
-              onChange={(e) => setRdvSite(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
-            >
-              <option value="Kolwezi (Clinique Lualaba)">Kolwezi (Clinique Lualaba)</option>
-              <option value="Kinshasa (IGCL Lingwala)">Kinshasa (IGCL Lingwala)</option>
-              <option value="À distance (Visio / WhatsApp)">À distance (Visio / WhatsApp)</option>
-            </select>
-          </div>
-          <div className="flex items-end">
-            <Button
-              type="button"
-              onClick={() => {
-                setRdvBooked(true);
-                push({ variant: "success", title: "Rendez-vous confirmé", description: `${rdvDate} · ${rdvSite}` });
-              }}
-              className="w-full"
-            >
-              {rdvBooked ? "Rendez-vous confirmé" : "Demander un rendez-vous"}
-            </Button>
-          </div>
+        <CardContent className="space-y-3 text-sm">
+          {rdv && <p role="status">Essai de démonstration ({rdv}) : aucune demande de rendez-vous n&apos;a été envoyée.</p>}
+          <DemoEntryModal
+            id="ef-rdv"
+            trigger="Demander un rendez-vous"
+            title="Demander un rendez-vous"
+            submitLabel="Terminer (démonstration)"
+            fields={[
+              { name: "date", label: "Date souhaitée", type: "date", required: true },
+              { name: "site", label: "Modalité / Site", options: ["Kolwezi (Clinique Lualaba)", "Kinshasa (IGCL Lingwala)", "À distance (Visio / WhatsApp)"], required: true },
+            ]}
+            onSubmit={(v) => {
+              setRdv(`${v.date} · ${v.site}`);
+              push({ variant: "warning", title: "Démonstration : aucun rendez-vous n'est réservé" });
+            }}
+          />
         </CardContent>
       </Card>
     </div>

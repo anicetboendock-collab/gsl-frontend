@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
@@ -191,6 +192,8 @@ function Editor({ def, initial }: { def: Definition; initial: PlanState }) {
   const [answers, setAnswers] = useState<Answers>(initial.answers);
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [showRequired, setShowRequired] = useState(false);
+  const [open, setOpen] = useState(true);
+  const topRef = useRef<HTMLDivElement>(null);
   const answersRef = useRef(answers);
   const dirty = useRef<Set<string>>(new Set());
   const timer = useRef<number | null>(null);
@@ -271,9 +274,13 @@ function Editor({ def, initial }: { def: Definition; initial: PlanState }) {
     positionRef.current = { step: target.step, question: target.question?.id ?? REVIEW };
     setShowRequired(false);
     setIndex(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
     void flush();
   }
+
+  // Chaque nouvelle question s'affiche depuis le haut de la fenêtre.
+  useEffect(() => {
+    topRef.current?.scrollIntoView?.({ block: "start" });
+  }, [index]);
 
   function goToQuestion(id: string) {
     const i = slots.findIndex((s) => s.question?.id === id);
@@ -286,66 +293,88 @@ function Editor({ def, initial }: { def: Definition; initial: PlanState }) {
   const positionInStep = slot.question ? questionsInStep.findIndex((q) => q.id === slot.question!.id) + 1 : 0;
   const remarks = server.reviews.at(-1)?.remarks ?? {};
 
-  return (
-    <div className="space-y-4">
-      <AccompanimentPanel def={def} plan={server} onChange={(env) => env.plan && setServer(env.plan)} beforeChange={flush} />
-      {Object.keys(remarks).length > 0 && slot.question === null && <Remarks remarks={remarks} />}
-      <ProgressHeader plan={server} step={slot.step} saveState={saveState} />
-
-      {slot.question && stepDef ? (
-        <Card>
-          <CardContent className="space-y-5 p-4 sm:p-6">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-kicker">
-                {UI.stepOf(slot.step, 8)} · {stepDef.title}
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {UI.objective} : {stepDef.objective}
-              </p>
-              <p className="text-xs text-muted-foreground">{UI.questionOf(positionInStep, questionsInStep.length)}</p>
-            </div>
-            <StepRemarks remarks={remarks} step={slot.step} />
-            <QuestionView question={slot.question} ctx={ctx} plan={server} def={def} showRequired={showRequired} onPlan={setServer} flush={flush} />
-            <details className="rounded-xl bg-surface-muted p-3 text-xs text-muted-foreground">
-              <summary className="cursor-pointer font-medium text-foreground">{UI.controls}</summary>
-              <ul className="mt-2 list-disc space-y-1 pl-4">
-                {stepDef.controls.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-              <p className="mt-2">
-                {UI.feeds} : {stepDef.feeds}
-              </p>
-            </details>
-          </CardContent>
-        </Card>
-      ) : (
-        <ReviewScreen def={def} plan={server} answers={answers} onCorrect={goToQuestion} flush={flush} />
-      )}
-
-      <nav className="sticky bottom-0 z-10 -mx-4 flex gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
-        <Button variant="outline" size="lg" className="flex-1 sm:flex-none" disabled={index === 0} onClick={() => goTo(index - 1)}>
-          <ArrowLeft className="h-4 w-4" aria-hidden /> {UI.previous}
+  const footer = (
+    <>
+      <Button variant="outline" disabled={index === 0} onClick={() => goTo(index - 1)}>
+        <ArrowLeft className="h-4 w-4" aria-hidden /> {UI.previous}
+      </Button>
+      {index < slots.length - 1 && (
+        <Button
+          onClick={() => {
+            const q = slot.question;
+            if (q?.required && !requiredAnswered(q, answers) && !showRequired) {
+              setShowRequired(true);
+              return;
+            }
+            goTo(index + 1);
+          }}
+          data-testid="plan-next"
+        >
+          {index === slots.length - 2 ? UI.toReview : UI.next} <ArrowRight className="h-4 w-4" aria-hidden />
         </Button>
-        {index < slots.length - 1 && (
-          <Button
-            size="lg"
-            className="flex-1 sm:ml-auto sm:flex-none"
-            onClick={() => {
-              const q = slot.question;
-              if (q?.required && !requiredAnswered(q, answers) && !showRequired) {
-                setShowRequired(true);
-                return;
-              }
-              goTo(index + 1);
-            }}
-            data-testid="plan-next"
-          >
-            {index === slots.length - 2 ? UI.toReview : UI.next} <ArrowRight className="h-4 w-4" aria-hidden />
+      )}
+    </>
+  );
+
+  return (
+    <>
+      <Card>
+        <CardContent className="space-y-3 p-5 text-sm">
+          <ProgressHeader plan={server} step={slot.step} saveState={saveState} />
+          <p className="text-muted-foreground">{UI.editorHelp}</p>
+          <Button size="lg" onClick={() => setOpen(true)} className="w-full sm:w-auto" data-testid="plan-open">
+            {UI.openEditor}
           </Button>
-        )}
-      </nav>
-    </div>
+        </CardContent>
+      </Card>
+      <Modal
+        open={open}
+        onClose={() => {
+          setOpen(false);
+          void flush();
+        }}
+        size="lg"
+        title={UI.pageTitle}
+        footer={footer}
+      >
+        <div ref={topRef} className="min-w-0 space-y-4" data-testid="plan-affaires-editor">
+          <AccompanimentPanel def={def} plan={server} onChange={(env) => env.plan && setServer(env.plan)} beforeChange={flush} />
+          {Object.keys(remarks).length > 0 && slot.question === null && <Remarks remarks={remarks} />}
+          <ProgressHeader plan={server} step={slot.step} saveState={saveState} testId="plan-save-state" />
+
+          {slot.question && stepDef ? (
+            <Card>
+              <CardContent className="space-y-5 p-4 sm:p-6">
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-kicker">
+                    {UI.stepOf(slot.step, 8)} · {stepDef.title}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {UI.objective} : {stepDef.objective}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{UI.questionOf(positionInStep, questionsInStep.length)}</p>
+                </div>
+                <StepRemarks remarks={remarks} step={slot.step} />
+                <QuestionView question={slot.question} ctx={ctx} plan={server} def={def} showRequired={showRequired} onPlan={setServer} flush={flush} />
+                <details className="rounded-xl bg-surface-muted p-3 text-xs text-muted-foreground">
+                  <summary className="cursor-pointer font-medium text-foreground">{UI.controls}</summary>
+                  <ul className="mt-2 list-disc space-y-1 pl-4">
+                    {stepDef.controls.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-2">
+                    {UI.feeds} : {stepDef.feeds}
+                  </p>
+                </details>
+              </CardContent>
+            </Card>
+          ) : (
+            <ReviewScreen def={def} plan={server} answers={answers} onCorrect={goToQuestion} flush={flush} />
+          )}
+        </div>
+      </Modal>
+    </>
   );
 }
 
@@ -360,7 +389,7 @@ function requiredAnswered(q: QuestionDef, answers: Answers): boolean {
   return q.fields.some((f) => isVisible(f, answers) && !empty(answers[f.key]));
 }
 
-function ProgressHeader({ plan, step, saveState }: { plan: PlanState; step: number; saveState: SaveState }) {
+function ProgressHeader({ plan, step, saveState, testId }: { plan: PlanState; step: number; saveState: SaveState; testId?: string }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2 text-sm">
@@ -368,7 +397,7 @@ function ProgressHeader({ plan, step, saveState }: { plan: PlanState; step: numb
         <span
           className={cn("text-xs", saveState === "error" ? "text-flame-700" : "text-muted-foreground")}
           aria-live="polite"
-          data-testid="plan-save-state"
+          data-testid={testId}
         >
           {saveState === "saving" ? UI.saving : saveState === "saved" ? UI.saved : saveState === "error" ? UI.saveError : ""}
         </span>
@@ -817,6 +846,7 @@ function ReviewScreen({
     Object.fromEntries(final.engagements.map((e) => [e.key, plan.engagements[e.key] === true])),
   );
   const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const allEngaged = final.engagements.every((e) => engagements[e.key]);
   const missing = plan.missing.filter((m) => m.question !== "engagements");
 
@@ -913,11 +943,24 @@ function ReviewScreen({
             className="w-full sm:w-auto"
             disabled={!plan.editable || !allEngaged || missing.length > 0}
             loading={busy}
-            onClick={() => void finalize()}
+            onClick={() => setConfirming(true)}
             data-testid="plan-finalize"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden /> {UI.finalize}
           </Button>
+          {confirming && (
+            <div role="alert" className="space-y-2 rounded-xl border border-flame-700/40 bg-flame-50 p-3 text-flame-800">
+              <p>{UI.finalizeConfirmText}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" loading={busy} disabled={!allEngaged || missing.length > 0} onClick={() => void finalize()} data-testid="plan-finalize-confirm">
+                  {UI.finalizeConfirm}
+                </Button>
+                <Button size="sm" variant="ghost" disabled={busy} onClick={() => setConfirming(false)}>
+                  {UI.cancel}
+                </Button>
+              </div>
+            </div>
+          )}
           {!answers.nom_projet && <p className="text-xs text-muted-foreground">{UI.required}</p>}
         </CardContent>
       </Card>

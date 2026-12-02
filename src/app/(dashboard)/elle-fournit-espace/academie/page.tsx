@@ -5,6 +5,7 @@ import { Award, CalendarDays, CheckCircle2, HeartHandshake, Mail, QrCode, UserCh
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { DemoEntryModal } from "@/components/elle-fournit/espace/demo-entry-modal";
 import { useToast } from "@/components/ui/toast";
 
 const MODULES = [
@@ -23,14 +24,9 @@ export default function ElleFournitAcademiePage() {
     { id: "n1", date: "2026-11-25", summary: "Revue du dossier de conformité ARSP et préparation de la fiche de prix de revient." },
     { id: "n2", date: "2026-12-02", summary: "Préparation des rencontres d'affaires B2B du Bootcamp Kolwezi (8–12 mars 2027)." },
   ]);
-  const [newNote, setNewNote] = useState("");
-
-  const addNote = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newNote.trim()) return;
-    setNotes((prev) => [{ id: String(Date.now()), date: new Date().toISOString().slice(0, 10), summary: newNote.trim() }, ...prev]);
-    setNewNote("");
-    push({ variant: "success", title: "Compte rendu ajouté", description: "Enregistré dans votre journal de mentorat." });
+  const addNote = (summary: string) => {
+    setNotes((prev) => [{ id: String(Date.now()), date: new Date().toISOString().slice(0, 10), summary }, ...prev]);
+    push({ variant: "warning", title: "Compte rendu affiché (démonstration)", description: "Rien n'est enregistré." });
   };
 
   return (
@@ -125,15 +121,14 @@ export default function ElleFournitAcademiePage() {
             <CardTitle className="text-base">Comptes rendus de mentorat</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={addNote} className="flex gap-2">
-              <input
-                value={newNote}
-                onChange={(e) => setNewNote(e.target.value)}
-                placeholder="Ajouter un compte rendu de séance..."
-                className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm"
-              />
-              <Button type="submit" size="sm">Ajouter</Button>
-            </form>
+            <DemoEntryModal
+              id="ef-note"
+              trigger="Ajouter un compte rendu"
+              title="Ajouter un compte rendu de séance"
+              submitLabel="Ajouter"
+              fields={[{ name: "summary", label: "Compte rendu", type: "textarea", required: true }]}
+              onSubmit={(v) => addNote(v.summary!)}
+            />
             <ul className="divide-y divide-border text-sm">
               {notes.map((n) => (
                 <li key={n.id} className="py-2.5">

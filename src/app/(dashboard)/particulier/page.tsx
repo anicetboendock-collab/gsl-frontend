@@ -8,7 +8,7 @@ import { RUBRIQUE_LINKS, type ParticulierDashboard } from "@/lib/particuliers";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Spinner } from "@/components/ui/misc";
+import { QueryState } from "@/components/parrains/query-state";
 import { useToast } from "@/components/ui/toast";
 
 export default function ParticulierHomePage() {
@@ -27,7 +27,7 @@ export default function ParticulierHomePage() {
     },
     onError: (error) => push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" }),
   });
-  if (!query.data) return <Spinner />;
+  if (!query.data) return <QueryState query={query} />;
   const d = query.data;
   const firstName = user?.fullName?.split(" ")[0] ?? "";
   return (

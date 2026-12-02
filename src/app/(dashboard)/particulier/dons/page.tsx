@@ -6,7 +6,8 @@ import { apiClient } from "@/lib/api-client";
 import { formatDate } from "@/lib/ecoute";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { EmptyState, Spinner } from "@/components/ui/misc";
+import { EmptyState } from "@/components/ui/misc";
+import { QueryState } from "@/components/parrains/query-state";
 
 interface Donation {
   id: string;
@@ -32,7 +33,7 @@ export default function ParticulierDonsPage() {
         </p>
       </header>
       {!query.data ? (
-        <Spinner />
+        <QueryState query={query} />
       ) : query.data.length === 0 ? (
         <EmptyState
           title="Aucun don enregistré avec votre courriel"

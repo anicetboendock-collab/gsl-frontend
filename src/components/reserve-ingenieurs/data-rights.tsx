@@ -8,6 +8,7 @@ import { DATA_PROTECTION_EMAIL, ENGINEER_FORM_PATH, ENGINEER_SPACE_PATH, RESERVE
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { downloadFromApi, useEngineerOverview } from "./use-engineer";
@@ -139,26 +140,29 @@ export function EngineerDataRights() {
                 Votre demande est transmise à la protection des données du Programme ({DATA_PROTECTION_EMAIL}). Elle entraîne le retrait
                 de votre candidature ; certaines traces peuvent être conservées si la loi l&apos;impose.
               </p>
-              {confirming ? (
-                <div className="space-y-3">
-                  <div>
-                    <Label htmlFor="deletion-message">Message (facultatif)</Label>
-                    <Textarea id="deletion-message" rows={3} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="danger" size="sm" onClick={requestDeletion} loading={sending}>
-                      Confirmer ma demande
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setConfirming(false)}>
+              <Button variant="outline" size="sm" onClick={() => setConfirming(true)}>
+                Demander la suppression de mes données
+              </Button>
+              <Modal
+                open={confirming}
+                onClose={() => setConfirming(false)}
+                locked={sending}
+                title="Demander la suppression de mes données"
+                description="Une fois transmise, la demande ne peut pas être retirée en ligne. Elle entraîne le retrait de votre candidature."
+                footer={
+                  <>
+                    <Button type="button" variant="ghost" onClick={() => setConfirming(false)} disabled={sending}>
                       Annuler
                     </Button>
-                  </div>
-                </div>
-              ) : (
-                <Button variant="outline" size="sm" onClick={() => setConfirming(true)}>
-                  Demander la suppression de mes données
-                </Button>
-              )}
+                    <Button type="button" variant="danger" onClick={requestDeletion} loading={sending}>
+                      Confirmer ma demande
+                    </Button>
+                  </>
+                }
+              >
+                <Label htmlFor="deletion-message">Message (facultatif)</Label>
+                <Textarea id="deletion-message" rows={4} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
+              </Modal>
             </>
           )}
         </CardContent>

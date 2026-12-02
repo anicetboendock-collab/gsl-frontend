@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import {
   Award,
   Briefcase,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { DashboardShell, type DashboardNavItem } from "@/components/layout/dashboard-shell";
+import { ELLE_FOURNIT_FORM_PATH } from "@/lib/elle-fournit";
 
 const NAV_ITEMS: DashboardNavItem[] = [
   { href: "/elle-fournit-espace", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
@@ -32,6 +34,14 @@ export default function ElleFournitEspaceLayout({ children }: { children: ReactN
   return (
     <DashboardShell roleLabel="Espace Participante · Elle Fournit 2027" navItems={NAV_ITEMS}>
       <div className="space-y-6">
+        <p role="note" className="rounded-lg bg-warning/10 p-3 text-sm text-foreground">
+          Écrans de démonstration : les données affichées sont des exemples et vos saisies ne sont ni enregistrées ni transmises.
+          La candidature réelle se dépose avec le{" "}
+          <Link href={ELLE_FOURNIT_FORM_PATH} className="font-semibold text-primary underline">
+            formulaire Elle Fournit 2027
+          </Link>
+          .
+        </p>
         {children}
 
         {/* Chapitre 10 : Cellule d'ecoute permanente, gratuite et confidentielle (aucun tracking). */}

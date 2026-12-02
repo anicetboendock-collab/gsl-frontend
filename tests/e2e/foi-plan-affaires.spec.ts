@@ -47,18 +47,19 @@ test("assistant plan d'affaires : démarrage, sauvegarde automatique et reprise"
   const assistant = page.getByTestId("plan-affaires");
   await expect(assistant.getByRole("heading", { name: "Mon plan d'affaires" })).toBeVisible();
 
-  // Démarrage (ou reprise d'un brouillon laissé par un passage précédent).
+  // Démarrage (ou reprise d'un brouillon laissé par un passage précédent) : les questions s'ouvrent en modale.
   const start = page.getByTestId("plan-start");
   if (await start.isVisible().catch(() => false)) await start.click();
-  await expect(assistant.getByText(/Étape \d sur 8/).first()).toBeVisible();
+  const editor = page.getByTestId("plan-affaires-editor");
+  await expect(editor.getByText(/Étape \d sur 8/).first()).toBeVisible();
 
   // Première réponse texte de la question affichée : enregistrée sans clic, puis retrouvée après rechargement.
   const answer = `Réponse E2E ${Date.now()}`;
-  const field = assistant.getByRole("textbox").first();
+  const field = editor.getByRole("textbox").first();
   await field.fill(answer);
   await expect(page.getByTestId("plan-save-state")).toHaveText("Réponse enregistrée", { timeout: 15_000 });
   await page.reload();
-  await expect(page.getByTestId("plan-affaires").getByRole("textbox").first()).toHaveValue(answer);
+  await expect(page.getByTestId("plan-affaires-editor").getByRole("textbox").first()).toHaveValue(answer);
 });
 
 test("libellés selon la tradition : mosquée et Église adventiste, jamais « votre Église » au Vendredi", async ({ page }) => {
