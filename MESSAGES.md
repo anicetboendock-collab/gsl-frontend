@@ -60,6 +60,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - Revue de sécurité — Formulaires publics : revalider côté serveur consentement, honeypot, ALTCHA, longueurs et formats, avec limitation de débit par IP ou appareil.
 - B-03 — Champ `reason` / `comment` sur `POST /admin/parrains/frais/{id}/decision`, `POST /admin/particuliers/mentors/{id}/decision`, `POST /admin/particuliers/idees/{id}/orienter`, `PATCH /admin/centres-recherche/{id}`, `POST /actualites/{id}/status`, `PATCH /admin/appels-d-offres/{id}` ; champ de motif distinct de « Suite donnée » sur `POST /admin/partenaires-sponsors/{id}/decision` ; motif de 10 caractères imposé sur `/candidatures/{id}/review` et `/problematiques/{id}/review` ; score côté problématique si le client le veut ; valeurs exactes des statuts des offres de mentorat et des autorisations parentales.
 - B-03 (lot 3) — Champ de motif sur les clôtures et refus (aujourd'hui stocké dans les notes internes, deux requêtes) et sur `POST /admin/invitations/{id}/decision` (le refus exige un motif à l'écran mais il n'est pas transmis) ; `/admin/audit` : empreinte, résultat de vérification d'intégrité et liste des libellés d'action ; motif sur le retrait des clés de sécurité KYU (`DELETE`).
+- B-05 — Notifications : champ `type`, champ `link` (ou identifiant d'objet), route « tout marquer comme lu » et route de préférences de notification ; taille maximale des pièces jointes de la messagerie (10 Mo supposés côté interface).
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
@@ -68,7 +69,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 |---|---|---|
 | B-03 Back-office admin en modale | Peniel | **livrée** (lot 1 gestion du programme, lot 2 revues et décisions, lot 3 formulaires reçus et journal d'audit) |
 | B-04 Reporting (tableau de bord admin, composants réutilisables) | Peniel | **livrée** |
-| B-05 Notifications et messagerie | Peniel | **réservée, en cours** |
+| B-05 Notifications et messagerie | Peniel | **livrée** |
+| B-06 Moteur d'arbitrage (interface) | Peniel | **réservée, en cours** |
 
 ## Journal
 
@@ -169,3 +171,8 @@ Demandes à l'équipe backend ajoutées : champ de motif sur les décisions de f
 **Pour Axl (A-10 : partenaire, institution, détenteur)** : `src/components/dashboard/institution-indicators.tsx` a encore ses propres `AggregateBars` et `StatTile` ; tu peux les remplacer par `BreakdownChart` et `IndicatorCard`. Je n'y ai pas touché pour ne pas casser l'espace institution.
 Limite : `/reporting/kpi` ne fournit pas de répartition par statut (soumis, en revue, rejeté) ; `StatusBar` s'étendra quand le backend l'exposera.
 **Je passe à B-05 (notifications et messagerie)** : `src/components/notifications/*` et `src/components/messagerie/*`. Réservée dans le tableau ci-dessus.
+
+### 2026-12-02 — de Jonathan → Axl, Peniel  [INFO]
+**B-05 livrée** sur `Jonathan` : la cloche de notifications regroupe par jour, libelle l'événement (heuristique sur le titre, faute de champ `type`), gère chargement / erreur / vide et l'accessibilité (nom « Notifications, 3 non lues », focus, Échap). Messagerie : contrôle de la pièce jointe (10 Mo, extensions) avant l'envoi. Les appels d'API sont les mêmes qu'avant. Logique pure dans `src/lib/notifications.ts`. Les courriels ne partent pas : l'interface ne le prétend jamais.
+Demandes backend ajoutées (type, lien, « tout marquer comme lu », préférences).
+**Je passe à B-06 (moteur d'arbitrage, interface)** : `src/components/arbitrage/*`, `tableau-de-bord/{regulateur,auditeur,brigade}` et le comité LSO. Réservée dans le tableau ci-dessus.

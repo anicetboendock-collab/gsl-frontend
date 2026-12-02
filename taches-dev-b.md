@@ -20,7 +20,8 @@ Cahier des charges : §4.2 Authentification, §4.7 Notifications, §4.8 Reportin
   - Livrée par Jonathan (reprise) : tableau de bord administrateur refait avec `src/components/reporting/` (`IndicatorCard`, `BreakdownChart`, `StatusBar`, `ReportState`) et `src/lib/reporting.ts`. *Composants prêts pour A-10 (Axl) ; `institution-indicators.tsx` n'est pas encore migré dessus.*
 
 ## P2 — Arbitrage, jurys, notifications
-- [ ] **B-05 Notifications et messagerie.** Cloche, centre de notifications, préférences, lu / non lu ; messagerie interne. Les courriels ne partent pas (catégorie C).
+- [x] **B-05 Notifications et messagerie.** Cloche, centre de notifications, préférences, lu / non lu ; messagerie interne. Les courriels ne partent pas (catégorie C).
+  - Livrée par Jonathan (reprise) : cloche regroupée par jour avec libellés d'événement, états chargement / erreur / vide, accessibilité (nom dynamique « 3 non lues », focus, Échap, `aria-live`), contrôle des pièces jointes de la messagerie (10 Mo, extensions). *Manques (API) : « tout marquer comme lu », lien vers l'objet, type d'événement, préférences ; la rédaction reste intégrée sous le fil (comportement attendu d'une messagerie).*
 - [ ] **B-06 Moteur d'arbitrage (interface).** Auto-évaluation MPME, évaluations du donneur d'ordre, décisions du régulateur, auditeur, contestations et invitations en modale ; comité LSO jusqu'à la décision motivée, **sans publication** avant le 30/06/2028.
 - [ ] **B-07 Jurys.** Jury spécial TCO (`/jury`), jurys de l'Incubateur (`/espace-jury`), suivi des jurys (`/suivi-jurys`) : sessions, notation, procès-verbal, formulaires en modale.
 - [ ] **B-08 KYU.** Parcours du demandeur (`/kyu`) et revue (`/kyu-revue`), en modale à étapes.
