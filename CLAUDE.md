@@ -49,7 +49,7 @@ Langue du projet : **français** (code commenté, UI, docs, commits). Garder cet
   Il cite `src/modules/auth/permissions-matrix.ts` et `src/lib/openapi.ts`, absents de ce dépôt : écrire « N/A ».
 
 ## Équipe et organisation
-Trois développeurs, chacun sur sa branche : **dev-a Axl** (`Axl`), **dev-b Peniel** (`Peniel`), **dev-c Jonathan** (`Jonathan`).
+Répartition actuelle (plan v4) : Axl et Jonathan ont des tâches, Peniel n'en a pas pour l'instant. Chacun sur sa branche : **dev-a Axl** (`Axl`), **dev-b Peniel** (`Peniel`), **dev-c Jonathan** (`Jonathan`).
 Tout le monde n'utilise pas forcément Claude Code : ce fichier et `.claude/` sont versionnés pour ceux qui l'utilisent,
 mais la coordination se fait par des fichiers lisibles par tous, à la racine :
 - `MESSAGES.md` — communication entre développeurs (questions, décisions, blocages, annonces de fusion)

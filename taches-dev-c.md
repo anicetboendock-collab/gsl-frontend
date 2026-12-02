@@ -23,8 +23,18 @@ Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est
 - [ ] **C-11 Tests du parcours.** Les e2e sont adaptés aux modales mais **jamais exécutés** : les lancer dès qu'une API est disponible (voir B-11) et corriger les sélecteurs. En attendant, compléter les tests Vitest de la logique pure.
 - [ ] **C-16 Vérification à l'écran.** Parcourir en mode hors ligne tous les espaces migrés (aucune modale n'a été vue sur téléphone ; centre de recherche, suivi des mémoires, modales de validation / rejet / paiement des finances, étapes 2 et 3 des formulaires) et corriger les défauts. Ajouter des données hors ligne manquantes (`/reporting/kpi` pour le tableau de bord admin, le module Sujets déclaré ouvert à tort dans le mode hors ligne).
 
+## Reprises de Peniel (plan v4, 2026-12-02)
+Dossiers ajoutés : `src/middleware.ts`, `src/lib/role-routes.ts`, `src/lib/admin-access.ts`, `src/lib/api-client.ts`, `src/app/(auth)/**`, `src/components/{auth,ecoute,signalements,barometre,fiches,technologies}/*`, espaces `espace-ecoute`, `cellule-ethique`, `cellule-anticorruption`, `.github/workflows/` (jobs front seulement), `tests/support/`, `playwright.config.ts`.
+*Déjà repris de sa branche `peniel-front` : connexion, inscription et mot de passe oublié en modale ; page « Sécurité du compte » admin et avertissement de fin de session ; annuaire, ateliers et espace d'écoute en modale ; `npm run test:unit` dans la CI ; guide `docs/tests-e2e-playwright.md`.*
+- [ ] **C-17 Authentification, reste (ex B-01).** `reinitialiser/[token]`, `kyu/kyu-register-form.tsx`, double authentification à la connexion, verrouillage ; vérifier à l'écran les modales de connexion et d'inscription et adapter les e2e qui les utilisent.
+- [ ] **C-18 Garde d'accès (ex B-02).** `SPACE_ACCESS`, middleware, refus par défaut, tests de refus par rôle, cohérence des menus. Ne jamais affaiblir la CSP.
+- [ ] **C-19 Écoute, cellules, signalements (ex B-09).** Reste : `cellule-ethique`, `cellule-anticorruption`, `signalements/rup-register`.
+- [ ] **C-20 Composants partagés du back-office restés en ligne (ex B-13).** `fiches/admin-reports`, `technologies/admin-technologies`, `arbitrage/grievances` (à vérifier), `soutiens/admin-shared` (`PiecesPanel`), grilles KYU et éditions en ligne des tableaux KYU, « Valeurs à arrêter par la direction » de `registration/admin-fiches.tsx`.
+- [ ] **C-21 Centre de notifications (ex B-05 / B-10).** Page dédiée avec les appels existants seulement : **pas** de `POST /notifications/read-all` ni de préférences (aucun endpoint) ; lien depuis la cloche ; sécurité côté interface restante.
+- [ ] **C-22 Qualité et client API (ex B-11 / B-12).** Avertissements eslint restants, fins de ligne (Q5), gestion d'erreurs homogène, états des listes, `/api-docs`.
+
 ## Ne pas faire / à ne pas présenter comme disponible
 Backend (`backend/`, `mobile/`, Ansible, jobs backend de la CI) ; modules fermés (Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct, page Santé mentale) ; tout ce qui repose sur courriel, SMS, paiement en ligne ou antivirus (voir `docs/livrables/fonctions-plateforme-2026-11-25.md`, catégories B et C).
 
 ## Dépendances
-C-13 avant C-16 pour la partie TCO · C-11 dépend d'une API (B-11).
+C-13 avant C-16 pour la partie TCO · C-11 dépend d'une API.
