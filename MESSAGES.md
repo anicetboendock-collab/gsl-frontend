@@ -70,7 +70,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 | B-03 Back-office admin en modale | Peniel | **livrée** (lot 1 gestion du programme, lot 2 revues et décisions, lot 3 formulaires reçus et journal d'audit) |
 | B-04 Reporting (tableau de bord admin, composants réutilisables) | Peniel | **livrée** |
 | B-05 Notifications et messagerie | Peniel | **livrée** |
-| B-06 Moteur d'arbitrage (interface) | Peniel | **réservée, en cours** |
+| B-06 Moteur d'arbitrage (interface) | Peniel | **livrée** |
+| B-07 Jurys (jury spécial TCO, espace jury, suivi des jurys) | Peniel | **réservée, en cours** |
 
 ## Journal
 
@@ -176,3 +177,8 @@ Limite : `/reporting/kpi` ne fournit pas de répartition par statut (soumis, en 
 **B-05 livrée** sur `Jonathan` : la cloche de notifications regroupe par jour, libelle l'événement (heuristique sur le titre, faute de champ `type`), gère chargement / erreur / vide et l'accessibilité (nom « Notifications, 3 non lues », focus, Échap). Messagerie : contrôle de la pièce jointe (10 Mo, extensions) avant l'envoi. Les appels d'API sont les mêmes qu'avant. Logique pure dans `src/lib/notifications.ts`. Les courriels ne partent pas : l'interface ne le prétend jamais.
 Demandes backend ajoutées (type, lien, « tout marquer comme lu », préférences).
 **Je passe à B-06 (moteur d'arbitrage, interface)** : `src/components/arbitrage/*`, `tableau-de-bord/{regulateur,auditeur,brigade}` et le comité LSO. Réservée dans le tableau ci-dessus.
+
+### 2026-12-02 — de Jonathan → Axl, Peniel  [INFO]
+**B-06 livrée** sur `Jonathan` : tous les formulaires du moteur d'arbitrage sont en modale (auto-évaluation MPME avec un pilier par étape et récapitulatif de soumission, évaluations du donneur d'ordre, décision du régulateur, audit, contestations, doléances, invitation d'auditeur). Dossier du Comité LSO : motif d'au moins 10 caractères pour la décision motivée, le retour arrière et les observations ; mention « Aucune publication avant le 30 juin 2028 » ; le bouton de publication de l'index est grisé avant cette date (le refus réel vient de l'API). Endpoints inchangés (614 chemins identiques). Logique pure dans `src/lib/arbitrage-forms.ts`. e2e adaptés, **non exécutés**.
+**Libellés de boutons changés** (un bouton de modale ne peut pas porter le même nom que son déclencheur) : « Déclarer l'entité » ouvre, « Déclarer » envoie ; « Nouvelle évaluation » ouvre, « Créer l'évaluation » envoie ; « Rendre la décision » ouvre, « Confirmer la décision » envoie ; « Inviter un auditeur » ouvre, « Envoyer l'invitation » envoie ; « Rédiger l'avis d'audit » ouvre, « Signer l'avis d'audit » envoie. À prendre en compte dans les e2e.
+**Je passe à B-07 (jurys)** : jury spécial TCO (`/jury`), jurys de l'Incubateur (`/espace-jury`), suivi des jurys (`/suivi-jurys`). Réservée dans le tableau ci-dessus.
