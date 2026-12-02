@@ -34,8 +34,8 @@ export function HomeALaUne() {
 
         <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
           Découvrez les initiatives et les actualités qui
-          accompagnent l'engagement des femmes et leur
-          participation à l'économie.
+          accompagnent l&apos;engagement des femmes et leur
+          participation à l&apos;économie.
         </p>
       </div>
     </header>
@@ -72,7 +72,7 @@ export function HomeALaUne() {
 
             <p className="mt-5 text-lg font-medium leading-relaxed text-foreground sm:text-xl">
               Et si les femmes prenaient pleinement leur place
-              dans les chaînes d'approvisionnement ?
+              dans les chaînes d&apos;approvisionnement ?
             </p>
 
             <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
@@ -131,7 +131,7 @@ export function HomeALaUne() {
               href="/elle-fournit"
               className="focus-ring inline-flex min-h-11 items-center justify-center px-2 py-2 text-sm font-semibold text-heading underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
-              Découvrir l'initiative
+              Découvrir l&apos;initiative
             </Link>
 
           </div>
@@ -152,11 +152,11 @@ export function HomeALaUne() {
 
           <div>
             <p className="text-sm font-bold text-heading">
-              Cellule d'écoute
+              Cellule d&apos;écoute
             </p>
 
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Un service d'accompagnement
+              Un service d&apos;accompagnement
             </p>
           </div>
         </div>
@@ -169,17 +169,17 @@ export function HomeALaUne() {
           </p>
 
           <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-heading">
-            Vous n'avez pas à traverser les difficultés seule.
+            Vous n&apos;avez pas à traverser les difficultés seule.
           </h3>
 
           <p className="mt-4 text-sm leading-7 text-foreground/85">
             Les défis personnels peuvent parfois peser sur
-            votre parcours. Un espace d'écoute est disponible
-            pour vous permettre d'en parler.
+            votre parcours. Un espace d&apos;écoute est disponible
+            pour vous permettre d&apos;en parler.
           </p>
 
           <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            La cellule d'écoute du Programme vous propose
+            La cellule d&apos;écoute du Programme vous propose
             un accompagnement gratuit et confidentiel pour
             échanger sur vos difficultés et trouver du soutien.
           </p>
