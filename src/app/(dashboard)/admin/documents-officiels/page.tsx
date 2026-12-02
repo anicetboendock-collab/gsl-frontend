@@ -9,8 +9,9 @@ import { formatDate, OFFICIAL_STATUS_TONE, type OfficialDocumentAdmin } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/tco/dialog";
 import { ReferenceRegister } from "@/components/verification/reference-register";
@@ -45,6 +46,8 @@ export default function AdminDocumentsOfficielsPage() {
   const [userSearch, setUserSearch] = useState("");
   const [attachment, setAttachment] = useState<File | null>(null);
   const [issuing, setIssuing] = useState(false);
+  const [issueOpen, setIssueOpen] = useState(false);
+  const [stepError, setStepError] = useState<string | null>(null);
   const [filter, setFilter] = useState({ status: "", kind: "", search: "" });
   const [revoking, setRevoking] = useState<OfficialDocumentAdmin | null>(null);
   const [reason, setReason] = useState("");
@@ -102,6 +105,7 @@ export default function AdminDocumentsOfficielsPage() {
       setForm(EMPTY);
       setUserSearch("");
       setAttachment(null);
+      setIssueOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["admin", "documents-officiels"] });
     } catch (error) {
       push({ variant: "error", title: "Délivrance impossible", description: errorMessage(error) });
@@ -126,7 +130,16 @@ export default function AdminDocumentsOfficielsPage() {
     }
   }
 
-  const canIssue = form.holderId && form.kind && form.object.trim().length >= 5;
+  const fail = (message: string | null) => {
+    setStepError(message);
+    return message === null;
+  };
+  const checkHolder = () => (form.holderId ? fail(null) : fail("Choisissez le titulaire dans la liste des résultats."));
+  const checkDocument = () => {
+    if (!form.kind) return fail("Choisissez le type de document.");
+    if (form.object.trim().length < 5) return fail("L'objet du document est requis (5 caractères au moins).");
+    return fail(null);
+  };
 
   return (
     <div className="min-w-0 space-y-6">
@@ -147,13 +160,38 @@ export default function AdminDocumentsOfficielsPage() {
           <CardDescription>Convention, décision du Jury Spécial, Attestation GCL, attestation de participation, d&apos;encadrement, de laboratoire partenaire…</CardDescription>
         </CardHeader>
         <CardContent>
-          <form
-            className="grid gap-4 md:grid-cols-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (canIssue) void issue();
+          <Button
+            onClick={() => {
+              setStepError(null);
+              setIssueOpen(true);
             }}
+            data-testid="official-issue-open"
           >
+            <FilePlus2 className="h-4 w-4" aria-hidden /> Délivrer un document
+          </Button>
+        </CardContent>
+      </Card>
+      <MultiStepModal
+        open={issueOpen}
+        onClose={() => setIssueOpen(false)}
+        size="lg"
+        title="Délivrer un document officiel"
+        description="Numéroté, daté et non modifiable après délivrance ; le titulaire est prévenu."
+        submitLabel="Délivrer le document"
+        submitting={issuing}
+        onSubmit={issue}
+        steps={[
+          {
+            id: "titulaire",
+            label: "Titulaire",
+            validate: checkHolder,
+            content: (
+              <div className="grid gap-4 md:grid-cols-2">
+              {stepError && (
+                <div className="md:col-span-2">
+                  <FieldError message={stepError} />
+                </div>
+              )}
             <div className="min-w-0 md:col-span-2">
               <Label htmlFor="official-holder">Titulaire</Label>
               {form.holderId ? (
@@ -184,6 +222,20 @@ export default function AdminDocumentsOfficielsPage() {
                 </>
               )}
             </div>
+              </div>
+            ),
+          },
+          {
+            id: "document",
+            label: "Document",
+            validate: checkDocument,
+            content: (
+              <div className="grid gap-4 md:grid-cols-2">
+              {stepError && (
+                <div className="md:col-span-2">
+                  <FieldError message={stepError} />
+                </div>
+              )}
             <div className="min-w-0">
               <Label htmlFor="official-kind">Type de document</Label>
               <Select id="official-kind" value={form.kind} onChange={(e) => chooseKind(e.target.value)} required>
@@ -203,6 +255,14 @@ export default function AdminDocumentsOfficielsPage() {
               <Label htmlFor="official-object">Objet</Label>
               <Textarea id="official-object" value={form.object} onChange={(e) => setForm({ ...form, object: e.target.value })} maxLength={4000} required />
             </div>
+              </div>
+            ),
+          },
+          {
+            id: "options",
+            label: "Options",
+            content: (
+              <div className="grid gap-4 md:grid-cols-2">
             <div className="min-w-0">
               <Label htmlFor="official-holder-name">Nom affiché du titulaire (facultatif)</Label>
               <Input id="official-holder-name" value={form.holderName} onChange={(e) => setForm({ ...form, holderName: e.target.value })} maxLength={220} />
@@ -222,14 +282,11 @@ export default function AdminDocumentsOfficielsPage() {
                 className="mt-1 block w-full min-w-0 text-sm"
               />
             </div>
-            <div className="md:col-span-2">
-              <Button type="submit" loading={issuing} disabled={!canIssue}>
-                <FilePlus2 className="h-4 w-4" aria-hidden /> Délivrer le document
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+              </div>
+            ),
+          },
+        ]}
+      />
 
       <div className="flex flex-wrap gap-3">
         <div className="min-w-0">
@@ -260,6 +317,13 @@ export default function AdminDocumentsOfficielsPage() {
 
       {list.isLoading ? (
         <Skeleton className="h-48 w-full" />
+      ) : list.isError ? (
+        <div role="alert" className="space-y-2 rounded-xl border border-danger/40 bg-surface p-4 text-sm">
+          <p className="font-medium text-foreground">Impossible de charger les documents.</p>
+          <Button variant="outline" size="sm" onClick={() => void list.refetch()}>
+            Réessayer
+          </Button>
+        </div>
       ) : (list.data ?? []).length === 0 ? (
         <EmptyState title="Aucun document" description="Aucun document officiel ne correspond à ces critères." />
       ) : (

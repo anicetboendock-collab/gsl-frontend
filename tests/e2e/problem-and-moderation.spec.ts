@@ -34,12 +34,22 @@ test("company submits a problem, admin publishes it, and it becomes publicly vis
   // confidentiality reste sur la valeur par defaut "Publique" pour que la
   // problematique soit eligible a la visibilite publique une fois publiee.
 
+  await company.page.getByRole("button", { name: "Suivant" }).click();
+  await company.page.getByRole("button", { name: "Suivant" }).click();
+  // Chaque niveau de confidentialité est expliqué sous la liste.
+  await expect(company.page.getByTestId("confidentiality-explainer")).toContainText("catalogue");
+  await company.page.locator("#confidentiality").selectOption("CONFIDENTIAL");
+  await expect(company.page.getByTestId("confidentiality-explainer")).toContainText("aucune diffusion");
+  await company.page.locator("#confidentiality").selectOption("PUBLIC");
   await company.page.getByRole("button", { name: "Publier la problématique" }).click();
   // Regex specifique a un UUID : la page de depart .../problematiques/nouvelle
   // satisferait aussi un motif generique [^/]+$ et ferait resoudre
   // waitForURL avant la navigation reelle.
   await company.page.waitForURL(/\/entreprise\/problematiques\/[0-9a-f-]{36}$/i, { timeout: 15_000 });
   const problemId = company.page.url().split("/").pop()!;
+  // Détail : cycle de revue (soumise) et niveau de confidentialité lisibles.
+  await expect(company.page.getByTestId("problem-lifecycle")).toContainText("Soumise", { timeout: 15_000 });
+  await expect(company.page.getByTestId("confidentiality-badge").first()).toHaveText("Publique");
 
   // Apparait bien dans "mes problematiques".
   await company.page.goto("/entreprise/problematiques");
@@ -54,6 +64,7 @@ test("company submits a problem, admin publishes it, and it becomes publicly vis
   await admin.page.goto(`/admin/problematiques/${problemId}`);
   await expect(admin.page.getByText(title)).toBeVisible({ timeout: 15_000 });
 
+  await admin.page.getByRole("button", { name: "Prendre une décision" }).click();
   await admin.page.locator("#decision").selectOption("PUBLISHED");
   await admin.page.locator("#comment").fill("Validee pour publication (test e2e).");
   await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();

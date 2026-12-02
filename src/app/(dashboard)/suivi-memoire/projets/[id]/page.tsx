@@ -10,6 +10,7 @@ import { DeliverableTimeline } from "@/components/followup/deliverable-timeline"
 import { FollowUpHeaderCard } from "@/components/followup/follow-up-header";
 import { useFollowUp } from "@/components/followup/participant-pages";
 import { DecisionForm, EventHistory, PaymentRequestStatus, SupervisionStatus } from "@/components/followup/admin-panels";
+import { ProjectJourney } from "@/components/followup/project-journey";
 import { OutcomeBanner, ProjectThread } from "@/components/followup/project-thread";
 
 /**
@@ -26,7 +27,9 @@ export default function SuiviMemoireProjectPage() {
     void queryClient.invalidateQueries({ queryKey: ["suivi-memoire"] });
   };
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (isError || !data) return <EmptyState title="Projet introuvable" description="Ce projet n'existe pas." />;
+  if (isError || !data) {
+    return <EmptyState title="Projet introuvable" description="Ce projet n'existe pas, ou il n'a pas pu être chargé. Retournez à la liste des projets." />;
+  }
 
   return (
     <div className="min-w-0 space-y-6">
@@ -35,6 +38,7 @@ export default function SuiviMemoireProjectPage() {
       </Link>
       <FollowUpHeaderCard followUp={data} level={1} />
       <OutcomeBanner followUp={data} />
+      <ProjectJourney followUp={data} />
       <p className="text-sm text-muted-foreground">
         Étape : <span className="font-medium text-foreground">{data.stepLabel}</span>
         {data.promotion ? ` · promotion ${data.promotion}` : ""}
@@ -49,12 +53,16 @@ export default function SuiviMemoireProjectPage() {
         <h2 id="tranches-title" className="font-display text-lg font-semibold text-foreground">
           Livrables et tranches de bourse
         </h2>
+        <p className="text-sm text-muted-foreground">
+          Valider la conformité d&apos;une tranche crée une demande de paiement dans le module financier. Aucun paiement réel n&apos;est
+          effectué depuis cette page.
+        </p>
         <DeliverableTimeline
           followUp={data}
           renderActions={(d) => (
             <div className="space-y-3">
               {d.canDecide ? (
-                <DecisionForm deliverable={d} onChange={onChange} endpoint="officer" />
+                <DecisionForm followUp={data} deliverable={d} onChange={onChange} endpoint="officer" />
               ) : (
                 d.versions.length > 0 &&
                 ["DEPOSE", "EN_EVALUATION"].includes(d.status) && (

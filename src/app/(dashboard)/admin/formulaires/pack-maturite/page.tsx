@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { HelpText, Label } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal } from "@/components/admin/motif-modal";
 
 interface PackStatus {
   release: { id: string; publishedAt: string; originalName: string; sizeBytes: number; scanStatus: string } | null;
@@ -31,7 +32,8 @@ export default function AdminPackMaturitePage() {
   const input = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
-  const { data, isLoading } = useQuery({
+  const [confirming, setConfirming] = useState(false);
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["admin", "pack-maturite"],
     queryFn: async () => (await apiClient.get<PackStatus>("/admin/pack-maturite")).data!,
   });
@@ -49,6 +51,7 @@ export default function AdminPackMaturitePage() {
         variant: "success",
       });
       setFile(null);
+      setConfirming(false);
       if (input.current) input.current.value = "";
       void queryClient.invalidateQueries({ queryKey: ["admin", "pack-maturite"] });
     } catch (error) {
@@ -64,7 +67,11 @@ export default function AdminPackMaturitePage() {
         Tant que le PDF n&apos;est pas publié, les demandeurs voient « Le Pack Maturité 2027 vous sera envoyé par courriel dès sa
         publication ». Dès la publication, chaque demande en attente reçoit un lien de téléchargement valable 30 jours.
       </AdminHeading>
-      {isLoading || !data ? (
+      {isError ? (
+        <p role="alert" className="text-sm text-danger">
+          L&apos;état du Pack Maturité n&apos;a pas pu être chargé. Rechargez la page.
+        </p>
+      ) : isLoading || !data ? (
         <Skeleton className="h-32" />
       ) : (
         <div className="grid gap-4 sm:grid-cols-3">
@@ -115,9 +122,22 @@ export default function AdminPackMaturitePage() {
             />
             <HelpText>PDF uniquement, 50 Mo au plus.</HelpText>
           </div>
-          <Button onClick={publish} disabled={!file} loading={busy}>
+          <Button onClick={() => setConfirming(true)} disabled={!file || busy}>
             <Upload className="h-4 w-4" aria-hidden /> Publier et envoyer aux demandes en attente
           </Button>
+          <FormModal
+            open={confirming}
+            onClose={() => setConfirming(false)}
+            title="Publier le Pack Maturité 2027"
+            size="sm"
+            submitLabel="Publier et envoyer"
+            onSubmit={publish}
+          >
+            <p className="text-sm text-foreground">
+              Le fichier « {file?.name} » devient la version publiée. {data?.pendingRequests ?? 0} demande(s) en attente reçoivent
+              aussitôt un lien de téléchargement par courriel. Les courriels déjà partis ne peuvent pas être rappelés.
+            </p>
+          </FormModal>
         </CardContent>
       </Card>
     </div>

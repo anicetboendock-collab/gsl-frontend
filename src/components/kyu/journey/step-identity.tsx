@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -129,11 +129,14 @@ export function StepIdentity({
   config,
   editable,
   onSaved,
+  registerSave,
 }: {
   dossier: KyuApplicantDossier;
   config: KyuConfiguration;
   editable: boolean;
   onSaved: () => void;
+  /** Permet à la modale du parcours d'enregistrer l'étape (« Suivant »). Renvoie vrai si l'étape est complète. */
+  registerSave?: (save: (() => Promise<boolean>) | null) => void;
 }) {
   const { push } = useToast();
   const setDossier = useSetDossier();
@@ -147,12 +150,13 @@ export function StepIdentity({
   const set = (key: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const sortedCountries = useMemo(() => [...(nationalities.data ?? [])].sort((a, b) => a.nom.localeCompare(b.nom, "fr")), [nationalities.data]);
 
-  async function save() {
+  async function save(): Promise<boolean> {
+    if (!editable) return dossier.steps[1]?.complete ?? false;
     const errs = validateIdentity(form, config);
     setErrors(errs);
     if (Object.keys(errs).length) {
       push({ title: "Corrigez les champs signalés", variant: "warning" });
-      return;
+      return false;
     }
     setSaving(true);
     try {
@@ -160,6 +164,7 @@ export function StepIdentity({
       setDossier(res.data);
       push({ title: "Identité enregistrée", description: "Vous pourrez la compléter plus tard si besoin.", variant: "success" });
       onSaved();
+      return res.data?.steps[1]?.complete ?? false;
     } catch (e) {
       push({
         title: "Enregistrement impossible",
@@ -169,10 +174,16 @@ export function StepIdentity({
             : errorMessage(e),
         variant: "error",
       });
+      return false;
     } finally {
       setSaving(false);
     }
   }
+
+  useEffect(() => {
+    registerSave?.(save);
+    return () => registerSave?.(null);
+  });
 
   const disabled = !editable;
 

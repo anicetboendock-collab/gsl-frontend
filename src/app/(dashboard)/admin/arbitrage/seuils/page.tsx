@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Save } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, HelpText, Input, Label, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { errorMessage, useThresholds } from "@/components/arbitrage/queries";
@@ -28,8 +29,25 @@ const NUMERIC: { key: keyof ThresholdSet; label: string; help?: string; step?: s
 
 type Form = Record<string, string>;
 
-function validate(f: Form): string | null {
+const STEP_PALIERS = ["classAMin", "classBMin", "classCMin", "iiacRejectBelow", "iiacClearFrom", "iacVetoBelow", "discordanceMinGap"];
+const STEP_PONDERATIONS = ["lsoWeightPcl", "lsoWeightIac", "rseMaxDelayMonths", "rseZeroedPclPillar"];
+
+function validate(f: Form, scope?: string[]): string | null {
   const n = (k: string) => Number(f[k]);
+  if (scope === STEP_PALIERS) {
+    for (const k of STEP_PALIERS) if (f[k] === "" || !Number.isFinite(n(k))) return "Toutes les valeurs numériques sont requises.";
+    if (!(n("classCMin") < n("classBMin") && n("classBMin") < n("classAMin") && n("classAMin") <= 100)) return "Les paliers doivent vérifier C < B < A ≤ 100.";
+    if (!(n("iiacRejectBelow") <= n("iiacClearFrom"))) return "Le seuil de déblocage IIAC doit être supérieur ou égal au seuil de rejet.";
+    return null;
+  }
+  if (scope === STEP_PONDERATIONS) {
+    for (const k of ["lsoWeightPcl", "lsoWeightIac"]) if (f[k] === "" || !Number.isFinite(n(k))) return "Les pondérations LSO sont requises.";
+    if (Math.abs(n("lsoWeightPcl") + n("lsoWeightIac") - 1) > 1e-9) return "Les pondérations LSO doivent totaliser 1.";
+    const delay = Number(f.rseMaxDelayMonths);
+    if (!Number.isInteger(delay) || delay < 1 || delay > 36) return "Le délai RSE doit être un nombre entier de mois entre 1 et 36.";
+    if (!f.rseZeroedPclPillar?.trim()) return "Indiquez le pilier PCL ramené à zéro par le verrou RSE.";
+    return null;
+  }
   for (const { key } of NUMERIC) if (f[key] === "" || !Number.isFinite(n(key))) return "Toutes les valeurs numériques sont requises.";
   if (!(n("classCMin") < n("classBMin") && n("classBMin") < n("classAMin") && n("classAMin") <= 100)) return "Les paliers doivent vérifier C < B < A ≤ 100.";
   if (!(n("iiacRejectBelow") <= n("iiacClearFrom"))) return "Le seuil de déblocage IIAC doit être supérieur ou égal au seuil de rejet.";
@@ -48,6 +66,7 @@ export default function AdminSeuilsPage() {
   const [form, setForm] = useState<Form>({});
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const a = data?.active;
@@ -57,8 +76,14 @@ export default function AdminSeuilsPage() {
     setForm(next);
   }, [data?.active]);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  /** Validation par étape : seule l'erreur qui relève de l'étape en cours est montrée. */
+  const stepCheck = (keys: string[]) => () => {
+    const problem = validate(form, keys);
+    setError(problem ?? undefined);
+    return problem === null;
+  };
+
+  async function submit() {
     const problem = validate(form);
     if (problem) return setError(problem);
     setError(undefined);
@@ -71,6 +96,7 @@ export default function AdminSeuilsPage() {
       });
       push({ title: "Nouvelle version des seuils active", description: "Les décisions passées conservent leur version.", variant: "success" });
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "seuils"] });
+      setOpen(false);
     } catch (err) {
       push({ title: "Enregistrement impossible", description: errorMessage(err), variant: "error" });
     } finally {
@@ -88,38 +114,111 @@ export default function AdminSeuilsPage() {
       />
       <Card>
         <CardHeader>
-          <CardTitle>Nouvelle version (actuelle : v{data?.active.version})</CardTitle>
+          <CardTitle>Version active : v{data?.active.version}</CardTitle>
+          <CardDescription>Une modification publie une nouvelle version ; les décisions rendues gardent celle qui les a produites.</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {NUMERIC.map(({ key, label, help, step }) => (
-              <div key={key}>
-                <Label htmlFor={`t-${key}`}>{label}</Label>
-                <Input id={`t-${key}`} type="number" step={step ?? "0.01"} value={form[key] ?? ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
-                {help && <HelpText>{help}</HelpText>}
+        <CardContent className="space-y-4">
+          {data?.active && (
+            <dl className="grid gap-3 text-sm sm:grid-cols-3" data-testid="thresholds-active">
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">Classes A / B / C</dt>
+                <dd>
+                  {formatScore(data.active.classAMin)} / {formatScore(data.active.classBMin)} / {formatScore(data.active.classCMin)}
+                </dd>
               </div>
-            ))}
-            <div>
-              <Label htmlFor="t-rse-delay">Retard RSE toléré (mois)</Label>
-              <Input id="t-rse-delay" type="number" min={1} max={36} value={form.rseMaxDelayMonths ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseMaxDelayMonths: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="t-rse-pillar">Pilier PCL ramené à zéro (verrou RSE)</Label>
-              <Input id="t-rse-pillar" maxLength={8} value={form.rseZeroedPclPillar ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseZeroedPclPillar: e.target.value }))} />
-            </div>
-            <div className="sm:col-span-2 lg:col-span-3">
-              <Label htmlFor="t-note">Motif de la nouvelle version</Label>
-              <Textarea id="t-note" maxLength={2000} value={form.note ?? ""} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} />
-              <FieldError message={error} />
-            </div>
-            <div className="sm:col-span-2 lg:col-span-3">
-              <Button type="submit" loading={busy}>
-                <Save className="h-4 w-4" /> Publier la version {(data?.active.version ?? 0) + 1}
-              </Button>
-            </div>
-          </form>
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">IIAC (rejet / déblocage)</dt>
+                <dd>
+                  {formatScore(data.active.iiacRejectBelow)} / {formatScore(data.active.iiacClearFrom)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-muted-foreground">Pondérations LSO (PCL + IAC)</dt>
+                <dd>
+                  {formatScore(data.active.lsoWeightPcl, 3)} + {formatScore(data.active.lsoWeightIac, 3)}
+                </dd>
+              </div>
+            </dl>
+          )}
+          <Button
+            onClick={() => {
+              setError(undefined);
+              setOpen(true);
+            }}
+          >
+            <Pencil className="h-4 w-4" /> Publier une nouvelle version
+          </Button>
         </CardContent>
       </Card>
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        size="lg"
+        title={`Nouvelle version des seuils (actuelle : v${data?.active.version})`}
+        description="Chaque modification crée une nouvelle version active, motivée."
+        submitLabel={`Publier la version ${(data?.active.version ?? 0) + 1}`}
+        submitting={busy}
+        onSubmit={submit}
+        steps={[
+          {
+            id: "paliers",
+            label: "Paliers",
+            validate: stepCheck(STEP_PALIERS),
+            content: (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <FieldError message={error} />
+                </div>
+                {NUMERIC.filter((x) => STEP_PALIERS.includes(x.key)).map(({ key, label, help, step }) => (
+                  <div key={key}>
+                    <Label htmlFor={`t-${key}`}>{label}</Label>
+                    <Input id={`t-${key}`} type="number" step={step ?? "0.01"} value={form[key] ?? ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
+                    {help && <HelpText>{help}</HelpText>}
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          {
+            id: "ponderations",
+            label: "Pondérations et RSE",
+            validate: stepCheck(STEP_PONDERATIONS),
+            content: (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <FieldError message={error} />
+                </div>
+                {NUMERIC.filter((x) => !STEP_PALIERS.includes(x.key)).map(({ key, label, help, step }) => (
+                  <div key={key}>
+                    <Label htmlFor={`t-${key}`}>{label}</Label>
+                    <Input id={`t-${key}`} type="number" step={step ?? "0.01"} value={form[key] ?? ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
+                    {help && <HelpText>{help}</HelpText>}
+                  </div>
+                ))}
+                <div>
+                  <Label htmlFor="t-rse-delay">Retard RSE toléré (mois)</Label>
+                  <Input id="t-rse-delay" type="number" min={1} max={36} value={form.rseMaxDelayMonths ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseMaxDelayMonths: e.target.value }))} />
+                </div>
+                <div>
+                  <Label htmlFor="t-rse-pillar">Pilier PCL ramené à zéro (verrou RSE)</Label>
+                  <Input id="t-rse-pillar" maxLength={8} value={form.rseZeroedPclPillar ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseZeroedPclPillar: e.target.value }))} />
+                </div>
+              </div>
+            ),
+          },
+          {
+            id: "motif",
+            label: "Motif",
+            content: (
+              <div>
+                <Label htmlFor="t-note">Motif de la nouvelle version (10 caractères minimum)</Label>
+                <Textarea id="t-note" maxLength={2000} value={form.note ?? ""} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} />
+                <FieldError message={error} />
+              </div>
+            ),
+          },
+        ]}
+      />
 
       <Card>
         <CardHeader>

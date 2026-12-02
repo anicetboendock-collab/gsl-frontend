@@ -17,9 +17,11 @@ import {
 } from "@/lib/appels-offres";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Card, CardContent } from "@/components/ui/card";
+import { HelpText, Input, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { hasErrors, validateAppelStep, validateQuestionAnswer, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 
 /**
@@ -97,6 +99,10 @@ export default function AdminAppelsOffresPage() {
   const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState<null | { kind: "toggle" | "delete"; p: AdminPublication }>(null);
 
   const query = useQuery({
     queryKey: ["admin", "appels-d-offres"],
@@ -104,8 +110,17 @@ export default function AdminAppelsOffresPage() {
   });
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin", "appels-d-offres"] });
 
+  function startCreate() {
+    setEditing(null);
+    setForm(EMPTY);
+    setErrors({});
+    setSubmitError(null);
+    setFormOpen(true);
+  }
+
   async function save() {
     setSaving(true);
+    setSubmitError(null);
     try {
       if (editing) {
         await apiClient.patch(`/admin/appels-d-offres/${editing}`, toBody(form));
@@ -116,22 +131,26 @@ export default function AdminAppelsOffresPage() {
       }
       setForm(EMPTY);
       setEditing(null);
+      setFormOpen(false);
       await refresh();
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
     } finally {
       setSaving(false);
     }
   }
 
-  async function act(id: string, run: () => Promise<unknown>, success: string) {
+  async function act(id: string, run: () => Promise<unknown>, success: string): Promise<boolean> {
     setBusy(id);
     try {
       await run();
       push({ variant: "success", title: success });
       await refresh();
+      return true;
     } catch (error) {
       push({ variant: "error", title: "Action impossible", description: errorMessage(error) });
+      return false;
     } finally {
       setBusy(null);
     }
@@ -161,163 +180,203 @@ export default function AdminAppelsOffresPage() {
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{editing ? "Modifier la publication" : "Nouvelle publication"}</CardTitle>
-          <CardDescription>Dates et heures en heure de Kinshasa. Une nouvelle publication reste hors ligne jusqu&apos;à sa mise en ligne.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form
-            className="grid gap-4 md:grid-cols-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <div className="min-w-0">
-              <Label htmlFor="ao-rubrique">Rubrique</Label>
-              <Select
-                id="ao-rubrique"
-                value={form.rubrique}
-                onChange={(e) => {
-                  const rubrique = e.target.value as Rubrique;
-                  setForm({ ...form, rubrique, typePublication: TYPES[rubrique][0]?.value ?? "" });
-                }}
-              >
-                <option value="CARRIERES">A. Jobs, carrières et stages</option>
-                <option value="ACHATS">B. Appels d&apos;offres</option>
-              </Select>
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="ao-type">Type de publication</Label>
-              <Select id="ao-type" value={form.typePublication} onChange={(e) => setForm({ ...form, typePublication: e.target.value })}>
-                {types.map((t) => (
-                  <option key={t.value} value={t.value}>
-                    {t.label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="ao-reference">Référence</Label>
-              <Input id="ao-reference" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} required minLength={3} maxLength={80} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="ao-date-publication">Date de publication</Label>
-              <Input id="ao-date-publication" type="date" value={form.datePublication} onChange={(e) => setForm({ ...form, datePublication: e.target.value })} />
-              <HelpText>Vide : date du jour.</HelpText>
-            </div>
-            <div className="min-w-0 md:col-span-2">
-              <Label htmlFor="ao-objet">Objet</Label>
-              <Textarea id="ao-objet" value={form.objet} onChange={(e) => setForm({ ...form, objet: e.target.value })} required minLength={5} maxLength={600} />
-            </div>
-            <div className="min-w-0 md:col-span-2">
-              <Label htmlFor="ao-description">Précisions (facultatif)</Label>
-              <Textarea id="ao-description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} maxLength={5000} />
-              <HelpText>Poste, lieu, profil recherché, mode de dépôt des offres...</HelpText>
-            </div>
-            {form.rubrique === "CARRIERES" && data && (
-              <>
-                <div className="min-w-0">
-                  <Label htmlFor="ao-entite">Entité</Label>
-                  <Select id="ao-entite" value={form.entite} onChange={(e) => setForm({ ...form, entite: e.target.value })}>
-                    {data.referentiels.entites.map((x) => (
-                      <option key={x.value} value={x.value}>
-                        {x.label}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-                <div className="min-w-0">
-                  <Label htmlFor="ao-service">Service</Label>
-                  <Input id="ao-service" value={form.service} maxLength={160} onChange={(e) => setForm({ ...form, service: e.target.value })} />
-                  <HelpText>Service auquel le poste est rattaché.</HelpText>
-                </div>
-                <div className="min-w-0">
-                  <Label htmlFor="ao-zone">Zone</Label>
-                  <Select id="ao-zone" value={form.zone} onChange={(e) => setForm({ ...form, zone: e.target.value })}>
-                    <option value="">Non précisée</option>
-                    {data.referentiels.zones.map((x) => (
-                      <option key={x.value} value={x.value}>
-                        {x.label}
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              </>
-            )}
-            {form.rubrique === "ACHATS" && (
-              <div className="min-w-0">
-                <Label htmlFor="ao-questions">Date limite des questions</Label>
-                <Input id="ao-questions" type="datetime-local" value={form.dateLimiteQuestions} onChange={(e) => setForm({ ...form, dateLimiteQuestions: e.target.value })} />
-              </div>
-            )}
-            <div className="min-w-0">
-              <Label htmlFor="ao-depot">{form.rubrique === "ACHATS" ? "Date et heure limites de dépôt" : "Clôture"}</Label>
-              <Input id="ao-depot" type="datetime-local" value={form.dateLimiteDepot} onChange={(e) => setForm({ ...form, dateLimiteDepot: e.target.value })} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="ao-libelle">Libellé du lien de téléchargement</Label>
-              <Input
-                id="ao-libelle"
-                value={form.dossierLibelle}
-                placeholder="Dossier à télécharger (PDF)"
-                onChange={(e) => setForm({ ...form, dossierLibelle: e.target.value })}
-                maxLength={160}
-              />
-            </div>
-            {form.rubrique === "ACHATS" && data && (
-              <fieldset className="min-w-0 md:col-span-2">
-                <legend className="text-sm font-medium text-foreground">Secteurs visés par l&apos;alerte aux MPME</legend>
-                <HelpText>Aucun secteur coché : toutes les MPME inscrites sont alertées à la première mise en ligne.</HelpText>
-                <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                  {data.referentiels.domaines.map((d) => (
-                    <label key={d.value} className="inline-flex items-center gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        checked={form.domaines.includes(d.value)}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            domaines: e.target.checked ? [...form.domaines, d.value] : form.domaines.filter((x) => x !== d.value),
-                          })
-                        }
-                      />
-                      {d.label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            )}
-            <div className="flex flex-wrap gap-2 md:col-span-2">
-              <Button type="submit" loading={saving} disabled={form.reference.trim().length < 3 || form.objet.trim().length < 5}>
-                {editing ? <Pencil className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
-                {editing ? "Enregistrer" : "Créer"}
-              </Button>
-              {editing && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    setEditing(null);
-                    setForm(EMPTY);
-                  }}
-                >
-                  Annuler
-                </Button>
-              )}
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <div className="flex justify-end">
+        <Button onClick={startCreate}>
+          <Plus className="h-4 w-4" aria-hidden />
+          Nouvelle publication
+        </Button>
+      </div>
 
-      {query.isLoading || !data ? (
-        <Skeleton className="h-48 w-full" />
-      ) : data.items.length === 0 ? (
-        <EmptyState title="Aucune publication" description="Les blocs « Offres en cours » et « Appels en cours » sont vides." />
-      ) : (
+      <MultiStepModal
+        open={formOpen}
+        onClose={() => {
+          setFormOpen(false);
+          setEditing(null);
+        }}
+        title={editing ? "Modifier la publication" : "Nouvelle publication"}
+        description="Dates et heures en heure de Kinshasa. Une nouvelle publication reste hors ligne jusqu'à sa mise en ligne."
+        size="lg"
+        submitLabel={editing ? "Enregistrer" : "Créer"}
+        submitting={saving}
+        onSubmit={save}
+        steps={[
+          {
+            id: "publication",
+            label: "Publication",
+            validate: () => {
+              const found = validateAppelStep("publication", form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-4 md:grid-cols-2">
+                <Field id="ao-rubrique" label="Rubrique">
+                  <Select
+                    id="ao-rubrique"
+                    value={form.rubrique}
+                    onChange={(e) => {
+                      const rubrique = e.target.value as Rubrique;
+                      setForm({ ...form, rubrique, typePublication: TYPES[rubrique][0]?.value ?? "" });
+                    }}
+                  >
+                    <option value="CARRIERES">A. Jobs, carrières et stages</option>
+                    <option value="ACHATS">B. Appels d&apos;offres</option>
+                  </Select>
+                </Field>
+                <Field id="ao-type" label="Type de publication">
+                  <Select id="ao-type" value={form.typePublication} onChange={(e) => setForm({ ...form, typePublication: e.target.value })}>
+                    {types.map((t) => (
+                      <option key={t.value} value={t.value}>
+                        {t.label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field id="ao-reference" label="Référence" error={errors.reference}>
+                  <Input id="ao-reference" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} required minLength={3} maxLength={80} />
+                </Field>
+                <Field id="ao-date-publication" label="Date de publication" help="Vide : date du jour.">
+                  <Input id="ao-date-publication" type="date" value={form.datePublication} onChange={(e) => setForm({ ...form, datePublication: e.target.value })} />
+                </Field>
+                <Field id="ao-objet" label="Objet" error={errors.objet} className="min-w-0 md:col-span-2">
+                  <Textarea id="ao-objet" value={form.objet} onChange={(e) => setForm({ ...form, objet: e.target.value })} required minLength={5} maxLength={600} />
+                </Field>
+                <Field id="ao-description" label="Précisions (facultatif)" help="Poste, lieu, profil recherché, mode de dépôt des offres..." className="min-w-0 md:col-span-2">
+                  <Textarea id="ao-description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} maxLength={5000} />
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "calendrier",
+            label: form.rubrique === "ACHATS" ? "Calendrier et secteurs" : "Poste et clôture",
+            validate: () => {
+              const found = validateAppelStep("calendrier", form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-4 md:grid-cols-2">
+                {form.rubrique === "CARRIERES" && data && (
+                  <>
+                    <Field id="ao-entite" label="Entité">
+                      <Select id="ao-entite" value={form.entite} onChange={(e) => setForm({ ...form, entite: e.target.value })}>
+                        {data.referentiels.entites.map((x) => (
+                          <option key={x.value} value={x.value}>
+                            {x.label}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+                    <Field id="ao-service" label="Service" help="Service auquel le poste est rattaché.">
+                      <Input id="ao-service" value={form.service} maxLength={160} onChange={(e) => setForm({ ...form, service: e.target.value })} />
+                    </Field>
+                    <Field id="ao-zone" label="Zone">
+                      <Select id="ao-zone" value={form.zone} onChange={(e) => setForm({ ...form, zone: e.target.value })}>
+                        <option value="">Non précisée</option>
+                        {data.referentiels.zones.map((x) => (
+                          <option key={x.value} value={x.value}>
+                            {x.label}
+                          </option>
+                        ))}
+                      </Select>
+                    </Field>
+                  </>
+                )}
+                {form.rubrique === "ACHATS" && (
+                  <Field id="ao-questions" label="Date limite des questions">
+                    <Input id="ao-questions" type="datetime-local" value={form.dateLimiteQuestions} onChange={(e) => setForm({ ...form, dateLimiteQuestions: e.target.value })} />
+                  </Field>
+                )}
+                <Field id="ao-depot" label={form.rubrique === "ACHATS" ? "Date et heure limites de dépôt" : "Clôture"} error={errors.dateLimiteDepot}>
+                  <Input id="ao-depot" type="datetime-local" value={form.dateLimiteDepot} onChange={(e) => setForm({ ...form, dateLimiteDepot: e.target.value })} />
+                </Field>
+                <Field id="ao-libelle" label="Libellé du lien de téléchargement">
+                  <Input
+                    id="ao-libelle"
+                    value={form.dossierLibelle}
+                    placeholder="Dossier à télécharger (PDF)"
+                    onChange={(e) => setForm({ ...form, dossierLibelle: e.target.value })}
+                    maxLength={160}
+                  />
+                </Field>
+                {form.rubrique === "ACHATS" && data && (
+                  <fieldset className="min-w-0 md:col-span-2">
+                    <legend className="text-sm font-medium text-foreground">Secteurs visés par l&apos;alerte aux MPME</legend>
+                    <HelpText>Aucun secteur coché : toutes les MPME inscrites sont alertées à la première mise en ligne.</HelpText>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {data.referentiels.domaines.map((d) => (
+                        <label key={d.value} className="inline-flex items-center gap-2 text-sm">
+                          <input
+                            type="checkbox"
+                            checked={form.domaines.includes(d.value)}
+                            onChange={(e) =>
+                              setForm({
+                                ...form,
+                                domaines: e.target.checked ? [...form.domaines, d.value] : form.domaines.filter((x) => x !== d.value),
+                              })
+                            }
+                          />
+                          {d.label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                <div className="md:col-span-2">
+                  <FormError message={submitError} />
+                </div>
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <ConfirmModal
+        open={confirm !== null}
+        onClose={() => setConfirm(null)}
+        onConfirm={async () => {
+          if (!confirm) return;
+          const target = confirm.p;
+          const ok =
+            confirm.kind === "delete"
+              ? await act(target.id, () => apiClient.delete(`/admin/appels-d-offres/${target.id}`), "Publication supprimée")
+              : await act(
+                  target.id,
+                  () => apiClient.patch(`/admin/appels-d-offres/${target.id}`, { estPublie: !target.estPublie }),
+                  target.estPublie ? "Publication retirée du site" : "Publication mise en ligne",
+                );
+          if (ok) setConfirm(null);
+        }}
+        title={
+          confirm?.kind === "delete" ? "Supprimer cette publication ?" : confirm?.p.estPublie ? "Retirer cette publication du site ?" : "Mettre cette publication en ligne ?"
+        }
+        description={
+          confirm
+            ? confirm.kind === "delete"
+              ? `« ${confirm.p.reference} » sera définitivement supprimée.`
+              : confirm.p.estPublie
+                ? `« ${confirm.p.reference} » ne sera plus visible sur la page publique.`
+                : `« ${confirm.p.reference} » devient visible sur la page publique${confirm.p.rubrique === "ACHATS" && !confirm.p.publieLe ? " et, pour un appel d'offres, les MPME inscrites du secteur sont alertées" : ""}.`
+            : ""
+        }
+        confirmLabel={
+          confirm?.kind === "delete" ? "Supprimer la publication" : confirm?.p.estPublie ? "Confirmer le retrait" : "Confirmer la mise en ligne"
+        }
+        danger={confirm?.kind === "delete" || confirm?.p.estPublie === true}
+      />
+
+      <QueryState
+        isLoading={query.isLoading}
+        error={query.error}
+        onRetry={() => void query.refetch()}
+        isEmpty={!data || data.items.length === 0}
+        emptyTitle="Aucune publication"
+        emptyDescription="Les blocs « Offres en cours » et « Appels en cours » sont vides. Créez la première publication."
+        skeletonCount={2}
+      >
         <ul className="space-y-4" data-testid="admin-publications">
-          {data.items.map((p) => (
+          {(data?.items ?? []).map((p) => (
             <li key={p.id}>
               <PublicationAdminCard
                 p={p}
@@ -325,16 +384,12 @@ export default function AdminAppelsOffresPage() {
                 onEdit={() => {
                   setEditing(p.id);
                   setForm(toForm(p));
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  setErrors({});
+                  setSubmitError(null);
+                  setFormOpen(true);
                 }}
-                onToggle={() =>
-                  act(
-                    p.id,
-                    () => apiClient.patch(`/admin/appels-d-offres/${p.id}`, { estPublie: !p.estPublie }),
-                    p.estPublie ? "Publication retirée du site" : "Publication mise en ligne",
-                  )
-                }
-                onDelete={() => act(p.id, () => apiClient.delete(`/admin/appels-d-offres/${p.id}`), "Publication supprimée")}
+                onToggle={() => setConfirm({ kind: "toggle", p })}
+                onDelete={() => setConfirm({ kind: "delete", p })}
                 onUpload={(file) => uploadDossier(p, file)}
                 onAddQuestion={(question, reponse) =>
                   act(p.id, () => apiClient.post(`/admin/appels-d-offres/${p.id}/questions`, { question, reponse }), "Réponse publiée")
@@ -347,7 +402,7 @@ export default function AdminAppelsOffresPage() {
             </li>
           ))}
         </ul>
-      )}
+      </QueryState>
     </div>
   );
 }
@@ -369,13 +424,16 @@ function PublicationAdminCard({
   onToggle: () => void;
   onDelete: () => void;
   onUpload: (file: File | undefined) => void;
-  onAddQuestion: (question: string, reponse: string) => void;
+  onAddQuestion: (question: string, reponse: string) => Promise<boolean>;
   onRemoveQuestion: (id: string) => void;
-  onResult: (text: string) => void;
+  onResult: (text: string) => Promise<boolean>;
 }) {
   const [question, setQuestion] = useState("");
   const [reponse, setReponse] = useState("");
   const [resultat, setResultat] = useState(p.resultatAttribution);
+  const [qaOpen, setQaOpen] = useState(false);
+  const [resultOpen, setResultOpen] = useState(false);
+  const [qaErrors, setQaErrors] = useState<FieldErrors>({});
   const achats = p.rubrique === "ACHATS";
   return (
     <Card data-reference={p.reference}>
@@ -439,37 +497,92 @@ function PublicationAdminCard({
                 </li>
               ))}
             </ul>
-            <form
-              className="mt-3 grid gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                onAddQuestion(question.trim(), reponse.trim());
-                setQuestion("");
-                setReponse("");
-              }}
-            >
-              <Label htmlFor={`q-${p.id}`}>Question reçue</Label>
-              <Textarea id={`q-${p.id}`} value={question} onChange={(e) => setQuestion(e.target.value)} minLength={5} maxLength={3000} required />
-              <Label htmlFor={`r-${p.id}`}>Réponse publiée pour tous les candidats</Label>
-              <Textarea id={`r-${p.id}`} value={reponse} onChange={(e) => setReponse(e.target.value)} minLength={2} maxLength={5000} required />
-              <div>
-                <Button type="submit" size="sm" loading={busy}>
-                  Publier la réponse
-                </Button>
-              </div>
-            </form>
-            <div className="mt-4 grid gap-2">
-              <Label htmlFor={`res-${p.id}`}>Résultat d&apos;attribution (vide : non attribué)</Label>
-              <Textarea id={`res-${p.id}`} value={resultat} onChange={(e) => setResultat(e.target.value)} maxLength={5000} />
-              <div>
-                <Button size="sm" variant="outline" loading={busy} onClick={() => onResult(resultat.trim())}>
-                  Enregistrer le résultat
-                </Button>
-              </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                size="sm"
+                onClick={() => {
+                  setQuestion("");
+                  setReponse("");
+                  setQaErrors({});
+                  setQaOpen(true);
+                }}
+              >
+                Publier une réponse
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setResultat(p.resultatAttribution);
+                  setResultOpen(true);
+                }}
+              >
+                Résultat d&apos;attribution
+              </Button>
             </div>
+            <p className="mt-3 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+              <strong>Résultat d&apos;attribution : </strong>
+              {p.resultatAttribution.trim() ? p.resultatAttribution : "non attribué"}
+            </p>
           </details>
         )}
       </CardContent>
+
+      <MultiStepModal
+        open={qaOpen}
+        onClose={() => setQaOpen(false)}
+        title="Publier une réponse"
+        description="La réponse est publiée pour tous les candidats."
+        submitLabel="Publier la réponse"
+        submitting={busy}
+        onSubmit={async () => {
+          if (await onAddQuestion(question.trim(), reponse.trim())) setQaOpen(false);
+        }}
+        steps={[
+          {
+            id: "qa",
+            label: "Question et réponse",
+            validate: () => {
+              const found = validateQuestionAnswer(question, reponse);
+              setQaErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-3">
+                <Field id={`q-${p.id}`} label="Question reçue" error={qaErrors.question}>
+                  <Textarea id={`q-${p.id}`} value={question} onChange={(e) => setQuestion(e.target.value)} minLength={5} maxLength={3000} required />
+                </Field>
+                <Field id={`r-${p.id}`} label="Réponse publiée pour tous les candidats" error={qaErrors.reponse}>
+                  <Textarea id={`r-${p.id}`} value={reponse} onChange={(e) => setReponse(e.target.value)} minLength={2} maxLength={5000} required />
+                </Field>
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <MultiStepModal
+        open={resultOpen}
+        onClose={() => setResultOpen(false)}
+        title="Résultat d'attribution"
+        description="Texte publié avec l'appel. Vide : non attribué."
+        submitLabel="Enregistrer le résultat"
+        submitting={busy}
+        onSubmit={async () => {
+          if (await onResult(resultat.trim())) setResultOpen(false);
+        }}
+        steps={[
+          {
+            id: "resultat",
+            label: "Résultat",
+            content: (
+              <Field id={`res-${p.id}`} label="Résultat d'attribution (vide : non attribué)">
+                <Textarea id={`res-${p.id}`} value={resultat} onChange={(e) => setResultat(e.target.value)} maxLength={5000} />
+              </Field>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }

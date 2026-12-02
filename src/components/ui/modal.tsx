@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
@@ -64,8 +64,15 @@ export function Modal({
   onCloseRef.current = onClose;
   lockedRef.current = locked;
 
+  // Le portail n existe que cote client : on ne le monte qu apres l hydratation, sinon une modale ouverte des le
+  // chargement (defaultOpen) cree une difference entre le HTML du serveur et celui du client.
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    if (!open) return;
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open || !mounted) return;
     const trigger = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -112,9 +119,9 @@ export function Modal({
       document.body.style.overflow = previousOverflow;
       trigger?.focus?.();
     };
-  }, [open]);
+  }, [open, mounted]);
 
-  if (typeof document === "undefined") return null;
+  if (!mounted) return null;
 
   // Transitions courtes ; sans mouvement (opacité seule, quasi instantanée) si l'utilisateur le demande.
   const fade = { duration: reduceMotion ? 0 : 0.18, ease: "easeOut" } as const;
@@ -130,7 +137,7 @@ export function Modal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={fade}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center sm:p-4"
           onMouseDown={(event) => {
             if (closeOnBackdrop && !locked && event.target === event.currentTarget) onClose();
           }}

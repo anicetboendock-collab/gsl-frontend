@@ -189,6 +189,10 @@ export function PmeOverview() {
           <CardContent>
             {alerts.isLoading ? (
               <Skeleton className="h-24" />
+            ) : alerts.isError ? (
+              <p role="alert" className="rounded-xl bg-danger/10 p-4 text-sm text-danger">
+                Les alertes n&apos;ont pas pu être chargées.
+              </p>
             ) : alerts.data?.length ? (
               <ul className="divide-y divide-border" data-testid="pme-alert-list">
                 {alerts.data.map((alert, index) => (

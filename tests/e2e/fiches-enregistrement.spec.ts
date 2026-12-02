@@ -3,6 +3,7 @@ import { loginViaUi, makeTestUser, acceptTermsOnRegistration, ADMIN_CREDENTIALS 
 import { newIsolatedSession } from "../support/context";
 import { makeValidPdf } from "../support/pdf";
 import { throttle } from "../support/rate-limit";
+import { ficheDialog, goToFicheField, goToFicheStep } from "../support/fiche";
 
 /**
  * Fiches d'enregistrement des profils : un chercheur independant s'inscrit (profil preselectionne par
@@ -10,6 +11,9 @@ import { throttle } from "../support/rate-limit";
  * d'enregistrement » (enregistrement automatique, pieces, declarations, signature), la soumet ; un
  * administrateur l'examine dans /admin/fiches-enregistrement et la declare « Recevable » ; le
  * chercheur voit la decision.
+ *
+ * La fiche s'ouvre d'elle-meme en modale a etapes (« Suivant » / « Precedent », validation par etape) :
+ * voir `tests/support/fiche.ts`.
  */
 
 type Field = {
@@ -110,14 +114,9 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   await expect(independent).toBeChecked();
   await expect(independent).toBeDisabled();
 
-  // --- 3. Saisie dans le formulaire : enregistrement automatique du brouillon -----------------------
-  await page.locator("#fiche-date_naissance").fill("1994-09-12");
-  await page.locator("#fiche-majorite-MAJEUR").check();
-  await page.locator("#fiche-filiere").fill("Chimie des procédés");
-  await page.locator("#fiche-filiere").blur();
-  await expect(page.getByTestId("fiche-autosave")).toContainText("Brouillon enregistré à", { timeout: 15_000 });
-
-  // Reste de la fiche par l'API de la session (memes regles que le formulaire), puis rechargement.
+  // --- 3. Reponses par l'API de la session (memes regles que le formulaire) : la validation par etape
+  // de la modale refuse « Suivant » tant qu'une rubrique obligatoire de l'etape manque. -------------------
+  await expect(ficheDialog(page)).toBeVisible({ timeout: 15_000 });
   const state = await (await page.request.get("/api/v1/fiches-enregistrement/etudiant")).json();
   const answers = answersFor(state.data.definition.sections, state.data.fiche.readonlyFields);
   Object.assign(answers, {
@@ -129,16 +128,28 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   const saved = await page.request.patch("/api/v1/fiches-enregistrement/etudiant", { data: { answers } });
   expect(saved.ok()).toBeTruthy();
   await page.reload();
-  await expect(page.locator("#fiche-filiere")).toHaveValue("Chimie des procédés");
+
+  // Saisie dans le formulaire (etape de la section concernee) : enregistrement automatique du brouillon.
+  const filiere = page.locator("#fiche-filiere");
+  await goToFicheField(page, filiere);
+  await expect(filiere).toHaveValue("Chimie des procédés");
+  await filiere.fill("Chimie");
+  await filiere.fill("Chimie des procédés");
+  await filiere.blur();
+  await expect(page.getByTestId("fiche-autosave")).toContainText("Brouillon enregistré à", { timeout: 15_000 });
 
   // --- 4. Soumission refusee tant que pieces, declarations et signature manquent ---------------------
-  await page.getByTestId("fiche-submit").click();
+  const dialog = ficheDialog(page);
+  await goToFicheStep(page, "Pièces");
+  await dialog.getByRole("button", { name: "Suivant" }).click();
   await expect(page.getByTestId("fiche-missing")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("fiche-missing")).toContainText("Curriculum vitae");
 
   for (const slot of ["carte_ou_diplome", "releve_notes", "cv", "lettre_motivation", "recommandation_professeur", "recommandation_seconde"]) {
     await uploadPiece(page, slot);
   }
+  await dialog.getByRole("button", { name: "Suivant" }).click();
+  await goToFicheStep(page, "Déclarations");
   for (const declaration of ["decl_devise", "decl_disponibilite", "decl_honneur", "decl_verification", "decl_donnees"]) {
     const box = page.locator(`#fiche-${declaration}`);
     await expect(box).not.toBeChecked(); // jamais pre-cochee
@@ -148,7 +159,7 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   await page.locator("#fiche-signatory_name").blur();
   await expect(page.getByText("Toutes les rubriques obligatoires sont renseignées")).toBeVisible({ timeout: 15_000 });
 
-  await page.getByTestId("fiche-submit").click();
+  await dialog.getByRole("button", { name: "Soumettre ma fiche" }).click();
   await expect(page.getByTestId("fiche-status")).toHaveText("Soumise, en cours d'examen", { timeout: 15_000 });
   const decisionPanel = page.getByTestId("fiche-decision");
   await expect(decisionPanel).toContainText(/Dossier n° FE-ETU-\d{4}-\d{6}/);
@@ -167,12 +178,16 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   await expect(detail).toContainText("FE-GCL-ETUDIANT-2026");
   await expect(detail).toContainText("Chimie des procédés");
   await expect(detail).toContainText("cv.pdf");
-  await admin.page.locator("#decision-RECEVABLE").check();
-  await admin.page.locator("#fiche-review-filiere_confirmee").fill("Chimie / Environnement");
-  await admin.page.locator("#fiche-review-jalon-J1").check();
-  await admin.page.locator("#review-follow-up").fill("Orientation vers un binôme Ingénierie / Mines.");
-  await admin.page.locator("#review-message").fill("Bienvenue dans la Voie Recherche.");
-  await admin.page.getByTestId("fiche-review-submit").click();
+  await admin.page.getByTestId("fiche-review-open").click();
+  const review = admin.page.getByRole("dialog");
+  await review.locator("#decision-RECEVABLE").check();
+  await review.getByRole("button", { name: "Suivant" }).click();
+  await review.locator("#fiche-review-filiere_confirmee").fill("Chimie / Environnement");
+  await review.locator("#fiche-review-jalon-J1").check();
+  await review.getByRole("button", { name: "Suivant" }).click();
+  await review.locator("#review-follow-up").fill("Orientation vers un binôme Ingénierie / Mines.");
+  await review.locator("#review-message").fill("Bienvenue dans la Voie Recherche.");
+  await review.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByTestId("fiche-review")).toContainText("Historique des décisions", { timeout: 15_000 });
   await expect(detail.getByText("Recevable").first()).toBeVisible();
 

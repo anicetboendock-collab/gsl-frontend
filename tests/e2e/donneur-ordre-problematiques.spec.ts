@@ -24,6 +24,8 @@ test("a donneur d'ordre submits a problem, admin publishes it, a student finds i
   await expect(principal.page.getByTestId("problems-summary")).toBeVisible({ timeout: 15_000 });
   await principal.page.getByRole("link", { name: "Nouvelle problématique" }).first().click();
   await principal.page.waitForURL(/\/tableau-de-bord\/donneur-ordre\/problematiques\/nouvelle$/, { timeout: 15_000 });
+  // L'ancienne route ouvre la modale de dépôt (étapes Le besoin / Détails / Diffusion et pièces).
+  await expect(principal.page.getByRole("dialog", { name: "Nouvelle problématique" })).toBeVisible();
   const title = `Recuperation du cobalt E2E ${stamp}`;
   await principal.page.locator("#guichetId").selectOption({ index: 1 });
   await principal.page.locator("#title").fill(title);
@@ -33,6 +35,8 @@ test("a donneur d'ordre submits a problem, admin publishes it, a student finds i
   await principal.page
     .locator("#challenge")
     .fill("Concevoir un procede de recuperation du cobalt residuel adapte aux volumes du site.");
+  await principal.page.getByRole("button", { name: "Suivant" }).click();
+  await principal.page.getByRole("button", { name: "Suivant" }).click();
   await principal.page.getByRole("button", { name: "Publier la problématique" }).click();
   await principal.page.waitForURL(/\/tableau-de-bord\/donneur-ordre\/problematiques\/[0-9a-f-]{36}$/i, { timeout: 15_000 });
   const problemId = principal.page.url().split("/").pop()!;
@@ -46,7 +50,9 @@ test("a donneur d'ordre submits a problem, admin publishes it, a student finds i
   await loginViaUi(admin.page, ADMIN_CREDENTIALS.email, ADMIN_CREDENTIALS.password, ROLE_DASHBOARD.ADMIN);
   await admin.page.goto(`/admin/problematiques/${problemId}`);
   await expect(admin.page.getByText(title)).toBeVisible({ timeout: 15_000 });
+  await admin.page.getByRole("button", { name: "Prendre une décision" }).click();
   await admin.page.locator("#decision").selectOption("PUBLISHED");
+  await admin.page.locator("#comment").fill("Publication validée après relecture (e2e).");
   await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByText("Décision enregistrée")).toBeVisible({ timeout: 10_000 });
   await admin.context.close();

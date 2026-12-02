@@ -25,7 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { AlertBadges, ClassBadge, FileLink, FilePicker, SubmitRow, today, useAction } from "@/components/pme-followup/shared";
+import { AlertBadges, ClassBadge, FileLink, FilePicker, ModalSection, SubmitRow, today, useAction } from "@/components/pme-followup/shared";
 import { DossierCard } from "@/components/pme-followup/dossiers";
 
 type OnChange = (detail: PmeDetail) => void;
@@ -46,13 +46,9 @@ function Section({ id, title, description, children }: { id: string; title: stri
   );
 }
 
+/** Formulaire ouvert en modale depuis un bouton (voir `ModalSection`). */
 function Details({ summary, children }: { summary: string; children: ReactNode }) {
-  return (
-    <details className="group rounded-xl border border-border bg-surface-muted/40 p-3">
-      <summary className="focus-ring cursor-pointer rounded text-sm font-medium text-primary-700">{summary}</summary>
-      <div className="mt-3">{children}</div>
-    </details>
-  );
+  return <ModalSection summary={summary}>{children}</ModalSection>;
 }
 
 // --- Etapes, pieces et clotures -----------------------------------------------------------------------------
@@ -187,7 +183,11 @@ function StepsSection({ pme, onChange }: { pme: PmeDetail; onChange: OnChange })
                   {!step.completedAt && pme.viewer.canManage && pieces.length > 0 && !step.canValidate && (
                     <p className="text-xs text-warning">Vous avez déposé une pièce de cette étape : un autre responsable doit statuer (séparation des tâches).</p>
                   )}
-                  {step.canValidate && <ClosureForm pme={pme} step={step.code as ClosableStep} onChange={onChange} />}
+                  {step.canValidate && (
+                    <ModalSection summary="Statuer sur la clôture" title={`Clôture : ${step.label}`} description="Décision sur pièces ; la MPME en est prévenue.">
+                      <ClosureForm pme={pme} step={step.code as ClosableStep} onChange={onChange} />
+                    </ModalSection>
+                  )}
                 </div>
               )}
             </li>
@@ -670,6 +670,7 @@ function MarketSection({ pme, onChange }: { pme: PmeDetail; onChange: OnChange }
             <p className="text-sm text-muted-foreground">Aucun référencement.</p>
           )}
           {pme.viewer.canManage && (
+            <ModalSection summary="Référencer auprès d'un donneur d'ordre" title="Référencement">
             <form
               className="space-y-2"
               onSubmit={async (e) => {
@@ -691,6 +692,7 @@ function MarketSection({ pme, onChange }: { pme: PmeDetail; onChange: OnChange }
                 Référencer
               </SubmitRow>
             </form>
+            </ModalSection>
           )}
         </div>
 
@@ -790,6 +792,7 @@ function MarketSection({ pme, onChange }: { pme: PmeDetail; onChange: OnChange }
             <p className="text-sm text-muted-foreground">Aucune déclaration.</p>
           )}
           {pme.viewer.canManage && (
+            <ModalSection summary="Déclarer les emplois" title="Emplois déclarés">
             <form
               className="grid grid-cols-2 gap-2"
               onSubmit={async (e) => {
@@ -809,6 +812,7 @@ function MarketSection({ pme, onChange }: { pme: PmeDetail; onChange: OnChange }
                 <SubmitRow busy={declare.busy}>Déclarer</SubmitRow>
               </div>
             </form>
+            </ModalSection>
           )}
         </div>
       </div>

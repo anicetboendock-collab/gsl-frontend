@@ -1,37 +1,30 @@
 # Tâches dev-c — Jonathan
 
-**Domaine : parcours métier « Mémoire-Projet d'Entreprise » — candidatures, encadrement, problématiques, documents, suivi, calculateurs TCO, moteur d'arbitrage, finances ; et migration des formulaires en modale.**
-Branche : `Jonathan` · Messages : [MESSAGES.md](./MESSAGES.md) · Règles communes : voir `MESSAGES.md` (formulaires en modale, format de commit, branches).
-Cahier des charges : §4.4 Candidatures, §4.5 Problématiques, §4.6 Gestion documentaire ; feuille de route sprint 6 ; fonctions de `docs/livrables/fonctions-plateforme-2026-11-25.md` (catégorie A).
+**Plan du 2026-12-02 (v3).** Domaine front : parcours « Mémoire-Projet d'Entreprise », suivi, documents, finances (livrés) ; puis calculateurs TCO, Foi et Prospérité, espaces parrain / particulier / « Elle fournit » / ingénieur, tests et vérification à l'écran.
+Branche : `Jonathan` · Messages : [MESSAGES.md](./MESSAGES.md)
 
-**Fichiers dont Jonathan est propriétaire** : `src/components/candidate/*`, `src/components/forms/*`, `src/components/supervision/*`, `src/components/problems/*`, `src/components/documentaire/*`, `src/components/followup/*`, `src/components/tco/*`, `src/components/arbitrage/*`, `src/components/finance/*`, `src/components/doleances/*`, `src/components/registration/*`, `src/components/public-forms/*`, `src/components/soutiens/*`, espaces `etudiant`, `chercheur`, `professeur`, `centre-recherche`, `entreprise`, `finances`, `validation-depenses`.
+Règles communes : voir [MESSAGES.md](./MESSAGES.md) — **front uniquement (le backend ne se touche pas)**, **endpoints existants inchangés**, formulaires en modale (`Modal` / `MultiStepModal`, « Précédent » / « Suivant »), titre de commit `YY/MM/DD h:i:s v1.0.2 Jonathan`, une branche par développeur, `npm run typecheck` et `npm run lint` avant chaque push.
 Priorité : **P1** d'abord, puis P2, puis P3. Cocher `[x]` seulement quand c'est livré et poussé.
 
-## Déjà fait (branche Jonathan, fusionnée avec `main`)
-- [x] Composants `Modal` et `MultiStepModal` (`src/components/ui/`).
-- [x] Formulaires publics en modale : contact, formulaires configurés (`/formulaires/*`), newsletter, invitation, signalement, contribution santé, partenaire / sponsor, pièces.
-- [x] Tests e2e et scripts de capture adaptés à ces modales (non exécutés).
+**Dossiers dont Jonathan est propriétaire** : `src/components/{candidate,forms,supervision,problems,followup,pme-followup,finance,registration,public-forms,soutiens,doleances,dashboard,documentaire,admin,admin-programme,admin-v75,arbitrage,juries,kyu,notifications,messagerie,reporting,tco,dcl,elle-fournit,parrains,plan-affaires}/*`, espaces `etudiant`, `chercheur`, `professeur`, `centre-recherche`, `entreprise`, `suivi-memoire`, `suivi-pme`, `finances`, `validation-depenses`, `chef-projet`, `coordination`, `audit-financier`, `economiste-en-chef`, `tableau-de-bord/**`, `comite-lso`, `jury`, `espace-jury`, `suivi-jurys`, `kyu`, `kyu-revue`, `admin/**`, `foi-et-prosperite`, `parrain`, `particulier`, `elle-fournit-espace`, `ingenieur`, `src/lib/offline-mock/*`.
 
-## P1 — Formulaires des espaces connectés et candidatures
-- [ ] **C-01 Formulaires des espaces connectés en modale.** Candidature (`candidate/new-application-page.tsx`, `forms/dynamic-form-renderer.tsx` découpé en étapes par section), problématiques (`problems/own-problems.tsx`), doléances (`doleances/*`), fiche d'enregistrement (`registration/*`), dépôt de pièces « Mes documents » (`documentaire/*`), invitations d'encadreur (`supervision/*`). *Un travail partiel existe dans le stash Git « WIP modales espaces connectes » : à relire, vérifier (typecheck, lint) puis reprendre ou refaire ; aucun commit à ce jour.* Les anciennes pages dédiées gardent leur URL et ouvrent la modale.
-- [ ] **C-02 Candidatures (§4.4).** Brouillon persistant entre sessions, pièces requises (CV obligatoire, mémoire optionnel), contrôle de complétude avant « soumise », suivi du cycle soumise → en revue → incomplète / validée / rejetée avec score et commentaire (côté étudiant et chercheur).
-- [ ] **C-03 Encadrement.** Désignation et accord de l'encadreur (professeur / expert) et du centre de recherche, espaces `professeur`, `centre-recherche`, `chercheur`. *Les invitations par courriel sont de catégorie C.*
+## Déjà livré (branche `Jonathan`, fusionné dans `main`)
+- [x] `Modal` et `MultiStepModal` ; formulaires publics en modale (contact, formulaires configurés, newsletter, invitation, signalement, soutiens).
+- [x] **C-01 à C-10 et C-12** : formulaires des espaces connectés, candidatures, encadrement, problématiques, dialogues, suivi de projet, documents, espaces étudiant / chercheur / professeur / centre / entreprise, finances, suivi des mémoires et des PME.
+- [x] Revue de sécurité du front et corrections ; données hors ligne des finances.
+- [x] **Reprises de Peniel** : B-03 back-office admin, B-04 reporting, B-05 notifications et messagerie, B-06 moteur d'arbitrage, B-07 jurys (hors jury spécial TCO), B-08 KYU (hors formulaire d'inscription).
 
-## P2 — Problématiques, documents, suivi
-- [ ] **C-04 Problématiques industrielles (§4.5).** Publication par entreprise / donneur d'ordre, rattachement à un guichet, niveau de confidentialité (publique, restreinte, confidentielle), verrou anonyme, suivi du cycle de revue.
-- [ ] **C-05 Gestion documentaire (§4.6).** « Mes documents » dans tous les espaces, téléchargement par lien signé de courte durée, mention « non analysé » (antivirus non branché), documents officiels vérifiables.
-- [ ] **C-06 Suivi de projet complet (sprint 6).** Affectation d'un mentor, suivi de prototype, évaluation, transition candidature validée → projet suivi → sPME ; suivi des boursiers (livrables, tranches, avis de l'encadreur, décision, versements saisis). Les montants restent confidentiels.
-- [ ] **C-07 Harmonisation des dialogues.** Faire reposer `tco/dialog.tsx` et `signalements/report-dialog.tsx` sur `Modal` ; supprimer `Stepper` / `StepNav` inutilisés de `soutiens/fiche-kit.tsx` une fois C-01 terminé.
+## P1 — Reprises d'Axl
+- [ ] **C-13 (ex A-08) Calculateurs TCO et jury spécial.** MPME, donneur d'ordre, étudiant : versions, comparaison, export PDF / CSV, partage et soumission signée **en modale** ; faire reposer `tco/dialog.tsx` sur `Modal` ; pages publiques de vérification d'un rapport TCO ; **jury spécial TCO** (`/jury`) : accepter ou demander une correction avec motif d'au moins 10 caractères en modale. Dossier `src/components/tco/*`.
+- [ ] **C-14 (ex A-11) Foi et Prospérité.** Pages publiques (Dimanche / Vendredi / Sabbat du Contenu Local), espaces fidèle, communauté, équipe GCL, jury du Prix ; formulaires en modale ; le code SMS de démonstration ne se présente jamais comme réel.
+- [ ] **C-15 (ex A-12) Parrain, particulier, « Elle fournit », ingénieur.** Déclarations, engagement, frais, fiche, idée, mentorat, candidatures : tous les formulaires en modale.
 
-## P3 — Calculateurs, arbitrage, finances
-- [ ] **C-08 Calculateurs TCO (MPME, donneur d'ordre, étudiant) et Jury spécial.** Versions, export PDF / CSV, comparaison, partage, soumission signée ; partage et soumission en modale.
-- [ ] **C-09 Moteur d'arbitrage.** Auto-évaluation MPME, évaluations du donneur d'ordre, décisions du régulateur, contestations, invitations d'auditeur en modale ; comité LSO (instruction jusqu'à la décision motivée, **sans publication** avant le 30/06/2028).
-- [ ] **C-10 Finances et validation des dépenses.** Engagement, validation à plusieurs niveaux, saisie de paiement (aucun paiement réel), journal d'audit ; modales d'engagement, de validation et de rejet. La comptabilité synchronisée est fictive (« EXEMPLE »).
+## P2 — Qualité et vérification
+- [ ] **C-11 Tests du parcours.** Les e2e sont adaptés aux modales mais **jamais exécutés** : les lancer dès qu'une API est disponible (voir B-11) et corriger les sélecteurs. En attendant, compléter les tests Vitest de la logique pure.
+- [ ] **C-16 Vérification à l'écran.** Parcourir en mode hors ligne tous les espaces migrés (aucune modale n'a été vue sur téléphone ; centre de recherche, suivi des mémoires, modales de validation / rejet / paiement des finances, étapes 2 et 3 des formulaires) et corriger les défauts. Ajouter des données hors ligne manquantes (`/reporting/kpi` pour le tableau de bord admin, le module Sujets déclaré ouvert à tort dans le mode hors ligne).
 
 ## Ne pas faire / à ne pas présenter comme disponible
-Module Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct (catégorie B) ; envois de courriel / SMS, paiements en ligne, antivirus (catégorie C).
+Backend (`backend/`, `mobile/`, Ansible, jobs backend de la CI) ; modules fermés (Sujets, registre de la propriété réelle, classeurs, index LSO public, dépôt Cash-Flow Direct, page Santé mentale) ; tout ce qui repose sur courriel, SMS, paiement en ligne ou antivirus (voir `docs/livrables/fonctions-plateforme-2026-11-25.md`, catégories B et C).
 
 ## Dépendances
-- C-01 avant C-07 et avant C-02 / C-04 (même renderer de formulaire).
-- Les tests e2e de C-01 ne seront validés qu'une fois B-09 fait (front + API).
-- Q3 (authentification en modale) : décision partagée avec Peniel (B-01).
+C-13 avant C-16 pour la partie TCO · C-11 dépend d'une API (B-11).

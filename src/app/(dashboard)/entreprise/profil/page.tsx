@@ -1,20 +1,10 @@
 "use client";
 
 import { FicheCallout } from "@/components/registration/fiche-callout";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyRound, Building2 } from "lucide-react";
-import type { z } from "zod";
-import { useSession, useInvalidateSession } from "@/hooks/use-session";
-import { apiClient, ApiClientError } from "@/lib/api-client";
-import { changePasswordSchema } from "@/modules/auth/schemas";
-
-type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+import { Building2 } from "lucide-react";
+import { useSession } from "@/hooks/use-session";
+import { ChangePasswordCard } from "@/components/dashboard/account-security";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input, Label, FieldError, HelpText } from "@/components/ui/form-fields";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/toast";
 
 interface CompanyProfile {
   name?: string;
@@ -37,33 +27,7 @@ function ProfileField({ label, value }: { label: string; value?: string | null }
 
 export default function EntrepriseProfilPage() {
   const { user, isLoading } = useSession();
-  const invalidateSession = useInvalidateSession();
-  const { push } = useToast();
-  const [submitting, setSubmitting] = useState(false);
-
   const company = (user?.companyProfile ?? null) as CompanyProfile | null;
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<ChangePasswordInput>({ resolver: zodResolver(changePasswordSchema) });
-
-  async function onSubmit(values: ChangePasswordInput) {
-    setSubmitting(true);
-    try {
-      await apiClient.post("/auth/change-password", values);
-      push({ title: "Mot de passe modifié", variant: "success" });
-      reset();
-      invalidateSession();
-    } catch (error) {
-      const description = error instanceof ApiClientError ? error.message : "Une erreur inattendue est survenue.";
-      push({ title: "Modification impossible", description, variant: "error" });
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -88,7 +52,7 @@ export default function EntrepriseProfilPage() {
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <p className="text-sm text-muted-foreground">Chargement…</p>
+            <p className="text-sm text-muted-foreground" role="status">Chargement…</p>
           ) : !company ? (
             <p className="text-sm text-muted-foreground">Aucune information d&apos;entreprise disponible.</p>
           ) : (
@@ -107,35 +71,8 @@ export default function EntrepriseProfilPage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-primary" />
-            Changer le mot de passe
-          </CardTitle>
-          <CardDescription>Choisissez un mot de passe robuste, différent de vos autres mots de passe.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-            <div>
-              <Label htmlFor="currentPassword">Mot de passe actuel</Label>
-              <Input id="currentPassword" type="password" autoComplete="current-password" {...register("currentPassword")} />
-              <FieldError message={errors.currentPassword?.message} />
-            </div>
-
-            <div>
-              <Label htmlFor="newPassword">Nouveau mot de passe</Label>
-              <Input id="newPassword" type="password" autoComplete="new-password" {...register("newPassword")} />
-              <FieldError message={errors.newPassword?.message} />
-              <HelpText>12 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</HelpText>
-            </div>
-
-            <Button type="submit" loading={submitting}>
-              Mettre à jour le mot de passe
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+      {/* Le changement de mot de passe s'ouvre en modale. */}
+      <ChangePasswordCard />
     </div>
   );
 }

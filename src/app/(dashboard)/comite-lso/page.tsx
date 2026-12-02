@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
-import { useLsoDecisions } from "@/components/arbitrage/queries";
+import { errorMessage, useLsoDecisions } from "@/components/arbitrage/queries";
 import { LSO_STAGE_LABELS, formatDateFr, type LsoStage } from "@/lib/arbitrage";
 
 const FILTERS: { value: LsoStage | ""; label: string }[] = [
@@ -14,19 +15,18 @@ const FILTERS: { value: LsoStage | ""; label: string }[] = [
   { value: "DRAFT", label: "Brouillons" },
   { value: "NOTIFIED", label: "En contradiction" },
   { value: "DECIDED", label: "Décisions rendues" },
-  { value: "PUBLISHED", label: "Publiées" },
 ];
 
 /** File de travail du Comité d'évaluation LSO du Programme (specification GCL-LSO-2026-01-DEV, section 8). */
 export default function ComiteLsoPage() {
   const [stage, setStage] = useState<LsoStage | "">("");
-  const { data = [], isLoading } = useLsoDecisions(stage || undefined);
+  const { data = [], isLoading, isError, error, refetch } = useLsoDecisions(stage || undefined);
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Dossiers LSO"
-        description="Saisie des dossiers par site, notification du projet de décision, contradiction de 30 jours, décision motivée et validation du Comité. La publication relève de la Coordination Générale."
+        description="Saisie des dossiers par site, notification du projet de décision, contradiction de 30 jours, décision motivée et validation du Comité. La publication de l&apos;index n&apos;ouvre pas avant le 30 juin 2028 : une décision validée reste interne."
       />
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer par étape">
         {FILTERS.map((f) => (
@@ -43,6 +43,16 @@ export default function ComiteLsoPage() {
       </div>
       {isLoading ? (
         <Skeleton className="h-64 w-full" />
+      ) : isError ? (
+        <EmptyState
+          title="Dossiers indisponibles"
+          description={errorMessage(error)}
+          action={
+            <Button variant="outline" onClick={() => void refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
       ) : data.length === 0 ? (
         <EmptyState title="Aucun dossier" description="Les décisions rendues par le moteur apparaissent ici, à l'état brouillon." />
       ) : (

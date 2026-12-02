@@ -57,6 +57,16 @@ function Screen({ icon: Icon, title, children }: { icon: typeof ShieldCheck; tit
   );
 }
 
+/** Mention honnête : la clé physique est exigée en production ; le serveur de démonstration la remplace. */
+function DemoKeyNote() {
+  return (
+    <p className="rounded-lg bg-accent-50 p-3 text-xs text-accent-foreground" role="note" data-testid="security-key-demo-note">
+      En production, une clé de sécurité physique est obligatoire. Sur un serveur de démonstration, elle est remplacée par l&apos;empreinte de
+      l&apos;appareil : ce n&apos;est pas une vraie clé de sécurité.
+    </p>
+  );
+}
+
 function EnrollKey({ onDone }: { onDone: () => void }) {
   const { push } = useToast();
   const [name, setName] = useState("Clé de sécurité");
@@ -90,6 +100,7 @@ function EnrollKey({ onDone }: { onDone: () => void }) {
         <Input id="key-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
       </div>
       {!webauthnSupported() && <p className="text-sm text-danger">Ce navigateur ne prend pas en charge les clés de sécurité.</p>}
+      <DemoKeyNote />
       <Button type="button" loading={busy} disabled={!webauthnSupported()} onClick={() => void enroll()}>
         <KeyRound className="h-4 w-4" /> Enregistrer ma clé
       </Button>
@@ -124,6 +135,7 @@ function PresentKey({ onDone }: { onDone: () => void }) {
       <CardDescription>
         Pour ouvrir les dossiers KYU pendant cette session, branchez votre clé de sécurité et touchez-la quand elle clignote.
       </CardDescription>
+      <DemoKeyNote />
       <Button type="button" loading={busy} onClick={() => void present()}>
         <KeyRound className="h-4 w-4" /> Présenter ma clé
       </Button>
@@ -178,6 +190,18 @@ export function KyuAgentGate({ children }: { children: ReactNode }) {
         <p className="text-sm text-muted-foreground" data-testid="kyu-access-denied">
           L&apos;administrateur n&apos;a pas accès aux dossiers KYU ni aux décisions (spécification KYU, section 2).
         </p>
+      </Screen>
+    );
+  }
+  if (code === "UNKNOWN" || (probe.error && !(probe.error instanceof ApiClientError))) {
+    return (
+      <Screen icon={ShieldAlert} title="Espace indisponible">
+        <p role="alert" className="text-sm text-muted-foreground">
+          La vérification de votre accès n&apos;a pas pu être faite. Vérifiez votre connexion puis réessayez.
+        </p>
+        <Button type="button" variant="outline" onClick={recheck}>
+          Réessayer
+        </Button>
       </Screen>
     );
   }

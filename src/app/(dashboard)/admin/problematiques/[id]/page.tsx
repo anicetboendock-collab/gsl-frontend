@@ -1,20 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
-import { z } from "zod";
-import { apiClient, ApiClientError } from "@/lib/api-client";
+import { apiClient, errorMessage } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Select, Textarea, Label, FieldError } from "@/components/ui/form-fields";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
-import { PROBLEM_STATUS_LABELS } from "@/lib/status-labels";
+import { ConfidentialityBadge, ProblemStatusBadge } from "@/components/problems/confidentiality";
+import { ReviewDecisionModal } from "@/components/admin/review-decision-modal";
 import { AnonymousBadge } from "@/components/problems/anonymity";
 
 interface Problem {
@@ -33,26 +30,13 @@ interface Problem {
   company: { name: string };
 }
 
-const reviewSchema = z.object({
-  decision: z.enum(["UNDER_REVIEW", "PUBLISHED", "REJECTED", "CLOSED"]),
-  comment: z.string().trim().max(2000).optional(),
-});
-type ReviewInput = z.infer<typeof reviewSchema>;
-
-const DECISION_OPTIONS: { value: ReviewInput["decision"]; label: string }[] = [
-  { value: "UNDER_REVIEW", label: "Mettre en revue" },
-  { value: "PUBLISHED", label: "Publier" },
-  { value: "REJECTED", label: "Rejeter" },
-  { value: "CLOSED", label: "Clôturer" },
-];
-
 export default function ProblematiqueDetailPage() {
   const params = useParams<{ id: string }>();
   const { push } = useToast();
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { data: problem, isLoading } = useQuery({
+  const { data: problem, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "problematiques", params.id],
     queryFn: async () => {
       const res = await apiClient.get<Problem>(`/problematiques/${params.id}`);
@@ -60,25 +44,17 @@ export default function ProblematiqueDetailPage() {
     },
   });
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<ReviewInput>({
-    resolver: zodResolver(reviewSchema),
-    defaultValues: { decision: "UNDER_REVIEW" },
-  });
+  const [deciding, setDeciding] = useState(false);
 
-  async function onSubmit(values: ReviewInput) {
+  async function onSubmit(values: Record<string, unknown>) {
     try {
       await apiClient.post(`/problematiques/${params.id}/review`, values);
       push({ title: "Décision enregistrée", variant: "success" });
       queryClient.invalidateQueries({ queryKey: ["admin", "problematiques"] });
+      setDeciding(false);
       router.refresh();
     } catch (error) {
-      if (error instanceof ApiClientError) {
-        push({ title: "Décision impossible", description: error.message, variant: "error" });
-      }
+      push({ title: "Décision impossible", description: errorMessage(error), variant: "error" });
     }
   }
 
@@ -91,11 +67,20 @@ export default function ProblematiqueDetailPage() {
     );
   }
 
+  if (isError) {
+    return (
+      <div role="alert" className="max-w-3xl space-y-3 rounded-xl border border-danger/40 bg-surface p-5 text-sm">
+        <p className="font-medium text-foreground">Impossible de charger la problématique.</p>
+        <Button variant="outline" onClick={() => void refetch()}>
+          Réessayer
+        </Button>
+      </div>
+    );
+  }
+
   if (!problem) {
     return <p className="text-sm text-muted-foreground">Problématique introuvable.</p>;
   }
-
-  const status = PROBLEM_STATUS_LABELS[problem.status] ?? { label: problem.status, tone: "default" as const };
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -118,7 +103,7 @@ export default function ProblematiqueDetailPage() {
               </CardDescription>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5">
-              <Badge tone={status.tone}>{status.label}</Badge>
+              <ProblemStatusBadge status={problem.status} />
               {problem.isAnonymous && <AnonymousBadge />}
             </div>
           </div>
@@ -130,7 +115,9 @@ export default function ProblematiqueDetailPage() {
             {problem.budgetIndicative != null && (
               <span>Budget indicatif : {problem.budgetIndicative.toLocaleString("fr-FR")} USD</span>
             )}
-            <span>Confidentialité : {problem.confidentiality}</span>
+            <span className="inline-flex items-center gap-1.5">
+              Confidentialité : <ConfidentialityBadge value={problem.confidentiality} />
+            </span>
           </div>
 
           <div>
@@ -150,32 +137,14 @@ export default function ProblematiqueDetailPage() {
           <CardTitle>Décision</CardTitle>
           <CardDescription>Enregistrez la décision de révision pour cette problématique.</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-            <div>
-              <Label htmlFor="decision">Décision</Label>
-              <Select id="decision" {...register("decision")}>
-                {DECISION_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </Select>
-              <FieldError message={errors.decision?.message} />
-            </div>
-
-            <div>
-              <Label htmlFor="comment">Commentaire (optionnel)</Label>
-              <Textarea id="comment" rows={4} {...register("comment")} />
-              <FieldError message={errors.comment?.message} />
-            </div>
-
-            <div className="flex justify-end">
-              <Button type="submit" loading={isSubmitting}>
-                Enregistrer la décision
-              </Button>
-            </div>
-          </form>
+        <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            Publier, rejeter ou clôturer exige un motif d&apos;au moins 10 caractères.
+          </p>
+          <Button onClick={() => setDeciding(true)} data-testid="decision-open">
+            Prendre une décision
+          </Button>
+          <ReviewDecisionModal kind="problem" open={deciding} onClose={() => setDeciding(false)} onSubmit={onSubmit} />
         </CardContent>
       </Card>
     </div>

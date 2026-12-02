@@ -2,13 +2,15 @@
 
 import { useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Globe2, RotateCcw, Send, ShieldCheck, Undo2 } from "lucide-react";
+import { ClipboardEdit, Globe2, RotateCcw, Send, ShieldCheck, Undo2 } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { isLsoPublicationOpen, lsoTotal, pillarNotesComplete, validatePillarNote, validateReason } from "@/lib/arbitrage-forms";
 import {
   ATTESTATION_STATUS_LABELS,
   LSO_PILLARS,
@@ -18,6 +20,7 @@ import {
   formatDateFr,
   type LsoDecision,
 } from "@/lib/arbitrage";
+import { FormDialog } from "./form-dialog";
 import { errorMessage } from "./queries";
 
 /**
@@ -45,6 +48,7 @@ export function LsoDossierPanel({ decision, mode }: { decision: LsoDecision; mod
   const stage = LSO_STAGE_LABELS[decision.stage];
   const remaining = daysLeft(decision.contradictionEndsOn);
   const inContradiction = decision.stage === "NOTIFIED" && remaining !== null && remaining > 0;
+  const publicationOpen = isLsoPublicationOpen();
 
   async function run(key: string, path: string, body?: unknown, success = "Enregistré") {
     setBusy(key);
@@ -107,6 +111,12 @@ export function LsoDossierPanel({ decision, mode }: { decision: LsoDecision; mod
               </li>
             ))}
           </ul>
+        )}
+        {(mode === "committee" || mode === "coordination") && !publicationOpen && (
+          <p className="rounded-md bg-surface-muted p-3 text-xs text-muted-foreground" data-testid="lso-no-publication">
+            Aucune publication avant le 30 juin 2028 : la décision du Comité et sa validation restent internes à la Coordination Générale
+            et à l&apos;entreprise évaluée.
+          </p>
         )}
         {decision.gclGroupLink && <p className="text-foreground">Lien déclaré avec GCL Group SAS : évaluation confiée à une équipe distincte.</p>}
         {decision.committeeReasons && (
@@ -178,10 +188,15 @@ export function LsoDossierPanel({ decision, mode }: { decision: LsoDecision; mod
             <Button
               onClick={() => run("publish", `${base}/publier`, undefined, "Attestation inscrite à l'index public")}
               loading={busy === "publish"}
-              disabled={decision.publicationBlockers.length > 0}
+              disabled={decision.publicationBlockers.length > 0 || !publicationOpen}
             >
               <Globe2 className="h-4 w-4" /> Publier dans l&apos;index public
             </Button>
+            {!publicationOpen && (
+              <p className="text-xs text-warning">
+                L&apos;index public n&apos;ouvre pas avant le 30 juin 2028 : seule la répétition est possible, aucune attestation n&apos;est publiée.
+              </p>
+            )}
             {decision.publicationBlockers.length > 0 && (
               <ul className="list-disc pl-5 text-xs text-muted-foreground">
                 {decision.publicationBlockers.map((b) => (
@@ -255,6 +270,7 @@ function Item({ label, value }: { label: string; value: string }) {
 }
 
 function DossierForm({ decision, busy, onSave }: { decision: LsoDecision; busy: boolean; onSave: (body: unknown) => Promise<boolean> }) {
+  const [open, setOpen] = useState(false);
   const [site, setSite] = useState(decision.site);
   const [province, setProvince] = useState(decision.province);
   const [sector, setSector] = useState<string>(decision.lsoSector);
@@ -263,86 +279,132 @@ function DossierForm({ decision, busy, onSave }: { decision: LsoDecision; busy: 
   const [pillars, setPillars] = useState<string[]>(
     decision.pillarNotes.length === 5 ? decision.pillarNotes.map(String) : ["", "", "", "", ""],
   );
+  const [pillarErrors, setPillarErrors] = useState<string[]>(["", "", "", "", ""]);
   const notes = pillars.map((p) => Number(p));
-  const complete = pillars.every((p) => p !== "" && Number.isInteger(Number(p)));
-  const total = complete ? notes.reduce((a, b) => a + b, 0) : null;
+  const complete = pillarNotesComplete(pillars);
+  const total = lsoTotal(pillars);
+
+  async function save() {
+    const body: Record<string, unknown> = { site, province, lsoSector: sector, eliminatoryClause: clause, gclGroupLink: gcl };
+    if (complete) Object.assign(body, { pillarNotes: notes, totalNote: total });
+    if (await onSave(body)) setOpen(false);
+  }
 
   return (
-    <form
-      className="space-y-4 border-t border-border pt-4"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const body: Record<string, unknown> = { site, province, lsoSector: sector, eliminatoryClause: clause, gclGroupLink: gcl };
-        if (complete) Object.assign(body, { pillarNotes: notes, totalNote: total });
-        void onSave(body);
-      }}
-    >
+    <div className="space-y-2 border-t border-border pt-4">
       <p className="font-medium text-foreground">Saisie du dossier (brouillon)</p>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div>
-          <Label htmlFor="lso-site">Site évalué</Label>
-          <Input id="lso-site" value={site} maxLength={200} onChange={(e) => setSite(e.target.value)} />
-        </div>
-        <div>
-          <Label htmlFor="lso-province">Province</Label>
-          <Select id="lso-province" value={province} onChange={(e) => setProvince(e.target.value)}>
-            <option value="">Choisir</option>
-            {PROVINCES.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </Select>
-        </div>
-        <div>
-          <Label htmlFor="lso-secteur">Secteur</Label>
-          <Select id="lso-secteur" value={sector} onChange={(e) => setSector(e.target.value)}>
-            <option value="">Choisir</option>
-            {LSO_SECTORS.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
-            ))}
-          </Select>
-        </div>
-      </div>
-      <fieldset>
-        <legend className="text-sm font-medium text-foreground">Notes des piliers (0 à 20)</legend>
-        <div className="mt-2 grid gap-3 sm:grid-cols-5">
-          {LSO_PILLARS.map((label, i) => (
-            <div key={label}>
-              <Label htmlFor={`lso-p${i + 1}`}>{label}</Label>
-              <Input
-                id={`lso-p${i + 1}`}
-                type="number"
-                min={0}
-                max={20}
-                value={pillars[i]}
-                onChange={(e) => setPillars((prev) => prev.map((v, j) => (j === i ? e.target.value : v)))}
-              />
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Note totale calculée : {total ?? "–"} / 100. Classe A : 85 et plus, aucun pilier sous 10 ; classe B : 60 et plus, aucun pilier
-          sous 6.
-        </p>
-      </fieldset>
-      <label className="flex items-center gap-3">
-        <input type="checkbox" checked={clause} onChange={(e) => setClause(e.target.checked)} className="h-5 w-5 accent-primary" />
-        Clause éliminatoire établie (classe D, aucune publication)
-      </label>
-      <label className="flex items-center gap-3">
-        <input type="checkbox" checked={gcl} onChange={(e) => setGcl(e.target.checked)} className="h-5 w-5 accent-primary" />
-        Lien déclaré avec GCL Group SAS (évaluation confiée à une équipe distincte)
-      </label>
-      <Button type="submit" loading={busy}>
-        Enregistrer le dossier
+      <p className="text-xs text-muted-foreground">
+        Site, province, secteur, notes des cinq piliers et mentions. Le dossier reste un brouillon tant que le projet n&apos;est pas notifié.
+      </p>
+      <Button type="button" onClick={() => setOpen(true)}>
+        <ClipboardEdit className="h-4 w-4" /> Saisir le dossier
       </Button>
-    </form>
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        size="lg"
+        title={`Dossier LSO ${decision.fileNumber}`}
+        description="Trois étapes : site évalué, notes des piliers, mentions. Les notes ne sont requises qu'avant la notification."
+        icon={<ClipboardEdit />}
+        submitLabel="Enregistrer le dossier"
+        submitting={busy}
+        onSubmit={save}
+        steps={[
+          {
+            id: "site",
+            label: "Site",
+            content: (
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <Label htmlFor="lso-site">Site évalué</Label>
+                  <Input id="lso-site" value={site} maxLength={200} onChange={(e) => setSite(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="lso-province">Province</Label>
+                  <Select id="lso-province" value={province} onChange={(e) => setProvince(e.target.value)}>
+                    <option value="">Choisir</option>
+                    {PROVINCES.map((p) => (
+                      <option key={p} value={p}>
+                        {p}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="lso-secteur">Secteur</Label>
+                  <Select id="lso-secteur" value={sector} onChange={(e) => setSector(e.target.value)}>
+                    <option value="">Choisir</option>
+                    {LSO_SECTORS.map((s) => (
+                      <option key={s.value} value={s.value}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+              </div>
+            ),
+          },
+          {
+            id: "piliers",
+            label: "Notes des piliers",
+            validate: () => {
+              const errs = pillars.map((p) => validatePillarNote(p) ?? "");
+              setPillarErrors(errs);
+              return errs.every((e) => e === "");
+            },
+            content: (
+              <fieldset>
+                <legend className="text-sm font-medium text-foreground">Notes des piliers (0 à 20)</legend>
+                <div className="mt-2 grid gap-3 sm:grid-cols-5">
+                  {LSO_PILLARS.map((label, i) => (
+                    <div key={label}>
+                      <Label htmlFor={`lso-p${i + 1}`}>{label}</Label>
+                      <Input
+                        id={`lso-p${i + 1}`}
+                        type="number"
+                        min={0}
+                        max={20}
+                        value={pillars[i]}
+                        aria-invalid={pillarErrors[i] ? true : undefined}
+                        onChange={(e) => setPillars((prev) => prev.map((v, j) => (j === i ? e.target.value : v)))}
+                      />
+                      <FieldError message={pillarErrors[i]} />
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-sm font-medium text-foreground">Note totale calculée : {total ?? "–"} / 100</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Classe A : 85 et plus, aucun pilier sous 10 ; classe B : 60 et plus, aucun pilier sous 6.
+                </p>
+              </fieldset>
+            ),
+          },
+          {
+            id: "mentions",
+            label: "Mentions",
+            content: (
+              <div className="space-y-4">
+                <label className="flex items-center gap-3">
+                  <input type="checkbox" checked={clause} onChange={(e) => setClause(e.target.checked)} className="h-5 w-5 accent-primary" />
+                  Clause éliminatoire établie (classe D, aucune publication)
+                </label>
+                <label className="flex items-center gap-3">
+                  <input type="checkbox" checked={gcl} onChange={(e) => setGcl(e.target.checked)} className="h-5 w-5 accent-primary" />
+                  Lien déclaré avec GCL Group SAS (évaluation confiée à une équipe distincte)
+                </label>
+              </div>
+            ),
+          },
+        ]}
+      />
+    </div>
   );
 }
 
+/**
+ * Action du cycle du dossier (notification, décision motivée, retour arrière, observations, réévaluation, retrait) :
+ * un bouton ouvre une modale avec, selon l'action, une date et un motif obligatoire (10 caractères au moins).
+ */
 function InlineAction({
   label,
   icon,
@@ -367,46 +429,70 @@ function InlineAction({
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(field?.initial ?? "");
   const [text, setText] = useState("");
+  const [errors, setErrors] = useState<{ date?: string; text?: string }>({});
   const id = label.toLowerCase().replace(/[^a-z]+/g, "-");
-  if (!open) {
-    return (
-      <div className="space-y-1">
-        <Button variant={variant} onClick={() => setOpen(true)} disabled={disabled}>
-          {icon} {label}
-        </Button>
-        {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
-      </div>
-    );
+
+  async function submit() {
+    const next: { date?: string; text?: string } = {};
+    if (field && (!value || value > today())) next.date = value ? "La date ne peut pas être dans le futur." : "Date requise.";
+    if (textarea) next.text = validateReason(text);
+    if (!next.date && !next.text) {
+      setErrors({});
+      if (await onSubmit(value, text.trim())) {
+        setText("");
+        setOpen(false);
+      }
+      return;
+    }
+    setErrors(next);
   }
+
   return (
-    <form
-      className="space-y-3 rounded-md border border-border p-4"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (await onSubmit(value, text)) setOpen(false);
-      }}
-    >
-      <p className="font-medium text-foreground">{label}</p>
-      {field && (
-        <div className="max-w-xs">
-          <Label htmlFor={`${id}-date`}>{field.label}</Label>
-          <Input id={`${id}-date`} type="date" value={value} max={today()} required onChange={(e) => setValue(e.target.value)} />
-        </div>
-      )}
-      {textarea && (
-        <div>
-          <Label htmlFor={`${id}-texte`}>{textarea}</Label>
-          <Textarea id={`${id}-texte`} rows={4} minLength={10} required value={text} onChange={(e) => setText(e.target.value)} />
-        </div>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" loading={busy} variant={variant}>
-          Confirmer
-        </Button>
-        <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-          Annuler
-        </Button>
-      </div>
-    </form>
+    <div className="space-y-1">
+      <Button type="button" variant={variant} onClick={() => setOpen(true)} disabled={disabled}>
+        {icon} {label}
+      </Button>
+      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+      <FormDialog
+        open={open}
+        onClose={() => {
+          setOpen(false);
+          setErrors({});
+        }}
+        title={label}
+        submitLabel="Confirmer"
+        submitting={busy}
+        onSubmit={submit}
+      >
+        {field && (
+          <div className="max-w-xs">
+            <Label htmlFor={`${id}-date`}>{field.label}</Label>
+            <Input
+              id={`${id}-date`}
+              type="date"
+              value={value}
+              max={today()}
+              aria-invalid={errors.date ? true : undefined}
+              onChange={(e) => setValue(e.target.value)}
+            />
+            <FieldError message={errors.date} />
+          </div>
+        )}
+        {textarea && (
+          <div>
+            <Label htmlFor={`${id}-texte`}>{textarea}</Label>
+            <Textarea
+              id={`${id}-texte`}
+              rows={4}
+              value={text}
+              aria-invalid={errors.text ? true : undefined}
+              onChange={(e) => setText(e.target.value)}
+            />
+            <HelpText>10 caractères au moins.</HelpText>
+            <FieldError message={errors.text} />
+          </div>
+        )}
+      </FormDialog>
+    </div>
   );
 }

@@ -9,7 +9,6 @@ import {
   DOCUMENT_KIND_LABEL,
   MEANS_LABEL,
   downloadFile,
-  financeError,
   formatDate,
   formatDateTime,
   formatMoney,
@@ -17,10 +16,23 @@ import {
   type ExpenseDetail,
 } from "@/lib/finance";
 import { Badge } from "@/components/ui/badge";
+import {
+  circuitSteps,
+  paymentSchema,
+  reversalSchema,
+  validateDecision,
+  validatePieceFile,
+  zodErrors,
+  type CircuitState,
+  type ConflictDeclaration,
+  type FieldErrors,
+} from "@/lib/finance-forms";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { useToast } from "@/components/ui/toast";
+import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { ErrorBlock, LoadingBlock, PageHeader, Section, StatusBadge } from "@/components/finance/common";
+import { FormModal, NoPaymentNotice, errProps, useFinanceSubmit } from "@/components/finance/modals";
+
+type OpenModal = null | "attach" | "approve" | "reject" | "pay" | "reverse";
 
 /** Televerse une piece (PDF ou image) par POST /documents : type reel verifie, antivirus, empreinte SHA-256. */
 export async function uploadPiece(file: File): Promise<string> {
@@ -52,8 +64,11 @@ export function ExpenseDetailView({ id, backHref }: { id: string; backHref: stri
     void queryClient.invalidateQueries({ queryKey: ["finances"] });
   };
 
+  const [modal, setModal] = useState<OpenModal>(null);
+  const close = () => setModal(null);
+
   if (query.isLoading) return <LoadingBlock />;
-  if (query.error || !query.data) return <ErrorBlock error={query.error} />;
+  if (query.error || !query.data) return <ErrorBlock error={query.error} onRetry={() => void query.refetch()} />;
   const e = query.data;
   const a = e.actions;
 
@@ -101,7 +116,7 @@ export function ExpenseDetailView({ id, backHref }: { id: string; backHref: stri
           <Badge tone="muted">Espèces plafonnées à {formatMoney(e.thresholds.cashCeilingUsd, "USD")}</Badge>
           {e.thresholds.provisional && <Badge tone="primary">Seuils provisoires, à valider par la direction</Badge>}
         </ul>
-        {e.rejectionReason && <p className="mt-3 text-sm text-danger">Motif du rejet : {e.rejectionReason}</p>}
+        {e.rejectionReason && <p className="mt-3 text-sm text-danger" role="note">Motif du rejet : {e.rejectionReason}</p>}
       </Section>
 
       <Section title="Pièces justificatives" description="PDF ou image ; chaque pièce porte son empreinte SHA-256.">
@@ -125,10 +140,18 @@ export function ExpenseDetailView({ id, backHref }: { id: string; backHref: stri
             ))}
           </ul>
         )}
-        {a?.canAttach && <AttachForm expenseId={e.id} onDone={refresh} />}
+        {a?.canAttach && (
+          <Actions>
+            <Button variant="outline" onClick={() => setModal("attach")}>
+              Rattacher une pièce
+            </Button>
+          </Actions>
+        )}
+        <AttachModal expenseId={e.id} open={modal === "attach"} onClose={close} onDone={refresh} />
       </Section>
 
-      <Section title="Circuit de validation">
+      <Section title="Circuit de validation" description="Séparation des tâches : chaque étape est faite par une personne différente, et inscrite au journal d'audit.">
+        <CircuitTimeline status={e.status} needsSecondSignature={e.needsSecondSignature} />
         {e.signatures.length === 0 ? (
           <p className="text-sm text-muted-foreground">En attente de validation.</p>
         ) : (
@@ -146,10 +169,21 @@ export function ExpenseDetailView({ id, backHref }: { id: string; backHref: stri
             ))}
           </ol>
         )}
-        {a?.canValidate && <ValidationForm expenseId={e.id} second={e.status === "A_CONTRESIGNER"} onDone={refresh} />}
+        {a?.canValidate && (
+          <Actions>
+            <Button onClick={() => setModal("approve")} data-testid="expense-approve">
+              {e.status === "A_CONTRESIGNER" ? "Contresigner" : "Valider"}
+            </Button>
+            <Button variant="outline" onClick={() => setModal("reject")} data-testid="expense-reject">
+              Rejeter
+            </Button>
+          </Actions>
+        )}
+        {a?.canValidate && modal === "approve" && <DecisionModal expenseId={e.id} decision="APPROVE" second={e.status === "A_CONTRESIGNER"} open onClose={close} onDone={refresh} />}
+        {a?.canValidate && modal === "reject" && <DecisionModal expenseId={e.id} decision="REJECT" second={e.status === "A_CONTRESIGNER"} open onClose={close} onDone={refresh} />}
       </Section>
 
-      <Section title="Paiement">
+      <Section title="Paiement" description="Saisie d'opérations faites ailleurs : la plateforme ne déplace aucun argent (pas de paiement en ligne).">
         {e.payments.length === 0 ? (
           <p className="text-sm text-muted-foreground">Aucun paiement.</p>
         ) : (
@@ -163,184 +197,282 @@ export function ExpenseDetailView({ id, backHref }: { id: string; backHref: stri
             ))}
           </ul>
         )}
-        {a?.canPay && <PaymentForm expenseId={e.id} currency={e.currency} onDone={refresh} />}
-        {a?.canReverse && <ReverseForm expenseId={e.id} onDone={refresh} />}
+        {(a?.canPay || a?.canReverse) && (
+          <Actions>
+            {a?.canPay && (
+              <Button onClick={() => setModal("pay")} data-testid="expense-pay">
+                Saisir le paiement
+              </Button>
+            )}
+            {a?.canReverse && (
+              <Button variant="danger" onClick={() => setModal("reverse")}>
+                Contre-passer le paiement
+              </Button>
+            )}
+          </Actions>
+        )}
+        {a?.canPay && modal === "pay" && <PaymentModal expenseId={e.id} amount={e.amount} currency={e.currency} open onClose={close} onDone={refresh} />}
+        {a?.canReverse && modal === "reverse" && <ReverseModal expenseId={e.id} open onClose={close} onDone={refresh} />}
       </Section>
     </div>
   );
 }
 
-function useAction(onDone: (data?: ExpenseDetail) => void) {
-  const { push } = useToast();
-  const [busy, setBusy] = useState(false);
-  async function run(call: () => Promise<{ data?: ExpenseDetail }>, success: string) {
-    setBusy(true);
-    try {
-      const res = await call();
-      push({ title: success, variant: "success" });
-      onDone(res.data);
-    } catch (error) {
-      push({ title: "Opération refusée", description: financeError(error), variant: "error" });
-    } finally {
-      setBusy(false);
-    }
-  }
-  return { busy, run };
-}
-
-function AttachForm({ expenseId, onDone }: { expenseId: string; onDone: (d?: ExpenseDetail) => void }) {
-  const { busy, run } = useAction(onDone);
+function AttachModal({ expenseId, open, onClose, onDone }: { expenseId: string; open: boolean; onClose: () => void; onDone: (d?: ExpenseDetail) => void }) {
+  const { busy, submit } = useFinanceSubmit();
   const [kind, setKind] = useState("FACTURE");
   const [file, setFile] = useState<File | null>(null);
+  const [errors, setErrors] = useState<FieldErrors>({});
   return (
-    <form
-      className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
-      onSubmit={(ev) => {
-        ev.preventDefault();
-        if (!file) return;
-        void run(async () => {
-          const documentId = await uploadPiece(file);
-          return apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/pieces`, { documentId, kind });
-        }, "Pièce rattachée");
-      }}
-    >
-      <div>
-        <Label htmlFor="piece-kind">Type de pièce</Label>
-        <Select id="piece-kind" value={kind} onChange={(e) => setKind(e.target.value)}>
-          {Object.entries(DOCUMENT_KIND_LABEL).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div>
-        <Label htmlFor="piece-file">Fichier (PDF ou image)</Label>
-        <Input id="piece-file" type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-      </div>
-      <Button type="submit" loading={busy} disabled={!file}>
-        Rattacher
-      </Button>
-    </form>
+    <FormModal open={open} onClose={onClose} formId="piece-form" title="Rattacher une pièce" description="Chaque pièce est conservée avec son empreinte SHA-256." submitLabel="Rattacher" busy={busy} size="sm">
+      <form
+        id="piece-form"
+        className="space-y-3"
+        noValidate
+        onSubmit={async (ev) => {
+          ev.preventDefault();
+          const fileError = validatePieceFile(file);
+          setErrors(fileError ? { file: fileError } : {});
+          if (fileError || !file) return;
+          const res = await submit(async () => {
+            const documentId = await uploadPiece(file);
+            return apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/pieces`, { documentId, kind });
+          }, "Pièce rattachée");
+          if (res) {
+            setFile(null);
+            onClose();
+            onDone(res.data);
+          }
+        }}
+      >
+        <div>
+          <Label htmlFor="piece-kind">Type de pièce</Label>
+          <Select id="piece-kind" value={kind} onChange={(e) => setKind(e.target.value)}>
+            {Object.entries(DOCUMENT_KIND_LABEL).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="piece-file">Fichier (PDF ou image)</Label>
+          <Input id="piece-file" type="file" accept="application/pdf,image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} {...errProps(errors, "file", "piece-file")} />
+          <FieldError id="piece-file-error" message={errors.file} />
+          <HelpText>L&apos;antivirus n&apos;est pas branché : la pièce est acceptée avec la mention « non analysé ».</HelpText>
+        </div>
+      </form>
+    </FormModal>
   );
 }
 
-function ValidationForm({ expenseId, second, onDone }: { expenseId: string; second: boolean; onDone: (d?: ExpenseDetail) => void }) {
-  const { busy, run } = useAction(onDone);
-  const [declared, setDeclared] = useState<"" | "none" | "interest">("");
+/** Rangée de boutons d'action d'une section : chaque saisie s'ouvre dans sa modale. */
+function Actions({ children }: { children: React.ReactNode }) {
+  return <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">{children}</div>;
+}
+
+function DecisionModal({
+  expenseId,
+  decision,
+  second,
+  open,
+  onClose,
+  onDone,
+}: {
+  expenseId: string;
+  decision: "APPROVE" | "REJECT";
+  second: boolean;
+  open: boolean;
+  onClose: () => void;
+  onDone: (d?: ExpenseDetail) => void;
+}) {
+  const { busy, submit } = useFinanceSubmit();
+  const [declared, setDeclared] = useState<ConflictDeclaration>("");
   const [statement, setStatement] = useState("");
   const [comment, setComment] = useState("");
-  const submit = (decision: "APPROVE" | "REJECT") =>
-    run(
-      () =>
-        apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/validation`, {
-          decision,
-          comment,
-          conflictOfInterest: declared ? { noConflict: declared === "none", statement } : undefined,
-        }),
-      decision === "APPROVE" ? (second ? "Seconde signature enregistrée" : "Dépense validée") : "Dépense rejetée",
-    );
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const reject = decision === "REJECT";
+  const approveLabel = second ? "Contresigner" : "Valider";
+  const formId = `decision-${decision.toLowerCase()}-form`;
   return (
-    <div className="mt-4 space-y-3 border-t border-border pt-4">
-      <fieldset>
-        <legend className="text-sm font-medium text-foreground">Déclaration de conflit d&apos;intérêts (obligatoire)</legend>
-        <label className="mt-2 flex items-start gap-2 text-sm">
-          <input type="radio" name="coi" className="mt-1" checked={declared === "none"} onChange={() => setDeclared("none")} />
-          Je déclare n&apos;avoir aucun intérêt personnel, familial ou financier dans cette dépense.
-        </label>
-        <label className="mt-1 flex items-start gap-2 text-sm">
-          <input type="radio" name="coi" className="mt-1" checked={declared === "interest"} onChange={() => setDeclared("interest")} />
-          J&apos;ai un intérêt dans cette dépense (je ne participerai pas à sa décision).
-        </label>
-        {declared === "interest" && (
-          <Textarea className="mt-2" aria-label="Nature de l'intérêt" value={statement} onChange={(e) => setStatement(e.target.value)} placeholder="Nature de l'intérêt" />
-        )}
-      </fieldset>
-      <div>
-        <Label htmlFor="validation-comment">Commentaire (obligatoire en cas de rejet)</Label>
-        <Textarea id="validation-comment" value={comment} onChange={(e) => setComment(e.target.value)} />
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Button onClick={() => void submit("APPROVE")} loading={busy} disabled={!declared}>
-          {second ? "Contresigner" : "Valider"}
-        </Button>
-        <Button variant="outline" onClick={() => void submit("REJECT")} loading={busy} disabled={!declared}>
-          Rejeter
-        </Button>
-      </div>
-    </div>
+    <FormModal
+      open={open}
+      onClose={onClose}
+      formId={formId}
+      title={reject ? "Rejeter la dépense" : second ? "Seconde signature" : "Valider la dépense"}
+      description={reject ? "Le rejet doit être motivé ; il est inscrit au journal d'audit." : "Votre décision est inscrite au journal d'audit."}
+      submitLabel={reject ? "Rejeter" : approveLabel}
+      submitVariant={reject ? "danger" : "primary"}
+      busy={busy}
+    >
+      <form
+        id={formId}
+        className="space-y-4"
+        noValidate
+        onSubmit={async (ev) => {
+          ev.preventDefault();
+          const e = validateDecision({ decision, declared, statement, comment });
+          setErrors(e);
+          if (Object.keys(e).length > 0) return;
+          const res = await submit(
+            () =>
+              apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/validation`, {
+                decision,
+                comment: comment.trim(),
+                conflictOfInterest: { noConflict: declared === "none", statement },
+              }),
+            reject ? "Dépense rejetée" : second ? "Seconde signature enregistrée" : "Dépense validée",
+          );
+          if (res) {
+            onClose();
+            onDone(res.data);
+          }
+        }}
+      >
+        <fieldset aria-describedby={errors.declared ? "coi-error" : undefined}>
+          <legend className="text-sm font-medium text-foreground">Déclaration de conflit d&apos;intérêts (obligatoire)</legend>
+          <label className="mt-2 flex items-start gap-2 text-sm">
+            <input type="radio" name={`coi-${decision}`} className="mt-1" checked={declared === "none"} onChange={() => setDeclared("none")} />
+            Je déclare n&apos;avoir aucun intérêt personnel, familial ou financier dans cette dépense.
+          </label>
+          <label className="mt-1 flex items-start gap-2 text-sm">
+            <input type="radio" name={`coi-${decision}`} className="mt-1" checked={declared === "interest"} onChange={() => setDeclared("interest")} />
+            J&apos;ai un intérêt dans cette dépense (je ne participerai pas à sa décision).
+          </label>
+          <FieldError id="coi-error" message={errors.declared} />
+          {declared === "interest" && (
+            <div className="mt-2">
+              <Textarea aria-label="Nature de l'intérêt" value={statement} onChange={(e) => setStatement(e.target.value)} placeholder="Nature de l'intérêt" {...errProps(errors, "statement", "coi-statement")} />
+              <FieldError id="coi-statement-error" message={errors.statement} />
+            </div>
+          )}
+        </fieldset>
+        <div>
+          <Label htmlFor={`${formId}-comment`}>{reject ? "Motif du rejet (obligatoire)" : "Commentaire (facultatif)"}</Label>
+          <Textarea id={`${formId}-comment`} value={comment} onChange={(e) => setComment(e.target.value)} {...errProps(errors, "comment", `${formId}-comment`)} />
+          <FieldError id={`${formId}-comment-error`} message={errors.comment} />
+        </div>
+      </form>
+    </FormModal>
   );
 }
 
-function PaymentForm({ expenseId, currency, onDone }: { expenseId: string; currency: string; onDone: (d?: ExpenseDetail) => void }) {
-  const { busy, run } = useAction(onDone);
+function PaymentModal({ expenseId, amount, currency, open, onClose, onDone }: { expenseId: string; amount: string; currency: string; open: boolean; onClose: () => void; onDone: (d?: ExpenseDetail) => void }) {
+  const { busy, submit } = useFinanceSubmit();
   const refs = useReferentials();
-  const [paidOn, setPaidOn] = useState(new Date().toISOString().slice(0, 10));
+  const today = new Date().toISOString().slice(0, 10);
+  const [paidOn, setPaidOn] = useState(today);
   const [means, setMeans] = useState("VIREMENT");
   const [accountId, setAccountId] = useState("");
   const [reference, setReference] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   return (
-    <form
-      className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-4"
-      onSubmit={(ev) => {
-        ev.preventDefault();
-        void run(() => apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/paiement`, { paidOn, means, accountId, reference }), "Paiement enregistré");
-      }}
-    >
-      <div>
-        <Label htmlFor="pay-date">Date</Label>
-        <Input id="pay-date" type="date" value={paidOn} onChange={(e) => setPaidOn(e.target.value)} required />
-      </div>
-      <div>
-        <Label htmlFor="pay-means">Moyen</Label>
-        <Select id="pay-means" value={means} onChange={(e) => setMeans(e.target.value)}>
-          {Object.entries(MEANS_LABEL).map(([k, v]) => (
-            <option key={k} value={k}>
-              {v}
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div>
-        <Label htmlFor="pay-account">Compte</Label>
-        <Select id="pay-account" value={accountId} onChange={(e) => setAccountId(e.target.value)} required>
-          <option value="">Choisir…</option>
-          {(refs.data?.accounts ?? []).map((acc) => (
-            <option key={acc.id} value={acc.id}>
-              {acc.code} · {acc.name} ({acc.currency})
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div>
-        <Label htmlFor="pay-ref">Référence</Label>
-        <Input id="pay-ref" value={reference} onChange={(e) => setReference(e.target.value)} />
-      </div>
-      <div className="sm:col-span-2 lg:col-span-4">
-        <Button type="submit" loading={busy} disabled={!accountId}>
-          Payer ({currency})
-        </Button>
-      </div>
-    </form>
+    <FormModal open={open} onClose={onClose} formId="pay-form" title="Saisir le paiement" description={`Dépense de ${formatMoney(amount, currency)}.`} submitLabel="Enregistrer le paiement" busy={busy}>
+      <form
+        id="pay-form"
+        className="grid gap-3 sm:grid-cols-2"
+        noValidate
+        onSubmit={async (ev) => {
+          ev.preventDefault();
+          const e = zodErrors(paymentSchema, { paidOn, accountId, reference });
+          setErrors(e);
+          if (Object.keys(e).length > 0) return;
+          const res = await submit(() => apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/paiement`, { paidOn, means, accountId, reference }), "Paiement enregistré");
+          if (res) {
+            onClose();
+            onDone(res.data);
+          }
+        }}
+      >
+        <div className="sm:col-span-2">
+          <NoPaymentNotice>Vous saisissez un paiement déjà effectué (virement, Mobile Money, chèque ou espèces).</NoPaymentNotice>
+        </div>
+        <div>
+          <Label htmlFor="pay-date">Date du paiement</Label>
+          <Input id="pay-date" type="date" max={today} value={paidOn} onChange={(e) => setPaidOn(e.target.value)} {...errProps(errors, "paidOn", "pay-date")} />
+          <FieldError id="pay-date-error" message={errors.paidOn} />
+        </div>
+        <div>
+          <Label htmlFor="pay-means">Moyen utilisé</Label>
+          <Select id="pay-means" value={means} onChange={(e) => setMeans(e.target.value)}>
+            {Object.entries(MEANS_LABEL).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="pay-account">Compte débité</Label>
+          <Select id="pay-account" value={accountId} onChange={(e) => setAccountId(e.target.value)} {...errProps(errors, "accountId", "pay-account")}>
+            <option value="">Choisir…</option>
+            {(refs.data?.accounts ?? []).map((acc) => (
+              <option key={acc.id} value={acc.id}>
+                {acc.code} · {acc.name} ({acc.currency})
+              </option>
+            ))}
+          </Select>
+          <FieldError id="pay-account-error" message={errors.accountId} />
+        </div>
+        <div>
+          <Label htmlFor="pay-ref">Référence de l&apos;opération</Label>
+          <Input id="pay-ref" value={reference} onChange={(e) => setReference(e.target.value)} maxLength={120} {...errProps(errors, "reference", "pay-ref")} />
+          <FieldError id="pay-ref-error" message={errors.reference} />
+        </div>
+      </form>
+    </FormModal>
   );
 }
 
-function ReverseForm({ expenseId, onDone }: { expenseId: string; onDone: (d?: ExpenseDetail) => void }) {
-  const { busy, run } = useAction(onDone);
+function ReverseModal({ expenseId, open, onClose, onDone }: { expenseId: string; open: boolean; onClose: () => void; onDone: (d?: ExpenseDetail) => void }) {
+  const { busy, submit } = useFinanceSubmit();
   const [reason, setReason] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   return (
-    <form
-      className="mt-4 space-y-2 border-t border-border pt-4"
-      onSubmit={(ev) => {
-        ev.preventDefault();
-        void run(() => apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/contrepassation`, { reason }), "Paiement contre-passé");
-      }}
-    >
-      <Label htmlFor="reverse-reason">Corriger une erreur : contre-passation (écriture inverse)</Label>
-      <Textarea id="reverse-reason" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Motif obligatoire" />
-      <Button type="submit" variant="danger" loading={busy} disabled={!reason.trim()}>
-        Contre-passer le paiement
-      </Button>
-    </form>
+    <FormModal open={open} onClose={onClose} formId="reverse-form" title="Contre-passer le paiement" description="Correction d'une erreur par écriture inverse : le paiement d'origine reste visible." submitLabel="Contre-passer" submitVariant="danger" busy={busy} size="sm">
+      <form
+        id="reverse-form"
+        className="space-y-3"
+        noValidate
+        onSubmit={async (ev) => {
+          ev.preventDefault();
+          const e = zodErrors(reversalSchema, { reason });
+          setErrors(e);
+          if (Object.keys(e).length > 0) return;
+          const res = await submit(() => apiClient.post<ExpenseDetail>(`/finances/depenses/${expenseId}/contrepassation`, { reason: reason.trim() }), "Paiement contre-passé");
+          if (res) {
+            onClose();
+            onDone(res.data);
+          }
+        }}
+      >
+        <NoPaymentNotice>La contre-passation corrige une saisie ; la plateforme ne restitue aucun argent.</NoPaymentNotice>
+        <div>
+          <Label htmlFor="reverse-reason">Motif (obligatoire)</Label>
+          <Textarea id="reverse-reason" value={reason} onChange={(e) => setReason(e.target.value)} {...errProps(errors, "reason", "reverse-reason")} />
+          <FieldError id="reverse-reason-error" message={errors.reason} />
+        </div>
+      </form>
+    </FormModal>
+  );
+}
+
+const STEP_STYLE: Record<CircuitState, string> = {
+  done: "border-success bg-success/10 text-foreground",
+  current: "border-primary bg-primary-50 text-foreground font-semibold",
+  todo: "border-border text-muted-foreground",
+  rejected: "border-danger bg-danger/5 text-danger font-semibold",
+};
+const STEP_STATE_LABEL: Record<CircuitState, string> = { done: "fait", current: "en cours", todo: "à venir", rejected: "rejetée" };
+
+function CircuitTimeline({ status, needsSecondSignature }: { status: string; needsSecondSignature: boolean }) {
+  return (
+    <ol className="mb-4 flex flex-wrap gap-2 text-xs" aria-label="Étapes du circuit" data-testid="expense-circuit">
+      {circuitSteps(status, needsSecondSignature).map((s) => (
+        <li key={s.key} className={`rounded-full border px-3 py-1 ${STEP_STYLE[s.state]}`} aria-current={s.state === "current" ? "step" : undefined}>
+          {s.label} <span className="font-normal">({STEP_STATE_LABEL[s.state]})</span>
+        </li>
+      ))}
+    </ol>
   );
 }

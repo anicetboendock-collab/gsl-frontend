@@ -25,7 +25,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { FieldError } from "@/components/ui/form-fields";
+import { FormError, QueryState } from "@/components/admin-programme/kit";
+import { hasErrors, validatePartnerDecision, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 
 interface Partner {
@@ -108,10 +112,11 @@ function PartnersView() {
   const [filters, setFilters] = useState({ admissibility: "", partnerType: "", engagementLevel: "", financial: "", q: "" });
   const [openId, setOpenId] = useState<string | null>(params.get("id"));
   const qs = query(filters);
-  const { data, isLoading } = useQuery({
+  const listQuery = useQuery({
     queryKey: ["admin", "partenaires-sponsors", qs],
     queryFn: async () => (await apiClient.get<Partner[]>(`/admin/partenaires-sponsors${qs}`)).data ?? [],
   });
+  const data = listQuery.data;
   const setFilter = (key: keyof typeof filters) => (value: string) => setFilters((f) => ({ ...f, [key]: value }));
 
   return (
@@ -153,8 +158,15 @@ function PartnersView() {
       </Card>
 
       <div className="space-y-3">
-        {isLoading && <Skeleton className="h-24" />}
-        {!isLoading && (data ?? []).length === 0 && <EmptyState title="Aucun dossier" description="Aucune fiche ne correspond aux filtres." />}
+        <QueryState
+          isLoading={listQuery.isLoading}
+          error={listQuery.error}
+          onRetry={() => void listQuery.refetch()}
+          isEmpty={(data ?? []).length === 0}
+          emptyTitle="Aucun dossier"
+          emptyDescription="Aucune fiche ne correspond aux filtres."
+          skeletonCount={2}
+        >
         {(data ?? []).map((p) => (
           <Card key={p.id}>
             <button
@@ -177,6 +189,7 @@ function PartnersView() {
             {openId === p.id && <PartnerDetail id={p.id} />}
           </Card>
         ))}
+        </QueryState>
       </div>
     </div>
   );
@@ -277,7 +290,7 @@ function PartnerDetail({ id }: { id: string }) {
 
 function PartnerDecision({ p, onSaved }: { p: Partner; onSaved: () => void }) {
   const { push } = useToast();
-  const [form, setForm] = useState({
+  const initial = () => ({
     admissibility: p.admissibility,
     engagementConfirmed: p.engagementConfirmed,
     reputationCheck: p.reputationCheck,
@@ -287,23 +300,33 @@ function PartnerDecision({ p, onSaved }: { p: Partner; onSaved: () => void }) {
     adminNotes: p.adminNotes,
     notify: true,
   });
+  const [form, setForm] = useState(initial);
+  const [open, setOpen] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const set = (key: keyof typeof form) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
 
+  function openModal() {
+    setForm(initial());
+    setErrors({});
+    setSubmitError(null);
+    setOpen(true);
+  }
+
   async function save() {
-    if (!form.admissibility) {
-      push({ variant: "error", title: "Choisissez la recevabilité" });
-      return;
-    }
     setBusy(true);
+    setSubmitError(null);
     try {
       await apiClient.post(`/admin/partenaires-sponsors/${p.id}/decision`, {
         ...form,
         conflictBlocking: form.conflictBlocking === "" ? null : form.conflictBlocking === "true",
       });
       push({ variant: "success", title: "Cadre réservé à GCL enregistré" });
+      setOpen(false);
       onSaved();
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
     } finally {
       setBusy(false);
@@ -313,47 +336,102 @@ function PartnerDecision({ p, onSaved }: { p: Partner; onSaved: () => void }) {
   return (
     <div className="space-y-3 rounded-lg border border-border bg-surface-muted/40 p-3">
       <h3 className="text-sm font-semibold text-foreground">Cadre réservé à GCL (usage interne)</h3>
-      {p.decidedAt && (
+      {p.decidedAt ? (
         <p className="text-xs text-muted-foreground">
           Dernière décision : {formatDateTime(p.decidedAt)} {p.decidedByName ? `par ${p.decidedByName}` : ""}
         </p>
+      ) : (
+        <p className="text-xs text-muted-foreground">Aucune décision enregistrée : le dossier est en attente d&apos;examen.</p>
       )}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <ChoiceSelect id={`padm-${p.id}`} label="Recevabilité" options={ADMISSIBILITY} value={form.admissibility} onChange={set("admissibility")} />
-        <ChoiceSelect
-          id={`peng-${p.id}`}
-          label="Niveau d'engagement confirmé"
-          options={ENGAGEMENT_CONFIRMED}
-          value={form.engagementConfirmed}
-          onChange={set("engagementConfirmed")}
-        />
-        <ChoiceSelect id={`prep-${p.id}`} label="Vérification réputationnelle" options={REPUTATION_CHECKS} value={form.reputationCheck} onChange={set("reputationCheck")} />
-        <ChoiceSelect
-          id={`pcon-${p.id}`}
-          label="Conflit d'intérêts jugé bloquant"
-          options={[
-            { value: "true", label: "Oui" },
-            { value: "false", label: "Non" },
-          ]}
-          value={form.conflictBlocking}
-          onChange={set("conflictBlocking")}
-        />
-        {form.reputationCheck === "RESERVES" && (
-          <NotesField id={`pres-${p.id}`} label="Réserves (préciser)" value={form.reputationReserves} onChange={set("reputationReserves")} />
-        )}
-        <NotesField id={`pfu-${p.id}`} label="Suite donnée" value={form.followUp} onChange={set("followUp")} />
-        <NotesField id={`pnotes-${p.id}`} label="Notes internes" value={form.adminNotes} onChange={set("adminNotes")} max={5000} />
-        <div className="min-w-0 sm:col-span-2">
-          <Label htmlFor={`pnotify-${p.id}`}>Prévenir le candidat</Label>
-          <Select id={`pnotify-${p.id}`} value={form.notify ? "1" : "0"} onChange={(e) => setForm((f) => ({ ...f, notify: e.target.value === "1" }))}>
-            <option value="1">Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)</option>
-            <option value="0">Non</option>
-          </Select>
-        </div>
-      </div>
-      <Button size="sm" onClick={save} loading={busy} disabled={Boolean(p.anonymizedAt)}>
-        Enregistrer la décision
+      {p.followUp && (
+        <p className="whitespace-pre-line break-words text-sm text-foreground">
+          <span className="font-medium">Motif / suite donnée : </span>
+          {p.followUp}
+        </p>
+      )}
+      <Button size="sm" onClick={openModal} disabled={Boolean(p.anonymizedAt)}>
+        Saisir la décision
       </Button>
+
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Cadre réservé à GCL"
+        description={`${p.reference} : décision interne sur la recevabilité du dossier.`}
+        size="lg"
+        submitLabel="Enregistrer la décision"
+        submitting={busy}
+        onSubmit={save}
+        steps={[
+          {
+            id: "examen",
+            label: "Examen",
+            validate: () => {
+              const found = validatePartnerDecision({ ...form, followUp: "x".repeat(10) });
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <ChoiceSelect id={`padm-${p.id}`} label="Recevabilité" options={ADMISSIBILITY} value={form.admissibility} onChange={set("admissibility")} />
+                  <FieldError message={errors.admissibility} />
+                </div>
+                <ChoiceSelect
+                  id={`peng-${p.id}`}
+                  label="Niveau d'engagement confirmé"
+                  options={ENGAGEMENT_CONFIRMED}
+                  value={form.engagementConfirmed}
+                  onChange={set("engagementConfirmed")}
+                />
+                <ChoiceSelect id={`prep-${p.id}`} label="Vérification réputationnelle" options={REPUTATION_CHECKS} value={form.reputationCheck} onChange={set("reputationCheck")} />
+                <ChoiceSelect
+                  id={`pcon-${p.id}`}
+                  label="Conflit d'intérêts jugé bloquant"
+                  options={[
+                    { value: "true", label: "Oui" },
+                    { value: "false", label: "Non" },
+                  ]}
+                  value={form.conflictBlocking}
+                  onChange={set("conflictBlocking")}
+                />
+                {form.reputationCheck === "RESERVES" && (
+                  <div className="sm:col-span-2">
+                    <NotesField id={`pres-${p.id}`} label="Réserves (préciser)" value={form.reputationReserves} onChange={set("reputationReserves")} />
+                    <FieldError message={errors.reputationReserves} />
+                  </div>
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "motif",
+            label: "Motif et notification",
+            validate: () => {
+              const found = validatePartnerDecision(form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="space-y-3">
+                <div>
+                  <NotesField id={`pfu-${p.id}`} label="Motif de la décision et suite donnée (obligatoire)" value={form.followUp} onChange={set("followUp")} />
+                  <FieldError message={errors.followUp ?? errors.admissibility} />
+                </div>
+                <NotesField id={`pnotes-${p.id}`} label="Notes internes" value={form.adminNotes} onChange={set("adminNotes")} max={5000} />
+                <div className="min-w-0">
+                  <Label htmlFor={`pnotify-${p.id}`}>Prévenir le candidat</Label>
+                  <Select id={`pnotify-${p.id}`} value={form.notify ? "1" : "0"} onChange={(e) => setForm((f) => ({ ...f, notify: e.target.value === "1" }))}>
+                    <option value="1">Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)</option>
+                    <option value="0">Non</option>
+                  </Select>
+                </div>
+                <FormError message={submitError} />
+              </div>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

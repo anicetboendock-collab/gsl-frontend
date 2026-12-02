@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Send, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
+import { validateSubmission } from "@/lib/kyu/forms";
 import { formatDate, PIECE_LABELS } from "@/lib/kyu/labels";
 import type { KyuApplicantDossier, KyuApplicantStatus, KyuConfiguration, KyuIssue } from "@/lib/kyu/types";
 import { IssueList, ReadRow, StepIntro } from "@/components/kyu/journey/common";
@@ -111,14 +112,25 @@ export function DossierSummary({ dossier, config }: { dossier: KyuApplicantDossi
 const TOTP_HELP = "Code de votre application d'authentification (6 chiffres). Un même code ne sert qu'une fois : attendez le suivant si besoin.";
 
 /** Declaration sur l'honneur (KYU-INS-08) + re-authentification TOTP (KYU-INS-09), puis soumission (T1) ou reponse a un complement (T6). */
+/** Commandes exposées à la modale du parcours, dont le pied de page porte le bouton d'envoi. */
+export interface SubmitControls {
+  /** Contrôle la déclaration et le code ; affiche l'erreur dans le panneau. Vrai si l'envoi peut être confirmé. */
+  check: () => boolean;
+  /** Envoie la soumission (appel inchangé). Vrai si le dossier est parti. */
+  submit: () => Promise<boolean>;
+}
+
 export function SubmitPanel({
   dossier,
   label,
   onSubmitted,
+  registerControls,
 }: {
   dossier: KyuApplicantDossier;
   label: string;
   onSubmitted: (status: KyuApplicantStatus) => void;
+  /** Si fourni, le bouton d'envoi est celui de la modale : le panneau ne montre pas le sien. */
+  registerControls?: (controls: SubmitControls | null) => void;
 }) {
   const { push } = useToast();
   const [accepted, setAccepted] = useState(false);
@@ -127,13 +139,16 @@ export function SubmitPanel({
   const [blocking, setBlocking] = useState<KyuIssue[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  async function submit() {
+  function check(): boolean {
     setError(null);
     setBlocking([]);
-    if (!/^\d{6}$/.test(code)) {
-      setError("Saisissez le code à 6 chiffres de votre application d'authentification.");
-      return;
-    }
+    const problem = validateSubmission({ accepted, code });
+    if (problem) setError(problem);
+    return !problem;
+  }
+
+  async function submit(): Promise<boolean> {
+    if (!check()) return false;
     setBusy(true);
     try {
       const res = await apiClient.post<KyuApplicantStatus>("/kyu/demandeur/soumission", {
@@ -143,6 +158,7 @@ export function SubmitPanel({
       });
       push({ title: "Dossier envoyé", description: "Vous recevrez une décision dans les 72 heures.", variant: "success" });
       onSubmitted(res.data!);
+      return true;
     } catch (e) {
       if (e instanceof ApiClientError && e.code === "KYU_SUBMISSION_BLOCKED") {
         setBlocking(((e.details?.issues as KyuIssue[] | undefined) ?? []).map((i) => i));
@@ -153,10 +169,16 @@ export function SubmitPanel({
         setError(errorMessage(e));
       }
       setCode("");
+      return false;
     } finally {
       setBusy(false);
     }
   }
+
+  useEffect(() => {
+    registerControls?.({ check, submit });
+    return () => registerControls?.(null);
+  });
 
   return (
     <Card>
@@ -191,9 +213,11 @@ export function SubmitPanel({
             />
             <p className="mt-1 text-xs text-muted-foreground">{TOTP_HELP}</p>
           </div>
-          <Button type="button" size="lg" disabled={!accepted} loading={busy} onClick={() => void submit()}>
-            <Send className="h-4 w-4" /> {label}
-          </Button>
+          {!registerControls && (
+            <Button type="button" size="lg" disabled={!accepted} loading={busy} onClick={() => void submit()}>
+              <Send className="h-4 w-4" /> {label}
+            </Button>
+          )}
         </div>
         {error && (
           <p role="alert" className="text-sm text-danger">
@@ -210,10 +234,12 @@ export function StepRecap({
   dossier,
   config,
   onSubmitted,
+  registerControls,
 }: {
   dossier: KyuApplicantDossier;
   config: KyuConfiguration;
   onSubmitted: (status: KyuApplicantStatus) => void;
+  registerControls?: (controls: SubmitControls | null) => void;
 }) {
   const issues = dossier.steps.slice(1, 6).flatMap((s) => s.issues.map((i) => ({ ...i, message: `Étape ${s.step} : ${i.message}` })));
   const accountIncomplete = !dossier.steps[0]?.complete;
@@ -226,7 +252,7 @@ export function StepRecap({
       {accountIncomplete && <IssueList issues={[{ field: "account", message: "Étape 1 : terminez la vérification de votre compte." }]} />}
       <IssueList issues={issues} title="Votre dossier est incomplet" />
       <DossierSummary dossier={dossier} config={config} />
-      {dossier.canSubmit && <SubmitPanel dossier={dossier} label="Soumettre mon dossier" onSubmitted={onSubmitted} />}
+      {dossier.canSubmit && <SubmitPanel dossier={dossier} label="Soumettre mon dossier" onSubmitted={onSubmitted} registerControls={registerControls} />}
     </div>
   );
 }

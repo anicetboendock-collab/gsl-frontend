@@ -28,6 +28,8 @@ export interface FormFieldDef {
   helpText?: string;
   /** Profils de candidat concernes (etudiant, chercheur) ; absent : tous. */
   profiles?: ApplicantProfile[];
+  /** Étape de la modale à laquelle appartient le champ (facultatif ; sans section, découpage automatique). */
+  section?: string;
 }
 
 export type ApplicantProfile = "STUDENT" | "RESEARCHER";
@@ -44,6 +46,7 @@ export const formFieldDefSchema: z.ZodType<FormFieldDef> = z.object({
   maxLength: z.number().int().positive().max(10000).optional(),
   helpText: z.string().max(500).optional(),
   profiles: z.array(z.enum(["STUDENT", "RESEARCHER"])).optional(),
+  section: z.string().min(1).max(60).optional(),
 });
 
 export const formSchemaSchema = z.array(formFieldDefSchema).max(50);

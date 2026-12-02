@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Gavel, History, Settings2 } from "lucide-react";
+import { ArrowLeft, Gavel, History, Pencil, Settings2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import {
@@ -290,7 +291,16 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
   const [sourcePrecision, setSourcePrecision] = useState(fiche.sourcePrecision ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const locked = fiche.status === "DRAFT";
+  const checkDecision = () => {
+    if (!decision) {
+      setError("Choisissez la recevabilité.");
+      return false;
+    }
+    setError(null);
+    return true;
+  };
 
   async function save() {
     if (!decision) {
@@ -310,6 +320,7 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
       if (res.data) queryClient.setQueryData(["admin", "fiche-enregistrement", fiche.id], res.data);
       void queryClient.invalidateQueries({ queryKey: ["admin", "fiches-enregistrement"] });
       push({ title: "Décision enregistrée", description: "Le candidat en est informé.", variant: "success" });
+      setOpen(false);
     } catch (err) {
       push({ title: "Décision impossible", description: errorMessage(err), variant: "error" });
     } finally {
@@ -332,6 +343,31 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
       </CardHeader>
       <CardContent className="space-y-5">
         {locked && <FicheNote text="Fiche en brouillon : la décision sera possible après sa soumission." />}
+        <p className="text-sm text-foreground" data-testid="fiche-review-current">
+          Recevabilité actuelle :{" "}
+          <span className="font-medium">
+            {reviewDefinition.decisions.find((d) => d.value === fiche.review.decision)?.label ?? "Pas encore décidée"}
+          </span>
+        </p>
+        <Button type="button" onClick={() => { setError(null); setOpen(true); }} disabled={locked} data-testid="fiche-review-open">
+          <Pencil className="h-4 w-4" aria-hidden="true" /> Examiner et décider
+        </Button>
+        <MultiStepModal
+          open={open}
+          onClose={() => setOpen(false)}
+          size="lg"
+          title="Cadre réservé à GCL"
+          description="Recevabilité, cadre interne, puis suite donnée et message au candidat. Chaque enregistrement est journalisé."
+          submitLabel="Enregistrer la décision"
+          submitting={saving}
+          onSubmit={save}
+          steps={[
+            {
+              id: "recevabilite",
+              label: "Recevabilité",
+              validate: checkDecision,
+              content: (
+                <div className="space-y-5">
         <fieldset className="min-w-0" disabled={locked}>
           <legend className="mb-2 text-sm font-medium text-foreground">Recevabilité</legend>
           <div className="flex flex-wrap gap-2" role="radiogroup">
@@ -374,6 +410,13 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
           </div>
         )}
 
+                </div>
+              ),
+            },
+            {
+              id: "cadre",
+              label: "Cadre interne",
+              content: (
         <div className="grid gap-5 lg:grid-cols-2">
           {reviewDefinition.fields.map((field) => (
             <FicheField
@@ -387,6 +430,13 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
           ))}
         </div>
 
+              ),
+            },
+            {
+              id: "suite",
+              label: "Suite et message",
+              content: (
+                <div className="space-y-5">
         <div>
           <Label htmlFor="review-follow-up">Suite donnée</Label>
           <Textarea id="review-follow-up" rows={3} value={followUp} maxLength={5000} disabled={locked} onChange={(e) => setFollowUp(e.target.value)} />
@@ -397,9 +447,11 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
           <Textarea id="review-message" rows={3} value={message} maxLength={3000} disabled={locked} onChange={(e) => setMessage(e.target.value)} />
           <HelpText>Joint à la notification de la décision (application et e-mail) et affiché sur sa fiche.</HelpText>
         </div>
-        <Button onClick={() => void save()} loading={saving} disabled={locked} data-testid="fiche-review-submit">
-          Enregistrer la décision
-        </Button>
+                </div>
+              ),
+            },
+          ]}
+        />
 
         {fiche.history.length > 0 && (
           <div className="border-t border-border pt-4">

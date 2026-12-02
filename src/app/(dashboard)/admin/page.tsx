@@ -3,15 +3,6 @@
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import {
   Inbox,
   CheckCircle2,
   Send,
@@ -27,9 +18,10 @@ import {
 } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import type { FollowUpKpis } from "@/lib/followup";
+import { BreakdownChart, IndicatorCard, ReportState, StatusBar } from "@/components/reporting";
+import { formatNumber, formatUsd } from "@/lib/reporting";
 
 interface KpiResponse {
   pipeline: {
@@ -44,18 +36,8 @@ interface KpiResponse {
   byGuichet: { guichet: { id: string; name: string; code: string }; projectsCount: number }[];
 }
 
-const BAR_COLOR = "#0050b8";
-
-function formatNumber(value: number) {
-  return value.toLocaleString("fr-FR");
-}
-
-function formatCurrency(value: number) {
-  return `${value.toLocaleString("fr-FR")} USD`;
-}
-
 export default function AdminDashboardPage() {
-  const { data: kpi, isLoading } = useQuery({
+  const { data: kpi, isLoading, isError } = useQuery({
     queryKey: ["admin", "kpi"],
     queryFn: async () => {
       const res = await apiClient.get<KpiResponse>("/reporting/kpi");
@@ -85,12 +67,22 @@ export default function AdminDashboardPage() {
     queryFn: async () => (await apiClient.get<FollowUpKpis>("/admin/suivis/indicateurs")).data ?? null,
   });
 
-  const byGuichet = [...(kpi?.byGuichet ?? [])].sort((a, b) => b.projectsCount - a.projectsCount);
-  const chartData = byGuichet.map((row) => ({
-    name: row.guichet.code,
-    fullName: row.guichet.name,
-    projets: row.projectsCount,
+  const breakdown = (kpi?.byGuichet ?? []).map((row) => ({
+    key: row.guichet.id,
+    label: `${row.guichet.code} · ${row.guichet.name}`,
+    value: row.projectsCount,
   }));
+  const pipeline = kpi?.pipeline;
+  const pipelineStatus = pipeline
+    ? [
+        { key: "validated", label: "Candidatures validées", value: pipeline.applicationsValidated },
+        {
+          key: "pending",
+          label: "Candidatures non validées",
+          value: Math.max(0, pipeline.applicationsReceived - pipeline.applicationsValidated),
+        },
+      ]
+    : [];
 
   return (
     <div className="space-y-8">
@@ -103,57 +95,57 @@ export default function AdminDashboardPage() {
 
       <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={Inbox}
             label="Candidatures reçues"
             value={isLoading ? undefined : kpi?.pipeline.applicationsReceived}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={CheckCircle2}
             label="Candidatures validées"
             value={isLoading ? undefined : kpi?.pipeline.applicationsValidated}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={Send}
             label="Projets soumis"
             value={isLoading ? undefined : kpi?.pipeline.projectsSubmitted}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={BadgeCheck}
             label="Projets validés"
             value={isLoading ? undefined : kpi?.pipeline.projectsValidated}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={Building2}
             label="MPME créées"
             value={isLoading ? undefined : kpi?.entrepreneurship.smesCreated}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={Briefcase}
             label="Emplois créés"
             value={isLoading ? undefined : kpi?.entrepreneurship.jobsCreated}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={Wallet}
             label="Financement approuvé"
             value={isLoading ? undefined : kpi?.finance.fundingApproved}
-            format={formatCurrency}
+            format={formatUsd}
           />
         </RevealItem>
         <RevealItem>
-          <StatCard
+          <IndicatorCard
             icon={Rocket}
             label="Projets financés"
             value={isLoading ? undefined : kpi?.impact.projectsFunded}
@@ -168,62 +160,30 @@ export default function AdminDashboardPage() {
             <CardDescription>Nombre de projets déposés dans chaque guichet sectoriel.</CardDescription>
           </CardHeader>
           <CardContent>
-            {isLoading ? (
-              <Skeleton className="h-72 w-full" />
-            ) : chartData.length === 0 ? (
-              <EmptyState title="Aucune donnée disponible" description="Aucun projet n'a encore été déposé." />
-            ) : (
-              <div className="h-[26rem] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={chartData}
-                    layout="vertical"
-                    margin={{ top: 4, right: 24, bottom: 4, left: 4 }}
-                    barCategoryGap={10}
-                  >
-                    <CartesianGrid horizontal={false} stroke="hsl(var(--border))" />
-                    <XAxis
-                      type="number"
-                      tickLine={false}
-                      axisLine={false}
-                      tick={{ fill: "currentColor", fontSize: 12 }}
-                      className="text-muted-foreground"
-                      allowDecimals={false}
-                    />
-                    <YAxis
-                      type="category"
-                      dataKey="name"
-                      tickLine={false}
-                      axisLine={false}
-                      width={90}
-                      tick={{ fill: "currentColor", fontSize: 12 }}
-                      className="text-muted-foreground"
-                    />
-                    <Tooltip
-                      cursor={{ fill: "hsl(var(--surface-muted))" }}
-                      content={({ active, payload }) => {
-                        if (!active || !payload?.length) return null;
-                        const row = payload[0]?.payload as (typeof chartData)[number] | undefined;
-                        if (!row) return null;
-                        return (
-                          <div className="rounded-lg border border-border bg-surface px-3 py-2 text-xs shadow-lg">
-                            <p className="font-medium text-foreground">{row.fullName}</p>
-                            <p className="mt-0.5 text-muted-foreground">
-                              {formatNumber(row.projets)} projet(s)
-                            </p>
-                          </div>
-                        );
-                      }}
-                    />
-                    <Bar dataKey="projets" fill={BAR_COLOR} radius={[0, 4, 4, 0]} maxBarSize={22} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            )}
+            <ReportState
+              isLoading={isLoading}
+              isError={isError}
+              isEmpty={breakdown.length === 0}
+              emptyDescription="Aucun projet n'a encore été déposé."
+            >
+              <BreakdownChart title="Projets par guichet" unit="projet(s)" items={breakdown} testId="admin-by-guichet" />
+            </ReportState>
           </CardContent>
         </Card>
 
         <div className="space-y-5">
+          <Card>
+            <CardHeader>
+              <CardTitle>Candidatures</CardTitle>
+              <CardDescription>Validées parmi les candidatures reçues.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ReportState isLoading={isLoading} isError={isError} isEmpty={!pipeline || pipeline.applicationsReceived === 0} emptyTitle="Aucune candidature reçue">
+                <StatusBar title="Candidatures" items={pipelineStatus} testId="admin-candidatures-status" />
+              </ReportState>
+            </CardContent>
+          </Card>
+
           <Link href="/admin/suivi" data-testid="admin-home-suivi">
             <Card className="transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
               <CardContent className="flex items-center gap-4 p-5">
@@ -281,33 +241,5 @@ export default function AdminDashboardPage() {
         </div>
       </div>
     </div>
-  );
-}
-
-function StatCard({
-  icon: Icon,
-  label,
-  value,
-  format = formatNumber,
-}: {
-  icon: typeof Inbox;
-  label: string;
-  value?: number;
-  format?: (value: number) => string;
-}) {
-  return (
-    <Card>
-      <CardContent className="flex items-center gap-4 p-5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
-          <Icon className="h-5 w-5" />
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-2xl font-bold text-foreground">
-            {value === undefined ? "–" : format(value)}
-          </p>
-          <p className="text-xs text-muted-foreground">{label}</p>
-        </div>
-      </CardContent>
-    </Card>
   );
 }

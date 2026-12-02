@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, HelpText, Input, Label, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { errorMessage, useGrid } from "@/components/arbitrage/queries";
 import { formatDate, formatScore, toNumber, type Criterion, type GridCode } from "@/lib/arbitrage";
@@ -35,6 +36,13 @@ export default function AdminGrillePage() {
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
   if (!grid) return <EmptyState title="Grille introuvable" description={error ? errorMessage(error) : undefined} />;
+
+  function closeEditor() {
+    setEditing(false);
+    setEdits({});
+    setNote("");
+    setFormError(undefined);
+  }
 
   function set(ref: string, field: keyof Editable, value: string | boolean) {
     setEdits((prev) => ({ ...prev, [ref]: { ...prev[ref], [field]: value } }));
@@ -95,47 +103,89 @@ export default function AdminGrillePage() {
             </p>
           </div>
           {!editing && (
-            <Button onClick={() => setEditing(true)}>
+            <Button onClick={() => setEditing(true)} data-testid="grid-edit-open">
               <Pencil className="h-4 w-4" /> Préparer une nouvelle version
             </Button>
           )}
         </div>
       </div>
 
-      {editing && (
-        <Card className="sticky top-2 z-10">
-          <CardContent className="space-y-3 p-5">
-            <div className="flex flex-wrap items-center gap-4 text-sm">
-              <span>
-                Total : <strong className={Math.abs(total - maxTotal) > 0.001 ? "text-danger" : "text-success"}>{formatScore(total)}</strong> /{" "}
-                {formatScore(maxTotal)}
-              </span>
-              <span className="text-muted-foreground">{Object.keys(changes()).length} critère(s) modifié(s)</span>
-            </div>
-            <div>
-              <Label htmlFor="grid-note">Note de version</Label>
-              <Textarea id="grid-note" className="min-h-[64px]" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} />
-              <HelpText>Motif de la révision, tracé dans le journal d&apos;audit.</HelpText>
-              <FieldError message={formError} />
-            </div>
-            <div className="flex gap-2">
-              <Button onClick={publish} loading={busy}>
-                <Save className="h-4 w-4" /> Publier la version {grid.version + 1}
-              </Button>
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setEditing(false);
-                  setEdits({});
-                  setFormError(undefined);
-                }}
-              >
-                Annuler
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+      <Modal
+        open={editing}
+        onClose={closeEditor}
+        locked={busy}
+        size="lg"
+        title={`Nouvelle version de la grille ${grid.code}`}
+        description="Modifiez les critères, gardez le même total, puis motivez la révision."
+        footer={
+          <>
+            <Button variant="ghost" onClick={closeEditor} disabled={busy} className="text-muted-foreground">
+              Annuler
+            </Button>
+            <Button onClick={publish} loading={busy}>
+              <Save className="h-4 w-4" /> Publier la version {grid.version + 1}
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-4 text-sm">
+            <span>
+              Total : <strong className={Math.abs(total - maxTotal) > 0.001 ? "text-danger" : "text-success"}>{formatScore(total)}</strong> /{" "}
+              {formatScore(maxTotal)}
+            </span>
+            <span className="text-muted-foreground">{Object.keys(changes()).length} critère(s) modifié(s)</span>
+          </div>
+          {grid.pillars.map((p) => (
+            <section key={p.id} aria-label={p.title}>
+              <h3 className="mb-2 font-sans text-sm font-semibold text-foreground">
+                {p.code} · {p.title}
+              </h3>
+              <div className="divide-y divide-border">
+                {p.criteria.map((c) => {
+                  const e = edits[c.ref] ?? {};
+                  return (
+                <div key={c.id} className="grid gap-3 py-4 first:pt-0 lg:grid-cols-6">
+                      <div className="lg:col-span-4">
+                        <Label htmlFor={`label-${c.ref}`}>
+                          <span className="font-mono text-kicker">{c.ref}</span> : libellé
+                        </Label>
+                        <Input id={`label-${c.ref}`} value={e.label ?? c.label} onChange={(ev) => set(c.ref, "label", ev.target.value)} />
+                      </div>
+                      <div>
+                        <Label htmlFor={`max-${c.ref}`}>Points max</Label>
+                        <Input id={`max-${c.ref}`} type="number" min={0} step="0.5" value={e.maxPoints ?? c.maxPoints} onChange={(ev) => set(c.ref, "maxPoints", ev.target.value)} />
+                      </div>
+                      <label className="flex items-end gap-2 pb-2 text-sm">
+                        <input type="checkbox" checked={e.isLock ?? c.isLock} onChange={(ev) => set(c.ref, "isLock", ev.target.checked)} />
+                        Critère verrou
+                      </label>
+                      <div className="lg:col-span-3">
+                        <Label htmlFor={`scale-${c.ref}`}>Barème</Label>
+                        <Textarea id={`scale-${c.ref}`} className="min-h-[64px]" value={e.scale ?? c.scale} onChange={(ev) => set(c.ref, "scale", ev.target.value)} />
+                      </div>
+                      <div className="lg:col-span-2">
+                        <Label htmlFor={`proof-${c.ref}`}>Preuve attendue</Label>
+                        <Textarea id={`proof-${c.ref}`} className="min-h-[64px]" value={e.proof ?? c.proof} onChange={(ev) => set(c.ref, "proof", ev.target.value)} />
+                      </div>
+                      <div>
+                        <Label htmlFor={`body-${c.ref}`}>Organe de contrôle</Label>
+                        <Textarea id={`body-${c.ref}`} className="min-h-[64px]" value={e.controlBody ?? c.controlBody} onChange={(ev) => set(c.ref, "controlBody", ev.target.value)} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+          <div>
+            <Label htmlFor="grid-note">Note de version (obligatoire, 10 caractères minimum)</Label>
+            <Textarea id="grid-note" className="min-h-[64px]" value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} />
+            <HelpText>Motif de la révision, tracé dans le journal d&apos;audit.</HelpText>
+            <FieldError message={formError} />
+          </div>
+        </div>
+      </Modal>
 
       {grid.pillars.map((p) => (
         <Card key={p.id}>
@@ -149,37 +199,7 @@ export default function AdminGrillePage() {
           </CardHeader>
           <CardContent className="divide-y divide-border">
             {p.criteria.map((c) => {
-              const e = edits[c.ref] ?? {};
-              return editing ? (
-                <div key={c.id} className="grid gap-3 py-4 first:pt-0 lg:grid-cols-6">
-                  <div className="lg:col-span-4">
-                    <Label htmlFor={`label-${c.ref}`}>
-                      <span className="font-mono text-kicker">{c.ref}</span> : libellé
-                    </Label>
-                    <Input id={`label-${c.ref}`} value={e.label ?? c.label} onChange={(ev) => set(c.ref, "label", ev.target.value)} />
-                  </div>
-                  <div>
-                    <Label htmlFor={`max-${c.ref}`}>Points max</Label>
-                    <Input id={`max-${c.ref}`} type="number" min={0} step="0.5" value={e.maxPoints ?? c.maxPoints} onChange={(ev) => set(c.ref, "maxPoints", ev.target.value)} />
-                  </div>
-                  <label className="flex items-end gap-2 pb-2 text-sm">
-                    <input type="checkbox" checked={e.isLock ?? c.isLock} onChange={(ev) => set(c.ref, "isLock", ev.target.checked)} />
-                    Critère verrou
-                  </label>
-                  <div className="lg:col-span-3">
-                    <Label htmlFor={`scale-${c.ref}`}>Barème</Label>
-                    <Textarea id={`scale-${c.ref}`} className="min-h-[64px]" value={e.scale ?? c.scale} onChange={(ev) => set(c.ref, "scale", ev.target.value)} />
-                  </div>
-                  <div className="lg:col-span-2">
-                    <Label htmlFor={`proof-${c.ref}`}>Preuve attendue</Label>
-                    <Textarea id={`proof-${c.ref}`} className="min-h-[64px]" value={e.proof ?? c.proof} onChange={(ev) => set(c.ref, "proof", ev.target.value)} />
-                  </div>
-                  <div>
-                    <Label htmlFor={`body-${c.ref}`}>Organe de contrôle</Label>
-                    <Textarea id={`body-${c.ref}`} className="min-h-[64px]" value={e.controlBody ?? c.controlBody} onChange={(ev) => set(c.ref, "controlBody", ev.target.value)} />
-                  </div>
-                </div>
-              ) : (
+              return (
                 <div key={c.id} className="grid gap-2 py-4 text-sm first:pt-0 lg:grid-cols-[1fr_120px]">
                   <div>
                     <p className="font-medium text-foreground">

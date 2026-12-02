@@ -12,6 +12,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal, MotifModal } from "@/components/admin/motif-modal";
+import { appendMotifToNotes } from "@/lib/admin-motif";
 
 interface SolicitationReport {
   id: string;
@@ -49,7 +51,7 @@ function ReportsView() {
   const params = useSearchParams();
   const [status, setStatus] = useState("");
   const [openId, setOpenId] = useState<string | null>(params.get("id"));
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "sollicitations", status],
     queryFn: async () => (await apiClient.get<SolicitationReport[]>(`/admin/sollicitations${query({ status })}`)).data ?? [],
   });
@@ -78,7 +80,18 @@ function ReportsView() {
       </Card>
       <div className="space-y-3">
         {isLoading && <Skeleton className="h-24" />}
-        {!isLoading && (data ?? []).length === 0 && <EmptyState title="Aucun signalement" description="Aucun signalement ne correspond aux filtres." />}
+        {isError && (
+          <EmptyState
+            title="Chargement impossible"
+            description="Les signalements n'ont pas pu être récupérés."
+            action={
+              <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
+        )}
+        {!isLoading && !isError && (data ?? []).length === 0 && <EmptyState title="Aucun signalement" description="Aucun signalement ne correspond aux filtres." />}
         {(data ?? []).map((report) => (
           <ReportCard
             key={report.id}
@@ -97,20 +110,26 @@ function ReportCard({ report, open, onToggle }: { report: SolicitationReport; op
   const queryClient = useQueryClient();
   const [notes, setNotes] = useState(report.adminNotes);
   const [busy, setBusy] = useState(false);
-  const locked = Boolean(report.anonymizedAt);
+  const [dialog, setDialog] = useState<"notes" | "clore" | null>(null);
 
-  async function update(body: Record<string, unknown>, title: string) {
+  /** Envoie une ou plusieurs modifications dans l'ordre (chacune au format habituel de la route). */
+  async function update(bodies: Record<string, unknown> | Record<string, unknown>[], title: string): Promise<boolean> {
     setBusy(true);
     try {
-      await apiClient.patch(`/admin/sollicitations/${report.id}`, body);
+      for (const body of Array.isArray(bodies) ? bodies : [bodies]) {
+        await apiClient.patch(`/admin/sollicitations/${report.id}`, body);
+      }
       push({ title, variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["admin", "sollicitations"] });
+      return true;
     } catch (error) {
       push({ title: "Modification impossible", description: errorMessage(error), variant: "error" });
+      return false;
     } finally {
       setBusy(false);
     }
   }
+  const locked = Boolean(report.anonymizedAt);
 
   async function download() {
     try {
@@ -165,17 +184,14 @@ function ReportCard({ report, open, onToggle }: { report: SolicitationReport; op
             </Button>
           )}
           <div>
-            <Label htmlFor={`notes-${report.id}`}>Notes internes</Label>
-            <Textarea id={`notes-${report.id}`} maxLength={5000} disabled={locked} value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <p className="text-sm font-medium text-foreground">Notes internes</p>
+            <p className="mt-1 whitespace-pre-line break-words rounded-xl bg-surface-muted/60 p-3 text-sm text-foreground">
+              {report.adminNotes || "Aucune note."}
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={locked || busy || notes === report.adminNotes}
-              onClick={() => update({ adminNotes: notes }, "Notes enregistrées")}
-            >
-              Enregistrer les notes
+            <Button variant="outline" size="sm" disabled={locked || busy} onClick={() => setDialog("notes")}>
+              Modifier les notes
             </Button>
             {report.status !== "IN_PROGRESS" && (
               <Button variant="outline" size="sm" disabled={locked || busy} onClick={() => update({ status: "IN_PROGRESS" }, "Signalement en cours")}>
@@ -183,13 +199,41 @@ function ReportCard({ report, open, onToggle }: { report: SolicitationReport; op
               </Button>
             )}
             {report.status !== "CLOSED" && (
-              <Button variant="outline" size="sm" disabled={locked || busy} onClick={() => update({ status: "CLOSED" }, "Signalement clos")}>
+              <Button variant="outline" size="sm" disabled={locked || busy} onClick={() => setDialog("clore")}>
                 Clore
               </Button>
             )}
           </div>
         </CardContent>
       )}
+      <FormModal
+        open={dialog === "notes"}
+        onClose={() => setDialog(null)}
+        title="Notes internes"
+        description={`Signalement ${report.reference}`}
+        submitLabel="Enregistrer les notes"
+        canSubmit={notes !== report.adminNotes}
+        onSubmit={async () => {
+          if (await update({ adminNotes: notes }, "Notes enregistrées")) setDialog(null);
+        }}
+      >
+        <Label htmlFor={`notes-${report.id}`}>Notes internes</Label>
+        <Textarea id={`notes-${report.id}`} maxLength={5000} rows={6} value={notes} onChange={(e) => setNotes(e.target.value)} />
+      </FormModal>
+      <MotifModal
+        open={dialog === "clore"}
+        onClose={() => setDialog(null)}
+        title="Clore le signalement"
+        description={`Signalement ${report.reference}. Indiquez la suite donnée (vérification faite, transmis, sans suite…).`}
+        confirmLabel="Clore le signalement"
+        onConfirm={async (motif) => {
+          const ok = await update(
+            [{ adminNotes: appendMotifToNotes(report.adminNotes, "Clôture", motif) }, { status: "CLOSED" }],
+            "Signalement clos",
+          );
+          if (ok) setDialog(null);
+        }}
+      />
     </Card>
   );
 }

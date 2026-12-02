@@ -14,9 +14,11 @@ import {
   type OfficerItem,
 } from "@/lib/followup";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { EMPTY_OFFICER_FILTER, activeOfficerFilters, officerQuery } from "@/lib/suivi-memoire-logic";
 
 export function useOfficerIndicators(params = "") {
   return useQuery({
@@ -64,19 +66,14 @@ export function StatTile({
   );
 }
 
-const EMPTY = { guichet: "", universite: "", entreprise: "", laboratoire: "", promotion: "", etape: "", search: "", late: false, toValidate: false };
+const EMPTY = EMPTY_OFFICER_FILTER;
 
 /** Vue d'ensemble : alertes, filtres (guichet, universite, entreprise, laboratoire, promotion, etape) et liste des projets. */
 export function OfficerOverview() {
   const [filter, setFilter] = useState(EMPTY);
   const indicators = useOfficerIndicators();
   const facets = indicators.data?.facets;
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(filter)) {
-    if (value === true) params.set(key, "1");
-    else if (typeof value === "string" && value.trim()) params.set(key, value.trim());
-  }
-  const query = params.toString();
+  const query = officerQuery(filter);
   const list = useQuery({
     queryKey: ["suivi-memoire", "projets", query],
     queryFn: async () => (await apiClient.get<OfficerItem[]>(`/suivi-memoire/projets${query ? `?${query}` : ""}`)).data ?? [],
@@ -112,6 +109,12 @@ export function OfficerOverview() {
         </p>
       </div>
 
+      {indicators.isError && (
+        <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+          Les indicateurs n&apos;ont pas pu être chargés. Actualisez la page ou réessayez dans un instant.
+        </p>
+      )}
+
       {k && !k.financeAvailable && (
         <p role="alert" className="rounded-xl bg-warning/10 px-4 py-3 text-sm text-foreground">
           Le circuit de la dépense n&apos;est pas encore disponible : les tranches ne peuvent pas être validées pour le moment.
@@ -137,7 +140,9 @@ export function OfficerOverview() {
           <CardDescription>Dernier jalon franchi par chaque projet.</CardDescription>
         </CardHeader>
         <CardContent>
-          {k ? (
+          {indicators.isError ? (
+            <p className="text-sm text-muted-foreground">Répartition indisponible.</p>
+          ) : k ? (
             <ul className="flex flex-wrap gap-2">
               {k.byStep.map((s) => (
                 <li key={s.step}>
@@ -196,13 +201,30 @@ export function OfficerOverview() {
             </label>
           </div>
 
+          {activeOfficerFilters(filter) > 0 && (
+            <Button type="button" variant="ghost" size="sm" onClick={() => setFilter(EMPTY)}>
+              Effacer les filtres
+            </Button>
+          )}
+
           {list.isLoading ? (
             <Skeleton className="h-40 w-full" />
+          ) : list.isError ? (
+            <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+              La liste des projets n&apos;a pas pu être chargée.
+              <Button type="button" variant="ghost" size="sm" className="ml-2" onClick={() => void list.refetch()}>
+                Réessayer
+              </Button>
+            </p>
           ) : !list.data || list.data.length === 0 ? (
             <EmptyState title="Aucun projet" description="Aucun projet ne correspond à ces filtres." />
           ) : (
             <div className="overflow-x-auto">
+              <p className="sr-only" aria-live="polite">
+                {list.data.length} projet(s) affiché(s)
+              </p>
               <table className="table-stack w-full min-w-[760px] text-left text-sm" data-testid="officer-projects">
+                <caption className="sr-only">Projets suivis</caption>
                 <thead className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
                   <tr>
                     <th scope="col" className="py-2 pr-3">Projet</th>
@@ -268,7 +290,13 @@ export function OfficerOverview() {
           <CardDescription>Étape « candidature » : mise en relation et ouverture du dossier par le Programme.</CardDescription>
         </CardHeader>
         <CardContent>
-          {candidatures.data && candidatures.data.length > 0 ? (
+          {candidatures.isLoading ? (
+            <Skeleton className="h-12 w-full" />
+          ) : candidatures.isError ? (
+            <p role="alert" className="text-sm text-danger">
+              La liste des candidatures n&apos;a pas pu être chargée.
+            </p>
+          ) : candidatures.data && candidatures.data.length > 0 ? (
             <ul className="divide-y divide-border">
               {candidatures.data.map((a) => (
                 <li key={a.id} className="flex flex-col gap-1 py-2 text-sm sm:flex-row sm:justify-between">

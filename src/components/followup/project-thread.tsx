@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 
@@ -49,7 +50,7 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
   const { push } = useToast();
   const queryClient = useQueryClient();
   const key = ["suivis", followUp.id, "messages"];
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<ProjectMessage[]>(`/suivis/${followUp.id}/messages`)).data ?? [],
     retry: false,
@@ -59,6 +60,7 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
   const [meetingDate, setMeetingDate] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -74,6 +76,7 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
       setBody("");
       setFile(null);
       setMeetingDate("");
+      setOpen(false);
       push({ variant: "success", title: "Message envoyé", description: "Les autres participants du projet sont prévenus." });
       await queryClient.invalidateQueries({ queryKey: key });
     } catch (error) {
@@ -94,6 +97,10 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
       <CardContent className="space-y-4">
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
+        ) : isError ? (
+          <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+            Le fil d&apos;échanges n&apos;a pas pu être chargé. Actualisez la page ou réessayez plus tard.
+          </p>
         ) : !data || data.length === 0 ? (
           <p className="text-sm text-muted-foreground">Aucun échange pour le moment.</p>
         ) : (
@@ -119,45 +126,65 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
           </ol>
         )}
         {followUp.viewer.canMessage && (
-          <form onSubmit={submit} className="space-y-3 border-t border-border pt-4">
-            {allowAttachments && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="min-w-0">
-                  <Label htmlFor={`${id}-kind`}>Type</Label>
-                  <Select id={`${id}-kind`} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
-                    <option value="MESSAGE">Message</option>
-                    <option value="COMPTE_RENDU">Compte rendu de réunion</option>
-                  </Select>
-                </div>
-                {kind === "COMPTE_RENDU" && (
-                  <div className="min-w-0">
-                    <Label htmlFor={`${id}-date`}>Date de la réunion</Label>
-                    <Input id={`${id}-date`} type="date" value={meetingDate} onChange={(e) => setMeetingDate(e.target.value)} required />
+          <div className="border-t border-border pt-4">
+            <Button type="button" size="sm" onClick={() => setOpen(true)} data-testid="thread-compose-open">
+              <Send className="h-4 w-4" aria-hidden /> Écrire un message
+            </Button>
+            <Modal
+              open={open}
+              onClose={() => setOpen(false)}
+              locked={busy}
+              title="Nouveau message"
+              description="Les autres participants du projet sont prévenus."
+              footer={
+                <>
+                  <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={busy} className="text-muted-foreground">
+                    Annuler
+                  </Button>
+                  <Button type="submit" form={`${id}-form`} loading={busy} disabled={body.trim().length < 2 || (kind === "COMPTE_RENDU" && !meetingDate)}>
+                    <Send className="h-4 w-4" aria-hidden /> Envoyer
+                  </Button>
+                </>
+              }
+            >
+              <form id={`${id}-form`} onSubmit={submit} className="space-y-3">
+                {allowAttachments && (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <Label htmlFor={`${id}-kind`}>Type</Label>
+                      <Select id={`${id}-kind`} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
+                        <option value="MESSAGE">Message</option>
+                        <option value="COMPTE_RENDU">Compte rendu de réunion</option>
+                      </Select>
+                    </div>
+                    {kind === "COMPTE_RENDU" && (
+                      <div className="min-w-0">
+                        <Label htmlFor={`${id}-date`}>Date de la réunion</Label>
+                        <Input id={`${id}-date`} type="date" value={meetingDate} onChange={(e) => setMeetingDate(e.target.value)} required />
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
-            )}
-            <div>
-              <Label htmlFor={`${id}-body`}>Votre message</Label>
-              <Textarea id={`${id}-body`} rows={3} value={body} onChange={(e) => setBody(e.target.value)} maxLength={5000} required />
-            </div>
-            {allowAttachments && (
-              <div>
-                <Label htmlFor={`${id}-file`}>Pièce jointe (facultatif)</Label>
-                <input
-                  id={`${id}-file`}
-                  type="file"
-                  accept="application/pdf,image/*"
-                  onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                  className="block w-full min-w-0 text-sm"
-                />
-                <HelpText>Compte rendu signé, feuille de présence… (PDF ou image).</HelpText>
-              </div>
-            )}
-            <Button type="submit" size="sm" loading={busy} disabled={body.trim().length < 2 || (kind === "COMPTE_RENDU" && !meetingDate)}>
-              <Send className="h-4 w-4" aria-hidden /> Envoyer
-            </Button>
-          </form>
+                <div>
+                  <Label htmlFor={`${id}-body`}>Votre message</Label>
+                  <Textarea id={`${id}-body`} rows={4} value={body} onChange={(e) => setBody(e.target.value)} maxLength={5000} required />
+                </div>
+                {allowAttachments && (
+                  <div>
+                    <Label htmlFor={`${id}-file`}>Pièce jointe (facultatif)</Label>
+                    <input
+                      id={`${id}-file`}
+                      type="file"
+                      accept="application/pdf,image/*"
+                      onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                      className="block w-full min-w-0 text-sm"
+                    />
+                    <HelpText>Compte rendu signé, feuille de présence… (PDF ou image).</HelpText>
+                  </div>
+                )}
+              </form>
+            </Modal>
+          </div>
         )}
       </CardContent>
     </Card>

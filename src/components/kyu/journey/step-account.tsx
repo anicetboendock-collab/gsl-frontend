@@ -60,7 +60,11 @@ function PhoneVerification({ dossier, onDone }: { dossier: KyuApplicantDossier; 
       const res = await apiClient.post<KyuOtpSent>("/kyu/demandeur/telephone/code", normalized !== dossier.account.phone ? { phone: normalized } : {});
       setSent(res.data!);
       setCooldown(res.data!.resendAfterSeconds);
-      push({ title: "Code envoyé", description: `SMS envoyé au ${res.data!.phone}.`, variant: "info" });
+      push(
+        res.data!.demoCode
+          ? { title: "Code généré (démonstration)", description: "Aucun SMS n'est envoyé sur ce serveur : le code s'affiche à l'écran.", variant: "info" }
+          : { title: "Code envoyé", description: `SMS envoyé au ${res.data!.phone}.`, variant: "info" },
+      );
     } catch (e) {
       setError(e instanceof ApiClientError ? (OTP_ERRORS[e.code] ?? e.message) : errorMessage(e));
     } finally {
@@ -92,7 +96,10 @@ function PhoneVerification({ dossier, onDone }: { dossier: KyuApplicantDossier; 
         <CardTitle className="flex items-center gap-2 text-base">
           <MessageSquareText className="h-4 w-4 text-primary" /> Vérifier votre téléphone
         </CardTitle>
-        <CardDescription>Un code à 6 chiffres vous est envoyé par SMS ; il est valable 10 minutes.</CardDescription>
+        <CardDescription>
+          Un code à 6 chiffres vous est envoyé ; il est valable 10 minutes. L&apos;envoi réel par SMS dépend d&apos;un service externe : sur un serveur de
+          démonstration, le code s&apos;affiche à l&apos;écran à la place.
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
@@ -296,7 +303,7 @@ export function StepAccount({ dossier, onChange }: { dossier: KyuApplicantDossie
 
       {items.phoneVerified && items.totpEnrolled && items.dataPolicyAccepted && (
         <p className="flex items-center gap-2 rounded-xl bg-success/10 p-4 text-sm text-success">
-          <ShieldCheck className="h-4 w-4" /> Votre compte est prêt : passez à l&apos;étape 2.
+          <ShieldCheck className="h-4 w-4" /> Votre compte est prêt : cliquez sur « Suivant ».
         </p>
       )}
     </div>

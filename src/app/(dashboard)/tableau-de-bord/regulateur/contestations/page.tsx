@@ -7,6 +7,7 @@ import { apiClient } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { EvaluationStatusBadge, PageHeader } from "@/components/arbitrage/badges";
+import { errorMessage } from "@/components/arbitrage/queries";
 import { ResolveContestation } from "@/components/arbitrage/evaluation-workspace";
 import { formatDate, formatScore, type ContestationSummary, type EvaluationSummary } from "@/lib/arbitrage";
 
@@ -47,6 +48,8 @@ export default function RegulateurFilePage() {
         <CardContent>
           {contestations.isLoading ? (
             <Skeleton className="h-32 w-full" />
+          ) : contestations.isError ? (
+            <EmptyState title="Contestations indisponibles" description={errorMessage(contestations.error)} />
           ) : (contestations.data ?? []).length === 0 ? (
             <EmptyState title="Aucune contestation ouverte" />
           ) : (
@@ -76,6 +79,8 @@ export default function RegulateurFilePage() {
         <CardContent>
           {toValidate.isLoading ? (
             <Skeleton className="h-32 w-full" />
+          ) : toValidate.isError ? (
+            <EmptyState title="File de validation indisponible" description={errorMessage(toValidate.error)} />
           ) : (toValidate.data ?? []).length === 0 ? (
             <EmptyState title="Aucune évaluation en attente" />
           ) : (

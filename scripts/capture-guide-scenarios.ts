@@ -339,6 +339,8 @@ async function scenario1(browser: Browser) {
       "Prévoir les crues quelques heures à l'avance à partir de mesures de pluie et de niveau sur le bassin versant, " +
         "alerter l'exploitant et dimensionner une protection de la prise d'eau (dégrilleur, vanne de chasse) adaptée au site.",
     );
+    // Modale à étapes : Le besoin -> Détails (facultatifs) -> Diffusion et pièces.
+    await p.getByRole("button", { name: "Suivant" }).click();
     await p.fill("#constraints", "Site isolé sans réseau filaire ; maintenance par des techniciens locaux ; budget matériel limité.");
     await p.fill("#requiredSkills", "Hydrologie, hydraulique des ouvrages, modélisation HEC-RAS, capteurs IoT, énergie solaire");
     await p.fill(
@@ -349,6 +351,7 @@ async function scenario1(browser: Browser) {
     await p.fill("#budgetIndicative", "22000");
     await p.fill("#deadline", "2027-06-30");
     await shoot(p, "s1-01-entreprise-formulaire", { fullPage: true, maxHeight: 1700 });
+    await p.getByRole("button", { name: "Suivant" }).click();
     await clickButton(p, "Publier la problématique");
     await p.waitForURL(/\/entreprise\/problematiques\/[0-9a-f-]{36}$/, { timeout: 20_000 }).catch(() => {});
     await settle(p);
@@ -1030,6 +1033,7 @@ async function scenario4(browser: Browser) {
     const option = page.locator("#g-entity option", { hasText: s.concession }).first();
     await page.selectOption("#g-entity", { value: (await option.getAttribute("value"))! });
     await page.fill("#g-chefferie", "Panda");
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.selectOption("#g-category", "NUISANCES");
     await page.fill(
       "#g-description",
@@ -1037,9 +1041,10 @@ async function scenario4(browser: Browser) {
         "et les étals du marché. Plusieurs enfants toussent. Nous demandons l'arrosage régulier de la piste et la limitation " +
         "de la vitesse des camions aux heures d'entrée et de sortie des classes.",
     );
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.fill("#g-contact", "+243 990 000 123");
     await shoot(page, "s4-01-depot-doleance", { fullPage: true, maxHeight: 1200 });
-    await page.click('button[type="submit"]');
+    await page.getByRole("button", { name: "Envoyer le signalement" }).click();
     await page.getByTestId("tracking-code").waitFor({ timeout: 90_000 });
     await shoot(page, "s4-02-code-de-suivi");
     await context.close();
@@ -1249,6 +1254,7 @@ async function scenario7(browser: Browser) {
       "Mettre au point, à partir d'intrants disponibles en RDC, une formulation de collecteur aux performances de récupération " +
         "équivalentes, la qualifier en laboratoire puis en essai pilote, et en évaluer la viabilité économique pour une production locale.",
     );
+    await p.getByRole("button", { name: "Suivant" }).click();
     await p.fill("#constraints", "Récupération du cuivre au moins égale à l'actuelle ; fiche de données de sécurité ; essais sur le minerai du site.").catch(() => {});
     await p.fill("#requiredSkills", "Chimie des procédés, minéralurgie, flottation, génie chimique").catch(() => {});
     await p.fill("#deliverables", "Formulation documentée, rapport d'essais pilotes, dossier de qualification et fiche de viabilité économique.").catch(() => {});
@@ -1256,6 +1262,7 @@ async function scenario7(browser: Browser) {
     await p.fill("#budgetIndicative", "120000").catch(() => {});
     await p.fill("#deadline", "2027-09-30").catch(() => {});
     await shoot(p, "s7-02-do-formulaire", { fullPage: true, maxHeight: 1700 });
+    await p.getByRole("button", { name: "Suivant" }).click();
     await clickButton(p, "Publier la problématique");
     await p.waitForURL(/\/tableau-de-bord\/donneur-ordre\/problematiques\/[0-9a-f-]{36}$/, { timeout: 20_000 });
     await settle(p);

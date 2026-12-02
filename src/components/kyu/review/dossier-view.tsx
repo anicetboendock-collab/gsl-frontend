@@ -8,13 +8,23 @@ import { AlertTriangle, ArrowLeft, Clock, Flag, Hand, Lock, ShieldAlert, Unlock,
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input, Select, Textarea, Label } from "@/components/ui/form-fields";
+import { FieldError, Input, Select, Textarea, Label } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { DOSSIER_STATUS_LABELS, formatDate, formatDateTime, PIECE_LABELS, PROPOSAL_LABELS, REJECT_REASONS } from "@/lib/kyu/labels";
 import type { GridPoint, GridVerdict, KyuAgent, KyuAlert, KyuGridRow, KyuReviewerDossier, KyuReviewerPiece, PieceKind } from "@/lib/kyu/types";
+import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
+import { KyuReasonModal } from "@/components/kyu/reason-modal";
+import {
+  MIN_DECISION_REASON,
+  isFraudReason,
+  validateComplementRequest,
+  validateRejectProposal,
+  validateRevocation,
+  validateUniversitySource,
+} from "@/lib/kyu/forms";
 import { GATE_CODES, useAgent } from "@/components/kyu/review/agent-gate";
 import { ProtectedImage, ProtectedVideo } from "@/components/kyu/review/protected-media";
 import { ReadRow } from "@/components/kyu/journey/common";
@@ -196,7 +206,7 @@ function GridEditor({ d, row, canAct }: { d: KyuReviewerDossier; row: KyuGridRow
 
 function AlertCard({ d, alert, canAct }: { d: KyuReviewerDossier; alert: KyuAlert; canAct: boolean }) {
   const act = useAct(d.id);
-  const [comment, setComment] = useState(alert.review?.comment ?? "");
+  const [decision, setDecision] = useState<"lift" | "keep" | null>(null);
   const details = Object.entries(alert.details ?? {});
   return (
     <div className={cn("rounded-xl border p-4", alert.code === "EXCLUSION" ? "bg-danger/5" : "bg-warning/10")} data-testid="alert">
@@ -226,30 +236,31 @@ function AlertCard({ d, alert, canAct }: { d: KyuReviewerDossier; alert: KyuAler
         </p>
       )}
       {canAct && (
-        <div className="mt-3 space-y-2">
-          <Textarea aria-label="Commentaire d'examen de l'alerte" className="min-h-[56px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire d'examen (5 caractères au moins)" />
-          <div className="flex flex-wrap gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={comment.trim().length < 5}
-              onClick={() => void act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/alertes/${alert.id}/examen`, { comment: comment.trim(), dismissed: true }), "Alerte levée")}
-            >
-              Lever l&apos;alerte (sans objet)
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="danger"
-              disabled={comment.trim().length < 5}
-              onClick={() => void act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/alertes/${alert.id}/examen`, { comment: comment.trim(), dismissed: false }), "Alerte maintenue")}
-            >
-              Maintenir l&apos;alerte
-            </Button>
-          </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button type="button" size="sm" variant="outline" onClick={() => setDecision("lift")}>
+            Lever l&apos;alerte (sans objet)
+          </Button>
+          <Button type="button" size="sm" variant="danger" onClick={() => setDecision("keep")}>
+            Maintenir l&apos;alerte
+          </Button>
         </div>
       )}
+      <KyuReasonModal
+        open={decision !== null}
+        onClose={() => setDecision(null)}
+        title={decision === "lift" ? "Lever l'alerte" : "Maintenir l'alerte"}
+        description={`${alert.label} : ${alert.explanation}`}
+        reasonLabel="Commentaire d'examen de l'alerte"
+        placeholder={decision === "lift" ? "Pourquoi cette alerte est sans objet." : "Pourquoi cette alerte reste fondée."}
+        confirmLabel={decision === "lift" ? "Enregistrer la levée" : "Enregistrer le maintien"}
+        danger={decision === "keep"}
+        onConfirm={(reason) =>
+          act(
+            () => apiClient.post(`/kyu/revue/dossiers/${d.id}/alertes/${alert.id}/examen`, { comment: reason, dismissed: decision === "lift" }),
+            decision === "lift" ? "Alerte levée" : "Alerte maintenue",
+          )
+        }
+      />
     </div>
   );
 }
@@ -257,20 +268,20 @@ function AlertCard({ d, alert, canAct }: { d: KyuReviewerDossier; alert: KyuAler
 function UniversityPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }) {
   const act = useAct(d.id);
   const u = d.academic.university;
-  const [source, setSource] = useState("");
+  const [decision, setDecision] = useState<"CONFIRM" | "REJECT" | null>(null);
   const [contact, setContact] = useState({ name: "", role: "", email: "", phone: "" });
   if (!u) return <p className="text-sm text-muted-foreground">Aucun établissement.</p>;
-  const decide = (decision: "CONFIRM" | "REJECT") =>
+  const decide = (choice: "CONFIRM" | "REJECT", source: string) =>
     act(
       () =>
         apiClient.post(`/kyu/revue/dossiers/${d.id}/universite`, {
-          decision,
-          source: source.trim(),
+          decision: choice,
+          source,
           registrarContacts: contact.name.trim()
             ? [{ name: contact.name.trim(), role: contact.role.trim(), ...(contact.email ? { email: contact.email.trim() } : {}), ...(contact.phone ? { phone: contact.phone.trim() } : {}) }]
             : undefined,
         }),
-      decision === "CONFIRM" ? "Établissement confirmé" : "Établissement infirmé",
+      choice === "CONFIRM" ? "Établissement confirmé" : "Établissement infirmé",
     );
   const fields: [string, unknown][] = [
     ["Nom", u.name],
@@ -316,45 +327,74 @@ function UniversityPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean
       {canAct && u.status === "PENDING" && (
         <div className="space-y-2 rounded-xl border border-dashed border-border p-3" data-testid="university-confirmation">
           <p className="text-sm font-medium">Confirmer la fiche à partir d&apos;une source indépendante (KYU-UNI-03)</p>
-          <Label htmlFor="uni-source">Source utilisée</Label>
-          <Textarea
-            id="uni-source"
-            className="min-h-[56px]"
-            value={source}
-            onChange={(e) => setSource(e.target.value)}
-            placeholder="Liste officielle des établissements agréés (référence, date), contact au ministère de l'ESU… Jamais les coordonnées fournies par le demandeur."
-          />
-          <div className="grid gap-2 sm:grid-cols-4">
-            <Input aria-label="Contact scolarité : nom" placeholder="Contact scolarité (nom)" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
-            <Input aria-label="Fonction" placeholder="Fonction" value={contact.role} onChange={(e) => setContact({ ...contact, role: e.target.value })} />
-            <Input aria-label="E-mail du contact" placeholder="E-mail" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
-            <Input aria-label="Téléphone du contact" placeholder="Téléphone" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
-          </div>
+          <p className="text-xs text-muted-foreground">La source se renseigne dans la fenêtre de décision : jamais les coordonnées fournies par le demandeur.</p>
           <div className="flex flex-wrap gap-2">
-            <Button type="button" size="sm" disabled={source.trim().length < 5} onClick={() => void decide("CONFIRM")}>
+            <Button type="button" size="sm" onClick={() => setDecision("CONFIRM")}>
               Confirmer l&apos;établissement
             </Button>
-            <Button type="button" size="sm" variant="danger" disabled={source.trim().length < 5} onClick={() => void decide("REJECT")}>
+            <Button type="button" size="sm" variant="danger" onClick={() => setDecision("REJECT")}>
               Infirmer (fiche rejetée)
             </Button>
           </div>
         </div>
       )}
+      <KyuReasonModal
+        open={decision !== null}
+        onClose={() => setDecision(null)}
+        size="lg"
+        title={decision === "CONFIRM" ? "Confirmer l'établissement" : "Infirmer la fiche de l'établissement"}
+        description={u.name}
+        reasonLabel="Source utilisée"
+        placeholder="Liste officielle des établissements agréés (référence, date), contact au ministère de l'ESU… Jamais les coordonnées fournies par le demandeur."
+        validate={validateUniversitySource}
+        confirmLabel={decision === "CONFIRM" ? "Enregistrer la confirmation" : "Enregistrer l'infirmation"}
+        danger={decision === "REJECT"}
+        help="Obligatoire : 10 caractères au moins, issue d'une source indépendante."
+        onConfirm={(source) => (decision ? decide(decision, source) : false)}
+      >
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Contact de la scolarité (facultatif)</legend>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Input aria-label="Contact scolarité : nom" placeholder="Contact scolarité (nom)" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
+            <Input aria-label="Fonction" placeholder="Fonction" value={contact.role} onChange={(e) => setContact({ ...contact, role: e.target.value })} />
+            <Input aria-label="E-mail du contact" placeholder="E-mail" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+            <Input aria-label="Téléphone du contact" placeholder="Téléphone" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
+          </div>
+        </fieldset>
+      </KyuReasonModal>
     </div>
   );
 }
 
 const COMPLEMENT_KINDS: PieceKind[] = ["ID_FRONT", "ID_BACK", "VIDEO", "STUDENT_CARD_FRONT", "STUDENT_CARD_BACK", "ATTESTATION", "TRANSCRIPT"];
 
+/** Motif codé interne (rejet, révocation), avec message d'erreur. */
+function ReasonCodeSelect({ id, value, error, onChange, label }: { id: string; value: string; error?: string; onChange: (v: string) => void; label: string }) {
+  return (
+    <div>
+      <Label htmlFor={id}>{label}</Label>
+      <Select id={id} value={value} aria-invalid={Boolean(error)} onChange={(e) => onChange(e.target.value)}>
+        <option value="">Choisir…</option>
+        {REJECT_REASONS.map((r) => (
+          <option key={r.code} value={r.code}>
+            {r.label}
+          </option>
+        ))}
+      </Select>
+      <FieldError message={error} />
+    </div>
+  );
+}
+
 function DecisionPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }) {
   const act = useAct(d.id);
   const router = useRouter();
   const { isSupervisor } = useAgent();
-  const [mode, setMode] = useState<"none" | "reject" | "complement">("none");
+  const [dialog, setDialog] = useState<"validate" | "complement" | "reject" | null>(null);
   const [reason, setReason] = useState("");
-  const [comment, setComment] = useState("");
   const [fraud, setFraud] = useState(false);
   const [kinds, setKinds] = useState<PieceKind[]>([]);
+  const [fieldError, setFieldError] = useState<string | undefined>();
 
   const missing = d.grid.filter((g) => !g.verdict).map((g) => g.point);
   const unreviewed = d.alerts.filter((a) => !a.review).length;
@@ -365,9 +405,19 @@ function DecisionPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }
   const uniOk = d.academic.university?.status === "VERIFIED";
   const needsCounter = d.alerts.length > 0 || isSupervisor;
 
-  const decide = async (body: Record<string, unknown>, ok: string) => {
-    if (await act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/decision`, body), ok)) router.push("/kyu-revue");
+  const decide = async (body: Record<string, unknown>, ok: string): Promise<boolean> => {
+    const done = await act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/decision`, body), ok);
+    if (done) router.push("/kyu-revue");
+    return done;
   };
+
+  function open(next: "validate" | "complement" | "reject") {
+    setReason("");
+    setFraud(false);
+    setKinds([]);
+    setFieldError(undefined);
+    setDialog(next);
+  }
 
   return (
     <Card data-testid="decision-panel">
@@ -382,89 +432,136 @@ function DecisionPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }
             {unreviewed ? ` et que ${unreviewed} alerte(s) n'ont pas été examinées` : ""}.
           </p>
         )}
-        {ready && !allConform && !anyNc && null}
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             disabled={!canAct || !ready || !allConform || !alertsLifted || !uniOk}
             title={!uniOk ? "L'établissement doit être vérifié." : undefined}
-            onClick={() => void decide({ decision: "VALIDATE" }, needsCounter ? "Validation proposée : contre-validation par un superviseur" : "Dossier validé")}
+            onClick={() => open("validate")}
           >
             {needsCounter ? "Proposer la validation (contre-validation)" : "Valider le dossier"}
           </Button>
-          <Button type="button" variant="outline" disabled={!canAct} onClick={() => setMode(mode === "complement" ? "none" : "complement")}>
+          <Button type="button" variant="outline" disabled={!canAct} onClick={() => open("complement")}>
             Demander un complément
           </Button>
-          <Button type="button" variant="danger" disabled={!canAct || !ready || !anyNc} onClick={() => setMode(mode === "reject" ? "none" : "reject")}>
+          <Button type="button" variant="danger" disabled={!canAct || !ready || !anyNc} onClick={() => open("reject")}>
             Proposer un rejet
           </Button>
         </div>
         {ready && !uniOk && <p className="text-xs text-muted-foreground">Validation impossible : l&apos;établissement n&apos;est pas vérifié (G7).</p>}
         {ready && !alertsLifted && <p className="text-xs text-muted-foreground">Validation impossible : une alerte est maintenue.</p>}
-
-        {mode === "complement" && canAct && (
-          <div className="space-y-2 rounded-xl border border-border p-3">
-            <p className="text-sm font-medium">Pièces attendues (seules celles-ci redeviendront modifiables)</p>
-            <div className="grid gap-1 sm:grid-cols-2">
-              {COMPLEMENT_KINDS.map((k) => (
-                <label key={k} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    className="accent-primary"
-                    checked={kinds.includes(k)}
-                    onChange={(e) => setKinds((ks) => (e.target.checked ? [...ks, k] : ks.filter((x) => x !== k)))}
-                  />
-                  {PIECE_LABELS[k]}
-                </label>
-              ))}
-            </div>
-            <Textarea aria-label="Commentaire de la demande de complément" className="min-h-[56px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire interne (facultatif)" />
-            <p className="text-xs text-muted-foreground">Demandes déjà faites : {d.complementCount}. Le chronomètre SLA est suspendu pendant l&apos;attente.</p>
-            <Button type="button" size="sm" disabled={!kinds.length} onClick={() => void decide({ decision: "REQUEST_COMPLEMENT", pieces: kinds, comment: comment.trim() }, "Complément demandé")}>
-              Envoyer la demande
-            </Button>
-          </div>
-        )}
-        {mode === "reject" && canAct && (
-          <div className="space-y-2 rounded-xl bg-danger/5 p-3">
-            <Label htmlFor="reject-reason">Motif interne (jamais communiqué au demandeur)</Label>
-            <Select id="reject-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
-              <option value="">Choisir…</option>
-              {REJECT_REASONS.map((r) => (
-                <option key={r.code} value={r.code}>
-                  {r.label}
-                </option>
-              ))}
-            </Select>
-            <Textarea aria-label="Commentaire du rejet" className="min-h-[72px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire (10 caractères au moins)" />
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="accent-danger" checked={fraud || reason === "DOCUMENT_FRAUD" || reason === "EXCLUSION"} disabled={reason === "DOCUMENT_FRAUD" || reason === "EXCLUSION"} onChange={(e) => setFraud(e.target.checked)} />
-              Fraude : inscription sur la liste d&apos;exclusion à la confirmation
-            </label>
-            <p className="text-xs text-muted-foreground">Le rejet ne sera effectif qu&apos;après contre-validation par un superviseur différent.</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="danger"
-              disabled={!reason || comment.trim().length < 10}
-              onClick={() => void decide({ decision: "REJECT", reasonCode: reason, comment: comment.trim(), isFraud: fraud }, "Rejet proposé : contre-validation par un superviseur")}
-            >
-              Proposer le rejet
-            </Button>
-          </div>
-        )}
       </CardContent>
+
+      <KyuConfirmModal
+        open={dialog === "validate"}
+        onClose={() => setDialog(null)}
+        title={needsCounter ? "Proposer la validation ?" : "Valider le dossier ?"}
+        description={
+          needsCounter
+            ? "La validation ne sera effective qu'après contre-validation par un superviseur différent."
+            : "Le compte du demandeur sera activé."
+        }
+        confirmLabel="Confirmer la validation"
+        onConfirm={() =>
+          decide({ decision: "VALIDATE" }, needsCounter ? "Validation proposée : contre-validation par un superviseur" : "Dossier validé")
+        }
+      >
+        <p className="text-sm text-muted-foreground">
+          La grille G1 à G8 est complète et conforme. Cette décision est enregistrée à votre nom et ne peut pas être modifiée depuis cet écran.
+        </p>
+      </KyuConfirmModal>
+
+      <KyuReasonModal
+        open={dialog === "complement"}
+        onClose={() => setDialog(null)}
+        title="Demander un complément"
+        description="Seules les pièces cochées redeviendront modifiables pour le demandeur."
+        reasonLabel="Commentaire de la demande de complément"
+        placeholder="Ce qu'il faut corriger ou fournir (commentaire interne)."
+        confirmLabel="Envoyer la demande"
+        beforeConfirm={() => {
+          const problem = validateComplementRequest(kinds);
+          setFieldError(problem);
+          return !problem;
+        }}
+        onConfirm={(comment) => decide({ decision: "REQUEST_COMPLEMENT", pieces: kinds, comment }, "Complément demandé")}
+      >
+        <fieldset>
+          <legend className="text-sm font-medium">Pièces attendues</legend>
+          <div className="mt-2 grid gap-1 sm:grid-cols-2">
+            {COMPLEMENT_KINDS.map((k) => (
+              <label key={k} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="accent-primary"
+                  checked={kinds.includes(k)}
+                  onChange={(e) => {
+                    setFieldError(undefined);
+                    setKinds((ks) => (e.target.checked ? [...ks, k] : ks.filter((x) => x !== k)));
+                  }}
+                />
+                {PIECE_LABELS[k]}
+              </label>
+            ))}
+          </div>
+          <FieldError message={fieldError} />
+          <p className="mt-2 text-xs text-muted-foreground">Demandes déjà faites : {d.complementCount}. Le chronomètre SLA est suspendu pendant l&apos;attente.</p>
+        </fieldset>
+      </KyuReasonModal>
+
+      <KyuReasonModal
+        open={dialog === "reject"}
+        onClose={() => setDialog(null)}
+        title="Proposer le rejet du dossier"
+        description="Le rejet ne sera effectif qu'après contre-validation par un superviseur différent."
+        reasonLabel="Commentaire du rejet"
+        placeholder="Commentaire (10 caractères au moins)"
+        confirmLabel="Proposer le rejet"
+        danger
+        beforeConfirm={() => {
+          const errors = validateRejectProposal({ reason, comment: "x".repeat(MIN_DECISION_REASON) });
+          setFieldError(errors.reason);
+          return !errors.reason;
+        }}
+        onConfirm={(comment) =>
+          decide({ decision: "REJECT", reasonCode: reason, comment, isFraud: fraud }, "Rejet proposé : contre-validation par un superviseur")
+        }
+      >
+        <ReasonCodeSelect
+          id="reject-reason"
+          label="Motif interne (jamais communiqué au demandeur)"
+          value={reason}
+          error={fieldError}
+          onChange={(v) => {
+            setReason(v);
+            setFieldError(undefined);
+          }}
+        />
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="accent-danger"
+            checked={fraud || isFraudReason(reason)}
+            disabled={isFraudReason(reason)}
+            onChange={(e) => setFraud(e.target.checked)}
+          />
+          Fraude : inscription sur la liste d&apos;exclusion à la confirmation
+        </label>
+      </KyuReasonModal>
     </Card>
   );
 }
+
+type SupervisorDialog = "confirm" | "return" | "revoke" | "maintain" | "reopen" | null;
 
 function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
   const act = useAct(d.id);
   const router = useRouter();
   const { agentId } = useAgent();
-  const [comment, setComment] = useState("");
+  const [dialog, setDialog] = useState<SupervisorDialog>(null);
   const [agent, setAgent] = useState("");
   const [reason, setReason] = useState("");
+  const [reasonError, setReasonError] = useState<string | undefined>();
   const agents = useQuery({
     queryKey: ["kyu", "supervision", "agents"],
     queryFn: async () => (await apiClient.get<KyuAgent[]>("/kyu/supervision/agents")).data ?? [],
@@ -476,7 +573,14 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
   }, [agents.data]);
   const isInstructor = d.instructor?.id === agentId;
   const done = (ok: string) => async (fn: () => Promise<unknown>) => {
-    if (await act(fn, ok)) router.refresh();
+    const success = await act(fn, ok);
+    if (success) router.refresh();
+    return success;
+  };
+  const openDialog = (next: SupervisorDialog) => {
+    setReason("");
+    setReasonError(undefined);
+    setDialog(next);
   };
 
   return (
@@ -499,23 +603,14 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
                 Vous avez instruit ce dossier : un autre superviseur doit le contre-valider (KYU-ACT-01).
               </p>
             ) : (
-              <>
-                <Textarea aria-label="Commentaire de contre-validation" className="min-h-[56px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire (obligatoire pour un renvoi)" />
-                <div className="flex flex-wrap gap-2">
-                  <Button type="button" size="sm" onClick={() => void done("Décision confirmée")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/contre-validation`, { decision: "CONFIRM", comment: comment.trim() }))}>
-                    Confirmer
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    disabled={comment.trim().length < 5}
-                    onClick={() => void done("Dossier renvoyé pour nouvel examen")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/contre-validation`, { decision: "RETURN", comment: comment.trim() }))}
-                  >
-                    Renvoyer pour nouvel examen
-                  </Button>
-                </div>
-              </>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" size="sm" onClick={() => openDialog("confirm")}>
+                  Confirmer
+                </Button>
+                <Button type="button" size="sm" variant="outline" onClick={() => openDialog("return")}>
+                  Renvoyer pour nouvel examen
+                </Button>
+              </div>
             )}
           </div>
         )}
@@ -536,22 +631,15 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
                 Réaffecter
               </Button>
             </div>
+            {agents.error && <p className="text-xs text-danger">La liste des agents n&apos;a pas pu être chargée.</p>}
           </div>
         )}
 
         {d.status === "VALIDATED" && (
           <div className="space-y-2 rounded-xl bg-danger/5 p-3">
             <p className="text-sm font-medium">Révocation (fraude découverte après validation)</p>
-            <Select aria-label="Motif de révocation" value={reason} onChange={(e) => setReason(e.target.value)}>
-              <option value="">Motif…</option>
-              {REJECT_REASONS.map((r) => (
-                <option key={r.code} value={r.code}>
-                  {r.label}
-                </option>
-              ))}
-            </Select>
-            <Textarea aria-label="Commentaire de révocation" className="min-h-[56px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Motif tracé (10 caractères au moins)" />
-            <Button type="button" size="sm" variant="danger" disabled={!reason || comment.trim().length < 10} onClick={() => void done("Compte révoqué")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/revocation`, { reasonCode: reason, comment: comment.trim() }))}>
+            <p className="text-xs text-muted-foreground">Le compte du demandeur sera révoqué. Le motif est tracé.</p>
+            <Button type="button" size="sm" variant="danger" onClick={() => openDialog("revoke")}>
               Révoquer
             </Button>
           </div>
@@ -561,31 +649,92 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
           <div className="space-y-2 rounded-xl border border-border p-3" data-testid="appeal-decision">
             <p className="text-sm font-medium">Recours du {formatDate(d.appeal.filedAt)}</p>
             <blockquote className="whitespace-pre-line border-l-4 border-border pl-3 text-sm">{d.appeal.text}</blockquote>
-            <Textarea aria-label="Commentaire sur le recours" className="min-h-[56px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Motivation (10 caractères au moins)" />
-            <Select aria-label="Agent qui reprend le dossier" value={agent} onChange={(e) => setAgent(e.target.value)}>
-              <option value="">Réouverture : agent qui reprend le dossier…</option>
-              {approved.map((a) => (
-                <option key={a.userId} value={a.userId}>
-                  {a.fullName}
-                </option>
-              ))}
-            </Select>
             <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" variant="outline" disabled={comment.trim().length < 10} onClick={() => void done("Rejet maintenu")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/recours`, { decision: "MAINTAIN", comment: comment.trim() }))}>
+              <Button type="button" size="sm" variant="outline" onClick={() => openDialog("maintain")}>
                 Maintenir le rejet
               </Button>
-              <Button
-                type="button"
-                size="sm"
-                disabled={comment.trim().length < 10}
-                onClick={() => void done("Dossier rouvert")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/recours`, { decision: "REOPEN", comment: comment.trim(), agentId: agent || undefined }))}
-              >
+              <Button type="button" size="sm" onClick={() => openDialog("reopen")}>
                 Rouvrir le dossier
               </Button>
             </div>
           </div>
         )}
       </CardContent>
+
+      <KyuReasonModal
+        open={dialog === "confirm"}
+        onClose={() => setDialog(null)}
+        title="Confirmer la décision proposée"
+        description="Votre contre-validation rend la décision effective."
+        reasonLabel="Commentaire de contre-validation"
+        confirmLabel="Confirmer la décision"
+        onConfirm={(comment) => done("Décision confirmée")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/contre-validation`, { decision: "CONFIRM", comment }))}
+      />
+      <KyuReasonModal
+        open={dialog === "return"}
+        onClose={() => setDialog(null)}
+        title="Renvoyer pour nouvel examen"
+        description="Le dossier retourne dans la file avec votre commentaire."
+        reasonLabel="Commentaire de contre-validation"
+        confirmLabel="Renvoyer le dossier"
+        onConfirm={(comment) => done("Dossier renvoyé pour nouvel examen")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/contre-validation`, { decision: "RETURN", comment }))}
+      />
+      <KyuReasonModal
+        open={dialog === "revoke"}
+        onClose={() => setDialog(null)}
+        title="Révoquer le compte"
+        description="Action grave : le compte validé est révoqué. Le motif est tracé."
+        reasonLabel="Commentaire de révocation"
+        confirmLabel="Confirmer la révocation"
+        danger
+        beforeConfirm={() => {
+          const errors = validateRevocation({ reason, comment: "x".repeat(MIN_DECISION_REASON) });
+          setReasonError(errors.reason);
+          return !errors.reason;
+        }}
+        onConfirm={(comment) => done("Compte révoqué")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/revocation`, { reasonCode: reason, comment }))}
+      >
+        <ReasonCodeSelect
+          id="revoke-reason"
+          label="Motif de révocation"
+          value={reason}
+          error={reasonError}
+          onChange={(v) => {
+            setReason(v);
+            setReasonError(undefined);
+          }}
+        />
+      </KyuReasonModal>
+      <KyuReasonModal
+        open={dialog === "maintain"}
+        onClose={() => setDialog(null)}
+        title="Maintenir le rejet"
+        description="Le rejet reste effectif ; le recours est clos."
+        reasonLabel="Commentaire sur le recours"
+        confirmLabel="Confirmer le maintien du rejet"
+        onConfirm={(comment) => done("Rejet maintenu")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/recours`, { decision: "MAINTAIN", comment }))}
+      />
+      <KyuReasonModal
+        open={dialog === "reopen"}
+        onClose={() => setDialog(null)}
+        title="Rouvrir le dossier"
+        description="Le dossier est repris par l'agent choisi pour un nouvel examen."
+        reasonLabel="Commentaire sur le recours"
+        confirmLabel="Confirmer la réouverture"
+        onConfirm={(comment) => done("Dossier rouvert")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/recours`, { decision: "REOPEN", comment, agentId: agent || undefined }))}
+      >
+        <div>
+          <Label htmlFor="reopen-agent">Agent qui reprend le dossier (facultatif)</Label>
+          <Select id="reopen-agent" value={agent} onChange={(e) => setAgent(e.target.value)}>
+            <option value="">Aucun agent précis</option>
+            {approved.map((a) => (
+              <option key={a.userId} value={a.userId}>
+                {a.fullName}
+              </option>
+            ))}
+          </Select>
+        </div>
+      </KyuReasonModal>
     </Card>
   );
 }
@@ -681,7 +830,7 @@ export function ReviewDossierView({ id }: { id: string }) {
                   >
                     <Unlock className="h-4 w-4" /> Rendre à la file
                   </Button>
-                  <Button type="button" size="sm" variant="ghost" onClick={() => setConflictOpen((x) => !x)}>
+                  <Button type="button" size="sm" variant="ghost" onClick={() => setConflictOpen(true)}>
                     <UserX className="h-4 w-4" /> Conflit d&apos;intérêts
                   </Button>
                 </div>
@@ -695,27 +844,25 @@ export function ReviewDossierView({ id }: { id: string }) {
         </Card>
       </div>
 
-      {conflictOpen && (
-        <Card>
-          <CardContent className="space-y-2 pt-5">
-            <p className="text-sm">
-              Vous connaissez le demandeur ou avez un intérêt personnel dans ce dossier : il retournera dans la file et vous deviendra inaccessible
-              définitivement (KYU-ACT-02).
-            </p>
-            <Textarea aria-label="Motif du conflit d'intérêts" className="min-h-[56px]" value={conflictReason} onChange={(e) => setConflictReason(e.target.value)} placeholder="Motif (facultatif)" />
-            <Button
-              type="button"
-              size="sm"
-              variant="danger"
-              onClick={async () => {
-                if (await act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/conflit`, { reason: conflictReason.trim() }), "Conflit d'intérêts déclaré")) router.push("/kyu-revue");
-              }}
-            >
-              Déclarer le conflit et rendre le dossier
-            </Button>
-          </CardContent>
-        </Card>
-      )}
+      <KyuConfirmModal
+        open={conflictOpen}
+        onClose={() => setConflictOpen(false)}
+        title="Déclarer un conflit d'intérêts ?"
+        description="Le dossier retournera dans la file et vous deviendra inaccessible définitivement (KYU-ACT-02)."
+        confirmLabel="Déclarer le conflit et rendre le dossier"
+        danger
+        onConfirm={async () => {
+          const done = await act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/conflit`, { reason: conflictReason.trim() }), "Conflit d'intérêts déclaré");
+          if (done) router.push("/kyu-revue");
+          return done;
+        }}
+      >
+        <p className="mb-3 text-sm text-muted-foreground">
+          Vous connaissez le demandeur ou avez un intérêt personnel dans ce dossier. Cette déclaration ne peut pas être annulée.
+        </p>
+        <Label htmlFor="conflict-reason">Motif du conflit d&apos;intérêts (facultatif)</Label>
+        <Textarea id="conflict-reason" className="min-h-[72px]" value={conflictReason} onChange={(e) => setConflictReason(e.target.value)} />
+      </KyuConfirmModal>
 
       {d.returnedComment && (
         <p className="rounded-xl bg-warning/10 p-3 text-sm">Renvoyé pour nouvel examen : « {d.returnedComment} »</p>

@@ -3,16 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FilePlus2, ArrowRight, MessageSquareWarning } from "lucide-react";
+import { AlertTriangle, FilePlus2, ArrowRight, MessageSquareWarning } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Label, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { APPLICANT_STATUS_TONE, formatDate, formatDateTime } from "@/lib/kyu/labels";
 import { useKyuConfig, useKyuDossier, useKyuStatus, useRefreshKyu } from "@/lib/kyu/queries";
+import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
+import { MIN_APPEAL_LENGTH, validateAppeal } from "@/lib/kyu/forms";
 import { DossierSummary } from "@/components/kyu/journey/step-recap";
 
 /**
@@ -34,20 +37,31 @@ const STATUS_TEXT: Record<string, string> = {
 
 function AppealForm({ deadline, onFiled }: { deadline: string | null; onFiled: () => void }) {
   const { push } = useToast();
+  const [open, setOpen] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | undefined>();
   const length = text.trim().length;
 
-  async function submit() {
-    setBusy(true);
+  function review() {
+    const problem = validateAppeal(text);
+    setError(problem);
+    if (!problem) setConfirming(true);
+  }
+
+  async function submit(): Promise<boolean> {
     try {
       await apiClient.post("/kyu/demandeur/recours", { text: text.trim() });
       push({ title: "Recours enregistré", description: "Il sera examiné par un superviseur.", variant: "success" });
+      setConfirming(false);
+      setOpen(false);
       onFiled();
+      return true;
     } catch (e) {
+      setConfirming(false);
+      setError(errorMessage(e));
       push({ title: "Recours impossible", description: errorMessage(e), variant: "error" });
-    } finally {
-      setBusy(false);
+      return false;
     }
   }
 
@@ -62,18 +76,55 @@ function AppealForm({ deadline, onFiled }: { deadline: string | null; onFiled: (
           traité votre dossier.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3">
-        <label htmlFor="kyu-appeal" className="sr-only">
-          Texte du recours
-        </label>
-        <Textarea id="kyu-appeal" value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} placeholder="Expliquez pourquoi votre dossier devrait être réexaminé." />
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">{length} / 2000 caractères (20 au moins)</span>
-          <Button type="button" disabled={length < 20} loading={busy} onClick={() => void submit()}>
-            Envoyer le recours
-          </Button>
-        </div>
+      <CardContent>
+        <Button type="button" onClick={() => setOpen(true)}>
+          Rédiger mon recours
+        </Button>
       </CardContent>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        size="md"
+        title="Recours contre le rejet"
+        description="Un seul recours écrit est possible : relisez-le avant de l'envoyer."
+        locked={confirming}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
+              Annuler
+            </Button>
+            <Button type="button" onClick={review}>
+              Envoyer le recours
+            </Button>
+          </>
+        }
+      >
+        <Label htmlFor="kyu-appeal">Texte du recours</Label>
+        <Textarea
+          id="kyu-appeal"
+          value={text}
+          maxLength={2000}
+          rows={7}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "kyu-appeal-error" : undefined}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Expliquez pourquoi votre dossier devrait être réexaminé."
+        />
+        <FieldError id="kyu-appeal-error" message={error} />
+        <HelpText>
+          {length} / 2000 caractères ({MIN_APPEAL_LENGTH} au moins)
+        </HelpText>
+      </Modal>
+
+      <KyuConfirmModal
+        open={confirming}
+        onClose={() => setConfirming(false)}
+        onConfirm={submit}
+        title="Envoyer votre recours ?"
+        description="Vous ne pourrez pas en déposer un deuxième."
+        confirmLabel="Confirmer l'envoi du recours"
+      />
     </Card>
   );
 }
@@ -85,24 +136,38 @@ export function KyuStatusView() {
   const dossier = useKyuDossier();
   const config = useKyuConfig();
   const refresh = useRefreshKyu();
-  const [busy, setBusy] = useState(false);
+  const [confirmNew, setConfirmNew] = useState(false);
 
-  async function newDossier() {
-    setBusy(true);
+  async function newDossier(): Promise<boolean> {
     try {
       await apiClient.post("/kyu/demandeur/nouveau-dossier");
       refresh();
       router.push("/kyu");
+      return true;
     } catch (e) {
       const at = e instanceof ApiClientError ? (e.details?.availableAt as string | undefined) : undefined;
       push({ title: "Nouveau dossier impossible", description: at ? `Possible à partir du ${formatDate(at)}.` : errorMessage(e), variant: "error" });
-    } finally {
-      setBusy(false);
+      setConfirmNew(false);
+      return false;
     }
   }
 
   if (status.isLoading) return <Skeleton className="h-48 w-full" />;
-  if (!status.data) {
+  if (status.error || !status.data) {
+    const missing = status.error instanceof ApiClientError && (status.error.status === 404 || status.error.status === 403);
+    if (status.error && !missing) {
+      return (
+        <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm">
+          <p className="flex items-center gap-2 font-medium text-danger">
+            <AlertTriangle className="h-4 w-4" aria-hidden /> Statut indisponible
+          </p>
+          <p className="text-muted-foreground">Le statut de votre dossier n&apos;a pas pu être chargé.</p>
+          <Button size="sm" variant="outline" onClick={() => void status.refetch()}>
+            Réessayer
+          </Button>
+        </div>
+      );
+    }
     return <EmptyState title="Aucun dossier de vérification" description="Ce compte n'a pas de dossier KYU." />;
   }
   const s = status.data;
@@ -171,13 +236,22 @@ export function KyuStatusView() {
               {s.status === "VALIDE" && (
                 <p className="text-xs text-muted-foreground">Vos données d&apos;identité ont changé ? Leur modification passe par un nouveau dossier.</p>
               )}
-              <Button type="button" variant={s.status === "VALIDE" ? "outline" : "primary"} loading={busy} onClick={() => void newDossier()}>
+              <Button type="button" variant={s.status === "VALIDE" ? "outline" : "primary"} onClick={() => setConfirmNew(true)}>
                 <FilePlus2 className="h-4 w-4" /> Commencer un nouveau dossier
               </Button>
             </div>
           )}
         </CardContent>
       </Card>
+
+      <KyuConfirmModal
+        open={confirmNew}
+        onClose={() => setConfirmNew(false)}
+        onConfirm={newDossier}
+        title="Commencer un nouveau dossier ?"
+        description="Un nouveau dossier de vérification sera ouvert : vous repartirez du début du parcours."
+        confirmLabel="Oui, commencer un nouveau dossier"
+      />
 
       {s.status === "REJETE" && appeal.possible && !appeal.filedAt && <AppealForm deadline={appeal.deadline} onFiled={refresh} />}
 

@@ -16,10 +16,12 @@ import {
   type ChatMessage,
   type ChatThread,
 } from "@/lib/messagerie";
+import { validateAttachment } from "@/lib/notifications";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
 const MAX_BODY = 4000;
@@ -465,6 +467,12 @@ function Composer({ conversationId, onSent }: { conversationId: string; onSent: 
 
   async function pickFile(file: File | undefined) {
     if (!file) return;
+    const problem = validateAttachment(file);
+    if (problem) {
+      push({ title: "Pièce jointe refusée", description: problem, variant: "error" });
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
     setUploading(true);
     try {
       const form = new FormData();
@@ -530,7 +538,7 @@ function Composer({ conversationId, onSent }: { conversationId: string; onSent: 
           onClick={() => fileRef.current?.click()}
           loading={uploading}
           aria-label="Joindre un fichier"
-          title="Joindre un fichier (confidentiel)"
+          title="Joindre un fichier (confidentiel, 10 Mo maximum)"
         >
           {!uploading && <Paperclip className="h-4 w-4" />}
         </Button>
@@ -564,12 +572,6 @@ function ReportMessageDialog({ message, onClose }: { message: ChatMessage; onClo
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState<{ trackingCode: string; organLabel: string } | null>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
   async function submit(event: FormEvent) {
     event.preventDefault();
     setSending(true);
@@ -587,64 +589,65 @@ function ReportMessageDialog({ message, onClose }: { message: ChatMessage; onClo
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="report-message-title">
-      <div className="w-full max-w-lg rounded-t-2xl bg-surface p-5 shadow-xl sm:rounded-2xl">
-        <div className="flex items-start justify-between gap-3">
-          <h2 id="report-message-title" className="font-display text-lg font-bold">
-            Signaler ce message
-          </h2>
-          <button onClick={onClose} className="focus-ring rounded-lg p-1" aria-label="Fermer">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        {done ? (
-          <div className="mt-3 space-y-3 text-sm">
-            <p>
-              Votre signalement a été enregistré au registre unique des plaintes et signalements (RUP) et transmis à :{" "}
-              <strong>{done.organLabel}</strong>.
-            </p>
-            <p>
-              Code de suivi : <strong className="font-mono">{done.trackingCode}</strong>. Conservez-le : il vous permet de suivre le
-              traitement depuis la rubrique « Signaler ».
-            </p>
-            <Button onClick={onClose}>Fermer</Button>
-          </div>
+    <Modal
+      open
+      onClose={onClose}
+      title="Signaler ce message"
+      size="sm"
+      locked={sending}
+      footer={
+        done ? (
+          <Button onClick={onClose}>Fermer</Button>
         ) : (
-          <form onSubmit={submit} className="mt-3 space-y-4">
-            <blockquote className="rounded-lg bg-surface-muted px-3 py-2 text-sm">
-              <span className="block text-xs text-muted-foreground">{message.authorName}</span>
-              <span className="line-clamp-4 whitespace-pre-wrap">{message.body || message.attachment?.name}</span>
-            </blockquote>
-            <div>
-              <Label htmlFor="report-category">Motif</Label>
-              <Select id="report-category" value={category} onChange={(e) => setCategory(e.target.value)}>
-                {Object.entries(CHAT_REPORT_CATEGORY_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div>
-              <Label htmlFor="report-reason">Précisions (facultatif)</Label>
-              <Textarea id="report-reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={2000} rows={3} />
-            </div>
-            <HelpText>
-              Le signalement est nominatif. Le message signalé et les 5 messages qui le précèdent pourront être lus par le
-              responsable du suivi du Mémoire-projet de l&apos;Incubateur, et le signalement est transmis à l&apos;organe compétent du
-              RUP (Cellule Éthique et Équité pour un harcèlement). Le reste de la conversation reste privé.
-            </HelpText>
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button type="button" variant="outline" onClick={onClose}>
-                Annuler
-              </Button>
-              <Button type="submit" variant="danger" loading={sending}>
-                Envoyer le signalement
-              </Button>
-            </div>
-          </form>
-        )}
-      </div>
-    </div>
+          <>
+            <Button type="button" variant="outline" onClick={onClose} disabled={sending}>
+              Annuler
+            </Button>
+            <Button type="submit" form="report-message-form" variant="danger" loading={sending}>
+              Envoyer le signalement
+            </Button>
+          </>
+        )
+      }
+    >
+      {done ? (
+        <div className="space-y-3 text-sm">
+          <p>
+            Votre signalement a été enregistré au registre unique des plaintes et signalements (RUP) et transmis à :{" "}
+            <strong>{done.organLabel}</strong>.
+          </p>
+          <p>
+            Code de suivi : <strong className="font-mono">{done.trackingCode}</strong>. Conservez-le : il vous permet de suivre le
+            traitement depuis la rubrique « Signaler ».
+          </p>
+        </div>
+      ) : (
+        <form id="report-message-form" onSubmit={submit} className="space-y-4">
+          <blockquote className="rounded-lg bg-surface-muted px-3 py-2 text-sm">
+            <span className="block text-xs text-muted-foreground">{message.authorName}</span>
+            <span className="line-clamp-4 whitespace-pre-wrap">{message.body || message.attachment?.name}</span>
+          </blockquote>
+          <div>
+            <Label htmlFor="report-category">Motif</Label>
+            <Select id="report-category" value={category} onChange={(e) => setCategory(e.target.value)}>
+              {Object.entries(CHAT_REPORT_CATEGORY_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="report-reason">Précisions (facultatif)</Label>
+            <Textarea id="report-reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={2000} rows={3} />
+          </div>
+          <HelpText>
+            Le signalement est nominatif. Le message signalé et les 5 messages qui le précèdent pourront être lus par le
+            responsable du suivi du Mémoire-projet de l&apos;Incubateur, et le signalement est transmis à l&apos;organe compétent du
+            RUP (Cellule Éthique et Équité pour un harcèlement). Le reste de la conversation reste privé.
+          </HelpText>
+        </form>
+      )}
+    </Modal>
   );
 }

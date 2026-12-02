@@ -27,19 +27,26 @@ test.describe("Suivi-évaluation et organisation des jurys", () => {
 
     await page.goto("/suivi-jurys/sessions");
     const title = `Jury Spécial E2E ${Date.now()}`;
-    const form = page.getByTestId("session-form");
-    await form.getByLabel("Intitulé").fill(title);
-    await form.getByLabel("Date et heure").fill("2027-03-15T09:00");
-    await form.getByLabel("Lieu").fill("Kinshasa, salle E2E");
-    await form.getByRole("button", { name: "Planifier" }).click();
+    // Le formulaire s'ouvre en modale à deux étapes (type et intitulé, puis date et lieu).
+    await page.getByRole("button", { name: "Planifier une session" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Intitulé").fill(title);
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+    await dialog.getByLabel("Date et heure").fill("2027-03-15T09:00");
+    await dialog.getByLabel("Lieu").fill("Kinshasa, salle E2E");
+    await dialog.getByRole("button", { name: "Planifier", exact: true }).click();
     await page.waitForURL(/\/suivi-jurys\/sessions\/[0-9a-f-]{36}$/);
     await expect(page.getByRole("heading", { name: title })).toBeVisible();
     await expect(page.getByText(/Composition incomplète/).first()).toBeVisible();
 
-    await page.getByLabel("Rechercher une personne (nom ou e-mail)").fill("Mukeba");
-    await page.getByRole("button", { name: /Henriette Mukeba/ }).click();
-    await page.getByLabel("Collège").selectOption("PROGRAMME");
-    await page.getByRole("button", { name: "Ajouter au jury" }).click();
+    // Ajout d'un membre : modale à deux étapes (personne, puis collège).
+    await page.getByRole("button", { name: "Ajouter un membre" }).click();
+    const member = page.getByRole("dialog");
+    await member.getByLabel("Rechercher une personne (nom ou e-mail)").fill("Mukeba");
+    await member.getByRole("button", { name: /Henriette Mukeba/ }).click();
+    await member.getByRole("button", { name: "Suivant" }).click();
+    await member.getByLabel("Collège").selectOption("PROGRAMME");
+    await member.getByRole("button", { name: "Ajouter au jury" }).click();
     await expect(page.getByTestId("member-row")).toHaveCount(1);
     await expect(page.getByTestId("member-row").first()).toContainText("Représentant du Programme");
     await expect(page.getByRole("button", { name: "Envoyer les convocations" })).toBeDisabled();

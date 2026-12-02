@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 // Module Sujets, Lot 2a.
 import { Library } from "lucide-react";
 import { HeartHandshake } from "lucide-react";
-import { Building2, ClipboardCheck, FolderCheck, FolderOpen, Inbox, LayoutDashboard, Lightbulb } from "lucide-react";
+import { Building2, ClipboardCheck, FolderCheck, FolderOpen, Inbox, LayoutDashboard, Lightbulb, Grid3x3 } from "lucide-react";
 import { useWithoutClosedSujets } from "@/components/sujets/use-sujets";
 import { DashboardShell, type DashboardNavItem } from "@/components/layout/dashboard-shell";
 
@@ -25,6 +25,7 @@ const NAV_ITEMS: DashboardNavItem[] = [
   { href: "/centre-recherche/documents", label: "Mes documents", icon: FolderOpen },
   // Dossier v7.5 : rubrique « Vos outils » (sigles, ce que mesure chaque outil, qui voit quoi).
   { href: "/centre-recherche/outils", label: "Vos outils", icon: Wrench },
+  { href: "/guichets", label: "Guichets", icon: Grid3x3 },
   { href: "/centre-recherche/profil", label: "Profil du centre", icon: Building2 },
 ];
 

@@ -8,8 +8,11 @@ import { Flag, Inbox, KeyRound, PlayCircle, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input, Textarea } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Input } from "@/components/ui/form-fields";
+import { EmptyState } from "@/components/ui/misc";
+import { QueryState } from "@/components/admin-programme/kit";
+import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
+import { KyuReasonModal } from "@/components/kyu/reason-modal";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { AGENT_ROLE_LABELS, DOSSIER_STATUS_LABELS, EXCLUSION_KIND_LABELS, formatDateTime } from "@/lib/kyu/labels";
@@ -72,15 +75,15 @@ export function ReviewQueue() {
           le suivant, verrouillé à votre nom pendant la durée du verrou.
         </p>
       </div>
-      {!o ? (
-        <Skeleton className="h-28 w-full" />
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-3" data-testid="queue-counters">
-          <Stat label="En attente" value={o.waiting} />
-          <Stat label="En escalade (48 h)" value={o.escalated} tone={o.escalated ? "warning" : undefined} />
-          {o.supervisorQueue !== null && <Stat label="File du superviseur" value={o.supervisorQueue} tone={o.supervisorQueue ? "danger" : undefined} />}
-        </div>
-      )}
+      <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} isEmpty={!o} emptyTitle="Aucune donnée de file" skeletonCount={1}>
+        {o && (
+          <div className="grid gap-4 sm:grid-cols-3" data-testid="queue-counters">
+            <Stat label="En attente" value={o.waiting} />
+            <Stat label="En escalade (48 h)" value={o.escalated} tone={o.escalated ? "warning" : undefined} />
+            {o.supervisorQueue !== null && <Stat label="File du superviseur" value={o.supervisorQueue} tone={o.supervisorQueue ? "danger" : undefined} />}
+          </div>
+        )}
+      </QueryState>
       <Card>
         <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-5">
           {o?.currentDossierId ? (
@@ -175,7 +178,14 @@ export function SupervisionView() {
     queryFn: async () => (await apiClient.get<KyuSupervisionOverview>("/kyu/supervision/file")).data!,
     refetchInterval: 30_000,
   });
-  if (!q.data) return <Skeleton className="h-64 w-full" />;
+  if (!q.data) {
+    return (
+      <div className="space-y-5">
+        <h1 className="font-display text-2xl font-bold text-foreground">Supervision KYU</h1>
+        <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} isEmpty emptyTitle="Aucune donnée de supervision">{null}</QueryState>
+      </div>
+    );
+  }
   const o = q.data;
   const block = (title: string, rows: KyuDossierBrief[], empty: string, testId: string) => (
     <Card>
@@ -246,9 +256,8 @@ export function SlaDashboard() {
           </select>
         </label>
       </div>
-      {!o ? (
-        <Skeleton className="h-40 w-full" />
-      ) : (
+      <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} isEmpty={!o} emptyTitle="Aucune donnée sur cette période" skeletonCount={2}>
+        {o && (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Stat label="Dossiers en file" value={o.queueSize} />
@@ -287,7 +296,8 @@ export function SlaDashboard() {
             </CardContent>
           </Card>
         </>
-      )}
+        )}
+      </QueryState>
     </div>
   );
 }
@@ -329,27 +339,26 @@ function OverdueTable({ rows }: { rows: KyuDossierBrief[] }) {
   );
 }
 
-/** KYU-EXC-01/02 : liste d'exclusion (valeurs masquees), retrait par un superviseur avec motif trace. */
+/** KYU-EXC-01/02 : liste d'exclusion (valeurs masquees), retrait par un superviseur avec motif trace (modale, 10 caracteres au moins). */
 export function ExclusionsView() {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [includeRemoved, setIncludeRemoved] = useState(false);
-  const [removing, setRemoving] = useState<string | null>(null);
-  const [reason, setReason] = useState("");
+  const [removing, setRemoving] = useState<KyuExclusionEntry | null>(null);
   const q = useQuery({
     queryKey: ["kyu", "exclusions", includeRemoved],
     queryFn: async () => (await apiClient.get<KyuExclusionEntry[]>(`/kyu/supervision/exclusions?includeRemoved=${includeRemoved}`)).data ?? [],
   });
 
-  async function remove(id: string) {
+  async function remove(id: string, reason: string): Promise<boolean> {
     try {
-      await apiClient.post(`/kyu/supervision/exclusions/${id}/retrait`, { reason: reason.trim() });
+      await apiClient.post(`/kyu/supervision/exclusions/${id}/retrait`, { reason });
       push({ title: "Entrée retirée", variant: "success" });
-      setRemoving(null);
-      setReason("");
       void queryClient.invalidateQueries({ queryKey: ["kyu", "exclusions"] });
+      return true;
     } catch (e) {
       push({ title: "Retrait impossible", description: errorMessage(e), variant: "error" });
+      return false;
     }
   }
 
@@ -361,11 +370,7 @@ export function ExclusionsView() {
           <input type="checkbox" className="accent-primary" checked={includeRemoved} onChange={(e) => setIncludeRemoved(e.target.checked)} /> Afficher les entrées retirées
         </label>
       </div>
-      {!q.data ? (
-        <Skeleton className="h-40 w-full" />
-      ) : q.data.length === 0 ? (
-        <EmptyState title="Liste vide" description="Aucune entrée d'exclusion." />
-      ) : (
+      <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} isEmpty={!q.data?.length} emptyTitle="Liste vide" emptyDescription="Aucune entrée d'exclusion.">
         <Card>
           <div className="overflow-x-auto max-sm:px-4">
             <table className="w-full min-w-[760px] text-left text-sm table-stack">
@@ -380,7 +385,7 @@ export function ExclusionsView() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {q.data.map((e) => (
+                {(q.data ?? []).map((e) => (
                   <tr key={e.id}>
                     <td className="px-4 py-3 font-mono" data-primary>
                       {e.valueMasked}
@@ -395,22 +400,14 @@ export function ExclusionsView() {
                       {formatDateTime(e.addedAt)} · {e.addedBy}
                     </td>
                     <td className="px-4 py-3" data-label="État">
-                      {e.removedAt ? `Retirée (${e.removalReason})` : "Active"}
+                      {e.removedAt ? <Badge tone="muted">Retirée ({e.removalReason})</Badge> : <Badge tone="danger">Active</Badge>}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      {!e.removedAt &&
-                        (removing === e.id ? (
-                          <div className="flex min-w-[16rem] flex-col gap-2">
-                            <Textarea aria-label="Motif du retrait" className="min-h-[56px]" value={reason} onChange={(ev) => setReason(ev.target.value)} placeholder="Motif (10 caractères au moins)" />
-                            <Button size="sm" variant="danger" disabled={reason.trim().length < 10} onClick={() => void remove(e.id)}>
-                              Confirmer le retrait
-                            </Button>
-                          </div>
-                        ) : (
-                          <Button size="sm" variant="outline" onClick={() => setRemoving(e.id)}>
-                            Retirer
-                          </Button>
-                        ))}
+                      {!e.removedAt && (
+                        <Button size="sm" variant="outline" onClick={() => setRemoving(e)}>
+                          Retirer
+                        </Button>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -418,7 +415,20 @@ export function ExclusionsView() {
             </table>
           </div>
         </Card>
-      )}
+      </QueryState>
+
+      <KyuReasonModal
+        open={removing !== null}
+        onClose={() => setRemoving(null)}
+        title="Retirer l'entrée de la liste d'exclusion"
+        description={removing ? `${EXCLUSION_KIND_LABELS[removing.kind] ?? removing.kind} : ${removing.valueMasked}` : undefined}
+        reasonLabel="Motif du retrait"
+        placeholder="Motif (10 caractères au moins)"
+        confirmLabel="Confirmer le retrait"
+        danger
+        help="Obligatoire : 10 caractères au moins. Le retrait est tracé."
+        onConfirm={(reason) => (removing ? remove(removing.id, reason) : false)}
+      />
     </div>
   );
 }
@@ -433,13 +443,18 @@ export function AgentsApprovalView() {
     queryFn: async () => (await apiClient.get<KyuAgent[]>("/kyu/supervision/agents")).data ?? [],
   });
 
-  async function approve(id: string) {
+  const [approving, setApproving] = useState<KyuAgent | null>(null);
+
+  async function approve(id: string): Promise<boolean> {
     try {
       await apiClient.post(`/kyu/supervision/agents/${id}/approbation`);
       push({ title: "Rôle approuvé", variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["kyu", "supervision", "agents"] });
+      setApproving(null);
+      return true;
     } catch (e) {
       push({ title: "Approbation impossible", description: errorMessage(e), variant: "error" });
+      return false;
     }
   }
 
@@ -447,7 +462,21 @@ export function AgentsApprovalView() {
     <div className="space-y-5">
       <h1 className="font-display text-2xl font-bold text-foreground">Agents KYU</h1>
       <p className="text-sm text-muted-foreground">Un rôle attribué par un administrateur reste inactif jusqu&apos;à l&apos;approbation d&apos;un autre superviseur.</p>
-      {!q.data ? <Skeleton className="h-40 w-full" /> : <AgentsTable agents={q.data} action={(a) => (!a.approved && a.userId !== agentId ? <Button size="sm" onClick={() => void approve(a.assignmentId)}>Approuver</Button> : null)} />}
+      <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} isEmpty={!q.data?.length} emptyTitle="Aucun agent">
+        <AgentsTable agents={q.data ?? []} action={(a) => (!a.approved && a.userId !== agentId ? <Button size="sm" onClick={() => setApproving(a)}>Approuver</Button> : null)} />
+      </QueryState>
+      <KyuConfirmModal
+        open={approving !== null}
+        onClose={() => setApproving(null)}
+        title="Approuver ce rôle d'agent ?"
+        description={approving ? `${approving.fullName} : ${AGENT_ROLE_LABELS[approving.role]}` : undefined}
+        confirmLabel="Confirmer l'approbation"
+        onConfirm={() => (approving ? approve(approving.assignmentId) : false)}
+      >
+        <p className="text-sm text-muted-foreground">
+          Cet agent pourra ouvrir des dossiers KYU, avec des pièces d&apos;identité, dès qu&apos;il aura enregistré sa clé de sécurité. Vous ne pouvez pas approuver votre propre rôle.
+        </p>
+      </KyuConfirmModal>
     </div>
   );
 }
@@ -531,11 +560,9 @@ export function SecurityKeysView() {
       <h1 className="font-display text-2xl font-bold text-foreground">Mes clés de sécurité</h1>
       <Card>
         <CardContent className="pt-5">
-          {!q.data ? (
-            <Skeleton className="h-20 w-full" />
-          ) : (
+          <QueryState isLoading={q.isLoading} error={q.error} onRetry={() => void q.refetch()} isEmpty={!q.data?.length} emptyTitle="Aucune clé enregistrée" skeletonCount={1}>
             <ul className="divide-y divide-border text-sm">
-              {q.data.map((k) => (
+              {(q.data ?? []).map((k) => (
                 <li key={k.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <span className="flex items-center gap-2">
                     <KeyRound className="h-4 w-4 text-primary" /> {k.name} <span className="text-xs text-muted-foreground">({k.attachment || "-"})</span>
@@ -546,7 +573,7 @@ export function SecurityKeysView() {
                 </li>
               ))}
             </ul>
-          )}
+          </QueryState>
         </CardContent>
       </Card>
       <Card>
@@ -562,6 +589,10 @@ export function SecurityKeysView() {
           </Button>
         </CardContent>
       </Card>
+      <p className="text-xs text-muted-foreground" data-testid="security-key-note">
+        En production, l&apos;accès aux dossiers KYU exige une clé de sécurité physique (USB ou NFC). Sur un serveur de démonstration, la clé est remplacée
+        par l&apos;empreinte de l&apos;appareil : ce n&apos;est pas une vraie clé de sécurité.
+      </p>
       <p className="flex items-center gap-2 text-xs text-muted-foreground">
         <Inbox className="h-4 w-4" /> Clé perdue : demandez à un administrateur de retirer vos clés, puis enregistrez-en une nouvelle.
       </p>

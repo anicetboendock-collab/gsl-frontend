@@ -15,9 +15,11 @@ import { PageCanalStats } from "@/components/guichet-brevets/admin-canal-stats";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { appendMotifToNotes, motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
 
 /**
  * Administration Elle Fournit (note GCL-SITE-2026-11-EF, chapitre 6, annexe C.5) : demandes « Je deviens partenaire » et
@@ -156,7 +158,7 @@ function Requests({ initialId }: { initialId: string | null }) {
   const [kind, setKind] = useState("");
   const [status, setStatus] = useState("");
   const [openId, setOpenId] = useState<string | null>(initialId);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "elle-fournit", "demandes", kind, status],
     queryFn: async () =>
       (
@@ -207,7 +209,18 @@ function Requests({ initialId }: { initialId: string | null }) {
       </Card>
       <div className="space-y-3">
         {isLoading && <Skeleton className="h-24" />}
-        {!isLoading && (data ?? []).length === 0 && (
+        {isError && (
+          <EmptyState
+            title="Chargement impossible"
+            description="Les demandes n'ont pas pu être récupérées."
+            action={
+              <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
+        )}
+        {!isLoading && !isError && (data ?? []).length === 0 && (
           <EmptyState
             title="Aucune demande"
             description="Aucune demande ne correspond aux filtres."
@@ -238,6 +251,9 @@ function RequestCard({
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
+  const [openForm, setOpenForm] = useState(false);
+  const [motif, setMotif] = useState("");
+  const [motifTouched, setMotifTouched] = useState(false);
   const [form, setForm] = useState({
     status: r.status,
     adminNotes: r.adminNotes,
@@ -265,18 +281,22 @@ function RequestCard({
     ["Canal", r.canal],
   ];
 
+  // Passer une demande à « Refusée » est une décision refusante : le motif est obligatoire.
+  const needsMotif = form.status === "REFUSEE" && r.status !== "REFUSEE";
+
   async function save() {
     setBusy(true);
     try {
       await apiClient.patch(`/admin/elle-fournit/demandes/${r.id}`, {
         status: form.status,
-        adminNotes: form.adminNotes,
+        adminNotes: needsMotif ? appendMotifToNotes(form.adminNotes, "Refus", motif) : form.adminNotes,
         conventionSignedOn: form.conventionSignedOn || null,
         conventionReference: form.conventionReference,
         supportsValidated: form.supportsValidated,
         publicName: form.publicName,
       });
       push({ title: "Suivi enregistré", variant: "success" });
+      setOpenForm(false);
       void queryClient.invalidateQueries({
         queryKey: ["admin", "elle-fournit", "demandes"],
       });
@@ -334,91 +354,20 @@ function RequestCard({
                 </div>
               ))}
           </dl>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="min-w-0">
-              <Label htmlFor={fid("status")}>Statut</Label>
-              <Select
-                id={fid("status")}
-                value={form.status}
-                onChange={(e) => setForm({ ...form, status: e.target.value })}
-              >
-                {Object.entries(STATUSES).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor={fid("signed")}>Convention signée le</Label>
-              <Input
-                id={fid("signed")}
-                type="date"
-                value={form.conventionSignedOn}
-                onChange={(e) =>
-                  setForm({ ...form, conventionSignedOn: e.target.value })
-                }
-              />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor={fid("ref")}>
-                Référence de la convention signée
-              </Label>
-              <Input
-                id={fid("ref")}
-                maxLength={120}
-                value={form.conventionReference}
-                onChange={(e) =>
-                  setForm({ ...form, conventionReference: e.target.value })
-                }
-              />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor={fid("public")}>
-                Nom à publier (après validation)
-              </Label>
-              <Input
-                id={fid("public")}
-                maxLength={200}
-                value={form.publicName}
-                onChange={(e) =>
-                  setForm({ ...form, publicName: e.target.value })
-                }
-              />
-            </div>
-            <div className="flex items-start gap-3 sm:col-span-2">
-              <input
-                id={fid("supports")}
-                type="checkbox"
-                checked={form.supportsValidated}
-                onChange={(e) =>
-                  setForm({ ...form, supportsValidated: e.target.checked })
-                }
-                className="focus-ring mt-0.5 h-5 w-5 shrink-0 accent-primary"
-              />
-              <label htmlFor={fid("supports")} className="text-sm">
-                Supports validés (nom et logo validés par écrit par le
-                partenaire)
-                {r.supportsValidatedAt && (
-                  <span className="text-muted-foreground">
-                    {" "}
-                    · le {formatDateTime(r.supportsValidatedAt)}
-                  </span>
-                )}
-              </label>
-            </div>
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor={fid("notes")}>Notes internes</Label>
-              <Textarea
-                id={fid("notes")}
-                maxLength={5000}
-                value={form.adminNotes}
-                onChange={(e) =>
-                  setForm({ ...form, adminNotes: e.target.value })
-                }
-              />
-            </div>
-          </div>
+          <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[12rem_minmax(0,1fr)]">
+            <dt className="text-muted-foreground">Statut du suivi</dt>
+            <dd className="text-foreground">{STATUSES[r.status] ?? r.status}</dd>
+            <dt className="text-muted-foreground">Convention signée le</dt>
+            <dd className="text-foreground">{r.conventionSignedOn ? formatDateTime(r.conventionSignedOn) : "-"}</dd>
+            <dt className="text-muted-foreground">Référence de la convention</dt>
+            <dd className="text-foreground">{r.conventionReference || "-"}</dd>
+            <dt className="text-muted-foreground">Nom à publier</dt>
+            <dd className="text-foreground">{r.publicName || "-"}</dd>
+            <dt className="text-muted-foreground">Supports validés</dt>
+            <dd className="text-foreground">{r.supportsValidated ? "Oui" : "Non"}</dd>
+            <dt className="text-muted-foreground">Notes internes</dt>
+            <dd className="min-w-0 whitespace-pre-line break-words text-foreground">{r.adminNotes || "-"}</dd>
+          </dl>
           <p className="text-sm text-muted-foreground">
             Publication du logo :{" "}
             {r.logoPublishable
@@ -433,11 +382,136 @@ function RequestCard({
                   .filter(Boolean)
                   .join(", ")}).`}
           </p>
-          <Button onClick={save} loading={busy}>
-            Enregistrer le suivi
+          <Button
+            onClick={() => {
+              setForm({
+                status: r.status,
+                adminNotes: r.adminNotes,
+                conventionSignedOn: r.conventionSignedOn ?? "",
+                conventionReference: r.conventionReference,
+                supportsValidated: r.supportsValidated,
+                publicName: r.publicName,
+              });
+              setMotif("");
+              setMotifTouched(false);
+              setOpenForm(true);
+            }}
+          >
+            Modifier le suivi
           </Button>
         </CardContent>
       )}
+      <MultiStepModal
+        open={openForm}
+        onClose={() => setOpenForm(false)}
+        title="Suivi de la demande"
+        description={`${r.organization} · ${r.reference}`}
+        submitLabel="Enregistrer le suivi"
+        submitting={busy}
+        onSubmit={save}
+        steps={[
+          {
+            id: "statut",
+            label: "Statut et convention",
+            content: (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <Label htmlFor={fid("status")}>Statut</Label>
+                  <Select
+                    id={fid("status")}
+                    value={form.status}
+                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                  >
+                    {Object.entries(STATUSES).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                <div className="min-w-0">
+                  <Label htmlFor={fid("signed")}>Convention signée le</Label>
+                  <Input
+                    id={fid("signed")}
+                    type="date"
+                    value={form.conventionSignedOn}
+                    onChange={(e) => setForm({ ...form, conventionSignedOn: e.target.value })}
+                  />
+                </div>
+                <div className="min-w-0 sm:col-span-2">
+                  <Label htmlFor={fid("ref")}>Référence de la convention signée</Label>
+                  <Input
+                    id={fid("ref")}
+                    maxLength={120}
+                    value={form.conventionReference}
+                    onChange={(e) => setForm({ ...form, conventionReference: e.target.value })}
+                  />
+                </div>
+              </div>
+            ),
+          },
+          {
+            id: "publication",
+            label: "Publication et notes",
+            validate: () => {
+              setMotifTouched(true);
+              return !needsMotif || motifError(motif) === null;
+            },
+            content: (
+              <div className="grid gap-4">
+                <div className="min-w-0">
+                  <Label htmlFor={fid("public")}>Nom à publier (après validation)</Label>
+                  <Input
+                    id={fid("public")}
+                    maxLength={200}
+                    value={form.publicName}
+                    onChange={(e) => setForm({ ...form, publicName: e.target.value })}
+                  />
+                </div>
+                <div className="flex items-start gap-3">
+                  <input
+                    id={fid("supports")}
+                    type="checkbox"
+                    checked={form.supportsValidated}
+                    onChange={(e) => setForm({ ...form, supportsValidated: e.target.checked })}
+                    className="focus-ring mt-0.5 h-5 w-5 shrink-0 accent-primary"
+                  />
+                  <label htmlFor={fid("supports")} className="text-sm">
+                    Supports validés (nom et logo validés par écrit par le partenaire)
+                    {r.supportsValidatedAt && (
+                      <span className="text-muted-foreground"> · le {formatDateTime(r.supportsValidatedAt)}</span>
+                    )}
+                  </label>
+                </div>
+                <div className="min-w-0">
+                  <Label htmlFor={fid("notes")}>Notes internes</Label>
+                  <Textarea
+                    id={fid("notes")}
+                    maxLength={5000}
+                    value={form.adminNotes}
+                    onChange={(e) => setForm({ ...form, adminNotes: e.target.value })}
+                  />
+                </div>
+                {needsMotif && (
+                  <div className="min-w-0">
+                    <Label htmlFor={fid("motif")}>Motif du refus (obligatoire)</Label>
+                    <Textarea
+                      id={fid("motif")}
+                      rows={3}
+                      maxLength={MOTIF_MAX_LENGTH}
+                      value={motif}
+                      aria-invalid={motifTouched && motifError(motif) ? true : undefined}
+                      onChange={(e) => setMotif(e.target.value)}
+                    />
+                    <FieldError message={motifTouched ? (motifError(motif) ?? undefined) : undefined} />
+                    <HelpText>Le motif est ajouté aux notes internes.</HelpText>
+                  </div>
+                )}
+              </div>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }

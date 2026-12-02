@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarPlus, ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
@@ -8,11 +8,12 @@ import { apiClient, errorMessage } from "@/lib/api-client";
 import { EVENT_TYPE_LABELS, AUDIENCE_LABELS } from "@/lib/event-labels";
 import type { EventAudience } from "@/lib/server-api";
 import { useToast } from "@/components/ui/toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { Skeleton } from "@/components/ui/misc";
+import { HelpText, Input, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { hasErrors, validateEventStep, type FieldErrors } from "@/lib/admin-programme";
 
 /**
  * Administration de l'agenda des evenements (fiche B10) : creation, modification, publication.
@@ -100,20 +101,27 @@ export default function AdminEvenementsPage() {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const queryKey = ["admin", "evenements"] as const;
-  const { data: events, isLoading } = useQuery({
+  const eventsQuery = useQuery({
     queryKey,
     queryFn: async () => (await apiClient.get<AdminEvent[]>("/admin/evenements")).data ?? [],
   });
   const [editingId, setEditingId] = useState<string | "new" | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const events = eventsQuery.data;
 
   function startCreate() {
+    setErrors({});
+    setSubmitError(null);
     setForm(EMPTY_FORM);
     setEditingId("new");
   }
 
   function startEdit(event: AdminEvent) {
+    setErrors({});
+    setSubmitError(null);
     setForm({
       name: event.name,
       type: event.type,
@@ -133,9 +141,9 @@ export default function AdminEvenementsPage() {
     setEditingId(event.id);
   }
 
-  async function onSubmit(submitEvent: FormEvent) {
-    submitEvent.preventDefault();
+  async function onSubmit() {
     setSaving(true);
+    setSubmitError(null);
     const payload = {
       name: form.name.trim(),
       type: form.type,
@@ -159,6 +167,7 @@ export default function AdminEvenementsPage() {
       setEditingId(null);
       await queryClient.invalidateQueries({ queryKey });
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" });
     } finally {
       setSaving(false);
@@ -181,31 +190,36 @@ export default function AdminEvenementsPage() {
             . Un événement passé bascule automatiquement dans les archives.
           </p>
         </div>
-        {editingId === null && (
-          <Button onClick={startCreate} className="inline-flex items-center gap-2">
-            <CalendarPlus className="h-4 w-4" />
-            Nouvel événement
-          </Button>
-        )}
+        <Button onClick={startCreate} className="inline-flex items-center gap-2">
+          <CalendarPlus className="h-4 w-4" />
+          Nouvel événement
+        </Button>
       </div>
 
-      {editingId !== null && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{editingId === "new" ? "Nouvel événement" : "Modifier l'événement"}</CardTitle>
-            <CardDescription>
-              Aucun chiffre de participation et aucun intervenant non confirmé ne sont publiés.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      <MultiStepModal
+        open={editingId !== null}
+        onClose={() => setEditingId(null)}
+        title={editingId === "new" ? "Nouvel événement" : "Modifier l'événement"}
+        description="Aucun chiffre de participation et aucun intervenant non confirmé ne sont publiés."
+        size="lg"
+        submitLabel="Enregistrer"
+        submitting={saving}
+        onSubmit={onSubmit}
+        steps={[
+          {
+            id: "general",
+            label: "Informations générales",
+            validate: () => {
+              const found = validateEventStep("general", form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
               <div className="grid gap-5 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <Label htmlFor="ev-name">Intitulé</Label>
+                <Field id="ev-name" label="Intitulé" error={errors.name} className="min-w-0 sm:col-span-2">
                   <Input id="ev-name" required minLength={3} maxLength={200} value={form.name} onChange={set("name")} />
-                </div>
-                <div>
-                  <Label htmlFor="ev-type">Rendez-vous</Label>
+                </Field>
+                <Field id="ev-type" label="Rendez-vous">
                   <Select id="ev-type" value={form.type} onChange={set("type")}>
                     {Object.entries(EVENT_TYPE_LABELS).map(([value, label]) => (
                       <option key={value} value={value}>
@@ -213,9 +227,8 @@ export default function AdminEvenementsPage() {
                       </option>
                     ))}
                   </Select>
-                </div>
-                <div>
-                  <Label htmlFor="ev-status">Statut</Label>
+                </Field>
+                <Field id="ev-status" label="Statut">
                   <Select id="ev-status" value={form.status} onChange={set("status")}>
                     {Object.entries(STATUS_LABELS).map(([value, label]) => (
                       <option key={value} value={value}>
@@ -223,25 +236,28 @@ export default function AdminEvenementsPage() {
                       </option>
                     ))}
                   </Select>
-                </div>
-                <div>
-                  <Label htmlFor="ev-start">Début (heure de Kinshasa)</Label>
+                </Field>
+                <Field id="ev-start" label="Début (heure de Kinshasa)" help="Laissez vide tant que la date n'est pas confirmée.">
                   <Input id="ev-start" type="datetime-local" value={form.start} onChange={set("start")} />
-                  <HelpText>Laissez vide tant que la date n&apos;est pas confirmée.</HelpText>
-                </div>
-                <div>
-                  <Label htmlFor="ev-end">Fin (optionnel)</Label>
+                </Field>
+                <Field id="ev-end" label="Fin (optionnel)" error={errors.end}>
                   <Input id="ev-end" type="datetime-local" value={form.end} onChange={set("end")} />
-                </div>
-                <div>
-                  <Label htmlFor="ev-city">Ville</Label>
+                </Field>
+                <Field id="ev-city" label="Ville">
                   <Input id="ev-city" maxLength={120} value={form.city} onChange={set("city")} />
-                </div>
-                <div>
-                  <Label htmlFor="ev-location">Lieu</Label>
+                </Field>
+                <Field id="ev-location" label="Lieu">
                   <Input id="ev-location" maxLength={255} value={form.location} onChange={set("location")} />
-                </div>
-                <fieldset className="sm:col-span-2">
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "contenu",
+            label: "Public et programme",
+            content: (
+              <div className="space-y-5">
+                <fieldset>
                   <legend className="mb-1.5 text-sm font-medium">Publics visés (filtre de l&apos;agenda)</legend>
                   <div className="flex flex-wrap gap-4">
                     {(Object.keys(AUDIENCE_LABELS) as EventAudience[]).map((audience) => (
@@ -264,28 +280,25 @@ export default function AdminEvenementsPage() {
                     ))}
                   </div>
                 </fieldset>
-                <div className="sm:col-span-2">
-                  <Label htmlFor="ev-audience-label">Public affiché</Label>
-                  <Input
-                    id="ev-audience-label"
-                    maxLength={200}
-                    placeholder="Ex. Sur invitation"
-                    value={form.audienceLabel}
-                    onChange={set("audienceLabel")}
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <Label htmlFor="ev-description">Présentation</Label>
+                <Field id="ev-audience-label" label="Public affiché">
+                  <Input id="ev-audience-label" maxLength={200} placeholder="Ex. Sur invitation" value={form.audienceLabel} onChange={set("audienceLabel")} />
+                </Field>
+                <Field id="ev-description" label="Présentation">
                   <Textarea id="ev-description" rows={3} maxLength={5000} value={form.description} onChange={set("description")} />
-                </div>
-                <div className="sm:col-span-2">
-                  <Label htmlFor="ev-programme">Programme</Label>
+                </Field>
+                <Field id="ev-programme" label="Programme">
                   <Textarea id="ev-programme" rows={5} maxLength={10000} value={form.programme} onChange={set("programme")} />
-                </div>
+                </Field>
               </div>
-
+            ),
+          },
+          {
+            id: "intervenants",
+            label: "Intervenants",
+            content: (
               <fieldset className="space-y-3">
                 <legend className="text-sm font-medium">Intervenants</legend>
+                {form.speakers.length === 0 && <p className="text-sm text-muted-foreground">Aucun intervenant pour le moment.</p>}
                 {form.speakers.map((speaker, index) => (
                   <div key={index} className="grid gap-2 rounded-xl border border-border p-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-center">
                     <Input
@@ -329,9 +342,7 @@ export default function AdminEvenementsPage() {
                       size="sm"
                       variant="ghost"
                       aria-label={`Retirer l'intervenant ${index + 1}`}
-                      onClick={() =>
-                        setForm((current) => ({ ...current, speakers: current.speakers.filter((_, i) => i !== index) }))
-                      }
+                      onClick={() => setForm((current) => ({ ...current, speakers: current.speakers.filter((_, i) => i !== index) }))}
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -342,53 +353,64 @@ export default function AdminEvenementsPage() {
                   size="sm"
                   variant="outline"
                   className="inline-flex items-center gap-1.5"
-                  onClick={() =>
-                    setForm((current) => ({ ...current, speakers: [...current.speakers, { name: "", role: "", confirmed: false }] }))
-                  }
+                  onClick={() => setForm((current) => ({ ...current, speakers: [...current.speakers, { name: "", role: "", confirmed: false }] }))}
                 >
                   <Plus className="h-4 w-4" />
                   Ajouter un intervenant
                 </Button>
                 <HelpText>Seuls les intervenants cochés « Confirmé » sont publiés.</HelpText>
               </fieldset>
-
-              <div>
-                <Label htmlFor="ev-report">Compte rendu (publié une fois l&apos;événement passé)</Label>
-                <Textarea id="ev-report" rows={4} maxLength={10000} value={form.report} onChange={set("report")} />
+            ),
+          },
+          {
+            id: "publication",
+            label: "Publication",
+            validate: () => {
+              const found = validateEventStep("publication", form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="space-y-5">
+                <Field id="ev-report" label="Compte rendu (publié une fois l'événement passé)">
+                  <Textarea id="ev-report" rows={4} maxLength={10000} value={form.report} onChange={set("report")} />
+                </Field>
+                <div>
+                  <label className="flex items-start gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      className="focus-ring mt-0.5 h-4 w-4 rounded border-border"
+                      checked={form.isPublished}
+                      onChange={(event) => setForm((current) => ({ ...current, isPublished: event.target.checked }))}
+                    />
+                    <span>
+                      Publier dans l&apos;agenda public <span className="text-muted-foreground">(date de début obligatoire)</span>
+                    </span>
+                  </label>
+                  {errors.isPublished && (
+                    <p role="alert" className="mt-1 text-sm text-danger">
+                      {errors.isPublished}
+                    </p>
+                  )}
+                </div>
+                <FormError message={submitError} />
               </div>
+            ),
+          },
+        ]}
+      />
 
-              <label className="flex items-start gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  className="focus-ring mt-0.5 h-4 w-4 rounded border-border"
-                  checked={form.isPublished}
-                  onChange={(event) => setForm((current) => ({ ...current, isPublished: event.target.checked }))}
-                />
-                <span>
-                  Publier dans l&apos;agenda public <span className="text-muted-foreground">(date de début obligatoire)</span>
-                </span>
-              </label>
-
-              <div className="flex flex-wrap justify-end gap-3">
-                <Button type="button" variant="ghost" onClick={() => setEditingId(null)}>
-                  Annuler
-                </Button>
-                <Button type="submit" loading={saving} disabled={form.name.trim().length < 3}>
-                  Enregistrer
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      )}
-
-      {isLoading ? (
-        <Skeleton className="h-40 w-full" />
-      ) : !events || events.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Aucun événement pour le moment.</p>
-      ) : (
+      <QueryState
+        isLoading={eventsQuery.isLoading}
+        error={eventsQuery.error}
+        onRetry={() => void eventsQuery.refetch()}
+        isEmpty={!events || events.length === 0}
+        emptyTitle="Aucun événement pour le moment"
+        emptyDescription="Créez le premier rendez-vous avec le bouton « Nouvel événement »."
+        skeletonCount={2}
+      >
         <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
-          {events.map((event) => (
+          {(events ?? []).map((event) => (
             <li key={event.id} className="flex min-w-0 flex-col gap-3 p-4 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold uppercase tracking-wide text-kicker">
@@ -425,7 +447,7 @@ export default function AdminEvenementsPage() {
             </li>
           ))}
         </ul>
-      )}
+      </QueryState>
     </div>
   );
 }

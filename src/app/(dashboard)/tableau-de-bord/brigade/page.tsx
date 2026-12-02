@@ -6,7 +6,7 @@ import { apiClient } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { CampaignStatusBadge, PageHeader } from "@/components/arbitrage/badges";
-import { useCampaigns } from "@/components/arbitrage/queries";
+import { errorMessage, useCampaigns } from "@/components/arbitrage/queries";
 import type { CampaignDetail } from "@/lib/arbitrage";
 
 /**
@@ -51,6 +51,8 @@ export default function BrigadePage() {
         <CardContent>
           {campaigns.isLoading ? (
             <Skeleton className="h-32 w-full" />
+          ) : campaigns.isError ? (
+            <EmptyState title="Campagnes indisponibles" description={errorMessage(campaigns.error)} />
           ) : (campaigns.data ?? []).length === 0 ? (
             <EmptyState title="Aucune campagne ouverte" description="L'administration vous affectera à une campagne avant son ouverture." />
           ) : (

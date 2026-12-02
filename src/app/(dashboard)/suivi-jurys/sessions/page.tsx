@@ -1,25 +1,32 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { KIND_LABELS, STATUS, type SessionDetail, type SessionItem, type SessionKind, type SessionMode, type SessionStatus } from "@/lib/juries";
+import { hasErrors, validateSessionIdentity, validateSessionSchedule, type FieldErrors } from "@/lib/juries-forms";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
-import { Skeleton } from "@/components/ui/misc";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
+import { Field, FormError, QueryState } from "@/components/admin-programme/kit";
 import { SessionCalendar } from "@/components/juries/shared";
 
-/** Sessions de jury : planification et calendrier filtrable. */
+const BLANK = { kind: "JURY_SPECIAL" as SessionKind, title: "", scheduledAt: "", mode: "PRESENTIEL" as SessionMode, place: "", videoLink: "" };
+
+/** Sessions de jury : planification (en modale) et calendrier filtrable. */
 export default function SuiviJurysSessionsPage() {
   const id = useId();
   const router = useRouter();
   const { push } = useToast();
   const [filter, setFilter] = useState({ kind: "", status: "" });
-  const [form, setForm] = useState({ kind: "JURY_SPECIAL" as SessionKind, title: "", scheduledAt: "", mode: "PRESENTIEL" as SessionMode, place: "", videoLink: "" });
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState(BLANK);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const list = useQuery({
     queryKey: ["suivi-jurys", "sessions", filter],
@@ -31,15 +38,29 @@ export default function SuiviJurysSessionsPage() {
     },
   });
 
-  async function create(e: FormEvent) {
-    e.preventDefault();
+  // Le lien « Planifier une session » de la vue d'ensemble ouvre directement la modale (/suivi-jurys/sessions#nouvelle).
+  useEffect(() => {
+    if (window.location.hash === "#nouvelle") setOpen(true);
+  }, []);
+
+  function openModal() {
+    setForm(BLANK);
+    setErrors({});
+    setError(null);
+    setOpen(true);
+  }
+
+  async function create() {
     setBusy(true);
+    setError(null);
     try {
       const res = await apiClient.post<SessionDetail>("/suivi-jurys/sessions", { ...form, scheduledAt: new Date(form.scheduledAt).toISOString() });
       push({ variant: "success", title: "Session planifiée", description: "Composez le jury et inscrivez les dossiers." });
+      setOpen(false);
       router.push(`/suivi-jurys/sessions/${res.data!.id}`);
-    } catch (error) {
-      push({ variant: "error", title: "Planification impossible", description: errorMessage(error) });
+    } catch (e) {
+      setError(errorMessage(e));
+      push({ variant: "error", title: "Planification impossible", description: errorMessage(e) });
     } finally {
       setBusy(false);
     }
@@ -47,59 +68,15 @@ export default function SuiviJurysSessionsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight">Sessions de jury</h1>
-        <p className="text-sm text-muted-foreground">Planifiez une session, puis composez le jury et inscrivez les dossiers prêts.</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl font-bold tracking-tight">Sessions de jury</h1>
+          <p className="text-sm text-muted-foreground">Planifiez une session, puis composez le jury et inscrivez les dossiers prêts.</p>
+        </div>
+        <Button className="shrink-0" onClick={openModal}>
+          <CalendarPlus className="h-4 w-4" aria-hidden /> Planifier une session
+        </Button>
       </div>
-      <Card id="nouvelle">
-        <CardHeader>
-          <CardTitle>Planifier une session</CardTitle>
-          <CardDescription>La session reprend la grille d&apos;évaluation active de son type de jury.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={create} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="session-form">
-            <div className="min-w-0">
-              <Label htmlFor={`${id}-kind`}>Type de jury</Label>
-              <Select id={`${id}-kind`} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as SessionKind })}>
-                {(Object.keys(KIND_LABELS) as SessionKind[]).map((k) => (
-                  <option key={k} value={k}>{KIND_LABELS[k]}</option>
-                ))}
-              </Select>
-            </div>
-            <div className="min-w-0 lg:col-span-2">
-              <Label htmlFor={`${id}-title`}>Intitulé</Label>
-              <Input id={`${id}-title`} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor={`${id}-date`}>Date et heure</Label>
-              <Input id={`${id}-date`} type="datetime-local" value={form.scheduledAt} onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })} required />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor={`${id}-mode`}>Modalité</Label>
-              <Select id={`${id}-mode`} value={form.mode} onChange={(e) => setForm({ ...form, mode: e.target.value as SessionMode })}>
-                <option value="PRESENTIEL">Présentiel</option>
-                <option value="VISIO">Visioconférence</option>
-              </Select>
-            </div>
-            {form.mode === "VISIO" ? (
-              <div className="min-w-0">
-                <Label htmlFor={`${id}-link`}>Lien de visioconférence</Label>
-                <Input id={`${id}-link`} type="url" value={form.videoLink} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} />
-              </div>
-            ) : (
-              <div className="min-w-0">
-                <Label htmlFor={`${id}-place`}>Lieu</Label>
-                <Input id={`${id}-place`} value={form.place} onChange={(e) => setForm({ ...form, place: e.target.value })} />
-              </div>
-            )}
-            <div className="sm:col-span-2 lg:col-span-3">
-              <Button type="submit" loading={busy}>
-                <CalendarPlus className="h-4 w-4" aria-hidden /> Planifier
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
       <Card>
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <CardTitle>Calendrier</CardTitle>
@@ -125,9 +102,88 @@ export default function SuiviJurysSessionsPage() {
           </div>
         </CardHeader>
         <CardContent>
-          {list.isLoading ? <Skeleton className="h-40 w-full" /> : <SessionCalendar sessions={list.data ?? []} hrefBase="/suivi-jurys/sessions" />}
+          <QueryState
+            isLoading={list.isLoading}
+            error={list.error}
+            onRetry={() => void list.refetch()}
+            isEmpty={(list.data ?? []).length === 0}
+            emptyTitle="Aucune session"
+            emptyDescription={filter.kind || filter.status ? "Aucune session ne correspond à ces filtres." : "Planifiez la première session de jury."}
+          >
+            <SessionCalendar sessions={list.data ?? []} hrefBase="/suivi-jurys/sessions" />
+          </QueryState>
         </CardContent>
       </Card>
+
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Planifier une session"
+        description="La session reprend la grille d'évaluation active de son type de jury."
+        size="lg"
+        submitLabel="Planifier"
+        submitting={busy}
+        onSubmit={create}
+        steps={[
+          {
+            id: "identity",
+            label: "Type et intitulé",
+            validate: () => {
+              const e = validateSessionIdentity(form);
+              setErrors(e);
+              return !hasErrors(e);
+            },
+            content: (
+              <div className="space-y-4" data-testid="session-form">
+                <Field id={`${id}-kind`} label="Type de jury">
+                  <Select id={`${id}-kind`} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as SessionKind })}>
+                    {(Object.keys(KIND_LABELS) as SessionKind[]).map((k) => (
+                      <option key={k} value={k}>{KIND_LABELS[k]}</option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field id={`${id}-title`} label="Intitulé" error={errors.title}>
+                  <Input id={`${id}-title`} value={form.title} aria-invalid={Boolean(errors.title)} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "schedule",
+            label: "Date et lieu",
+            validate: () => {
+              const e = validateSessionSchedule({ ...form, endsAt: "" });
+              setErrors(e);
+              return !hasErrors(e);
+            },
+            content: (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field id={`${id}-date`} label="Date et heure" error={errors.scheduledAt}>
+                  <Input id={`${id}-date`} type="datetime-local" value={form.scheduledAt} aria-invalid={Boolean(errors.scheduledAt)} onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })} />
+                </Field>
+                <Field id={`${id}-mode`} label="Modalité">
+                  <Select id={`${id}-mode`} value={form.mode} onChange={(e) => setForm({ ...form, mode: e.target.value as SessionMode })}>
+                    <option value="PRESENTIEL">Présentiel</option>
+                    <option value="VISIO">Visioconférence</option>
+                  </Select>
+                </Field>
+                {form.mode === "VISIO" ? (
+                  <Field id={`${id}-link`} label="Lien de visioconférence" error={errors.videoLink} className="min-w-0 sm:col-span-2">
+                    <Input id={`${id}-link`} type="url" placeholder="https://…" value={form.videoLink} aria-invalid={Boolean(errors.videoLink)} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} />
+                  </Field>
+                ) : (
+                  <Field id={`${id}-place`} label="Lieu" className="min-w-0 sm:col-span-2">
+                    <Input id={`${id}-place`} value={form.place} onChange={(e) => setForm({ ...form, place: e.target.value })} />
+                  </Field>
+                )}
+                <div className="sm:col-span-2">
+                  <FormError message={error} />
+                </div>
+              </div>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
@@ -15,6 +15,8 @@ import { cn } from "@/lib/cn";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { DIVISION_LEVEL_LABELS, formatDateTime } from "@/lib/kyu/labels";
 import type { KyuAdminUniversity, KyuAgent, KyuDivision, KyuParameter } from "@/lib/kyu/types";
+import { FormModal } from "@/components/admin/motif-modal";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { AgentsTable } from "@/components/kyu/review/review-pages";
 
 /**
@@ -260,6 +262,7 @@ export function DivisionsEditor() {
   const parent = path[path.length - 1];
   const levels = CHILD_LEVELS[parent?.level ?? "root"] ?? [];
   const [form, setForm] = useState({ level: "", name: "", code: "" });
+  const [adding, setAdding] = useState(false);
   const q = useQuery({
     queryKey: ["kyu", "admin", "divisions", parent?.id ?? "root"],
     queryFn: async () => (await apiClient.get<KyuDivision[]>(`/kyu/admin/divisions${parent ? `?parentId=${parent.id}` : ""}`)).data ?? [],
@@ -275,6 +278,7 @@ export function DivisionsEditor() {
       });
       push({ title: "Division ajoutée", variant: "success" });
       setForm({ level: "", name: "", code: "" });
+      setAdding(false);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "divisions"] });
       void queryClient.invalidateQueries({ queryKey: ["kyu", "divisions"] });
     } catch (e) {
@@ -324,36 +328,38 @@ export function DivisionsEditor() {
         </Card>
       )}
       {levels.length > 0 && (
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">Ajouter {parent ? `sous « ${parent.name} »` : "une province"}</CardTitle>
-          </CardHeader>
-          <CardContent className="grid gap-3 sm:grid-cols-4">
-            <div>
-              <Label htmlFor="div-level">Niveau</Label>
-              <Select id="div-level" value={form.level || levels[0]} onChange={(e) => setForm({ ...form, level: e.target.value })}>
-                {levels.map((l) => (
-                  <option key={l} value={l}>
-                    {DIVISION_LEVEL_LABELS[l]}
-                  </option>
-                ))}
-              </Select>
+        <>
+          <Button onClick={() => setAdding(true)}>Ajouter {parent ? `sous « ${parent.name} »` : "une province"}</Button>
+          <FormModal
+            open={adding}
+            onClose={() => setAdding(false)}
+            title={`Ajouter ${parent ? `sous « ${parent.name} »` : "une province"}`}
+            submitLabel="Ajouter"
+            canSubmit={form.name.trim().length >= 2}
+            onSubmit={create}
+          >
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="div-level">Niveau</Label>
+                <Select id="div-level" value={form.level || levels[0]} onChange={(e) => setForm({ ...form, level: e.target.value })}>
+                  {levels.map((l) => (
+                    <option key={l} value={l}>
+                      {DIVISION_LEVEL_LABELS[l]}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="div-name">Nom</Label>
+                <Input id="div-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              </div>
+              <div>
+                <Label htmlFor="div-code">Code (facultatif)</Label>
+                <Input id="div-code" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
+              </div>
             </div>
-            <div>
-              <Label htmlFor="div-name">Nom</Label>
-              <Input id="div-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            </div>
-            <div>
-              <Label htmlFor="div-code">Code (facultatif)</Label>
-              <Input id="div-code" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
-            </div>
-            <div className="flex items-end">
-              <Button disabled={form.name.trim().length < 2} onClick={() => void create()}>
-                Ajouter
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+          </FormModal>
+        </>
       )}
     </div>
   );
@@ -365,7 +371,7 @@ const UNI_STATUS: Record<string, { label: string; tone: "success" | "warning" | 
   REJECTED: { label: "Rejetée", tone: "danger" },
 };
 
-function UniversityEditor({ u, onDone }: { u: KyuAdminUniversity; onDone: () => void }) {
+function UniversityEditor({ u, onDone, onClose }: { u: KyuAdminUniversity; onDone: () => void; onClose: () => void }) {
   const { push } = useToast();
   const [f, setF] = useState({
     name: u.name ?? "",
@@ -416,28 +422,70 @@ function UniversityEditor({ u, onDone }: { u: KyuAdminUniversity; onDone: () => 
     </div>
   );
   return (
-    <div className="space-y-3 border-t border-border p-4">
-      <div className="grid gap-3 sm:grid-cols-3">
-        {field("name", "Nom officiel")}
-        {field("acronym", "Sigle")}
-        {field("officialCode", "Code officiel")}
-        {field("foundedYear", "Année de création")}
-        {field("province", "Province")}
-        {field("city", "Ville")}
-        {field("commune", "Commune")}
-        {field("address", "Adresse")}
-        {field("officialEmail", "E-mail officiel")}
-        {field("website", "Site web")}
-        {field("phone", "Téléphone")}
-      </div>
-      <div>
-        <Label htmlFor="uni-contacts">Contacts de la scolarité (un par ligne : nom ; fonction ; e-mail ; téléphone)</Label>
-        <Textarea id="uni-contacts" value={f.contacts} onChange={(e) => setF({ ...f, contacts: e.target.value })} />
-      </div>
-      <Button loading={busy} onClick={() => void save()}>
-        Enregistrer la fiche
-      </Button>
-    </div>
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Modifier la fiche université"
+      description={u.name}
+      size="lg"
+      submitLabel="Enregistrer la fiche"
+      submitting={busy}
+      onSubmit={save}
+      steps={[
+        {
+          id: "identite",
+          label: "Identité",
+          validate: () => {
+            if (f.name.trim().length < 2) {
+              push({ title: "Le nom officiel est obligatoire", variant: "error" });
+              return false;
+            }
+            if (f.foundedYear && !/^\d{4}$/.test(f.foundedYear.trim())) {
+              push({ title: "L'année de création doit comporter 4 chiffres", variant: "error" });
+              return false;
+            }
+            return true;
+          },
+          content: (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {field("name", "Nom officiel")}
+              {field("acronym", "Sigle")}
+              {field("officialCode", "Code officiel")}
+              {field("foundedYear", "Année de création")}
+            </div>
+          ),
+        },
+        {
+          id: "localisation",
+          label: "Localisation",
+          content: (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {field("province", "Province")}
+              {field("city", "Ville")}
+              {field("commune", "Commune")}
+              {field("address", "Adresse")}
+            </div>
+          ),
+        },
+        {
+          id: "contacts",
+          label: "Contacts",
+          content: (
+            <div className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {field("officialEmail", "E-mail officiel")}
+                {field("website", "Site web")}
+                {field("phone", "Téléphone")}
+              </div>
+              <div>
+                <Label htmlFor="uni-contacts">Contacts de la scolarité (un par ligne : nom ; fonction ; e-mail ; téléphone)</Label>
+                <Textarea id="uni-contacts" value={f.contacts} onChange={(e) => setF({ ...f, contacts: e.target.value })} />
+              </div>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 }
 
@@ -467,7 +515,7 @@ export function UniversitiesAdmin() {
       {!q.data ? (
         <Skeleton className="h-40 w-full" />
       ) : q.data.length === 0 ? (
-        <EmptyState title="Aucune fiche" />
+        <EmptyState title="Aucune fiche" description="Aucune fiche d'université ne correspond au statut choisi." />
       ) : (
         <Card>
           <ul className="divide-y divide-border">
@@ -488,7 +536,7 @@ export function UniversitiesAdmin() {
                     <Badge tone={UNI_STATUS[u.status]?.tone ?? "warning"}>{UNI_STATUS[u.status]?.label ?? u.status}</Badge>
                     {u.status === "VERIFIED" && (
                       <Button size="sm" variant="outline" onClick={() => setOpen(open === u.id ? null : u.id)}>
-                        {open === u.id ? "Fermer" : "Modifier"}
+                        Modifier
                       </Button>
                     )}
                   </div>
@@ -496,6 +544,7 @@ export function UniversitiesAdmin() {
                 {open === u.id && (
                   <UniversityEditor
                     u={u}
+                    onClose={() => setOpen(null)}
                     onDone={() => {
                       setOpen(null);
                       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "universities"] });
@@ -516,6 +565,8 @@ export function KyuAgentsAdmin() {
   const queryClient = useQueryClient();
   const [form, setForm] = useState({ email: "", fullName: "", phone: "", role: "KYU_VERIFIER" });
   const [busy, setBusy] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [resetting, setResetting] = useState<KyuAgent | null>(null);
   const q = useQuery({
     queryKey: ["kyu", "admin", "agents"],
     queryFn: async () => (await apiClient.get<KyuAgent[]>("/kyu/admin/agents")).data ?? [],
@@ -527,6 +578,7 @@ export function KyuAgentsAdmin() {
       await apiClient.post("/kyu/admin/agents", { email: form.email.trim(), fullName: form.fullName.trim(), phone: form.phone.trim() || undefined, role: form.role });
       push({ title: "Compte d'agent créé", description: "Un lien de définition du mot de passe (48 h) lui est envoyé. Son rôle attend l'approbation d'un superviseur.", variant: "success" });
       setForm({ email: "", fullName: "", phone: "", role: "KYU_VERIFIER" });
+      setCreating(false);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "agents"] });
     } catch (e) {
       push({ title: "Création refusée", description: errorMessage(e), variant: "error" });
@@ -536,10 +588,10 @@ export function KyuAgentsAdmin() {
   }
 
   async function resetKeys(a: KyuAgent) {
-    if (!window.confirm(`Retirer toutes les clés de sécurité de ${a.fullName} ? Il devra en enregistrer une nouvelle.`)) return;
     try {
       const res = await apiClient.delete<never>(`/kyu/admin/agents/${a.userId}/cles-securite`);
       push({ title: "Clés retirées", description: res.message as string | undefined, variant: "success" });
+      setResetting(null);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "agents"] });
     } catch (e) {
       push({ title: "Action refusée", description: errorMessage(e), variant: "error" });
@@ -555,11 +607,17 @@ export function KyuAgentsAdmin() {
         </Link>{" "}
         ; il restera inactif jusqu&apos;à l&apos;approbation d&apos;un superviseur.
       </p>
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-base">Créer un compte d&apos;agent</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-3 sm:grid-cols-5">
+      <Button onClick={() => setCreating(true)}>Créer un compte d&apos;agent</Button>
+      <FormModal
+        open={creating}
+        onClose={() => setCreating(false)}
+        title="Créer un compte d'agent"
+        description="Un lien de définition du mot de passe (48 h) est envoyé à l'agent."
+        submitLabel="Créer"
+        canSubmit={form.fullName.trim().length >= 3 && form.email.includes("@") && !busy}
+        onSubmit={create}
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="agent-name">Nom complet</Label>
             <Input id="agent-name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
@@ -575,17 +633,25 @@ export function KyuAgentsAdmin() {
               <option value="KYU_SUPERVISOR">Superviseur</option>
             </Select>
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <Label htmlFor="agent-phone">Téléphone (facultatif)</Label>
             <Input id="agent-phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </div>
-          <div className="flex items-end">
-            <Button loading={busy} disabled={form.fullName.trim().length < 3 || !form.email.includes("@")} onClick={() => void create()}>
-              Créer
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
+      </FormModal>
+      <FormModal
+        open={resetting !== null}
+        onClose={() => setResetting(null)}
+        title="Retirer les clés de sécurité"
+        size="sm"
+        submitLabel="Retirer les clés"
+        onSubmit={() => (resetting ? resetKeys(resetting) : undefined)}
+      >
+        <p className="text-sm text-foreground">
+          Toutes les clés de sécurité de {resetting?.fullName} seront retirées. L&apos;agent devra en enregistrer une nouvelle avant de se
+          reconnecter. Cette action est définitive.
+        </p>
+      </FormModal>
       {!q.data ? (
         <Skeleton className="h-40 w-full" />
       ) : (
@@ -593,7 +659,7 @@ export function KyuAgentsAdmin() {
           agents={q.data}
           action={(a) =>
             a.securityKeys > 0 ? (
-              <Button size="sm" variant="ghost" onClick={() => void resetKeys(a)}>
+              <Button size="sm" variant="ghost" onClick={() => setResetting(a)}>
                 Retirer les clés
               </Button>
             ) : null

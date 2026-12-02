@@ -3,14 +3,18 @@
 import { useId, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError, HelpText, Label, Textarea } from "@/components/ui/form-fields";
+import { validateReason } from "@/lib/arbitrage-forms";
+import { FormDialog } from "./form-dialog";
 
 /**
- * Formulaire de motif (revision, contestation, arbitrage d'une contestation) :
- * un bouton ouvre un champ de texte ; la validation locale reprend les
- * bornes de l'API (10 a 3000 caracteres par defaut).
+ * Formulaire de motif (révision, contestation, arbitrage d'une contestation, déblocage…) :
+ * un bouton ouvre une modale avec le champ de texte ; la validation locale reprend les bornes de
+ * l'API (10 à 3000 caractères par défaut). Si `onSubmit` échoue (il signale l'erreur lui-même),
+ * la modale reste ouverte et la saisie est conservée.
  */
 export function ReasonForm({
   trigger,
+  title,
   label,
   help,
   submitLabel,
@@ -21,6 +25,8 @@ export function ReasonForm({
   extra,
 }: {
   trigger: ReactNode;
+  /** Titre de la modale ; à défaut, le libellé du champ. */
+  title?: string;
   label: string;
   help?: string;
   submitLabel: string;
@@ -37,45 +43,57 @@ export function ReasonForm({
   const [busy, setBusy] = useState(false);
 
   async function submit() {
-    const trimmed = value.trim();
-    if (trimmed.length < minLength) {
-      setError(`${minLength} caractères au moins.`);
+    const message = validateReason(value, minLength);
+    if (message) {
+      setError(message);
       return;
     }
     setError(undefined);
     setBusy(true);
     try {
-      await onSubmit(trimmed);
+      await onSubmit(value.trim());
       setValue("");
       setOpen(false);
+    } catch {
+      // L'appelant a déjà affiché l'erreur : on garde la modale ouverte pour permettre de corriger.
     } finally {
       setBusy(false);
     }
   }
 
-  if (!open) {
-    return (
-      <Button type="button" variant={variant} size="sm" onClick={() => setOpen(true)}>
-        {trigger}
-      </Button>
-    );
+  function close() {
+    setOpen(false);
+    setError(undefined);
   }
 
   return (
-    <div className="w-full rounded-xl border border-border bg-surface-muted/40 p-4">
-      <Label htmlFor={id}>{label}</Label>
-      <Textarea id={id} value={value} maxLength={maxLength} onChange={(e) => setValue(e.target.value)} />
-      {help && <HelpText>{help}</HelpText>}
-      <FieldError message={error} />
-      {extra}
-      <div className="mt-3 flex gap-2">
-        <Button type="button" size="sm" variant={variant === "outline" ? "primary" : variant} loading={busy} onClick={submit}>
-          {submitLabel}
-        </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>
-          Annuler
-        </Button>
-      </div>
-    </div>
+    <>
+      <Button type="button" variant={variant} size="sm" onClick={() => setOpen(true)}>
+        {trigger}
+      </Button>
+      <FormDialog
+        open={open}
+        onClose={close}
+        title={title ?? label}
+        submitLabel={submitLabel}
+        submitting={busy}
+        onSubmit={submit}
+        submitVariant={variant === "danger" ? "danger" : "primary"}
+      >
+        <div>
+          <Label htmlFor={id}>{label}</Label>
+          <Textarea
+            id={id}
+            value={value}
+            maxLength={maxLength}
+            aria-invalid={error ? true : undefined}
+            onChange={(e) => setValue(e.target.value)}
+          />
+          {help && <HelpText>{help}</HelpText>}
+          <FieldError message={error} />
+        </div>
+        {extra}
+      </FormDialog>
+    </>
   );
 }

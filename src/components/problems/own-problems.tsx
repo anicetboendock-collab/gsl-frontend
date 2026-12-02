@@ -32,15 +32,23 @@ import {
 } from "lucide-react";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { createProblemSchema } from "@/modules/problems/schemas";
-import { PROBLEM_STATUS_LABELS } from "@/lib/status-labels";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { AnonymityField, AnonymitySettings, AnonymousBadge } from "@/components/problems/anonymity";
+import {
+  ConfidentialityBadge,
+  ConfidentialityExplainer,
+  ConfidentialityGuide,
+  ProblemLifecycle,
+  ProblemStatusBadge,
+} from "@/components/problems/confidentiality";
+import { STATUS_FILTERS, confidentialityLabel, countByStatus, filterByStatus } from "@/lib/problems";
 
 export type OwnProblemsVariant = "default" | "institution";
 
@@ -116,11 +124,30 @@ export function useOwnProblems() {
  * Liste des problematiques soumises par l'appelant. `basePath` est la racine des pages de
  * l'espace (ex. `/entreprise/problematiques`, `/tableau-de-bord/donneur-ordre/problematiques`).
  */
-export function OwnProblemList({ basePath, variant = "default" }: { basePath: string; variant?: OwnProblemsVariant }) {
-  const { data, isLoading } = useOwnProblems();
+export function OwnProblemList({
+  basePath,
+  variant = "default",
+  defaultFormOpen = false,
+}: {
+  basePath: string;
+  variant?: OwnProblemsVariant;
+  /** Ouvre la modale de dépôt d'emblée (route `…/nouvelle`, qui garde son URL). */
+  defaultFormOpen?: boolean;
+}) {
+  const { data, isLoading, isError, refetch } = useOwnProblems();
+  const router = useRouter();
+  const [formOpen, setFormOpen] = useState(defaultFormOpen);
+  const [statusFilter, setStatusFilter] = useState("");
   const t = TEXTS[variant];
+  // Fermée depuis la route « nouvelle » : retour à la liste (l'adresse ne reste pas sur le formulaire).
+  const closeForm = () => {
+    setFormOpen(false);
+    if (defaultFormOpen) router.replace(basePath);
+  };
 
-  const problems = (data ?? []).slice().sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const allProblems = (data ?? []).slice().sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const problems = filterByStatus(allProblems, statusFilter);
+  const counts = countByStatus(allProblems);
 
   return (
     <div className="space-y-6">
@@ -129,13 +156,12 @@ export function OwnProblemList({ basePath, variant = "default" }: { basePath: st
           <h1 className="font-display text-2xl font-bold text-foreground">{t.listTitle}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t.listIntro}</p>
         </div>
-        <Link href={`${basePath}/nouvelle`}>
-          <Button>
-            <PlusCircle className="h-4 w-4" />
-            {t.newButton}
-          </Button>
-        </Link>
+        <Button type="button" onClick={() => setFormOpen(true)} data-testid="problem-new">
+          <PlusCircle className="h-4 w-4" />
+          {t.newButton}
+        </Button>
       </div>
+      {formOpen && <NewProblemModal basePath={basePath} variant={variant} onClose={closeForm} />}
 
       {isLoading ? (
         <div className="space-y-4">
@@ -143,23 +169,45 @@ export function OwnProblemList({ basePath, variant = "default" }: { basePath: st
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-24 w-full" />
         </div>
+      ) : isError ? (
+        <EmptyState
+          title="Chargement impossible"
+          description="Vos problématiques n'ont pas pu être récupérées. Vérifiez votre connexion puis réessayez."
+          action={
+            <Button type="button" variant="outline" onClick={() => void refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
+      ) : allProblems.length > 0 && problems.length === 0 ? (
+        <>
+          <StatusFilter value={statusFilter} onChange={setStatusFilter} counts={counts} />
+          <EmptyState
+            title="Aucune problématique avec ce statut"
+            description="Choisissez un autre statut pour voir le reste de vos problématiques."
+            action={
+              <Button type="button" variant="outline" onClick={() => setStatusFilter("")}>
+                Voir toutes
+              </Button>
+            }
+          />
+        </>
       ) : problems.length === 0 ? (
         <EmptyState
           title={t.emptyTitle}
           description={t.emptyText}
           action={
-            <Link href={`${basePath}/nouvelle`}>
-              <Button>
-                <PlusCircle className="h-4 w-4" />
-                {t.emptyButton}
-              </Button>
-            </Link>
+            <Button type="button" onClick={() => setFormOpen(true)}>
+              <PlusCircle className="h-4 w-4" />
+              {t.emptyButton}
+            </Button>
           }
         />
       ) : (
+        <>
+        <StatusFilter value={statusFilter} onChange={setStatusFilter} counts={counts} />
         <RevealGroup className="grid gap-4">
           {problems.map((problem) => {
-            const status = PROBLEM_STATUS_LABELS[problem.status] ?? { label: problem.status, tone: "default" as const };
             return (
               <RevealItem key={problem.id}>
                 <Link href={`${basePath}/${problem.id}`}>
@@ -176,7 +224,8 @@ export function OwnProblemList({ basePath, variant = "default" }: { basePath: st
                           <p className="mt-1 text-sm text-muted-foreground">{problem.guichet.name}</p>
                         </div>
                         <div className="flex shrink-0 flex-col items-end gap-1.5">
-                          <Badge tone={status.tone}>{status.label}</Badge>
+                          <ProblemStatusBadge status={problem.status} />
+                          <ConfidentialityBadge value={problem.confidentiality} />
                           {problem.isAnonymous && <AnonymousBadge />}
                           {problem.isPublicInstitution && <PublicInstitutionBadge />}
                         </div>
@@ -206,7 +255,32 @@ export function OwnProblemList({ basePath, variant = "default" }: { basePath: st
             );
           })}
         </RevealGroup>
+        </>
       )}
+    </div>
+  );
+}
+
+function StatusFilter({
+  value,
+  onChange,
+  counts,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  counts: Record<string, number>;
+}) {
+  return (
+    <div className="max-w-xs">
+      <Label htmlFor="problem-status-filter">Statut</Label>
+      <Select id="problem-status-filter" value={value} onChange={(event) => onChange(event.target.value)}>
+        {STATUS_FILTERS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+            {option.value ? ` (${counts[option.value] ?? 0})` : ""}
+          </option>
+        ))}
+      </Select>
     </div>
   );
 }
@@ -259,8 +333,25 @@ interface UploadedDoc {
   originalName: string;
 }
 
-/** Formulaire de soumission d'une problematique ; redirige vers `${basePath}/{id}` apres creation. */
-export function NewProblemForm({ basePath, variant = "default" }: { basePath: string; variant?: OwnProblemsVariant }) {
+const STEP_FIELDS = {
+  need: ["guichetId", "title", "description", "challenge"],
+  details: ["constraints", "requiredSkills", "deliverables", "location", "budgetIndicative", "deadline"],
+  broadcast: ["confidentiality", "isAnonymous", "isPublicInstitution"],
+} as const;
+
+/**
+ * Formulaire de soumission d'une problematique, en modale a 3 etapes (Le besoin / Details / Diffusion et pieces) ;
+ * redirige vers `${basePath}/{id}` apres creation. Les champs restent montes d'une etape a l'autre : la saisie est conservee.
+ */
+function NewProblemModal({
+  basePath,
+  variant = "default",
+  onClose,
+}: {
+  basePath: string;
+  variant?: OwnProblemsVariant;
+  onClose: () => void;
+}) {
   const t = TEXTS[variant];
   const institution = variant === "institution";
   const router = useRouter();
@@ -281,6 +372,8 @@ export function NewProblemForm({ basePath, variant = "default" }: { basePath: st
   const {
     register,
     handleSubmit,
+    trigger,
+    watch,
     formState: { errors },
   } = useForm<ProblemFormValues>({
     resolver: zodResolver(problemFormSchema),
@@ -347,8 +440,10 @@ export function NewProblemForm({ basePath, variant = "default" }: { basePath: st
 
       const res = await apiClient.post<{ id: string }>("/problematiques", payload);
       push({
-        title: institution ? "Verrou déposé" : "Problématique publiée",
-        description: institution ? "Il a été soumis pour revue." : "Elle a été soumise pour revue.",
+        title: institution ? "Verrou déposé" : "Problématique soumise",
+        description: institution
+          ? "Il a été soumis à l'administration pour revue ; il ne sera visible qu'une fois publié."
+          : "Elle a été soumise à l'administration pour revue ; elle ne sera visible qu'une fois publiée.",
         variant: "success",
       });
       if (res.data?.id) {
@@ -369,146 +464,147 @@ export function NewProblemForm({ basePath, variant = "default" }: { basePath: st
     }
   }
 
-  return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-foreground">{t.formTitle}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t.formIntro}</p>
-      </div>
+  /** Dernier filet : le schéma complet est revalidé à l'envoi, quelle que soit l'étape atteinte. */
+  const submit = () => handleSubmit(onSubmit)();
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Card>
-          <CardHeader>
-            <CardTitle>Informations générales</CardTitle>
-            <CardDescription>Le guichet sectoriel et le titre de votre problématique.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
+  const steps: ModalStep[] = [
+    {
+      id: "need",
+      label: "Le besoin",
+      validate: () => trigger([...STEP_FIELDS.need], { shouldFocus: true }),
+      content: (
+        <div className="space-y-5">
+          <div>
+            <Label htmlFor="guichetId">Guichet sectoriel</Label>
+            <Select id="guichetId" disabled={guichetsLoading} {...register("guichetId")}>
+              <option value="">Sélectionnez un guichet…</option>
+              {(guichets ?? []).map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.code} · {g.name}
+                </option>
+              ))}
+            </Select>
+            <FieldError message={errors.guichetId?.message} />
+          </div>
+
+          <div>
+            <Label htmlFor="title">Titre</Label>
+            <Input id="title" {...register("title")} />
+            <FieldError message={errors.title?.message} />
+          </div>
+
+          <div>
+            <Label htmlFor="description">Description</Label>
+            <Textarea id="description" rows={4} {...register("description")} />
+            <FieldError message={errors.description?.message} />
+          </div>
+
+          <div>
+            <Label htmlFor="challenge">Le défi à résoudre</Label>
+            <Textarea id="challenge" rows={4} {...register("challenge")} />
+            <FieldError message={errors.challenge?.message} />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "details",
+      label: "Détails",
+      validate: () => trigger([...STEP_FIELDS.details], { shouldFocus: true }),
+      content: (
+        <div className="space-y-5">
+          <p className="text-sm text-muted-foreground">Ces champs sont facultatifs mais aident à préciser votre besoin.</p>
+          <div>
+            <Label htmlFor="constraints">Contraintes</Label>
+            <Textarea id="constraints" rows={3} {...register("constraints")} />
+            <FieldError message={errors.constraints?.message} />
+          </div>
+
+          <div>
+            <Label htmlFor="requiredSkills">Compétences requises (séparées par des virgules)</Label>
+            <Input id="requiredSkills" placeholder="Ex : Python, IoT, gestion de projet" {...register("requiredSkills")} />
+            <FieldError message={errors.requiredSkills?.message} />
+          </div>
+
+          <div>
+            <Label htmlFor="deliverables">Livrables attendus</Label>
+            <Textarea id="deliverables" rows={3} {...register("deliverables")} />
+            <FieldError message={errors.deliverables?.message} />
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <Label htmlFor="guichetId">Guichet sectoriel</Label>
-              <Select id="guichetId" disabled={guichetsLoading} {...register("guichetId")}>
-                <option value="">Sélectionnez un guichet…</option>
-                {(guichets ?? []).map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.code} · {g.name}
-                  </option>
-                ))}
-              </Select>
-              <FieldError message={errors.guichetId?.message} />
+              <Label htmlFor="location">Localisation</Label>
+              <Input id="location" {...register("location")} />
+              <FieldError message={errors.location?.message} />
             </div>
 
             <div>
-              <Label htmlFor="title">Titre</Label>
-              <Input id="title" {...register("title")} />
-              <FieldError message={errors.title?.message} />
+              <Label htmlFor="budgetIndicative">Budget indicatif (USD)</Label>
+              <Input id="budgetIndicative" type="number" min={0} step="any" {...register("budgetIndicative")} />
+              <FieldError message={errors.budgetIndicative?.message} />
             </div>
+          </div>
 
-            <div>
-              <Label htmlFor="description">Description</Label>
-              <Textarea id="description" rows={4} {...register("description")} />
-              <FieldError message={errors.description?.message} />
+          <div>
+            <Label htmlFor="deadline">Date limite</Label>
+            <Input id="deadline" type="date" {...register("deadline")} />
+            <FieldError message={errors.deadline?.message} />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "broadcast",
+      label: "Diffusion et pièces",
+      validate: () => trigger([...STEP_FIELDS.broadcast], { shouldFocus: true }),
+      content: (
+        <div className="space-y-5">
+          <div>
+            <Label htmlFor="confidentiality">Confidentialité</Label>
+            <Select id="confidentiality" {...register("confidentiality")}>
+              {CONFIDENTIALITY_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </Select>
+            <FieldError message={errors.confidentiality?.message} />
+            <ConfidentialityExplainer value={watch("confidentiality")} />
+            <HelpText>
+              Dans tous les cas, l&apos;administration relit la problématique avant toute publication.
+            </HelpText>
+          </div>
+
+          <AnonymityField {...register("isAnonymous")} />
+
+          {institution ? (
+            <div className="rounded-xl border border-border p-4" data-testid="public-institution-fixed">
+              <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <Landmark className="h-4 w-4 shrink-0 text-primary-700" aria-hidden />
+                Institution publique
+              </p>
+              <HelpText>Case cochée d&apos;office pour votre institution (fiche FE-GCL-DONNEUR-ORDRES-2026).</HelpText>
             </div>
-
-            <div>
-              <Label htmlFor="challenge">Le défi à résoudre</Label>
-              <Textarea id="challenge" rows={4} {...register("challenge")} />
-              <FieldError message={errors.challenge?.message} />
+          ) : (
+            <div className="rounded-xl border border-border p-4">
+              <label className="flex items-start gap-2 text-sm font-medium text-foreground" htmlFor="isPublicInstitution">
+                <input
+                  id="isPublicInstitution"
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                  {...register("isPublicInstitution")}
+                />
+                <span>Institution publique</span>
+              </label>
+              <HelpText>
+                Cochez cette case si votre organisation est un ministère, un régulateur, un organisme ou une entreprise publics.
+              </HelpText>
             </div>
-          </CardContent>
-        </Card>
+          )}
 
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle>Détails complémentaires</CardTitle>
-            <CardDescription>Ces champs sont facultatifs mais aident à préciser votre besoin.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <div>
-              <Label htmlFor="constraints">Contraintes</Label>
-              <Textarea id="constraints" rows={3} {...register("constraints")} />
-              <FieldError message={errors.constraints?.message} />
-            </div>
-
-            <div>
-              <Label htmlFor="requiredSkills">Compétences requises (séparées par des virgules)</Label>
-              <Input id="requiredSkills" placeholder="Ex : Python, IoT, gestion de projet" {...register("requiredSkills")} />
-              <FieldError message={errors.requiredSkills?.message} />
-            </div>
-
-            <div>
-              <Label htmlFor="deliverables">Livrables attendus</Label>
-              <Textarea id="deliverables" rows={3} {...register("deliverables")} />
-              <FieldError message={errors.deliverables?.message} />
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="location">Localisation</Label>
-                <Input id="location" {...register("location")} />
-                <FieldError message={errors.location?.message} />
-              </div>
-
-              <div>
-                <Label htmlFor="budgetIndicative">Budget indicatif (USD)</Label>
-                <Input id="budgetIndicative" type="number" min={0} step="any" {...register("budgetIndicative")} />
-                <FieldError message={errors.budgetIndicative?.message} />
-              </div>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="deadline">Date limite</Label>
-                <Input id="deadline" type="date" {...register("deadline")} />
-                <FieldError message={errors.deadline?.message} />
-              </div>
-
-              <div>
-                <Label htmlFor="confidentiality">Confidentialité</Label>
-                <Select id="confidentiality" {...register("confidentiality")}>
-                  {CONFIDENTIALITY_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </Select>
-                <FieldError message={errors.confidentiality?.message} />
-              </div>
-            </div>
-
-            <AnonymityField {...register("isAnonymous")} />
-
-            {institution ? (
-              <div className="rounded-xl border border-border p-4" data-testid="public-institution-fixed">
-                <p className="flex items-center gap-2 text-sm font-medium text-foreground">
-                  <Landmark className="h-4 w-4 shrink-0 text-primary-700" aria-hidden />
-                  Institution publique
-                </p>
-                <HelpText>Case cochée d&apos;office pour votre institution (fiche FE-GCL-DONNEUR-ORDRES-2026).</HelpText>
-              </div>
-            ) : (
-              <div className="rounded-xl border border-border p-4">
-                <label className="flex items-start gap-2 text-sm font-medium text-foreground" htmlFor="isPublicInstitution">
-                  <input
-                    id="isPublicInstitution"
-                    type="checkbox"
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
-                    {...register("isPublicInstitution")}
-                  />
-                  <span>Institution publique</span>
-                </label>
-                <HelpText>
-                  Cochez cette case si votre organisation est un ministère, un régulateur, un organisme ou une entreprise publics.
-                </HelpText>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle>Pièces jointes</CardTitle>
-            <CardDescription>Jusqu&apos;à {MAX_FILES} fichiers (cahier des charges, schémas, etc.).</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          <div className="space-y-3">
+            <p className="text-sm font-medium text-foreground">Pièces jointes</p>
             {documents.length > 0 && (
               <ul className="flex flex-wrap gap-2">
                 {documents.map((doc) => (
@@ -530,7 +626,6 @@ export function NewProblemForm({ basePath, variant = "default" }: { basePath: st
                 ))}
               </ul>
             )}
-
             <div>
               <input
                 ref={fileInputRef}
@@ -549,19 +644,34 @@ export function NewProblemForm({ basePath, variant = "default" }: { basePath: st
                 {!uploading && <Paperclip className="h-4 w-4" />}
                 Ajouter des fichiers
               </Button>
-              <HelpText>{documents.length}/{MAX_FILES} fichier(s) joint(s).</HelpText>
+              <HelpText>
+                {documents.length}/{MAX_FILES} fichier(s) joint(s) : cahier des charges, schémas, etc.
+              </HelpText>
             </div>
-          </CardContent>
-        </Card>
-
-        <div className="mt-6 flex justify-end gap-3">
-          <Button type="submit" size="lg" loading={submitting} disabled={uploading}>
-            {t.submit}
-          </Button>
+          </div>
         </div>
-      </form>
-    </div>
+      ),
+    },
+  ];
+
+  return (
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title={t.formTitle}
+      description={t.formIntro}
+      size="lg"
+      steps={steps}
+      onSubmit={submit}
+      submitLabel={t.submit}
+      submitting={submitting || uploading}
+    />
   );
+}
+
+/** Page « nouvelle » conservée (même URL) : la liste s'affiche avec la modale de dépôt ouverte d'emblée. */
+export function NewProblemForm({ basePath, variant = "default" }: { basePath: string; variant?: OwnProblemsVariant }) {
+  return <OwnProblemList basePath={basePath} variant={variant} defaultFormOpen />;
 }
 
 // --- Detail ------------------------------------------------------------------------------
@@ -665,12 +775,6 @@ function RetainedCandidates({ candidates }: { candidates: RetainedCandidate[] })
   );
 }
 
-const CONFIDENTIALITY_LABELS: Record<string, string> = {
-  PUBLIC: "Publique",
-  RESTRICTED: "Restreinte",
-  CONFIDENTIAL: "Confidentielle",
-};
-
 /** Detail d'une problematique de l'appelant, avec les candidats retenus. */
 export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: string; variant?: OwnProblemsVariant }) {
   const t = TEXTS[variant];
@@ -701,7 +805,10 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
           <Spinner />
         </div>
       ) : isError || !problem ? (
-        <EmptyState title="Problématique introuvable" description="Elle n'existe pas ou vous n'y avez pas accès." />
+        <EmptyState
+          title="Problématique introuvable"
+          description="Elle n'existe pas, vous n'y avez pas accès, ou le chargement a échoué. Retournez à la liste puis réessayez."
+        />
       ) : (
         <>
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -711,9 +818,8 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
               <p className="mt-1 text-sm text-muted-foreground">{problem.guichet.name}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5">
-              <Badge tone={(PROBLEM_STATUS_LABELS[problem.status] ?? { tone: "default" as const }).tone}>
-                {PROBLEM_STATUS_LABELS[problem.status]?.label ?? problem.status}
-              </Badge>
+              <ProblemStatusBadge status={problem.status} />
+              <ConfidentialityBadge value={problem.confidentiality} />
               {problem.isPublicInstitution && <PublicInstitutionBadge />}
             </div>
           </div>
@@ -741,11 +847,24 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
                 {problem.location}
               </span>
             )}
-            <span className="flex items-center gap-1.5">
-              <Lock className="h-3.5 w-3.5" />
-              {CONFIDENTIALITY_LABELS[problem.confidentiality] ?? problem.confidentiality}
-            </span>
           </div>
+
+          <ProblemLifecycle problem={problem as unknown as Parameters<typeof ProblemLifecycle>[0]["problem"]} />
+
+          <Card data-testid="confidentiality-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Lock className="h-4 w-4 text-primary" />
+                Niveau de confidentialité : {confidentialityLabel(problem.confidentiality)}
+              </CardTitle>
+              <CardDescription>
+                Le niveau se choisit au dépôt. Pour le modifier, contactez l&apos;équipe du programme.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ConfidentialityGuide />
+            </CardContent>
+          </Card>
 
           <AnonymitySettings problemId={problem.id} isAnonymous={!!problem.isAnonymous} />
 

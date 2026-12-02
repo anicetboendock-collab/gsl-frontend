@@ -63,7 +63,7 @@ test("a student picks a supervisor, invites a research centre, both accept, then
   await student.page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
   await expect(student.page.getByText("Brouillon enregistré")).toBeVisible({ timeout: 10_000 });
   await expect(student.page.getByTestId("endorsement-supervisor")).toContainText("En attente", { timeout: 15_000 });
-  await expect(student.page.getByTestId("endorsement-center")).toContainText(`Invitation envoyée à ${centerEmail}`);
+  await expect(student.page.getByTestId("endorsement-center")).toContainText(`Invitation enregistrée pour ${centerEmail}`);
   await expect(student.page.getByTestId("submit-blocked")).toContainText("n'a pas encore accepté votre demande");
   await expect(student.page.getByRole("button", { name: "Soumettre ma candidature" })).toBeDisabled();
 

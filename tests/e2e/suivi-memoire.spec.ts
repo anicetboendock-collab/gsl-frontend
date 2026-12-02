@@ -35,8 +35,9 @@ test("le responsable du suivi se connecte avec sa double authentification et sui
   await expect(page.getByTestId("payment-form-1")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Fiche du dossier" })).toHaveCount(0);
   await expect(page.getByTestId("project-thread")).toContainText("Réunion tripartite");
+  await page.getByTestId("thread-compose-open").click();
   await page.getByLabel("Votre message").fill("Point d'étape prévu la semaine prochaine (test E2E).");
-  await page.getByRole("button", { name: "Envoyer" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Envoyer" }).click();
   await expect(page.getByTestId("project-thread")).toContainText("Point d'étape prévu la semaine prochaine", { timeout: 15_000 });
 
   await page.goto("/suivi-memoire/indicateurs");

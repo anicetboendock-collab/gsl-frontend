@@ -5,6 +5,8 @@ import { ELLE_FOURNIT_FORM_PATH } from "@/lib/elle-fournit";
 import type { ReactNode } from "react";
 import { LayoutDashboard, ClipboardCheck, Calculator, FolderOpen, Lightbulb } from "lucide-react";
 import { ShieldCheck } from "lucide-react";
+import { useRegistryState } from "@/components/ownership-registry/shared";
+import { withoutClosedRegistry } from "@/lib/registry-nav";
 import { DashboardShell, type DashboardNavItem } from "@/components/layout/dashboard-shell";
 // Lot 2b (module Sujets) : rubrique « Sujets », masquee tant que le module est ferme (SUJETS_ENABLED).
 import { FileSearch } from "lucide-react";
@@ -28,7 +30,9 @@ const NAV_ITEMS: DashboardNavItem[] = [
 
 export default function PmeLayout({ children }: { children: ReactNode }) {
   const sujets = useSujetsMpmeEnabled(); // Lot 2b
-  const navItems = sujets ? [...NAV_ITEMS.slice(0, 1), SUJETS_NAV, ...NAV_ITEMS.slice(1)] : NAV_ITEMS;
+  const registry = useRegistryState();
+  const allItems = sujets ? [...NAV_ITEMS.slice(0, 1), SUJETS_NAV, ...NAV_ITEMS.slice(1)] : NAV_ITEMS;
+  const navItems = withoutClosedRegistry(allItems, registry.data?.enabled);
   return (
     <DashboardShell roleLabel="Espace MPME et start-up" navItems={navItems}>
       {children}

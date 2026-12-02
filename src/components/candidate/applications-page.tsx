@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { FilePlus2, Lightbulb } from "lucide-react";
 import { useCandidateBase } from "@/components/candidate/candidate-space";
+import { NewApplicationModal } from "@/components/candidate/new-application-modal";
 import { apiClient } from "@/lib/api-client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,8 +30,35 @@ interface Application {
 
 /** Candidatures de l'utilisateur connecte (etudiant ou chercheur). */
 export default function CandidateApplicationsPage() {
+  return <CandidateApplications />;
+}
+
+/**
+ * Liste des candidatures ; « Nouvelle candidature » s'ouvre en modale. Les anciens liens
+ * `/candidatures/nouvelle[?problematique=...]` affichent cette liste avec la modale déjà ouverte
+ * (`autoOpenNew`, `problemId`) ; `onNewClosed` ramène alors l'URL sur la liste.
+ */
+export function CandidateApplications({
+  autoOpenNew = false,
+  problemId = null,
+  onNewClosed,
+}: {
+  autoOpenNew?: boolean;
+  problemId?: string | null;
+  onNewClosed?: () => void;
+}) {
   const base = useCandidateBase();
-  const { data: applications, isLoading } = useQuery({
+  const [newOpen, setNewOpen] = useState(autoOpenNew);
+  const [targetProblemId, setTargetProblemId] = useState<string | null>(problemId);
+  function openNew() {
+    setTargetProblemId(null);
+    setNewOpen(true);
+  }
+  function closeNew() {
+    setNewOpen(false);
+    onNewClosed?.();
+  }
+  const { data: applications, isLoading, isError, refetch } = useQuery({
     queryKey: ["applications", "own"],
     queryFn: async () => {
       const res = await apiClient.get<Application[]>("/candidatures?scope=own");
@@ -51,12 +80,10 @@ export default function CandidateApplicationsPage() {
               Suivez l&apos;état de vos candidatures aux guichets sectoriels.
             </p>
           </div>
-          <Link href={`${base}/candidatures/nouvelle`}>
-            <Button className="inline-flex items-center gap-2">
-              <FilePlus2 className="h-4 w-4" />
-              Nouvelle candidature
-            </Button>
-          </Link>
+          <Button onClick={openNew} className="inline-flex items-center gap-2">
+            <FilePlus2 className="h-4 w-4" />
+            Nouvelle candidature
+          </Button>
         </div>
       </Reveal>
 
@@ -67,15 +94,21 @@ export default function CandidateApplicationsPage() {
             <Skeleton className="h-20 w-full" />
             <Skeleton className="h-20 w-full" />
           </div>
+        ) : isError ? (
+          <EmptyState
+            title="Impossible de charger vos candidatures"
+            description="Vérifiez votre connexion puis réessayez."
+            action={
+              <Button variant="outline" onClick={() => refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
         ) : sorted.length === 0 ? (
           <EmptyState
             title="Aucune candidature pour l'instant"
             description="Choisissez un guichet sectoriel et déposez votre première candidature."
-            action={
-              <Link href={`${base}/candidatures/nouvelle`}>
-                <Button>Nouvelle candidature</Button>
-              </Link>
-            }
+            action={<Button onClick={openNew}>Nouvelle candidature</Button>}
           />
         ) : (
           <RevealGroup className="grid gap-4">
@@ -102,6 +135,14 @@ export default function CandidateApplicationsPage() {
                               </span>
                             </p>
                           )}
+                          {application.status === "INCOMPLETE" && (
+                            <p className="mt-1 text-xs font-medium text-warning" data-testid="incomplete-hint">
+                              Le guichet demande des compléments : ouvrez la candidature pour lire son commentaire.
+                            </p>
+                          )}
+                          {application.status === "DRAFT" && (
+                            <p className="mt-1 text-xs text-muted-foreground">Brouillon enregistré : reprenez-le à tout moment.</p>
+                          )}
                           <p className="mt-1 text-xs text-muted-foreground">
                             {application.submittedAt
                               ? `Soumise le ${new Date(application.submittedAt).toLocaleDateString("fr-FR")}`
@@ -110,7 +151,7 @@ export default function CandidateApplicationsPage() {
                         </div>
                         <div className="flex shrink-0 items-center gap-3">
                           {application.score !== null && (
-                            <span className="text-sm text-muted-foreground">Score : {application.score}</span>
+                            <span className="text-sm text-muted-foreground">Score : {application.score}/100</span>
                           )}
                           <Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>
                         </div>
@@ -123,6 +164,7 @@ export default function CandidateApplicationsPage() {
           </RevealGroup>
         )}
       </div>
+      <NewApplicationModal open={newOpen} onClose={closeNew} problemId={targetProblemId} />
     </div>
   );
 }

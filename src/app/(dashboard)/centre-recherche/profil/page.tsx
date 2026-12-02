@@ -2,11 +2,12 @@
 
 import { FicheCallout } from "@/components/registration/fiche-callout";
 import { Reveal } from "@/components/motion/reveal";
+import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { CenterProfileEditor, useMyCenters } from "@/components/supervision/research-center";
 
 export default function CentreProfilPage() {
-  const { data: centers, isLoading } = useMyCenters();
+  const { data: centers, isLoading, isError, refetch } = useMyCenters();
   return (
     <div className="min-w-0 space-y-6">
       <Reveal>
@@ -18,6 +19,13 @@ export default function CentreProfilPage() {
       <FicheCallout />
       {isLoading ? (
         <Skeleton className="h-64 w-full" />
+      ) : isError ? (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-foreground">
+          <p>Impossible de charger le profil de votre centre.</p>
+          <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
+        </div>
       ) : !centers || centers.length === 0 ? (
         <EmptyState
           title="Aucun centre rattaché à votre compte"

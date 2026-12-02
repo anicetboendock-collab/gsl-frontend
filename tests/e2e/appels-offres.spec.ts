@@ -92,10 +92,13 @@ test("administration : créer, joindre, publier puis retirer un appel de la rubr
   const reference = `GCL-AO-E2E-${Date.now()}`;
   await loginViaUi(page, ADMIN_CREDENTIALS.email, ADMIN_CREDENTIALS.password, "/admin");
   await page.goto("/admin/appels-d-offres");
+  // Formulaire en modale à deux étapes : publication, puis calendrier.
+  await page.getByRole("button", { name: "Nouvelle publication" }).click();
   await page.locator("#ao-rubrique").selectOption("ACHATS");
   await page.locator("#ao-type").selectOption("DEMANDE_COTATION");
   await page.locator("#ao-reference").fill(reference);
   await page.locator("#ao-objet").fill("Impression de supports pour un essai automatisé");
+  await page.getByRole("button", { name: "Suivant" }).click();
   await page.locator("#ao-questions").fill("2099-01-10T12:00");
   await page.locator("#ao-depot").fill("2099-01-20T15:00");
   await page.getByRole("button", { name: "Créer" }).click();
@@ -108,6 +111,7 @@ test("administration : créer, joindre, publier puis retirer un appel de la rubr
   await expect(publicPage.locator(`[data-reference='${reference}']`)).toHaveCount(0);
 
   await card.getByRole("button", { name: "Mettre en ligne" }).click();
+  await page.getByRole("button", { name: "Confirmer la mise en ligne" }).click();
   await expect(card).toContainText("En ligne");
   await publicPage.goto("/appels-d-offres#appels-d-offres");
   const fiche = publicPage.locator(`[data-testid='publications-achats'] [data-reference='${reference}']`);
@@ -116,6 +120,7 @@ test("administration : créer, joindre, publier puis retirer un appel de la rubr
 
   // Retrait : la publication quitte le site (rejouable).
   await card.getByRole("button", { name: "Retirer du site" }).click();
+  await page.getByRole("button", { name: "Confirmer le retrait" }).click();
   await expect(card).toContainText("Hors ligne");
   await publicPage.goto("/appels-d-offres?b_statut=TOUS#appels-d-offres");
   await expect(publicPage.locator(`[data-reference='${reference}']`)).toHaveCount(0);

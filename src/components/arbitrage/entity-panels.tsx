@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, HelpText, Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState } from "@/components/ui/misc";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { validateBeneficialOwner, validateEntityName, validateRseDeclaration } from "@/lib/arbitrage-forms";
 import {
   ENTITY_KIND_LABELS,
   GRID_LABELS,
@@ -30,6 +32,7 @@ import {
 } from "@/lib/arbitrage";
 import { ClassBadge, EvaluationStatusBadge, OutcomeBadge } from "./badges";
 import { EvidenceUpload } from "./evidence-upload";
+import { FormDialog } from "./form-dialog";
 import { errorMessage } from "./queries";
 
 // --- Creation de l'entite ------------------------------------------------------------
@@ -37,21 +40,17 @@ import { errorMessage } from "./queries";
 export function CreateEntityCard({ kind }: { kind: EntityKind }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", rccm: "", nif: "", arspNumber: "", sector: "", territory: "" });
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    if (form.name.trim().length < 2) {
-      setError("Raison sociale requise.");
-      return;
-    }
-    setError(undefined);
+  async function submit() {
     setBusy(true);
     try {
       await apiClient.post<Entity>("/arbitrage/entites", { kind, ...form, name: form.name.trim() });
       push({ title: "Entité déclarée", variant: "success" });
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites"] });
     } catch (err) {
       push({ title: "Déclaration impossible", description: errorMessage(err), variant: "error" });
@@ -79,23 +78,57 @@ export function CreateEntityCard({ kind }: { kind: EntityKind }) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <Label htmlFor="entity-name">Raison sociale</Label>
-            <Input id="entity-name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
-            <FieldError message={error} />
-          </div>
-          {field("rccm", "RCCM")}
-          {field("nif", "NIF")}
-          {field("arspNumber", "N° d'agrément ARSP")}
-          {field("sector", "Secteur")}
-          {field("territory", "Territoire / province")}
-          <div className="sm:col-span-2">
-            <Button type="submit" loading={busy}>
-              <Building2 className="h-4 w-4" /> Déclarer l&apos;entité
-            </Button>
-          </div>
-        </form>
+        <Button type="button" onClick={() => setOpen(true)}>
+          <Building2 className="h-4 w-4" /> Déclarer l&apos;entité
+        </Button>
+        <MultiStepModal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Déclarer votre entité"
+          description="Deux étapes : identification, puis activité et rattachement."
+          icon={<Building2 />}
+          submitLabel="Déclarer"
+          submitting={busy}
+          onSubmit={submit}
+          steps={[
+            {
+              id: "identite",
+              label: "Identification",
+              validate: () => {
+                const message = validateEntityName(form.name);
+                setError(message);
+                return !message;
+              },
+              content: (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <Label htmlFor="entity-name">Raison sociale</Label>
+                    <Input
+                      id="entity-name"
+                      value={form.name}
+                      aria-invalid={error ? true : undefined}
+                      onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                    />
+                    <FieldError message={error} />
+                  </div>
+                  {field("rccm", "RCCM")}
+                  {field("nif", "NIF")}
+                </div>
+              ),
+            },
+            {
+              id: "activite",
+              label: "Activité",
+              content: (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {field("arspNumber", "N° d'agrément ARSP")}
+                  {field("sector", "Secteur")}
+                  {field("territory", "Territoire / province")}
+                </div>
+              ),
+            },
+          ]}
+        />
       </CardContent>
     </Card>
   );
@@ -153,15 +186,23 @@ export function StartEvaluation({
   const { push } = useToast();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
   const [grid, setGrid] = useState<GridCode>(grids[0]!);
   const [period, setPeriod] = useState(currentPeriod());
+  const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
   async function start() {
+    if (period.trim().length < 4) {
+      setError("Période requise (4 caractères au moins).");
+      return;
+    }
+    setError(undefined);
     setBusy(true);
     try {
       const res = await apiClient.post<EvaluationDetail>("/arbitrage/evaluations", { entityId, gridCode: grid, period });
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites"] });
+      setOpen(false);
       if (res.data) router.push(hrefFor(res.data.id));
     } catch (error) {
       push({ title: "Évaluation impossible", description: errorMessage(error), variant: "error" });
@@ -171,25 +212,42 @@ export function StartEvaluation({
   }
 
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <div className="w-64">
-        <Label htmlFor="start-grid">Grille</Label>
-        <Select id="start-grid" value={grid} onChange={(e) => setGrid(e.target.value as GridCode)}>
-          {grids.map((g) => (
-            <option key={g} value={g}>
-              {g} · {GRID_LABELS[g].long}
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div className="w-32">
-        <Label htmlFor="start-period">Période</Label>
-        <Input id="start-period" value={period} maxLength={16} onChange={(e) => setPeriod(e.target.value)} />
-      </div>
-      <Button onClick={start} loading={busy} disabled={disabled || period.trim().length < 4}>
+    <>
+      <Button type="button" onClick={() => setOpen(true)} disabled={disabled}>
         <PlusCircle className="h-4 w-4" /> Nouvelle évaluation
       </Button>
-    </div>
+      <FormDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Démarrer une évaluation"
+        description="Une seule évaluation en cours par grille et par période. La saisie s'ouvre ensuite sur la page de l'évaluation."
+        submitLabel="Créer l'évaluation"
+        submitting={busy}
+        onSubmit={start}
+      >
+        <div>
+          <Label htmlFor="start-grid">Grille</Label>
+          <Select id="start-grid" value={grid} onChange={(e) => setGrid(e.target.value as GridCode)}>
+            {grids.map((g) => (
+              <option key={g} value={g}>
+                {g} · {GRID_LABELS[g].long}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="max-w-40">
+          <Label htmlFor="start-period">Période</Label>
+          <Input
+            id="start-period"
+            value={period}
+            maxLength={16}
+            aria-invalid={error ? true : undefined}
+            onChange={(e) => setPeriod(e.target.value)}
+          />
+          <FieldError message={error} />
+        </div>
+      </FormDialog>
+    </>
   );
 }
 
@@ -288,17 +346,22 @@ export function DecisionsTable({ decisions, hrefFor }: { decisions: Decision[]; 
 export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail; canEdit: boolean }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ fullName: "", nationality: "", sharePercent: "", isPep: false });
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const declared = entity.beneficialOwners.reduce((s, b) => s + (toNumber(b.sharePercent) ?? 0), 0);
 
-  async function add(e: React.FormEvent) {
-    e.preventDefault();
+  async function add() {
+    const next = validateBeneficialOwner(form);
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
     setBusy(true);
     try {
       await apiClient.post(`/arbitrage/entites/${entity.id}/beneficiaires`, form);
       push({ title: "Bénéficiaire effectif ajouté", variant: "success" });
       setForm({ fullName: "", nationality: "", sharePercent: "", isPep: false });
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites", entity.id] });
     } catch (err) {
       push({ title: "Ajout impossible", description: errorMessage(err), variant: "error" });
@@ -310,11 +373,20 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Bénéficiaires effectifs</CardTitle>
-        <CardDescription>
-          Registre jusqu&apos;aux personnes physiques ultimes (IIAC AC1.1, contrôle des prête-noms). Parts déclarées :{" "}
-          {formatScore(declared)} %.
-        </CardDescription>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <CardTitle>Bénéficiaires effectifs</CardTitle>
+            <CardDescription>
+              Registre jusqu&apos;aux personnes physiques ultimes (IIAC AC1.1, contrôle des prête-noms). Parts déclarées :{" "}
+              {formatScore(declared)} %.
+            </CardDescription>
+          </div>
+          {canEdit && (
+            <Button type="button" size="sm" onClick={() => setOpen(true)}>
+              <UserPlus className="h-4 w-4" /> Ajouter un bénéficiaire
+            </Button>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {entity.beneficialOwners.length === 0 ? (
@@ -338,38 +410,56 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
           </ul>
         )}
         {canEdit && (
-          <form onSubmit={add} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-4">
-            <div className="sm:col-span-2">
+          <FormDialog
+            open={open}
+            onClose={() => setOpen(false)}
+            title="Ajouter un bénéficiaire effectif"
+            description="Personne physique ultime détenant ou contrôlant l'entité."
+            submitLabel="Enregistrer le bénéficiaire"
+            submitting={busy}
+            onSubmit={add}
+          >
+            <div>
               <Label htmlFor="bo-name">Nom complet</Label>
-              <Input id="bo-name" required value={form.fullName} onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="bo-nat">Nationalité</Label>
-              <Input id="bo-nat" required value={form.nationality} onChange={(e) => setForm((f) => ({ ...f, nationality: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="bo-share">Part (%)</Label>
               <Input
-                id="bo-share"
-                required
-                type="number"
-                min={0.01}
-                max={100}
-                step="0.01"
-                value={form.sharePercent}
-                onChange={(e) => setForm((f) => ({ ...f, sharePercent: e.target.value }))}
+                id="bo-name"
+                value={form.fullName}
+                aria-invalid={errors.fullName ? true : undefined}
+                onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
               />
+              <FieldError message={errors.fullName} />
             </div>
-            <label className="flex items-center gap-2 text-sm sm:col-span-3">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="bo-nat">Nationalité</Label>
+                <Input
+                  id="bo-nat"
+                  value={form.nationality}
+                  aria-invalid={errors.nationality ? true : undefined}
+                  onChange={(e) => setForm((f) => ({ ...f, nationality: e.target.value }))}
+                />
+                <FieldError message={errors.nationality} />
+              </div>
+              <div>
+                <Label htmlFor="bo-share">Part (%)</Label>
+                <Input
+                  id="bo-share"
+                  type="number"
+                  min={0.01}
+                  max={100}
+                  step="0.01"
+                  value={form.sharePercent}
+                  aria-invalid={errors.sharePercent ? true : undefined}
+                  onChange={(e) => setForm((f) => ({ ...f, sharePercent: e.target.value }))}
+                />
+                <FieldError message={errors.sharePercent} />
+              </div>
+            </div>
+            <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={form.isPep} onChange={(e) => setForm((f) => ({ ...f, isPep: e.target.checked }))} />
               Personne politiquement exposée (PPE)
             </label>
-            <div className="sm:text-right">
-              <Button type="submit" size="sm" loading={busy}>
-                <UserPlus className="h-4 w-4" /> Ajouter
-              </Button>
-            </div>
-          </form>
+          </FormDialog>
         )}
       </CardContent>
     </Card>
@@ -381,12 +471,21 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
 export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: boolean }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ period: currentPeriod(), amountDue: "", dueDate: "", amountPaid: "0", paidAt: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [proof, setProof] = useState<{ id: string; originalName: string; scanStatus: string }[]>([]);
   const [busy, setBusy] = useState(false);
 
-  async function declare(e: React.FormEvent) {
-    e.preventDefault();
+  /** Valide les seuls champs de l'étape courante ; les autres sont contrôlés à leur tour. */
+  function checkStep(keys: string[]): boolean {
+    const all = validateRseDeclaration(form);
+    const mine = Object.fromEntries(Object.entries(all).filter(([k]) => keys.includes(k)));
+    setErrors(mine);
+    return Object.keys(mine).length === 0;
+  }
+
+  async function declare() {
     setBusy(true);
     try {
       await apiClient.post(`/arbitrage/entites/${entity.id}/rse`, {
@@ -397,6 +496,7 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
       push({ title: "Dotation RSE déclarée", variant: "success" });
       setForm({ period: currentPeriod(), amountDue: "", dueDate: "", amountPaid: "0", paidAt: "" });
       setProof([]);
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites", entity.id] });
     } catch (err) {
       push({ title: "Déclaration impossible", description: errorMessage(err), variant: "error" });
@@ -408,11 +508,20 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Dotation RSE (0,3 % du chiffre d&apos;affaires)</CardTitle>
-        <CardDescription>
-          Art. 258 bis du Code minier : un retard de versement au-delà du délai fixé par les seuils ramène le pilier PCL
-          concerné à zéro (verrou RSE).
-        </CardDescription>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <CardTitle>Dotation RSE (0,3 % du chiffre d&apos;affaires)</CardTitle>
+            <CardDescription>
+              Art. 258 bis du Code minier : un retard de versement au-delà du délai fixé par les seuils ramène le pilier PCL
+              concerné à zéro (verrou RSE).
+            </CardDescription>
+          </div>
+          {canEdit && (
+            <Button type="button" size="sm" onClick={() => setOpen(true)}>
+              <PlusCircle className="h-4 w-4" /> Déclarer une dotation
+            </Button>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {entity.rseDotations.length === 0 ? (
@@ -451,37 +560,98 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
           </div>
         )}
         {canEdit && (
-          <form onSubmit={declare} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-3">
-            <div>
-              <Label htmlFor="rse-period">Période</Label>
-              <Input id="rse-period" required minLength={4} value={form.period} onChange={(e) => setForm((f) => ({ ...f, period: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="rse-due">Montant dû</Label>
-              <Input id="rse-due" required type="number" min={0} step="0.01" value={form.amountDue} onChange={(e) => setForm((f) => ({ ...f, amountDue: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="rse-date">Échéance</Label>
-              <Input id="rse-date" required type="date" value={form.dueDate} onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="rse-paid">Montant versé</Label>
-              <Input id="rse-paid" type="number" min={0} step="0.01" value={form.amountPaid} onChange={(e) => setForm((f) => ({ ...f, amountPaid: e.target.value }))} />
-            </div>
-            <div>
-              <Label htmlFor="rse-paidat">Versé le</Label>
-              <Input id="rse-paidat" type="date" value={form.paidAt} onChange={(e) => setForm((f) => ({ ...f, paidAt: e.target.value }))} />
-            </div>
-            <div>
-              <p className="mb-1.5 text-sm font-medium text-foreground">Preuve de versement</p>
-              <EvidenceUpload value={proof} onChange={setProof} max={1} />
-            </div>
-            <div className="sm:col-span-3">
-              <Button type="submit" size="sm" loading={busy}>
-                Déclarer la dotation
-              </Button>
-            </div>
-          </form>
+          <MultiStepModal
+            open={open}
+            onClose={() => setOpen(false)}
+            title="Déclarer une dotation RSE"
+            description="Montant dû, puis versement et preuve."
+            icon={<PlusCircle />}
+            submitLabel="Déclarer la dotation"
+            submitting={busy}
+            onSubmit={declare}
+            steps={[
+              {
+                id: "montant",
+                label: "Montant dû",
+                validate: () => checkStep(["period", "amountDue", "dueDate"]),
+                content: (
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    <div>
+                      <Label htmlFor="rse-period">Période</Label>
+                      <Input
+                        id="rse-period"
+                        value={form.period}
+                        aria-invalid={errors.period ? true : undefined}
+                        onChange={(e) => setForm((f) => ({ ...f, period: e.target.value }))}
+                      />
+                      <FieldError message={errors.period} />
+                    </div>
+                    <div>
+                      <Label htmlFor="rse-due">Montant dû</Label>
+                      <Input
+                        id="rse-due"
+                        type="number"
+                        min={0}
+                        step="0.01"
+                        value={form.amountDue}
+                        aria-invalid={errors.amountDue ? true : undefined}
+                        onChange={(e) => setForm((f) => ({ ...f, amountDue: e.target.value }))}
+                      />
+                      <FieldError message={errors.amountDue} />
+                    </div>
+                    <div>
+                      <Label htmlFor="rse-date">Échéance</Label>
+                      <Input
+                        id="rse-date"
+                        type="date"
+                        value={form.dueDate}
+                        aria-invalid={errors.dueDate ? true : undefined}
+                        onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))}
+                      />
+                      <FieldError message={errors.dueDate} />
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                id: "versement",
+                label: "Versement",
+                validate: () => checkStep(["amountPaid", "paidAt"]),
+                content: (
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    <div>
+                      <Label htmlFor="rse-paid">Montant versé</Label>
+                      <Input
+                        id="rse-paid"
+                        type="number"
+                        min={0}
+                        step="0.01"
+                        value={form.amountPaid}
+                        aria-invalid={errors.amountPaid ? true : undefined}
+                        onChange={(e) => setForm((f) => ({ ...f, amountPaid: e.target.value }))}
+                      />
+                      <FieldError message={errors.amountPaid} />
+                    </div>
+                    <div>
+                      <Label htmlFor="rse-paidat">Versé le</Label>
+                      <Input
+                        id="rse-paidat"
+                        type="date"
+                        value={form.paidAt}
+                        aria-invalid={errors.paidAt ? true : undefined}
+                        onChange={(e) => setForm((f) => ({ ...f, paidAt: e.target.value }))}
+                      />
+                      <FieldError message={errors.paidAt} />
+                    </div>
+                    <div>
+                      <p className="mb-1.5 text-sm font-medium text-foreground">Preuve de versement</p>
+                      <EvidenceUpload value={proof} onChange={setProof} max={1} />
+                    </div>
+                  </div>
+                ),
+              },
+            ]}
+          />
         )}
       </CardContent>
     </Card>

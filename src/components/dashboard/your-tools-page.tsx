@@ -1,14 +1,15 @@
 "use client";
 
-import { useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { BookA, ChevronDown, Download, ExternalLink, Wrench, X } from "lucide-react";
+import { BookA, ChevronDown, Download, ExternalLink, Wrench } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import type { DashboardSpace, GlossaryEntry, ToolCard, YourTools } from "@/lib/dashboard";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { MesClasseurs } from "@/components/classeurs/mes-classeurs";
 
 // Specification GCL-CLS-2026-01-DEV : profils qui obtiennent un exemplaire numerote du classeur DTI pilote.
@@ -26,28 +27,10 @@ const linkCls =
   "focus-ring inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-surface-muted";
 
 /** Glossaire des sigles (affiché dans chaque tableau de bord), ouvert depuis chaque carte. */
-function GlossaryDialog({ entries, dialogRef }: { entries: GlossaryEntry[]; dialogRef: React.RefObject<HTMLDialogElement | null> }) {
+function GlossaryDialog({ entries, open, onClose }: { entries: GlossaryEntry[]; open: boolean; onClose: () => void }) {
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="glossaire-titre"
-      className="w-[min(56rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-0 text-foreground shadow-xl backdrop:bg-black/40"
-      data-testid="tools-glossary"
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
-        <h2 id="glossaire-titre" className="font-display text-lg font-bold">
-          Glossaire des sigles
-        </h2>
-        <button
-          type="button"
-          onClick={() => dialogRef.current?.close()}
-          className="focus-ring rounded-lg p-1.5 text-muted-foreground hover:bg-surface-muted hover:text-foreground"
-          aria-label="Fermer le glossaire"
-        >
-          <X className="h-5 w-5" aria-hidden />
-        </button>
-      </div>
-      <div className="max-h-[70vh] overflow-auto px-5 py-4">
+    <Modal open={open} onClose={onClose} title="Glossaire des sigles" size="lg" closeOnBackdrop>
+      <div className="overflow-x-auto" data-testid="tools-glossary">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="text-xs uppercase tracking-wide text-muted-foreground">
             <tr>
@@ -69,7 +52,7 @@ function GlossaryDialog({ entries, dialogRef }: { entries: GlossaryEntry[]; dial
           </tbody>
         </table>
       </div>
-    </dialog>
+    </Modal>
   );
 }
 
@@ -139,8 +122,8 @@ function ToolCardItem({ card, onGlossary }: { card: ToolCard; onGlossary: () => 
 /** Rubrique « Vos outils » d'un tableau de bord (dossier des contenus v7.5, Partie C). */
 export function YourToolsPage({ space }: { space: DashboardSpace }) {
   const query = useYourTools(space);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const openGlossary = () => dialogRef.current?.showModal();
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const openGlossary = () => setGlossaryOpen(true);
 
   if (query.isLoading) {
     return (
@@ -183,7 +166,7 @@ export function YourToolsPage({ space }: { space: DashboardSpace }) {
           <ToolCardItem key={card.code} card={card} onGlossary={openGlossary} />
         ))}
       </ul>
-      <GlossaryDialog entries={data.glossary} dialogRef={dialogRef} />
+      <GlossaryDialog entries={data.glossary} open={glossaryOpen} onClose={() => setGlossaryOpen(false)} />
     </div>
   );
 }

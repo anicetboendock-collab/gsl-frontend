@@ -4,11 +4,13 @@ import { useEffect, useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, CheckCircle2, Clock, GraduationCap, Mail, Search, UserPlus, X, XCircle } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
+import { cn } from "@/lib/cn";
 import { ENDORSEMENT_STATUS_LABELS } from "@/lib/status-labels";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpText, Input, Label } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
+import { endorsementProgress, progressSentence } from "@/components/supervision/endorsement-logic";
 
 /**
  * Encadrement du memoire (Parcours 1) : avant de soumettre, le candidat designe l'encadreur et le
@@ -128,12 +130,23 @@ function EndorsementCard({ endorsement }: { endorsement: Endorsement }) {
         <p className="mt-2 flex min-w-0 items-start gap-1.5 text-xs text-muted-foreground">
           <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="min-w-0 break-words">
-            Invitation envoyée à {endorsement.invitation.email} : la demande lui sera présentée dès son inscription.
+            Invitation enregistrée pour {endorsement.invitation.email}. Aucun courriel n&apos;est envoyé automatiquement : prévenez
+            cette personne vous-même. La demande lui sera présentée dès son inscription avec cette adresse.
           </span>
         </p>
       )}
       {endorsement.comment && (
-        <p className="mt-2 whitespace-pre-wrap break-words text-sm text-foreground">« {endorsement.comment} »</p>
+        <div className="mt-2">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            {endorsement.status === "DECLINED" ? "Motif du refus" : "Message"}
+          </p>
+          <p className="mt-0.5 whitespace-pre-wrap break-words text-sm text-foreground">« {endorsement.comment} »</p>
+        </div>
+      )}
+      {endorsement.decidedAt && (
+        <p className="mt-1 text-xs text-muted-foreground">
+          Réponse du {new Date(endorsement.decidedAt).toLocaleDateString("fr-FR")}
+        </p>
       )}
     </div>
   );
@@ -208,8 +221,8 @@ function SupervisorPicker({ onChoose }: { onChoose: (choice: SupervisorChoice) =
       ) : (
         <div className="min-w-0 space-y-3 rounded-xl border border-dashed border-border p-4">
           <p className="text-sm text-muted-foreground">
-            Votre encadreur n&apos;est pas encore inscrit ? Il recevra un lien pour rejoindre la plateforme et répondre à votre
-            demande.
+            Votre encadreur n&apos;est pas encore inscrit ? Nous enregistrons l&apos;invitation, mais le courriel ne part pas
+            automatiquement : prévenez-le vous-même, il pourra répondre à votre demande dès qu&apos;il s&apos;inscrira avec cette adresse.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="min-w-0">
@@ -317,7 +330,8 @@ function CenterPicker({ onChoose }: { onChoose: (choice: CenterChoice) => void }
       ) : (
         <div className="min-w-0 space-y-3 rounded-xl border border-dashed border-border p-4">
           <p className="text-sm text-muted-foreground">
-            Le responsable du centre recevra un lien pour inscrire le centre sur la plateforme et répondre à votre demande.
+            Nous enregistrons l&apos;invitation, mais le courriel ne part pas automatiquement : prévenez vous-même le responsable du
+            centre. Il pourra inscrire le centre et répondre à votre demande dès qu&apos;il s&apos;inscrira avec cette adresse.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="min-w-0 sm:col-span-2">
@@ -467,6 +481,7 @@ export function EncadrementSection({
   const supervisor = endorsements.find((e) => e.kind === "SUPERVISOR");
   const center = endorsements.find((e) => e.kind === "RESEARCH_CENTER");
   const supervisorOptional = requirements ? !requirements.supervisorRequired : false;
+  const progress = endorsementProgress(endorsements, requirements);
 
   return (
     <section className="min-w-0 space-y-6" data-testid="encadrement-section" aria-labelledby="encadrement-title">
@@ -482,6 +497,19 @@ export function EncadrementSection({
           avant que vous puissiez le soumettre.
         </p>
       </div>
+
+      {endorsements.length > 0 && (
+        <p
+          role="status"
+          data-testid="endorsement-progress"
+          className={cn(
+            "rounded-xl p-3 text-sm text-foreground",
+            progress.complete ? "bg-success/10" : progress.declined > 0 ? "bg-danger/10" : "bg-warning/10",
+          )}
+        >
+          {progressSentence(progress)}
+        </p>
+      )}
 
       <KindBlock
         title="Encadreur"

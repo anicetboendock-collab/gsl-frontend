@@ -142,7 +142,13 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   const detail = admin.page.getByTestId("message-detail");
   await expect(detail).toContainText("Signaler un abus");
   await expect(detail).toContainText("50 dollars");
+  // Clore un message passe par une modale qui exige un motif (au moins 10 caractères).
   await detail.getByRole("button", { name: "Clore le message" }).click();
+  const closeDialog = admin.page.getByRole("dialog", { name: "Clore le message" });
+  await closeDialog.getByRole("button", { name: "Clore le message" }).click();
+  await expect(closeDialog.getByRole("alert")).toContainText("motif");
+  await closeDialog.getByLabel(/Motif/).fill("Signalement traité, sans suite nécessaire.");
+  await closeDialog.getByRole("button", { name: "Clore le message" }).click();
   await expect(detail).toContainText("Clos", { timeout: 10_000 });
 
   await admin.page.goto("/admin/abonnements");
@@ -151,7 +157,9 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   await admin.page.goto(`/admin/invitations?evenement=${eventId}`);
   const request = admin.page.getByTestId("invitation-requests").locator("div", { hasText: guest }).first();
   await expect(request).toBeVisible({ timeout: 15_000 });
-  await admin.page.getByRole("button", { name: "Accepter et envoyer l'invitation" }).first().click();
+  await admin.page.getByTestId("invitation-requests").getByRole("button", { name: "Accepter et envoyer l'invitation" }).first().click();
+  // Confirmation en modale : l'envoi de l'invitation est définitif.
+  await admin.page.getByRole("dialog", { name: "Accepter la demande" }).getByRole("button", { name: "Accepter et envoyer l'invitation" }).click();
   await expect(admin.page.getByText("Invitation envoyée")).toBeVisible({ timeout: 10_000 });
 
   await admin.context.close();

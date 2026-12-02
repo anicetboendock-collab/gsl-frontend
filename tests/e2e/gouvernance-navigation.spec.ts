@@ -70,10 +70,13 @@ test.describe("A. Gouvernance", () => {
     await page.goto("/admin/equipe");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gouvernance : Conseil et équipe");
 
+    // Formulaire en modale à deux étapes : fiche, puis accord écrit.
+    await page.getByRole("button", { name: "Nouvelle fiche" }).click();
     await page.locator("#eq-section").selectOption("CONSEIL");
     await page.locator("#eq-fonction").fill("Membre du Conseil d'Administration");
     await page.locator("#eq-nom").fill(nom);
     await page.locator("#eq-presentation").fill("Présentation de test, sans coordonnées.");
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.getByRole("button", { name: "Ajouter la fiche" }).click();
     const fiche = page.getByTestId("admin-equipe-fiche").filter({ hasText: nom });
     await expect(fiche).toContainText("Sans accord écrit : intitulé seul publié");
@@ -85,9 +88,12 @@ test.describe("A. Gouvernance", () => {
     // Numéro de téléphone refusé.
     await fiche.getByRole("button", { name: "Modifier" }).click();
     await page.locator("#eq-presentation").fill("Joignable au +243 82 999 0005");
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.getByRole("button", { name: "Enregistrer" }).click();
     await expect(page.getByText(/Aucun numéro de téléphone ni aucune adresse électronique|Fiche non enregistrée/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Précédent" }).click();
     await page.locator("#eq-presentation").fill("Présentation de test, sans coordonnées.");
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.locator("#eq-accord").check();
     await page.locator("#eq-accord-date").fill("2026-11-25");
     await page.getByRole("button", { name: "Enregistrer" }).click();
@@ -103,8 +109,8 @@ test.describe("A. Gouvernance", () => {
     await expect(fiche).toContainText("Masquée");
     await publicPage.goto("/gouvernance");
     await expect(publicPage.locator("main")).not.toContainText(nom);
-    page.once("dialog", (dialog) => void dialog.accept());
     await fiche.getByRole("button", { name: "Supprimer" }).click();
+    await page.getByRole("button", { name: "Supprimer la fiche" }).click();
     await expect(fiche).toHaveCount(0);
   });
 });
@@ -160,6 +166,7 @@ test.describe("C. Articles d'actualité", () => {
     await page.locator("#title").fill(title);
     await page.locator("#excerpt").fill("Chapô de l'article de test.");
     await page.locator("#content").fill("Premier paragraphe de l'article de test.\n\nSecond paragraphe de l'article de test.");
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.getByRole("button", { name: "Créer l'article" }).click();
     const row = page.locator("tr").filter({ hasText: title });
     await expect(row).toContainText("Brouillon");
@@ -169,6 +176,7 @@ test.describe("C. Articles d'actualité", () => {
     expect((await request.get(`/actualites/${slug}`, { maxRedirects: 0 })).status()).toBe(404);
 
     await row.getByRole("button", { name: "Publier" }).click();
+    await page.getByRole("button", { name: "Publier l'article" }).click();
     await expect(row).toContainText("Publié");
     await page.goto(`/actualites/${slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
@@ -178,6 +186,7 @@ test.describe("C. Articles d'actualité", () => {
 
     await page.goto("/admin/actualites");
     await page.locator("tr").filter({ hasText: title }).getByRole("button", { name: "Archiver" }).click();
+    await page.getByRole("button", { name: "Archiver l'article" }).click();
     await expect(page.locator("tr").filter({ hasText: title })).toContainText("Archivé");
     expect((await request.get(`/actualites/${slug}`, { maxRedirects: 0 })).status()).toBe(404);
   });

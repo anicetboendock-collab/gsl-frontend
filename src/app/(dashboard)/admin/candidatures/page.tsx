@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { APPLICATION_STATUS_LABELS } from "@/lib/status-labels";
@@ -20,7 +21,7 @@ interface Application {
 }
 
 export default function AdminCandidaturesPage() {
-  const { data: applications, isLoading } = useQuery({
+  const { data: applications, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "candidatures", "review"],
     queryFn: async () => {
       const res = await apiClient.get<Application[]>("/candidatures?scope=review");
@@ -48,6 +49,13 @@ export default function AdminCandidaturesPage() {
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
+        </div>
+      ) : isError ? (
+        <div role="alert" className="space-y-3 rounded-xl border border-danger/40 bg-surface p-5 text-sm">
+          <p className="font-medium text-foreground">Impossible de charger la liste.</p>
+          <Button variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
         </div>
       ) : sorted.length === 0 ? (
         <EmptyState

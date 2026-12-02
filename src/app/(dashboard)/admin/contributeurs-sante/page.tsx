@@ -24,9 +24,12 @@ import { AdmissibilityBadge, ChoiceSelect, DetailList, NotesField, PiecesPanel, 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input, Label, Select } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal } from "@/components/admin/motif-modal";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { appendMotifToNotes, motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
 
 interface Contribution {
   id: string;
@@ -95,7 +98,7 @@ function ContributionsView() {
   const [filters, setFilters] = useState({ admissibility: "", contributorType: "", allocation: "", enhanced: "", q: "" });
   const [openId, setOpenId] = useState<string | null>(params.get("id"));
   const qs = query(filters);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "contributeurs-sante", qs],
     queryFn: async () => (await apiClient.get<Contribution[]>(`/admin/contributeurs-sante${qs}`)).data ?? [],
   });
@@ -142,7 +145,18 @@ function ContributionsView() {
 
       <div className="space-y-3">
         {isLoading && <Skeleton className="h-24" />}
-        {!isLoading && (data ?? []).length === 0 && <EmptyState title="Aucun dossier" description="Aucune fiche ne correspond aux filtres." />}
+        {isError && (
+          <EmptyState
+            title="Chargement impossible"
+            description="Les dossiers n'ont pas pu être récupérés."
+            action={
+              <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
+        )}
+        {!isLoading && !isError && (data ?? []).length === 0 && <EmptyState title="Aucun dossier" description="Aucune fiche ne correspond aux filtres." />}
         {(data ?? []).map((c) => (
           <Card key={c.id}>
             <button
@@ -179,6 +193,7 @@ function ThresholdSettings() {
   const [draft, setDraft] = useState<Record<string, string> | null>(null);
   const current = draft ?? Object.fromEntries((data?.thresholds ?? []).map((t) => [t.currency, t.amount]));
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   async function save() {
     setBusy(true);
@@ -189,6 +204,7 @@ function ThresholdSettings() {
       await apiClient.put("/admin/contributeurs-sante/parametres", { thresholds });
       push({ variant: "success", title: "Seuils enregistrés" });
       setDraft(null);
+      setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["admin", "contributeurs-sante", "parametres"] });
     } catch (error) {
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
@@ -206,23 +222,48 @@ function ThresholdSettings() {
           (« peut être demandé par GCL »). Un montant égal ou supérieur au seuil les rend obligatoires ; le palier est figé à
           l&apos;enregistrement de chaque fiche.
         </p>
-        <div className="grid gap-3 sm:grid-cols-4">
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm" data-testid="seuils-actuels">
           {CURRENCIES.map((currency) => (
-            <div key={currency} className="min-w-0">
-              <Label htmlFor={`seuil-${currency}`}>{currency}</Label>
-              <Input
-                id={`seuil-${currency}`}
-                inputMode="numeric"
-                placeholder="Aucun seuil"
-                value={current[currency] ?? ""}
-                onChange={(e) => setDraft({ ...current, [currency]: e.target.value })}
-              />
-            </div>
+            <li key={currency}>
+              <span className="text-muted-foreground">{currency} : </span>
+              <span className="font-medium text-foreground">{(data?.thresholds ?? []).find((t) => t.currency === currency)?.amount || "aucun seuil"}</span>
+            </li>
           ))}
-        </div>
-        <Button size="sm" onClick={save} loading={busy} disabled={draft === null}>
-          Enregistrer les seuils
+        </ul>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            setDraft(null);
+            setOpen(true);
+          }}
+        >
+          Modifier les seuils
         </Button>
+        <FormModal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Seuils des sections 4 et 5"
+          description="Laissez vide pour retirer le seuil d'une devise."
+          submitLabel="Enregistrer les seuils"
+          canSubmit={draft !== null && !busy}
+          onSubmit={save}
+        >
+          <div className="grid gap-3 sm:grid-cols-2">
+            {CURRENCIES.map((currency) => (
+              <div key={currency} className="min-w-0">
+                <Label htmlFor={`seuil-${currency}`}>{currency}</Label>
+                <Input
+                  id={`seuil-${currency}`}
+                  inputMode="numeric"
+                  placeholder="Aucun seuil"
+                  value={current[currency] ?? ""}
+                  onChange={(e) => setDraft({ ...current, [currency]: e.target.value })}
+                />
+              </div>
+            ))}
+          </div>
+        </FormModal>
       </CardContent>
     </Card>
   );
@@ -231,6 +272,7 @@ function ThresholdSettings() {
 function ContributionDetail({ id }: { id: string }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
+  const [confirmAttestation, setConfirmAttestation] = useState(false);
   const { data: c, refetch } = useQuery({
     queryKey: ["admin", "contributeurs-sante", "detail", id],
     queryFn: async () => (await apiClient.get<Contribution>(`/admin/contributeurs-sante/${id}`)).data!,
@@ -247,6 +289,7 @@ function ContributionDetail({ id }: { id: string }) {
     try {
       await apiClient.post(`/admin/contributeurs-sante/${id}/attestation`);
       push({ variant: "success", title: "Attestation de don émise", description: "Le contributeur la reçoit par courriel." });
+      setConfirmAttestation(false);
       refresh();
     } catch (error) {
       push({ variant: "error", title: "Émission impossible", description: errorMessage(error) });
@@ -307,9 +350,21 @@ function ContributionDetail({ id }: { id: string }) {
             <p className="text-sm text-muted-foreground">
               Document officiel numéroté, vérifiable sur la page « Vérifier une attestation » sans le montant. Réservée aux dossiers recevables.
             </p>
-            <Button size="sm" variant="outline" disabled={locked || c.admissibility !== "RECEVABLE"} onClick={issueAttestation}>
+            <Button size="sm" variant="outline" disabled={locked || c.admissibility !== "RECEVABLE"} onClick={() => setConfirmAttestation(true)}>
               <Stamp className="h-4 w-4" aria-hidden /> Émettre l&apos;attestation de don
             </Button>
+            <FormModal
+              open={confirmAttestation}
+              onClose={() => setConfirmAttestation(false)}
+              title="Émettre l'attestation de don"
+              size="sm"
+              submitLabel="Émettre l'attestation"
+              onSubmit={issueAttestation}
+            >
+              <p className="text-sm text-foreground">
+                Un document officiel numéroté est créé et envoyé par courriel au contributeur. Cette émission est définitive.
+              </p>
+            </FormModal>
           </>
         )}
       </div>
@@ -319,7 +374,7 @@ function ContributionDetail({ id }: { id: string }) {
 
 function ContributionDecision({ c, onSaved }: { c: Contribution; onSaved: () => void }) {
   const { push } = useToast();
-  const [form, setForm] = useState({
+  const initial = () => ({
     admissibility: c.admissibility,
     reviewTier: c.reviewTier || (c.enhancedRequired ? "RENFORCE" : ""),
     fundsCheck: c.fundsCheck,
@@ -329,21 +384,28 @@ function ContributionDecision({ c, onSaved }: { c: Contribution; onSaved: () => 
     adminNotes: c.adminNotes,
     notify: true,
   });
+  const [form, setForm] = useState(initial);
+  const [open, setOpen] = useState(false);
+  const [motif, setMotif] = useState("");
+  const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const set = (key: keyof typeof form) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
   const locked = Boolean(c.anonymizedAt);
+  // Ajourner ou rejeter un dossier est une décision refusante : le motif est obligatoire.
+  const needsMotif = (form.admissibility === "REJETEE" || form.admissibility === "AJOURNEE") && form.admissibility !== c.admissibility;
+  const admissibilityLabel = L.admissibility[c.admissibility] ?? "En attente d'examen";
 
   async function save() {
-    if (!form.admissibility) {
-      push({ variant: "error", title: "Choisissez la recevabilité" });
-      return;
-    }
     setBusy(true);
     try {
       const body: Record<string, unknown> = { ...form };
+      if (needsMotif) {
+        body.adminNotes = appendMotifToNotes(form.adminNotes, form.admissibility === "REJETEE" ? "Rejet" : "Ajournement", motif);
+      }
       if (c.attestationSummary) delete body.attestationIssued;
       await apiClient.post(`/admin/contributeurs-sante/${c.id}/decision`, body);
       push({ variant: "success", title: "Cadre réservé à GCL enregistré" });
+      setOpen(false);
       onSaved();
     } catch (error) {
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
@@ -360,45 +422,116 @@ function ContributionDecision({ c, onSaved }: { c: Contribution; onSaved: () => 
           Dernière décision : {formatDateTime(c.decidedAt)} {c.decidedByName ? `par ${c.decidedByName}` : ""}
         </p>
       )}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <ChoiceSelect id={`adm-${c.id}`} label="Recevabilité" options={ADMISSIBILITY} value={form.admissibility} onChange={set("admissibility")} />
-        <ChoiceSelect id={`tier-${c.id}`} label="Palier appliqué" options={REVIEW_TIERS} value={form.reviewTier} onChange={set("reviewTier")} />
-        <ChoiceSelect id={`fc-${c.id}`} label="Vérification origine des fonds" options={FUNDS_CHECKS} value={form.fundsCheck} onChange={set("fundsCheck")} />
-        {c.attestationSummary ? (
-          <div className="min-w-0">
-            <p className="mb-1.5 text-sm font-medium">Attestation de don émise</p>
-            <p className="text-sm">Oui</p>
-          </div>
-        ) : (
-          <ChoiceSelect
-            id={`att-${c.id}`}
-            label="Attestation de don émise"
-            options={ATTESTATION_ISSUED.filter((o) => o.value !== "OUI")}
-            value={form.attestationIssued === "OUI" ? "" : form.attestationIssued}
-            onChange={set("attestationIssued")}
-          />
-        )}
-        <div className="min-w-0 sm:col-span-2">
-          <Label htmlFor={`ac-${c.id}`}>Affectation confirmée</Label>
-          <Input id={`ac-${c.id}`} maxLength={300} value={form.allocationConfirmed} onChange={(e) => set("allocationConfirmed")(e.target.value)} />
-        </div>
-        <NotesField id={`fu-${c.id}`} label="Suite donnée" value={form.followUp} onChange={set("followUp")} />
-        <NotesField id={`notes-${c.id}`} label="Notes internes" value={form.adminNotes} onChange={set("adminNotes")} max={5000} />
-        <div className="min-w-0 sm:col-span-2">
-          <Label htmlFor={`notify-${c.id}`}>Prévenir le contributeur</Label>
-          <Select
-            id={`notify-${c.id}`}
-            value={form.notify ? "1" : "0"}
-            onChange={(e) => setForm((f) => ({ ...f, notify: e.target.value === "1" }))}
-          >
-            <option value="1">Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)</option>
-            <option value="0">Non</option>
-          </Select>
-        </div>
-      </div>
-      <Button size="sm" onClick={save} loading={busy} disabled={locked}>
-        Enregistrer la décision
+      <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[14rem_minmax(0,1fr)]">
+        <dt className="text-muted-foreground">Recevabilité</dt>
+        <dd>{admissibilityLabel}</dd>
+        <dt className="text-muted-foreground">Palier appliqué</dt>
+        <dd>{labelsOf(REVIEW_TIERS)[c.reviewTier] ?? "-"}</dd>
+        <dt className="text-muted-foreground">Suite donnée</dt>
+        <dd className="whitespace-pre-line break-words">{c.followUp || "-"}</dd>
+      </dl>
+      <Button
+        size="sm"
+        disabled={locked}
+        onClick={() => {
+          setForm(initial());
+          setMotif("");
+          setTouched(false);
+          setOpen(true);
+        }}
+      >
+        Modifier la décision
       </Button>
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Cadre réservé à GCL"
+        description={`Dossier ${c.reference}`}
+        size="lg"
+        submitLabel="Enregistrer la décision"
+        submitting={busy}
+        onSubmit={save}
+        steps={[
+          {
+            id: "recevabilite",
+            label: "Recevabilité",
+            validate: () => {
+              if (!form.admissibility) {
+                push({ variant: "error", title: "Choisissez la recevabilité" });
+                return false;
+              }
+              return true;
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <ChoiceSelect id={`adm-${c.id}`} label="Recevabilité" options={ADMISSIBILITY} value={form.admissibility} onChange={set("admissibility")} />
+                <ChoiceSelect id={`tier-${c.id}`} label="Palier appliqué" options={REVIEW_TIERS} value={form.reviewTier} onChange={set("reviewTier")} />
+                <ChoiceSelect id={`fc-${c.id}`} label="Vérification origine des fonds" options={FUNDS_CHECKS} value={form.fundsCheck} onChange={set("fundsCheck")} />
+                {c.attestationSummary ? (
+                  <div className="min-w-0">
+                    <p className="mb-1.5 text-sm font-medium">Attestation de don émise</p>
+                    <p className="text-sm">Oui</p>
+                  </div>
+                ) : (
+                  <ChoiceSelect
+                    id={`att-${c.id}`}
+                    label="Attestation de don émise"
+                    options={ATTESTATION_ISSUED.filter((o) => o.value !== "OUI")}
+                    value={form.attestationIssued === "OUI" ? "" : form.attestationIssued}
+                    onChange={set("attestationIssued")}
+                  />
+                )}
+              </div>
+            ),
+          },
+          {
+            id: "suite",
+            label: "Suite et notes",
+            validate: () => {
+              setTouched(true);
+              return !needsMotif || motifError(motif) === null;
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="min-w-0 sm:col-span-2">
+                  <Label htmlFor={`ac-${c.id}`}>Affectation confirmée</Label>
+                  <Input id={`ac-${c.id}`} maxLength={300} value={form.allocationConfirmed} onChange={(e) => set("allocationConfirmed")(e.target.value)} />
+                </div>
+                <NotesField id={`fu-${c.id}`} label="Suite donnée" value={form.followUp} onChange={set("followUp")} />
+                <NotesField id={`notes-${c.id}`} label="Notes internes" value={form.adminNotes} onChange={set("adminNotes")} max={5000} />
+                {needsMotif && (
+                  <div className="min-w-0 sm:col-span-2">
+                    <Label htmlFor={`motif-${c.id}`}>
+                      Motif {form.admissibility === "REJETEE" ? "du rejet" : "de l'ajournement"} (obligatoire)
+                    </Label>
+                    <Textarea
+                      id={`motif-${c.id}`}
+                      rows={3}
+                      maxLength={MOTIF_MAX_LENGTH}
+                      value={motif}
+                      aria-invalid={touched && motifError(motif) ? true : undefined}
+                      onChange={(e) => setMotif(e.target.value)}
+                    />
+                    <FieldError message={touched ? (motifError(motif) ?? undefined) : undefined} />
+                    <HelpText>Le motif est ajouté aux notes internes.</HelpText>
+                  </div>
+                )}
+                <div className="min-w-0 sm:col-span-2">
+                  <Label htmlFor={`notify-${c.id}`}>Prévenir le contributeur</Label>
+                  <Select
+                    id={`notify-${c.id}`}
+                    value={form.notify ? "1" : "0"}
+                    onChange={(e) => setForm((f) => ({ ...f, notify: e.target.value === "1" }))}
+                  >
+                    <option value="1">Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)</option>
+                    <option value="0">Non</option>
+                  </Select>
+                </div>
+              </div>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

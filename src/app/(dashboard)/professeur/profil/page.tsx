@@ -1,17 +1,9 @@
 "use client";
 
 import { FicheCallout } from "@/components/registration/fiche-callout";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import type { z } from "zod";
-import { KeyRound, UserCircle2 } from "lucide-react";
+import { UserCircle2 } from "lucide-react";
 import { useSession } from "@/hooks/use-session";
-import { apiClient, ApiClientError } from "@/lib/api-client";
-import { useToast } from "@/components/ui/toast";
-import { changePasswordSchema } from "@/modules/auth/schemas";
-
-type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+import { ChangePasswordCard, MfaCard } from "@/components/dashboard/account-security";
 import {
   Card,
   CardContent,
@@ -19,8 +11,6 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input, Label, FieldError } from "@/components/ui/form-fields";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
 import { Reveal } from "@/components/motion/reveal";
@@ -127,89 +117,12 @@ export default function ProfesseurProfilPage() {
       <Reveal delay={0.1}>
         <ChangePasswordCard />
       </Reveal>
+
+      {user && (
+        <Reveal delay={0.15}>
+          <MfaCard mfaEnabled={user.mfaEnabled} />
+        </Reveal>
+      )}
     </div>
-  );
-}
-
-function ChangePasswordCard() {
-  const { push } = useToast();
-  const [submitting, setSubmitting] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<ChangePasswordInput>({
-    resolver: zodResolver(changePasswordSchema),
-  });
-
-  async function onSubmit(values: ChangePasswordInput) {
-    setSubmitting(true);
-    try {
-      await apiClient.post("/auth/change-password", values);
-      push({ title: "Mot de passe mis à jour", variant: "success" });
-      reset();
-    } catch (error) {
-      if (error instanceof ApiClientError) {
-        push({
-          title: "Impossible de changer le mot de passe",
-          description: error.message,
-          variant: "error",
-        });
-      } else {
-        push({
-          title: "Erreur",
-          description: "Une erreur inattendue est survenue.",
-          variant: "error",
-        });
-      }
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2.5">
-          <KeyRound className="h-5 w-5 text-primary" />
-          <CardTitle>Changer le mot de passe</CardTitle>
-        </div>
-        <CardDescription>
-          Choisissez un mot de passe fort et unique pour votre compte.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="max-w-md space-y-4"
-          noValidate
-        >
-          <div>
-            <Label htmlFor="currentPassword">Mot de passe actuel</Label>
-            <Input
-              id="currentPassword"
-              type="password"
-              autoComplete="current-password"
-              {...register("currentPassword")}
-            />
-            <FieldError message={errors.currentPassword?.message} />
-          </div>
-          <div>
-            <Label htmlFor="newPassword">Nouveau mot de passe</Label>
-            <Input
-              id="newPassword"
-              type="password"
-              autoComplete="new-password"
-              {...register("newPassword")}
-            />
-            <FieldError message={errors.newPassword?.message} />
-          </div>
-          <Button type="submit" loading={submitting}>
-            Mettre à jour le mot de passe
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
   );
 }

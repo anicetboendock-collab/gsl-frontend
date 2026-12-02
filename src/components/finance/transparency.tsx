@@ -55,7 +55,7 @@ export function TransparencyDashboard() {
   const queryClient = useQueryClient();
 
   if (query.isLoading) return <LoadingBlock />;
-  if (query.error || !query.data) return <ErrorBlock error={query.error} />;
+  if (query.error || !query.data) return <ErrorBlock error={query.error} onRetry={() => void query.refetch()} />;
   const d = query.data;
   const cur = d.convention.currency;
   const detailed = d.level >= 2;

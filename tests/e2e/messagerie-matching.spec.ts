@@ -102,6 +102,9 @@ test("le domaine de compétence se renseigne dans la fiche d'enregistrement", as
   const codes = ((await domains.json()).data as { code: string }[]).map((d) => d.code);
   for (const code of ["ENERGIE", "ENVIRONNEMENT", "AGRICULTURE", "TECHNOLOGIE"]) expect(codes).toContain(code);
   await page.goto("/etudiant/fiche-enregistrement");
-  await expect(page.getByText("Domaine de compétence principal")).toBeVisible();
-  await expect(page.getByText("Autres domaines de compétence (facultatif)")).toBeVisible();
+  // La fiche s'ouvre en modale à étapes : les champs des étapes suivantes sont montés mais masqués (« Suivant »
+  // exige les rubriques obligatoires de l'étape), on vérifie donc leur présence plutôt que leur visibilité.
+  await expect(page.getByRole("dialog", { name: "Ma fiche d'enregistrement" })).toBeVisible();
+  await expect(page.getByText("Domaine de compétence principal")).toHaveCount(1);
+  await expect(page.getByText("Autres domaines de compétence (facultatif)")).toHaveCount(1);
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { AlertTriangle, CalendarClock, Download, FileUp, Moon } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { formatDate } from "@/lib/dashboard";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
 /** Téléverse un fichier (vérification du type réel, chiffrement, antivirus) et renvoie l'identifiant de la pièce. */
@@ -175,6 +176,47 @@ export function FilePicker({
   );
 }
 
+/** Évènement émis par `useAction` après un succès : la modale ouverte (`ModalSection`) se ferme. */
+const ACTION_DONE_EVENT = "gcl:pme-action-done";
+
+/**
+ * Formulaire ouvert en modale (règle du projet) depuis un bouton. La modale se ferme toute seule quand une
+ * action (`useAction`) réussit ; Annuler / Échap la ferment aussi.
+ */
+export function ModalSection({
+  summary,
+  title,
+  description,
+  variant = "outline",
+  size = "md",
+  children,
+}: {
+  summary: string;
+  title?: string;
+  description?: string;
+  variant?: "outline" | "primary" | "accent" | "ghost";
+  size?: "sm" | "md" | "lg";
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    window.addEventListener(ACTION_DONE_EVENT, close);
+    return () => window.removeEventListener(ACTION_DONE_EVENT, close);
+  }, [open]);
+  return (
+    <>
+      <Button type="button" size="sm" variant={variant} onClick={() => setOpen(true)}>
+        {summary}
+      </Button>
+      <Modal open={open} onClose={() => setOpen(false)} title={title ?? summary} description={description} size={size}>
+        {children}
+      </Modal>
+    </>
+  );
+}
+
 /** Bouton qui exécute une action de l'API et notifie le résultat. */
 export function useAction<T>(onDone: (data: T) => void) {
   const { push } = useToast();
@@ -185,6 +227,7 @@ export function useAction<T>(onDone: (data: T) => void) {
       const res = await call();
       push({ variant: "success", title: success, description });
       onDone(res.data as T);
+      if (typeof window !== "undefined") window.dispatchEvent(new Event(ACTION_DONE_EVENT));
       return true;
     } catch (error) {
       push({ variant: "error", title: "Action impossible", description: errorMessage(error) });

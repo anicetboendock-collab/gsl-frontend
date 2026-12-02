@@ -301,7 +301,14 @@ function PartnerModal({ onClose }: { onClose: () => void }) {
               notamment les membres pressentis du Collège des Parrains Institutionnels, dont le rôle engage la crédibilité éthique du Programme.
             </p>
           </Notice>
-          {restored && <p className="text-xs text-muted-foreground">Vos réponses enregistrées dans cet onglet ont été restaurées.</p>}
+          {restored && (
+            <p className="text-xs text-muted-foreground">
+              Vos réponses enregistrées dans cet onglet ont été restaurées.{" "}
+              <button type="button" className="underline" onClick={() => { setValue(INITIAL); clear(); }}>
+                Effacer le brouillon
+              </button>
+            </p>
+          )}
           <RadioGroup legend="Source de la candidature" options={PARTNER_SOURCES} {...field("source")} />
           {d.source === "AUTRE" && <TextField label="Autre : préciser" required maxLength={200} {...field("sourceOther")} />}
           <Section title="1. Type de partenaire" badge="Obligatoire">

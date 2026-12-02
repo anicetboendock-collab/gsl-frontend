@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, FilePlus2, FileText, CheckCircle2, XCircle, Send } from "lucide-react";
 import { useCandidateBase } from "@/components/candidate/candidate-space";
+import { computeApplicationStats, mostRecent } from "@/components/candidate/candidate-stats";
 import { apiClient } from "@/lib/api-client";
 import { useSession } from "@/hooks/use-session";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,28 +47,20 @@ function useOwnApplications() {
 export default function CandidateOverviewPage() {
   const base = useCandidateBase();
   const { user } = useSession();
-  const { data: applications, isLoading } = useOwnApplications();
+  const { data: applications, isLoading, isError, refetch } = useOwnApplications();
 
   const firstName = user?.fullName?.split(" ")[0] ?? "";
 
-  const stats = {
-    total: applications?.length ?? 0,
-    submitted: applications?.filter((a) => a.status === "SUBMITTED").length ?? 0,
-    validated: applications?.filter((a) => a.status === "VALIDATED").length ?? 0,
-    rejected: applications?.filter((a) => a.status === "REJECTED").length ?? 0,
-  };
+  const counts = computeApplicationStats(applications);
+  const stats = { ...counts, submitted: counts.inReview };
 
   const { data: published, isLoading: problemsLoading } = usePublishedProblems();
   // « Vos guichets » : ceux de vos candidatures ; sans candidature, les plus recentes de tous les guichets.
   const ownGuichets = new Set((applications ?? []).map((a) => a.guichetId));
   const scoped = (published ?? []).filter((p) => ownGuichets.size === 0 || ownGuichets.has(p.guichet.id));
-  const recentProblems = [...(scoped.length > 0 ? scoped : (published ?? []))]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 4);
+  const recentProblems = mostRecent(scoped.length > 0 ? scoped : (published ?? []), 4);
 
-  const recent = [...(applications ?? [])]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 5);
+  const recent = mostRecent(applications, 5);
 
   const space = base === "/chercheur" ? "chercheur" : "etudiant";
 
@@ -96,12 +89,21 @@ export default function CandidateOverviewPage() {
         </div>
       </Reveal>
 
+      {isError && (
+        <div role="alert" className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-foreground">
+          <p>Impossible de charger vos candidatures. Les chiffres ci-dessous ne sont pas à jour.</p>
+          <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
+        </div>
+      )}
+
       <RevealGroup className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
           <StatCard icon={FileText} label="Total" value={stats.total} loading={isLoading} />
         </RevealItem>
         <RevealItem>
-          <StatCard icon={Send} label="Soumises" value={stats.submitted} loading={isLoading} />
+          <StatCard icon={Send} label="Soumises ou en revue" value={stats.submitted} loading={isLoading} />
         </RevealItem>
         <RevealItem>
           <StatCard icon={CheckCircle2} label="Validées" value={stats.validated} loading={isLoading} tone="success" />
@@ -110,6 +112,23 @@ export default function CandidateOverviewPage() {
           <StatCard icon={XCircle} label="Rejetées" value={stats.rejected} loading={isLoading} tone="danger" />
         </RevealItem>
       </RevealGroup>
+
+      {stats.incomplete.length > 0 && (
+        <div className="mt-6 rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm text-foreground" role="alert" data-testid="incomplete-alert">
+          <p className="font-medium">
+            {stats.incomplete.length === 1
+              ? "Une candidature est jugée incomplète par le guichet."
+              : `${stats.incomplete.length} candidatures sont jugées incomplètes par le guichet.`}
+          </p>
+          <p className="mt-1 text-muted-foreground">Ouvrez-la pour lire le commentaire de décision.</p>
+          <Link
+            href={`${base}/candidatures/${stats.incomplete[0]!.id}`}
+            className="focus-ring mt-2 inline-flex rounded font-medium text-primary hover:underline"
+          >
+            Voir la candidature
+          </Link>
+        </div>
+      )}
 
       <div className="mt-8">
         <ToolsPanel space={space} />
@@ -132,6 +151,8 @@ export default function CandidateOverviewPage() {
                 <Skeleton className="h-14 w-full" />
                 <Skeleton className="h-14 w-full" />
               </div>
+            ) : isError ? (
+              <EmptyState title="Candidatures indisponibles" description="Réessayez dans un instant." />
             ) : recent.length === 0 ? (
               <EmptyState
                 title="Aucune candidature pour l'instant"

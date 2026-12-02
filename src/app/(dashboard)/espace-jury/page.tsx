@@ -4,12 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 import type { SessionItem } from "@/lib/juries";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { QueryState } from "@/components/admin-programme/kit";
 import { SessionCalendar } from "@/components/juries/shared";
 
 /** Sessions de jury auxquelles le membre est convoqué. */
 export default function EspaceJuryPage() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["jurys", "sessions"],
     queryFn: async () => (await apiClient.get<SessionItem[]>("/jurys/sessions")).data ?? [],
   });
@@ -22,11 +22,14 @@ export default function EspaceJuryPage() {
           d&apos;accéder aux dossiers.
         </p>
       </div>
-      {isLoading ? (
-        <Skeleton className="h-40 w-full" />
-      ) : (data ?? []).length === 0 ? (
-        <EmptyState title="Aucune convocation" description="Vous n'êtes convoqué(e) à aucune session de jury pour le moment." />
-      ) : (
+      <QueryState
+        isLoading={isLoading}
+        error={error}
+        onRetry={() => void refetch()}
+        isEmpty={(data ?? []).length === 0}
+        emptyTitle="Aucune convocation"
+        emptyDescription="Vous n'êtes convoqué(e) à aucune session de jury pour le moment."
+      >
         <Card>
           <CardHeader>
             <CardTitle>Calendrier</CardTitle>
@@ -36,7 +39,7 @@ export default function EspaceJuryPage() {
             <SessionCalendar sessions={data ?? []} hrefBase="/espace-jury/sessions" />
           </CardContent>
         </Card>
-      )}
+      </QueryState>
     </div>
   );
 }

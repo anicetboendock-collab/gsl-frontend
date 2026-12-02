@@ -11,6 +11,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal, MotifModal } from "@/components/admin/motif-modal";
+import { appendMotifToNotes } from "@/lib/admin-motif";
 
 interface ContactMessage {
   id: string;
@@ -55,7 +57,7 @@ function MessagesView() {
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(params.get("id"));
 
-  const { data: messages, isLoading } = useQuery({
+  const { data: messages, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "messages", subject, status, search],
     queryFn: async () =>
       (await apiClient.get<ContactMessage[]>(`/admin/messages${query({ subject, status, q: search.trim() })}`)).data ?? [],
@@ -102,7 +104,18 @@ function MessagesView() {
       <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="min-w-0 space-y-3" data-testid="messages-list">
           {isLoading && <Skeleton className="h-24" />}
-          {!isLoading && (messages ?? []).length === 0 && (
+          {isError && (
+            <EmptyState
+              title="Chargement impossible"
+              description="La liste des messages n'a pas pu être récupérée."
+              action={
+                <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                  Réessayer
+                </Button>
+              }
+            />
+          )}
+          {!isLoading && !isError && (messages ?? []).length === 0 && (
             <EmptyState title="Aucun message" description="Aucun message ne correspond aux filtres." />
           )}
           {(messages ?? []).map((m) => (
@@ -132,7 +145,7 @@ function MessagesView() {
 function MessageDetail({ id }: { id: string }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data: message, isLoading } = useQuery({
+  const { data: message, isLoading, isError } = useQuery({
     queryKey: ["admin", "message", id],
     queryFn: async () => (await apiClient.get<ContactMessage>(`/admin/messages/${id}`)).data!,
   });
@@ -143,6 +156,7 @@ function MessageDetail({ id }: { id: string }) {
   const [notes, setNotes] = useState("");
   const [routedTo, setRoutedTo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [dialog, setDialog] = useState<"notes" | "routage" | "clore" | null>(null);
 
   useEffect(() => {
     if (message) {
@@ -151,20 +165,26 @@ function MessageDetail({ id }: { id: string }) {
     }
   }, [message]);
 
-  async function update(body: Record<string, unknown>, title: string) {
+  /** Envoie une ou plusieurs modifications dans l'ordre (chacune au format habituel de la route). */
+  async function update(bodies: Record<string, unknown> | Record<string, unknown>[], title: string): Promise<boolean> {
     setBusy(true);
     try {
-      await apiClient.patch(`/admin/messages/${id}`, body);
+      for (const body of Array.isArray(bodies) ? bodies : [bodies]) {
+        await apiClient.patch(`/admin/messages/${id}`, body);
+      }
       push({ title, variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["admin", "message", id] });
       void queryClient.invalidateQueries({ queryKey: ["admin", "messages"] });
+      return true;
     } catch (error) {
       push({ title: "Modification impossible", description: errorMessage(error), variant: "error" });
+      return false;
     } finally {
       setBusy(false);
     }
   }
 
+  if (isError) return <EmptyState title="Message introuvable" description="Ce message n'a pas pu être chargé." />;
   if (isLoading || !message) return <Skeleton className="h-64" />;
   const locked = Boolean(message.anonymizedAt);
   const rows: [string, string][] = [
@@ -229,30 +249,22 @@ function MessageDetail({ id }: { id: string }) {
             </Select>
           </div>
           <div className="min-w-0">
-            <Label htmlFor="message-routed">Adresse de routage</Label>
-            <div className="flex gap-2">
-              <Input id="message-routed" type="email" disabled={locked} value={routedTo} onChange={(e) => setRoutedTo(e.target.value)} />
-              <Button
-                variant="outline"
-                disabled={locked || busy || routedTo === message.routedTo}
-                onClick={() => update({ routedTo }, "Routage modifié")}
-              >
-                OK
+            <p className="text-sm font-medium text-foreground">Adresse de routage</p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <span className="min-w-0 break-all text-sm text-muted-foreground">{message.routedTo || "-"}</span>
+              <Button variant="outline" size="sm" disabled={locked || busy} onClick={() => setDialog("routage")}>
+                Modifier le routage
               </Button>
             </div>
           </div>
         </div>
         <div>
-          <Label htmlFor="message-notes">Notes internes</Label>
-          <Textarea id="message-notes" maxLength={5000} disabled={locked} value={notes} onChange={(e) => setNotes(e.target.value)} />
-          <Button
-            className="mt-2"
-            variant="outline"
-            size="sm"
-            disabled={locked || busy || notes === message.adminNotes}
-            onClick={() => update({ adminNotes: notes }, "Notes enregistrées")}
-          >
-            Enregistrer les notes
+          <p className="text-sm font-medium text-foreground">Notes internes</p>
+          <p className="mt-1 whitespace-pre-line break-words rounded-xl bg-surface-muted/60 p-3 text-sm text-foreground">
+            {message.adminNotes || "Aucune note."}
+          </p>
+          <Button className="mt-2" variant="outline" size="sm" disabled={locked || busy} onClick={() => setDialog("notes")}>
+            Modifier les notes
           </Button>
         </div>
         <div className="flex flex-wrap gap-2 border-t border-border pt-4">
@@ -266,7 +278,7 @@ function MessageDetail({ id }: { id: string }) {
             </Button>
           )}
           {message.status !== "CLOSED" ? (
-            <Button disabled={locked || busy} onClick={() => update({ status: "CLOSED" }, "Message clos")}>
+            <Button disabled={locked || busy} onClick={() => setDialog("clore")}>
               Clore le message
             </Button>
           ) : (
@@ -276,6 +288,49 @@ function MessageDetail({ id }: { id: string }) {
           )}
         </div>
       </CardContent>
+      <FormModal
+        open={dialog === "notes"}
+        onClose={() => setDialog(null)}
+        title="Notes internes"
+        description={`Message ${message.reference}`}
+        submitLabel="Enregistrer les notes"
+        canSubmit={notes !== message.adminNotes}
+        onSubmit={async () => {
+          if (await update({ adminNotes: notes }, "Notes enregistrées")) setDialog(null);
+        }}
+      >
+        <Label htmlFor="message-notes">Notes internes</Label>
+        <Textarea id="message-notes" maxLength={5000} rows={6} value={notes} onChange={(e) => setNotes(e.target.value)} />
+      </FormModal>
+      <FormModal
+        open={dialog === "routage"}
+        onClose={() => setDialog(null)}
+        title="Adresse de routage"
+        description="Adresse interne qui reçoit ce message."
+        size="sm"
+        submitLabel="Enregistrer le routage"
+        canSubmit={routedTo !== message.routedTo}
+        onSubmit={async () => {
+          if (await update({ routedTo }, "Routage modifié")) setDialog(null);
+        }}
+      >
+        <Label htmlFor="message-routed">Adresse de routage</Label>
+        <Input id="message-routed" type="email" value={routedTo} onChange={(e) => setRoutedTo(e.target.value)} />
+      </FormModal>
+      <MotifModal
+        open={dialog === "clore"}
+        onClose={() => setDialog(null)}
+        title="Clore le message"
+        description={`Message ${message.reference}. Indiquez pourquoi il peut être clos (réponse envoyée, hors sujet…).`}
+        confirmLabel="Clore le message"
+        onConfirm={async (motif) => {
+          const ok = await update(
+            [{ adminNotes: appendMotifToNotes(message.adminNotes, "Clôture", motif) }, { status: "CLOSED" }],
+            "Message clos",
+          );
+          if (ok) setDialog(null);
+        }}
+      />
     </Card>
   );
 }

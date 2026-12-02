@@ -87,6 +87,9 @@ test("accusé de réception délivré à la soumission, vérifiable publiquement
   await expect(official).toContainText("Accusé de réception de candidature");
   await expect(official).toContainText(receipt.code);
   await expect(official.getByTestId("official-status")).toHaveText("Valide");
+  // Téléchargement protégé (bouton, plus un lien direct) et lien de vérification publique.
+  await expect(official.getByRole("button", { name: "Télécharger le PDF" })).toBeVisible();
+  await expect(official.getByRole("link", { name: "Vérifier" })).toHaveAttribute("href", `/verifier/${receipt.code}`);
 
   // --- Verification publique, sans connexion --------------------------------------------------------------
   const anonymous = await browser.newContext({ baseURL: BASE_URL, storageState: cookieConsentStorageState(BASE_URL) });

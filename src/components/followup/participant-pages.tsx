@@ -16,11 +16,14 @@ import {
   type FollowUpSpace,
 } from "@/lib/followup";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { OutcomeBanner, ProjectThread } from "@/components/followup/project-thread";
 import { DeliverableTimeline } from "./deliverable-timeline";
 import { FollowUpHeaderCard } from "./follow-up-header";
+import { ProjectJourney } from "./project-journey";
+import { canShowAmounts } from "@/lib/followup-logic";
 import { DepositForm, OpinionForm } from "./participant-forms";
 
 const SCOPE: Record<FollowUpSpace, FollowUpScope> = {
@@ -94,7 +97,7 @@ function ItemCard({ item, href }: { item: FollowUpItem; href: string }) {
                 <AlertTriangle className="h-3 w-3" aria-hidden /> {item.lateCount} en retard
               </Badge>
             )}
-            {item.totalAmount !== undefined && <span>Bourse : {formatMoney(item.totalAmount, item.currency)}</span>}
+            {item.totalAmount !== undefined && item.viewerRole !== "SUPERVISOR" && item.viewerRole !== "CENTER" && <span>Bourse : {formatMoney(item.totalAmount, item.currency)}</span>}
           </div>
           <span className="inline-flex items-center gap-1 text-sm font-medium text-primary-700">
             Ouvrir le dossier <ArrowRight className="h-4 w-4" aria-hidden />
@@ -107,7 +110,7 @@ function ItemCard({ item, href }: { item: FollowUpItem; href: string }) {
 
 /** Synthese des tranches pour le boursier : en attente, livrable depose, valide, paye (avec la date), refuse. */
 function TrancheSummary({ followUp }: { followUp: FollowUpDetail }) {
-  if (!followUp.viewer.amountsVisible) return null;
+  if (!canShowAmounts(followUp)) return null;
   return (
     <Card>
       <CardContent className="p-5">
@@ -153,7 +156,19 @@ export function FollowUpParticipantDetail({ id, space, showBack = true }: { id: 
     void queryClient.invalidateQueries({ queryKey: ["suivis", "list"] });
   };
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (isError || !data) return <EmptyState title="Dossier introuvable" description="Ce dossier de suivi n'existe pas ou ne vous concerne pas." />;
+  if (isError || !data) {
+    return (
+      <EmptyState
+        title="Dossier introuvable"
+        description="Ce dossier de suivi n'existe pas, ne vous concerne pas, ou le service est momentanément indisponible. Réessayez dans un instant."
+        action={
+          <Link href={FOLLOWUP_BASE[space]} className="text-primary-700 underline">
+            Retour à la liste
+          </Link>
+        }
+      />
+    );
+  }
   const scholar = data.viewer.role === "SCHOLAR";
   return (
     <div className="min-w-0 space-y-6">
@@ -164,6 +179,7 @@ export function FollowUpParticipantDetail({ id, space, showBack = true }: { id: 
       )}
       <FollowUpHeaderCard followUp={data} level={showBack ? 1 : 2} />
       <OutcomeBanner followUp={data} />
+      <ProjectJourney followUp={data} />
       {scholar && <TrancheSummary followUp={data} />}
       {data.status === "SUSPENDU" && (
         <p className="rounded-xl bg-warning/10 px-4 py-3 text-sm text-foreground">
@@ -184,11 +200,7 @@ export function FollowUpParticipantDetail({ id, space, showBack = true }: { id: 
           renderActions={(d) => (
             <>
               {d.canDeposit && (
-                <DepositForm
-                  deliverable={d}
-                  onDone={refresh}
-                  defaultOpen={d.status === "A_CORRIGER" || (d.status === "A_VENIR" && d.id === data.nextDeliverable?.id)}
-                />
+                <DepositForm deliverable={d} onDone={refresh} />
               )}
               {d.canGiveOpinion && <OpinionForm followUp={data} deliverable={d} onDone={refresh} />}
             </>
@@ -204,7 +216,7 @@ export function FollowUpParticipantDetail({ id, space, showBack = true }: { id: 
 export function FollowUpSpacePage({ space }: { space: FollowUpSpace }) {
   const scope = SCOPE[space];
   const intro = INTRO[scope];
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["suivis", "list", scope],
     queryFn: async () => (await apiClient.get<FollowUpItem[]>(`/suivis?scope=${scope}`)).data ?? [],
     retry: false,
@@ -218,6 +230,16 @@ export function FollowUpSpacePage({ space }: { space: FollowUpSpace }) {
       </div>
       {isLoading ? (
         <Skeleton className="h-48 w-full" />
+      ) : isError ? (
+        <EmptyState
+          title="Dossiers indisponibles"
+          description="La liste n'a pas pu être chargée. Vérifiez votre connexion puis réessayez."
+          action={
+            <Button type="button" variant="outline" size="sm" onClick={() => void refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
       ) : !data || data.length === 0 ? (
         <EmptyState title="Aucun dossier de suivi" description={intro.empty} />
       ) : single ? (

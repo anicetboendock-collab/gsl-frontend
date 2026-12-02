@@ -447,6 +447,11 @@ async function messagerie(browser: Browser) {
 async function domainFields(browser: Browser, email: string, base: string, principal: string, secondary: string, name: string) {
   const { context, page } = await sessionFor(browser, email);
   await goto(page, `${base}/fiche-enregistrement`);
+  // La fiche s'ouvre en modale a etapes : on avance (« Suivant ») jusqu'a l'etape qui porte le domaine principal.
+  for (let i = 0; i < 20 && !(await page.locator("legend", { hasText: principal }).first().isVisible()); i++) {
+    await page.getByRole("dialog").getByRole("button", { name: "Suivant" }).click();
+    await page.waitForTimeout(500);
+  }
   // Libelles suivis de la marque « * » des champs obligatoires : recherche par la legende du groupe de choix.
   const from = page.locator("legend", { hasText: principal }).first();
   const to = page.locator("legend", { hasText: secondary }).first().locator("xpath=ancestor::fieldset[1]");

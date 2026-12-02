@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { PROBLEM_STATUS_LABELS } from "@/lib/status-labels";
+import { ProblemStatusBadge } from "@/components/problems/confidentiality";
 
 interface Problem {
   id: string;
@@ -18,7 +18,7 @@ interface Problem {
 }
 
 export default function AdminProblematiquesPage() {
-  const { data: problems, isLoading } = useQuery({
+  const { data: problems, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "problematiques", "review"],
     queryFn: async () => {
       const res = await apiClient.get<Problem[]>("/problematiques?scope=review");
@@ -45,6 +45,13 @@ export default function AdminProblematiquesPage() {
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
         </div>
+      ) : isError ? (
+        <div role="alert" className="space-y-3 rounded-xl border border-danger/40 bg-surface p-5 text-sm">
+          <p className="font-medium text-foreground">Impossible de charger la liste.</p>
+          <Button variant="outline" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
+        </div>
       ) : sorted.length === 0 ? (
         <EmptyState
           title="Aucune problématique à réviser"
@@ -65,10 +72,6 @@ export default function AdminProblematiquesPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {sorted.map((problem) => {
-                  const status = PROBLEM_STATUS_LABELS[problem.status] ?? {
-                    label: problem.status,
-                    tone: "default" as const,
-                  };
                   return (
                     <tr key={problem.id} className="transition-colors hover:bg-surface-muted/60">
                       <td data-label="Guichet" className="px-5 py-4">
@@ -93,7 +96,7 @@ export default function AdminProblematiquesPage() {
                         {new Date(problem.createdAt).toLocaleDateString("fr-FR")}
                       </td>
                       <td data-label="Statut" className="px-5 py-4">
-                        <Badge tone={status.tone}>{status.label}</Badge>
+                        <ProblemStatusBadge status={problem.status} />
                       </td>
                     </tr>
                   );

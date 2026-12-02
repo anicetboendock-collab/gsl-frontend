@@ -139,11 +139,13 @@ async function main() {
     const option = page.locator("#g-entity option", { hasText: GRIEVANCE.concession }).first();
     await page.selectOption("#g-entity", { value: (await option.getAttribute("value"))! });
     await page.fill("#g-chefferie", GRIEVANCE.chefferie);
+    await page.getByRole("button", { name: "Suivant" }).click();
     await page.selectOption("#g-category", GRIEVANCE.category);
     await page.fill("#g-description", GRIEVANCE.description);
     await shoot(page, "63-citoyen-doleance-formulaire", { fullPage: true, maxHeight: 1200 });
     if (!existingGrievanceCode()) {
-      await page.click('button[type="submit"]');
+      await page.getByRole("button", { name: "Suivant" }).click();
+      await page.getByRole("button", { name: "Envoyer le signalement" }).click();
       await page.getByTestId("tracking-code").waitFor({ timeout: 60_000 });
       await shoot(page, "64-citoyen-doleance-code");
     } else {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BadgeCheck, BookOpen, Download, ExternalLink, FileText, FolderOpen, HelpCircle, Lock, Mail, Upload, Wrench } from "lucide-react";
@@ -19,8 +19,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { TelechargementProtege } from "@/components/documentaire/telechargement";
+import { formatVerificationCode, scanNotice } from "@/lib/documents-ui";
 
 export function useMyDocuments(space: DashboardSpace) {
   return useQuery({
@@ -136,18 +139,47 @@ function ConsultRow({ item }: { item: ConsultItem }) {
   );
 }
 
-function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: DashboardSpace; onChanged: () => Promise<void> }) {
-  const inputRef = useRef<HTMLInputElement>(null);
+/** Dépôt d'une pièce en modale : choix du fichier (contrôle de taille), puis « Déposer ». */
+function PieceDepositModal({
+  piece,
+  space,
+  open,
+  onClose,
+  onChanged,
+}: {
+  piece: RequiredPiece;
+  space: DashboardSpace;
+  open: boolean;
+  onClose: () => void;
+  onChanged: () => Promise<void>;
+}) {
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const toast = useToast();
-  const inputId = `piece-${piece.code}`;
+  const inputId = `piece-file-${piece.code}`;
 
-  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (inputRef.current) inputRef.current.value = "";
-    if (!file) return;
-    if (file.size > piece.maxBytes) {
-      toast.push({ variant: "error", title: "Fichier trop volumineux", description: `${piece.maxSizeLabel} au plus pour cette pièce.` });
+  function close() {
+    setFile(null);
+    setError("");
+    onClose();
+  }
+
+  function choose(e: React.ChangeEvent<HTMLInputElement>) {
+    const chosen = e.target.files?.[0] ?? null;
+    setError("");
+    if (chosen && chosen.size > piece.maxBytes) {
+      setFile(null);
+      e.target.value = "";
+      setError(`Fichier trop volumineux : ${piece.maxSizeLabel} au plus pour cette pièce.`);
+      return;
+    }
+    setFile(chosen);
+  }
+
+  async function submit() {
+    if (!file) {
+      setError("Choisissez le fichier à déposer.");
       return;
     }
     setBusy(true);
@@ -158,13 +190,66 @@ function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: Da
       const uploaded = await apiClient.upload<{ id: string }>("/documents", form);
       await apiClient.post(`/tableau-de-bord/${space}/pieces/${piece.code}`, { documentId: uploaded.data!.id });
       toast.push({ variant: "success", title: "Pièce déposée", description: "Elle est en vérification par l'équipe du Programme." });
+      setFile(null);
+      onClose();
       await onChanged();
-    } catch (error) {
-      toast.push({ variant: "error", title: "Dépôt impossible", description: errorMessage(error) });
+    } catch (err) {
+      toast.push({ variant: "error", title: "Dépôt impossible", description: errorMessage(err) });
     } finally {
       setBusy(false);
     }
   }
+
+  return (
+    <Modal
+      open={open}
+      onClose={close}
+      locked={busy}
+      icon={<Upload />}
+      title={piece.status === "TO_SUBMIT" ? "Déposer une pièce" : "Déposer à nouveau"}
+      description={piece.label}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={close} disabled={busy} className="text-muted-foreground">
+            Annuler
+          </Button>
+          <Button type="button" onClick={() => void submit()} loading={busy} className="sm:min-w-32">
+            Déposer
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <label htmlFor={inputId} className="block text-sm font-medium text-foreground">
+          Fichier ({piece.formatsLabel}, {piece.maxSizeLabel} maximum)
+        </label>
+        <input
+          id={inputId}
+          type="file"
+          accept={piece.formats.join(",")}
+          onChange={choose}
+          disabled={busy}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${inputId}-erreur` : undefined}
+          className="block w-full text-sm text-foreground file:mr-3 file:rounded-lg file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium"
+        />
+        {error && (
+          <p id={`${inputId}-erreur`} role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        )}
+        {piece.status === "CORRECTION" && piece.reason && <p className="text-sm text-danger">Motif de la demande de correction : {piece.reason}</p>}
+        {piece.hint && <p className="text-xs text-muted-foreground">{piece.hint}</p>}
+        <p className="text-xs text-muted-foreground" data-testid="piece-scan-notice">
+          {scanNotice(null).hint} Votre fichier sera relu par l&apos;équipe du Programme.
+        </p>
+      </div>
+    </Modal>
+  );
+}
+
+function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: DashboardSpace; onChanged: () => Promise<void> }) {
+  const [depositOpen, setDepositOpen] = useState(false);
 
   return (
     <li className="flex flex-col gap-3 py-3 lg:flex-row lg:items-start lg:justify-between" data-testid={`piece-${piece.code}`}>
@@ -181,6 +266,11 @@ function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: Da
             <span className="min-w-0 truncate text-xs text-muted-foreground">
               {piece.document.originalName} · {formatBytes(piece.document.sizeBytes)} · déposé le {formatDate(piece.submittedAt)}
             </span>
+          )}
+          {piece.document && (
+            <Badge tone={scanNotice(piece.document.scanStatus).tone} title={scanNotice(piece.document.scanStatus).hint} data-testid={`piece-scan-${piece.code}`}>
+              {scanNotice(piece.document.scanStatus).label}
+            </Badge>
           )}
         </div>
         {piece.status === "CORRECTION" && piece.reason && (
@@ -203,19 +293,11 @@ function PieceRow({ piece, space, onChanged }: { piece: RequiredPiece; space: Da
       </div>
       {piece.canUpload && (
         <div className="flex flex-col gap-1 lg:items-end">
-          <input
-            ref={inputRef}
-            id={inputId}
-            type="file"
-            accept={piece.formats.join(",")}
-            className="sr-only"
-            onChange={handleFile}
-            disabled={busy}
-          />
-          <Button type="button" size="sm" variant={piece.status === "TO_SUBMIT" || piece.status === "CORRECTION" ? "primary" : "outline"} loading={busy} onClick={() => inputRef.current?.click()}>
+          <Button type="button" size="sm" variant={piece.status === "TO_SUBMIT" || piece.status === "CORRECTION" ? "primary" : "outline"} onClick={() => setDepositOpen(true)}>
             <Upload className="h-4 w-4" aria-hidden />
             {piece.status === "TO_SUBMIT" ? "Déposer" : "Déposer à nouveau"}
           </Button>
+          <PieceDepositModal piece={piece} space={space} open={depositOpen} onClose={() => setDepositOpen(false)} onChanged={onChanged} />
           <span className="text-xs text-muted-foreground">
             {piece.formatsLabel} · {piece.maxSizeLabel} maximum
           </span>
@@ -237,7 +319,7 @@ function OfficialRow({ doc }: { doc: OfficialDocument }) {
           <p className="mt-1 text-sm text-foreground [overflow-wrap:anywhere]">{doc.object}</p>
           {doc.status === "REVOKED" && doc.revocationReason && <p className="mt-1 text-xs text-danger">Révoqué : {doc.revocationReason}</p>}
           <p className="mt-1 text-xs text-muted-foreground">
-            Code de vérification : <code className="font-mono text-foreground">{doc.verificationCode}</code>
+            Code de vérification : <code className="font-mono text-foreground">{formatVerificationCode(doc.verificationCode)}</code>
           </p>
         </div>
         <Badge tone={OFFICIAL_STATUS_TONE[doc.status]} className="self-start" data-testid="official-status">
@@ -245,18 +327,22 @@ function OfficialRow({ doc }: { doc: OfficialDocument }) {
         </Badge>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <a href={`/api/v1/documents-officiels/${doc.id}/pdf`} download className={linkCls}>
-          <Download className="h-4 w-4" aria-hidden /> Télécharger le PDF
-        </a>
+        <TelechargementProtege href={`/api/v1/documents-officiels/${doc.id}/pdf`} label="Télécharger le PDF" fallbackName={`${doc.number}.pdf`} />
         {doc.hasAttachment && (
-          <a href={`/api/v1/documents-officiels/${doc.id}/piece-jointe`} download className={linkCls}>
-            <FileText className="h-4 w-4" aria-hidden /> Pièce signée
-          </a>
+          <TelechargementProtege
+            href={`/api/v1/documents-officiels/${doc.id}/piece-jointe`}
+            label="Pièce signée"
+            fallbackName={`${doc.number}-signe.pdf`}
+            icon={<FileText className="h-4 w-4" aria-hidden />}
+          />
         )}
-        <Link href={`/verifier/${doc.verificationCode}`} className={linkCls}>
+        <Link href={`/verifier/${encodeURIComponent(doc.verificationCode)}`} className={linkCls}>
           <BadgeCheck className="h-4 w-4" aria-hidden /> Vérifier
         </Link>
       </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Toute personne peut contrôler ce document sur la page de vérification avec son code, sans connexion.
+      </p>
     </li>
   );
 }
@@ -279,7 +365,17 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
     );
   }
   if (query.error || !query.data) {
-    return <EmptyState title="Espace indisponible" description={errorMessage(query.error)} />;
+    return (
+      <EmptyState
+        title="Vos documents ne peuvent pas être affichés"
+        description={errorMessage(query.error, "Le chargement a échoué.")}
+        action={
+          <Button type="button" variant="outline" onClick={() => void query.refetch()} loading={query.isFetching}>
+            Réessayer
+          </Button>
+        }
+      />
+    );
   }
   const data = query.data;
   const issued = data.official.sections.some((s) => s.documents.length > 0) || data.official.others.length > 0;
@@ -309,11 +405,15 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
           <CardTitle>À consulter</CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="divide-y divide-border">
-            {data.consult.map((item) => (
-              <ConsultRow key={item.code} item={item} />
-            ))}
-          </ul>
+          {data.consult.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Aucun document à consulter pour le moment.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {data.consult.map((item) => (
+                <ConsultRow key={item.code} item={item} />
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 
@@ -325,11 +425,15 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ul className="divide-y divide-border">
-            {data.pieces.map((piece) => (
-              <PieceRow key={piece.code} piece={piece} space={space} onChanged={refresh} />
-            ))}
-          </ul>
+          {data.pieces.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Aucune pièce n&apos;est demandée pour votre profil.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {data.pieces.map((piece) => (
+                <PieceRow key={piece.code} piece={piece} space={space} onChanged={refresh} />
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 
@@ -353,10 +457,9 @@ export function MyDocumentsPage({ space }: { space: DashboardSpace }) {
                       <p className="text-xs text-muted-foreground">
                         {w.fileName} · déposé le {formatDate(w.submittedAt)} · {w.statusLabel}
                       </p>
+                      <p className="text-xs text-muted-foreground">{scanNotice(null).label} : {scanNotice(null).hint}</p>
                     </div>
-                    <a href={w.href} download className={linkCls}>
-                      <Download className="h-4 w-4" aria-hidden /> Télécharger
-                    </a>
+                    <TelechargementProtege href={w.href} label="Télécharger" fallbackName={w.fileName} />
                   </li>
                 ))}
               </ul>

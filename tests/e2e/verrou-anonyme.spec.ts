@@ -18,6 +18,8 @@ test("un verrou anonyme apparaît comme « Entreprise confidentielle » dans le 
   await company.page.locator("#title").fill(title);
   await company.page.locator("#description").fill("Nous importons ce réactif et l'achèterions localement s'il existait.");
   await company.page.locator("#challenge").fill("Formuler et produire localement un réactif équivalent au même coût complet.");
+  await company.page.getByRole("button", { name: "Suivant" }).click();
+  await company.page.getByRole("button", { name: "Suivant" }).click();
   await company.page.getByLabel("Publier sans le nom de l'entreprise").check();
   await company.page.getByRole("button", { name: "Publier la problématique" }).click();
   await company.page.waitForURL(/\/entreprise\/problematiques\/[0-9a-f-]{36}$/i, { timeout: 15_000 });
@@ -31,7 +33,9 @@ test("un verrou anonyme apparaît comme « Entreprise confidentielle » dans le 
   await admin.page.goto(`/admin/problematiques/${problemId}`);
   // L'administration voit le nom reel.
   await expect(admin.page.getByText(owner.fullName).first()).toBeVisible({ timeout: 15_000 });
+  await admin.page.getByRole("button", { name: "Prendre une décision" }).click();
   await admin.page.locator("#decision").selectOption("PUBLISHED");
+  await admin.page.locator("#comment").fill("Publication validée après relecture (e2e).");
   await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByText("Décision enregistrée")).toBeVisible({ timeout: 10_000 });
   await admin.context.close();

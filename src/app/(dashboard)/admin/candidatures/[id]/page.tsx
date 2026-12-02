@@ -4,19 +4,16 @@ import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, ArrowRight, FileIcon, GraduationCap, Lightbulb } from "lucide-react";
-import { z } from "zod";
-import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
+import { apiClient, errorMessage } from "@/lib/api-client";
 import type { FollowUpDetail, FollowUpItem } from "@/lib/followup";
 import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Select, Textarea, Input, Label, FieldError } from "@/components/ui/form-fields";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
 import { APPLICATION_STATUS_LABELS } from "@/lib/status-labels";
+import { ReviewDecisionModal } from "@/components/admin/review-decision-modal";
 import { EndorsementSummary, type Endorsement } from "@/components/candidate/encadrement";
 
 interface Application {
@@ -36,30 +33,13 @@ interface Application {
   endorsements?: Endorsement[];
 }
 
-const reviewSchema = z.object({
-  decision: z.enum(["UNDER_REVIEW", "INCOMPLETE", "VALIDATED", "REJECTED"]),
-  decisionComment: z.string().trim().max(3000).optional(),
-  score: z
-    .union([z.number().int().min(0).max(100), z.nan()])
-    .optional()
-    .transform((v) => (v === undefined || Number.isNaN(v) ? undefined : v)),
-});
-type ReviewInput = z.infer<typeof reviewSchema>;
-
-const DECISION_OPTIONS: { value: ReviewInput["decision"]; label: string }[] = [
-  { value: "UNDER_REVIEW", label: "Mettre en revue" },
-  { value: "INCOMPLETE", label: "Marquer incomplète" },
-  { value: "VALIDATED", label: "Valider" },
-  { value: "REJECTED", label: "Rejeter" },
-];
-
 export default function CandidatureDetailPage() {
   const params = useParams<{ id: string }>();
   const { push } = useToast();
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { data: application, isLoading } = useQuery({
+  const { data: application, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "candidatures", params.id],
     queryFn: async () => {
       const res = await apiClient.get<Application>(`/candidatures/${params.id}`);
@@ -87,25 +67,17 @@ export default function CandidatureDetailPage() {
     }
   }
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<ReviewInput>({
-    resolver: zodResolver(reviewSchema),
-    defaultValues: { decision: "UNDER_REVIEW" },
-  });
+  const [deciding, setDeciding] = useState(false);
 
-  async function onSubmit(values: ReviewInput) {
+  async function onSubmit(values: Record<string, unknown>) {
     try {
       await apiClient.post(`/candidatures/${params.id}/review`, values);
       push({ title: "Décision enregistrée", variant: "success" });
       queryClient.invalidateQueries({ queryKey: ["admin", "candidatures"] });
+      setDeciding(false);
       router.refresh();
     } catch (error) {
-      if (error instanceof ApiClientError) {
-        push({ title: "Décision impossible", description: error.message, variant: "error" });
-      }
+      push({ title: "Décision impossible", description: errorMessage(error), variant: "error" });
     }
   }
 
@@ -114,6 +86,17 @@ export default function CandidatureDetailPage() {
       <div className="max-w-3xl space-y-4">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-64 w-full" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div role="alert" className="max-w-3xl space-y-3 rounded-xl border border-danger/40 bg-surface p-5 text-sm">
+        <p className="font-medium text-foreground">Impossible de charger la candidature.</p>
+        <Button variant="outline" onClick={() => void refetch()}>
+          Réessayer
+        </Button>
       </div>
     );
   }
@@ -278,39 +261,21 @@ export default function CandidatureDetailPage() {
           <CardTitle>Décision</CardTitle>
           <CardDescription>Enregistrez la décision de révision pour cette candidature.</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="decision">Décision</Label>
-                <Select id="decision" {...register("decision")}>
-                  {DECISION_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </Select>
-                <FieldError message={errors.decision?.message} />
-              </div>
-              <div>
-                <Label htmlFor="score">Score (0-100, optionnel)</Label>
-                <Input id="score" type="number" min={0} max={100} {...register("score", { valueAsNumber: true })} />
-                <FieldError message={errors.score?.message} />
-              </div>
-            </div>
-
-            <div>
-              <Label htmlFor="decisionComment">Commentaire (optionnel)</Label>
-              <Textarea id="decisionComment" rows={4} {...register("decisionComment")} />
-              <FieldError message={errors.decisionComment?.message} />
-            </div>
-
-            <div className="flex justify-end">
-              <Button type="submit" loading={isSubmitting}>
-                Enregistrer la décision
-              </Button>
-            </div>
-          </form>
+        <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            Statut actuel : <Badge tone={status.tone}>{status.label}</Badge>. Valider, rejeter ou marquer incomplète exige un
+            motif d&apos;au moins 10 caractères.
+          </p>
+          <Button onClick={() => setDeciding(true)} data-testid="decision-open">
+            Prendre une décision
+          </Button>
+          <ReviewDecisionModal
+            kind="application"
+            open={deciding}
+            onClose={() => setDeciding(false)}
+            onSubmit={onSubmit}
+            currentScore={application.score}
+          />
         </CardContent>
       </Card>
     </div>

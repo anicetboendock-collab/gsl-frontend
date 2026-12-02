@@ -1,15 +1,18 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Download, FileText, Trash2, Upload } from "lucide-react";
+import { Download, FileText, Plus, Trash2 } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { fileTypeLabel, formatFileSize } from "@/lib/file-format";
 import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { HelpText, Input, Label, Select } from "@/components/ui/form-fields";
+import { Input, Select } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { ConfirmModal, Field, FormError } from "@/components/admin-programme/kit";
+import { documentConfidentialityLabel, validateGuichetResource, type FieldErrors } from "@/lib/admin-programme";
 
 export interface AdminGuichetResource {
   id: string;
@@ -51,16 +54,26 @@ export function GuichetResourcesAdmin({
   const [file, setFile] = useState<File | null>(null);
   const [kindChangingId, setKindChangingId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [confirmId, setConfirmId] = useState<string | null>(null);
-  const [removingId, setRemovingId] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirmResource, setConfirmResource] = useState<AdminGuichetResource | null>(null);
+  const [, setRemovingId] = useState<string | null>(null);
 
-  const titleError = title.trim().length > 0 && title.trim().length < 3 ? "3 caractères minimum." : undefined;
+  function openAdd() {
+    setTitle("");
+    setKind("OTHER");
+    setFile(null);
+    setErrors({});
+    setSubmitError(null);
+    setAddOpen(true);
+  }
 
-  async function handleAdd(event: FormEvent) {
-    event.preventDefault();
-    if (!file || title.trim().length < 3) return;
+  async function handleAdd() {
+    setSubmitError(null);
     setAdding(true);
     try {
+      if (!file) throw new Error("Choisissez le fichier à ajouter.");
       const formData = new FormData();
       formData.append("file", file);
       formData.append("confidentiality", "PUBLIC");
@@ -72,12 +85,10 @@ export function GuichetResourcesAdmin({
         description: "Elle devient téléchargeable sur la page publique du guichet après l'analyse antivirale.",
         variant: "success",
       });
-      setTitle("");
-      setKind("OTHER");
-      setFile(null);
-      if (fileRef.current) fileRef.current.value = "";
+      setAddOpen(false);
       await queryClient.invalidateQueries({ queryKey });
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ title: "Ajout impossible", description: errorMessage(error), variant: "error" });
     } finally {
       setAdding(false);
@@ -111,7 +122,7 @@ export function GuichetResourcesAdmin({
     try {
       await apiClient.delete(`/guichets/${guichetId}/ressources/${resourceId}`);
       push({ title: "Ressource retirée", variant: "success" });
-      setConfirmId(null);
+      setConfirmResource(null);
       await queryClient.invalidateQueries({ queryKey });
     } catch (error) {
       push({ title: "Retrait impossible", description: errorMessage(error), variant: "error" });
@@ -130,8 +141,16 @@ export function GuichetResourcesAdmin({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
+        <div className="flex justify-end">
+          <Button onClick={openAdd} className="inline-flex items-center gap-2">
+            <Plus className="h-4 w-4" aria-hidden />
+            Ajouter une ressource
+          </Button>
+        </div>
         {resources.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucune ressource pour ce guichet.</p>
+          <p className="rounded-lg border border-dashed border-border bg-surface-muted/50 p-4 text-sm text-muted-foreground">
+            Aucune ressource pour ce guichet. Ajoutez les termes de référence ou un guide à proposer au public.
+          </p>
         ) : (
           <ul className="divide-y divide-border rounded-xl border border-border">
             {resources.map((resource) => {
@@ -151,6 +170,9 @@ export function GuichetResourcesAdmin({
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {resource.kind === "TDR" && <Badge tone="primary">TDR</Badge>}
                         <Badge tone={state.tone}>{state.label}</Badge>
+                        {resource.document && (
+                          <Badge tone="default">Confidentialité : {documentConfidentialityLabel(resource.document.confidentiality)}</Badge>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -178,32 +200,16 @@ export function GuichetResourcesAdmin({
                     >
                       {resource.kind === "TDR" ? "Retirer le statut TDR" : "Marquer comme TDR"}
                     </Button>
-                    {confirmId === resource.id ? (
-                      <>
-                        <Button
-                          size="sm"
-                          variant="danger"
-                          loading={removingId === resource.id}
-                          onClick={() => handleRemove(resource.id)}
-                        >
-                          Confirmer le retrait
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={() => setConfirmId(null)}>
-                          Annuler
-                        </Button>
-                      </>
-                    ) : (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="inline-flex items-center gap-1.5"
-                        onClick={() => setConfirmId(resource.id)}
-                        aria-label={`Retirer la ressource ${resource.title}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                        Retirer
-                      </Button>
-                    )}
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="inline-flex items-center gap-1.5"
+                      onClick={() => setConfirmResource(resource)}
+                      aria-label={`Retirer la ressource ${resource.title}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      Retirer
+                    </Button>
                   </div>
                 </li>
               );
@@ -211,54 +217,71 @@ export function GuichetResourcesAdmin({
           </ul>
         )}
 
-        <form onSubmit={handleAdd} className="space-y-4 border-t border-border pt-5" noValidate>
-          <p className="font-sans text-sm font-semibold text-foreground">Ajouter une ressource</p>
-          <div>
-            <Label htmlFor="resource-title">Titre affiché</Label>
-            <Input
-              id="resource-title"
-              value={title}
-              maxLength={200}
-              onChange={(event) => setTitle(event.target.value)}
-              placeholder="Ex. Termes de référence 2026"
-            />
-            {titleError && <p className="mt-1 text-sm text-danger">{titleError}</p>}
-          </div>
-          <div>
-            <Label htmlFor="resource-kind">Type de document</Label>
-            <Select id="resource-kind" value={kind} onChange={(event) => setKind(event.target.value as "TDR" | "OTHER")}>
-              <option value="OTHER">Autre document</option>
-              <option value="TDR">Termes de référence du guichet (TDR)</option>
-            </Select>
-            <HelpText>
-              Un TDR fait apparaître le bouton « Télécharger le TDR » sur la page publique du guichet ; sans TDR, ce
-              bouton reste masqué.
-            </HelpText>
-          </div>
-          <div>
-            <Label htmlFor="resource-file">Fichier</Label>
-            <Input
-              id="resource-file"
-              ref={fileRef}
-              type="file"
-              accept={ACCEPT}
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-            />
-            <HelpText>PDF, Word, Excel, PowerPoint ou image ; 50 Mo au maximum.</HelpText>
-          </div>
-          <div className="flex justify-end">
-            <Button
-              type="submit"
-              loading={adding}
-              disabled={!file || title.trim().length < 3}
-              className="inline-flex items-center gap-2"
-            >
-              <Upload className="h-4 w-4" />
-              Ajouter la ressource
-            </Button>
-          </div>
-        </form>
       </CardContent>
+
+      <MultiStepModal
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        title="Ajouter une ressource"
+        description="Le fichier est publié en confidentialité « publique » : n'y déposez aucun document interne."
+        submitLabel="Ajouter la ressource"
+        submitting={adding}
+        onSubmit={handleAdd}
+        steps={[
+          {
+            id: "ressource",
+            label: "Ressource",
+            validate: () => {
+              const found = validateGuichetResource(title, file);
+              setErrors(found);
+              return Object.keys(found).length === 0;
+            },
+            content: (
+              <div className="space-y-4">
+                <Field id="resource-title" label="Titre affiché" error={errors.title}>
+                  <Input
+                    id="resource-title"
+                    value={title}
+                    maxLength={200}
+                    onChange={(event) => setTitle(event.target.value)}
+                    placeholder="Ex. Termes de référence 2026"
+                  />
+                </Field>
+                <Field
+                  id="resource-kind"
+                  label="Type de document"
+                  help="Un TDR fait apparaître le bouton « Télécharger le TDR » sur la page publique du guichet ; sans TDR, ce bouton reste masqué."
+                >
+                  <Select id="resource-kind" value={kind} onChange={(event) => setKind(event.target.value as "TDR" | "OTHER")}>
+                    <option value="OTHER">Autre document</option>
+                    <option value="TDR">Termes de référence du guichet (TDR)</option>
+                  </Select>
+                </Field>
+                <Field id="resource-file" label="Fichier" error={errors.file} help="PDF, Word, Excel, PowerPoint ou image ; 50 Mo au maximum.">
+                  <Input
+                    id="resource-file"
+                    ref={fileRef}
+                    type="file"
+                    accept={ACCEPT}
+                    onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                  />
+                </Field>
+                <FormError message={submitError} />
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <ConfirmModal
+        open={confirmResource !== null}
+        onClose={() => setConfirmResource(null)}
+        onConfirm={() => (confirmResource ? handleRemove(confirmResource.id) : undefined)}
+        title="Retirer cette ressource ?"
+        description={`« ${confirmResource?.title ?? ""} » ne sera plus proposée au public. Le document est conservé pour la traçabilité.`}
+        confirmLabel="Confirmer le retrait"
+        danger
+      />
     </Card>
   );
 }

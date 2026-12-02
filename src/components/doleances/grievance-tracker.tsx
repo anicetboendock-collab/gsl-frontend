@@ -6,6 +6,7 @@ import { apiClient, ApiClientError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Modal } from "@/components/ui/modal";
 import { FieldError, Input, Label } from "@/components/ui/form-fields";
 import { GRIEVANCE_CATEGORY_LABELS, formatDate, type GrievanceTracking } from "@/lib/arbitrage";
 
@@ -36,15 +37,21 @@ export function GrievanceTracker({ initialCode }: { initialCode: string }) {
   const [result, setResult] = useState<GrievanceTracking | null>(null);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  // Sans code dans l'adresse, la saisie s'ouvre d'emblée en modale ; on peut la rouvrir pour un autre code.
+  const [open, setOpen] = useState(!initialCode);
 
   async function lookup(value: string) {
     const trimmed = value.trim().toUpperCase();
-    if (!trimmed) return;
+    if (!trimmed) {
+      setError("Saisissez votre code de suivi.");
+      return;
+    }
     setBusy(true);
     setError(undefined);
     try {
       const res = await apiClient.get<GrievanceTracking>(`/doleances/suivi/${encodeURIComponent(trimmed)}`);
       setResult(res.data ?? null);
+      setOpen(false);
     } catch (err) {
       setResult(null);
       setError(err instanceof ApiClientError && err.status === 404 ? "Aucun dossier ne correspond à ce code." : "Recherche impossible, réessayez.");
@@ -62,22 +69,40 @@ export function GrievanceTracker({ initialCode }: { initialCode: string }) {
 
   return (
     <div className="space-y-6">
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void lookup(code);
-        }}
-        className="flex flex-wrap items-end gap-3"
+      <Button type="button" onClick={() => setOpen(true)} data-testid="suivi-open">
+        <Search className="h-4 w-4" /> {result ? "Suivre un autre dossier" : "Saisir mon code de suivi"}
+      </Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        locked={busy}
+        size="sm"
+        title="Suivre mon dossier"
+        description="Saisissez le code de suivi reçu lors du dépôt."
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={busy} className="text-muted-foreground">
+              Annuler
+            </Button>
+            <Button type="submit" form="suivi-form" loading={busy}>
+              <Search className="h-4 w-4" /> Rechercher
+            </Button>
+          </>
+        }
       >
-        <div className="w-64">
+        <form
+          id="suivi-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void lookup(code);
+          }}
+        >
           <Label htmlFor="tracking">Code de suivi</Label>
           <Input id="tracking" className="font-mono uppercase" value={code} onChange={(e) => setCode(e.target.value)} />
-        </div>
-        <Button type="submit" loading={busy}>
-          <Search className="h-4 w-4" /> Rechercher
-        </Button>
-      </form>
-      <FieldError message={error} />
+          <FieldError message={error} />
+        </form>
+      </Modal>
+      {!open && <FieldError message={error} />}
       {result && (
         <Card>
           <CardContent className="space-y-4 p-6 text-sm">

@@ -136,9 +136,13 @@ test("elle fournit: partner and buyer requests, admin follow-up and AFF statisti
   await expect(card).toBeVisible({ timeout: 15_000 });
   await expect(card).toContainText("Canal AFF");
   await card.click();
-  const status = admin.page.getByLabel("Statut", { exact: true }).last();
-  await status.selectOption("CONTACTEE");
-  await admin.page.getByRole("button", { name: "Enregistrer le suivi" }).click();
+  // Le suivi se modifie dans une modale à deux étapes (Statut et convention, puis Publication et notes).
+  await admin.page.getByRole("button", { name: "Modifier le suivi" }).click();
+  const dialog = admin.page.getByRole("dialog", { name: "Suivi de la demande" });
+  await dialog.getByRole("combobox", { name: "Statut", exact: true }).selectOption("CONTACTEE");
+  await dialog.getByRole("button", { name: "Suivant" }).click();
+  await dialog.getByRole("button", { name: "Enregistrer le suivi" }).click();
+  await expect(admin.page.getByText("Suivi enregistré")).toBeVisible({ timeout: 10_000 });
   await admin.page.locator("#ef-status").selectOption("CONTACTEE");
   await expect(admin.page.getByRole("button", { name: new RegExp(organization) })).toContainText("Contactée");
   await admin.page.getByRole("tab", { name: "Canaux d'accès" }).click();
