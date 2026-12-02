@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { FieldError, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { GRIEVANCE_CLOSED_STATUSES, validateGrievanceResponse } from "@/lib/arbitrage-forms";
 import {
   GRIEVANCE_CATEGORY_LABELS,
   GRIEVANCE_STATUS_LABELS,
@@ -20,9 +21,10 @@ import {
   type GrievanceStatistics,
 } from "@/lib/arbitrage";
 import { StatCard } from "./badges";
+import { FormDialog } from "./form-dialog";
 import { errorMessage } from "./queries";
 
-const CLOSED = ["RESOLVED", "REJECTED"];
+const CLOSED = GRIEVANCE_CLOSED_STATUSES;
 
 /**
  * Signalements du Barometre citoyen deposes sans compte (page publique /barometre/faire-entendre-votre-voix,
@@ -92,6 +94,16 @@ export function GrievancesPanel({ showEntity = false }: { showEntity?: boolean }
         <CardContent>
           {list.isLoading ? (
             <Skeleton className="h-40 w-full" />
+          ) : list.isError ? (
+            <EmptyState
+              title="Signalements indisponibles"
+              description={errorMessage(list.error)}
+              action={
+                <Button variant="outline" onClick={() => void list.refetch()}>
+                  Réessayer
+                </Button>
+              }
+            />
           ) : (list.data ?? []).length === 0 ? (
             <EmptyState title="Aucun signalement" description="Les signalements déposés sur la page « Faire entendre votre voix » apparaîtront ici." />
           ) : (
@@ -118,8 +130,9 @@ function GrievanceItem({ grievance: g, showEntity }: { grievance: Grievance; sho
   const st = GRIEVANCE_STATUS_LABELS[g.status] ?? { label: g.status, tone: "default" as const };
 
   async function submit() {
-    if (CLOSED.includes(status) && response.trim().length < 10) {
-      setError("Une réponse motivée (10 caractères au moins) est requise pour clore.");
+    const message = validateGrievanceResponse(status, response);
+    if (message) {
+      setError(message);
       return;
     }
     setError(undefined);
@@ -169,9 +182,20 @@ function GrievanceItem({ grievance: g, showEntity }: { grievance: Grievance; sho
           {g.response}
         </p>
       )}
-      {!CLOSED.includes(g.status) &&
-        (open ? (
-          <div className="mt-3 grid gap-3 rounded-xl border border-border bg-surface-muted/40 p-4 sm:grid-cols-[200px_1fr]">
+      {!CLOSED.includes(g.status) && (
+        <>
+          <Button size="sm" variant="outline" className="mt-3" onClick={() => setOpen(true)}>
+            Traiter
+          </Button>
+          <FormDialog
+            open={open}
+            onClose={() => setOpen(false)}
+            title={`Traiter le signalement ${g.trackingCode}`}
+            description="Accusez réception, suivez l'avancement et répondez au citoyen. Une clôture exige une réponse motivée."
+            submitLabel="Enregistrer"
+            submitting={busy}
+            onSubmit={submit}
+          >
             <div>
               <Label htmlFor={`g-status-${g.id}`}>Nouveau statut</Label>
               <Select id={`g-status-${g.id}`} value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -184,23 +208,18 @@ function GrievanceItem({ grievance: g, showEntity }: { grievance: Grievance; sho
             </div>
             <div>
               <Label htmlFor={`g-response-${g.id}`}>Réponse au citoyen</Label>
-              <Textarea id={`g-response-${g.id}`} value={response} maxLength={3000} onChange={(e) => setResponse(e.target.value)} />
+              <Textarea
+                id={`g-response-${g.id}`}
+                value={response}
+                maxLength={3000}
+                aria-invalid={error ? true : undefined}
+                onChange={(e) => setResponse(e.target.value)}
+              />
               <FieldError message={error} />
             </div>
-            <div className="flex gap-2 sm:col-span-2">
-              <Button size="sm" onClick={submit} loading={busy}>
-                Enregistrer
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
-                Annuler
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <Button size="sm" variant="outline" className="mt-3" onClick={() => setOpen(true)}>
-            Traiter
-          </Button>
-        ))}
+          </FormDialog>
+        </>
+      )}
     </li>
   );
 }

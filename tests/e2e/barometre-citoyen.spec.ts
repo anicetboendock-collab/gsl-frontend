@@ -151,9 +151,11 @@ test.describe("Baromètre citoyen de l'acceptabilité (GCL-SITE-2026-11-BAR)", (
     await expect(item).toBeVisible({ timeout: 15_000 });
     await expect(item.getByTestId("grievance-photo")).toBeVisible();
     await item.getByRole("button", { name: "Traiter" }).click();
-    await item.getByLabel("Nouveau statut").selectOption("RESOLVED");
-    await item.getByLabel("Réponse au citoyen").fill("L'enseigne s'engage à référencer trois maraîchers du quartier.");
-    await item.getByRole("button", { name: "Enregistrer" }).click();
+    // « Traiter » ouvre une modale (portail : hors de l'élément de liste).
+    const treatDialog = programme.page.getByRole("dialog");
+    await treatDialog.getByLabel("Nouveau statut").selectOption("RESOLVED");
+    await treatDialog.getByLabel("Réponse au citoyen").fill("L'enseigne s'engage à référencer trois maraîchers du quartier.");
+    await treatDialog.getByRole("button", { name: "Enregistrer" }).click();
     await expect(item.getByText("Clôturé : résolu", { exact: true })).toBeVisible({ timeout: 15_000 });
     await programme.context.close();
 

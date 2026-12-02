@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Bell } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { FormLauncher } from "@/components/public-forms/form-launcher";
 import {
   checkEmail,
   ErrorSummary,
@@ -21,9 +22,17 @@ const CONSENT =
 /**
  * « Être averti de la publication » (specification GCL-LSO-2026-01-DEV, section 7) : double confirmation par courriel,
  * case de consentement obligatoire, anti-robot (ALTCHA et champ piege). Un courriel unique est envoye a l'ouverture.
+ * Le formulaire s'ouvre en modale depuis le bouton ; l'index lui-même n'est pas publié avant le 30 juin 2028.
  */
 export function IndexAlertForm() {
-  const [open, setOpen] = useState(false);
+  return (
+    <FormLauncher label="Être averti de la publication" icon={Bell} hint={null}>
+      {(onClose) => <IndexAlertModal onClose={onClose} />}
+    </FormLauncher>
+  );
+}
+
+function IndexAlertModal({ onClose }: { onClose: () => void }) {
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [organization, setOrganization] = useState("");
@@ -33,8 +42,8 @@ export function IndexAlertForm() {
   const [done, setDone] = useState(false);
   const { submit, sending, failure } = usePublicSubmit<{ message: string }>();
 
-  async function onSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  /** Étape unique : adresse valide et consentement coché avant tout envoi. */
+  function validate(): boolean {
     const next: FieldErrors = {};
     const emailError = checkEmail(email);
     if (emailError) next["alerte-email"] = emailError;
@@ -42,8 +51,12 @@ export function IndexAlertForm() {
     setErrors(next);
     if (Object.keys(next).length) {
       focusFirstError(next);
-      return;
+      return false;
     }
+    return true;
+  }
+
+  async function onSubmit() {
     const data = await submit("/formulaires/newsletter", {
       list: "INDEX_LSO",
       email: email.trim(),
@@ -55,83 +68,89 @@ export function IndexAlertForm() {
     if (data) setDone(true);
   }
 
-  if (!open) {
-    return (
-      <Button size="lg" onClick={() => setOpen(true)} aria-expanded={false} aria-controls="alerte-index-lso">
-        <Bell className="h-4 w-4" aria-hidden /> Être averti de la publication
-      </Button>
-    );
-  }
-
-  if (done) {
-    return (
-      <SuccessPanel title="Vérifiez votre boîte de réception">
-        <p>Un courriel de confirmation vous a été envoyé. Votre inscription n&apos;est valable qu&apos;après un clic sur le lien qu&apos;il contient.</p>
-      </SuccessPanel>
-    );
-  }
-
   return (
-    <form id="alerte-index-lso" onSubmit={onSubmit} noValidate className="relative grid max-w-xl gap-5" data-testid="index-alert-form">
-      <ErrorSummary errors={errors} message={failure} />
-      <TextField
-        id="alerte-email"
-        label="Adresse électronique"
-        type="email"
-        required
-        autoComplete="email"
-        inputMode="email"
-        maxLength={255}
-        value={email}
-        onChange={setEmail}
-        error={errors["alerte-email"]}
-      />
-      <TextField id="alerte-nom" label="Nom" autoComplete="name" maxLength={120} value={fullName} onChange={setFullName} />
-      <TextField
-        id="alerte-organisation"
-        label="Organisation"
-        autoComplete="organization"
-        maxLength={200}
-        value={organization}
-        onChange={setOrganization}
-      />
-      <div>
-        <div className="flex items-start gap-3">
-          <input
-            id="alerte-consentement"
-            type="checkbox"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            aria-invalid={errors["alerte-consentement"] ? true : undefined}
-            aria-describedby={errors["alerte-consentement"] ? "alerte-consentement-error" : undefined}
-            className="focus-ring mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-primary"
-          />
-          <label htmlFor="alerte-consentement" className="text-sm leading-relaxed text-foreground">
-            {CONSENT}
-          </label>
-        </div>
-        {errors["alerte-consentement"] && (
-          <p id="alerte-consentement-error" className="mt-1.5 text-sm text-danger">
-            {errors["alerte-consentement"]}
-          </p>
-        )}
-      </div>
-      <Honeypot value={website} onChange={setWebsite} />
-      <div>
-        <Button type="submit" size="lg" loading={sending} className="w-full sm:w-auto">
-          <Bell className="h-4 w-4" aria-hidden /> M&apos;avertir
-        </Button>
-      </div>
-      <p className="text-sm text-muted-foreground">
-        Votre adresse ne sert qu&apos;à cet avis et n&apos;est transmise à personne. Chaque courriel contient un lien de désinscription.{" "}
-        <Link href="/confidentialite" className="font-medium text-primary underline underline-offset-2">
-          Politique de protection des données
-        </Link>{" "}
-        ·{" "}
-        <a href="mailto:protection.donnees@generationcontenulocal.cd" className="font-medium text-primary underline underline-offset-2">
-          protection.donnees@generationcontenulocal.cd
-        </a>
-      </p>
-    </form>
+    <MultiStepModal
+      open
+      onClose={onClose}
+      title="Être averti de la publication"
+      description="Un courriel unique vous sera envoyé à l'ouverture de l'index, après confirmation de votre adresse."
+      size="md"
+      icon={<Bell />}
+      submitLabel="M'avertir"
+      submitting={sending}
+      onSubmit={onSubmit}
+      success={
+        done ? (
+          <SuccessPanel title="Vérifiez votre boîte de réception">
+            <p>Un courriel de confirmation vous a été envoyé. Votre inscription n&apos;est valable qu&apos;après un clic sur le lien qu&apos;il contient.</p>
+          </SuccessPanel>
+        ) : undefined
+      }
+      steps={[
+        {
+          id: "alerte",
+          label: "Inscription",
+          validate,
+          content: (
+            <div className="relative grid gap-5" data-testid="index-alert-form">
+              <ErrorSummary errors={errors} message={failure} />
+              <TextField
+                id="alerte-email"
+                label="Adresse électronique"
+                type="email"
+                required
+                autoComplete="email"
+                inputMode="email"
+                maxLength={255}
+                value={email}
+                onChange={setEmail}
+                error={errors["alerte-email"]}
+              />
+              <TextField id="alerte-nom" label="Nom" autoComplete="name" maxLength={120} value={fullName} onChange={setFullName} />
+              <TextField
+                id="alerte-organisation"
+                label="Organisation"
+                autoComplete="organization"
+                maxLength={200}
+                value={organization}
+                onChange={setOrganization}
+              />
+              <div>
+                <div className="flex items-start gap-3">
+                  <input
+                    id="alerte-consentement"
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    aria-invalid={errors["alerte-consentement"] ? true : undefined}
+                    aria-describedby={errors["alerte-consentement"] ? "alerte-consentement-error" : undefined}
+                    className="focus-ring mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-primary"
+                  />
+                  <label htmlFor="alerte-consentement" className="text-sm leading-relaxed text-foreground">
+                    {CONSENT}
+                  </label>
+                </div>
+                {errors["alerte-consentement"] && (
+                  <p id="alerte-consentement-error" className="mt-1.5 text-sm text-danger">
+                    {errors["alerte-consentement"]}
+                  </p>
+                )}
+              </div>
+              <Honeypot value={website} onChange={setWebsite} />
+              <p className="text-sm text-muted-foreground">
+                Votre adresse ne sert qu&apos;à cet avis et n&apos;est transmise à personne. Chaque courriel contient un lien de désinscription.{" "}
+                <Link href="/confidentialite" className="font-medium text-primary underline underline-offset-2">
+                  Politique de protection des données
+                </Link>{" "}
+                ·{" "}
+                <a href="mailto:protection.donnees@generationcontenulocal.cd" className="font-medium text-primary underline underline-offset-2">
+                  protection.donnees@generationcontenulocal.cd
+                </a>
+              </p>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 }

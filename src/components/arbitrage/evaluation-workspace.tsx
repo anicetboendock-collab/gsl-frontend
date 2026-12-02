@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle2, FileText, Lock, Save, Send, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ClipboardCheck, FileText, Lock, Save, Send, ShieldCheck } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select, Textarea, HelpText, FieldError } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
+import { countFilled, sumScores, validateAuditReport, validateScores } from "@/lib/arbitrage-forms";
 import {
   GRID_LABELS,
   classify,
@@ -24,6 +26,7 @@ import {
 } from "@/lib/arbitrage";
 import { ClassBadge, ContestationBadge, EvaluationStatusBadge, HashText, OpinionBadge } from "./badges";
 import { EvidenceUpload } from "./evidence-upload";
+import { FormDialog } from "./form-dialog";
 import { ReasonForm } from "./reason-form";
 import { errorMessage, useEvaluation, useGrid, useThresholds } from "./queries";
 
@@ -141,8 +144,10 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
-  const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const [recapError, setRecapError] = useState<string>();
 
   // Initialise la saisie une seule fois par evaluation : un rafraichissement
   // en arriere-plan (retour sur l'onglet) ne doit jamais effacer une saisie
@@ -157,15 +162,9 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
   }, [evaluation.id]);
 
   const criteria = useMemo(() => grid.pillars.flatMap((p) => p.criteria), [grid]);
-  const filled = criteria.filter((c) => (drafts[c.ref]?.score ?? "") !== "").length;
+  const filled = countFilled(criteria, drafts);
   const pillarTotals = useMemo(
-    () =>
-      Object.fromEntries(
-        grid.pillars.map((p) => [
-          p.code,
-          p.criteria.reduce((sum, c) => sum + (toNumber(drafts[c.ref]?.score) ?? 0), 0),
-        ]),
-      ),
+    () => Object.fromEntries(grid.pillars.map((p) => [p.code, sumScores(p.criteria, drafts)])),
     [grid, drafts],
   );
   const total = Object.values(pillarTotals).reduce((a, b) => a + b, 0);
@@ -178,14 +177,7 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
   }
 
   function validateLocal(): boolean {
-    const next: Record<string, string> = {};
-    for (const c of criteria) {
-      const raw = drafts[c.ref]?.score ?? "";
-      if (raw === "") continue;
-      const n = toNumber(raw);
-      const max = toNumber(c.maxPoints) ?? 0;
-      if (n === null || n < 0 || n > max) next[c.ref] = `Note entre 0 et ${formatScore(max)}.`;
-    }
+    const next = validateScores(criteria, drafts);
     setErrors(next);
     return Object.keys(next).length === 0;
   }
@@ -225,6 +217,7 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
       const res = await apiClient.post<EvaluationDetail>(`/arbitrage/evaluations/${evaluation.id}/soumettre`);
       if (res.data) queryClient.setQueryData(["arbitrage", "evaluations", evaluation.id], res.data);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites"] });
+      setOpen(false);
       push({
         title: "Évaluation soumise",
         description: `Total ${formatScore(res.data?.totalScore)} / ${formatScore(grid.maxTotal)} : la note est désormais scellée.`,
@@ -234,86 +227,60 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
       push({ title: "Soumission impossible", description: errorMessage(error), variant: "error" });
     } finally {
       setSubmitting(false);
-      setConfirming(false);
     }
+  }
+
+  /** Étape « pilier » : seules les notes de ce pilier sont contrôlées (champ vide accepté : brouillon). */
+  function validatePillar(pillar: Grid["pillars"][number]): boolean {
+    const mine = validateScores(pillar.criteria, drafts);
+    setErrors((prev) => {
+      const next = { ...prev };
+      for (const c of pillar.criteria) delete next[c.ref];
+      return { ...next, ...mine };
+    });
+    return Object.keys(mine).length === 0;
+  }
+
+  /** Dernière étape : barème respecté partout, tous les critères notés, soumission définitive confirmée. */
+  function validateRecap(): boolean {
+    const all = validateScores(criteria, drafts);
+    setErrors(all);
+    let message: string | undefined;
+    if (Object.keys(all).length > 0) message = "Des notes sont hors barème : revenez sur les étapes signalées.";
+    else if (filled < criteria.length) message = `${criteria.length - filled} critère(s) sans note : toutes les notes sont requises pour soumettre.`;
+    else if (!confirmed) message = "Cochez la case pour confirmer la soumission définitive.";
+    setRecapError(message);
+    return !message;
   }
 
   const minimums = Object.entries(grid.pillarMinimums ?? {});
 
-  return (
-    <div className="space-y-6">
-      <Card className="sticky top-2 z-10">
-        <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-6">
+  const steps: ModalStep[] = [
+    ...grid.pillars.map((pillar) => ({
+      id: `pilier-${pillar.id}`,
+      label: pillar.code,
+      validate: () => validatePillar(pillar),
+      content: (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-muted/60 p-3">
             <div>
-              <p className="text-xs text-muted-foreground">Total provisoire</p>
-              <p className="text-2xl font-bold text-foreground" data-testid="running-total">
-                {formatScore(total)} <span className="text-sm font-normal text-muted-foreground">/ {formatScore(grid.maxTotal)}</span>
+              <p className="font-display text-base font-semibold text-heading">
+                {pillar.code} · {pillar.title}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {formatScore(pillarTotals[pillar.code])} / {formatScore(pillar.maxPoints)} pts · total provisoire{" "}
+                {formatScore(total)} / {formatScore(grid.maxTotal)} · {filled} / {criteria.length} critères notés
               </p>
             </div>
-            <div>
-              <p className="text-xs text-muted-foreground">Critères notés</p>
-              <p className="text-lg font-semibold text-foreground">
-                {filled} / {criteria.length}
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={() => save()} loading={saving && !submitting}>
+            <Button type="button" variant="outline" size="sm" onClick={() => save()} loading={saving && !submitting} disabled={submitting}>
               <Save className="h-4 w-4" /> Enregistrer le brouillon
             </Button>
-            <Button onClick={() => setConfirming(true)} disabled={filled < criteria.length || submitting}>
-              <Send className="h-4 w-4" /> Soumettre
-            </Button>
           </div>
-        </CardContent>
-        {confirming && (
-          <CardContent className="border-t border-border pt-4">
-            <p className="text-sm text-foreground">
-              <strong>Soumission définitive.</strong> Une fois soumise, la note est scellée (empreinte SHA-256) et ne
-              peut plus être modifiée : toute correction ultérieure passera par une révision motivée, tracée dans le
-              journal d&apos;audit.
-            </p>
-            <div className="mt-3 flex gap-2">
-              <Button onClick={submit} loading={submitting}>
-                Confirmer la soumission
-              </Button>
-              <Button variant="ghost" onClick={() => setConfirming(false)}>
-                Annuler
-              </Button>
-            </div>
-          </CardContent>
-        )}
-      </Card>
-
-      {minimums.length > 0 && (
-        <p className="text-sm text-muted-foreground">
-          Règle de grille :{" "}
-          {minimums.map(([code, min]) => `pilier ${code} ≥ ${formatScore(min)} points`).join(", ")} (en deçà, la grille est
-          disqualifiée).
-        </p>
-      )}
-
-      {grid.pillars.map((pillar) => (
-        <Card key={pillar.id}>
-          <CardHeader>
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <CardTitle>
-                  {pillar.code} · {pillar.title}
-                </CardTitle>
-                <CardDescription>{pillar.criteria.length} critère(s)</CardDescription>
-              </div>
-              <Badge tone="primary">
-                {formatScore(pillarTotals[pillar.code])} / {formatScore(pillar.maxPoints)} pts
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="divide-y divide-border">
+          <div className="divide-y divide-border">
             {pillar.criteria.map((c) => {
               const d = drafts[c.ref] ?? { score: "", comment: "", evidence: [] };
               return (
-                <div key={c.id} className="grid gap-4 py-5 first:pt-0 lg:grid-cols-[1fr_220px]">
+                <div key={c.id} className="grid gap-4 py-5 first:pt-0 md:grid-cols-[1fr_180px]">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-xs font-semibold text-kicker">{c.ref}</span>
@@ -334,9 +301,7 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
                         {c.proof}
                       </p>
                     )}
-                    {c.controlBody && (
-                      <p className="mt-1 text-xs text-muted-foreground">Organe de contrôle : {c.controlBody}</p>
-                    )}
+                    {c.controlBody && <p className="mt-1 text-xs text-muted-foreground">Organe de contrôle : {c.controlBody}</p>}
                     <div className="mt-3 grid gap-3 sm:grid-cols-2">
                       <div>
                         <Label htmlFor={`comment-${c.ref}`} className="text-xs">
@@ -367,6 +332,7 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
                       max={toNumber(c.maxPoints) ?? undefined}
                       step="0.01"
                       value={d.score}
+                      aria-invalid={errors[c.ref] ? true : undefined}
                       onChange={(e) => update(c.ref, { score: e.target.value })}
                     />
                     <FieldError message={errors[c.ref]} />
@@ -374,9 +340,143 @@ function ScoringForm({ evaluation, grid }: { evaluation: EvaluationDetail; grid:
                 </div>
               );
             })}
+          </div>
+        </div>
+      ),
+    })),
+    {
+      id: "recapitulatif",
+      label: "Récapitulatif",
+      validate: validateRecap,
+      content: (
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {grid.pillars.map((p) => (
+              <Badge key={p.code} tone="default">
+                {p.code} : {formatScore(pillarTotals[p.code])} / {formatScore(p.maxPoints)}
+              </Badge>
+            ))}
+          </div>
+          <p className="text-2xl font-bold text-foreground" data-testid="modal-total">
+            {formatScore(total)} <span className="text-sm font-normal text-muted-foreground">/ {formatScore(grid.maxTotal)}</span>
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {filled} critère(s) noté(s) sur {criteria.length}.
+          </p>
+          {minimums.length > 0 && (
+            <p className="text-sm text-muted-foreground">
+              Règle de grille : {minimums.map(([code, min]) => `pilier ${code} ≥ ${formatScore(min)} points`).join(", ")} (en deçà, la
+              grille est disqualifiée).
+            </p>
+          )}
+          <div className="rounded-xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground">
+            <strong>Soumission définitive.</strong> Une fois soumise, la note est scellée (empreinte SHA-256) et ne peut plus être
+            modifiée : toute correction ultérieure passera par une révision motivée, tracée dans le journal d&apos;audit.
+          </div>
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-5 w-5 accent-primary"
+              checked={confirmed}
+              onChange={(e) => setConfirmed(e.target.checked)}
+            />
+            Je confirme la soumission définitive de cette évaluation.
+          </label>
+          <FieldError message={recapError} />
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <Card className="sticky top-2 z-10">
+        <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-6">
+            <div>
+              <p className="text-xs text-muted-foreground">Total provisoire</p>
+              <p className="text-2xl font-bold text-foreground" data-testid="running-total">
+                {formatScore(total)} <span className="text-sm font-normal text-muted-foreground">/ {formatScore(grid.maxTotal)}</span>
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Critères notés</p>
+              <p className="text-lg font-semibold text-foreground">
+                {filled} / {criteria.length}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => save()} loading={saving && !submitting}>
+              <Save className="h-4 w-4" /> Enregistrer le brouillon
+            </Button>
+            <Button onClick={() => setOpen(true)}>
+              <Send className="h-4 w-4" /> Saisir l&apos;évaluation
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {minimums.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          Règle de grille : {minimums.map(([code, min]) => `pilier ${code} ≥ ${formatScore(min)} points`).join(", ")} (en deçà, la grille est
+          disqualifiée).
+        </p>
+      )}
+
+      {grid.pillars.map((pillar) => (
+        <Card key={pillar.id}>
+          <CardHeader>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <CardTitle>
+                  {pillar.code} · {pillar.title}
+                </CardTitle>
+                <CardDescription>{pillar.criteria.length} critère(s)</CardDescription>
+              </div>
+              <Badge tone="primary">
+                {formatScore(pillarTotals[pillar.code])} / {formatScore(pillar.maxPoints)} pts
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ul className="divide-y divide-border text-sm">
+              {pillar.criteria.map((c) => {
+                const value = drafts[c.ref]?.score ?? "";
+                return (
+                  <li key={c.id} className="flex items-start justify-between gap-4 py-2.5">
+                    <span className="min-w-0">
+                      <span className="font-mono text-xs font-semibold text-kicker">{c.ref}</span>{" "}
+                      {c.isLock && <Lock className="inline h-3 w-3 text-danger" aria-label="Critère verrou" />}
+                      <span className="block text-foreground">{c.label}</span>
+                    </span>
+                    {value === "" ? (
+                      <Badge tone="muted">Non noté</Badge>
+                    ) : (
+                      <span className="shrink-0 font-medium">
+                        {formatScore(value)} / {formatScore(c.maxPoints)}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </CardContent>
         </Card>
       ))}
+
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        size="lg"
+        title={`Auto-évaluation ${GRID_LABELS[evaluation.gridCode]?.short ?? evaluation.gridCode} · ${evaluation.period}`}
+        description="Un pilier par étape. Vos notes sont conservées en naviguant ; enregistrez le brouillon quand vous le souhaitez."
+        icon={<ClipboardCheck />}
+        submitLabel="Soumettre"
+        submitting={submitting}
+        onSubmit={submit}
+        steps={steps}
+      />
     </div>
   );
 }
@@ -632,6 +732,7 @@ function ActionsPanel({
         {canRevise && (
           <ReasonForm
             trigger="Réviser (motif obligatoire)"
+            title="Réviser l'évaluation"
             label="Motif de la révision"
             help="10 caractères au moins. Le motif est conservé dans le journal d'audit."
             submitLabel="Créer la révision"
@@ -641,6 +742,7 @@ function ActionsPanel({
         {canTriggerAudit && (
           <ReasonForm
             trigger="Déclencher un audit"
+            title="Déclencher un audit"
             label="Motif du déclenchement d'audit"
             help="10 caractères au moins. L'évaluation passe en audit, l'entité est notifiée et le motif est journalisé."
             submitLabel="Déclencher l'audit"
@@ -650,6 +752,7 @@ function ActionsPanel({
         {canContest && (
           <ReasonForm
             trigger="Contester"
+            title="Contester l'évaluation"
             label="Motif de la contestation"
             help="Exposez précisément les critères contestés et les éléments à l'appui."
             submitLabel="Envoyer la contestation"
@@ -665,6 +768,7 @@ function ActionsPanel({
 function CertificationForm({ evaluation }: { evaluation: EvaluationDetail }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
+  const [open, setOpen] = useState(false);
   const [opinion, setOpinion] = useState("CONFORME");
   const [report, setReport] = useState("");
   const [error, setError] = useState<string>();
@@ -675,8 +779,9 @@ function CertificationForm({ evaluation }: { evaluation: EvaluationDetail }) {
   }
 
   async function submit() {
-    if (report.trim().length < 20) {
-      setError("Le rapport doit compter 20 caractères au moins.");
+    const message = validateAuditReport(report);
+    if (message) {
+      setError(message);
       return;
     }
     setError(undefined);
@@ -685,6 +790,7 @@ function CertificationForm({ evaluation }: { evaluation: EvaluationDetail }) {
       await apiClient.post(`/arbitrage/evaluations/${evaluation.id}/avis-audit`, { opinion, report: report.trim() });
       push({ title: "Avis d'audit signé", description: "Votre avis est scellé et horodaté.", variant: "success" });
       setReport("");
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage"] });
     } catch (e) {
       push({ title: "Avis d'audit impossible", description: errorMessage(e), variant: "error" });
@@ -694,25 +800,44 @@ function CertificationForm({ evaluation }: { evaluation: EvaluationDetail }) {
   }
 
   return (
-    <div className="w-full space-y-3">
-      <div className="max-w-sm">
-        <Label htmlFor="opinion">Avis</Label>
-        <Select id="opinion" value={opinion} onChange={(e) => setOpinion(e.target.value)}>
-          <option value="CONFORME">Conforme</option>
-          <option value="CONFORME_AVEC_RESERVES">Conforme avec réserves</option>
-          <option value="NON_CONFORME">Non conforme</option>
-        </Select>
-      </div>
-      <div>
-        <Label htmlFor="report">Rapport d&apos;audit</Label>
-        <Textarea id="report" className="min-h-[160px]" value={report} maxLength={20000} onChange={(e) => setReport(e.target.value)} />
-        <HelpText>Pièces examinées, constats, réserves éventuelles (20 caractères au moins).</HelpText>
-        <FieldError message={error} />
-      </div>
-      <Button onClick={submit} loading={busy}>
-        <ShieldCheck className="h-4 w-4" /> Signer l&apos;avis d&apos;audit
+    <>
+      <Button type="button" onClick={() => setOpen(true)}>
+        <ShieldCheck className="h-4 w-4" /> Rédiger l&apos;avis d&apos;audit
       </Button>
-    </div>
+      <FormDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Avis d'audit"
+        description="L'avis est signé, scellé (empreinte SHA-256) et horodaté ; il ne pourra plus être modifié."
+        size="lg"
+        icon={<ShieldCheck />}
+        submitLabel="Signer l'avis d'audit"
+        submitting={busy}
+        onSubmit={submit}
+      >
+        <div className="max-w-sm">
+          <Label htmlFor="opinion">Avis</Label>
+          <Select id="opinion" value={opinion} onChange={(e) => setOpinion(e.target.value)}>
+            <option value="CONFORME">Conforme</option>
+            <option value="CONFORME_AVEC_RESERVES">Conforme avec réserves</option>
+            <option value="NON_CONFORME">Non conforme</option>
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="report">Rapport d&apos;audit</Label>
+          <Textarea
+            id="report"
+            className="min-h-[160px]"
+            value={report}
+            maxLength={20000}
+            aria-invalid={error ? true : undefined}
+            onChange={(e) => setReport(e.target.value)}
+          />
+          <HelpText>Pièces examinées, constats, réserves éventuelles (20 caractères au moins).</HelpText>
+          <FieldError message={error} />
+        </div>
+      </FormDialog>
+    </>
   );
 }
 
@@ -807,6 +932,7 @@ export function ResolveContestation({ contestationId, onDone }: { contestationId
     <div className="mt-3">
       <ReasonForm
         trigger="Trancher"
+        title="Trancher la contestation"
         label="Motivation de la décision"
         minLength={5}
         submitLabel="Enregistrer la décision"

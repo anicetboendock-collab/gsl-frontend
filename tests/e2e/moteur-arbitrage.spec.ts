@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { test, expect, type APIRequestContext, type Browser } from "@playwright/test";
+import { test, expect, type APIRequestContext, type Browser, type Page } from "@playwright/test";
 import { loginViaUi } from "../support/auth";
 import { createArbitrageAccounts, djangoShell, sessionFor, type ArbitrageAccount, type ArbitrageRole } from "../support/arbitrage-accounts";
 import { cookieConsentStorageState } from "../support/cookie-consent";
@@ -60,6 +60,29 @@ async function scoredEvaluation(request: APIRequestContext, entityId: string, gr
   return ev.id;
 }
 
+/**
+ * Saisie des notes dans la modale « Saisir l'évaluation » : un pilier par étape ; on remplit les notes visibles de l'étape
+ * (les autres étapes sont masquées), « Suivant » jusqu'au récapitulatif, case de confirmation, puis « Soumettre ».
+ */
+async function fillAndSubmitScores(page: Page, code: string): Promise<void> {
+  await page.getByRole("button", { name: "Saisir l'évaluation" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  for (let step = 0; step < 20; step++) {
+    const inputs = dialog.locator('input[aria-label^="Note "]:visible');
+    const count = await inputs.count();
+    for (let i = 0; i < count; i++) {
+      const ref = ((await inputs.nth(i).getAttribute("aria-label")) ?? "").replace(/^Note /, "");
+      await inputs.nth(i).fill(String(SAMPLE[code]![ref]));
+    }
+    if ((await dialog.getByRole("button", { name: "Soumettre" }).count()) > 0) break;
+    await dialog.getByRole("button", { name: "Suivant" }).click();
+  }
+  await dialog.getByLabel("Je confirme la soumission définitive").check();
+  await dialog.getByRole("button", { name: "Soumettre" }).click();
+  await expect(dialog).toHaveCount(0, { timeout: 15_000 });
+}
+
 async function session(browser: Browser, account: ArbitrageAccount) {
   return sessionFor(browser, account);
 }
@@ -102,24 +125,25 @@ test("parcours LSO : PCL saisi par le donneur d'ordre, validation, décision et 
   await loginViaUi(principal, accounts.principal.email, accounts.principal.password, "/tableau-de-bord/donneur-ordre");
 
   // 2. Declaration de l'entite puis auto-evaluation PCL pilotee par la grille.
-  await principal.locator("#entity-name").fill(entityName);
-  await principal.locator("#entity-rccm").fill("CD/KZI/RCCM/26-B-777");
+  // La déclaration d'entité s'ouvre en modale à deux étapes (identification, puis activité).
   await principal.getByRole("button", { name: "Déclarer l'entité" }).click();
+  const entityDialog = principal.getByRole("dialog", { name: "Déclarer votre entité" });
+  await entityDialog.locator("#entity-name").fill(entityName);
+  await entityDialog.locator("#entity-rccm").fill("CD/KZI/RCCM/26-B-777");
+  await entityDialog.getByRole("button", { name: "Suivant" }).click();
+  await entityDialog.getByRole("button", { name: "Déclarer", exact: true }).click();
   await expect(principal.getByRole("heading", { level: 1, name: entityName })).toBeVisible({ timeout: 15_000 });
 
   await principal.goto("/tableau-de-bord/donneur-ordre/evaluations");
+  await principal.getByRole("button", { name: "Nouvelle évaluation" }).click();
   await principal.locator("#start-grid").selectOption("PCL");
   await principal.locator("#start-period").fill(PERIOD);
-  await principal.getByRole("button", { name: "Nouvelle évaluation" }).click();
+  await principal.getByRole("button", { name: "Créer l'évaluation" }).click();
   await principal.waitForURL(/\/tableau-de-bord\/donneur-ordre\/evaluations\/[0-9a-f-]{36}$/, { timeout: 15_000 });
   const pclId = principal.url().split("/").pop()!;
 
-  for (const [ref, score] of Object.entries(SAMPLE.PCL!)) {
-    await principal.getByLabel(`Note ${ref}`, { exact: true }).fill(String(score));
-  }
-  await expect(principal.getByTestId("running-total")).toContainText("94");
-  await principal.getByRole("button", { name: "Soumettre" }).click();
-  await principal.getByRole("button", { name: "Confirmer la soumission" }).click();
+  // Saisie dans la modale (un pilier par étape), puis soumission définitive confirmée au récapitulatif.
+  await fillAndSubmitScores(principal, "PCL");
   await expect(principal.getByTestId("evaluation-total")).toContainText("94", { timeout: 15_000 });
   // Non-repudiation : plus aucun champ de note apres soumission.
   await expect(principal.getByLabel("Note PCL1.1", { exact: true })).toHaveCount(0);
@@ -183,8 +207,9 @@ test("parcours LSO : PCL saisi par le donneur d'ordre, validation, décision et 
 
   // 5. Decision LSO rendue depuis la fiche entite du regulateur.
   await regulator.page.goto(`/tableau-de-bord/regulateur/entites/${entityId}`);
-  await regulator.page.locator("#decision-period").fill(PERIOD);
   await regulator.page.getByRole("button", { name: "Rendre la décision" }).click();
+  await regulator.page.locator("#decision-period").fill(PERIOD);
+  await regulator.page.getByRole("button", { name: "Confirmer la décision" }).click();
   await regulator.page.waitForURL(/\/tableau-de-bord\/regulateur\/decisions\/[0-9a-f-]{36}$/, { timeout: 15_000 });
   const decisionId = regulator.page.url().split("/").pop()!;
   await expect(regulator.page.getByText("LSO validée").first()).toBeVisible();
@@ -271,11 +296,15 @@ test("invitation d'auditeur : refusée depuis un compte d'entreprise, acceptée 
 
   // Le regulateur invite depuis son ecran.
   await regulator.page.goto(`/tableau-de-bord/regulateur/auditeurs?entite=${entity.id}`);
+  // `?entite=` ouvre directement la modale d'invitation (deux étapes : auditeur et entité, puis mission et durée).
+  const inviteDialog = regulator.page.getByRole("dialog", { name: "Nouvelle invitation" });
+  await expect(inviteDialog).toBeVisible();
   await regulator.page.locator("#inv-auditor").selectOption(accounts.auditor.id);
   await expect(regulator.page.locator("#inv-entity")).toHaveValue(entity.id);
+  await inviteDialog.getByRole("button", { name: "Suivant" }).click();
   await regulator.page.locator("#inv-mission").fill(payload.mission);
   await regulator.page.locator("#inv-days").fill("10");
-  await regulator.page.getByRole("button", { name: "Inviter" }).click();
+  await inviteDialog.getByRole("button", { name: "Envoyer l'invitation" }).click();
   await expect(regulator.page.getByTestId("invitations")).toContainText(entityName, { timeout: 15_000 });
 
   // L'auditeur voit sa mission et accede a l'entite.
@@ -304,8 +333,10 @@ test("Baromètre citoyen (ancienne doléance) : dépôt sans compte, traitement 
   await principal.page.goto("/tableau-de-bord/donneur-ordre/doleances");
   const item = principal.page.locator("li", { hasText: code });
   await item.getByRole("button", { name: "Traiter" }).click();
-  await item.getByLabel("Réponse au citoyen").fill("Une citerne est dépêchée ; réparation du forage sous 10 jours.");
-  await item.getByRole("button", { name: "Enregistrer" }).click();
+  // « Traiter » ouvre une modale (portail : hors de l'élément de liste).
+  const treatDialog = principal.page.getByRole("dialog");
+  await treatDialog.getByLabel("Réponse au citoyen").fill("Une citerne est dépêchée ; réparation du forage sous 10 jours.");
+  await treatDialog.getByRole("button", { name: "Enregistrer" }).click();
   await expect(item.getByText("Pris en compte", { exact: true })).toBeVisible({ timeout: 15_000 });
   await principal.context.close();
 

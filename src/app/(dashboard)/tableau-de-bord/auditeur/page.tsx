@@ -6,11 +6,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
-import { useInvitations } from "@/components/arbitrage/queries";
+import { errorMessage, useInvitations } from "@/components/arbitrage/queries";
 import { formatDate } from "@/lib/arbitrage";
 
 export default function AuditeurMissionsPage() {
-  const { data, isLoading } = useInvitations();
+  const { data, isLoading, error } = useInvitations();
   const now = Date.now();
   const items = [...(data ?? [])].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
@@ -28,6 +28,8 @@ export default function AuditeurMissionsPage() {
         <CardContent>
           {isLoading ? (
             <Skeleton className="h-32 w-full" />
+          ) : error ? (
+            <EmptyState title="Missions indisponibles" description={errorMessage(error)} />
           ) : items.length === 0 ? (
             <EmptyState title="Aucune mission" description="Vos invitations apparaîtront ici dès leur émission." />
           ) : (

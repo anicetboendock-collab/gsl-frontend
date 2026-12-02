@@ -8,11 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
-import { useEntities } from "@/components/arbitrage/queries";
+import { errorMessage, useEntities } from "@/components/arbitrage/queries";
 import { ENTITY_KIND_LABELS } from "@/lib/arbitrage";
 
 export default function RegulateurEntitesPage() {
-  const { data, isLoading } = useEntities();
+  const { data, isLoading, error } = useEntities();
   const [kind, setKind] = useState("");
   const [search, setSearch] = useState("");
   const items = (data ?? []).filter(
@@ -40,6 +40,8 @@ export default function RegulateurEntitesPage() {
         <CardContent className="pt-5">
           {isLoading ? (
             <Skeleton className="h-40 w-full" />
+          ) : error ? (
+            <EmptyState title="Entités indisponibles" description={errorMessage(error)} />
           ) : items.length === 0 ? (
             <EmptyState title="Aucune entité" />
           ) : (
