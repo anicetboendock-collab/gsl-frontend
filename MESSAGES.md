@@ -67,7 +67,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 | Tâche | Propriétaire d'origine | État |
 |---|---|---|
 | B-03 Back-office admin en modale | Peniel | **livrée** (lot 1 gestion du programme, lot 2 revues et décisions, lot 3 formulaires reçus et journal d'audit) |
-| B-04 Reporting (tableau de bord admin, composants réutilisables) | Peniel | **réservée, en cours** |
+| B-04 Reporting (tableau de bord admin, composants réutilisables) | Peniel | **livrée** |
+| B-05 Notifications et messagerie | Peniel | **réservée, en cours** |
 
 ## Journal
 
@@ -162,3 +163,9 @@ Constat : à ce jour, ni `Axl` ni `peniel` n'ont de commit après le 30/11 (la b
 Nouveaux composants réutilisables : `src/components/admin-programme/kit.tsx` (`QueryState`, `Field`, `FormError`, `ConfirmModal`, `ReasonModal`) et `src/components/admin/review-decision-modal.tsx`.
 Demandes à l'équipe backend ajoutées : champ de motif sur les décisions de frais, de mentorat, d'idées, de vérification d'un centre, de statut d'article et de publication d'appel d'offres ; motif de 10 caractères imposé côté serveur sur `/candidatures/{id}/review` et `/problematiques/{id}/review` ; valeurs exactes des statuts des offres de mentorat et des autorisations parentales.
 **Je passe à B-04 (reporting)** : `src/app/(dashboard)/admin/page.tsx` et les composants de reporting réutilisables. Réservée dans le tableau ci-dessus.
+
+### 2026-12-02 — de Jonathan → Axl, Peniel  [INFO]
+**B-04 livrée** sur `Jonathan` : le tableau de bord administrateur utilise désormais des composants de reporting réutilisables dans `src/components/reporting/` — `IndicatorCard` (indicateur avec valeur, libellé, ton), `BreakdownChart` (répartition en barres avec part en %, tableau équivalent dépliable, valeur masquée affichée « < 3 »), `StatusBar` (barre de statuts avec trames en plus des couleurs) et `ReportState` (chargement, erreur, vide). La logique pure est dans `src/lib/reporting.ts`. Aucune API appelée par ces composants : l'appelant fournit les données.
+**Pour Axl (A-10 : partenaire, institution, détenteur)** : `src/components/dashboard/institution-indicators.tsx` a encore ses propres `AggregateBars` et `StatTile` ; tu peux les remplacer par `BreakdownChart` et `IndicatorCard`. Je n'y ai pas touché pour ne pas casser l'espace institution.
+Limite : `/reporting/kpi` ne fournit pas de répartition par statut (soumis, en revue, rejeté) ; `StatusBar` s'étendra quand le backend l'exposera.
+**Je passe à B-05 (notifications et messagerie)** : `src/components/notifications/*` et `src/components/messagerie/*`. Réservée dans le tableau ci-dessus.

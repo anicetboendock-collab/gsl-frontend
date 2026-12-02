@@ -14,8 +14,10 @@ Cahier des charges : §4.2 Authentification, §4.7 Notifications, §4.8 Reportin
 ## P1 — Accès et administration
 - [ ] **B-01 Authentification (§4.2).** Connexion, inscription par rôle, TOTP, verrouillage, mot de passe oublié (interface). Parcours par courriel = catégorie C. Voir Q3 (modales).
 - [ ] **B-02 Garde d'accès.** `SPACE_ACCESS`, middleware, refus par défaut, tests de refus par rôle, cohérence des menus. Ne jamais affaiblir la CSP.
-- [ ] **B-03 Back-office administrateur (§4.9).** Tous les formulaires des pages `admin/**` en modale (guichets, institutions, parrains, équipe, événements, actualités, bibliothèque, candidatures/[id], problematiques/[id], suivi/[id], campagnes et seuils d'arbitrage) ; décisions de revue avec score et motif obligatoire ; confidentialité affichée en clair (pas `PUBLIC`). Réutiliser `ConfidentialityBadge`, `ProblemStatusBadge`.
-- [ ] **B-04 Reporting (§4.8).** Tableau de bord administrateur et composants de reporting réutilisables (consommés par A-10).
+- [x] **B-03 Back-office administrateur (§4.9).** Tous les formulaires des pages `admin/**` en modale (guichets, institutions, parrains, équipe, événements, actualités, bibliothèque, candidatures/[id], problematiques/[id], suivi/[id], campagnes et seuils d'arbitrage) ; décisions de revue avec score et motif obligatoire ; confidentialité affichée en clair (pas `PUBLIC`). Réutiliser `ConfidentialityBadge`, `ProblemStatusBadge`.
+  - Livrée par Jonathan (reprise, `90426fd` et suivants) : formulaires, revues et décisions du back-office en modale, motif obligatoire (10 caractères), confirmations à la place de `window.confirm` / `window.prompt`, journal d'audit plus lisible. *Restent : composants partagés `rup-register`, `admin-reports`, `admin-technologies`, `grievances`, `soutiens/admin-shared` ; manques d'API dans « Demandes à l'équipe backend ».*
+- [x] **B-04 Reporting (§4.8).** Tableau de bord administrateur et composants de reporting réutilisables (consommés par A-10).
+  - Livrée par Jonathan (reprise) : tableau de bord administrateur refait avec `src/components/reporting/` (`IndicatorCard`, `BreakdownChart`, `StatusBar`, `ReportState`) et `src/lib/reporting.ts`. *Composants prêts pour A-10 (Axl) ; `institution-indicators.tsx` n'est pas encore migré dessus.*
 
 ## P2 — Arbitrage, jurys, notifications
 - [ ] **B-05 Notifications et messagerie.** Cloche, centre de notifications, préférences, lu / non lu ; messagerie interne. Les courriels ne partent pas (catégorie C).
