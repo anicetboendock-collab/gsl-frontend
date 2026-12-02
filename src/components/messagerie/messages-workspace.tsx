@@ -16,6 +16,7 @@ import {
   type ChatMessage,
   type ChatThread,
 } from "@/lib/messagerie";
+import { validateAttachment } from "@/lib/notifications";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
@@ -466,6 +467,12 @@ function Composer({ conversationId, onSent }: { conversationId: string; onSent: 
 
   async function pickFile(file: File | undefined) {
     if (!file) return;
+    const problem = validateAttachment(file);
+    if (problem) {
+      push({ title: "Pièce jointe refusée", description: problem, variant: "error" });
+      if (fileRef.current) fileRef.current.value = "";
+      return;
+    }
     setUploading(true);
     try {
       const form = new FormData();
@@ -531,7 +538,7 @@ function Composer({ conversationId, onSent }: { conversationId: string; onSent: 
           onClick={() => fileRef.current?.click()}
           loading={uploading}
           aria-label="Joindre un fichier"
-          title="Joindre un fichier (confidentiel)"
+          title="Joindre un fichier (confidentiel, 10 Mo maximum)"
         >
           {!uploading && <Paperclip className="h-4 w-4" />}
         </Button>
