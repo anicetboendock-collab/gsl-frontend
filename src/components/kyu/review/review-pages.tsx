@@ -8,7 +8,8 @@ import { Flag, Inbox, KeyRound, PlayCircle, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/form-fields";
+import { Input, Label } from "@/components/ui/form-fields";
+import { FormModal } from "@/components/admin/motif-modal";
 import { EmptyState } from "@/components/ui/misc";
 import { QueryState } from "@/components/admin-programme/kit";
 import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
@@ -535,23 +536,21 @@ export function SecurityKeysView() {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [name, setName] = useState("Clé de secours");
-  const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState(false);
   const q = useQuery({
     queryKey: ["kyu", "webauthn", "keys"],
     queryFn: async () => (await apiClient.get<KyuWebAuthnKey[]>("/kyu/webauthn/cles")).data ?? [],
   });
 
   async function add() {
-    setBusy(true);
     try {
       await registerSecurityKey(name.trim() || "Clé de sécurité");
       await presentSecurityKey().catch(() => undefined);
       push({ title: "Clé ajoutée", variant: "success" });
+      setAdding(false);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "webauthn", "keys"] });
     } catch (e) {
       push({ title: "Ajout impossible", description: webauthnErrorMessage(e), variant: "error" });
-    } finally {
-      setBusy(false);
     }
   }
 
@@ -576,19 +575,26 @@ export function SecurityKeysView() {
           </QueryState>
         </CardContent>
       </Card>
-      <Card>
-        <CardContent className="flex flex-col gap-2 pt-5 sm:flex-row sm:items-end">
-          <div className="min-w-0 flex-1">
-            <label htmlFor="new-key-name" className="mb-1.5 block text-sm font-medium">
-              Ajouter une clé de secours
-            </label>
-            <Input id="new-key-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-          </div>
-          <Button loading={busy} onClick={() => void add()}>
-            Ajouter la clé
-          </Button>
-        </CardContent>
-      </Card>
+      <Button
+        type="button"
+        onClick={() => {
+          setName("Clé de secours");
+          setAdding(true);
+        }}
+      >
+        Ajouter une clé de secours
+      </Button>
+      <FormModal
+        open={adding}
+        onClose={() => setAdding(false)}
+        title="Ajouter une clé de secours"
+        description="Branchez la clé, puis touchez-la quand elle clignote."
+        submitLabel="Ajouter la clé"
+        onSubmit={add}
+      >
+        <Label htmlFor="new-key-name">Nom de la clé</Label>
+        <Input id="new-key-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+      </FormModal>
       <p className="text-xs text-muted-foreground" data-testid="security-key-note">
         En production, l&apos;accès aux dossiers KYU exige une clé de sécurité physique (USB ou NFC). Sur un serveur de démonstration, la clé est remplacée
         par l&apos;empreinte de l&apos;appareil : ce n&apos;est pas une vraie clé de sécurité.

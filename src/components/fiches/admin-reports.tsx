@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { REPORT_STATUS_LABELS } from "@/lib/fiches";
+import { FormModal } from "@/components/admin/motif-modal";
+import { QueryState } from "@/components/admin-programme/kit";
 import { AdminHeading, formatDateTime, query, StatusBadge } from "@/components/public-forms/admin-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { EmptyState } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 
 /**
@@ -42,7 +44,7 @@ export function FicheReportsAdmin() {
   const [guichet, setGuichet] = useState("");
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const { data: reports, isLoading, error } = useQuery({
+  const { data: reports, isLoading, error, refetch } = useQuery({
     queryKey: ["admin", "fiche-reports", status, guichet, search],
     queryFn: async () =>
       (await apiClient.get<FicheReport[]>(`/admin/fiches/signalements${query({ status, guichet: guichet.trim(), q: search.trim() })}`)).data ?? [],
@@ -81,33 +83,38 @@ export function FicheReportsAdmin() {
         </CardContent>
       </Card>
 
-      {error && <p className="text-sm text-danger">{errorMessage(error)}</p>}
-
       <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="min-w-0 space-y-3" data-testid="fiche-reports-list">
-          {isLoading && <Skeleton className="h-24" />}
-          {!isLoading && (reports ?? []).length === 0 && <EmptyState title="Aucun signalement" description="Aucun signalement ne correspond aux filtres." />}
-          {(reports ?? []).map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              onClick={() => setSelectedId(r.id)}
-              aria-pressed={selectedId === r.id}
-              className="focus-ring block w-full min-w-0 rounded-2xl border border-border bg-surface p-4 text-left hover:bg-surface-muted/60 aria-pressed:border-primary"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <StatusBadge status={r.status} labels={REPORT_STATUS_LABELS} />
-                <span className="font-mono text-xs text-muted-foreground">{r.reference}</span>
-                <span className="text-xs text-muted-foreground">{formatDateTime(r.createdAt)}</span>
-              </div>
-              <p className="mt-2 truncate font-medium text-foreground">{r.reasonLabel}</p>
-              <p className="truncate text-sm text-muted-foreground">
-                {r.guichetCode ?? "Guichet non déterminé"} · {r.pagePath}
-              </p>
-            </button>
-          ))}
+          <QueryState
+            isLoading={isLoading}
+            error={reports ? null : error}
+            onRetry={() => void refetch()}
+            isEmpty={!reports?.length}
+            emptyTitle="Aucun signalement"
+            emptyDescription="Aucun signalement ne correspond aux filtres."
+          >
+            {(reports ?? []).map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => setSelectedId(r.id)}
+                aria-pressed={selectedId === r.id}
+                className="focus-ring block w-full min-w-0 rounded-2xl border border-border bg-surface p-4 text-left hover:bg-surface-muted/60 aria-pressed:border-primary"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <StatusBadge status={r.status} labels={REPORT_STATUS_LABELS} />
+                  <span className="font-mono text-xs text-muted-foreground">{r.reference}</span>
+                  <span className="text-xs text-muted-foreground">{formatDateTime(r.createdAt)}</span>
+                </div>
+                <p className="mt-2 truncate font-medium text-foreground">{r.reasonLabel}</p>
+                <p className="truncate text-sm text-muted-foreground">
+                  {r.guichetCode ?? "Guichet non déterminé"} · {r.pagePath}
+                </p>
+              </button>
+            ))}
+          </QueryState>
         </div>
-        <div className="min-w-0">{selected ? <ReportDetail report={selected} /> : <EmptyState title="Sélectionnez un signalement" />}</div>
+        <div className="min-w-0">{selected ? <ReportDetail key={selected.id} report={selected} /> : <EmptyState title="Sélectionnez un signalement" />}</div>
       </div>
     </div>
   );
@@ -117,17 +124,19 @@ function ReportDetail({ report }: { report: FicheReport }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [notes, setNotes] = useState(report.adminNotes);
+  const [editingNotes, setEditingNotes] = useState(false);
   const [busy, setBusy] = useState(false);
-  useEffect(() => setNotes(report.adminNotes), [report]);
 
-  async function update(body: Record<string, unknown>, title: string) {
+  async function update(body: Record<string, unknown>, title: string): Promise<boolean> {
     setBusy(true);
     try {
       await apiClient.patch(`/admin/fiches/signalements/${report.id}`, body);
       push({ title, variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["admin", "fiche-reports"] });
+      return true;
     } catch (e) {
       push({ title: "Modification impossible", description: errorMessage(e), variant: "error" });
+      return false;
     } finally {
       setBusy(false);
     }
@@ -161,12 +170,33 @@ function ReportDetail({ report }: { report: FicheReport }) {
           ))}
         </dl>
         <p className="whitespace-pre-line break-words rounded-xl bg-surface-muted/60 p-3 text-sm text-foreground">{report.description}</p>
-        <div>
-          <Label htmlFor="fr-notes">Notes internes</Label>
-          <Textarea id="fr-notes" maxLength={5000} value={notes} onChange={(e) => setNotes(e.target.value)} />
-          <Button className="mt-2" variant="outline" size="sm" disabled={busy || notes === report.adminNotes} onClick={() => update({ adminNotes: notes }, "Notes enregistrées")}>
-            Enregistrer les notes
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-foreground">Notes internes</p>
+          <p className="whitespace-pre-line break-words text-sm text-muted-foreground">{report.adminNotes || "Aucune note."}</p>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={busy}
+            onClick={() => {
+              setNotes(report.adminNotes);
+              setEditingNotes(true);
+            }}
+          >
+            Modifier les notes
           </Button>
+          <FormModal
+            open={editingNotes}
+            onClose={() => setEditingNotes(false)}
+            title={`Notes internes · ${report.reference}`}
+            submitLabel="Enregistrer les notes"
+            canSubmit={notes !== report.adminNotes}
+            onSubmit={async () => {
+              if (await update({ adminNotes: notes }, "Notes enregistrées")) setEditingNotes(false);
+            }}
+          >
+            <Label htmlFor="fr-notes">Notes internes</Label>
+            <Textarea id="fr-notes" rows={6} maxLength={5000} value={notes} onChange={(e) => setNotes(e.target.value)} />
+          </FormModal>
         </div>
         <div className="flex flex-wrap gap-2 border-t border-border pt-4">
           {Object.entries(REPORT_STATUS_LABELS)

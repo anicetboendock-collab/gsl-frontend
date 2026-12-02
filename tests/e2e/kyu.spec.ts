@@ -339,8 +339,10 @@ test.describe("KYU — revue humaine", () => {
     // Le superviseur reaffecte le dossier de test au verificateur (la file contient d'autres dossiers).
     const sup = await openAgentSpace(browser, supervisor!);
     await sup.page.goto(`/kyu-revue/dossiers/${applicant.dossierId}`);
-    await sup.page.locator("#reassign-agent").selectOption({ label: `${verifier!.fullName} (vérificateur)` });
-    await sup.page.getByRole("button", { name: "Réaffecter" }).click();
+    await sup.page.getByTestId("reassign").getByRole("button", { name: "Réaffecter" }).click();
+    const reassign = sup.page.getByRole("dialog", { name: "Réaffecter le dossier" });
+    await reassign.locator("#reassign-agent").selectOption({ label: `${verifier!.fullName} (vérificateur)` });
+    await reassign.getByRole("button", { name: "Réaffecter le dossier" }).click();
     await expect(sup.page.getByTestId("dossier-status")).toHaveText("En revue", { timeout: 15_000 });
 
     // Verificateur : cle de securite, file, dossier verrouille a son nom.
@@ -390,15 +392,17 @@ test.describe("KYU — revue humaine", () => {
 
     // Grille : un Non conforme exige un commentaire.
     for (const point of ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]) {
-      const row = p.getByTestId(`grid-${point}`);
+      await p.getByTestId(`grid-${point}`).getByRole("button", { name: `Renseigner ${point}` }).click();
+      // La grille se renseigne en modale (portail : hors de la carte du point).
+      const entry = p.getByRole("dialog", { name: new RegExp(`^Grille ${point}`) });
       if (point === "G2") {
-        await row.getByLabel("Non conforme").check();
-        await expect(row.getByRole("button", { name: `Enregistrer ${point}` })).toBeDisabled();
-        await row.getByRole("textbox").fill("Numéro de pièce illisible sur la photo du recto.");
+        await entry.getByLabel("Non conforme").check();
+        await expect(entry.getByRole("button", { name: `Enregistrer ${point}` })).toBeDisabled();
+        await entry.getByRole("textbox").fill("Numéro de pièce illisible sur la photo du recto.");
       } else {
-        await row.getByLabel("Conforme", { exact: true }).check();
+        await entry.getByLabel("Conforme", { exact: true }).check();
       }
-      await row.getByRole("button", { name: `Enregistrer ${point}` }).click();
+      await entry.getByRole("button", { name: `Enregistrer ${point}` }).click();
       await expect(p.getByTestId(`grid-${point}`)).toHaveAttribute("data-verdict", point === "G2" ? "NON_CONFORME" : "CONFORME", { timeout: 10_000 });
     }
     await expect(p.getByTestId("decision-blocked")).toHaveCount(0);

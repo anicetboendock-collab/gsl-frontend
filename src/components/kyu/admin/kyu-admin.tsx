@@ -8,16 +8,18 @@ import { ChevronRight, Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
 import { apiClient, errorMessage } from "@/lib/api-client";
+import { parseKyuParameter } from "@/lib/kyu/forms";
 import { DIVISION_LEVEL_LABELS, formatDateTime } from "@/lib/kyu/labels";
 import type { KyuAdminUniversity, KyuAgent, KyuDivision, KyuParameter } from "@/lib/kyu/types";
 import { FormModal } from "@/components/admin/motif-modal";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { AgentsTable } from "@/components/kyu/review/review-pages";
+import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
+import { QueryState } from "@/components/admin-programme/kit";
 
 /**
  * Administration du KYU (spec §2 « Administrateur », §12) : parametres,
@@ -69,33 +71,31 @@ function ParameterRow({ p }: { p: KyuParameter }) {
   const queryClient = useQueryClient();
   const isList = p.kind === "list";
   const initial = p.value === null ? "" : isList ? JSON.stringify(p.value, null, 2) : String(p.value);
+  const [open, setOpen] = useState(false);
   const [value, setValue] = useState(initial);
   const [undefinedValue, setUndefinedValue] = useState(p.value === null);
-  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | undefined>();
+
+  function openModal() {
+    setValue(initial);
+    setUndefinedValue(p.value === null);
+    setError(undefined);
+    setOpen(true);
+  }
 
   async function save() {
-    let parsed: unknown = null;
-    if (!undefinedValue) {
-      try {
-        parsed = isList ? JSON.parse(value) : Number(value);
-      } catch {
-        push({ title: "Liste invalide", description: "JSON attendu : [{\"code\": \"…\", \"label\": \"…\"}]", variant: "error" });
-        return;
-      }
-      if (!isList && (!Number.isInteger(parsed) || (p.minimum !== null && (parsed as number) < p.minimum) || (p.maximum !== null && (parsed as number) > p.maximum))) {
-        push({ title: "Valeur invalide", description: `Entier attendu${p.minimum !== null ? `, au moins ${p.minimum}` : ""}${p.maximum !== null ? `, au plus ${p.maximum}` : ""}.`, variant: "error" });
-        return;
-      }
+    const parsed = parseKyuParameter(p, value, undefinedValue);
+    if (!parsed.ok) {
+      setError(`${parsed.title}. ${parsed.message}`);
+      return;
     }
-    setBusy(true);
     try {
-      await apiClient.patch(`/kyu/admin/parametres/${p.key}`, { value: parsed });
+      await apiClient.patch(`/kyu/admin/parametres/${p.key}`, { value: parsed.value });
       push({ title: `${p.key} modifié`, description: "Effet immédiat ; ancienne et nouvelle valeur inscrites au journal d'audit.", variant: "success" });
+      setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "params"] });
     } catch (e) {
       push({ title: "Modification refusée", description: errorMessage(e), variant: "error" });
-    } finally {
-      setBusy(false);
     }
   }
 
@@ -112,29 +112,79 @@ function ParameterRow({ p }: { p: KyuParameter }) {
         {p.notes && <p className="mt-1 text-xs text-muted-foreground">{p.notes}</p>}
       </td>
       <td className="px-4 py-3 align-top" data-label="Valeur">
-        <div className="min-w-0 space-y-2 sm:min-w-[14rem]">
-          {isList ? (
-            <Textarea aria-label={`Valeur de ${p.key}`} className="min-h-[120px] font-mono text-xs" value={value} disabled={undefinedValue} onChange={(e) => setValue(e.target.value)} />
-          ) : (
-            <div className="flex items-center gap-2">
-              <Input aria-label={`Valeur de ${p.key}`} inputMode="numeric" className="w-28" value={value} disabled={undefinedValue} onChange={(e) => setValue(e.target.value)} />
-              <span className="text-xs text-muted-foreground">{p.unit}</span>
-            </div>
-          )}
-          {p.nullable && (
-            <label className="flex items-center gap-2 text-xs">
-              <input type="checkbox" className="accent-primary" checked={undefinedValue} onChange={(e) => setUndefinedValue(e.target.checked)} /> À définir (aucune purge)
-            </label>
-          )}
-        </div>
+        {p.value === null ? (
+          <span className="text-muted-foreground">À définir (aucune purge)</span>
+        ) : isList ? (
+          <pre className="max-h-40 max-w-xs overflow-auto whitespace-pre-wrap break-all font-mono text-xs">{initial}</pre>
+        ) : (
+          <span>
+            {initial} <span className="text-xs text-muted-foreground">{p.unit}</span>
+          </span>
+        )}
       </td>
       <td className="px-4 py-3 align-top text-xs text-muted-foreground" data-label="Défaut">
         {p.default === null ? "À définir" : isList ? "liste" : `${String(p.default)} ${p.unit}`}
       </td>
       <td className="px-4 py-3 text-right align-top">
-        <Button size="sm" disabled={!dirty} loading={busy} onClick={() => void save()}>
-          Enregistrer
+        <Button size="sm" variant="outline" onClick={openModal}>
+          Modifier
         </Button>
+        <FormModal
+          open={open}
+          onClose={() => setOpen(false)}
+          title={`Modifier ${p.key}`}
+          description={`${p.label}. Effet immédiat, sans redéploiement ; la modification est inscrite au journal d'audit.`}
+          submitLabel="Enregistrer"
+          canSubmit={dirty}
+          onSubmit={save}
+        >
+          <div className="space-y-3 text-left">
+            {isList ? (
+              <Textarea
+                aria-label={`Valeur de ${p.key}`}
+                className="min-h-[160px] font-mono text-xs"
+                value={value}
+                disabled={undefinedValue}
+                aria-invalid={error ? true : undefined}
+                onChange={(e) => {
+                  setValue(e.target.value);
+                  setError(undefined);
+                }}
+              />
+            ) : (
+              <div className="flex items-center gap-2">
+                <Input
+                  aria-label={`Valeur de ${p.key}`}
+                  inputMode="numeric"
+                  className="w-28"
+                  value={value}
+                  disabled={undefinedValue}
+                  aria-invalid={error ? true : undefined}
+                  onChange={(e) => {
+                    setValue(e.target.value);
+                    setError(undefined);
+                  }}
+                />
+                <span className="text-xs text-muted-foreground">{p.unit}</span>
+              </div>
+            )}
+            {p.nullable && (
+              <label className="flex items-center gap-2 text-xs">
+                <input
+                  type="checkbox"
+                  className="accent-primary"
+                  checked={undefinedValue}
+                  onChange={(e) => {
+                    setUndefinedValue(e.target.checked);
+                    setError(undefined);
+                  }}
+                />{" "}
+                À définir (aucune purge)
+              </label>
+            )}
+            <FieldError message={error} />
+          </div>
+        </FormModal>
       </td>
     </tr>
   );
@@ -153,9 +203,13 @@ export function KyuParametersEditor() {
         valeur. Les valeurs proposées par la spécification sont des points de départ ; les durées de conservation doivent être validées juridiquement
         (KYU-CON-02).
       </p>
-      {!q.data ? (
-        <Skeleton className="h-64 w-full" />
-      ) : (
+      <QueryState
+        isLoading={q.isLoading}
+        error={q.data ? null : q.error}
+        onRetry={() => void q.refetch()}
+        isEmpty={!q.data?.length}
+        emptyTitle="Aucun paramètre"
+      >
         <Card>
           <div className="overflow-x-auto max-sm:px-4">
             <table className="w-full min-w-[820px] text-left text-sm table-stack">
@@ -168,14 +222,14 @@ export function KyuParametersEditor() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {q.data.map((p) => (
-                  <ParameterRow key={`${p.key}-${JSON.stringify(p.value)}`} p={p} />
+                {(q.data ?? []).map((p) => (
+                  <ParameterRow key={p.key} p={p} />
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      </QueryState>
     </div>
   );
 }
@@ -191,38 +245,36 @@ function DivisionRow({ d, onOpen }: { d: KyuDivision; onOpen?: () => void }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
+  const [validating, setValidating] = useState(false);
   const [name, setName] = useState(d.name);
   const [code, setCode] = useState(d.code ?? "");
 
-  async function patch(body: Record<string, unknown>) {
+  async function patch(body: Record<string, unknown>): Promise<boolean> {
     try {
       await apiClient.patch(`/kyu/admin/divisions/${d.id}`, body);
       push({ title: "Division mise à jour", variant: "success" });
-      setEditing(false);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "divisions"] });
       void queryClient.invalidateQueries({ queryKey: ["kyu", "divisions"] });
+      return true;
     } catch (e) {
       push({ title: "Modification refusée", description: errorMessage(e), variant: "error" });
+      return false;
     }
+  }
+
+  function openEditor() {
+    setName(d.name);
+    setCode(d.code ?? "");
+    setEditing(true);
   }
 
   return (
     <tr>
       <td className="px-4 py-3" data-primary>
-        {editing ? (
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Input aria-label="Nom" value={name} onChange={(e) => setName(e.target.value)} />
-            <Input aria-label="Code" placeholder="Code" value={code} onChange={(e) => setCode(e.target.value)} className="sm:w-32" />
-            <Button size="sm" onClick={() => void patch({ name: name.trim(), code: code.trim() })}>
-              OK
-            </Button>
-          </div>
-        ) : (
-          <button type="button" className="text-left font-medium text-foreground hover:text-primary disabled:hover:text-foreground" disabled={!onOpen} onClick={onOpen}>
-            {d.name} {d.code && <span className="text-xs text-muted-foreground">({d.code})</span>}
-            {onOpen && <ChevronRight className="ml-1 inline h-3.5 w-3.5" />}
-          </button>
-        )}
+        <button type="button" className="text-left font-medium text-foreground hover:text-primary disabled:hover:text-foreground" disabled={!onOpen} onClick={onOpen}>
+          {d.name} {d.code && <span className="text-xs text-muted-foreground">({d.code})</span>}
+          {onOpen && <ChevronRight className="ml-1 inline h-3.5 w-3.5" />}
+        </button>
       </td>
       <td className="px-4 py-3" data-label="Niveau">
         {DIVISION_LEVEL_LABELS[d.level]}
@@ -238,18 +290,52 @@ function DivisionRow({ d, onOpen }: { d: KyuDivision; onOpen?: () => void }) {
       </td>
       <td className="px-4 py-3 text-right">
         <div className="flex flex-wrap justify-end gap-1">
-          <Button size="sm" variant="ghost" onClick={() => setEditing((x) => !x)}>
+          <Button size="sm" variant="ghost" onClick={openEditor}>
             Modifier
           </Button>
           <Button size="sm" variant="ghost" onClick={() => void patch({ isActive: !d.isActive })}>
             {d.isActive ? "Désactiver" : "Activer"}
           </Button>
           {d.toValidate && (
-            <Button size="sm" variant="ghost" onClick={() => void patch({ toValidate: false })}>
+            <Button size="sm" variant="ghost" onClick={() => setValidating(true)}>
               Marquer validée
             </Button>
           )}
         </div>
+        <FormModal
+          open={editing}
+          onClose={() => setEditing(false)}
+          title="Modifier la division"
+          description={`${DIVISION_LEVEL_LABELS[d.level]} : ${d.name}`}
+          submitLabel="Enregistrer"
+          canSubmit={name.trim().length >= 2}
+          onSubmit={async () => {
+            if (await patch({ name: name.trim(), code: code.trim() })) setEditing(false);
+          }}
+        >
+          <div className="grid gap-3 text-left sm:grid-cols-2">
+            <div>
+              <Label htmlFor={`div-edit-name-${d.id}`}>Nom</Label>
+              <Input id={`div-edit-name-${d.id}`} value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor={`div-edit-code-${d.id}`}>Code (facultatif)</Label>
+              <Input id={`div-edit-code-${d.id}`} value={code} onChange={(e) => setCode(e.target.value)} />
+            </div>
+          </div>
+        </FormModal>
+        <KyuConfirmModal
+          open={validating}
+          onClose={() => setValidating(false)}
+          title="Marquer la division validée ?"
+          description={`${DIVISION_LEVEL_LABELS[d.level]} : ${d.name}`}
+          confirmLabel="Confirmer la validation"
+          onConfirm={async () => {
+            if (await patch({ toValidate: false })) setValidating(false);
+          }}
+        >
+          <p className="text-left text-sm text-muted-foreground">La mention « À valider » sera retirée ; elle ne peut pas être remise depuis cet écran.</p>
+        </KyuConfirmModal>
       </td>
     </tr>
   );
@@ -301,11 +387,14 @@ export function DivisionsEditor() {
           </span>
         ))}
       </nav>
-      {!q.data ? (
-        <Skeleton className="h-40 w-full" />
-      ) : q.data.length === 0 ? (
-        <EmptyState title="Aucune subdivision" description="Les demandeurs saisiront la commune en texte libre tant qu'aucune n'est ajoutée." />
-      ) : (
+      <QueryState
+        isLoading={q.isLoading}
+        error={q.data ? null : q.error}
+        onRetry={() => void q.refetch()}
+        isEmpty={!q.data?.length}
+        emptyTitle="Aucune subdivision"
+        emptyDescription="Les demandeurs saisiront la commune en texte libre tant qu'aucune n'est ajoutée."
+      >
         <Card>
           <div className="overflow-x-auto max-sm:px-4">
             <table className="w-full min-w-[720px] text-left text-sm table-stack">
@@ -319,14 +408,14 @@ export function DivisionsEditor() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {q.data.map((d) => (
-                  <DivisionRow key={`${d.id}-${d.name}-${d.isActive}-${d.toValidate}`} d={d} onOpen={CHILD_LEVELS[d.level] ? () => setPath([...path, d]) : undefined} />
+                {(q.data ?? []).map((d) => (
+                  <DivisionRow key={d.id} d={d} onOpen={CHILD_LEVELS[d.level] ? () => setPath([...path, d]) : undefined} />
                 ))}
               </tbody>
             </table>
           </div>
         </Card>
-      )}
+      </QueryState>
       {levels.length > 0 && (
         <>
           <Button onClick={() => setAdding(true)}>Ajouter {parent ? `sous « ${parent.name} »` : "une province"}</Button>
@@ -512,14 +601,17 @@ export function UniversitiesAdmin() {
           <option value="REJECTED">Rejetées</option>
         </Select>
       </div>
-      {!q.data ? (
-        <Skeleton className="h-40 w-full" />
-      ) : q.data.length === 0 ? (
-        <EmptyState title="Aucune fiche" description="Aucune fiche d'université ne correspond au statut choisi." />
-      ) : (
+      <QueryState
+        isLoading={q.isLoading}
+        error={q.data ? null : q.error}
+        onRetry={() => void q.refetch()}
+        isEmpty={!q.data?.length}
+        emptyTitle="Aucune fiche"
+        emptyDescription="Aucune fiche d'université ne correspond au statut choisi."
+      >
         <Card>
           <ul className="divide-y divide-border">
-            {q.data.map((u) => (
+            {(q.data ?? []).map((u) => (
               <li key={u.id}>
                 <div className="flex flex-wrap items-center justify-between gap-2 p-4">
                   <div className="min-w-0">
@@ -555,7 +647,7 @@ export function UniversitiesAdmin() {
             ))}
           </ul>
         </Card>
-      )}
+      </QueryState>
     </div>
   );
 }
@@ -652,11 +744,9 @@ export function KyuAgentsAdmin() {
           reconnecter. Cette action est définitive.
         </p>
       </FormModal>
-      {!q.data ? (
-        <Skeleton className="h-40 w-full" />
-      ) : (
+      <QueryState isLoading={q.isLoading} error={q.data ? null : q.error} onRetry={() => void q.refetch()} isEmpty={!q.data?.length} emptyTitle="Aucun agent">
         <AgentsTable
-          agents={q.data}
+          agents={q.data ?? []}
           action={(a) =>
             a.securityKeys > 0 ? (
               <Button size="sm" variant="ghost" onClick={() => setResetting(a)}>
@@ -665,7 +755,7 @@ export function KyuAgentsAdmin() {
             ) : null
           }
         />
-      )}
+      </QueryState>
     </div>
   );
 }

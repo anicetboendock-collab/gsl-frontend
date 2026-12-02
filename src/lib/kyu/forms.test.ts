@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  gridCommentMissing,
+  parseKyuParameter,
   isFraudReason,
   resolveCurrentStep,
   stepBlockMessage,
@@ -89,5 +91,34 @@ describe("décisions de revue", () => {
     expect(isFraudReason("DOCUMENT_FRAUD")).toBe(true);
     expect(isFraudReason("EXCLUSION")).toBe(true);
     expect(isFraudReason("DUPLICATE")).toBe(false);
+  });
+});
+
+describe("gridCommentMissing", () => {
+  it("exige 5 caractères pour un point non conforme seulement", () => {
+    expect(gridCommentMissing("NON_CONFORME", "  abc ")).toBe(true);
+    expect(gridCommentMissing("NON_CONFORME", "Illisible")).toBe(false);
+    expect(gridCommentMissing("CONFORME", "")).toBe(false);
+    expect(gridCommentMissing(null, "")).toBe(false);
+  });
+});
+
+describe("parseKyuParameter", () => {
+  const int = { kind: "int" as const, minimum: 1, maximum: 10 };
+  const list = { kind: "list" as const, minimum: null, maximum: null };
+
+  it("envoie null pour une valeur « à définir »", () => {
+    expect(parseKyuParameter(int, "abc", true)).toEqual({ ok: true, value: null });
+  });
+
+  it("contrôle l'entier et ses bornes", () => {
+    expect(parseKyuParameter(int, "5", false)).toEqual({ ok: true, value: 5 });
+    for (const raw of ["0", "11", "2,5", "2.5", "abc", ""]) expect(parseKyuParameter(int, raw, false).ok).toBe(false);
+    expect(parseKyuParameter({ kind: "int", minimum: null, maximum: null }, " ", false).ok).toBe(false);
+  });
+
+  it("lit une liste en JSON", () => {
+    expect(parseKyuParameter(list, '[{"code":"A","label":"a"}]', false)).toEqual({ ok: true, value: [{ code: "A", label: "a" }] });
+    expect(parseKyuParameter(list, "[", false)).toMatchObject({ ok: false, title: "Liste invalide" });
   });
 });

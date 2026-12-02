@@ -17,8 +17,11 @@ import { DOSSIER_STATUS_LABELS, formatDate, formatDateTime, PIECE_LABELS, PROPOS
 import type { GridPoint, GridVerdict, KyuAgent, KyuAlert, KyuGridRow, KyuReviewerDossier, KyuReviewerPiece, PieceKind } from "@/lib/kyu/types";
 import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { KyuReasonModal } from "@/components/kyu/reason-modal";
+import { FormModal } from "@/components/admin/motif-modal";
 import {
   MIN_DECISION_REASON,
+  MIN_GRID_COMMENT,
+  gridCommentMissing,
   isFraudReason,
   validateComplementRequest,
   validateRejectProposal,
@@ -153,53 +156,70 @@ function PieceTechnical({ piece }: { piece: KyuReviewerPiece }) {
 
 function GridEditor({ d, row, canAct }: { d: KyuReviewerDossier; row: KyuGridRow; canAct: boolean }) {
   const act = useAct(d.id);
+  const [open, setOpen] = useState(false);
   const [verdict, setVerdict] = useState<GridVerdict | null>(row.verdict);
   const [comment, setComment] = useState(row.comment);
-  const [busy, setBusy] = useState(false);
-  const needsComment = verdict === "NON_CONFORME" && comment.trim().length < 5;
+  const needsComment = gridCommentMissing(verdict, comment);
   const dirty = verdict !== row.verdict || comment !== row.comment;
+
+  function openModal() {
+    setVerdict(row.verdict);
+    setComment(row.comment);
+    setOpen(true);
+  }
 
   return (
     <div className="rounded-xl border border-border bg-surface-muted/40 p-3" data-testid={`grid-${row.point}`} data-verdict={row.verdict ?? ""}>
-      <p className="text-sm font-medium text-foreground">
-        Grille {row.point} : {row.label}
-      </p>
-      <p className="text-xs text-muted-foreground">{row.expected}</p>
-      <div className="mt-2 flex flex-wrap gap-4 text-sm" role="radiogroup" aria-label={`Verdict ${row.point}`}>
-        {(["CONFORME", "NON_CONFORME"] as const).map((v) => (
-          <label key={v} className="flex items-center gap-1.5">
-            <input type="radio" name={`grid-${row.point}`} value={v} disabled={!canAct} checked={verdict === v} onChange={() => setVerdict(v)} className="accent-primary" />
-            {v === "CONFORME" ? "Conforme" : "Non conforme"}
-          </label>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-medium text-foreground">
+          Grille {row.point} : {row.label}
+        </p>
+        <Badge tone={row.verdict === "CONFORME" ? "success" : row.verdict === "NON_CONFORME" ? "danger" : "muted"}>
+          {row.verdict === "CONFORME" ? "Conforme" : row.verdict === "NON_CONFORME" ? "Non conforme" : "À renseigner"}
+        </Badge>
       </div>
-      <Textarea
-        aria-label={`Commentaire ${row.point}`}
-        className="mt-2 min-h-[56px]"
-        value={comment}
-        disabled={!canAct}
-        placeholder={verdict === "NON_CONFORME" ? "Commentaire obligatoire : ce qui n'est pas conforme." : "Commentaire (facultatif)"}
-        onChange={(e) => setComment(e.target.value)}
-      />
-      {needsComment && <p className="mt-1 text-xs text-danger">Un point non conforme exige un commentaire (5 caractères au moins).</p>}
-      {canAct && (
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">{row.reviewer ? `${row.reviewer.fullName}, ${formatDateTime(row.updatedAt)}` : "Non renseigné"}</span>
-          <Button
-            type="button"
-            size="sm"
-            loading={busy}
-            disabled={!verdict || needsComment || !dirty}
-            onClick={async () => {
-              setBusy(true);
-              await act(() => apiClient.put(`/kyu/revue/dossiers/${d.id}/grille/${row.point}`, { verdict, comment: comment.trim() }), `Point ${row.point} enregistré`);
-              setBusy(false);
-            }}
-          >
-            Enregistrer {row.point}
+      <p className="text-xs text-muted-foreground">{row.expected}</p>
+      {row.comment && <p className="mt-2 whitespace-pre-line break-words text-sm text-foreground">{row.comment}</p>}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-muted-foreground">{row.reviewer ? `${row.reviewer.fullName}, ${formatDateTime(row.updatedAt)}` : "Non renseigné"}</span>
+        {canAct && (
+          <Button type="button" size="sm" variant={row.verdict ? "outline" : "primary"} onClick={openModal}>
+            {row.verdict ? "Modifier" : "Renseigner"} {row.point}
           </Button>
+        )}
+      </div>
+      <FormModal
+        open={open && canAct}
+        onClose={() => setOpen(false)}
+        title={`Grille ${row.point} : ${row.label}`}
+        description={row.expected}
+        submitLabel={`Enregistrer ${row.point}`}
+        canSubmit={Boolean(verdict) && !needsComment && dirty}
+        onSubmit={async () => {
+          const saved = await act(
+            () => apiClient.put(`/kyu/revue/dossiers/${d.id}/grille/${row.point}`, { verdict, comment: comment.trim() }),
+            `Point ${row.point} enregistré`,
+          );
+          if (saved) setOpen(false);
+        }}
+      >
+        <div className="flex flex-wrap gap-4 text-sm" role="radiogroup" aria-label={`Verdict ${row.point}`}>
+          {(["CONFORME", "NON_CONFORME"] as const).map((v) => (
+            <label key={v} className="flex items-center gap-1.5">
+              <input type="radio" name={`grid-${row.point}`} value={v} checked={verdict === v} onChange={() => setVerdict(v)} className="accent-primary" />
+              {v === "CONFORME" ? "Conforme" : "Non conforme"}
+            </label>
+          ))}
         </div>
-      )}
+        <Textarea
+          aria-label={`Commentaire ${row.point}`}
+          className="mt-3 min-h-[96px]"
+          value={comment}
+          placeholder={verdict === "NON_CONFORME" ? "Commentaire obligatoire : ce qui n'est pas conforme." : "Commentaire (facultatif)"}
+          onChange={(e) => setComment(e.target.value)}
+        />
+        {needsComment && <p className="mt-1 text-xs text-danger">Un point non conforme exige un commentaire ({MIN_GRID_COMMENT} caractères au moins).</p>}
+      </FormModal>
     </div>
   );
 }
@@ -552,7 +572,7 @@ function DecisionPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }
   );
 }
 
-type SupervisorDialog = "confirm" | "return" | "revoke" | "maintain" | "reopen" | null;
+type SupervisorDialog = "reassign" | "confirm" | "return" | "revoke" | "maintain" | "reopen" | null;
 
 function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
   const act = useAct(d.id);
@@ -578,6 +598,7 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
     return success;
   };
   const openDialog = (next: SupervisorDialog) => {
+    setAgent("");
     setReason("");
     setReasonError(undefined);
     setDialog(next);
@@ -617,20 +638,9 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
 
         {(d.status === "SUBMITTED" || d.status === "IN_REVIEW") && (
           <div className="space-y-2" data-testid="reassign">
-            <Label htmlFor="reassign-agent">Réaffecter à un agent</Label>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Select id="reassign-agent" value={agent} onChange={(e) => setAgent(e.target.value)}>
-                <option value="">Choisir…</option>
-                {approved.map((a) => (
-                  <option key={a.userId} value={a.userId}>
-                    {a.fullName} ({a.role === "KYU_SUPERVISOR" ? "superviseur" : "vérificateur"})
-                  </option>
-                ))}
-              </Select>
-              <Button type="button" variant="outline" disabled={!agent} onClick={() => void done("Dossier réaffecté")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/reaffectation`, { agentId: agent }))}>
-                Réaffecter
-              </Button>
-            </div>
+            <Button type="button" size="sm" variant="outline" onClick={() => openDialog("reassign")}>
+              Réaffecter
+            </Button>
             {agents.error && <p className="text-xs text-danger">La liste des agents n&apos;a pas pu être chargée.</p>}
           </div>
         )}
@@ -661,6 +671,31 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
         )}
       </CardContent>
 
+      <FormModal
+        open={dialog === "reassign"}
+        onClose={() => setDialog(null)}
+        title="Réaffecter le dossier"
+        description="Le dossier est confié à l'agent approuvé choisi."
+        submitLabel="Réaffecter le dossier"
+        canSubmit={Boolean(agent)}
+        onSubmit={async () => {
+          if (await done("Dossier réaffecté")(() => apiClient.post(`/kyu/supervision/dossiers/${d.id}/reaffectation`, { agentId: agent }))) {
+            setDialog(null);
+          }
+        }}
+      >
+        <Label htmlFor="reassign-agent">Réaffecter à un agent</Label>
+        <Select id="reassign-agent" value={agent} onChange={(e) => setAgent(e.target.value)}>
+          <option value="">Choisir…</option>
+          {approved.map((a) => (
+            <option key={a.userId} value={a.userId}>
+              {a.fullName} ({a.role === "KYU_SUPERVISOR" ? "superviseur" : "vérificateur"})
+            </option>
+          ))}
+        </Select>
+        {agents.error && <p className="mt-1 text-xs text-danger">La liste des agents n&apos;a pas pu être chargée.</p>}
+        {!agents.isLoading && !agents.error && approved.length === 0 && <p className="mt-1 text-xs text-muted-foreground">Aucun agent approuvé disponible.</p>}
+      </FormModal>
       <KyuReasonModal
         open={dialog === "confirm"}
         onClose={() => setDialog(null)}
@@ -775,7 +810,7 @@ export function ReviewDossierView({ id }: { id: string }) {
   const pieces = (kind: PieceKind) => d.pieces.filter((p) => p.kind === kind).sort((a, b) => a.slot - b.slot);
   const grid = (point: GridPoint) => {
     const row = d.grid.find((g) => g.point === point);
-    return row ? <GridEditor key={`${row.point}-${row.updatedAt}-${d.reviewRound}`} d={d} row={row} canAct={canAct} /> : null;
+    return row ? <GridEditor key={`${row.point}-${d.reviewRound}`} d={d} row={row} canAct={canAct} /> : null;
   };
   const status = DOSSIER_STATUS_LABELS[d.status];
   const video = piece("VIDEO");

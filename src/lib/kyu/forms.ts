@@ -100,3 +100,40 @@ export function validateUniversitySource(source: string): string | undefined {
 export function isFraudReason(reason: string): boolean {
   return reason === "DOCUMENT_FRAUD" || reason === "EXCLUSION";
 }
+
+// --- Grille G1 à G8 et paramètres d'administration --------------------------------------------------------------
+
+/** Commentaire minimal d'un point « Non conforme » de la grille. */
+export const MIN_GRID_COMMENT = 5;
+
+export function gridCommentMissing(verdict: string | null, comment: string): boolean {
+  return verdict === "NON_CONFORME" && comment.trim().length < MIN_GRID_COMMENT;
+}
+
+export type ParameterParse = { ok: true; value: unknown } | { ok: false; title: string; message: string };
+
+/**
+ * Valeur d'un paramètre KYU telle qu'elle sera envoyée : `null` si « à définir », liste lue en JSON, sinon entier
+ * compris dans les bornes. Une saisie vide est refusée (elle ne devient pas zéro).
+ */
+export function parseKyuParameter(
+  parameter: { kind: "int" | "list"; minimum: number | null; maximum: number | null },
+  raw: string,
+  undefinedValue: boolean,
+): ParameterParse {
+  if (undefinedValue) return { ok: true, value: null };
+  if (parameter.kind === "list") {
+    try {
+      return { ok: true, value: JSON.parse(raw) as unknown };
+    } catch {
+      return { ok: false, title: "Liste invalide", message: 'JSON attendu : [{"code": "…", "label": "…"}]' };
+    }
+  }
+  const value = Number(raw);
+  const { minimum, maximum } = parameter;
+  if (!raw.trim() || !Number.isInteger(value) || (minimum !== null && value < minimum) || (maximum !== null && value > maximum)) {
+    const bounds = `${minimum !== null ? `, au moins ${minimum}` : ""}${maximum !== null ? `, au plus ${maximum}` : ""}`;
+    return { ok: false, title: "Valeur invalide", message: `Entier attendu${bounds}.` };
+  }
+  return { ok: true, value };
+}

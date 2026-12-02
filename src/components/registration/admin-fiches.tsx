@@ -10,6 +10,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { FormModal } from "@/components/admin/motif-modal";
+import { QueryState } from "@/components/admin-programme/kit";
+import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import {
@@ -45,7 +48,7 @@ export function AdminFicheList() {
   if (status) params.set("statut", status);
   if (query.trim()) params.set("q", query.trim());
   const qs = params.toString();
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["admin", "fiches-enregistrement", qs],
     queryFn: async () => (await apiClient.get<AdminFicheItem[]>(`/admin/fiches-enregistrement${qs ? `?${qs}` : ""}`)).data ?? [],
   });
@@ -93,11 +96,14 @@ export function AdminFicheList() {
         </CardContent>
       </Card>
 
-      {isLoading ? (
-        <Skeleton className="h-40 w-full" />
-      ) : (data ?? []).length === 0 ? (
-        <EmptyState title="Aucune fiche" description="Aucune fiche d'enregistrement ne correspond à ces filtres." />
-      ) : (
+      <QueryState
+        isLoading={isLoading}
+        error={data ? null : error}
+        onRetry={() => void refetch()}
+        isEmpty={!data?.length}
+        emptyTitle="Aucune fiche"
+        emptyDescription="Aucune fiche d'enregistrement ne correspond à ces filtres."
+      >
         <Card>
           <div className="overflow-x-auto max-sm:px-4">
             <table className="table-stack w-full min-w-[820px] text-left text-sm" data-testid="admin-fiches-table">
@@ -148,7 +154,7 @@ export function AdminFicheList() {
             </table>
           </div>
         </Card>
-      )}
+      </QueryState>
 
       <ParametersCard />
     </div>
@@ -157,34 +163,11 @@ export function AdminFicheList() {
 
 /** Textes « à confirmer » des fiches : valeur par defaut tant que la direction ne les a pas arretes. */
 function ParametersCard() {
-  const { push } = useToast();
-  const queryClient = useQueryClient();
-  const { data } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["admin", "fiches-enregistrement", "parametres"],
     queryFn: async () => (await apiClient.get<RegistrationParameter[]>("/admin/fiches-enregistrement/parametres")).data ?? [],
   });
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [saving, setSaving] = useState<string | null>(null);
 
-  async function save(key: string, value: string) {
-    setSaving(key);
-    try {
-      const res = await apiClient.put<RegistrationParameter[]>("/admin/fiches-enregistrement/parametres", { parameter: key, value });
-      if (res.data) queryClient.setQueryData(["admin", "fiches-enregistrement", "parametres"], res.data);
-      setDrafts((d) => {
-        const next = { ...d };
-        delete next[key];
-        return next;
-      });
-      push({ title: "Paramètre enregistré", variant: "success" });
-    } catch (error) {
-      push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" });
-    } finally {
-      setSaving(null);
-    }
-  }
-
-  if (!data || data.length === 0) return null;
   return (
     <Card>
       <CardHeader>
@@ -194,35 +177,100 @@ function ParametersCard() {
         </CardTitle>
         <CardDescription>Textes affichés aux candidats dans les sections dont la base n&apos;est pas encore arbitrée.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-6">
-        {data.map((param) => {
-          const value = drafts[param.key] ?? param.value;
-          const id = `fiche-param-${param.key}`;
-          return (
-            <div key={param.key} className="min-w-0 space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Label htmlFor={id} className="mb-0">
-                  {param.label}
-                </Label>
-                {param.isDefault ? <Badge tone="warning">Valeur par défaut, à confirmer</Badge> : <Badge tone="success">Arrêtée</Badge>}
-              </div>
-              <Textarea id={id} rows={3} value={value} onChange={(e) => setDrafts((d) => ({ ...d, [param.key]: e.target.value }))} />
-              <HelpText>{param.note}</HelpText>
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm" onClick={() => void save(param.key, value)} loading={saving === param.key} disabled={value.trim() === param.value}>
-                  Enregistrer
-                </Button>
-                {!param.isDefault && (
-                  <Button size="sm" variant="outline" onClick={() => void save(param.key, "")}>
-                    Revenir à la valeur par défaut
-                  </Button>
-                )}
-              </div>
-            </div>
-          );
-        })}
+      <CardContent>
+        <QueryState
+          isLoading={isLoading}
+          error={data ? null : error}
+          onRetry={() => void refetch()}
+          isEmpty={!data?.length}
+          emptyTitle="Aucune valeur à arrêter"
+          skeletonCount={2}
+        >
+          <div className="divide-y divide-border">
+            {(data ?? []).map((param) => (
+              <ParameterItem key={param.key} param={param} />
+            ))}
+          </div>
+        </QueryState>
       </CardContent>
     </Card>
+  );
+}
+
+function ParameterItem({ param }: { param: RegistrationParameter }) {
+  const { push } = useToast();
+  const queryClient = useQueryClient();
+  const [draft, setDraft] = useState(param.value);
+  const [dialog, setDialog] = useState<"edit" | "reset" | null>(null);
+  const id = `fiche-param-${param.key}`;
+
+  async function save(value: string): Promise<boolean> {
+    try {
+      const res = await apiClient.put<RegistrationParameter[]>("/admin/fiches-enregistrement/parametres", { parameter: param.key, value });
+      if (res.data) queryClient.setQueryData(["admin", "fiches-enregistrement", "parametres"], res.data);
+      push({ title: "Paramètre enregistré", variant: "success" });
+      setDialog(null);
+      return true;
+    } catch (error) {
+      push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" });
+      return false;
+    }
+  }
+
+  return (
+    <div className="min-w-0 space-y-2 py-4 first:pt-0 last:pb-0">
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="text-sm font-medium text-foreground">{param.label}</p>
+        {param.isDefault ? <Badge tone="warning">Valeur par défaut, à confirmer</Badge> : <Badge tone="success">Arrêtée</Badge>}
+      </div>
+      <p className="whitespace-pre-line break-words rounded-lg bg-surface-muted/60 p-3 text-sm text-foreground">{param.value || "-"}</p>
+      <HelpText>{param.note}</HelpText>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          aria-label={`Modifier : ${param.label}`}
+          onClick={() => {
+            setDraft(param.value);
+            setDialog("edit");
+          }}
+        >
+          <Pencil className="h-4 w-4" aria-hidden="true" /> Modifier
+        </Button>
+        {!param.isDefault && (
+          <Button size="sm" variant="ghost" onClick={() => setDialog("reset")}>
+            Revenir à la valeur par défaut
+          </Button>
+        )}
+      </div>
+      <FormModal
+        open={dialog === "edit"}
+        onClose={() => setDialog(null)}
+        title="Modifier le texte"
+        description="Ce texte est affiché aux candidats."
+        submitLabel="Enregistrer"
+        canSubmit={draft.trim() !== param.value}
+        onSubmit={async () => {
+          await save(draft);
+        }}
+      >
+        <Label htmlFor={id}>{param.label}</Label>
+        <Textarea id={id} rows={5} value={draft} onChange={(e) => setDraft(e.target.value)} />
+        <HelpText>{param.note}</HelpText>
+      </FormModal>
+      <KyuConfirmModal
+        open={dialog === "reset"}
+        onClose={() => setDialog(null)}
+        title="Revenir à la valeur par défaut ?"
+        description={param.label}
+        confirmLabel="Confirmer le retour à la valeur par défaut"
+        onConfirm={() => save("")}
+      >
+        <p className="whitespace-pre-line break-words text-sm text-muted-foreground">
+          Le texte arrêté sera remplacé par : « {param.default} »
+        </p>
+      </KyuConfirmModal>
+    </div>
   );
 }
 

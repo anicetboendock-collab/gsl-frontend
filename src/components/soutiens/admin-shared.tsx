@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Download, Mail, Upload } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import type { Option } from "@/lib/soutiens";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FormModal } from "@/components/admin/motif-modal";
 import { useToast } from "@/components/ui/toast";
 import { formatDateTime } from "@/components/public-forms/admin-kit";
 
@@ -110,11 +111,15 @@ export function PiecesPanel({
   onChanged: () => void;
 }) {
   const { push } = useToast();
-  const [busy, setBusy] = useState(false);
+  const [dialog, setDialog] = useState<"request" | "upload" | null>(null);
   const [category, setCategory] = useState(pieces[0]?.value ?? "");
   const [note, setNote] = useState("");
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | undefined>();
+  const [fileError, setFileError] = useState<string | undefined>();
   const labels = Object.fromEntries(pieces.map((p) => [p.value, p.label]));
+  const lastRequest = requestedAt
+    ? `Dernière demande : ${formatDateTime(requestedAt)} (une nouvelle demande remplace le lien précédent).`
+    : "Aucune demande envoyée.";
 
   async function open(documentId: string) {
     try {
@@ -126,35 +131,39 @@ export function PiecesPanel({
   }
 
   async function request() {
-    setBusy(true);
     try {
       await apiClient.post(`${basePath}/demande-pieces`, { message: note.trim() });
       push({ variant: "success", title: "Lien de dépôt envoyé au déposant" });
       setNote("");
+      setDialog(null);
       onChanged();
     } catch (error) {
       push({ variant: "error", title: "Envoi impossible", description: errorMessage(error) });
-    } finally {
-      setBusy(false);
     }
   }
 
-  async function upload(file: File | undefined) {
-    if (!file) return;
+  async function upload() {
+    if (!file) {
+      setFileError("Choisissez le fichier à ajouter.");
+      return;
+    }
     const form = new FormData();
     form.append("categorie", category);
     form.append("file", file);
-    setBusy(true);
     try {
       await apiClient.upload(`${basePath}/pieces`, form);
       push({ variant: "success", title: "Pièce ajoutée" });
+      setDialog(null);
       onChanged();
     } catch (error) {
       push({ variant: "error", title: "Ajout impossible", description: errorMessage(error) });
-    } finally {
-      setBusy(false);
-      if (fileRef.current) fileRef.current.value = "";
     }
+  }
+
+  function openUpload() {
+    setFile(undefined);
+    setFileError(undefined);
+    setDialog("upload");
   }
 
   return (
@@ -178,34 +187,53 @@ export function PiecesPanel({
         </ul>
       )}
       {!locked && (
-        <div className="grid gap-3 rounded-lg border border-border p-3 sm:grid-cols-2">
-          <div className="min-w-0 sm:col-span-2">
-            <Label htmlFor={`${basePath}-note`}>Précision jointe à la demande (facultatif)</Label>
-            <Textarea id={`${basePath}-note`} rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
-            <p className="mt-1 text-xs text-muted-foreground">
-              {requestedAt ? `Dernière demande : ${formatDateTime(requestedAt)} (une nouvelle demande remplace le lien précédent).` : "Aucune demande envoyée."}
-            </p>
-          </div>
-          <div className="sm:col-span-2">
-            <Button size="sm" variant="outline" disabled={busy} onClick={request}>
+        <div className="space-y-2">
+          <p className="text-xs text-muted-foreground">{lastRequest}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={() => setDialog("request")}>
               <Mail className="h-4 w-4" aria-hidden /> Demander les pièces au déposant
             </Button>
+            <Button size="sm" variant="outline" onClick={openUpload}>
+              <Upload className="h-4 w-4" aria-hidden /> Ajouter une pièce reçue
+            </Button>
           </div>
-          <ChoiceSelect id={`${basePath}-cat`} label="Ajouter une pièce reçue par un autre canal" options={pieces} value={category} onChange={setCategory} allowEmpty={false} />
-          <div className="flex min-w-0 items-end">
-            <label className="sr-only" htmlFor={`${basePath}-file`}>
-              Fichier
-            </label>
-            <input
-              ref={fileRef}
-              id={`${basePath}-file`}
-              type="file"
-              disabled={busy}
-              className="block w-full min-w-0 text-sm"
-              onChange={(e) => void upload(e.target.files?.[0])}
-            />
-            <Upload className="ml-2 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-          </div>
+          <FormModal
+            open={dialog === "request"}
+            onClose={() => setDialog(null)}
+            title="Demander les pièces au déposant"
+            description="Un lien de dépôt est envoyé au déposant."
+            submitLabel="Envoyer la demande"
+            onSubmit={request}
+          >
+            <Label htmlFor={`${basePath}-note`}>Précision jointe à la demande (facultatif)</Label>
+            <Textarea id={`${basePath}-note`} rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
+            <HelpText>{lastRequest}</HelpText>
+          </FormModal>
+          <FormModal
+            open={dialog === "upload"}
+            onClose={() => setDialog(null)}
+            title="Ajouter une pièce reçue par un autre canal"
+            submitLabel="Ajouter la pièce"
+            onSubmit={upload}
+          >
+            <div className="space-y-4">
+              <ChoiceSelect id={`${basePath}-cat`} label="Catégorie de la pièce" options={pieces} value={category} onChange={setCategory} allowEmpty={false} />
+              <div className="min-w-0">
+                <Label htmlFor={`${basePath}-file`}>Fichier</Label>
+                <input
+                  id={`${basePath}-file`}
+                  type="file"
+                  className="block w-full min-w-0 text-sm"
+                  aria-invalid={fileError ? true : undefined}
+                  onChange={(e) => {
+                    setFile(e.target.files?.[0]);
+                    setFileError(undefined);
+                  }}
+                />
+                <FieldError message={fileError} />
+              </div>
+            </div>
+          </FormModal>
         </div>
       )}
     </div>
