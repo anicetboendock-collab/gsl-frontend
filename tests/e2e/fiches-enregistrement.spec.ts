@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { loginViaUi, makeTestUser, acceptTermsOnRegistration, ADMIN_CREDENTIALS } from "../support/auth";
+import { loginViaUi, makeTestUser, nextRegistrationStep, acceptTermsOnRegistration, ADMIN_CREDENTIALS } from "../support/auth";
 import { newIsolatedSession } from "../support/context";
 import { makeValidPdf } from "../support/pdf";
 import { throttle } from "../support/rate-limit";
@@ -88,9 +88,11 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   await page.goto("/inscription?profil=chercheur-independant");
   await expect(page.locator("#role")).toHaveValue("RESEARCHER");
   await expect(page.getByText("vous compléterez votre fiche d'enregistrement FE-GCL-ETUDIANT-2026 dans votre espace")).toBeVisible();
+  await nextRegistrationStep(page);
   await page.locator("#fullName").fill(user.fullName);
   await page.locator("#email").fill(user.email);
   await page.locator("#phone").fill("+243812345678");
+  await nextRegistrationStep(page);
   await page.locator("#password").fill(user.password);
   await acceptTermsOnRegistration(page);
   await throttle("register", 6, 70_000);

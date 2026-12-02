@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { loginViaUi, makeTestUser, ADMIN_CREDENTIALS, ROLE_DASHBOARD } from "../support/auth";
+import { loginViaUi, makeTestUser, nextRegistrationStep, ADMIN_CREDENTIALS, ROLE_DASHBOARD } from "../support/auth";
 import { newIsolatedSession, BASE_URL } from "../support/context";
 import { throttle } from "../support/rate-limit";
 
@@ -18,12 +18,14 @@ test("détenteur : inscription, accord de confidentialité, fiche, appariement e
   // --- 1. Inscription : profil preselectionne par ?profil=detenteur, consentement obligatoire --------
   await page.goto("/inscription?profil=detenteur");
   await expect(page.locator("#role")).toHaveValue("TECH_HOLDER");
+  await nextRegistrationStep(page);
   await page.locator("#fullName").fill(user.fullName);
   await page.locator("#email").fill(user.email);
   await page.locator("#phone").fill("+51987654321");
   await page.locator("#organization").fill("Procédés Andins E2E");
   await page.locator("#holderType").selectOption("INDUSTRIAL_COMPANY");
   await page.locator("#country").fill("Pérou");
+  await nextRegistrationStep(page);
   await page.locator("#password").fill(user.password);
   await expect(page.locator("#acceptTerms")).not.toBeChecked(); // jamais pre-cochee
   await page.getByRole("button", { name: "Créer mon compte" }).click();

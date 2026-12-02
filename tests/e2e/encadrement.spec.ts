@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { registerAndLogin, loginViaUi, ROLE_DASHBOARD } from "../support/auth";
+import { registerAndLogin, loginViaUi, nextRegistrationStep, ROLE_DASHBOARD } from "../support/auth";
 import { newIsolatedSession } from "../support/context";
 import { createValidatedStudent } from "../support/kyu";
 import { makeValidPdf, TEST_PASSWORD, uniqueEmail } from "../support/pdf";
@@ -87,6 +87,7 @@ test("a student picks a supervisor, invites a research centre, both accept, then
   await expect(centre.page.locator("#role")).toBeDisabled();
   await centre.page.locator("#fullName").fill("Dr. Responsable LHE");
   await centre.page.locator("#email").fill(centerEmail);
+  await nextRegistrationStep(centre.page);
   await centre.page.locator("#password").fill(TEST_PASSWORD);
   // Case « J'accepte les Conditions d'utilisation et la Politique de confidentialité » (obligatoire, non pré-cochée).
   await centre.page.locator("#acceptTerms").check();

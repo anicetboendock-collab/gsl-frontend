@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { makeTestUser, registerViaUi, fillLoginForm, loginViaUi, ROLE_DASHBOARD } from "../support/auth";
+import { makeTestUser, registerViaUi, nextRegistrationStep, fillLoginForm, loginViaUi, ROLE_DASHBOARD } from "../support/auth";
 import { TEST_PASSWORD } from "../support/pdf";
 import { createValidatedStudent } from "../support/kyu";
 
@@ -63,7 +63,10 @@ test("rejects a weak password on registration", async ({ page }) => {
   const user = makeTestUser("STUDENT", "weakpw");
   await page.goto("/inscription");
   await page.locator("#role").selectOption(user.role);
+  await nextRegistrationStep(page);
   await page.locator("#email").fill(user.email);
+  await page.locator("#phone").fill("+243812345678");
+  await nextRegistrationStep(page);
   await page.locator("#acceptDataPolicy").check();
   await page.locator("#acceptTerms").check();
   await page.locator("#acceptPolicies").check(); // dossier v7.5 : politiques acceptees en ligne

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { ADMIN_CREDENTIALS, loginViaUi, makeTestUser } from "../support/auth";
+import { ADMIN_CREDENTIALS, loginViaUi, makeTestUser, nextRegistrationStep } from "../support/auth";
 import { BASE_URL, newIsolatedSession } from "../support/context";
 import { invitationLinkFor } from "../support/encadrement";
 import { throttle } from "../support/rate-limit";
@@ -58,9 +58,11 @@ test("institution : invitation par l'administration, verrou « institution publi
   await expect(page.locator("#fullName")).toHaveValue(user.fullName);
   await page.locator("#email").fill(user.email);
   await page.locator("#phone").fill("+243812345678");
+  await nextRegistrationStep(page);
   await page.locator("#password").fill(user.password);
-  // Consentement obligatoire (case non pre-cochee) : le bouton reste inactif sans elle.
-  await expect(page.getByRole("button", { name: "Créer mon compte" })).toBeDisabled();
+  // Consentement obligatoire (case non pre-cochee) : sans elle, la demande n'est pas envoyee.
+  await page.getByRole("button", { name: "Créer mon compte" }).click();
+  await expect(page.getByText("Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité.")).toBeVisible();
   await page.locator("#acceptTerms").check();
   await page.locator("#acceptPolicies").check(); // dossier v7.5 : politiques acceptees en ligne
   await throttle("register", 6, 70_000);

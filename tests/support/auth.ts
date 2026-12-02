@@ -62,17 +62,24 @@ export function makeTestUser(role: TestRole, prefix = "test"): TestUser {
   };
 }
 
+/** Passe a l'etape suivante de la modale d'inscription (le dernier bouton devient « Créer mon compte »). */
+export async function nextRegistrationStep(page: Page): Promise<void> {
+  await page.getByRole("dialog").getByRole("button", { name: "Suivant" }).click();
+}
+
 /**
- * Remplit et soumet le formulaire d'inscription ; attend l'ecran de confirmation.
+ * Remplit et soumet le formulaire d'inscription (modale a etapes) ; attend l'ecran de confirmation.
  * STUDENT : formulaire de l'etape 1 du KYU (e-mail, telephone, mot de passe,
  * politique de donnees) ; le compte reste inactif jusqu'a la validation du dossier.
  */
 export async function registerViaUi(page: Page, user: TestUser): Promise<void> {
   await page.goto("/inscription");
   await page.locator("#role").selectOption(user.role);
+  await nextRegistrationStep(page);
   if (user.role === "STUDENT") {
     await page.locator("#email").fill(user.email);
     await page.locator("#phone").fill("+243812345678");
+    await nextRegistrationStep(page);
     await page.locator("#password").fill(user.password);
     await page.locator("#acceptDataPolicy").check();
     await acceptTermsOnRegistration(page);
@@ -97,6 +104,7 @@ export async function registerViaUi(page: Page, user: TestUser): Promise<void> {
   if (user.role === "RESEARCH_CENTER" || (user.role === "TECH_HOLDER" && user.organization)) {
     await page.locator("#organization").fill(user.organization ?? `Laboratoire E2E ${Date.now()}`);
   }
+  await nextRegistrationStep(page);
   await page.locator("#password").fill(user.password);
   await acceptTermsOnRegistration(page);
   // Espace proactivement les inscriptions pour ne jamais declencher le rate

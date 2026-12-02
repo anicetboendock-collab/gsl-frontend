@@ -1,7 +1,7 @@
 import { test, expect, type Page, type Browser } from "@playwright/test";
-import { makeTestUser, registerViaUi, fillLoginForm, loginViaUi } from "../support/auth";
+import { makeTestUser, registerViaUi, nextRegistrationStep, fillLoginForm, loginViaUi } from "../support/auth";
 import { BASE_URL } from "../support/context";
-import { makeValidPdf, TEST_PASSWORD } from "../support/pdf";
+import { makeValidPdf } from "../support/pdf";
 import { createArbitrageAccounts, sessionFor } from "../support/arbitrage-accounts";
 import { cookieConsentStorageState } from "../support/cookie-consent";
 import {
@@ -66,16 +66,16 @@ test.describe("KYU — inscription et accès", () => {
   test("e-mail jetable refusé à la saisie ; sans confirmation de l'e-mail, ni connexion ni étape 2", async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto("/inscription");
+    await nextRegistrationStep(page); // profil « Étudiant » par defaut
     await page.locator("#email").fill("quelquun@mailinator.com");
     await page.locator("#phone").click();
     await expect(page.getByText("Les adresses e-mail jetables ne sont pas acceptées")).toBeVisible();
     await page.locator("#phone").fill("+243812345678");
-    await page.locator("#password").fill(TEST_PASSWORD);
-    await page.locator("#acceptDataPolicy").check();
-    await page.locator("#acceptTerms").check();
-    await page.locator("#acceptPolicies").check(); // dossier v7.5 : politiques acceptees en ligne
-    await page.getByRole("button", { name: "Créer mon compte" }).click();
-    await expect(page.getByText("Vérifiez votre boîte mail")).not.toBeVisible();
+    // L'adresse jetable bloque le passage a l'etape suivante : ni mot de passe, ni creation de compte.
+    await nextRegistrationStep(page);
+    await expect(page.getByText("Les adresses e-mail jetables ne sont pas acceptées")).toBeVisible();
+    await expect(page.locator("#password")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Créer mon compte" })).toHaveCount(0);
     // Controle a la saisie par la liste locale du serveur (sous-domaines compris).
     const check = await page.request.get("/api/v1/kyu/verification-email?email=x@sub.yopmail.com");
     expect((await check.json()).data.disposable).toBe(true);

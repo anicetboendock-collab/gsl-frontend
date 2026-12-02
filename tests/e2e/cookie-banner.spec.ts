@@ -45,7 +45,8 @@ test("les deux boutons ont la même visibilité et le refus est mémorisé", asy
 });
 
 test("« Accepter » est mémorisé et ne dépose aucun cookie de mesure d'audience", async ({ page, context }) => {
-  await page.goto("/connexion");
+  // Pas /connexion : sa modale recouvre le bandeau.
+  await page.goto("/");
   await page.getByTestId("cookie-banner").getByRole("button", { name: "Accepter" }).click();
   await expect(page.getByTestId("cookie-banner")).toBeHidden();
   const cookies = await context.cookies();

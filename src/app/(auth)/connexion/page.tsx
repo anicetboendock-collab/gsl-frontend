@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { withNext } from "@/components/auth/registration-logic";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ShieldCheck } from "lucide-react";
@@ -34,17 +35,36 @@ function LoginForm() {
   const invalidateSession = useInvalidateSession();
   const [needsMfa, setNeedsMfa] = useState(false);
   const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
+  const [lockedMessage, setLockedMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const {
     register,
     handleSubmit,
     setValue,
+    setFocus,
+    unregister,
     formState: { errors },
   } = useForm<LoginInput>({ resolver: zodResolver(loginSchema) });
 
+  // Double authentification : le curseur passe sur le champ du code des qu'il apparait.
+  useEffect(() => {
+    if (needsMfa && !submitting) setFocus("mfaCode");
+  }, [needsMfa, submitting, setFocus]);
+
+  // Autre adresse : le code demande et les messages concernaient le compte precedent.
+  function resetAccountState() {
+    setUnverifiedEmail(null);
+    setLockedMessage(null);
+    if (needsMfa) {
+      setNeedsMfa(false);
+      unregister("mfaCode");
+    }
+  }
+
   async function onSubmit(values: LoginInput) {
     setSubmitting(true);
+    setLockedMessage(null);
     try {
       await apiClient.post("/auth/login", values);
       invalidateSession();
@@ -60,6 +80,8 @@ function LoginForm() {
         setUnverifiedEmail(values.email);
         push({ title: "Adresse e-mail non confirmée", description: error.message, variant: "warning" });
       } else if (error instanceof ApiClientError && error.code === "ACCOUNT_LOCKED") {
+        // Message du serveur, garde a l'ecran (la notification disparait seule).
+        setLockedMessage(error.message);
         push({ title: "Compte verrouillé", description: error.message, variant: "error" });
       } else if (error instanceof ApiClientError) {
         push({ title: "Connexion impossible", description: error.message, variant: "error" });
@@ -83,7 +105,7 @@ function LoginForm() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         <div>
           <Label htmlFor="email">Adresse email</Label>
-          <Input id="email" type="email" autoComplete="email" {...register("email")} />
+          <Input id="email" type="email" autoComplete="email" {...register("email", { onChange: resetAccountState })} />
           <FieldError message={errors.email?.message} />
         </div>
 
@@ -118,6 +140,12 @@ function LoginForm() {
         setValue("password", "Decouverte!2026#GCL");
       }} />
 
+      {lockedMessage && (
+        <div role="alert" className="mt-5 rounded-xl bg-danger/10 p-4 text-sm text-foreground" data-testid="account-locked">
+          {lockedMessage}
+        </div>
+      )}
+
       {unverifiedEmail && (
         <div role="alert" className="mt-5 rounded-xl bg-warning/10 p-4 text-sm">
           <p className="text-foreground">
@@ -129,17 +157,12 @@ function LoginForm() {
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Pas encore de compte ?{" "}
-        <Link href={signupHref(searchParams.get("next"))} className="font-medium text-primary hover:underline">
+        <Link href={withNext("/inscription", searchParams.get("next"))} className="font-medium text-primary hover:underline">
           Rejoindre le programme
         </Link>
       </p>
     </Modal>
   );
-}
-
-/** Le retour demande (ex. formulaire Elle Fournit 2027) est conserve a travers l'inscription. */
-function signupHref(next: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? `/inscription?next=${encodeURIComponent(next)}` : "/inscription";
 }
 
 function OfflineHelperBox({ onQuickLogin }: { onQuickLogin: (email: string) => void }) {
