@@ -164,7 +164,9 @@ export async function middleware(req: NextRequest) {
   const redirectTo = (path: string) => NextResponse.redirect(publicUrl(path, req.headers, req.nextUrl.origin));
 
   // --- Gestion du mode HORS-LIGNE (Backend Django non lance ou injoignable) ---
-  const backendOnline = await isBackendReachable();
+  // Developpement seulement : ce mode accorde l'acces d'apres un cookie de profil fictif, sans jeton.
+  // En production il n'est jamais active, meme si l'API ne repond pas (refus par defaut).
+  const backendOnline = process.env.NODE_ENV === "production" || (await isBackendReachable());
 
   if (!backendOnline) {
     const activeMock = getSelectedMockProfile(req);

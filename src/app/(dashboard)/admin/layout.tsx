@@ -48,6 +48,8 @@ import { FileSpreadsheet } from "lucide-react";
 import { Briefcase } from "lucide-react";
 import { UsersRound } from "lucide-react";
 import { DashboardShell, type DashboardNavItem } from "@/components/layout/dashboard-shell";
+import { useSession } from "@/hooks/use-session";
+import { canAccessPath } from "@/lib/role-routes";
 // Lot 1 (Sujets) : rubriques ajoutees seulement si le module est ouvert (SUJETS_ENABLED).
 import { useWithSujetsNav } from "@/components/sujets/use-sujets";
 // Lot 3b (Sujets) : tableau de suivi et campagnes d'invitation, ajoutes seulement si le module est ouvert.
@@ -135,8 +137,11 @@ const NAV_ITEMS: DashboardNavItem[] = [
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const navItems = useWithSujetsNav(NAV_ITEMS, "admin"); // Lot 1
   useWithSujetsSuiviNav(navItems, NAV_ITEMS); // Lot 3b
+  // /admin/sujets/suivi est ouvert a d'autres roles internes : leur menu ne propose que ce qu'ils peuvent ouvrir.
+  const { roles } = useSession();
+  const visibleItems = navItems.filter((item) => canAccessPath(item.href.split("?")[0]!, roles));
   return (
-    <DashboardShell roleLabel="Administration" navItems={navItems}>
+    <DashboardShell roleLabel="Administration" navItems={visibleItems}>
       {children}
     </DashboardShell>
   );

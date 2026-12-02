@@ -297,7 +297,9 @@ export function deniedRedirectPath(pathname: string, roles: readonly Role[]): st
     const target = spaces.map((space) => `${space}${rest}`).find((path) => path !== pathname && canAccessPath(path, roles));
     if (target) return target;
   }
-  return roles.length > 0 ? dashboardPathForRole(roles[0]) : "/";
+  // Un role inconnu du front (jeton plus recent) n'a pas d'espace ici : accueil public.
+  const known = roles.find((role) => role in ROLE_DASHBOARD);
+  return known ? ROLE_DASHBOARD[known] : "/";
 }
 
 /** Retourne la page de connexion si `role` est absent (utilisateur non authentifie). */
@@ -308,6 +310,15 @@ export function dashboardPathForRole(role?: SessionRole["role"]): string {
 
 /** Parcours KYU du demandeur (KYU-INS-11) : seule destination tant que le dossier n'est pas valide. */
 export const KYU_APPLICANT_PATH = "/kyu";
+
+/**
+ * `next` n'est suivi que s'il reste sur le site : chemin relatif a la racine, sans `//`, sans barre
+ * oblique inversee ni caractere de controle (le navigateur lit « /\hote » ou « /<tab>/hote » comme une
+ * adresse externe : redirection ouverte).
+ */
+function isLocalPath(next: string): boolean {
+  return next.startsWith("/") && !next.startsWith("//") && !/[\\\x00-\x1f]/.test(next);
+}
 
 /**
  * Destination apres connexion : le parcours KYU pour un etudiant dont le
@@ -322,7 +333,8 @@ export function postLoginPath(
   user: { roles: SessionRole[]; kyu?: { required: boolean } } | null | undefined,
   next?: string | null,
 ): string {
-  if (user?.kyu?.required) return next?.startsWith(KYU_APPLICANT_PATH + "/") ? next : KYU_APPLICANT_PATH;
-  if (next && next.startsWith("/") && !next.startsWith("//")) return next;
+  const local = next && isLocalPath(next) ? next : null;
+  if (user?.kyu?.required) return local?.startsWith(KYU_APPLICANT_PATH + "/") ? local : KYU_APPLICANT_PATH;
+  if (local) return local;
   return dashboardPathForRole(user?.roles[0]?.role);
 }
