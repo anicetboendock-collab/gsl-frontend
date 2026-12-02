@@ -50,7 +50,9 @@ test("a donneur d'ordre submits a problem, admin publishes it, a student finds i
   await loginViaUi(admin.page, ADMIN_CREDENTIALS.email, ADMIN_CREDENTIALS.password, ROLE_DASHBOARD.ADMIN);
   await admin.page.goto(`/admin/problematiques/${problemId}`);
   await expect(admin.page.getByText(title)).toBeVisible({ timeout: 15_000 });
+  await admin.page.getByRole("button", { name: "Prendre une décision" }).click();
   await admin.page.locator("#decision").selectOption("PUBLISHED");
+  await admin.page.locator("#comment").fill("Publication validée après relecture (e2e).");
   await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByText("Décision enregistrée")).toBeVisible({ timeout: 10_000 });
   await admin.context.close();

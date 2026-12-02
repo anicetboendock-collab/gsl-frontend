@@ -9,7 +9,8 @@ import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Label, Textarea } from "@/components/ui/form-fields";
+import { FieldError, Label, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { AttestationTable } from "@/components/arbitrage/lso-public";
@@ -35,6 +36,8 @@ export default function AdminIndexLsoPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [ask, setAsk] = useState<{ action: IndexActionEntry["action"]; label: string } | null>(null);
+  const [motifTouched, setMotifTouched] = useState(false);
 
   async function call(key: string, path: string, body?: unknown, success = "Enregistré") {
     setBusy(key);
@@ -54,8 +57,21 @@ export default function AdminIndexLsoPage() {
 
   const pending = state.pending;
   const mine = pending && pending.requestedById === user?.id;
-  const request = (action: IndexActionEntry["action"], label: string) =>
-    call(action, "/arbitrage/index/activation", { action, reason }, label);
+  // Le motif est demandé dans une modale ; il est obligatoire (10 caractères) pour une désactivation.
+  const motifNeeded = ask?.action === "DEACTIVATE";
+  const motifInvalid = motifNeeded && reason.trim().length < 10;
+  const openAsk = (action: IndexActionEntry["action"], label: string) => {
+    setReason("");
+    setMotifTouched(false);
+    setAsk({ action, label });
+  };
+  async function confirmAsk() {
+    if (!ask) return;
+    setMotifTouched(true);
+    if (motifInvalid) return;
+    await call(ask.action, "/arbitrage/index/activation", { action: ask.action, reason }, ask.label);
+    setAsk(null);
+  }
 
   return (
     <div className="space-y-8">
@@ -63,6 +79,35 @@ export default function AdminIndexLsoPage() {
         title="Index public des Licences Sociales d'Opérer"
         description="Activation manuelle à double validation, répétition de la veille, publication et retrait des attestations LSO."
       />
+
+      {!state.published && (
+        <div role="note" className="rounded-xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground" data-testid="index-closed-note">
+          L&apos;index public n&apos;est pas ouvert : le premier index est prévu le 30 juin 2028. Avant cette date, seule la répétition est possible ; aucune
+          attestation GCL-LSO ne peut être publiée.
+        </div>
+      )}
+
+      <Modal
+        open={ask !== null}
+        onClose={() => setAsk(null)}
+        locked={busy !== null}
+        title="Demander l'action sur l'index"
+        description={ask ? `${ask.label.replace(/ demandée$/, "")} : une seconde validation par un autre compte est requise.` : undefined}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setAsk(null)} disabled={busy !== null} className="text-muted-foreground">
+              Annuler
+            </Button>
+            <Button onClick={() => void confirmAsk()} loading={busy !== null}>
+              Envoyer la demande
+            </Button>
+          </>
+        }
+      >
+        <Label htmlFor="index-motif">{motifNeeded ? "Motif (obligatoire, 10 caractères minimum)" : "Motif (facultatif)"}</Label>
+        <Textarea id="index-motif" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} aria-invalid={motifTouched && motifInvalid ? true : undefined} />
+        <FieldError message={motifTouched && motifInvalid ? "Indiquez le motif de la désactivation (10 caractères au moins)." : undefined} />
+      </Modal>
 
       <Card>
         <CardHeader>
@@ -106,28 +151,24 @@ export default function AdminIndexLsoPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="max-w-xl">
-                <Label htmlFor="index-motif">Motif (obligatoire pour une désactivation)</Label>
-                <Textarea id="index-motif" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
-              </div>
               <div className="flex flex-wrap gap-2">
                 {!state.published && (
-                  <Button onClick={() => request("ACTIVATE", "Activation demandée")} loading={busy === "ACTIVATE"} disabled={!state.activationAllowed}>
+                  <Button onClick={() => openAsk("ACTIVATE", "Activation demandée")} loading={busy === "ACTIVATE"} disabled={!state.activationAllowed}>
                     <Globe2 className="h-4 w-4" /> Demander l&apos;ouverture de l&apos;index
                   </Button>
                 )}
                 {!state.published && !state.rehearsal && (
-                  <Button variant="outline" onClick={() => request("REHEARSAL_START", "Répétition demandée")} loading={busy === "REHEARSAL_START"}>
+                  <Button variant="outline" onClick={() => openAsk("REHEARSAL_START", "Répétition demandée")} loading={busy === "REHEARSAL_START"}>
                     <Clapperboard className="h-4 w-4" /> Demander une répétition
                   </Button>
                 )}
                 {state.rehearsal && (
-                  <Button variant="outline" onClick={() => request("REHEARSAL_END", "Répétition terminée")} loading={busy === "REHEARSAL_END"}>
+                  <Button variant="outline" onClick={() => openAsk("REHEARSAL_END", "Répétition terminée")} loading={busy === "REHEARSAL_END"}>
                     <Clapperboard className="h-4 w-4" /> Terminer la répétition
                   </Button>
                 )}
                 {state.published && (
-                  <Button variant="danger" onClick={() => request("DEACTIVATE", "Désactivation demandée")} loading={busy === "DEACTIVATE"}>
+                  <Button variant="danger" onClick={() => openAsk("DEACTIVATE", "Désactivation demandée")} loading={busy === "DEACTIVATE"}>
                     <PowerOff className="h-4 w-4" /> Demander la désactivation
                   </Button>
                 )}

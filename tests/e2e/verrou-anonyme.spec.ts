@@ -33,7 +33,9 @@ test("un verrou anonyme apparaît comme « Entreprise confidentielle » dans le 
   await admin.page.goto(`/admin/problematiques/${problemId}`);
   // L'administration voit le nom reel.
   await expect(admin.page.getByText(owner.fullName).first()).toBeVisible({ timeout: 15_000 });
+  await admin.page.getByRole("button", { name: "Prendre une décision" }).click();
   await admin.page.locator("#decision").selectOption("PUBLISHED");
+  await admin.page.locator("#comment").fill("Publication validée après relecture (e2e).");
   await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByText("Décision enregistrée")).toBeVisible({ timeout: 10_000 });
   await admin.context.close();

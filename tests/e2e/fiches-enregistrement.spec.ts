@@ -178,12 +178,16 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   await expect(detail).toContainText("FE-GCL-ETUDIANT-2026");
   await expect(detail).toContainText("Chimie des procédés");
   await expect(detail).toContainText("cv.pdf");
-  await admin.page.locator("#decision-RECEVABLE").check();
-  await admin.page.locator("#fiche-review-filiere_confirmee").fill("Chimie / Environnement");
-  await admin.page.locator("#fiche-review-jalon-J1").check();
-  await admin.page.locator("#review-follow-up").fill("Orientation vers un binôme Ingénierie / Mines.");
-  await admin.page.locator("#review-message").fill("Bienvenue dans la Voie Recherche.");
-  await admin.page.getByTestId("fiche-review-submit").click();
+  await admin.page.getByTestId("fiche-review-open").click();
+  const review = admin.page.getByRole("dialog");
+  await review.locator("#decision-RECEVABLE").check();
+  await review.getByRole("button", { name: "Suivant" }).click();
+  await review.locator("#fiche-review-filiere_confirmee").fill("Chimie / Environnement");
+  await review.locator("#fiche-review-jalon-J1").check();
+  await review.getByRole("button", { name: "Suivant" }).click();
+  await review.locator("#review-follow-up").fill("Orientation vers un binôme Ingénierie / Mines.");
+  await review.locator("#review-message").fill("Bienvenue dans la Voie Recherche.");
+  await review.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByTestId("fiche-review")).toContainText("Historique des décisions", { timeout: 15_000 });
   await expect(detail.getByText("Recevable").first()).toBeVisible();
 

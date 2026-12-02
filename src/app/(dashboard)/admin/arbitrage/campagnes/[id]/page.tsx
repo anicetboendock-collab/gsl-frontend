@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { HelpText, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { CampaignStatusBadge } from "@/components/arbitrage/badges";
 import { PolygonPreview } from "@/components/arbitrage/polygon-editor";
 import { errorMessage, useCampaign } from "@/components/arbitrage/queries";
@@ -173,6 +174,7 @@ function Surveyors({ campaignId, assigned }: { campaignId: string; assigned: { i
   const queryClient = useQueryClient();
   const [surveyorId, setSurveyorId] = useState("");
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   const candidates = useQuery({
     queryKey: ["arbitrage", "enqueteurs", "comptes"],
     queryFn: async () => (await apiClient.get<{ id: string; fullName: string; email: string }[]>("/admin/users?role=FIELD_SURVEYOR")).data ?? [],
@@ -185,6 +187,7 @@ function Surveyors({ campaignId, assigned }: { campaignId: string; assigned: { i
       await apiClient.post(`/collecte/campagnes/${campaignId}/enqueteurs`, { surveyorId });
       push({ title: "Enquêteur affecté", variant: "success" });
       setSurveyorId("");
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "campagnes", campaignId] });
     } catch (err) {
       push({ title: "Affectation impossible", description: errorMessage(err), variant: "error" });
@@ -211,23 +214,43 @@ function Surveyors({ campaignId, assigned }: { campaignId: string; assigned: { i
             ))}
           </ul>
         )}
-        <div className="flex flex-wrap items-end gap-3 border-t border-border pt-4">
-          <div className="w-80">
-            <Label htmlFor="surveyor">Enquêteur de brigade</Label>
-            <Select id="surveyor" value={surveyorId} onChange={(e) => setSurveyorId(e.target.value)}>
-              <option value="">Choisir…</option>
-              {available.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.fullName} ({u.email})
-                </option>
-              ))}
-            </Select>
-            <HelpText>Comptes ayant le rôle « Enquêteur de brigade » (Administration › Utilisateurs).</HelpText>
-          </div>
-          <Button onClick={assign} loading={busy} disabled={!surveyorId}>
-            <UserPlus className="h-4 w-4" /> Affecter
+        <div className="border-t border-border pt-4">
+          <Button onClick={() => setOpen(true)} data-testid="surveyor-open">
+            <UserPlus className="h-4 w-4" /> Affecter un enquêteur
           </Button>
         </div>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          locked={busy}
+          size="sm"
+          title="Affecter un enquêteur de brigade"
+          description="Il pourra synchroniser des formulaires pour cette campagne."
+          footer={
+            <>
+              <Button variant="ghost" onClick={() => setOpen(false)} disabled={busy} className="text-muted-foreground">
+                Annuler
+              </Button>
+              <Button onClick={assign} loading={busy} disabled={!surveyorId}>
+                <UserPlus className="h-4 w-4" /> Affecter
+              </Button>
+            </>
+          }
+        >
+          <Label htmlFor="surveyor">Enquêteur de brigade</Label>
+          <Select id="surveyor" value={surveyorId} onChange={(e) => setSurveyorId(e.target.value)}>
+            <option value="">Choisir…</option>
+            {available.map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.fullName} ({u.email})
+              </option>
+            ))}
+          </Select>
+          {candidates.isLoading && <HelpText>Chargement des comptes…</HelpText>}
+          {candidates.isError && <HelpText>Liste des enquêteurs indisponible pour l&apos;instant.</HelpText>}
+          {!candidates.isLoading && !candidates.isError && available.length === 0 && <HelpText>Aucun enquêteur disponible à affecter.</HelpText>}
+          <HelpText>Comptes ayant le rôle « Enquêteur de brigade » (Administration › Utilisateurs).</HelpText>
+        </Modal>
       </CardContent>
     </Card>
   );

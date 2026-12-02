@@ -27,7 +27,9 @@ async function acceptRequest(page: Page, listPath: string, candidate: string) {
 }
 
 async function decide(page: Page, decision: string) {
+  await page.getByRole("button", { name: "Prendre une décision" }).click();
   await page.locator("#decision").selectOption(decision);
+  await page.locator("#comment, #decisionComment").fill("Décision prise après relecture (e2e).");
   await page.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(page.getByText("Décision enregistrée")).toBeVisible({ timeout: 10_000 });
 }
@@ -195,11 +197,14 @@ test("admin adds a public guichet resource, anyone downloads it, then admin remo
   const section = admin.page.getByTestId("guichet-resources-admin");
   await expect(section).toBeVisible({ timeout: 15_000 });
   const resourceTitle = `Modele de note E2E ${Date.now()}`;
-  await section.locator("#resource-title").fill(resourceTitle);
-  await section
+  // Le formulaire d'ajout s'ouvre en modale (hors de la section) depuis le bouton « Ajouter une ressource ».
+  await section.getByRole("button", { name: "Ajouter une ressource" }).click();
+  const dialog = admin.page.getByRole("dialog");
+  await dialog.locator("#resource-title").fill(resourceTitle);
+  await dialog
     .locator("#resource-file")
     .setInputFiles({ name: "modele-note.pdf", mimeType: "application/pdf", buffer: await makeValidPdf("Modele de note") });
-  await section.getByRole("button", { name: "Ajouter la ressource" }).click();
+  await dialog.getByRole("button", { name: "Ajouter la ressource" }).click();
   await expect(admin.page.getByText("Ressource ajoutée")).toBeVisible({ timeout: 15_000 });
   await expect(section.getByText(resourceTitle)).toBeVisible();
 

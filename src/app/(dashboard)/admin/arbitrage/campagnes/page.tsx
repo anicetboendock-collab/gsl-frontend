@@ -7,9 +7,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, PlusCircle } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { CampaignStatusBadge, PageHeader } from "@/components/arbitrage/badges";
 import { PolygonEditor, type GeoPolygon } from "@/components/arbitrage/polygon-editor";
@@ -26,14 +27,20 @@ export default function AdminCampagnesPage() {
         title="Campagnes IAC"
         description="Baromètre citoyen d'acceptabilité communautaire : périmètre de la concession, chefferies, brigades et règles de recevabilité. L'IAC n'est jamais saisi : il est calculé sur une campagne close et recevable."
         action={
-          !creating && (
-            <Button onClick={() => setCreating(true)}>
-              <PlusCircle className="h-4 w-4" /> Nouvelle campagne
-            </Button>
-          )
+          <Button onClick={() => setCreating(true)}>
+            <PlusCircle className="h-4 w-4" /> Nouvelle campagne
+          </Button>
         }
       />
       {creating && <CreateCampaign onCancel={() => setCreating(false)} />}
+      {campaigns.isError && (
+        <div role="alert" className="space-y-2 rounded-xl border border-danger/40 bg-surface p-4 text-sm">
+          <p className="font-medium text-foreground">Impossible de charger les campagnes.</p>
+          <Button variant="outline" size="sm" onClick={() => void campaigns.refetch()}>
+            Réessayer
+          </Button>
+        </div>
+      )}
       <Card>
         <CardContent className="pt-5">
           {campaigns.isLoading ? (
@@ -93,16 +100,29 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const chefferies = form.chefferies
+  const chefferiesList = () =>
+    form.chefferies
       .split(/[\n,;]/)
       .map((c) => c.trim())
       .filter(Boolean);
-    if (!form.entityId) return setError("Choisissez la concession (donneur d'ordre).");
-    if (form.title.trim().length < 5) return setError("Intitulé : 5 caractères au moins.");
-    if (!polygon) return setError("Le périmètre de la campagne est requis.");
-    if (chefferies.length === 0) return setError("Au moins une chefferie est requise.");
+  const check = (message: string | null) => {
+    setError(message ?? undefined);
+    return message === null;
+  };
+  const checkIdentity = () => {
+    if (!form.entityId) return check("Choisissez la concession (donneur d'ordre).");
+    if (form.title.trim().length < 5) return check("Intitulé : 5 caractères au moins.");
+    return check(null);
+  };
+  const checkPerimeter = () => {
+    if (!polygon) return check("Le périmètre de la campagne est requis.");
+    if (chefferiesList().length === 0) return check("Au moins une chefferie est requise.");
+    return check(null);
+  };
+
+  async function submit() {
+    const chefferies = chefferiesList();
+    if (!checkIdentity() || !checkPerimeter()) return;
     setError(undefined);
     setBusy(true);
     try {
@@ -129,14 +149,34 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
     }
   }
 
+  const grid = (children: React.ReactNode) => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {error && (
+        <div className="sm:col-span-2">
+          <FieldError message={error} />
+        </div>
+      )}
+      {children}
+    </div>
+  );
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Nouvelle campagne</CardTitle>
-        <CardDescription>Les formulaires hors périmètre, trop imprécis (GPS), sans photos ou en doublon sont refusés à la synchronisation.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+    <MultiStepModal
+      open
+      onClose={onCancel}
+      size="lg"
+      title="Nouvelle campagne"
+      description="Les formulaires hors périmètre, trop imprécis (GPS), sans photos ou en doublon sont refusés à la synchronisation."
+      submitLabel="Créer la campagne"
+      submitting={busy}
+      onSubmit={submit}
+      steps={[
+        {
+          id: "identite",
+          label: "Concession et période",
+          validate: checkIdentity,
+          content: grid(
+            <>
           <div>
             <Label htmlFor="c-entity">Concession (donneur d&apos;ordre)</Label>
             <Select id="c-entity" value={form.entityId} onChange={set("entityId")}>
@@ -164,6 +204,15 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
             <Label htmlFor="c-supervisor">Organisme superviseur indépendant</Label>
             <Input id="c-supervisor" value={form.supervisorOrganization} onChange={set("supervisorOrganization")} />
           </div>
+            </>,
+          ),
+        },
+        {
+          id: "perimetre",
+          label: "Périmètre",
+          validate: checkPerimeter,
+          content: grid(
+            <>
           <div className="sm:col-span-2">
             <Label htmlFor="c-chefferies">Chefferies</Label>
             <Textarea id="c-chefferies" className="min-h-[64px]" value={form.chefferies} onChange={set("chefferies")} placeholder="Kawama, Musompo, Mutshatsha" />
@@ -173,6 +222,14 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
             <p className="mb-1.5 text-sm font-medium text-foreground">Périmètre de la concession</p>
             <PolygonEditor onChange={setPolygon} />
           </div>
+            </>,
+          ),
+        },
+        {
+          id: "regles",
+          label: "Règles de recevabilité",
+          content: grid(
+            <>
           <div>
             <Label htmlFor="c-households">Ménages minimum</Label>
             <Input id="c-households" type="number" min={1} value={form.minHouseholds} onChange={set("minHouseholds")} />
@@ -189,19 +246,10 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
             <Label htmlFor="c-photos">Photos minimum par formulaire</Label>
             <Input id="c-photos" type="number" min={0} max={10} value={form.minPhotos} onChange={set("minPhotos")} />
           </div>
-          <div className="flex gap-2 sm:col-span-2">
-            <FieldError message={error} />
-          </div>
-          <div className="flex gap-2 sm:col-span-2">
-            <Button type="submit" loading={busy}>
-              Créer la campagne
-            </Button>
-            <Button type="button" variant="ghost" onClick={onCancel}>
-              Annuler
-            </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+            </>,
+          ),
+        },
+      ]}
+    />
   );
 }
