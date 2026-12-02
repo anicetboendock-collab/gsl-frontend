@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Building2, Search, Save, CheckCircle2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -86,11 +86,14 @@ export function StepUniversity({
   config,
   editable,
   onSaved,
+  registerSave,
 }: {
   dossier: KyuApplicantDossier;
   config: KyuConfiguration;
   editable: boolean;
   onSaved: () => void;
+  /** Permet à la modale du parcours d'enregistrer l'étape (« Suivant »). Renvoie vrai si l'étape est complète. */
+  registerSave?: (save: (() => Promise<boolean>) | null) => void;
 }) {
   const { push } = useToast();
   const setDossier = useSetDossier();
@@ -140,7 +143,8 @@ export function StepUniversity({
     return e;
   }
 
-  async function save() {
+  async function save(): Promise<boolean> {
+    if (!editable) return dossier.steps[4]?.complete ?? false;
     const e = validate();
     setErrors(e);
     let newUniversity: Record<string, unknown> | undefined;
@@ -149,7 +153,7 @@ export function StepUniversity({
       setFicheErrors(fe);
       if (Object.keys(fe).length) {
         push({ title: "Complétez la fiche de l'établissement", variant: "warning" });
-        return;
+        return false;
       }
       newUniversity = {
         name: fiche.name.trim(),
@@ -166,7 +170,7 @@ export function StepUniversity({
         phone: fiche.phone.trim(),
       };
     }
-    if (Object.keys(e).length) return;
+    if (Object.keys(e).length) return false;
     setSaving(true);
     try {
       const body: Record<string, unknown> = {
@@ -184,6 +188,7 @@ export function StepUniversity({
       setSelected(res.data?.academic.university ?? selected);
       push({ title: "Parcours enregistré", variant: "success" });
       onSaved();
+      return res.data?.steps[4]?.complete ?? false;
     } catch (err) {
       const message =
         err instanceof ApiClientError && err.code === "KYU_STEP_LOCKED"
@@ -192,10 +197,16 @@ export function StepUniversity({
             ? "Une donnée est invalide. Vérifiez vos saisies."
             : errorMessage(err);
       push({ title: "Enregistrement impossible", description: message, variant: "error" });
+      return false;
     } finally {
       setSaving(false);
     }
   }
+
+  useEffect(() => {
+    registerSave?.(save);
+    return () => registerSave?.(null);
+  });
 
   const setF = (k: keyof Fiche) => (e: { target: { value: string } }) => setFiche((f) => ({ ...f, [k]: e.target.value }));
 

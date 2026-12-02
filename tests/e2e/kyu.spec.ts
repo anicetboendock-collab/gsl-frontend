@@ -241,8 +241,9 @@ test.describe("KYU — parcours complet", () => {
       await page.getByRole("button", { name: "Enregistrer" }).click();
       await expect(page.getByTestId("step-2")).toHaveAttribute("data-complete", "true", { timeout: 15_000 });
 
-      // Etape 3 : recto / verso par la camera.
-      await page.getByTestId("step-3").click();
+      // Etape 3 : recto / verso par la camera. « Suivant » ne passe que si le serveur dit l'etape 2 complete.
+      await page.getByRole("button", { name: "Suivant" }).click();
+      await expect(page.getByTestId("step-panel-3")).toBeVisible();
       await acceptPhoto(page, "piece-ID_FRONT-1");
       await acceptPhoto(page, "piece-ID_BACK-1");
       await expect(page.getByTestId("step-3")).toHaveAttribute("data-complete", "true", { timeout: 15_000 });
@@ -266,7 +267,8 @@ test.describe("KYU — parcours complet", () => {
       await expect(page.getByTestId("step-5")).toHaveAttribute("data-complete", "true", { timeout: 15_000 });
 
       // Etape 6 : carte (camera), attestation et releves (PDF admis).
-      await page.getByTestId("step-6").click();
+      await page.getByRole("button", { name: "Suivant" }).click();
+      await expect(page.getByTestId("step-panel-6")).toBeVisible();
       await acceptPhoto(page, "piece-STUDENT_CARD_FRONT-1");
       await acceptPhoto(page, "piece-STUDENT_CARD_BACK-1");
       const pdf = await makeValidPdf("Attestation de fréquentation");
@@ -286,6 +288,10 @@ test.describe("KYU — parcours complet", () => {
       await page.locator("#kyu-declaration").check();
       await page.locator("#kyu-submit-totp").fill(await freshTotp(secret, used));
       await page.getByRole("button", { name: "Soumettre mon dossier" }).click();
+      // Action irreversible : modale de confirmation avant l'envoi.
+      const confirm = page.getByRole("dialog", { name: "Soumettre votre dossier ?" });
+      await expect(confirm).toBeVisible();
+      await confirm.getByRole("button", { name: "Confirmer la soumission" }).click();
       await expect(page).toHaveURL(/\/kyu\/statut/, { timeout: 20_000 });
       await expect(page.getByTestId("kyu-status")).toContainText("Dossier soumis, en cours de traitement");
       // Lecture seule : plus de modification possible.
@@ -371,8 +377,14 @@ test.describe("KYU — revue humaine", () => {
     const alerts = p.getByTestId("alert");
     for (let i = 0; i < (await alerts.count()); i++) {
       const alert = alerts.nth(i);
-      await alert.getByRole("textbox").fill("Examinée lors du test de bout en bout.");
       await alert.getByRole("button", { name: "Maintenir l'alerte" }).click();
+      const examen = p.getByRole("dialog", { name: "Maintenir l'alerte" });
+      // Motif obligatoire : 10 caracteres au moins.
+      await examen.getByLabel("Commentaire d'examen de l'alerte").fill("Court");
+      await examen.getByRole("button", { name: "Enregistrer le maintien" }).click();
+      await expect(examen.getByText("au moins 10 caractères")).toBeVisible();
+      await examen.getByLabel("Commentaire d'examen de l'alerte").fill("Examinée lors du test de bout en bout.");
+      await examen.getByRole("button", { name: "Enregistrer le maintien" }).click();
       await expect(alert.getByText("Maintenue")).toBeVisible({ timeout: 10_000 });
     }
 
@@ -394,9 +406,13 @@ test.describe("KYU — revue humaine", () => {
 
     // Proposition de rejet : motif code + commentaire.
     await p.getByRole("button", { name: "Proposer un rejet" }).click();
+    const rejet = p.getByRole("dialog", { name: "Proposer le rejet du dossier" });
+    // Sans motif code ni commentaire de 10 caracteres, rien n'est envoye.
+    await rejet.getByRole("button", { name: "Proposer le rejet" }).click();
+    await expect(rejet.getByText("Choisissez le motif interne du rejet.")).toBeVisible();
     await p.locator("#reject-reason").selectOption("INVALID_DOCUMENT");
     await p.getByLabel("Commentaire du rejet").fill("Pièce d'identité illisible, numéro non vérifiable.");
-    await p.getByRole("button", { name: "Proposer le rejet" }).click();
+    await rejet.getByRole("button", { name: "Proposer le rejet" }).click();
     await expect(p).toHaveURL(/\/kyu-revue$/, { timeout: 15_000 });
 
     // Le demandeur ne voit toujours que « soumis » : le rejet n'est pas effectif.
@@ -413,6 +429,9 @@ test.describe("KYU — revue humaine", () => {
     await expect(sup.page.getByTestId("counter-validation")).toContainText("Rejet");
     await expect(sup.page.getByTestId("same-agent")).toHaveCount(0);
     await sup.page.getByTestId("counter-validation").getByRole("button", { name: "Confirmer" }).click();
+    const contre = sup.page.getByRole("dialog", { name: "Confirmer la décision proposée" });
+    await contre.getByLabel("Commentaire de contre-validation").fill("Rejet confirmé après relecture du dossier.");
+    await contre.getByRole("button", { name: "Confirmer la décision" }).click();
     await expect(sup.page.getByTestId("dossier-status")).toHaveText("Rejeté", { timeout: 15_000 });
 
     // Message generique, sans motif ; recours possible.
