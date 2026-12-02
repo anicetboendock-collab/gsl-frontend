@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal, MotifModal } from "@/components/admin/motif-modal";
 
 interface EventSummary {
   id: string;
@@ -53,11 +54,11 @@ function InvitationsView() {
   const [eventId, setEventId] = useState(params.get("evenement") ?? "");
   const [status, setStatus] = useState("PENDING");
 
-  const { data: events, isLoading: loadingEvents } = useQuery({
+  const { data: events, isLoading: loadingEvents, isError: eventsError } = useQuery({
     queryKey: ["admin", "invitations", "evenements"],
     queryFn: async () => (await apiClient.get<EventSummary[]>("/admin/invitations/evenements")).data ?? [],
   });
-  const { data: requests, isLoading } = useQuery({
+  const { data: requests, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "invitations", eventId, status],
     queryFn: async () => (await apiClient.get<InvitationRequest[]>(`/admin/invitations${query({ eventId, status })}`)).data ?? [],
   });
@@ -71,7 +72,8 @@ function InvitationsView() {
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" data-testid="invitation-events">
         {loadingEvents && <Skeleton className="h-24" />}
-        {!loadingEvents && (events ?? []).length === 0 && (
+        {eventsError && <EmptyState title="Événements indisponibles" description="La liste des événements n'a pas pu être chargée." />}
+        {!loadingEvents && !eventsError && (events ?? []).length === 0 && (
           <EmptyState title="Aucun événement" description="Les événements sont créés depuis l'agenda." />
         )}
         {(events ?? []).map((event) => (
@@ -127,7 +129,18 @@ function InvitationsView() {
 
       <div className="space-y-3" data-testid="invitation-requests">
         {isLoading && <Skeleton className="h-24" />}
-        {!isLoading && (requests ?? []).length === 0 && (
+        {isError && (
+          <EmptyState
+            title="Chargement impossible"
+            description="Les demandes n'ont pas pu être récupérées."
+            action={
+              <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
+        )}
+        {!isLoading && !isError && (requests ?? []).length === 0 && (
           <EmptyState title="Aucune demande" description="Aucune demande ne correspond aux filtres." />
         )}
         {(requests ?? []).map((request) => (
@@ -142,8 +155,9 @@ function RequestCard({ request }: { request: InvitationRequest }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
+  const [dialog, setDialog] = useState<"accepter" | "refuser" | null>(null);
 
-  async function decide(decision: "ACCEPTED" | "REFUSED") {
+  async function decide(decision: "ACCEPTED" | "REFUSED"): Promise<void> {
     setBusy(true);
     try {
       await apiClient.post(`/admin/invitations/${request.id}/decision`, { decision });
@@ -153,6 +167,7 @@ function RequestCard({ request }: { request: InvitationRequest }) {
         variant: "success",
       });
       void queryClient.invalidateQueries({ queryKey: ["admin", "invitations"] });
+      setDialog(null);
     } catch (error) {
       push({ title: "Décision impossible", description: errorMessage(error), variant: "error" });
     } finally {
@@ -181,10 +196,10 @@ function RequestCard({ request }: { request: InvitationRequest }) {
         </div>
         {request.status === "PENDING" && !request.anonymizedAt ? (
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => decide("ACCEPTED")} loading={busy}>
+            <Button size="sm" onClick={() => setDialog("accepter")} disabled={busy}>
               Accepter et envoyer l&apos;invitation
             </Button>
-            <Button size="sm" variant="outline" onClick={() => decide("REFUSED")} disabled={busy}>
+            <Button size="sm" variant="outline" onClick={() => setDialog("refuser")} disabled={busy}>
               Refuser
             </Button>
           </div>
@@ -192,6 +207,30 @@ function RequestCard({ request }: { request: InvitationRequest }) {
           request.decidedAt && <p className="text-xs text-muted-foreground">Décision du {formatDateTime(request.decidedAt)}</p>
         )}
       </CardContent>
+      <FormModal
+        open={dialog === "accepter"}
+        onClose={() => setDialog(null)}
+        title="Accepter la demande"
+        description={`Demande ${request.reference}`}
+        size="sm"
+        submitLabel="Accepter et envoyer l'invitation"
+        onSubmit={() => decide("ACCEPTED")}
+      >
+        <p className="text-sm text-foreground">
+          L&apos;invitation nominative pour « {request.eventName} » part par courriel à{" "}
+          <span className="break-all font-medium">{request.email}</span>. Cet envoi ne peut pas être annulé.
+        </p>
+      </FormModal>
+      <MotifModal
+        open={dialog === "refuser"}
+        onClose={() => setDialog(null)}
+        title="Refuser la demande"
+        description={`Demande ${request.reference}. Une réponse courtoise est envoyée au demandeur ; la décision est définitive.`}
+        confirmLabel="Refuser la demande"
+        danger
+        help="Au moins 10 caractères. L'API n'a pas de champ pour ce motif : il n'est pas transmis. Consignez-le dans votre suivi interne."
+        onConfirm={() => decide("REFUSED")}
+      />
     </Card>
   );
 }

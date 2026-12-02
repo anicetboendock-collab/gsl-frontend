@@ -18,9 +18,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal, MotifModal } from "@/components/admin/motif-modal";
+import { motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
 import { downloadFromApi } from "./use-engineer";
 
 const SECTEURS: [string, string][] = [
@@ -155,7 +157,9 @@ function DossierList({ onOpen }: { onOpen: (id: string) => void }) {
       {query.isLoading ? (
         <Skeleton className="h-64" />
       ) : query.isError || !data ? (
-        <p className="text-sm text-danger">{errorMessage(query.error)}</p>
+        <p role="alert" className="text-sm text-danger">
+          Les fiches PME n&apos;ont pas pu être chargées : {errorMessage(query.error)}
+        </p>
       ) : data.items.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aucun dossier ne correspond.</p>
       ) : (
@@ -384,6 +388,9 @@ function PmePanel() {
   const [onlyExcluded, setOnlyExcluded] = useState(false);
   const [form, setForm] = useState({ rccm: "", raisonSociale: "", motif: "" });
   const [busy, setBusy] = useState(false);
+  const [excluding, setExcluding] = useState(false);
+  const [motifTouched, setMotifTouched] = useState(false);
+  const [lifting, setLifting] = useState<PmeCard | null>(null);
   const query = useQuery({
     queryKey: ["reserve-admin", "pme", onlyExcluded],
     queryFn: async () =>
@@ -393,15 +400,17 @@ function PmePanel() {
       },
   });
 
-  async function setExclusion(rccm: string, exclue: boolean, motif: string, raisonSociale?: string) {
+  async function setExclusion(rccm: string, exclue: boolean, motif: string, raisonSociale?: string): Promise<boolean> {
     setBusy(true);
     try {
       await apiClient.post(`${RESERVE_ADMIN_API}/pme/exclusion`, { rccm, exclue, motif, ...(raisonSociale ? { raisonSociale } : {}) });
       await queryClient.invalidateQueries({ queryKey: ["reserve-admin"] });
       push({ title: exclue ? "PME exclue" : "Exclusion levée", variant: "success" });
       setForm({ rccm: "", raisonSociale: "", motif: "" });
+      return true;
     } catch (e) {
       push({ title: "Opération impossible", description: errorMessage(e), variant: "error" });
+      return false;
     } finally {
       setBusy(false);
     }
@@ -418,6 +427,33 @@ function PmePanel() {
             Recommandation jugée fausse ou de complaisance : les nouvelles recommandations de la PME sont bloquées. Motif obligatoire,
             journalisé.
           </p>
+          <Button
+            variant="danger"
+            size="sm"
+            onClick={() => {
+              setMotifTouched(false);
+              setExcluding(true);
+            }}
+          >
+            <Ban className="h-4 w-4" aria-hidden />
+            Exclure une PME
+          </Button>
+        </CardContent>
+      </Card>
+      <FormModal
+        open={excluding}
+        onClose={() => setExcluding(false)}
+        title="Exclure une PME"
+        description="Les nouvelles recommandations de la PME seront bloquées. La décision est journalisée."
+        submitLabel="Exclure"
+        canSubmit={Boolean(form.rccm.trim()) && !busy}
+        onSubmit={async () => {
+          setMotifTouched(true);
+          if (motifError(form.motif)) return;
+          if (await setExclusion(form.rccm.trim(), true, form.motif.trim(), form.raisonSociale.trim())) setExcluding(false);
+        }}
+      >
+        <div className="space-y-3">
           <div className="grid gap-3 md:grid-cols-2">
             <div className="min-w-0">
               <Label htmlFor="ex-rccm">RCCM</Label>
@@ -429,15 +465,31 @@ function PmePanel() {
             </div>
           </div>
           <div>
-            <Label htmlFor="ex-motif">Motif</Label>
-            <Textarea id="ex-motif" rows={2} maxLength={2000} value={form.motif} onChange={(e) => setForm((f) => ({ ...f, motif: e.target.value }))} />
+            <Label htmlFor="ex-motif">Motif (obligatoire, 10 caractères au moins)</Label>
+            <Textarea
+              id="ex-motif"
+              rows={3}
+              maxLength={Math.min(MOTIF_MAX_LENGTH, 2000)}
+              value={form.motif}
+              aria-invalid={motifTouched && motifError(form.motif) ? true : undefined}
+              onChange={(e) => setForm((f) => ({ ...f, motif: e.target.value }))}
+            />
+            <FieldError message={motifTouched ? (motifError(form.motif) ?? undefined) : undefined} />
           </div>
-          <Button variant="danger" size="sm" loading={busy} disabled={!form.rccm.trim() || form.motif.trim().length < 3} onClick={() => setExclusion(form.rccm.trim(), true, form.motif.trim(), form.raisonSociale.trim())}>
-            <Ban className="h-4 w-4" aria-hidden />
-            Exclure
-          </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </FormModal>
+      <MotifModal
+        open={lifting !== null}
+        onClose={() => setLifting(null)}
+        title="Lever l'exclusion"
+        description={lifting ? `${lifting.name} (${lifting.rccm}) pourra de nouveau être recommandée.` : undefined}
+        confirmLabel="Lever l'exclusion"
+        motifLabel="Motif de la levée"
+        help="Au moins 10 caractères. Le motif est journalisé avec la décision."
+        onConfirm={async (motif) => {
+          if (lifting && (await setExclusion(lifting.rccm, false, motif))) setLifting(null);
+        }}
+      />
 
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={onlyExcluded} onChange={(e) => setOnlyExcluded(e.target.checked)} />
@@ -448,7 +500,7 @@ function PmePanel() {
       ) : query.isError || !query.data ? (
         <p className="text-sm text-danger">{errorMessage(query.error)}</p>
       ) : query.data.items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Aucune fiche PME.</p>
+        <p className="text-sm text-muted-foreground">{onlyExcluded ? "Aucune PME n'est exclue." : "Aucune fiche PME."}</p>
       ) : (
         <Card>
           <CardContent className="overflow-x-auto pt-5">
@@ -476,10 +528,7 @@ function PmePanel() {
                             variant="ghost"
                             size="sm"
                             disabled={busy}
-                            onClick={() => {
-                              const motif = window.prompt("Motif de la levée de l'exclusion");
-                              if (motif && motif.trim().length >= 3) void setExclusion(p.rccm, false, motif.trim());
-                            }}
+                            onClick={() => setLifting(p)}
                           >
                             Lever l&apos;exclusion
                           </Button>

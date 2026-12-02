@@ -27,6 +27,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal, MotifModal } from "@/components/admin/motif-modal";
+import { appendMotifToNotes } from "@/lib/admin-motif";
 
 /**
  * Note GCL-SITE-2026-11-CAR : candidatures du formulaire de la page « Carrières et engagement ». Espace réservé à
@@ -52,7 +54,7 @@ function CandidaturesView() {
   });
   const [openId, setOpenId] = useState<string | null>(params.get("id"));
   const qs = query(filters);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "carrieres", qs],
     queryFn: async () =>
       (
@@ -153,7 +155,18 @@ function CandidaturesView() {
       </div>
       <div className="space-y-3">
         {isLoading && <Skeleton className="h-24" />}
-        {!isLoading && (data?.items ?? []).length === 0 && (
+        {isError && (
+          <EmptyState
+            title="Chargement impossible"
+            description="Les candidatures n'ont pas pu être récupérées."
+            action={
+              <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                Réessayer
+              </Button>
+            }
+          />
+        )}
+        {!isLoading && !isError && (data?.items ?? []).length === 0 && (
           <EmptyState
             title="Aucune candidature"
             description="Aucune candidature ne correspond aux filtres."
@@ -224,7 +237,8 @@ function CandidatureDetailPanel({ id }: { id: string }) {
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [notes, setNotes] = useState<string | null>(null);
-  const { data: c, isLoading } = useQuery({
+  const [dialog, setDialog] = useState<"notes" | "refus" | "accord" | null>(null);
+  const { data: c, isLoading, isError } = useQuery({
     queryKey: ["admin", "carrieres", "detail", id],
     queryFn: async () =>
       (
@@ -233,22 +247,31 @@ function CandidatureDetailPanel({ id }: { id: string }) {
         )
       ).data,
   });
+  if (isError) return <p className="m-4 text-sm text-danger">Ce dossier n&apos;a pas pu être chargé.</p>;
   if (isLoading || !c) return <Skeleton className="m-4 h-32" />;
   const locked = Boolean(c.anonymiseLe);
   const currentNotes = notes ?? c.notesInternes;
 
-  async function update(body: Record<string, unknown>, title: string) {
+  /** Envoie une ou plusieurs modifications dans l'ordre (chacune au format habituel de la route). */
+  async function update(
+    bodies: Record<string, unknown> | Record<string, unknown>[],
+    title: string,
+  ): Promise<boolean> {
     setBusy(true);
     try {
-      await apiClient.patch(`/admin/carrieres/candidatures/${id}`, body);
+      for (const body of Array.isArray(bodies) ? bodies : [bodies]) {
+        await apiClient.patch(`/admin/carrieres/candidatures/${id}`, body);
+      }
       push({ title, variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["admin", "carrieres"] });
+      return true;
     } catch (error) {
       push({
         title: "Modification impossible",
         description: errorMessage(error),
         variant: "error",
       });
+      return false;
     } finally {
       setBusy(false);
     }
@@ -348,9 +371,11 @@ function CandidatureDetailPanel({ id }: { id: string }) {
             id={`statut-${id}`}
             value={c.statut}
             disabled={locked || busy}
-            onChange={(e) =>
-              update({ statut: e.target.value }, "Statut enregistré")
-            }
+            onChange={(e) => {
+              // Un refus de candidature exige un motif : on passe par la modale.
+              if (e.target.value === "NON_RETENUE") setDialog("refus");
+              else void update({ statut: e.target.value }, "Statut enregistré");
+            }}
           >
             {Object.entries(STATUTS_CANDIDATURE).map(([value, label]) => (
               <option key={value} value={value}>
@@ -360,47 +385,84 @@ function CandidatureDetailPanel({ id }: { id: string }) {
           </Select>
         </div>
         <div className="min-w-0">
-          <Label htmlFor={`notes-${id}`}>Notes internes</Label>
-          <Textarea
-            id={`notes-${id}`}
-            maxLength={5000}
-            disabled={locked}
-            value={currentNotes}
-            onChange={(e) => setNotes(e.target.value)}
-          />
+          <p className="text-sm font-medium text-foreground">Notes internes</p>
+          <p className="mt-1 whitespace-pre-line break-words rounded-xl bg-surface-muted/60 p-3 text-sm text-foreground">
+            {c.notesInternes || "Aucune note."}
+          </p>
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button
           variant="outline"
           size="sm"
-          disabled={locked || busy || currentNotes === c.notesInternes}
-          onClick={() =>
-            update({ notesInternes: currentNotes }, "Notes enregistrées")
-          }
+          disabled={locked || busy}
+          onClick={() => setDialog("notes")}
         >
-          Enregistrer les notes
+          Modifier les notes
         </Button>
         <Button
           variant="outline"
           size="sm"
           disabled={locked || busy}
-          onClick={() => {
-            if (
-              window.confirm(
-                "Le candidat a-t-il donné par écrit un nouvel accord pour être conservé douze mois de plus dans le vivier ?",
-              )
-            ) {
-              void update(
-                { renouvelerAccord: true },
-                "Conservation prolongée de douze mois",
-              );
-            }
-          }}
+          onClick={() => setDialog("accord")}
         >
           Nouvel accord du candidat : conserver 12 mois de plus
         </Button>
       </div>
+      <FormModal
+        open={dialog === "notes"}
+        onClose={() => setDialog(null)}
+        title="Notes internes"
+        description={`Candidature ${c.reference}`}
+        submitLabel="Enregistrer les notes"
+        canSubmit={currentNotes !== c.notesInternes}
+        onSubmit={async () => {
+          if (await update({ notesInternes: currentNotes }, "Notes enregistrées")) setDialog(null);
+        }}
+      >
+        <Label htmlFor={`notes-${id}`}>Notes internes</Label>
+        <Textarea
+          id={`notes-${id}`}
+          maxLength={5000}
+          rows={6}
+          value={currentNotes}
+          onChange={(e) => setNotes(e.target.value)}
+        />
+      </FormModal>
+      <FormModal
+        open={dialog === "accord"}
+        onClose={() => setDialog(null)}
+        title="Conserver le dossier douze mois de plus"
+        size="sm"
+        submitLabel="Oui, prolonger la conservation"
+        onSubmit={async () => {
+          if (await update({ renouvelerAccord: true }, "Conservation prolongée de douze mois")) setDialog(null);
+        }}
+      >
+        <p className="text-sm text-foreground">
+          Le candidat a-t-il donné par écrit un nouvel accord pour être conservé douze mois de plus dans le vivier ?
+          Ne confirmez que si c&apos;est le cas.
+        </p>
+      </FormModal>
+      <MotifModal
+        open={dialog === "refus"}
+        onClose={() => setDialog(null)}
+        title="Ne pas retenir la candidature"
+        description={`Candidature ${c.reference}. Le statut passe à « Non retenue ».`}
+        confirmLabel="Marquer non retenue"
+        motifLabel="Motif"
+        danger
+        onConfirm={async (motif) => {
+          const ok = await update(
+            [
+              { notesInternes: appendMotifToNotes(c.notesInternes, "Non retenue", motif) },
+              { statut: "NON_RETENUE" },
+            ],
+            "Statut enregistré",
+          );
+          if (ok) setDialog(null);
+        }}
+      />
     </CardContent>
   );
 }

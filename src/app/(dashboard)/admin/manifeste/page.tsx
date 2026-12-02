@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { FormModal, MotifModal } from "@/components/admin/motif-modal";
 
 type Status = "PENDING_EMAIL" | "CONFIRMED" | "VALIDATED" | "REJECTED";
 
@@ -72,7 +73,7 @@ const TONE: Record<Status, "warning" | "muted" | "success" | "danger"> = {
  */
 export default function AdminManifestePage() {
   const [tab, setTab] = useState<Status>("CONFIRMED");
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["admin", "manifeste", tab],
     queryFn: async () =>
       (await apiClient.get<{ counts: Record<Status, number>; items: Signature[] }>(`/admin/manifeste/signatures?status=${tab}`)).data!,
@@ -104,10 +105,20 @@ export default function AdminManifestePage() {
           </button>
         ))}
       </div>
-      {isError && <EmptyState title="Chargement impossible" description="Réessayez dans quelques instants." />}
+      {isError && (
+        <EmptyState
+          title="Chargement impossible"
+          description="Les signatures n'ont pas pu être récupérées."
+          action={
+            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+              Réessayer
+            </Button>
+          }
+        />
+      )}
       {isLoading ? (
         <Skeleton className="h-40 w-full" />
-      ) : data && data.items.length === 0 ? (
+      ) : isError ? null : data && data.items.length === 0 ? (
         <EmptyState title="Aucune signature" description="Aucune signature n'a ce statut." />
       ) : (
         <ul className="space-y-4">
@@ -152,8 +163,7 @@ function SignatureCard({ signature: s }: { signature: Signature }) {
   const queryClient = useQueryClient();
   const [identity, setIdentity] = useState(false);
   const [note, setNote] = useState("");
-  const [reason, setReason] = useState("");
-  const [rejecting, setRejecting] = useState(false);
+  const [dialog, setDialog] = useState<"valider" | "refuser" | null>(null);
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin", "manifeste"] });
 
   const validate = useMutation({
@@ -165,7 +175,7 @@ function SignatureCard({ signature: s }: { signature: Signature }) {
     onError: (error) => push({ variant: "error", title: "Validation impossible", description: errorMessage(error) }),
   });
   const reject = useMutation({
-    mutationFn: () => apiClient.post(`/admin/manifeste/signatures/${s.id}/rejeter`, { reason }),
+    mutationFn: (reason: string) => apiClient.post(`/admin/manifeste/signatures/${s.id}/rejeter`, { reason }),
     onSuccess: () => {
       push({ variant: "success", title: "Signature refusée" });
       refresh();
@@ -218,28 +228,8 @@ function SignatureCard({ signature: s }: { signature: Signature }) {
         {s.rejectionReason && <p className="text-sm text-danger">Motif du refus : {s.rejectionReason}</p>}
 
         {s.status === "CONFIRMED" && (
-          <div className="space-y-3 border-t border-border pt-4">
-            {needsIdentity && (
-              <div className="flex items-start gap-3">
-                <input
-                  id={`identite-${s.id}`}
-                  type="checkbox"
-                  checked={identity}
-                  onChange={(e) => setIdentity(e.target.checked)}
-                  className="focus-ring mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-primary"
-                />
-                <label htmlFor={`identite-${s.id}`} className="text-sm text-foreground">
-                  J&apos;ai vérifié l&apos;identité de l&apos;organisation et le mandat du signataire
-                </label>
-              </div>
-            )}
-            <div>
-              <Label htmlFor={`note-${s.id}`}>
-                Note de vérification{needsIdentity ? "" : " (facultative)"}
-              </Label>
-              <Textarea id={`note-${s.id}`} rows={2} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} />
-            </div>
-            <Button onClick={() => validate.mutate()} loading={validate.isPending} disabled={!canValidate} className="w-full sm:w-auto">
+          <div className="border-t border-border pt-4">
+            <Button onClick={() => setDialog("valider")} className="w-full sm:w-auto">
               Valider et publier
             </Button>
           </div>
@@ -247,29 +237,67 @@ function SignatureCard({ signature: s }: { signature: Signature }) {
 
         {s.status !== "REJECTED" && (
           <div className="border-t border-border pt-4">
-            {rejecting ? (
-              <div className="space-y-3">
-                <div>
-                  <Label htmlFor={`motif-${s.id}`}>Motif du refus</Label>
-                  <Textarea id={`motif-${s.id}`} rows={2} maxLength={2000} value={reason} onChange={(e) => setReason(e.target.value)} />
-                </div>
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <Button variant="danger" onClick={() => reject.mutate()} loading={reject.isPending} disabled={reason.trim().length < 5}>
-                    {s.status === "VALIDATED" ? "Retirer la publication" : "Refuser"}
-                  </Button>
-                  <Button variant="ghost" onClick={() => setRejecting(false)}>
-                    Annuler
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <Button variant="outline" size="sm" onClick={() => setRejecting(true)}>
-                {s.status === "VALIDATED" ? "Retirer la publication" : "Refuser"}
-              </Button>
-            )}
+            <Button variant="outline" size="sm" onClick={() => setDialog("refuser")}>
+              {s.status === "VALIDATED" ? "Retirer la publication" : "Refuser"}
+            </Button>
           </div>
         )}
       </CardContent>
+      <FormModal
+        open={dialog === "valider"}
+        onClose={() => setDialog(null)}
+        title="Valider et publier la signature"
+        description={`${s.fullName} figurera parmi les signataires publics. Le courriel et le téléphone ne sont jamais publiés.`}
+        submitLabel="Valider et publier"
+        canSubmit={canValidate}
+        onSubmit={async () => {
+          try {
+            await validate.mutateAsync();
+            setDialog(null);
+          } catch {
+            /* l'erreur est déjà affichée par la mutation */
+          }
+        }}
+      >
+        <div className="space-y-3">
+          {needsIdentity && (
+            <div className="flex items-start gap-3">
+              <input
+                id={`identite-${s.id}`}
+                type="checkbox"
+                checked={identity}
+                onChange={(e) => setIdentity(e.target.checked)}
+                className="focus-ring mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-primary"
+              />
+              <label htmlFor={`identite-${s.id}`} className="text-sm text-foreground">
+                J&apos;ai vérifié l&apos;identité de l&apos;organisation et le mandat du signataire
+              </label>
+            </div>
+          )}
+          <div>
+            <Label htmlFor={`note-${s.id}`}>Note de vérification{needsIdentity ? " (au moins 3 caractères)" : " (facultative)"}</Label>
+            <Textarea id={`note-${s.id}`} rows={3} maxLength={2000} value={note} onChange={(e) => setNote(e.target.value)} />
+          </div>
+        </div>
+      </FormModal>
+      <MotifModal
+        open={dialog === "refuser"}
+        onClose={() => setDialog(null)}
+        title={s.status === "VALIDATED" ? "Retirer la publication" : "Refuser la signature"}
+        description={`${s.fullName}. Le motif est enregistré avec la décision.`}
+        confirmLabel={s.status === "VALIDATED" ? "Retirer la publication" : "Refuser"}
+        motifLabel="Motif du refus"
+        danger
+        help="Au moins 10 caractères."
+        onConfirm={async (motif) => {
+          try {
+            await reject.mutateAsync(motif);
+            setDialog(null);
+          } catch {
+            /* l'erreur est déjà affichée par la mutation */
+          }
+        }}
+      />
     </Card>
   );
 }
