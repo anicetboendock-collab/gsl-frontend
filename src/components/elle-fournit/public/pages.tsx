@@ -18,6 +18,7 @@ import {
   CtaLink,
   CtaRow,
   DataTable,
+  EF_LINK,
   Faq,
   H3,
   Note,
@@ -25,7 +26,7 @@ import {
   Prose,
   Section,
   Steps,
-} from "@/components/public/ui";
+} from "./ef-ui";
 import { ElleFournitCountdown } from "./countdown";
 import { ElleFournitPartnerForm } from "./partner-form";
 import { ElleFournitShell } from "./shell";
@@ -37,9 +38,14 @@ import { SideIllustration } from "@/components/public/visuels";
  * /elle-fournit/partenaires (annexe B), /elle-fournit/acheteurs (bloc 6 et annexe C.2) et /elle-fournit/indice (bloc 7,
  * annexe C.3, chapitre 7 et classeur GCL-EF-CL-2026-01), en français, anglais et chinois. Aucun montant, aucun partenaire
  * non confirmé (ARMP masquée tant que PARTENAIRES_CONFIRMES.elleFournitArmp est faux), jamais l'adresse interne ellefournit@.
+ *
+ * Habillage : voir ./ef-ui.tsx (palette rose et lilas). Contenu, liens et logique inchangés.
  */
 
-const LINK = "font-semibold text-primary underline underline-offset-4";
+const LINK = EF_LINK;
+
+const PILL_BUTTON =
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-[#f3c4d7] bg-white px-5 py-2 text-[0.9375rem] font-semibold text-[#a61e55] transition-colors hover:bg-[#fde4ee] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a61e55]";
 
 /** Lien WhatsApp de la cellule d'écoute : simple lien, sans événement analytique ni paramètre de suivi (note, chapitre 10.2). */
 function EcouteLink() {
@@ -71,9 +77,9 @@ function WhatsAppButton({ t }: { t: EfTexts }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.buttons.whatsappAria}
-      className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md border border-foreground/25 px-4 py-2 text-[0.9375rem] font-semibold text-foreground hover:border-foreground/60"
+      className={PILL_BUTTON}
     >
-      <MessageCircle aria-hidden className="h-4 w-4" /> {t.buttons.whatsapp}
+      <MessageCircle aria-hidden className="h-4 w-4 text-[#d6336c]" /> {t.buttons.whatsapp}
     </a>
   );
 }
@@ -83,7 +89,7 @@ function ContactLine({ t, withEcoute }: { t: EfTexts; withEcoute?: boolean }) {
   const h = t.home;
   return (
     <div
-      className="max-w-3xl space-y-4 text-[1.0625rem] leading-[1.7]"
+      className="max-w-3xl space-y-4 text-[1.0625rem] leading-[1.7] text-[#3d1b32]/90"
       data-testid="ef-contacts"
     >
       <p>
@@ -91,7 +97,7 @@ function ContactLine({ t, withEcoute }: { t: EfTexts; withEcoute?: boolean }) {
         {t.colon}
         <PhoneLink /> · {h.contactSocial}
         {t.colon}
-        <span className="font-semibold">{EF_CONTACT.social}</span>
+        <span className="font-semibold text-[#a61e55]">{EF_CONTACT.social}</span>
       </p>
       {withEcoute && (
         <p>
@@ -101,11 +107,8 @@ function ContactLine({ t, withEcoute }: { t: EfTexts; withEcoute?: boolean }) {
         </p>
       )}
       <CtaRow>
-        <a
-          href={EF_CONTACT.telHref}
-          className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md border border-foreground/25 px-4 py-2 text-[0.9375rem] font-semibold text-foreground hover:border-foreground/60"
-        >
-          <Phone aria-hidden className="h-4 w-4" /> {EF_CONTACT.phone}
+        <a href={EF_CONTACT.telHref} className={PILL_BUTTON}>
+          <Phone aria-hidden className="h-4 w-4 text-[#d6336c]" /> {EF_CONTACT.phone}
         </a>
         <WhatsAppButton t={t} />
       </CtaRow>
@@ -116,15 +119,17 @@ function ContactLine({ t, withEcoute }: { t: EfTexts; withEcoute?: boolean }) {
 function Titled({ items }: { items: { title: string; text: string }[] }) {
   return (
     <ul className="grid max-w-4xl gap-5 md:grid-cols-2">
-      {items.map((item) => (
+      {items.map((item, i) => (
         <li
           key={item.title}
-          className="rounded-lg border border-border bg-surface p-5"
+          className={
+            i % 2 === 0
+              ? "rounded-3xl border border-[#f3c4d7] bg-white p-6 shadow-[0_6px_20px_rgba(214,51,108,0.08)]"
+              : "rounded-3xl border border-[#e0d0f7] bg-[#f6efff] p-6 shadow-[0_6px_20px_rgba(124,77,196,0.08)]"
+          }
         >
-          <H3>{item.title}</H3>
-          <p className="mt-2 text-base leading-relaxed text-foreground/85">
-            {item.text}
-          </p>
+          <H3 className={i % 2 === 0 ? undefined : "text-[#8a3fb8]"}>{item.title}</H3>
+          <p className="mt-2 text-base leading-relaxed text-[#3d1b32]/85">{item.text}</p>
         </li>
       ))}
     </ul>
@@ -165,11 +170,16 @@ function ElleFournitPoster({ lang }: { lang: EfLang }) {
           alt={text.alt}
           width={EF_POSTER.width}
           height={EF_POSTER.height}
-          className="h-auto w-full rounded-lg border border-border shadow-sm"
+          className="h-auto w-full rotate-[1.5deg] rounded-3xl border-4 border-white shadow-[0_18px_40px_rgba(166,30,85,0.22)]"
         />
       </a>
-      <figcaption className="mt-3 text-center text-sm">
-        <a href={EF_POSTER.pdf} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
+      <figcaption className="mt-4 text-center text-sm">
+        <a
+          href={EF_POSTER.pdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#a61e55] underline underline-offset-4 hover:text-[#d6336c]"
+        >
           {text.download}
         </a>
       </figcaption>
@@ -199,7 +209,7 @@ export function ElleFournitHomePage({
       <PageHero
         title={h.title}
         lead={h.lead}
-        intro={<p className="font-semibold text-foreground">{t.projectOf}</p>}
+        intro={<p className="font-semibold text-[#a61e55]">{t.projectOf}</p>}
         art={<ElleFournitPoster lang={lang} />}
       >
         <CtaRow>
@@ -214,7 +224,7 @@ export function ElleFournitHomePage({
         </CtaRow>
         <div className="mt-8">
           {state === "clos" ? (
-            <p className="text-base font-medium text-foreground">
+            <p className="text-base font-medium text-[#a61e55]">
               {t.countdown.closed}
             </p>
           ) : (
@@ -246,7 +256,9 @@ export function ElleFournitHomePage({
         <Titled items={h.categories} />
         <Prose className="mt-8">
           <p>{h.whoText[0]}</p>
-          <p className="font-semibold text-foreground">{h.whoText[1]}</p>
+          <p className="inline-block rounded-full bg-[#fde4ee] px-4 py-2 font-semibold text-[#a61e55]">
+            {h.whoText[1]}
+          </p>
         </Prose>
       </Section>
 
@@ -285,7 +297,7 @@ export function ElleFournitHomePage({
         </Prose>
         <BulletList className="mt-4" items={h.engagements} />
         <Prose className="mt-6">
-          <p className="font-semibold text-foreground">{h.buyersInvitation}</p>
+          <p className="font-semibold text-[#a61e55]">{h.buyersInvitation}</p>
         </Prose>
         <CtaRow className="mt-6">
           <CtaLink href={`${paths.acheteurs}#${EF_FORM_ANCHOR}`} arrow>
@@ -302,7 +314,7 @@ export function ElleFournitHomePage({
         <BulletList className="mt-4" items={h.indexItems} />
         <Prose className="mt-6">
           <p>{h.indexText}</p>
-          <p className="font-semibold text-foreground">{h.indexFirst}</p>
+          <p className="font-semibold text-[#a61e55]">{h.indexFirst}</p>
         </Prose>
         <CtaRow className="mt-6">
           <CtaLink href={paths.indice} variant="outline">
@@ -319,7 +331,7 @@ export function ElleFournitHomePage({
               key={item.title}
               data-testid={index === 2 ? "ef-ecoute" : undefined}
             >
-              <strong className="font-semibold text-foreground">
+              <strong className="font-semibold text-[#a61e55]">
                 {item.title}
               </strong>{" "}
               {index === 2 ? h.ecouteItem(<EcouteLink />) : item.text}
@@ -366,9 +378,10 @@ export function ElleFournitPartnersPage({ lang }: { lang: EfLang }) {
         <Steps
           steps={p.formulas.map((f) => ({ title: f.title, text: f.text }))}
           columns={2}
+          numbered={false}
         />
         <Prose className="mt-10">
-          <p className="font-semibold text-foreground">{p.formulasNote}</p>
+          <p className="font-semibold text-[#a61e55]">{p.formulasNote}</p>
         </Prose>
       </Section>
 
@@ -383,7 +396,7 @@ export function ElleFournitPartnersPage({ lang }: { lang: EfLang }) {
       </Section>
 
       <Section id="comment" title={p.howTitle}>
-        <ol className="max-w-[65ch] list-decimal space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-foreground/90">
+        <ol className="max-w-[65ch] list-decimal space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-[#3d1b32]/90 marker:font-bold marker:text-[#d6336c]">
           {p.how.map((step) => (
             <li key={step}>{step}</li>
           ))}
@@ -421,9 +434,10 @@ export function ElleFournitBuyersPage({ lang }: { lang: EfLang }) {
         <Steps
           steps={b.engagements.map((e) => ({ title: e, text: "" }))}
           columns={3}
+          numbered={false}
         />
         <Prose className="mt-10">
-          <p className="font-semibold text-foreground">
+          <p className="font-semibold text-[#a61e55]">
             {t.home.buyersInvitation}
           </p>
         </Prose>
@@ -504,7 +518,7 @@ export function ElleFournitIndexPage({ lang }: { lang: EfLang }) {
           </CtaLink>
           <Link
             href={EF_PATHS[lang].accueil}
-            className="focus-ring inline-flex min-h-11 items-center px-2 font-semibold text-primary hover:underline"
+            className="inline-flex min-h-11 items-center px-2 font-semibold text-[#a61e55] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a61e55]"
           >
             {t.buttons.retour}
           </Link>

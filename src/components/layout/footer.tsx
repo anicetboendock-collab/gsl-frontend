@@ -73,7 +73,9 @@ export function Footer() {
         <span className='w-1/3 bg-gcl-red' />
         <span className='w-1/3 bg-gcl-yellow' />
       </div>
-      <div className="container tone-ink relative grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:py-20">
+
+      <div className="px-4 tone-ink">
+        <div className=" container relative grid grid-cols-1 gap-x-8 gap-y-12 py-16 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:py-20">
         <div className="sm:col-span-3 lg:col-span-1">
           <Link href="/" className="focus-ring inline-flex rounded-md">
             <GclLogo variant="blanc" height={96} large />
@@ -152,6 +154,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
+      </div>
       </div>
     </footer>
   );
