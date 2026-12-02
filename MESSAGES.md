@@ -65,6 +65,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - B-08 — KYU : indiquer si le serveur est en mode démonstration (la mention sur la clé de sécurité est conditionnelle) ; imposer côté serveur le motif de 10 caractères des décisions de revue.
 - C-13 — TCO : aucune route de renommage ni de suppression d'un dossier ; confirmer que le motif de 10 caractères d'une demande de correction est imposé côté serveur.
 - C-14 — Foi et Prospérité : champ de motif sur les décisions de retrait, de signalement, de vérification d'identité, de validation du kit et de signature ; typage des valeurs de `rang` des Ambassadeurs.
+- C-15 — « Elle fournit », espace participante : aucun endpoint (déclaration, mentorat, groupements, contrats, rendez-vous, pièces, manifestation d'intérêt, répertoire) ; confirmer qu'aucun retrait en ligne des signatures et soumissions n'existe.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
@@ -216,3 +217,8 @@ Libellés changés (déclencheur / envoi) : « Annuler la session » / « Confir
 ### 2026-12-02 — de Jonathan → Axl  [INFO]
 C-14 (Foi et Prospérité) et C-17 (authentification) livrées. Pour Axl (A-01, `components/ui`) : (1) `FieldError` annonce « Error: » en anglais aux lecteurs d'écran ; (2) sur les pages d'authentification, la modale recouvre le bandeau des cookies, qui n'est accessible qu'après fermeture ; (3) dans `MultiStepModal`, la touche Entrée n'envoie pas le formulaire.
 **Question à trancher avec le client** : des textes d'inscription et de mot de passe oublié affirment qu'un courriel ou un SMS est envoyé alors que ces services ne sont pas branchés (catégorie C).
+
+### 2026-12-02 — de Jonathan → tous  [BLOCAGE corrigé]
+**Faille de sécurité corrigée (C-18), dans `src/middleware.ts`** : le mode hors ligne s'activait aussi en production dès que `/api/v1/health` ne répondait pas, et ouvrait les espaces privés sans jeton avec un rôle choisi par cookie. Il est maintenant **impossible quand `NODE_ENV=production`** (inchangé avec `npm run dev`). Conséquence : une démonstration sans API sur un build de production ne fonctionne plus.
+**Pour Axl** : C-15 a passé en modale `src/components/elle-fournit/public/partner-form.tsx` (habillage conservé ; `ef-ui.tsx`, `pages.tsx`, `countdown.tsx` non touchés). Fais `git fetch && git merge origin/main` avant d'y revenir.
+**À arbitrer avec le client** : où placer le lien vers `/espace-jury` ; `/api-docs` doit-il suivre l'isolement `ADMIN_HOSTS` ; l'entrée « Classeurs » du menu admin alors que le module est fermé.
