@@ -35,7 +35,10 @@ test("institution : invitation par l'administration, verrou « institution publi
   await loginViaUi(admin.page, ADMIN_CREDENTIALS.email, ADMIN_CREDENTIALS.password, "/admin");
   await admin.page.goto("/admin/institutions");
   await expect(admin.page.getByRole("heading", { level: 1, name: "Institutions" })).toBeVisible({ timeout: 15_000 });
+  // Formulaire en modale à deux étapes : institution, puis personne de contact.
+  await admin.page.getByRole("button", { name: "Inviter une institution" }).click();
   await admin.page.locator("#institution-name").fill(name);
+  await admin.page.getByRole("button", { name: "Suivant" }).click();
   await admin.page.locator("#institution-contact-name").fill(user.fullName);
   await admin.page.locator("#institution-contact-title").fill("Directeur de cabinet");
   await admin.page.locator("#institution-contact-email").fill(user.email);

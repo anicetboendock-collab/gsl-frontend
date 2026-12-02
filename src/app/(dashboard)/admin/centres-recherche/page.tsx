@@ -5,9 +5,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Select } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Card } from "@/components/ui/card";
+import { Input, Label, Select } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { hasErrors, validateCenter, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 import { CenterStatusBadge, type ResearchCenter } from "@/components/supervision/research-center";
 
@@ -30,8 +32,12 @@ export default function AdminCentresRecherchePage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [creating, setCreating] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [statusTarget, setStatusTarget] = useState<{ center: AdminResearchCenter; next: "ACTIVE" | "PENDING" } | null>(null);
 
-  const { data: centers, isLoading } = useQuery({
+  const centersQuery = useQuery({
     queryKey: ["admin", "centres-recherche", status],
     queryFn: async () =>
       (await apiClient.get<AdminResearchCenter[]>(`/admin/centres-recherche${status ? `?status=${status}` : ""}`)).data ?? [],
@@ -41,10 +47,19 @@ export default function AdminCentresRecherchePage() {
     queryFn: async () => (await apiClient.get<University[]>("/universites")).data ?? [],
   });
 
+  const centers = centersQuery.data;
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin", "centres-recherche"] });
+
+  function openCreate() {
+    setForm(EMPTY_FORM);
+    setErrors({});
+    setSubmitError(null);
+    setCreateOpen(true);
+  }
 
   async function create() {
     setCreating(true);
+    setSubmitError(null);
     try {
       const responsible =
         form.responsibleEmail.trim() && form.responsibleName.trim()
@@ -60,8 +75,10 @@ export default function AdminCentresRecherchePage() {
       });
       push({ title: "Centre créé", description: "Il apparaît désormais dans la recherche des candidats.", variant: "success" });
       setForm(EMPTY_FORM);
+      setCreateOpen(false);
       void refresh();
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ title: "Création impossible", description: errorMessage(error), variant: "error" });
     } finally {
       setCreating(false);
@@ -73,6 +90,7 @@ export default function AdminCentresRecherchePage() {
     try {
       await apiClient.patch(`/admin/centres-recherche/${center.id}`, { status: next });
       push({ title: next === "ACTIVE" ? "Centre vérifié" : "Vérification retirée", variant: "success" });
+      setStatusTarget(null);
       void refresh();
     } catch (error) {
       push({ title: "Action impossible", description: errorMessage(error), variant: "error" });
@@ -92,78 +110,107 @@ export default function AdminCentresRecherchePage() {
         </p>
       </Reveal>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Ajouter un centre vérifié</CardTitle>
-          <CardDescription>
-            Le responsable indiqué est rattaché au centre s&apos;il a déjà un compte ; sinon il reçoit une invitation par e-mail.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-3 sm:grid-cols-2">
-          <div className="min-w-0 sm:col-span-2">
-            <Label htmlFor="admin-center-name">Nom du centre</Label>
-            <Input id="admin-center-name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor="admin-center-acronym">Sigle</Label>
-            <Input
-              id="admin-center-acronym"
-              value={form.acronym}
-              onChange={(e) => setForm((f) => ({ ...f, acronym: e.target.value }))}
-            />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor="admin-center-university">Université</Label>
-            <Select
-              id="admin-center-university"
-              value={form.universityId}
-              onChange={(e) => setForm((f) => ({ ...f, universityId: e.target.value }))}
-            >
-              <option value="">Aucune (centre indépendant)</option>
-              {(universities ?? []).map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor="admin-center-city">Ville</Label>
-            <Input id="admin-center-city" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor="admin-center-province">Province</Label>
-            <Input
-              id="admin-center-province"
-              value={form.province}
-              onChange={(e) => setForm((f) => ({ ...f, province: e.target.value }))}
-            />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor="admin-center-responsible-name">Responsable (nom)</Label>
-            <Input
-              id="admin-center-responsible-name"
-              value={form.responsibleName}
-              onChange={(e) => setForm((f) => ({ ...f, responsibleName: e.target.value }))}
-            />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor="admin-center-responsible-email">Responsable (e-mail)</Label>
-            <Input
-              id="admin-center-responsible-email"
-              type="email"
-              value={form.responsibleEmail}
-              onChange={(e) => setForm((f) => ({ ...f, responsibleEmail: e.target.value }))}
-            />
-            <HelpText>Facultatif : sans responsable, aucun membre ne peut répondre aux demandes.</HelpText>
-          </div>
-          <div className="sm:col-span-2">
-            <Button onClick={create} loading={creating} disabled={form.name.trim().length < 2}>
-              Créer le centre
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="flex justify-end">
+        <Button onClick={openCreate}>Ajouter un centre vérifié</Button>
+      </div>
+
+      <MultiStepModal
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        title="Ajouter un centre vérifié"
+        description="Le responsable indiqué est rattaché au centre s'il a déjà un compte ; sinon il reçoit une invitation par e-mail."
+        submitLabel="Créer le centre"
+        submitting={creating}
+        onSubmit={create}
+        steps={[
+          {
+            id: "centre",
+            label: "Centre",
+            validate: () => {
+              const found = validateCenter({ ...form, responsibleName: "", responsibleEmail: "" });
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field id="admin-center-name" label="Nom du centre" error={errors.name} className="min-w-0 sm:col-span-2">
+                  <Input id="admin-center-name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+                </Field>
+                <Field id="admin-center-acronym" label="Sigle">
+                  <Input id="admin-center-acronym" value={form.acronym} onChange={(e) => setForm((f) => ({ ...f, acronym: e.target.value }))} />
+                </Field>
+                <Field id="admin-center-university" label="Université">
+                  <Select id="admin-center-university" value={form.universityId} onChange={(e) => setForm((f) => ({ ...f, universityId: e.target.value }))}>
+                    <option value="">Aucune (centre indépendant)</option>
+                    {(universities ?? []).map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field id="admin-center-city" label="Ville">
+                  <Input id="admin-center-city" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} />
+                </Field>
+                <Field id="admin-center-province" label="Province">
+                  <Input id="admin-center-province" value={form.province} onChange={(e) => setForm((f) => ({ ...f, province: e.target.value }))} />
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "responsable",
+            label: "Responsable",
+            validate: () => {
+              const found = validateCenter(form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field id="admin-center-responsible-name" label="Responsable (nom)" error={errors.responsibleName}>
+                  <Input
+                    id="admin-center-responsible-name"
+                    value={form.responsibleName}
+                    onChange={(e) => setForm((f) => ({ ...f, responsibleName: e.target.value }))}
+                  />
+                </Field>
+                <Field
+                  id="admin-center-responsible-email"
+                  label="Responsable (e-mail)"
+                  error={errors.responsibleEmail}
+                  help="Facultatif : sans responsable, aucun membre ne peut répondre aux demandes."
+                >
+                  <Input
+                    id="admin-center-responsible-email"
+                    type="email"
+                    value={form.responsibleEmail}
+                    onChange={(e) => setForm((f) => ({ ...f, responsibleEmail: e.target.value }))}
+                  />
+                </Field>
+                <div className="sm:col-span-2">
+                  <FormError message={submitError} />
+                </div>
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <ConfirmModal
+        open={statusTarget !== null}
+        onClose={() => setStatusTarget(null)}
+        onConfirm={() => (statusTarget ? setCenterStatus(statusTarget.center, statusTarget.next) : undefined)}
+        title={statusTarget?.next === "ACTIVE" ? "Vérifier ce centre ?" : "Retirer la vérification ?"}
+        description={
+          statusTarget
+            ? statusTarget.next === "ACTIVE"
+              ? `« ${statusTarget.center.name} » apparaîtra dans la recherche des candidats.`
+              : `« ${statusTarget.center.name} » n'apparaîtra plus dans la recherche des candidats (il reste « à vérifier »).`
+            : ""
+        }
+        confirmLabel={statusTarget?.next === "ACTIVE" ? "Vérifier le centre" : "Retirer la vérification"}
+      />
 
       <div className="max-w-xs">
         <Label htmlFor="admin-center-status">Statut</Label>
@@ -174,14 +221,18 @@ export default function AdminCentresRecherchePage() {
         </Select>
       </div>
 
-      {isLoading ? (
-        <Skeleton className="h-40 w-full" />
-      ) : !centers || centers.length === 0 ? (
-        <EmptyState title="Aucun centre" />
-      ) : (
+      <QueryState
+        isLoading={centersQuery.isLoading}
+        error={centersQuery.error}
+        onRetry={() => void centersQuery.refetch()}
+        isEmpty={!centers || centers.length === 0}
+        emptyTitle="Aucun centre"
+        emptyDescription={status ? "Aucun centre ne correspond à ce statut." : "Ajoutez le premier centre avec le bouton ci-dessus."}
+        skeletonCount={2}
+      >
         <Card>
           <ul className="divide-y divide-border" data-testid="admin-research-centers">
-            {centers.map((center) => (
+            {(centers ?? []).map((center) => (
               <li key={center.id} className="min-w-0 space-y-2 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -198,11 +249,11 @@ export default function AdminCentresRecherchePage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <CenterStatusBadge status={center.status} />
                     {center.status === "PENDING" ? (
-                      <Button size="sm" onClick={() => setCenterStatus(center, "ACTIVE")} loading={busyId === center.id}>
+                      <Button size="sm" onClick={() => setStatusTarget({ center, next: "ACTIVE" })} loading={busyId === center.id}>
                         Vérifier
                       </Button>
                     ) : (
-                      <Button size="sm" variant="outline" onClick={() => setCenterStatus(center, "PENDING")} loading={busyId === center.id}>
+                      <Button size="sm" variant="outline" onClick={() => setStatusTarget({ center, next: "PENDING" })} loading={busyId === center.id}>
                         Retirer la vérification
                       </Button>
                     )}
@@ -227,7 +278,7 @@ export default function AdminCentresRecherchePage() {
             ))}
           </ul>
         </Card>
-      )}
+      </QueryState>
     </div>
   );
 }

@@ -8,8 +8,10 @@ import type { EquipeAdminList, EquipeFicheAdmin, EquipeSection } from "@/lib/equ
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { hasErrors, validateTeamFiche, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 
 /**
@@ -68,6 +70,10 @@ export default function AdminEquipePage() {
   const [editing, setEditing] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<EquipeFicheAdmin | null>(null);
 
   const query = useQuery({
     queryKey: QUERY_KEY,
@@ -75,8 +81,17 @@ export default function AdminEquipePage() {
   });
   const refresh = () => queryClient.invalidateQueries({ queryKey: QUERY_KEY });
 
+  function startCreate() {
+    setEditing(null);
+    setForm(EMPTY);
+    setErrors({});
+    setSubmitError(null);
+    setFormOpen(true);
+  }
+
   async function save() {
     setSaving(true);
+    setSubmitError(null);
     try {
       if (editing) {
         await apiClient.patch(`/admin/equipe/${editing}`, toBody(form));
@@ -87,8 +102,10 @@ export default function AdminEquipePage() {
       }
       setForm(EMPTY);
       setEditing(null);
+      setFormOpen(false);
       await refresh();
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
     } finally {
       setSaving(false);
@@ -118,7 +135,9 @@ export default function AdminEquipePage() {
   function startEdit(fiche: EquipeFicheAdmin) {
     setEditing(fiche.id);
     setForm(toForm(fiche));
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    setErrors({});
+    setSubmitError(null);
+    setFormOpen(true);
   }
 
   const data = query.data;
@@ -139,123 +158,136 @@ export default function AdminEquipePage() {
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{editing ? "Modifier la fiche" : "Nouvelle fiche"}</CardTitle>
-          <CardDescription>
-            Une fiche par personne. Exemple : pour un membre du Conseil supplémentaire, ajoutez une fiche « Membre du Conseil
-            d&apos;Administration ».
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form
-            className="grid gap-4 md:grid-cols-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <div className="min-w-0">
-              <Label htmlFor="eq-section">Section</Label>
-              <Select id="eq-section" value={form.section} onChange={(e) => setForm({ ...form, section: e.target.value as EquipeSection })}>
-                {(data?.sections ?? [
-                  { value: "CONSEIL", label: "Le Conseil d'Administration" },
-                  { value: "EQUIPE", label: "Rencontrer notre équipe" },
-                ]).map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="eq-groupe">Sous-titre (regroupement)</Label>
-              <Input id="eq-groupe" list="eq-groupes" value={form.groupe} onChange={(e) => setForm({ ...form, groupe: e.target.value })} maxLength={160} />
-              <datalist id="eq-groupes">
-                {groupes.map((g) => (
-                  <option key={g} value={g} />
-                ))}
-              </datalist>
-              <HelpText>Par exemple « Les pôles ». Vide : pas de sous-titre.</HelpText>
-            </div>
-            <div className="min-w-0 md:col-span-2">
-              <Label htmlFor="eq-fonction">Fonction (intitulé publié)</Label>
-              <Input id="eq-fonction" value={form.fonction} onChange={(e) => setForm({ ...form, fonction: e.target.value })} required minLength={2} maxLength={220} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="eq-nom">Nom</Label>
-              <Input id="eq-nom" value={form.nom} onChange={(e) => setForm({ ...form, nom: e.target.value })} maxLength={160} />
-              <HelpText>Publié seulement avec l&apos;accord écrit enregistré.</HelpText>
-            </div>
-            <div className="min-w-0 space-y-2">
-              <div className="flex items-center gap-2 pt-7">
-                <input
-                  id="eq-accord"
-                  type="checkbox"
-                  className="focus-ring h-4 w-4 rounded border-border"
-                  checked={form.accordEcritRecu}
-                  onChange={(e) => setForm({ ...form, accordEcritRecu: e.target.checked, accordEcritDate: e.target.checked ? form.accordEcritDate : "" })}
-                />
-                <Label htmlFor="eq-accord" className="mb-0 cursor-pointer">
-                  Accord écrit reçu
-                </Label>
-              </div>
-              {form.accordEcritRecu && (
-                <div>
-                  <Label htmlFor="eq-accord-date">Date de l&apos;accord écrit</Label>
-                  <Input
-                    id="eq-accord-date"
-                    type="date"
-                    value={form.accordEcritDate}
-                    onChange={(e) => setForm({ ...form, accordEcritDate: e.target.value })}
-                    required
-                  />
-                </div>
-              )}
-            </div>
-            <div className="min-w-0 md:col-span-2">
-              <Label htmlFor="eq-presentation">Courte présentation</Label>
-              <Textarea
-                id="eq-presentation"
-                rows={3}
-                value={form.presentation}
-                onChange={(e) => setForm({ ...form, presentation: e.target.value })}
-                maxLength={800}
-              />
-              <HelpText>Quelques lignes, sans numéro de téléphone ni adresse électronique.</HelpText>
-            </div>
-            <div className="flex flex-wrap justify-end gap-2 md:col-span-2">
-              {editing && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => {
-                    setEditing(null);
-                    setForm(EMPTY);
-                  }}
-                >
-                  Annuler
-                </Button>
-              )}
-              <Button type="submit" loading={saving}>
-                {editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                {editing ? "Enregistrer" : "Ajouter la fiche"}
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <div className="flex justify-end">
+        <Button onClick={startCreate}>
+          <Plus className="h-4 w-4" aria-hidden />
+          Nouvelle fiche
+        </Button>
+      </div>
 
-      {query.isLoading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-16 w-full" />
-          <Skeleton className="h-16 w-full" />
-        </div>
-      ) : !data || data.items.length === 0 ? (
-        <EmptyState title="Aucune fiche" description="Ajoutez la première fiche." />
-      ) : (
-        data.sections.map((section) => {
-          const fiches = data.items.filter((f) => f.section === section.value);
+      <MultiStepModal
+        open={formOpen}
+        onClose={() => {
+          setFormOpen(false);
+          setEditing(null);
+        }}
+        title={editing ? "Modifier la fiche" : "Nouvelle fiche"}
+        description="Une fiche par personne. Exemple : pour un membre du Conseil supplémentaire, ajoutez une fiche « Membre du Conseil d'Administration »."
+        size="lg"
+        submitLabel={editing ? "Enregistrer" : "Ajouter la fiche"}
+        submitting={saving}
+        onSubmit={save}
+        steps={[
+          {
+            id: "fiche",
+            label: "Fiche",
+            validate: () => {
+              const found = validateTeamFiche({ ...form, accordEcritRecu: false });
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-4 md:grid-cols-2">
+                <Field id="eq-section" label="Section">
+                  <Select id="eq-section" value={form.section} onChange={(e) => setForm({ ...form, section: e.target.value as EquipeSection })}>
+                    {(data?.sections ?? [
+                      { value: "CONSEIL", label: "Le Conseil d'Administration" },
+                      { value: "EQUIPE", label: "Rencontrer notre équipe" },
+                    ]).map((s) => (
+                      <option key={s.value} value={s.value}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+                <Field id="eq-groupe" label="Sous-titre (regroupement)" help="Par exemple « Les pôles ». Vide : pas de sous-titre.">
+                  <Input id="eq-groupe" list="eq-groupes" value={form.groupe} onChange={(e) => setForm({ ...form, groupe: e.target.value })} maxLength={160} />
+                  <datalist id="eq-groupes">
+                    {groupes.map((g) => (
+                      <option key={g} value={g} />
+                    ))}
+                  </datalist>
+                </Field>
+                <Field id="eq-fonction" label="Fonction (intitulé publié)" error={errors.fonction} className="min-w-0 md:col-span-2">
+                  <Input id="eq-fonction" value={form.fonction} onChange={(e) => setForm({ ...form, fonction: e.target.value })} required minLength={2} maxLength={220} />
+                </Field>
+                <Field id="eq-nom" label="Nom" help="Publié seulement avec l'accord écrit enregistré." className="min-w-0 md:col-span-2">
+                  <Input id="eq-nom" value={form.nom} onChange={(e) => setForm({ ...form, nom: e.target.value })} maxLength={160} />
+                </Field>
+                <Field
+                  id="eq-presentation"
+                  label="Courte présentation"
+                  help="Quelques lignes, sans numéro de téléphone ni adresse électronique."
+                  className="min-w-0 md:col-span-2"
+                >
+                  <Textarea id="eq-presentation" rows={3} value={form.presentation} onChange={(e) => setForm({ ...form, presentation: e.target.value })} maxLength={800} />
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "accord",
+            label: "Accord écrit",
+            validate: () => {
+              const found = validateTeamFiche(form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="space-y-4">
+                <p className="text-sm text-muted-foreground">
+                  Sans accord écrit enregistré (case cochée et date), seul l&apos;intitulé de la fonction est publié : ni nom, ni photo, ni présentation.
+                </p>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="eq-accord"
+                    type="checkbox"
+                    className="focus-ring h-4 w-4 rounded border-border"
+                    checked={form.accordEcritRecu}
+                    onChange={(e) => setForm({ ...form, accordEcritRecu: e.target.checked, accordEcritDate: e.target.checked ? form.accordEcritDate : "" })}
+                  />
+                  <Label htmlFor="eq-accord" className="mb-0 cursor-pointer">
+                    Accord écrit reçu
+                  </Label>
+                </div>
+                {form.accordEcritRecu && (
+                  <Field id="eq-accord-date" label="Date de l'accord écrit" error={errors.accordEcritDate}>
+                    <Input id="eq-accord-date" type="date" value={form.accordEcritDate} onChange={(e) => setForm({ ...form, accordEcritDate: e.target.value })} required />
+                  </Field>
+                )}
+                <FormError message={submitError} />
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <ConfirmModal
+        open={deleting !== null}
+        onClose={() => setDeleting(null)}
+        onConfirm={async () => {
+          if (!deleting) return;
+          const target = deleting;
+          await act(target.id, () => apiClient.delete(`/admin/equipe/${target.id}`), "Fiche supprimée");
+          setDeleting(null);
+        }}
+        title="Supprimer cette fiche ?"
+        description={deleting ? `La fiche « ${deleting.fonction} » sera définitivement supprimée.` : ""}
+        confirmLabel="Supprimer la fiche"
+        danger
+      />
+
+      <QueryState
+        isLoading={query.isLoading}
+        error={query.error}
+        onRetry={() => void query.refetch()}
+        isEmpty={!data || data.items.length === 0}
+        emptyTitle="Aucune fiche"
+        emptyDescription="Ajoutez la première fiche avec le bouton « Nouvelle fiche »."
+        skeletonCount={2}
+      >
+        {(data?.sections ?? []).map((section) => {
+          const fiches = (data?.items ?? []).filter((f) => f.section === section.value);
           return (
             <Card key={section.value}>
               <CardHeader>
@@ -352,11 +384,7 @@ export default function AdminEquipePage() {
                             size="sm"
                             variant="ghost"
                             disabled={disabled}
-                            onClick={() => {
-                              if (window.confirm(`Supprimer la fiche « ${fiche.fonction} » ?`)) {
-                                void act(fiche.id, () => apiClient.delete(`/admin/equipe/${fiche.id}`), "Fiche supprimée");
-                              }
-                            }}
+                            onClick={() => setDeleting(fiche)}
                           >
                             <Trash2 className="h-4 w-4" /> Supprimer
                           </Button>
@@ -368,8 +396,8 @@ export default function AdminEquipePage() {
               </CardContent>
             </Card>
           );
-        })
-      )}
+        })}
+      </QueryState>
     </div>
   );
 }

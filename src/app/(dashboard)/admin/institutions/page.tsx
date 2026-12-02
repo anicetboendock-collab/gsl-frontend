@@ -9,9 +9,11 @@ import { USER_STATUS_LABELS } from "@/lib/status-labels";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Select } from "@/components/ui/form-fields";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Card } from "@/components/ui/card";
+import { Input, Label, Select } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
+import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { hasErrors, validateInstitutionInvite, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 import { INSTITUTION_TYPE_LABELS, InstitutionTypeControl } from "@/components/admin-v75/institution-type-control";
 
@@ -60,7 +62,6 @@ const STATUS_LABELS: Record<InvitationStatus, { label: string; tone: "warning" |
 };
 
 const EMPTY_FORM = { organizationName: "", contactName: "", contactTitle: "", email: "", institutionType: "AUTORITE" };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AdminInstitutionsPage() {
   const { push } = useToast();
@@ -69,26 +70,35 @@ export default function AdminInstitutionsPage() {
   const [status, setStatus] = useState("");
   const [creating, setCreating] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [revoking, setRevoking] = useState<InstitutionInvitation | null>(null);
 
-  const { data: invitations, isLoading } = useQuery({
+  const invitationsQuery = useQuery({
     queryKey: ["admin", "institutions", "invitations", status],
     queryFn: async () =>
       (await apiClient.get<InstitutionInvitation[]>(`/admin/institutions/invitations${status ? `?status=${status}` : ""}`)).data ?? [],
   });
-  const { data: accounts, isLoading: accountsLoading } = useQuery({
+  const accountsQuery = useQuery({
     queryKey: ["admin", "institutions", "comptes"],
     queryFn: async () => (await apiClient.get<InstitutionAccount[]>("/admin/institutions/comptes")).data ?? [],
   });
 
+  const invitations = invitationsQuery.data;
+  const accounts = accountsQuery.data;
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin", "institutions"] });
   const set = (key: keyof typeof EMPTY_FORM) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
-  const valid =
-    form.organizationName.trim().length >= 2 && form.contactName.trim().length >= 2 && EMAIL_RE.test(form.email.trim());
+  function openInvite() {
+    setForm(EMPTY_FORM);
+    setErrors({});
+    setSubmitError(null);
+    setInviteOpen(true);
+  }
 
-  async function invite(event: React.FormEvent) {
-    event.preventDefault();
-    if (!valid) return;
+  async function invite() {
+    setSubmitError(null);
     setCreating(true);
     try {
       const res = await apiClient.post<InstitutionInvitation>("/admin/institutions/invitations", {
@@ -106,8 +116,10 @@ export default function AdminInstitutionsPage() {
         variant: "success",
       });
       setForm(EMPTY_FORM);
+      setInviteOpen(false);
       void refresh();
     } catch (error) {
+      setSubmitError(errorMessage(error));
       push({ title: "Invitation impossible", description: errorMessage(error), variant: "error" });
     } finally {
       setCreating(false);
@@ -115,7 +127,6 @@ export default function AdminInstitutionsPage() {
   }
 
   async function act(invitation: InstitutionInvitation, action: "renvoyer" | "revoquer") {
-    if (action === "revoquer" && !window.confirm(`Révoquer l'invitation de ${invitation.organizationName ?? invitation.email} ?`)) return;
     setBusy(`${invitation.id}:${action}`);
     try {
       await apiClient.post(`/admin/institutions/invitations/${invitation.id}/${action}`);
@@ -124,6 +135,7 @@ export default function AdminInstitutionsPage() {
         description: action === "renvoyer" ? "Un nouveau lien, valable 30 jours, remplace le précédent." : "Le lien ne fonctionne plus.",
         variant: "success",
       });
+      setRevoking(null);
       void refresh();
     } catch (error) {
       push({ title: "Action impossible", description: errorMessage(error), variant: "error" });
@@ -144,55 +156,88 @@ export default function AdminInstitutionsPage() {
         </p>
       </Reveal>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Inviter une institution</CardTitle>
-          <CardDescription>Le nom de l&apos;institution devient celui de son espace ; il reste corrigeable à l&apos;inscription.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={invite} className="grid gap-3 sm:grid-cols-2" noValidate data-testid="institution-invite-form">
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor="institution-name">Nom de l&apos;institution</Label>
-              <Input id="institution-name" required value={form.organizationName} onChange={set("organizationName")} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="institution-contact-name">Nom du contact</Label>
-              <Input id="institution-contact-name" required autoComplete="off" value={form.contactName} onChange={set("contactName")} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="institution-contact-title">Fonction du contact (facultatif)</Label>
-              <Input id="institution-contact-title" autoComplete="off" value={form.contactTitle} onChange={set("contactTitle")} />
-            </div>
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor="institution-type">Type d&apos;institution (validé ensuite par l&apos;Incubateur)</Label>
-              <Select id="institution-type" value={form.institutionType} onChange={(e) => setForm((f) => ({ ...f, institutionType: e.target.value }))}>
-                {Object.entries(INSTITUTION_TYPE_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor="institution-contact-email">Adresse e-mail du contact</Label>
-              <Input
-                id="institution-contact-email"
-                type="email"
-                required
-                autoComplete="off"
-                value={form.email}
-                onChange={set("email")}
-              />
-              <HelpText>Le compte sera créé à cette adresse, qui reçoit l&apos;invitation.</HelpText>
-            </div>
-            <div className="sm:col-span-2">
-              <Button type="submit" loading={creating} disabled={!valid}>
-                Envoyer l&apos;invitation
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <div className="flex justify-end">
+        <Button onClick={openInvite}>Inviter une institution</Button>
+      </div>
+
+      <MultiStepModal
+        open={inviteOpen}
+        onClose={() => setInviteOpen(false)}
+        title="Inviter une institution"
+        description="Le nom de l'institution devient celui de son espace ; il reste corrigeable à l'inscription."
+        submitLabel="Envoyer l'invitation"
+        submitting={creating}
+        onSubmit={invite}
+        steps={[
+          {
+            id: "institution",
+            label: "Institution",
+            validate: () => {
+              const found = validateInstitutionInvite(form);
+              const own: FieldErrors = found.organizationName ? { organizationName: found.organizationName } : {};
+              setErrors(own);
+              return !hasErrors(own);
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2" data-testid="institution-invite-form">
+                <Field id="institution-name" label="Nom de l'institution" error={errors.organizationName} className="min-w-0 sm:col-span-2">
+                  <Input id="institution-name" required value={form.organizationName} onChange={set("organizationName")} />
+                </Field>
+                <Field id="institution-type" label="Type d'institution (validé ensuite par l'Incubateur)" className="min-w-0 sm:col-span-2">
+                  <Select id="institution-type" value={form.institutionType} onChange={(e) => setForm((f) => ({ ...f, institutionType: e.target.value }))}>
+                    {Object.entries(INSTITUTION_TYPE_LABELS).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+            ),
+          },
+          {
+            id: "contact",
+            label: "Personne de contact",
+            validate: () => {
+              const found = validateInstitutionInvite(form);
+              setErrors(found);
+              return !hasErrors(found);
+            },
+            content: (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field id="institution-contact-name" label="Nom du contact" error={errors.contactName}>
+                  <Input id="institution-contact-name" required autoComplete="off" value={form.contactName} onChange={set("contactName")} />
+                </Field>
+                <Field id="institution-contact-title" label="Fonction du contact (facultatif)">
+                  <Input id="institution-contact-title" autoComplete="off" value={form.contactTitle} onChange={set("contactTitle")} />
+                </Field>
+                <Field
+                  id="institution-contact-email"
+                  label="Adresse e-mail du contact"
+                  error={errors.email}
+                  help="Le compte sera créé à cette adresse, qui reçoit l'invitation."
+                  className="min-w-0 sm:col-span-2"
+                >
+                  <Input id="institution-contact-email" type="email" required autoComplete="off" value={form.email} onChange={set("email")} />
+                </Field>
+                <div className="sm:col-span-2">
+                  <FormError message={submitError} />
+                </div>
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <ConfirmModal
+        open={revoking !== null}
+        onClose={() => setRevoking(null)}
+        onConfirm={() => (revoking ? act(revoking, "revoquer") : undefined)}
+        title="Révoquer cette invitation ?"
+        description={`Le lien envoyé à ${revoking?.organizationName ?? revoking?.email ?? ""} ne fonctionnera plus.`}
+        confirmLabel="Révoquer l'invitation"
+        danger
+      />
 
       <section aria-labelledby="institution-invitations-title" className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -210,14 +255,18 @@ export default function AdminInstitutionsPage() {
             </Select>
           </div>
         </div>
-        {isLoading ? (
-          <Skeleton className="h-32 w-full" />
-        ) : !invitations || invitations.length === 0 ? (
-          <EmptyState title="Aucune invitation" />
-        ) : (
+        <QueryState
+          isLoading={invitationsQuery.isLoading}
+          error={invitationsQuery.error}
+          onRetry={() => void invitationsQuery.refetch()}
+          isEmpty={!invitations || invitations.length === 0}
+          emptyTitle="Aucune invitation"
+          emptyDescription={status ? "Aucune invitation ne correspond à ce statut." : "Invitez la première institution avec le bouton ci-dessus."}
+          skeletonCount={2}
+        >
           <Card>
             <ul className="divide-y divide-border" data-testid="institution-invitations">
-              {invitations.map((invitation) => {
+              {(invitations ?? []).map((invitation) => {
                 const label = STATUS_LABELS[invitation.status];
                 const open = invitation.status === "PENDING" || invitation.status === "EXPIRED";
                 return (
@@ -258,7 +307,7 @@ export default function AdminInstitutionsPage() {
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => act(invitation, "revoquer")}
+                            onClick={() => setRevoking(invitation)}
                             loading={busy === `${invitation.id}:revoquer`}
                             aria-label={`Révoquer l'invitation de ${invitation.organizationName ?? invitation.email}`}
                           >
@@ -272,21 +321,25 @@ export default function AdminInstitutionsPage() {
               })}
             </ul>
           </Card>
-        )}
+        </QueryState>
       </section>
 
       <section aria-labelledby="institution-accounts-title" className="space-y-3">
         <h2 id="institution-accounts-title" className="font-display text-lg font-semibold text-foreground">
           Comptes « Institutions »
         </h2>
-        {accountsLoading ? (
-          <Skeleton className="h-32 w-full" />
-        ) : !accounts || accounts.length === 0 ? (
-          <EmptyState title="Aucun compte « Institutions »" />
-        ) : (
+        <QueryState
+          isLoading={accountsQuery.isLoading}
+          error={accountsQuery.error}
+          onRetry={() => void accountsQuery.refetch()}
+          isEmpty={!accounts || accounts.length === 0}
+          emptyTitle="Aucun compte « Institutions »"
+          emptyDescription="Un compte apparaît ici dès qu'une personne invitée a créé le sien."
+          skeletonCount={2}
+        >
           <Card>
             <ul className="divide-y divide-border" data-testid="institution-accounts">
-              {accounts.map((account) => {
+              {(accounts ?? []).map((account) => {
                 const accountStatus = USER_STATUS_LABELS[account.status] ?? { label: account.status, tone: "default" };
                 return (
                   <li key={account.id} className="flex min-w-0 flex-wrap items-start justify-between gap-2 p-4">
@@ -319,7 +372,7 @@ export default function AdminInstitutionsPage() {
               })}
             </ul>
           </Card>
-        )}
+        </QueryState>
       </section>
     </div>
   );

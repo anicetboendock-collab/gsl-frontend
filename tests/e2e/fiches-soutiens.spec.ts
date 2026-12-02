@@ -170,11 +170,16 @@ test("partenaire et sponsor : soutien financier, coordonnées chiffrées, décis
   await expect(admin.page.getByText("compte •••• 0123")).toBeVisible();
   await admin.page.getByRole("button", { name: /Afficher \(consultation journalisée\)/ }).click();
   await expect(admin.page.getByText("CD05 0001 2345 6789 0123")).toBeVisible();
-  await admin.page.getByLabel("Recevabilité").last().selectOption("RECEVABLE");
-  await admin.page.getByLabel("Niveau d'engagement confirmé").selectOption("SPONSOR");
-  await admin.page.getByLabel("Vérification réputationnelle").selectOption("FAVORABLE");
-  await admin.page.getByLabel("Conflit d'intérêts jugé bloquant").selectOption("false");
-  await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();
+  // Décision en modale à deux étapes : examen, puis motif obligatoire.
+  await admin.page.getByRole("button", { name: "Saisir la décision" }).click();
+  const decision = admin.page.getByRole("dialog");
+  await decision.getByLabel("Recevabilité").selectOption("RECEVABLE");
+  await decision.getByLabel("Niveau d'engagement confirmé").selectOption("SPONSOR");
+  await decision.getByLabel("Vérification réputationnelle").selectOption("FAVORABLE");
+  await decision.getByLabel("Conflit d'intérêts jugé bloquant").selectOption("false");
+  await decision.getByRole("button", { name: "Suivant" }).click();
+  await decision.getByLabel(/Motif de la décision/).fill("Dossier complet, aucun conflit d'intérêts déclaré.");
+  await decision.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(admin.page.getByText("Cadre réservé à GCL enregistré")).toBeVisible({ timeout: 10_000 });
   await admin.context.close();
 });
