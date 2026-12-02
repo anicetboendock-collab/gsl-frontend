@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
 /**
@@ -157,10 +158,27 @@ function RequestForm({ canAskAdvice }: { canAskAdvice: boolean }) {
         <CardDescription>La demande est transmise uniquement à l&apos;équipe d&apos;écoute.</CardDescription>
       </CardHeader>
       <CardContent>
-        {!open ? (
-          <Button onClick={() => setOpen(true)}>Demander un soutien</Button>
-        ) : (
+        <Button onClick={() => setOpen(true)}>Demander un soutien</Button>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Demander un soutien"
+          description="La demande est transmise uniquement à l'équipe d'écoute."
+          size="lg"
+          locked={mutation.isPending}
+          footer={
+            <>
+              <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={mutation.isPending}>
+                Annuler
+              </Button>
+              <Button type="submit" form="ecoute-support-form" loading={mutation.isPending}>
+                Envoyer ma demande
+              </Button>
+            </>
+          }
+        >
           <form
+            id="ecoute-support-form"
             className="grid gap-4 sm:grid-cols-2"
             onSubmit={(e) => {
               e.preventDefault();
@@ -220,16 +238,8 @@ function RequestForm({ canAskAdvice }: { canAskAdvice: boolean }) {
               <Textarea id="ecoute-message" rows={3} maxLength={2000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
               <HelpText>Aucune information n&apos;est transmise à votre encadreur, à l&apos;Incubateur ni au jury.</HelpText>
             </div>
-            <div className="flex gap-2 sm:col-span-2">
-              <Button type="submit" loading={mutation.isPending}>
-                Envoyer ma demande
-              </Button>
-              <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-                Annuler
-              </Button>
-            </div>
           </form>
-        )}
+        </Modal>
       </CardContent>
     </Card>
   );

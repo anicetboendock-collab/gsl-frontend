@@ -10,6 +10,7 @@ import { registerSchema, type RegisterInput } from "@/modules/auth/schemas";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, FieldError, HelpText } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
 import { useToast } from "@/components/ui/toast";
@@ -134,11 +135,27 @@ export default function RegisterPage() {
 }
 
 function Register() {
+  const router = useRouter();
   const params = useSearchParams();
   const token = params.get("invitation");
-  if (token) return <InvitationRegistration token={token} />;
-  if (ADMIN_ONLY_PROFILES.has((params.get("profil") ?? "").trim().toLowerCase())) return <InstitutionNotice />;
-  return <StandardRegistration />;
+  const isInstitutionNotice = ADMIN_ONLY_PROFILES.has((params.get("profil") ?? "").trim().toLowerCase());
+  return (
+    <Modal
+      open={true}
+      onClose={() => router.push("/")}
+      title="Rejoindre le programme"
+      description="Créez votre compte GCL selon votre profil."
+      size="lg"
+    >
+      {token ? (
+        <InvitationRegistration token={token} />
+      ) : isInstitutionNotice ? (
+        <InstitutionNotice />
+      ) : (
+        <StandardRegistration />
+      )}
+    </Modal>
+  );
 }
 
 /** `?profil=institution` : pas d'inscription libre, les comptes sont ouverts par l'equipe du Programme. */
