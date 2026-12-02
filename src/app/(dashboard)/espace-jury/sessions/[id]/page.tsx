@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { apiClient } from "@/lib/api-client";
+import { apiClient, errorMessage } from "@/lib/api-client";
+import { Button } from "@/components/ui/button";
 import { formatDateTime, sessionPlace, type MemberSession } from "@/lib/juries";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,13 +17,13 @@ export default function EspaceJurySessionPage() {
   const params = useParams<{ id: string }>();
   const queryClient = useQueryClient();
   const key = ["jurys", "session", params.id];
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<MemberSession>(`/jurys/sessions/${params.id}`)).data!,
   });
   const onChange = (s: MemberSession) => queryClient.setQueryData(key, s);
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (isError || !data) return <EmptyState title="Session introuvable" description="Vous n'êtes pas membre de cette session." />;
+  if (isError || !data) return <EmptyState title="Session introuvable" description={isError ? errorMessage(error) : "Vous n'êtes pas membre de cette session."} action={<Button size="sm" variant="outline" onClick={() => void refetch()}>Réessayer</Button>} />;
 
   return (
     <div className="space-y-6">

@@ -1,15 +1,18 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { Download, FileBarChart, Save } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { Download, FileBarChart, Pencil } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { formatDate } from "@/lib/dashboard";
 import { downloadFile, formatDateTime, type ActivityReport, type Indicator, type ResultsFramework } from "@/lib/juries";
+import { hasErrors, validateReportPeriod, validateTargets, type FieldErrors } from "@/lib/juries-forms";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input, Label } from "@/components/ui/form-fields";
+import { Input } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
+import { Field, FormError } from "@/components/admin-programme/kit";
 import { HashText } from "@/components/juries/shared";
 
 function RateBar({ rate }: { rate: number | null }) {
@@ -37,12 +40,22 @@ export function ResultsFrameworkTable({ data, onChange }: { data: ResultsFramewo
   const { push } = useToast();
   const [editing, setEditing] = useState(false);
   const [targets, setTargets] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const groups = new Map<string, Indicator[]>();
   for (const i of data.indicators) groups.set(i.dispositifLabel, [...(groups.get(i.dispositifLabel) ?? []), i]);
 
+  function open() {
+    setTargets(Object.fromEntries(data.indicators.map((i) => [i.code, i.target ?? ""])));
+    setErrors({});
+    setError(null);
+    setEditing(true);
+  }
+
   async function save() {
     setBusy(true);
+    setError(null);
     try {
       const rows = Object.entries(targets)
         .filter(([, v]) => v.trim() !== "")
@@ -51,8 +64,9 @@ export function ResultsFrameworkTable({ data, onChange }: { data: ResultsFramewo
       if (res.data) onChange(res.data);
       setEditing(false);
       push({ variant: "success", title: "Cibles enregistrées" });
-    } catch (error) {
-      push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
+    } catch (e) {
+      setError(errorMessage(e));
+      push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(e) });
     } finally {
       setBusy(false);
     }
@@ -65,27 +79,15 @@ export function ResultsFrameworkTable({ data, onChange }: { data: ResultsFramewo
           <CardTitle>Cadre de résultats {data.period}</CardTitle>
           <CardDescription>Valeurs cumulées au {formatDateTime(data.computedAt)}, comparées aux cibles de l&apos;année.</CardDescription>
         </div>
-        {data.canConfigure &&
-          (editing ? (
-            <Button size="sm" onClick={() => void save()} loading={busy} className="shrink-0">
-              <Save className="h-4 w-4" aria-hidden /> Enregistrer les cibles
-            </Button>
-          ) : (
-            <Button
-              size="sm"
-              variant="outline"
-              className="shrink-0"
-              onClick={() => {
-                setTargets(Object.fromEntries(data.indicators.map((i) => [i.code, i.target ?? ""])));
-                setEditing(true);
-              }}
-            >
-              Modifier les cibles
-            </Button>
-          ))}
+        {data.canConfigure && (
+          <Button size="sm" variant="outline" className="shrink-0" onClick={open}>
+            <Pencil className="h-4 w-4" aria-hidden /> Modifier les cibles
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="space-y-6">
         {!data.pmeAvailable && <p className="rounded-lg bg-warning/10 p-3 text-sm text-warning">{data.pmeMessage}</p>}
+        {data.indicators.length === 0 && <p className="text-sm text-muted-foreground">Aucun indicateur pour cette année.</p>}
         {[...groups.entries()].map(([label, rows]) => (
           <section key={label} aria-label={label}>
             <h3 className="mb-2 text-sm font-semibold">{label}</h3>
@@ -105,20 +107,7 @@ export function ResultsFrameworkTable({ data, onChange }: { data: ResultsFramewo
                     <td data-label="Réalisé" className="px-2 py-2 font-semibold tabular-nums">
                       {i.available ? i.value : <Badge tone="muted">Non disponible</Badge>}
                     </td>
-                    <td data-label="Cible" className="px-2 py-2 tabular-nums">
-                      {editing ? (
-                        <Input
-                          aria-label={`Cible : ${i.label}`}
-                          type="number"
-                          min={0}
-                          className="h-8 w-24"
-                          value={targets[i.code] ?? ""}
-                          onChange={(e) => setTargets({ ...targets, [i.code]: e.target.value })}
-                        />
-                      ) : (
-                        i.target ?? "-"
-                      )}
-                    </td>
+                    <td data-label="Cible" className="px-2 py-2 tabular-nums">{i.target ?? "-"}</td>
                     <td data-label="Atteinte" className="px-2 py-2">
                       <RateBar rate={i.rate} />
                     </td>
@@ -129,6 +118,45 @@ export function ResultsFrameworkTable({ data, onChange }: { data: ResultsFramewo
           </section>
         ))}
       </CardContent>
+      <MultiStepModal
+        open={editing}
+        onClose={() => setEditing(false)}
+        title={`Cibles ${data.period}`}
+        description="Laissez vide un indicateur sans cible. Les valeurs réalisées ne sont pas modifiables."
+        size="lg"
+        submitLabel="Enregistrer les cibles"
+        submitting={busy}
+        onSubmit={save}
+        steps={[
+          {
+            id: "targets",
+            label: "Cibles",
+            validate: () => {
+              const e = validateTargets(targets);
+              setErrors(e);
+              return !hasErrors(e);
+            },
+            content: (
+              <div className="space-y-3">
+                {data.indicators.map((i) => (
+                  <Field key={i.code} id={`target-${i.code}`} label={i.label} error={errors[i.code]}>
+                    <Input
+                      id={`target-${i.code}`}
+                      type="number"
+                      min={0}
+                      aria-invalid={Boolean(errors[i.code])}
+                      className="w-32"
+                      value={targets[i.code] ?? ""}
+                      onChange={(e) => setTargets({ ...targets, [i.code]: e.target.value })}
+                    />
+                  </Field>
+                ))}
+                <FormError message={error} />
+              </div>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }
@@ -141,6 +169,7 @@ export function CostPerResult({ data }: { data: ResultsFramework }) {
         <CardDescription>Rapprochement des résultats et des montants décaissés par dispositif (données de la Partie E).</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4 md:grid-cols-3">
+        {data.costPerResult.length === 0 && <p className="text-sm text-muted-foreground md:col-span-3">Aucun rapprochement disponible.</p>}
         {data.costPerResult.map((row) => (
           <div key={row.dispositif} className="min-w-0 rounded-xl border border-border p-4">
             <p className="font-medium">{row.label}</p>
@@ -171,19 +200,32 @@ export function CostPerResult({ data }: { data: ResultsFramework }) {
 export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: ActivityReport[]; canGenerate: boolean; onGenerated: () => void }) {
   const id = useId();
   const { push } = useToast();
-  const year = new Date().getFullYear();
-  const [period, setPeriod] = useState({ periodStart: `${year}-01-01`, periodEnd: new Date().toISOString().slice(0, 10) });
+  const initial = () => ({ periodStart: `${new Date().getFullYear()}-01-01`, periodEnd: new Date().toISOString().slice(0, 10) });
+  const [open, setOpen] = useState(false);
+  const [period, setPeriod] = useState(initial);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function generate(e: FormEvent) {
-    e.preventDefault();
+  useEffect(() => {
+    if (open) {
+      setPeriod(initial());
+      setErrors({});
+      setError(null);
+    }
+  }, [open]);
+
+  async function generate() {
     setBusy(true);
+    setError(null);
     try {
       await apiClient.post<ActivityReport>("/suivi-jurys/rapports", period);
       push({ variant: "success", title: "Rapport d'activité généré" });
+      setOpen(false);
       onGenerated();
-    } catch (error) {
-      push({ variant: "error", title: "Génération impossible", description: errorMessage(error) });
+    } catch (e) {
+      setError(errorMessage(e));
+      push({ variant: "error", title: "Génération impossible", description: errorMessage(e) });
     } finally {
       setBusy(false);
     }
@@ -191,26 +233,18 @@ export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: A
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Rapports d&apos;activité</CardTitle>
-        <CardDescription>Rapports périodiques destinés à la Coordination Générale et aux partenaires, avec l&apos;empreinte du fichier.</CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <CardTitle>Rapports d&apos;activité</CardTitle>
+          <CardDescription>Rapports périodiques destinés à la Coordination Générale et aux partenaires, avec l&apos;empreinte du fichier.</CardDescription>
+        </div>
+        {canGenerate && (
+          <Button className="shrink-0" onClick={() => setOpen(true)}>
+            <FileBarChart className="h-4 w-4" aria-hidden /> Nouveau rapport
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
-        {canGenerate && (
-          <form onSubmit={generate} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <div className="min-w-0">
-              <Label htmlFor={`${id}-start`}>Du</Label>
-              <Input id={`${id}-start`} type="date" value={period.periodStart} onChange={(e) => setPeriod({ ...period, periodStart: e.target.value })} required />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor={`${id}-end`}>Au</Label>
-              <Input id={`${id}-end`} type="date" value={period.periodEnd} onChange={(e) => setPeriod({ ...period, periodEnd: e.target.value })} required />
-            </div>
-            <Button type="submit" loading={busy} className="shrink-0">
-              <FileBarChart className="h-4 w-4" aria-hidden /> Générer le rapport
-            </Button>
-          </form>
-        )}
         {reports.length === 0 ? (
           <p className="text-sm text-muted-foreground">Aucun rapport généré.</p>
         ) : (
@@ -232,6 +266,39 @@ export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: A
           </ul>
         )}
       </CardContent>
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Générer un rapport d'activité"
+        description="Le rapport est généré en PDF, avec l'empreinte du fichier pour en garantir l'intégrité."
+        submitLabel="Générer le rapport"
+        submitting={busy}
+        onSubmit={generate}
+        steps={[
+          {
+            id: "period",
+            label: "Période",
+            validate: () => {
+              const e = validateReportPeriod(period);
+              setErrors(e);
+              return !hasErrors(e);
+            },
+            content: (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field id={`${id}-start`} label="Du" error={errors.periodStart}>
+                  <Input id={`${id}-start`} type="date" value={period.periodStart} aria-invalid={Boolean(errors.periodStart)} onChange={(e) => setPeriod({ ...period, periodStart: e.target.value })} />
+                </Field>
+                <Field id={`${id}-end`} label="Au" error={errors.periodEnd}>
+                  <Input id={`${id}-end`} type="date" value={period.periodEnd} aria-invalid={Boolean(errors.periodEnd)} onChange={(e) => setPeriod({ ...period, periodEnd: e.target.value })} />
+                </Field>
+                <div className="sm:col-span-2">
+                  <FormError message={error} />
+                </div>
+              </div>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }

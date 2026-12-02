@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
-import { apiClient } from "@/lib/api-client";
+import { apiClient, errorMessage } from "@/lib/api-client";
+import { Button } from "@/components/ui/button";
 import { formatDateTime, sessionPlace, type SessionDetail } from "@/lib/juries";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { StatusBadge } from "@/components/juries/shared";
@@ -23,7 +24,7 @@ export default function SuiviJurysSessionPage() {
   const params = useParams<{ id: string }>();
   const queryClient = useQueryClient();
   const key = ["suivi-jurys", "session", params.id];
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<SessionDetail>(`/suivi-jurys/sessions/${params.id}`)).data!,
   });
@@ -33,7 +34,7 @@ export default function SuiviJurysSessionPage() {
   };
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (isError || !data) return <EmptyState title="Session introuvable" description="Elle n'existe pas ou a été supprimée." />;
+  if (isError || !data) return <EmptyState title="Session introuvable" description={isError ? errorMessage(error) : "Elle n'existe pas ou a été supprimée."} action={<Button size="sm" variant="outline" onClick={() => void refetch()}>Réessayer</Button>} />;
   const started = !["PLANIFIEE", "CONVOQUEE", "ANNULEE"].includes(data.status);
 
   return (

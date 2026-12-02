@@ -6,12 +6,12 @@ import { AlertTriangle, CalendarClock, FileSignature, Gavel } from "lucide-react
 import { apiClient } from "@/lib/api-client";
 import type { Overview } from "@/lib/juries";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { QueryState } from "@/components/admin-programme/kit";
 import { Kpi, SessionCalendar } from "@/components/juries/shared";
 
 /** Vue d'ensemble : calendrier des sessions, indicateurs d'avancement et alertes. */
 export default function SuiviJurysOverviewPage() {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["suivi-jurys", "apercu"],
     queryFn: async () => (await apiClient.get<Overview>("/suivi-jurys/apercu")).data!,
   });
@@ -31,10 +31,8 @@ export default function SuiviJurysOverviewPage() {
           Planifier une session
         </Link>
       </div>
-      {isError && <EmptyState title="Chargement impossible" description="Réessayez dans quelques instants." />}
-      {isLoading || !data ? (
-        <Skeleton className="h-64 w-full" />
-      ) : (
+      <QueryState isLoading={isLoading} error={error} onRetry={() => void refetch()} isEmpty={!data} emptyTitle="Aucune donnée" skeletonCount={4}>
+        {data && (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Kpi icon={CalendarClock} label="Sessions à venir" value={data.upcoming.length} />
@@ -75,7 +73,8 @@ export default function SuiviJurysOverviewPage() {
             </CardContent>
           </Card>
         </>
-      )}
+        )}
+      </QueryState>
     </div>
   );
 }

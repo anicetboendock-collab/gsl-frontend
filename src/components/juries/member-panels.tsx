@@ -1,20 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState, type FormEvent } from "react";
-import { CheckCircle2, Circle, Download, FileSignature, Lock, ShieldAlert } from "lucide-react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import { CheckCircle2, Circle, ClipboardCheck, Download, FileSignature, Lock, ShieldAlert } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { ACCESS_LABELS, downloadFile, formatDateTime, type MemberDossier, type MemberSession } from "@/lib/juries";
+import {
+  canSignMinutes,
+  declaredConflicts,
+  hasErrors,
+  scoresSummary,
+  validateAttestation,
+  validateConflictNatures,
+  validateScores,
+  type FieldErrors,
+} from "@/lib/juries-forms";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { HelpText, Input, Label, Textarea } from "@/components/ui/form-fields";
+import { FieldError, HelpText, Input, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
+import { ConfirmModal, Field, FormError } from "@/components/admin-programme/kit";
 import { HashText } from "@/components/juries/shared";
 
 type OnChange = (s: MemberSession) => void;
 
-function Step({ done, title, children }: { done: boolean; title: string; children?: React.ReactNode }) {
+function Step({ done, title, children }: { done: boolean; title: string; children?: ReactNode }) {
   return (
     <li className="flex gap-3">
       {done ? (
@@ -32,41 +44,73 @@ function Step({ done, title, children }: { done: boolean; title: string; childre
   );
 }
 
+/** Case à cocher avec message d'erreur relié (engagements, attestations). */
+function Check({ id, checked, onChange, error, children }: { id: string; checked: boolean; onChange: (v: boolean) => void; error?: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="flex items-start gap-2 text-sm">
+        <input id={id} type="checkbox" className="mt-0.5 h-4 w-4" checked={checked} aria-invalid={Boolean(error)} onChange={(e) => onChange(e.target.checked)} />
+        <span>{children}</span>
+      </label>
+      <FieldError id={`${id}-error`} message={error} />
+    </div>
+  );
+}
+
+/** Appel POST d'un membre : renvoie la session mise à jour, garde le message d'erreur pour la modale. */
+function useMemberCall(onChange: OnChange) {
+  const { push } = useToast();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  async function call(key: string, path: string, body: unknown, success: string, failure = "Action impossible") {
+    setBusy(key);
+    setError(null);
+    try {
+      const res = await apiClient.post<MemberSession>(path, body);
+      if (res.data) onChange(res.data);
+      push({ variant: "success", title: success });
+      return true;
+    } catch (e) {
+      setError(errorMessage(e));
+      push({ variant: "error", title: failure, description: errorMessage(e) });
+      return false;
+    } finally {
+      setBusy(null);
+    }
+  }
+  return { busy, error, call, clearError: () => setError(null) };
+}
+
+type Dialog = "ack" | "conf" | "coi" | null;
+
 /** Préalables du membre, dans l'ordre : accusé de réception, confidentialité, conflits d'intérêts. */
 export function MemberSteps({ session, onChange }: { session: MemberSession; onChange: OnChange }) {
   const id = useId();
-  const { push } = useToast();
-  const [busy, setBusy] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<Dialog>(null);
   const [accept, setAccept] = useState(false);
   const [attest, setAttest] = useState(false);
   const [conflicts, setConflicts] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const { busy, error, call, clearError } = useMemberCall(onChange);
   const me = session.me;
   const acknowledged = Boolean(me.convocation?.acknowledgedAt);
   const confidential = Boolean(me.confidentialityAt);
   const declarable = ["CONVOQUEE", "EN_EVALUATION"].includes(session.status);
   const base = `/jurys/sessions/${session.id}`;
+  const uncovered = session.dossiers.filter((d) => me.coi.uncoveredDossierIds.includes(d.id));
 
-  async function call(key: string, path: string, body: unknown, success: string) {
-    setBusy(key);
-    try {
-      const res = await apiClient.post<MemberSession>(path, body);
-      if (res.data) onChange(res.data);
-      push({ variant: "success", title: success });
-    } catch (error) {
-      push({ variant: "error", title: "Action impossible", description: errorMessage(error) });
-    } finally {
-      setBusy(null);
+  useEffect(() => {
+    if (dialog) {
+      setAccept(false);
+      setAttest(false);
+      setConflicts({});
+      setErrors({});
+      clearError();
     }
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dialog]);
 
-  async function declare(e: FormEvent) {
-    e.preventDefault();
-    const rows = Object.entries(conflicts)
-      .filter(([, nature]) => nature.trim())
-      .map(([dossierId, nature]) => ({ dossierId, nature }));
-    await call("coi", `${base}/conflits`, { conflicts: rows, attestation: attest }, "Déclaration enregistrée");
-    setAttest(false);
-  }
+  const close = () => setDialog(null);
 
   return (
     <Card>
@@ -84,7 +128,7 @@ export function MemberSteps({ session, onChange }: { session: MemberSession; onC
               </p>
             )}
             {!acknowledged && (
-              <Button className="mt-2" size="sm" loading={busy === "ack"} onClick={() => void call("ack", `${base}/accuse-reception`, undefined, "Accusé de réception enregistré")}>
+              <Button className="mt-2" size="sm" onClick={() => setDialog("ack")}>
                 J&apos;accuse réception
               </Button>
             )}
@@ -96,60 +140,134 @@ export function MemberSteps({ session, onChange }: { session: MemberSession; onC
             </blockquote>
             {confidential ? (
               <p className="mt-1 text-sm text-muted-foreground">Signé le {formatDateTime(me.confidentialityAt)}.</p>
+            ) : acknowledged ? (
+              <Button className="mt-2" size="sm" onClick={() => setDialog("conf")}>
+                Signer l&apos;engagement
+              </Button>
             ) : (
-              acknowledged && (
-                <div className="mt-2 space-y-2">
-                  <label className="flex items-start gap-2 text-sm">
-                    <input type="checkbox" className="mt-0.5 h-4 w-4" checked={accept} onChange={(e) => setAccept(e.target.checked)} />
-                    J&apos;ai lu cet engagement et je m&apos;y conforme.
-                  </label>
-                  <Button
-                    size="sm"
-                    disabled={!accept}
-                    loading={busy === "conf"}
-                    onClick={() => void call("conf", `${base}/confidentialite`, { textHash: session.confidentialityHash }, "Engagement signé")}
-                  >
-                    Signer l&apos;engagement
-                  </Button>
-                </div>
-              )
+              <HelpText>Accusez d&apos;abord réception de la convocation.</HelpText>
             )}
           </Step>
           <Step done={me.coi.complete} title="3. Déclarer mes éventuels conflits d'intérêts">
             {me.coi.declaredAt && <p className="text-sm text-muted-foreground">Dernière déclaration le {formatDateTime(me.coi.declaredAt)}.</p>}
             {confidential && declarable && !me.coi.complete && (
-              <form onSubmit={declare} className="mt-2 space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Indiquez la nature du conflit pour chaque dossier concerné ; laissez vide si vous n&apos;avez aucun lien. Un conflit déclaré vous
-                  retire automatiquement de l&apos;évaluation de ce dossier et ne peut pas être retiré.
-                </p>
-                {session.dossiers
-                  .filter((d) => me.coi.uncoveredDossierIds.includes(d.id))
-                  .map((d) => (
-                    <div key={d.id} className="min-w-0">
-                      <Label htmlFor={`${id}-${d.id}`}>
-                        {d.title} · {d.candidateName}
-                      </Label>
-                      <Input
-                        id={`${id}-${d.id}`}
-                        value={conflicts[d.id] ?? ""}
-                        placeholder="Nature du conflit (facultatif)"
-                        onChange={(e) => setConflicts({ ...conflicts, [d.id]: e.target.value })}
-                      />
-                    </div>
-                  ))}
-                <label className="flex items-start gap-2 text-sm">
-                  <input type="checkbox" className="mt-0.5 h-4 w-4" checked={attest} onChange={(e) => setAttest(e.target.checked)} />
-                  J&apos;atteste sur l&apos;honneur l&apos;exactitude de cette déclaration.
-                </label>
-                <Button type="submit" size="sm" disabled={!attest} loading={busy === "coi"}>
-                  Enregistrer ma déclaration
-                </Button>
-              </form>
+              <Button className="mt-2" size="sm" onClick={() => setDialog("coi")}>
+                Déclarer mes conflits d&apos;intérêts
+              </Button>
             )}
+            {!confidential && !me.coi.complete && <HelpText>Signez d&apos;abord l&apos;engagement de confidentialité.</HelpText>}
           </Step>
         </ol>
       </CardContent>
+
+      <ConfirmModal
+        open={dialog === "ack"}
+        onClose={close}
+        title="Accuser réception de la convocation"
+        description="Votre accusé de réception est horodaté et visible du responsable des jurys."
+        confirmLabel="Confirmer l'accusé de réception"
+        onConfirm={async () => {
+          if (await call("ack", `${base}/accuse-reception`, undefined, "Accusé de réception enregistré")) close();
+        }}
+      />
+
+      <MultiStepModal
+        open={dialog === "conf"}
+        onClose={close}
+        title="Engagement de confidentialité"
+        description={`Version ${session.confidentialityVersion}. La signature est horodatée et ne peut pas être retirée.`}
+        submitLabel="Confirmer la signature"
+        submitting={busy === "conf"}
+        onSubmit={async () => {
+          if (await call("conf", `${base}/confidentialite`, { textHash: session.confidentialityHash }, "Engagement signé")) close();
+        }}
+        steps={[
+          {
+            id: "engagement",
+            label: "Engagement",
+            validate: () => {
+              const msg = validateAttestation(accept, "la case de lecture de l'engagement");
+              setErrors(msg ? { accept: msg } : {});
+              return !msg;
+            },
+            content: (
+              <div className="space-y-4">
+                <blockquote className="rounded-lg bg-surface-muted p-3 text-sm">{session.confidentialityText}</blockquote>
+                <Check id={`${id}-accept`} checked={accept} onChange={setAccept} error={errors.accept}>
+                  J&apos;ai lu cet engagement et je m&apos;y conforme.
+                </Check>
+                <FormError message={error} />
+              </div>
+            ),
+          },
+        ]}
+      />
+
+      <MultiStepModal
+        open={dialog === "coi"}
+        onClose={close}
+        title="Conflits d'intérêts"
+        description="Un conflit déclaré vous retire automatiquement de l'évaluation du dossier concerné et ne peut pas être retiré."
+        size="lg"
+        submitLabel="Enregistrer ma déclaration"
+        submitting={busy === "coi"}
+        onSubmit={async () => {
+          const body = { conflicts: declaredConflicts(conflicts), attestation: attest };
+          if (await call("coi", `${base}/conflits`, body, "Déclaration enregistrée")) close();
+        }}
+        steps={[
+          {
+            id: "conflicts",
+            label: "Dossiers concernés",
+            validate: () => {
+              const e = validateConflictNatures(conflicts);
+              setErrors(e);
+              return !hasErrors(e);
+            },
+            content: (
+              <div className="space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Indiquez la nature du conflit pour chaque dossier concerné ; laissez vide si vous n&apos;avez aucun lien.
+                </p>
+                {uncovered.length === 0 && <p className="text-sm text-muted-foreground">Aucun dossier à déclarer pour le moment.</p>}
+                {uncovered.map((d) => (
+                  <Field key={d.id} id={`${id}-${d.id}`} label={`${d.title} · ${d.candidateName}`} error={errors[d.id]}>
+                    <Input
+                      id={`${id}-${d.id}`}
+                      value={conflicts[d.id] ?? ""}
+                      placeholder="Nature du conflit (facultatif)"
+                      aria-invalid={Boolean(errors[d.id])}
+                      onChange={(e) => setConflicts({ ...conflicts, [d.id]: e.target.value })}
+                    />
+                  </Field>
+                ))}
+              </div>
+            ),
+          },
+          {
+            id: "attestation",
+            label: "Attestation",
+            validate: () => {
+              const msg = validateAttestation(attest);
+              setErrors(msg ? { attest: msg } : {});
+              return !msg;
+            },
+            content: (
+              <div className="space-y-4">
+                <p className="rounded-lg bg-surface-muted p-3 text-sm">
+                  {declaredConflicts(conflicts).length === 0
+                    ? "Vous déclarez n'avoir aucun conflit d'intérêts avec les dossiers de cette session."
+                    : `Vous déclarez ${declaredConflicts(conflicts).length} conflit(s) : vous serez retiré(e) de l'évaluation de ces dossiers.`}
+                </p>
+                <Check id={`${id}-attest`} checked={attest} onChange={setAttest} error={errors.attest}>
+                  J&apos;atteste sur l&apos;honneur l&apos;exactitude de cette déclaration.
+                </Check>
+                <FormError message={error} />
+              </div>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }
@@ -199,25 +317,23 @@ export function MemberDossiers({ session }: { session: MemberSession }) {
 }
 
 export function MemberMinutes({ session, onChange }: { session: MemberSession; onChange: OnChange }) {
-  const { push } = useToast();
-  const [busy, setBusy] = useState(false);
+  const id = useId();
+  const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const { busy, error, call, clearError } = useMemberCall(onChange);
   const minutes = session.minutes;
-  if (!minutes) return null;
 
-  async function sign() {
-    if (!minutes) return;
-    setBusy(true);
-    try {
-      const res = await apiClient.post<MemberSession>(`/jurys/sessions/${session.id}/pv/signature`, { contentHash: minutes.contentHash });
-      if (res.data) onChange(res.data);
-      push({ variant: "success", title: "Procès-verbal signé" });
-    } catch (error) {
-      push({ variant: "error", title: "Signature impossible", description: errorMessage(error) });
-    } finally {
-      setBusy(false);
+  useEffect(() => {
+    if (open) {
+      setConfirm(false);
+      setErrors({});
+      clearError();
     }
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  if (!minutes) return null;
 
   return (
     <Card>
@@ -257,19 +373,46 @@ export function MemberMinutes({ session, onChange }: { session: MemberSession; o
             <ShieldAlert className="h-4 w-4" aria-hidden /> Vous avez préparé ce procès-verbal : vous ne pouvez pas le signer.
           </p>
         ) : (
-          minutes.canSign && (
-            <div className="space-y-2">
-              <label className="flex items-start gap-2 text-sm">
-                <input type="checkbox" className="mt-0.5 h-4 w-4" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} />
-                Je confirme avoir relu ce procès-verbal et le signe électroniquement.
-              </label>
-              <Button onClick={() => void sign()} disabled={!confirm} loading={busy}>
-                <FileSignature className="h-4 w-4" aria-hidden /> Signer le procès-verbal
-              </Button>
-            </div>
+          canSignMinutes(minutes) && (
+            <Button onClick={() => setOpen(true)}>
+              <FileSignature className="h-4 w-4" aria-hidden /> Signer le procès-verbal
+            </Button>
           )
         )}
       </CardContent>
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={`Signer le procès-verbal ${minutes.number}`}
+        description="Action irréversible : votre signature électronique est horodatée et liée à l'empreinte ci-dessous."
+        submitLabel="Confirmer la signature"
+        submitting={busy === "pv"}
+        onSubmit={async () => {
+          if (await call("pv", `/jurys/sessions/${session.id}/pv/signature`, { contentHash: minutes.contentHash }, "Procès-verbal signé", "Signature impossible")) {
+            setOpen(false);
+          }
+        }}
+        steps={[
+          {
+            id: "signature",
+            label: "Signature",
+            validate: () => {
+              const msg = validateAttestation(confirm, "la case de confirmation de relecture");
+              setErrors(msg ? { confirm: msg } : {});
+              return !msg;
+            },
+            content: (
+              <div className="space-y-4">
+                <HashText value={minutes.contentHash} />
+                <Check id={`${id}-confirm`} checked={confirm} onChange={setConfirm} error={errors.confirm}>
+                  Je confirme avoir relu ce procès-verbal et le signe électroniquement.
+                </Check>
+                <FormError message={error} />
+              </div>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }
@@ -278,11 +421,23 @@ export function MemberMinutes({ session, onChange }: { session: MemberSession; o
 export function ScoringForm({ dossier, onScored }: { dossier: MemberDossier; onScored: (d: MemberDossier) => void }) {
   const id = useId();
   const { push } = useToast();
+  const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [comment, setComment] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const criteria = dossier.grid.criteria;
-  const complete = criteria.every((c) => values[c.code] !== undefined && values[c.code] !== "");
+  const summary = scoresSummary(criteria, values);
+
+  useEffect(() => {
+    if (open) {
+      setValues({});
+      setComment("");
+      setErrors({});
+      setError(null);
+    }
+  }, [open]);
 
   if (dossier.myEvaluation) {
     return (
@@ -311,57 +466,96 @@ export function ScoringForm({ dossier, onScored }: { dossier: MemberDossier; onS
     return <p className="text-sm text-muted-foreground">La notation n&apos;est pas ouverte pour ce dossier (ou votre voix est consultative).</p>;
   }
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
+  async function submit() {
     setBusy(true);
+    setError(null);
     try {
       const scores = criteria.map((c) => ({ criterion: c.code, value: Number(values[c.code]) }));
       const res = await apiClient.post<MemberDossier>(`/jurys/dossiers/${dossier.id}/notes`, { scores, comment });
       if (res.data) onScored(res.data);
       push({ variant: "success", title: "Notes enregistrées" });
-    } catch (error) {
-      push({ variant: "error", title: "Notes refusées", description: errorMessage(error) });
+      setOpen(false);
+    } catch (e) {
+      setError(errorMessage(e));
+      push({ variant: "error", title: "Notes refusées", description: errorMessage(e) });
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <Card>
+    <Card data-testid="scoring-form">
       <CardHeader>
         <CardTitle>Grille d&apos;évaluation (version {dossier.grid.version})</CardTitle>
         <CardDescription>Vos notes sont définitives une fois envoyées ; les autres membres ne les voient pas.</CardDescription>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="space-y-4" data-testid="scoring-form">
+      <CardContent className="space-y-3">
+        <ul className="space-y-1 text-sm text-muted-foreground">
           {criteria.map((c) => (
-            <div key={c.code} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <Label htmlFor={`${id}-${c.code}`} className="min-w-0 [overflow-wrap:anywhere]">
-                {c.label} (sur {c.max})
-              </Label>
-              <Input
-                id={`${id}-${c.code}`}
-                type="number"
-                inputMode="numeric"
-                min={0}
-                max={c.max}
-                required
-                className="w-full sm:w-28"
-                value={values[c.code] ?? ""}
-                onChange={(e) => setValues({ ...values, [c.code]: e.target.value })}
-              />
-            </div>
+            <li key={c.code} className="[overflow-wrap:anywhere]">
+              {c.label} (sur {c.max})
+            </li>
           ))}
-          <div>
-            <Label htmlFor={`${id}-comment`}>Commentaire (facultatif)</Label>
-            <Textarea id={`${id}-comment`} rows={3} value={comment} onChange={(e) => setComment(e.target.value)} />
-            <HelpText>Visible du responsable des jurys uniquement.</HelpText>
-          </div>
-          <Button type="submit" disabled={!complete} loading={busy}>
-            Envoyer mes notes
-          </Button>
-        </form>
+        </ul>
+        <Button onClick={() => setOpen(true)}>
+          <ClipboardCheck className="h-4 w-4" aria-hidden /> Noter ce dossier
+        </Button>
       </CardContent>
+      <MultiStepModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={`Noter : ${dossier.title}`}
+        description="Action irréversible : une fois envoyées, vos notes sont définitives et ne sont visibles que du responsable des jurys."
+        size="lg"
+        submitLabel="Envoyer mes notes"
+        submitting={busy}
+        onSubmit={submit}
+        steps={[
+          {
+            id: "scores",
+            label: "Notes",
+            validate: () => {
+              const e = validateScores(criteria, values);
+              setErrors(e);
+              return !hasErrors(e);
+            },
+            content: (
+              <div className="space-y-4">
+                {criteria.map((c) => (
+                  <Field key={c.code} id={`${id}-${c.code}`} label={`${c.label} (sur ${c.max})`} error={errors[c.code]}>
+                    <Input
+                      id={`${id}-${c.code}`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      max={c.max}
+                      className="w-full sm:w-28"
+                      aria-invalid={Boolean(errors[c.code])}
+                      value={values[c.code] ?? ""}
+                      onChange={(e) => setValues({ ...values, [c.code]: e.target.value })}
+                    />
+                  </Field>
+                ))}
+              </div>
+            ),
+          },
+          {
+            id: "comment",
+            label: "Commentaire et envoi",
+            content: (
+              <div className="space-y-4">
+                <p className="rounded-lg bg-surface-muted p-3 text-sm">
+                  Total des notes saisies : <strong>{summary.total}</strong> sur {summary.max}. La moyenne sur 20 est calculée par la plateforme.
+                </p>
+                <Field id={`${id}-comment`} label="Commentaire (facultatif)" help="Visible du responsable des jurys uniquement.">
+                  <Textarea id={`${id}-comment`} rows={3} value={comment} onChange={(e) => setComment(e.target.value)} />
+                </Field>
+                <FormError message={error} />
+              </div>
+            ),
+          },
+        ]}
+      />
     </Card>
   );
 }

@@ -23,7 +23,7 @@ export default function EspaceJuryDossierPage() {
   const params = useParams<{ id: string }>();
   const queryClient = useQueryClient();
   const key = ["jurys", "dossier", params.id];
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<MemberDossier>(`/jurys/dossiers/${params.id}`)).data!,
     retry: false,
@@ -36,9 +36,16 @@ export default function EspaceJuryDossierPage() {
         title={code && ACCESS_LABELS[code] ? ACCESS_LABELS[code] : "Dossier introuvable"}
         description={error instanceof ApiClientError ? error.message : "Ce dossier n'est pas accessible."}
         action={
-          <Link href="/espace-jury" className="text-sm font-medium text-primary-700 hover:underline">
-            Retour à mes sessions
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {!code && (
+              <Button size="sm" variant="outline" onClick={() => void refetch()}>
+                Réessayer
+              </Button>
+            )}
+            <Link href="/espace-jury" className="text-sm font-medium text-primary-700 hover:underline">
+              Retour à mes sessions
+            </Link>
+          </div>
         }
       />
     );

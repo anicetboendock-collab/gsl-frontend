@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { apiClient } from "@/lib/api-client";
+import { apiClient, errorMessage } from "@/lib/api-client";
+import { Button } from "@/components/ui/button";
 import type { ResultsFramework } from "@/lib/juries";
 import { Input, Label } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
@@ -16,7 +17,7 @@ export default function SuiviEvaluationPage() {
   const { roles } = useSession();
   const [period, setPeriod] = useState(String(new Date().getFullYear()));
   const key = ["suivi-jurys", "suivi-evaluation", period];
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<ResultsFramework>(`/suivi-jurys/suivi-evaluation?period=${period}`)).data!,
     enabled: /^\d{4}$/.test(period),
@@ -35,7 +36,7 @@ export default function SuiviEvaluationPage() {
           <Input id={`${id}-period`} inputMode="numeric" maxLength={4} value={period} onChange={(e) => setPeriod(e.target.value.replace(/\D/g, ""))} />
         </div>
       </div>
-      {isError && <EmptyState title="Chargement impossible" description="Réessayez dans quelques instants." />}
+      {isError && <EmptyState title="Chargement impossible" description={errorMessage(error)} action={<Button size="sm" variant="outline" onClick={() => void refetch()}>Réessayer</Button>} />}
       {isLoading || !data ? (
         <Skeleton className="h-96 w-full" />
       ) : (
