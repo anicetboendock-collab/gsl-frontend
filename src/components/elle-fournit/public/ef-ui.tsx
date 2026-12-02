@@ -97,7 +97,7 @@ export function CtaLink({
 /* ----------------------------------------------------------------------------------------------- */
 
 const SCALLOP =
-  "[mask-image:url('data:image/svg+xml,%3Csvg_xmlns='http://www.w3.org/2000/svg'_width='24'_height='14'_viewBox='0_0_24_14'%3E%3Cpath_d='M0_11_6_3_12_11_18_3_24_11'_fill='none'_stroke='%23000'_stroke-width='2.2'/%3E%3Cpath_d='M12_1.8_14.2_4_12_6.2_9.8_4Z'/%3E%3C/svg%3E')] [mask-repeat:repeat-x] [mask-size:24px_14px]";
+  "[mask-image:url('data:image/svg+xml,%3Csvg_xmlns=%27http://www.w3.org/2000/svg%27_width=%2724%27_height=%2714%27_viewBox=%270_0_24_14%27%3E%3Cpath_d=%27M0_11_6_3_12_11_18_3_24_11%27_fill=%27none%27_stroke=%27%23000%27_stroke-width=%272.2%27/%3E%3Cpath_d=%27M12_1.8_14.2_4_12_6.2_9.8_4Z%27/%3E%3C/svg%3E')] [mask-repeat:repeat-x] [mask-size:24px_14px]";
 
 export function PageHero({
   title,
