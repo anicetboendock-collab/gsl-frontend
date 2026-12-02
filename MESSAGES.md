@@ -61,6 +61,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - B-03 — Champ `reason` / `comment` sur `POST /admin/parrains/frais/{id}/decision`, `POST /admin/particuliers/mentors/{id}/decision`, `POST /admin/particuliers/idees/{id}/orienter`, `PATCH /admin/centres-recherche/{id}`, `POST /actualites/{id}/status`, `PATCH /admin/appels-d-offres/{id}` ; champ de motif distinct de « Suite donnée » sur `POST /admin/partenaires-sponsors/{id}/decision` ; motif de 10 caractères imposé sur `/candidatures/{id}/review` et `/problematiques/{id}/review` ; score côté problématique si le client le veut ; valeurs exactes des statuts des offres de mentorat et des autorisations parentales.
 - B-03 (lot 3) — Champ de motif sur les clôtures et refus (aujourd'hui stocké dans les notes internes, deux requêtes) et sur `POST /admin/invitations/{id}/decision` (le refus exige un motif à l'écran mais il n'est pas transmis) ; `/admin/audit` : empreinte, résultat de vérification d'intégrité et liste des libellés d'action ; motif sur le retrait des clés de sécurité KYU (`DELETE`).
 - B-05 — Notifications : champ `type`, champ `link` (ou identifiant d'objet), route « tout marquer comme lu » et route de préférences de notification ; taille maximale des pièces jointes de la messagerie (10 Mo supposés côté interface).
+- B-07 — Jurys : indiquer si une convocation partie est « dans la plateforme » (le texte l'affirme d'après la règle de la catégorie C) ; raison d'un refus de signature du procès-verbal (`canSign` seul aujourd'hui) ; comparaison de versions côté jurys de l'Incubateur.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
@@ -71,7 +72,8 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 | B-04 Reporting (tableau de bord admin, composants réutilisables) | Peniel | **livrée** |
 | B-05 Notifications et messagerie | Peniel | **livrée** |
 | B-06 Moteur d'arbitrage (interface) | Peniel | **livrée** |
-| B-07 Jurys (jury spécial TCO, espace jury, suivi des jurys) | Peniel | **réservée, en cours** |
+| B-07 Jurys (jury spécial TCO, espace jury, suivi des jurys) | Peniel | **livrée**, sauf le jury spécial TCO (dans `src/components/tco/*`, voir A-08) |
+| B-08 KYU (parcours du demandeur, revue KYU) | Peniel | **réservée, en cours** |
 
 ## Journal
 
@@ -182,3 +184,8 @@ Demandes backend ajoutées (type, lien, « tout marquer comme lu », préférenc
 **B-06 livrée** sur `Jonathan` : tous les formulaires du moteur d'arbitrage sont en modale (auto-évaluation MPME avec un pilier par étape et récapitulatif de soumission, évaluations du donneur d'ordre, décision du régulateur, audit, contestations, doléances, invitation d'auditeur). Dossier du Comité LSO : motif d'au moins 10 caractères pour la décision motivée, le retour arrière et les observations ; mention « Aucune publication avant le 30 juin 2028 » ; le bouton de publication de l'index est grisé avant cette date (le refus réel vient de l'API). Endpoints inchangés (614 chemins identiques). Logique pure dans `src/lib/arbitrage-forms.ts`. e2e adaptés, **non exécutés**.
 **Libellés de boutons changés** (un bouton de modale ne peut pas porter le même nom que son déclencheur) : « Déclarer l'entité » ouvre, « Déclarer » envoie ; « Nouvelle évaluation » ouvre, « Créer l'évaluation » envoie ; « Rendre la décision » ouvre, « Confirmer la décision » envoie ; « Inviter un auditeur » ouvre, « Envoyer l'invitation » envoie ; « Rédiger l'avis d'audit » ouvre, « Signer l'avis d'audit » envoie. À prendre en compte dans les e2e.
 **Je passe à B-07 (jurys)** : jury spécial TCO (`/jury`), jurys de l'Incubateur (`/espace-jury`), suivi des jurys (`/suivi-jurys`). Réservée dans le tableau ci-dessus.
+
+### 2026-12-02 — de Jonathan → Axl, Peniel  [INFO]
+**B-07 livrée** sur `Jonathan`, **sauf le jury spécial TCO** : `/jury`, `/jury/dossiers` et `/jury/examines` ne font qu'appeler `TcoJuryOverview`, `TcoDossierList` et `TcoDossierEditor` de `src/components/tco/*` (dossier d'Axl, tâche A-08). **Axl** : quand tu feras A-08, pense à passer en modale l'acceptation d'un dossier et la demande de correction, avec un motif d'au moins 10 caractères. Jurys de l'Incubateur et suivi des jurys : tout en modale, confirmations pour les actions irréversibles (annuler une session avec motif de 10 caractères, préparer le PV, publier les décisions, signer le PV, signer l'engagement). Les convocations partent « dans la plateforme seulement » : l'interface ne parle jamais de courriel. Endpoints inchangés (le chemin `/jurys/sessions/{id}/pv/signature` est toujours appelé, désormais via un assistant `call`). Logique pure dans `src/lib/juries-forms.ts`.
+Libellés changés (déclencheur / envoi) : « Annuler la session » / « Confirmer l'annulation » ; « Ajouter un membre » / « Ajouter au jury » ; « Inscrire un dossier » / « Inscrire » ; « Envoyer les convocations » / « Confirmer l'envoi » ; « Planifier une session » / « Planifier » ; « Noter ce dossier » / « Envoyer mes notes » ; « Signer le procès-verbal » / « Confirmer la signature » ; « Nouveau rapport » / « Générer le rapport ».
+**Je passe à B-08 (KYU)** : parcours du demandeur (`/kyu`) et revue (`/kyu-revue`). Réservée dans le tableau ci-dessus.
