@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import {
@@ -17,8 +18,7 @@ import {
   PullQuote,
   Section
 } from '@/components/public/ui'
-import { LatticeCorner, PatternStrip } from '@/components/public/illustrations'
-import { HeroVisual } from '@/components/public/hero-visual'
+import { LatticeCorner } from '@/components/public/illustrations'
 import { HomeAudienceCards } from '@/components/public/home-audience-cards'
 import { ChainSteps } from '@/components/public/chain-steps'
 import { GuichetsMarquee } from '@/components/public/guichets-marquee'
@@ -134,9 +134,13 @@ export default async function HomePage () {
                 xl:px-16
             '
           >
-            <img
+            <Image
               src='/gcl-logo-white.png'
               alt='Génération Contenu Local RDC'
+              width={2062}
+              height={1111}
+              sizes='(min-width: 1024px) 50vw, 100vw'
+              priority
               className='
                 relative z-10
                 h-auto w-full

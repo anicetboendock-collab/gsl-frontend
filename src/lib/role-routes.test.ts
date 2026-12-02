@@ -131,6 +131,7 @@ const EXPECTED: Record<string, readonly Role[] | typeof ANY_AUTHENTICATED> = {
   "/documentaire/journal": ["IT_ADMIN", "DATA_PROTECTION_OFFICER", "INTERNAL_AUDITOR"],
   "/espace-administrateurs": ["BOARD_MEMBER", "SECRETARIAT_GENERAL"],
   "/elle-fournit-espace": ["ELLE_FOURNIT"],
+  "/notifications": ANY_AUTHENTICATED,
 };
 
 const APP = fileURLToPath(new URL("../app", import.meta.url));

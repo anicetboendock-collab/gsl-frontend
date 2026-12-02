@@ -13,6 +13,7 @@ import { Input, Label, FieldError } from "@/components/ui/form-fields";
 import { Modal } from "@/components/ui/modal";
 import { apiClient } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
+import { RESET_ANTIBOT_MESSAGE, passwordResetFailure } from "@/lib/password-reset";
 
 type FormValues = z.infer<typeof requestPasswordResetSchema>;
 
@@ -20,6 +21,7 @@ export default function ForgotPasswordPage() {
   const router = useRouter();
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
 
   const {
     register,
@@ -29,12 +31,24 @@ export default function ForgotPasswordPage() {
 
   async function onSubmit(values: FormValues) {
     setSubmitting(true);
+    setFailure(null);
     try {
-      await apiClient.post("/auth/password-reset/request", { ...values, altcha: await solveAltcha() });
-    } finally {
-      // AUTH-04 : reponse volontairement identique que le compte existe ou non.
-      setSubmitting(false);
+      let altcha: string;
+      try {
+        altcha = await solveAltcha();
+      } catch {
+        setFailure(RESET_ANTIBOT_MESSAGE);
+        return;
+      }
+      await apiClient.post("/auth/password-reset/request", { ...values, altcha });
       setSent(true);
+    } catch (error) {
+      // AUTH-04 : reponse identique que le compte existe ou non ; seule une panne reelle est annoncee.
+      const message = passwordResetFailure(error);
+      if (message) setFailure(message);
+      else setSent(true);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -69,6 +83,11 @@ export default function ForgotPasswordPage() {
             <Input id="email" type="email" autoComplete="email" {...register("email")} />
             <FieldError message={errors.email?.message} />
           </div>
+          {failure && (
+            <p role="alert" className="text-sm text-danger" data-testid="reset-failure">
+              {failure}
+            </p>
+          )}
           <Button type="submit" className="w-full justify-center" size="lg" loading={submitting}>
             Envoyer le lien
           </Button>

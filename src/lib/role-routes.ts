@@ -139,6 +139,7 @@ export const PROTECTED_PREFIXES = [
   "/espace-administrateurs",
   // Espace participante Elle Fournit 2027 (note GCL-SITE-2026-11-EF, chapitres 4 et 8.1).
   "/elle-fournit-espace",
+  "/notifications",
 ] as const;
 
 /**
@@ -237,6 +238,7 @@ const SPACE_ACCESS: { prefix: string; exact?: boolean; roles: SpaceAccess }[] = 
   { prefix: "/documentaire/journal", roles: ["IT_ADMIN", "DATA_PROTECTION_OFFICER", "INTERNAL_AUDITOR"] },
   { prefix: "/espace-administrateurs", roles: ["BOARD_MEMBER", "SECRETARIAT_GENERAL"] },
   { prefix: "/elle-fournit-espace", roles: ["ELLE_FOURNIT"] },
+  { prefix: "/notifications", roles: ANY_AUTHENTICATED },
 ];
 
 const underPrefix = (pathname: string, prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);

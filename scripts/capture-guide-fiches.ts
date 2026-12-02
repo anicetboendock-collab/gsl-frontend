@@ -16,7 +16,7 @@
  * est rempli pour la capture, jamais envoye.
  */
 import { chromium, type Browser, type Locator, type Page } from "@playwright/test";
-import { ADMIN, BASE_URL, cardByTitle, captured, djangoShell, goto, loadTestIds, newContext, sessionFor, shoot } from "./guide-capture-lib";
+import { ADMIN, BASE_URL, captured, djangoShell, goto, loadTestIds, newContext, sessionFor, shoot } from "./guide-capture-lib";
 
 const STUDENT_DRAFT = "sarah.kayembe@etu.unikin.ac.cd";
 const GRACE = "grace.kalala@etu.unikin.ac.cd";

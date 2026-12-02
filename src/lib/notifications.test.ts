@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  filterNotifications,
   formatUnreadBadge,
   groupNotificationsByDay,
   notificationKindLabel,
+  partialListNotice,
   unreadAriaLabel,
   unreadTotal,
   validateAttachment,
@@ -62,5 +64,23 @@ describe("validateAttachment", () => {
     expect(validateAttachment({ name: "noext", size: 10 })).toMatch(/Format/);
     expect(validateAttachment({ name: "a.pdf", size: 11 * 1024 * 1024 })).toMatch(/10 Mo/);
     expect(validateAttachment({ name: "a.pdf", size: 0 })).toMatch(/vide/);
+  });
+});
+
+describe("centre de notifications", () => {
+  const items = [n("a", now), n("b", now, true), n("c", now)];
+
+  it("filtre toutes ou non lues sans modifier la liste", () => {
+    expect(filterNotifications(items, "all")).toHaveLength(3);
+    expect(filterNotifications(items, "unread").map((i) => i.id)).toEqual(["a", "c"]);
+    expect(items).toHaveLength(3);
+  });
+
+  it("signale une liste partielle", () => {
+    expect(partialListNotice(items, 2, 50)).toBeNull();
+    expect(partialListNotice(items, 3, 50)).toBe("1 notification non lue plus ancienne n'est pas affichée sur cette page.");
+    expect(partialListNotice(items, 7, 50)).toBe("5 notifications non lues plus anciennes ne sont pas affichées sur cette page.");
+    expect(partialListNotice(items, 2, 3)).toBe("Cette page affiche les 3 notifications les plus récentes.");
+    expect(partialListNotice([], 0, 50)).toBeNull();
   });
 });

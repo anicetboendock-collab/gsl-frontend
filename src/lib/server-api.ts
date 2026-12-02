@@ -1,7 +1,5 @@
 import { cookies, headers } from "next/headers";
 import { isBackendReachable } from "@/lib/offline-mock/backend-probe";
-import { findMockProfile, MOCK_PROFILES } from "@/lib/offline-mock/profiles";
-import { MOCK_PROFILE_COOKIE_NAME } from "@/lib/offline-mock/backend-probe";
 
 /**
  * Appels a l'API Django depuis les Server Components. Le navigateur passe par
@@ -9,20 +7,19 @@ import { MOCK_PROFILE_COOKIE_NAME } from "@/lib/offline-mock/backend-probe";
  * directement le backend (`API_INTERNAL_URL`) en retransmettant le cookie de
  * session, pour que les regles d'acces restent celles de l'API.
  *
- * Si le backend Django est inaccessible, `serverApi` bascule de facon
- * transparente sur des donnees de demonstration fideles au profil actif.
+ * En developpement seulement, si le backend Django est inaccessible, `serverApi`
+ * bascule sur des donnees de demonstration. En production (`NODE_ENV=production`)
+ * ce mode n'existe pas (meme regle que `src/middleware.ts`) : l'appel echoue et la
+ * page appelante affiche un etat « indisponible » (try/catch ou `(public)/error.tsx`).
  */
 const API_INTERNAL_URL = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000";
 
 export class ServerApiNotFound extends Error {}
 
 export async function serverApi<T>(path: string): Promise<T> {
-  const online = await isBackendReachable();
-  if (!online) {
-    const cookieStore = await cookies();
-    const mockRoleCookie = cookieStore.get(MOCK_PROFILE_COOKIE_NAME)?.value;
-    const activeProfile = findMockProfile(mockRoleCookie);
-    return getOfflineMockData<T>(path, activeProfile.role);
+  // La sonde n'est meme pas lancee en production.
+  if (process.env.NODE_ENV !== "production" && !(await isBackendReachable())) {
+    return getOfflineMockData<T>(path);
   }
 
   const cookieHeader = (await cookies()).toString();
@@ -40,7 +37,7 @@ export async function serverApi<T>(path: string): Promise<T> {
   return ((await res.json()) as { data: T }).data;
 }
 
-function getOfflineMockData<T>(path: string, _role: string): T {
+function getOfflineMockData<T>(path: string): T {
   if (path.startsWith("/guichets")) {
     return [
       {

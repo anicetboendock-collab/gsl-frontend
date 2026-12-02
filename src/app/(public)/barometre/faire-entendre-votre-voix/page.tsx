@@ -7,6 +7,7 @@ import { BAROMETRE } from "@/lib/barometre";
 import { GrievanceForm } from "@/components/doleances/grievance-form";
 import { Section } from "@/components/public/ui";
 import { BarometreNav, EthicsLink, ProgrammeRoleCallout } from "@/components/barometre/barometre-blocks";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * « Faire entendre votre voix » (note GCL-SITE-2026-11-BAR, sections 3 et 4) : l'ancien formulaire « Déposer une
@@ -21,7 +22,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FaireEntendreVotreVoixPage() {
-  const concessions = await serverApi<{ id: string; name: string; territory: string }[]>("/doleances/concessions");
+  // API injoignable : le formulaire reste ouvrable en saisie libre, et l'absence de la liste est annoncée.
+  const concessions = await serverApi<{ id: string; name: string; territory: string }[]>("/doleances/concessions").catch(() => null);
   return (
     <>
       <BarometreNav current={BAROMETRE.voix} />
@@ -33,7 +35,12 @@ export default async function FaireEntendreVotreVoixPage() {
           description="Sans créer de compte, gratuitement. Vous recevez un code de suivi. Le Programme transmet votre message à l'entreprise concernée, lui demande une réponse et suit le dossier. Les réponses des entreprises comptent dans leur Licence sociale d'opérer."
         />
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
-          <GrievanceForm concessions={concessions ?? []} />
+          <div className="min-w-0 space-y-4">
+            {!concessions && (
+              <ServiceUnavailable>La liste des entreprises et sites enregistrés est momentanément indisponible.</ServiceUnavailable>
+            )}
+            <GrievanceForm concessions={concessions ?? []} />
+          </div>
           <aside className="space-y-4 text-sm text-muted-foreground" data-testid="barometre-aside">
             <p>
               <strong className="text-foreground">Vos coordonnées sont facultatives</strong> et chiffrées : elles ne sont jamais

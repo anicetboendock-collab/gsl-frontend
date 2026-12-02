@@ -3,7 +3,6 @@ import {
   findMockProfile,
   findMockProfileByEmail,
   buildMockSessionUser,
-  MOCK_PROFILES,
   type MockProfileEntry,
 } from "./profiles";
 import { MOCK_PROFILE_COOKIE_NAME } from "./backend-probe";

@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 import { CtaRow, PageHero, Section } from "@/components/public/ui";
 import { DeposerVerrouLink } from "@/components/public/deposer-verrou-link";
 import { signalerHref } from "@/lib/fiches";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * Catalogue public de tous les verrous publies (« Explorer tous les verrous », fiche B14 ;
@@ -30,11 +31,14 @@ interface Props {
 
 export default async function VerrousPage({ searchParams }: Props) {
   const { guichet: guichetSlug } = await searchParams;
-  const guichets = await serverApi<GuichetSummary[]>("/guichets");
-  const selected = guichets.find((g) => g.slug === guichetSlug);
-  const problems = await serverApi<GuichetPublishedProblem[]>(
-    selected ? `/problematiques?scope=public&guichetId=${selected.id}` : "/problematiques?scope=public",
-  ).catch(() => [] as GuichetPublishedProblem[]);
+  // `null` : l'API n'a pas répondu (à ne pas confondre avec « aucun verrou publié »).
+  const guichets = await serverApi<GuichetSummary[]>("/guichets").catch(() => null);
+  const selected = guichets?.find((g) => g.slug === guichetSlug);
+  const problems = guichets
+    ? await serverApi<GuichetPublishedProblem[]>(
+        selected ? `/problematiques?scope=public&guichetId=${selected.id}` : "/problematiques?scope=public",
+      ).catch(() => null)
+    : null;
 
   return (
     <>
@@ -49,34 +53,38 @@ export default async function VerrousPage({ searchParams }: Props) {
       />
 
       <Section>
-        <form method="get" action="/verrous" className="mb-8 flex max-w-4xl flex-wrap items-end gap-4" aria-label="Filtrer les verrous">
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:max-w-md">
-            <label htmlFor="filtre-guichet" className="text-sm font-medium">
-              Guichet
-            </label>
-            <select
-              id="filtre-guichet"
-              name="guichet"
-              defaultValue={selected?.slug ?? ""}
-              className="focus-ring h-11 w-full min-w-0 rounded-lg border border-border bg-surface px-3 text-sm"
+        {guichets && (
+          <form method="get" action="/verrous" className="mb-8 flex max-w-4xl flex-wrap items-end gap-4" aria-label="Filtrer les verrous">
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:max-w-md">
+              <label htmlFor="filtre-guichet" className="text-sm font-medium">
+                Guichet
+              </label>
+              <select
+                id="filtre-guichet"
+                name="guichet"
+                defaultValue={selected?.slug ?? ""}
+                className="focus-ring h-11 w-full min-w-0 rounded-lg border border-border bg-surface px-3 text-sm"
+              >
+                <option value="">Tous les guichets</option>
+                {guichets.map((g) => (
+                  <option key={g.id} value={g.slug}>
+                    {g.code} · {g.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <button
+              type="submit"
+              className="focus-ring h-11 rounded-lg border border-border bg-surface px-5 text-sm font-semibold hover:bg-surface-muted"
             >
-              <option value="">Tous les guichets</option>
-              {guichets.map((g) => (
-                <option key={g.id} value={g.slug}>
-                  {g.code} · {g.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <button
-            type="submit"
-            className="focus-ring h-11 rounded-lg border border-border bg-surface px-5 text-sm font-semibold hover:bg-surface-muted"
-          >
-            Filtrer
-          </button>
-        </form>
+              Filtrer
+            </button>
+          </form>
+        )}
 
-        {problems.length === 0 ? (
+        {!problems ? (
+          <ServiceUnavailable>Les verrous publiés sont momentanément indisponibles.</ServiceUnavailable>
+        ) : problems.length === 0 ? (
           <p className="max-w-3xl text-base text-foreground/90">Aucun verrou publié pour le moment.</p>
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">

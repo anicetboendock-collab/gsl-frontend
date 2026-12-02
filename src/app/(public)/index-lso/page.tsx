@@ -7,6 +7,7 @@ import { AttestationTable, LsoFooterMention, VerifyForm } from "@/components/arb
 import { serverApi } from "@/lib/server-api";
 import { LSO_SECTORS, PROVINCES, type PublicIndexPage } from "@/lib/arbitrage";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 // Titre exact de la specification (section 9), sans le gabarit « · Génération Contenu Local » ni tiret long.
 export const metadata: Metadata = {
@@ -38,8 +39,9 @@ function pick(params: Record<string, string | string[] | undefined>) {
 export default async function IndexLsoPage({ searchParams }: { searchParams: SearchParams }) {
   const params = pick(await searchParams);
   const query = new URLSearchParams(params).toString();
-  const index = await serverApi<PublicIndexPage>(`/arbitrage/index${query ? `?${query}` : ""}`);
-  const published = index.published;
+  // `null` : l'API n'a pas répondu ; la page n'affirme alors ni « publié » ni « avant publication ».
+  const index = await serverApi<PublicIndexPage>(`/arbitrage/index${query ? `?${query}` : ""}`).catch(() => null);
+  const published = Boolean(index?.published);
 
   return (
     <>
@@ -48,7 +50,11 @@ export default async function IndexLsoPage({ searchParams }: { searchParams: Sea
         lead="Décisions LSO rendues par le Comité d'évaluation du Programme et publiées après un délai de contradiction de 30 jours. Chaque ligne renvoie à la page de vérification de l'attestation."
       />
 
-      {published ? (
+      {!index ? (
+        <Section tone="white" layout="stack">
+          <ServiceUnavailable>L&apos;état de l&apos;index est momentanément indisponible.</ServiceUnavailable>
+        </Section>
+      ) : published ? (
         <PublishedIndex index={index} params={params} />
       ) : (
         <>
@@ -227,7 +233,7 @@ export default async function IndexLsoPage({ searchParams }: { searchParams: Sea
         />
       </Section>
 
-      {!published && <VerifySection published={false} />}
+      {index && !published && <VerifySection published={false} />}
 
       <Section tone="white" layout="stack" className="py-10 sm:py-12 lg:py-12">
         <LsoFooterMention />

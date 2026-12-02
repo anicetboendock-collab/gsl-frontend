@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bell, Check } from "lucide-react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Bell } from "lucide-react";
+import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { apiClient, errorMessage } from "@/lib/api-client";
-import { cn } from "@/lib/cn";
+import { apiClient } from "@/lib/api-client";
+import { NotificationRow, useMarkAsRead } from "@/components/notifications/notification-row";
 import {
   formatUnreadBadge,
+  NOTIFICATIONS_PATH,
   groupNotificationsByDay,
-  notificationKindLabel,
   unreadAriaLabel,
   unreadTotal,
   type NotificationItem,
@@ -17,9 +18,7 @@ import {
 
 export function NotificationBell() {
   const [open, setOpen] = useState(false);
-  const [markError, setMarkError] = useState<string | null>(null);
-  const [pendingId, setPendingId] = useState<string | null>(null);
-  const queryClient = useQueryClient();
+  const { pendingId, markError, markAsRead } = useMarkAsRead();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -54,19 +53,6 @@ export function NotificationBell() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
-
-  async function markAsRead(id: string) {
-    setMarkError(null);
-    setPendingId(id);
-    try {
-      await apiClient.post(`/notifications/${id}/read`);
-      await queryClient.invalidateQueries({ queryKey: ["notifications"] });
-    } catch (e) {
-      setMarkError(errorMessage(e, "Impossible de marquer cette notification comme lue."));
-    } finally {
-      setPendingId(null);
-    }
-  }
 
   return (
     <div className="relative">
@@ -137,44 +123,21 @@ export function NotificationBell() {
                       {group.label}
                     </h3>
                     <ul>
-                      {group.items.map((item) => {
-                        const kind = notificationKindLabel(item.title);
-                        return (
-                          <li
-                            key={item.id}
-                            className={cn(
-                              "flex items-start gap-2 border-b border-border/60 px-4 py-3 text-sm last:border-b-0",
-                              !item.isRead && "bg-primary-50/50",
-                            )}
-                          >
-                            <div className="flex-1">
-                              {kind && <p className="text-[10px] font-semibold uppercase tracking-wide text-primary">{kind}</p>}
-                              <p className={cn("text-foreground", item.isRead ? "font-normal" : "font-medium")}>
-                                {!item.isRead && <span className="sr-only">Non lue : </span>}
-                                {item.title}
-                              </p>
-                              <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{item.body}</p>
-                              <time dateTime={item.createdAt} className="mt-0.5 block text-[11px] text-muted-foreground">
-                                {new Date(item.createdAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
-                              </time>
-                            </div>
-                            {!item.isRead && (
-                              <button
-                                onClick={() => markAsRead(item.id)}
-                                disabled={pendingId === item.id}
-                                className="focus-ring shrink-0 rounded p-1 text-primary hover:bg-primary-50 disabled:opacity-50"
-                                aria-label={`Marquer comme lue : ${item.title}`}
-                                title="Marquer comme lu"
-                              >
-                                <Check className="h-4 w-4" />
-                              </button>
-                            )}
-                          </li>
-                        );
-                      })}
+                      {group.items.map((item) => (
+                        <NotificationRow key={item.id} item={item} pending={pendingId === item.id} onMarkRead={markAsRead} />
+                      ))}
                     </ul>
                   </section>
                 ))}
+              </div>
+              <div className="border-t border-border px-4 py-2 text-center">
+                <Link
+                  href={NOTIFICATIONS_PATH}
+                  onClick={() => setOpen(false)}
+                  className="focus-ring inline-block rounded px-2 py-1 text-sm font-medium text-primary hover:underline"
+                >
+                  Voir toutes les notifications
+                </Link>
               </div>
             </motion.div>
           </>

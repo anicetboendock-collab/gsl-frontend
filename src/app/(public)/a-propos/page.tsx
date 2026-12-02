@@ -34,9 +34,6 @@ import { SideIllustration, Watermark } from "@/components/public/visuels";
  * modèle économique ».
  * Section « Debout Jeunes Congolais » : ni logo ni identité visuelle du programme présidentiel ; à mettre
  * à jour dès qu'une convention est signée (institution partenaire, objet, date).
- *
- * Navigation : le sommaire « Sur cette page » (`PageToc`) est un ajout d'ergonomie, hors texte de la fiche ; il se
- * retire en supprimant `<PageToc />` et la constante `TOC`. Chaque `id` du sommaire est porté par une `<Section id=…>`.
  */
 export const metadata: Metadata = pageMetadata({
   title: "À propos de Génération Contenu Local",
@@ -57,24 +54,6 @@ const FOI_ET_PROSPERITE_HREF = "/foi-et-prosperite";
 const CHARTS_RECEIVED = false;
 
 const linkClass = "font-medium text-primary underline underline-offset-2";
-
-/** Sommaire de la page : un `id` par section principale (voir `<Section id=…>` ci-dessous). */
-const TOC = [
-  { id: "qui-sommes-nous", label: "Qui sommes-nous" },
-  { id: "notre-histoire", label: "Notre histoire" },
-  { id: "notre-mission", label: "Notre mission" },
-  { id: "notre-approche", label: "Notre approche" },
-  { id: "deux-parcours", label: "Les deux parcours" },
-  { id: "foi", label: "Foi et Prospérité" },
-  { id: "ce-que-nous-offrons", label: "Ce que nous offrons" },
-  { id: "cadre-legal", label: "Cadre légal et stratégique" },
-  { id: "debout-jeunes-congolais", label: "Programme « Debout Jeunes Congolais »" },
-  { id: "odd", label: "Objectifs de développement durable" },
-  { id: "ambitions", label: "Ambitions à cinq ans" },
-  { id: "vision-2052", label: "Congo 2052 et Agenda 2035" },
-  { id: "aller-plus-loin", label: "Manifeste et modèle économique" },
-  { id: "rejoignez-nous", label: "Rejoignez-nous" },
-];
 
 const INTRO_FOLLOWING = [
   "Nous ne concevons pas le contenu local comme un simple cadre réglementaire ou un slogan administratif. Pour nous, il constitue un impératif stratégique, une doctrine de transformation industrielle et un levier macroéconomique d'émancipation nationale.",

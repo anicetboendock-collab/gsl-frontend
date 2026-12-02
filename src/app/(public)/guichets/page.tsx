@@ -10,6 +10,7 @@ import { GuichetDocuments, GuichetFacts, guichetAnchor } from "@/components/guic
 // Analyse du 9 novembre 2026 (§9) : date de mise a jour et besoins de chaque guichet.
 import { formatDateFr, type GuichetFicheSummary } from "@/lib/fiches";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /** Fiche B14 « Les 12 guichets sectoriels » : une ancre par guichet (/guichets#mvcs…). */
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +21,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function GuichetsPage() {
-  const guichets = await serverApi<GuichetSummary[]>("/guichets");
+  // API injoignable : les textes de la fiche restent affichés, la liste est annoncée indisponible.
+  const guichets = await serverApi<GuichetSummary[]>("/guichets").catch(() => null);
   const fiches = await serverApi<GuichetFicheSummary[]>("/fiches/guichets").catch(() => [] as GuichetFicheSummary[]);
   const ficheOf = (code: string) => fiches.find((f) => f.code === code);
 
@@ -60,6 +62,13 @@ export default async function GuichetsPage() {
         </Prose>
       </Section>
 
+      {!guichets && (
+        <Section muted>
+          <ServiceUnavailable>La liste des guichets est momentanément indisponible.</ServiceUnavailable>
+        </Section>
+      )}
+
+      {guichets && (
       <Section muted>
         <nav
           aria-label="Les 12 guichets sectoriels"
@@ -112,8 +121,9 @@ export default async function GuichetsPage() {
           </table>
         </nav>
       </Section>
+      )}
 
-      {guichets.map((guichet, index) => (
+      {guichets?.map((guichet, index) => (
         <Section key={guichet.id} id={guichetAnchor(guichet.code)} tone={index % 2 === 1 ? "sand" : "paper"}>
           <article
             aria-labelledby={`titre-${guichetAnchor(guichet.code)}`}

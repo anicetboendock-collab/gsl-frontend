@@ -11,6 +11,13 @@ export interface NotificationItem {
   createdAt: string;
 }
 
+/** Adresse du centre de notifications (page dédiée). */
+export const NOTIFICATIONS_PATH = "/notifications";
+/** Nombre de notifications demandées par la page dédiée (la cloche en demande 10). */
+export const NOTIFICATIONS_PAGE_SIZE = 50;
+
+export type NotificationFilter = "all" | "unread";
+
 export interface NotificationGroup {
   key: string;
   label: string;
@@ -55,6 +62,24 @@ export function groupNotificationsByDay(items: NotificationItem[], now: Date = n
 export function unreadTotal(items: NotificationItem[], serverCount?: number | null): number {
   if (typeof serverCount === "number" && Number.isFinite(serverCount)) return Math.max(0, Math.floor(serverCount));
   return items.filter((i) => !i.isRead).length;
+}
+
+/** Filtre appliqué aux notifications déjà chargées (aucun paramètre n'est ajouté à l'appel). */
+export function filterNotifications(items: NotificationItem[], filter: NotificationFilter): NotificationItem[] {
+  return filter === "unread" ? items.filter((i) => !i.isRead) : items;
+}
+
+/**
+ * Mention sous la liste quand elle peut être partielle : non lues annoncées par le serveur mais absentes de la liste,
+ * ou liste arrivée à la taille demandée. Null quand tout est affiché.
+ */
+export function partialListNotice(items: NotificationItem[], unread: number, pageSize: number = NOTIFICATIONS_PAGE_SIZE): string | null {
+  const hidden = unread - items.filter((i) => !i.isRead).length;
+  if (hidden > 0) {
+    return `${hidden} notification${hidden > 1 ? "s non lues plus anciennes ne sont pas affichées" : " non lue plus ancienne n'est pas affichée"} sur cette page.`;
+  }
+  if (items.length >= pageSize) return `Cette page affiche les ${pageSize} notifications les plus récentes.`;
+  return null;
 }
 
 export function formatUnreadBadge(count: number): string {
