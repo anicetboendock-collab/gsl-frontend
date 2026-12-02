@@ -1,0 +1,947 @@
+{
+ "generator": "arbitrage/tests/excel_parity/generate.py",
+ "sources": {
+  "IVP": {
+   "file": "docs/contenus/pack-v3.1/Classeurs/Grille_IVP_PME_GENERATION_CONTENU_LOCAL_v3.xlsx",
+   "sha256": "45f32e83f6591a767977c61474af66bacf4c471383dc638a8205b8d8ffb2ef1d"
+  },
+  "PCL": {
+   "file": "docs/contenus/pack-v3.1/Classeurs/IVP_Plan_Conformite_Contenu_Local.xlsx",
+   "sha256": "acb72845b8f474c503476cd75700548f56d810eebaa7ec84268ec772b1b1d8c1"
+  }
+ },
+ "IVP": [
+  {
+   "name": "Exemple du classeur (92, classe A)",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "5",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "4",
+    "P2.4": "2",
+    "P2.5": "4",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "8",
+    "P4.2": "5",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "3",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "92",
+    "classification": "A",
+    "classificationText": "CLASSIFICATION : CLASSE A — EXEMPLAIRE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ EN PRIORITÉ",
+    "checksum": "1941"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 100",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "5",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "4",
+    "P2.4": "4",
+    "P2.5": "4",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "12",
+    "P4.2": "5",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "100",
+    "classification": "A",
+    "classificationText": "CLASSIFICATION : CLASSE A — EXEMPLAIRE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ EN PRIORITÉ",
+    "checksum": "2145"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 85",
+   "scores": {
+    "P1.1": "0",
+    "P1.2": "5",
+    "P1.3": "0",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "4",
+    "P2.4": "4",
+    "P2.5": "4",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "12",
+    "P4.2": "5",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "85",
+    "classification": "A",
+    "classificationText": "CLASSIFICATION : CLASSE A — EXEMPLAIRE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ EN PRIORITÉ",
+    "checksum": "1959"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 84.5",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "3",
+    "P1.3": "1.5",
+    "P2.1": "6",
+    "P2.2": "0",
+    "P2.3": "2",
+    "P2.4": "4",
+    "P2.5": "4",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "12",
+    "P4.2": "5",
+    "P4.3": "0",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "84.5",
+    "classification": "B",
+    "classificationText": "CLASSIFICATION : CLASSE B — CONFORMITÉ CONDITIONNELLE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ — PLAN CORRECTIF SOUS 90 JOURS SUR LES PILIERS FAIBLES",
+    "checksum": "1859"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 84",
+   "scores": {
+    "P1.1": "6",
+    "P1.2": "3",
+    "P1.3": "0",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "4",
+    "P2.4": "2",
+    "P2.5": "4",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "12",
+    "P4.2": "2",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "84",
+    "classification": "B",
+    "classificationText": "CLASSIFICATION : CLASSE B — CONFORMITÉ CONDITIONNELLE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ — PLAN CORRECTIF SOUS 90 JOURS SUR LES PILIERS FAIBLES",
+    "checksum": "1886"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 60",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "0",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "4",
+    "P2.4": "2",
+    "P2.5": "4",
+    "P3.1": "0",
+    "P3.2": "3",
+    "P3.3": "5",
+    "P4.1": "8",
+    "P4.2": "2",
+    "P4.3": "0",
+    "P5.1": "0",
+    "P5.2": "0",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "60",
+    "classification": "B",
+    "classificationText": "CLASSIFICATION : CLASSE B — CONFORMITÉ CONDITIONNELLE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ — PLAN CORRECTIF SOUS 90 JOURS SUR LES PILIERS FAIBLES",
+    "checksum": "1170"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 59.5",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "3",
+    "P1.3": "1.5",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "0",
+    "P2.4": "0",
+    "P2.5": "2",
+    "P3.1": "4",
+    "P3.2": "3",
+    "P3.3": "0",
+    "P4.1": "4",
+    "P4.2": "3",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "0"
+   },
+   "excel": {
+    "total": "59.5",
+    "classification": "C",
+    "classificationText": "CLASSIFICATION : CLASSE C — RISQUE ÉLEVÉ",
+    "verdict": "SOUMISSIONNAIRE ADMISSIBLE — PLAN DE MISE À NIVEAU REQUIS AVANT ATTRIBUTION",
+    "checksum": "1220"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 59",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "0",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "0",
+    "P2.3": "2",
+    "P2.4": "4",
+    "P2.5": "4",
+    "P3.1": "0",
+    "P3.2": "0",
+    "P3.3": "0",
+    "P4.1": "12",
+    "P4.2": "0",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "3",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "59",
+    "classification": "C",
+    "classificationText": "CLASSIFICATION : CLASSE C — RISQUE ÉLEVÉ",
+    "verdict": "SOUMISSIONNAIRE ADMISSIBLE — PLAN DE MISE À NIVEAU REQUIS AVANT ATTRIBUTION",
+    "checksum": "1271"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 35",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "0",
+    "P1.3": "0",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "2",
+    "P2.4": "2",
+    "P2.5": "0",
+    "P3.1": "0",
+    "P3.2": "3",
+    "P3.3": "0",
+    "P4.1": "0",
+    "P4.2": "0",
+    "P4.3": "3",
+    "P5.1": "0",
+    "P5.2": "0",
+    "P5.3": "0"
+   },
+   "excel": {
+    "total": "35",
+    "classification": "C",
+    "classificationText": "CLASSIFICATION : CLASSE C — RISQUE ÉLEVÉ",
+    "verdict": "SOUMISSIONNAIRE ADMISSIBLE — PLAN DE MISE À NIVEAU REQUIS AVANT ATTRIBUTION",
+    "checksum": "586"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 34.5",
+   "scores": {
+    "P1.1": "9",
+    "P1.2": "5",
+    "P1.3": "1.5",
+    "P2.1": "6",
+    "P2.2": "0",
+    "P2.3": "4",
+    "P2.4": "2",
+    "P2.5": "4",
+    "P3.1": "0",
+    "P3.2": "0",
+    "P3.3": "0",
+    "P4.1": "0",
+    "P4.2": "0",
+    "P4.3": "0",
+    "P5.1": "0",
+    "P5.2": "3",
+    "P5.3": "0"
+   },
+   "excel": {
+    "total": "34.5",
+    "classification": "D",
+    "classificationText": "CLASSIFICATION : CLASSE D — NON CONFORME",
+    "verdict": "NON RECOMMANDÉ — BONIFICATION NON APPLICABLE",
+    "checksum": "573"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 34",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "5",
+    "P1.3": "0",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "4",
+    "P2.4": "0",
+    "P2.5": "0",
+    "P3.1": "0",
+    "P3.2": "0",
+    "P3.3": "0",
+    "P4.1": "0",
+    "P4.2": "0",
+    "P4.3": "0",
+    "P5.1": "0",
+    "P5.2": "0",
+    "P5.3": "0"
+   },
+   "excel": {
+    "total": "34",
+    "classification": "D",
+    "classificationText": "CLASSIFICATION : CLASSE D — NON CONFORME",
+    "verdict": "NON RECOMMANDÉ — BONIFICATION NON APPLICABLE",
+    "checksum": "496"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 20",
+   "scores": {
+    "P1.1": "0",
+    "P1.2": "0",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "0",
+    "P2.4": "2",
+    "P2.5": "0",
+    "P3.1": "0",
+    "P3.2": "0",
+    "P3.3": "0",
+    "P4.1": "0",
+    "P4.2": "2",
+    "P4.3": "0",
+    "P5.1": "0",
+    "P5.2": "0",
+    "P5.3": "0"
+   },
+   "excel": {
+    "total": "20",
+    "classification": "D",
+    "classificationText": "CLASSIFICATION : CLASSE D — NON CONFORME",
+    "verdict": "NON RECOMMANDÉ — BONIFICATION NON APPLICABLE",
+    "checksum": "349"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Veto social : Pilier 2 < 15, total 80",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "3",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "4",
+    "P2.3": "4",
+    "P2.4": "0",
+    "P2.5": "0",
+    "P3.1": "4",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "12",
+    "P4.2": "5",
+    "P4.3": "0",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "80",
+    "classification": "NON CLASSEE (VETO SOCIAL)",
+    "classificationText": "CLASSIFICATION : NON CLASSÉE — VETO SOCIAL",
+    "verdict": "NON RECOMMANDÉ — VETO SOCIAL (Pilier 2 insuffisant)",
+    "checksum": "1740"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Pilier 2 exactement au seuil (15)",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "5",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "7",
+    "P2.3": "2",
+    "P2.4": "0",
+    "P2.5": "0",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "8",
+    "P4.2": "5",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "3",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "84",
+    "classification": "B",
+    "classificationText": "CLASSIFICATION : CLASSE B — CONFORMITÉ CONDITIONNELLE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ — PLAN CORRECTIF SOUS 90 JOURS SUR LES PILIERS FAIBLES",
+    "checksum": "1787"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Pilier 2 juste sous le seuil (14)",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "5",
+    "P1.3": "3",
+    "P2.1": "6",
+    "P2.2": "4",
+    "P2.3": "4",
+    "P2.4": "0",
+    "P2.5": "0",
+    "P3.1": "8",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "8",
+    "P4.2": "5",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "3",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "83",
+    "classification": "NON CLASSEE (VETO SOCIAL)",
+    "classificationText": "CLASSIFICATION : NON CLASSÉE — VETO SOCIAL",
+    "verdict": "NON RECOMMANDÉ — VETO SOCIAL (Pilier 2 insuffisant)",
+    "checksum": "1772"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Toutes notes a zero",
+   "scores": {
+    "P1.1": "0",
+    "P1.2": "0",
+    "P1.3": "0",
+    "P2.1": "0",
+    "P2.2": "0",
+    "P2.3": "0",
+    "P2.4": "0",
+    "P2.5": "0",
+    "P3.1": "0",
+    "P3.2": "0",
+    "P3.3": "0",
+    "P4.1": "0",
+    "P4.2": "0",
+    "P4.3": "0",
+    "P5.1": "0",
+    "P5.2": "0",
+    "P5.3": "0"
+   },
+   "excel": {
+    "total": "0",
+    "classification": "NON CLASSEE (VETO SOCIAL)",
+    "classificationText": "CLASSIFICATION : NON CLASSÉE — VETO SOCIAL",
+    "verdict": "NON RECOMMANDÉ — VETO SOCIAL (Pilier 2 insuffisant)",
+    "checksum": "0"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "P2.1 a zero, Pilier 2 >= 15",
+   "scores": {
+    "P1.1": "12",
+    "P1.2": "0",
+    "P1.3": "0",
+    "P2.1": "0",
+    "P2.2": "7",
+    "P2.3": "2",
+    "P2.4": "2",
+    "P2.5": "4",
+    "P3.1": "4",
+    "P3.2": "7",
+    "P3.3": "5",
+    "P4.1": "12",
+    "P4.2": "2",
+    "P4.3": "3",
+    "P5.1": "6",
+    "P5.2": "5",
+    "P5.3": "4"
+   },
+   "excel": {
+    "total": "75",
+    "classification": "B",
+    "classificationText": "CLASSIFICATION : CLASSE B — CONFORMITÉ CONDITIONNELLE",
+    "verdict": "SOUMISSIONNAIRE RECOMMANDÉ — PLAN CORRECTIF SOUS 90 JOURS SUR LES PILIERS FAIBLES",
+    "checksum": "1699"
+   },
+   "platformDivergence": "Verrou P2.1 (« Critere Verrou ») applique par la plateforme ; aucune formule du classeur v3 ne le teste."
+  }
+ ],
+ "PCL": [
+  {
+   "name": "Exemple du classeur (94)",
+   "scores": {
+    "PCL1.1": "7",
+    "PCL1.2": "5",
+    "PCL1.3": "6",
+    "PCL1.4": "5",
+    "PCL2.1": "7",
+    "PCL2.2": "6",
+    "PCL2.3": "5",
+    "PCL2.4": "4",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "5",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "94",
+    "classification": "A",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 100",
+   "scores": {
+    "PCL1.1": "8",
+    "PCL1.2": "6",
+    "PCL1.3": "6",
+    "PCL1.4": "5",
+    "PCL2.1": "8",
+    "PCL2.2": "7",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "100",
+    "classification": "A",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 85",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "5",
+    "PCL1.4": "5",
+    "PCL2.1": "8",
+    "PCL2.2": "7",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "85",
+    "classification": "A",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 84.99",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "4.99",
+    "PCL1.4": "5",
+    "PCL2.1": "8",
+    "PCL2.2": "7",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "84.99",
+    "classification": "B",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 84",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "4",
+    "PCL1.4": "5",
+    "PCL2.1": "8",
+    "PCL2.2": "7",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "84",
+    "classification": "B",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 60",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "60",
+    "classification": "B",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 59.99",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "4.99",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "59.99",
+    "classification": "C",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 59",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "4",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "59",
+    "classification": "C",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 35",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "0",
+    "PCL2.4": "0",
+    "PCL3.1": "0",
+    "PCL3.2": "7",
+    "PCL3.3": "0",
+    "PCL4.1": "3",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "35",
+    "classification": "C",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 34.99",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "0",
+    "PCL2.4": "0",
+    "PCL3.1": "0",
+    "PCL3.2": "7",
+    "PCL3.3": "0",
+    "PCL4.1": "2.99",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "34.99",
+    "classification": "D",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 34",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "0",
+    "PCL2.4": "0",
+    "PCL3.1": "0",
+    "PCL3.2": "7",
+    "PCL3.3": "0",
+    "PCL4.1": "2",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "34",
+    "classification": "D",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "Total 10",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "0",
+    "PCL2.4": "0",
+    "PCL3.1": "0",
+    "PCL3.2": "4",
+    "PCL3.3": "0",
+    "PCL4.1": "0",
+    "PCL4.2": "0",
+    "PCL4.3": "0",
+    "PCL5.1": "6",
+    "PCL5.2": "0",
+    "PCL5.3": "0"
+   },
+   "excel": {
+    "total": "10",
+    "classification": "D",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": null
+  },
+  {
+   "name": "PCL3.2 a zero, total 90",
+   "scores": {
+    "PCL1.1": "5",
+    "PCL1.2": "6",
+    "PCL1.3": "6",
+    "PCL1.4": "5",
+    "PCL2.1": "8",
+    "PCL2.2": "7",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "0",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "6",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "90",
+    "classification": "A",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": "Verrou PCL3.2 (Cahier V3.6, classeur PCL v1) applique par la plateforme ; le classeur du pack v3.1 n'a plus de formule de verdict."
+  },
+  {
+   "name": "PCL5.1 a zero, total 90",
+   "scores": {
+    "PCL1.1": "4",
+    "PCL1.2": "6",
+    "PCL1.3": "6",
+    "PCL1.4": "5",
+    "PCL2.1": "8",
+    "PCL2.2": "7",
+    "PCL2.3": "5",
+    "PCL2.4": "5",
+    "PCL3.1": "7",
+    "PCL3.2": "7",
+    "PCL3.3": "6",
+    "PCL4.1": "5",
+    "PCL4.2": "6",
+    "PCL4.3": "4",
+    "PCL5.1": "0",
+    "PCL5.2": "5",
+    "PCL5.3": "4"
+   },
+   "excel": {
+    "total": "90",
+    "classification": "A",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": "Verrou PCL5.1 (Cahier V3.6, classeur PCL v1) applique par la plateforme ; le classeur du pack v3.1 n'a plus de formule de verdict."
+  },
+  {
+   "name": "Toutes notes a zero",
+   "scores": {
+    "PCL1.1": "0",
+    "PCL1.2": "0",
+    "PCL1.3": "0",
+    "PCL1.4": "0",
+    "PCL2.1": "0",
+    "PCL2.2": "0",
+    "PCL2.3": "0",
+    "PCL2.4": "0",
+    "PCL3.1": "0",
+    "PCL3.2": "0",
+    "PCL3.3": "0",
+    "PCL4.1": "0",
+    "PCL4.2": "0",
+    "PCL4.3": "0",
+    "PCL5.1": "0",
+    "PCL5.2": "0",
+    "PCL5.3": "0"
+   },
+   "excel": {
+    "total": "0",
+    "classification": "D",
+    "classificationText": "STATUT : PLAN QUINQUENNAL HOMOLOGUÉ — CLASSE A (EXEMPLAIRE)"
+   },
+   "platformDivergence": "Verrou PCL3.2/PCL5.1 (Cahier V3.6, classeur PCL v1) applique par la plateforme ; le classeur du pack v3.1 n'a plus de formule de verdict."
+  }
+ ]
+}

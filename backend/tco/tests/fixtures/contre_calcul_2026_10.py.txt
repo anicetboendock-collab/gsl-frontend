@@ -1,0 +1,102 @@
+"""Contre-calcul indépendant des calculateurs TCO GCL (v2026.10).
+Réécrit les formules à partir de la note méthodologique, sans reprendre le code JavaScript,
+et compare les résultats aux exports CSV des calculateurs (ref.json).
+Paramètres communs par défaut : r = 12 %, g = 4 % (importé et local), paiement en USD, u = 25 %."""
+import json, math, sys
+r, g, u = 0.12, 0.04, 0.25
+ref = json.load(open(sys.argv[1]))
+def val(key, label):
+    for line in ref[key]:
+        parts = line.split(";")
+        if parts[0] == label: return float(parts[1].replace(",", "."))
+    raise KeyError(label)
+def pv(a, years, gg=g):
+    s = 0
+    for t in range(1, math.ceil(years - 1e-9) + 1):
+        w = min(1, years - (t - 1)); s += a * w * (1 + gg) ** (t - 1) / (1 + r) ** t
+    return s
+res = []
+def check(name, mine, theirs, tol=1.0):
+    ok = abs(mine - theirs) <= tol; res.append(ok)
+    print(f"{'OK ' if ok else 'ÉCART'}  {name:62s} contre-calcul {mine:>14,.2f}   outil {theirs:>14,.2f}")
+
+# ---------- Équipement (donneur d'ordre)
+S = dict(N=7, arret=800, attente=6000, coef=0.20)
+OFF = {
+ "Atelier A": dict(ivp=92, local=65, prix=182000, fret=3000, droits=5, dedouan=0, install=8000, form=3000, maint=14000, pieces=12000, energie=95000, pannes=3, sav=6, rep=10, appro=7, rprob=2, rmont=50000, resid=10, pertes=0, delai=6, acompte=20, change=0, garantie=1, vie=0, demant=5000, dprob=8, dmont=60000),
+ "Importateur B": dict(ivp=55, local=30, prix=165000, fret=9000, droits=10, dedouan=4500, install=9000, form=4000, maint=16000, pieces=14000, energie=95000, pannes=3, sav=24, rep=10, appro=30, rprob=10, rmont=50000, resid=10, pertes=1, delai=12, acompte=30, change=2, garantie=1, vie=0, demant=5000, dprob=5, dmont=60000),
+ "Fabricant C": dict(ivp=0, local=8, prix=148000, fret=18000, droits=10, dedouan=6000, install=15000, form=9000, maint=21000, pieces=16000, energie=92000, pannes=3, sav=96, rep=12, appro=90, rprob=25, rmont=50000, resid=10, pertes=2, delai=26, acompte=40, change=4, garantie=2, vie=0, demant=8000, dprob=3, dmont=80000),
+}
+for nm, o in OFF.items():
+    P = o["prix"]; N = S["N"]
+    init = P + o["fret"] + P*o["droits"]/100 + o["dedouan"] + o["install"] + o["form"] + P*o["pertes"]/100
+    init += o["delai"]*S["attente"] + P*o["acompte"]/100*r*o["delai"]/52 + P*o["change"]/100 + o["dprob"]/100*o["dmont"]
+    ann = 0
+    for t in range(1, N + 1):
+        f = (1 + g) ** (t - 1) / (1 + r) ** t
+        pieces = 0 if t <= o["garantie"] else o["pieces"]
+        y = o["maint"] + pieces + o["energie"] + o["pannes"]*(o["sav"] + o["rep"])*S["arret"] + o["pieces"]*o["appro"]/365*r + o["rprob"]/100*o["rmont"]
+        ann += y * f
+    gross = init + ann + o["demant"]/(1 + r)**N
+    tco = gross - P*o["resid"]/100/(1 + r)**N
+    check(f"Équipement — {nm} — TCO", tco, val("calc#tabEquip", f"{nm} — TCO actualisé"))
+    check(f"Équipement — {nm} — TCO évalué IVP", tco*(1 - o["ivp"]/100*S["coef"]), val("calc#tabEquip", f"{nm} — TCO évalué IVP"))
+
+# ---------- Intrant
+fob, pl = 2400, 5200
+f = [12.5, 17.5, 10, 5, 4, 3, 2, 1.5, 2, 1]; rr = [2, 1.5, 1, 2]
+sf, sr = sum(f)/100, sum(rr)/100
+tco = fob*(1 + sf); tloc = pl*(1 + sr)
+check("Intrant — TCO importé médian", tco, val("calc#tabIntr", "TCO de l'importé (médian)"))
+check("Intrant — TCO importé bas", fob*(1 + sf*(1 - u)), val("calc#tabIntr", "TCO de l'importé — bas"))
+check("Intrant — TCO local médian", tloc, val("calc#tabIntr", "TCO de l'offre locale (médian)"))
+check("Intrant — prix local maximal", tco/(1 + sr), val("calc#tabIntr", "Prix local maximal acceptable"))
+check("Intrant — économie actualisée sur 36 mois", pv(25*12*(tco - tloc), 3), val("calc#tabIntr", "Économie actualisée pour l'acheteur sur la commande ferme"))
+
+# ---------- Service
+def service(H, ret, brut, fb, chg, rep, ac, delai, duree, voy, billet, tloc_, interv, visa, jsite, sej, secu, urg, arrh, sup, rappel, rprob, rmont, dprob, dmont, arret=500, attente=3000, interne=150):
+    t = ret/100; R = H*t/(1 - t) if brut and t > 0 else 0
+    gsum = R + H*fb/100 + H*chg/100 + H*rep/100 + H*ac/100*r*(delai + duree)/52
+    M = voy*(billet + tloc_) + interv*visa + jsite*sej + secu + delai*attente + urg*arrh*arret + sup*interne + rappel + rprob/100*rmont + dprob/100*dmont
+    return H + gsum + M
+A = service(40*550, 0, False, 0.5, 0, 10, 30, 1, 6, 4, 0, 150, 2, 0, 40, 80, 500, 1, 6, 8, 0, 0, 0, 10, 15000)
+B = service(40*1200, 14, True, 1.5, 0, 5, 30, 4, 6, 4, 1500, 400, 2, 900, 40, 250, 2000, 1, 48, 10, 8000, 25, 20000, 3, 30000)
+check("Service — Offre A — TCO", A, val("calc#tabServ", "Offre A — TCO"))
+check("Service — Offre B — TCO", B, val("calc#tabServ", "Offre B — TCO"))
+check("Service — Offre B — coût par livrable", B/4, val("calc#tabServ", "Offre B — coût par livrable"))
+
+# ---------- PME importatrice
+def side(base, pct, fu1, fu3):
+    pct2 = list(pct)
+    if fu1 > 0: pct2[0] = 0
+    if fu3 > 0: pct2[2] = 0
+    return base*(1 + sum(pct2)/100) + fu1 + fu3
+direct = side(3200, [12.5, 17.5, 10, 6, 5, 4, 3, 2, 3, 1], 350, 250)
+cost = side(3300, [9, 17.5, 7, 2, 2, 1, 1, 1, 1, 0.5], 170, 140)*1.05*(1 + 0.18*90/365)
+pmax = direct/1.01; prix = (cost + pmax)/2
+check("Importatrice — import direct", direct, val("argu#tabImp", "Coût réel de l'import direct pour le client"))
+check("Importatrice — coût de revient PME", cost, val("argu#tabImp", "Votre coût de revient"))
+check("Importatrice — prix plafond", pmax, val("argu#tabImp", "Votre prix plafond"))
+check("Importatrice — prix proposé", prix, val("argu#tabImp", "Votre prix"))
+check("Importatrice — marge actualisée sur 3 ans", pv((prix - cost)*120, 3), val("argu#tabImp", "Votre marge actualisée sur le contrat"))
+
+# ---------- Étudiants (bien)
+tco = 2400*(1 + (12.5+17.5+10+5+4+3)/100); pv_, rk = 3400, 0.05
+vol, part, dur = 600, 0.5, 36
+vm = vol*part/12; V = vm*dur; CF = pv_*V
+b = -math.log2(0.85); C1 = 6200*20**b; qr = (C1/pv_)**(1/b)
+ivp = 18*450*dur/CF + 0.12 + 0.05 + 0.40
+check("Étudiants — TCO", tco, val("viab", "TCO de référence (import ou prestataire étranger)"))
+check("Étudiants — prix maximal", tco/(1 + rk), val("viab", "Prix maximal acceptable"))
+check("Étudiants — commande ferme", CF, val("viab", "Commande ferme (CF)"))
+check("Étudiants — IVP", ivp, val("viab", "IVP prévisionnel"), 0.01)
+check("Étudiants — volume de rentabilité", math.ceil(qr), val("viab", "Volume de rentabilité"), 0.5)
+check("Étudiants — économie annuelle", (tco - pv_*(1 + rk))*vol*part, val("viab", "Économie par an pour l'entreprise"))
+check("Étudiants — économie actualisée", pv((tco - pv_*(1 + rk))*vol*part, 3), val("viab", "Économie actualisée sur la commande ferme"))
+# ---------- Étudiants (service)
+t = 0.14; tcs = 18000*(1 + t/(1 - t) + (1.5 + 1 + 3)/100) + 4500 + 6000 + 750 + 1500
+check("Étudiants service — TCO", tcs, val("viabserv", "TCO de référence (import ou prestataire étranger)"))
+check("Étudiants service — prix maximal", tcs/1.08, val("viabserv", "Prix maximal acceptable"))
+
+print(f"\n{sum(res)} contrôles conformes sur {len(res)}")
+sys.exit(0 if all(res) else 1)

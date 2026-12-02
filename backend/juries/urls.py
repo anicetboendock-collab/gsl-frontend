@@ -1,0 +1,41 @@
+from django.urls import path
+
+from juries import api
+
+# `<str:id>` et non `<uuid:id>` : un identifiant mal forme repond 404 dans l'enveloppe JSON.
+urlpatterns = [
+    path("suivi-jurys/apercu", api.JuryOverviewView.as_view()),
+    path("suivi-jurys/sessions", api.JurySessionListView.as_view()),
+    path("suivi-jurys/sessions/<str:id>", api.JurySessionDetailView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/statut", api.JurySessionStatusView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/membres", api.JurySessionMembersView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/dossiers-disponibles", api.JuryAvailableDossiersView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/dossiers", api.JurySessionDossiersView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/convocations", api.JuryConvocationsView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/pv", api.JuryMinutesView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/pv/fichier", api.JuryMinutesFileView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/publication", api.JuryPublishView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/certification", api.JuryCertificationView.as_view()),
+    path("suivi-jurys/sessions/<str:id>/certification/rapport", api.JuryCertificationReportView.as_view()),
+    path("suivi-jurys/candidats-membres", api.JuryMemberCandidatesView.as_view()),
+    path("suivi-jurys/membres/<str:id>", api.JuryMemberView.as_view()),
+    path("suivi-jurys/membres/<str:id>/retrait", api.JuryMemberWithdrawView.as_view()),
+    path("suivi-jurys/dossiers/<str:id>", api.JuryDossierView.as_view()),
+    path("suivi-jurys/dossiers/<str:id>/fichier", api.JuryDossierFileView.as_view()),
+    path("suivi-jurys/dossiers/<str:id>/deliberation", api.JuryDecisionView.as_view()),
+    path("suivi-jurys/grilles", api.JuryGridView.as_view()),
+    path("suivi-jurys/suivi-evaluation", api.MeFrameworkView.as_view()),
+    path("suivi-jurys/suivi-evaluation/cibles", api.MeTargetsView.as_view()),
+    path("suivi-jurys/rapports", api.MeReportsView.as_view()),
+    path("suivi-jurys/rapports/<str:id>/fichier", api.MeReportFileView.as_view()),
+    path("jurys/sessions", api.MyJurySessionsView.as_view()),
+    path("jurys/sessions/<str:id>", api.MyJurySessionView.as_view()),
+    path("jurys/sessions/<str:id>/accuse-reception", api.MyAcknowledgementView.as_view()),
+    path("jurys/sessions/<str:id>/confidentialite", api.MyConfidentialityView.as_view()),
+    path("jurys/sessions/<str:id>/conflits", api.MyConflictsView.as_view()),
+    path("jurys/sessions/<str:id>/pv/signature", api.MySignatureView.as_view()),
+    path("jurys/sessions/<str:id>/pv/fichier", api.MyMinutesFileView.as_view()),
+    path("jurys/dossiers/<str:id>", api.MyDossierView.as_view()),
+    path("jurys/dossiers/<str:id>/fichier", api.MyDossierFileView.as_view()),
+    path("jurys/dossiers/<str:id>/notes", api.MyScoresView.as_view()),
+]

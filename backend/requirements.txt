@@ -1,0 +1,25 @@
+argon2-cffi==25.1.0
+boto3==1.43.105
+celery==5.6.3
+cryptography==50.0.1
+django-environ==0.14.0
+Django==5.2.17
+djangorestframework-camel-case==1.4.2
+djangorestframework==3.18.1
+drf-spectacular==0.30.0
+filetype==1.2.0
+gunicorn==26.2.0
+kombu==5.6.2  # epingle : kombu 5.7.0 importe packaging sans le declarer (echec au demarrage de Celery)
+openpyxl==3.1.5
+packaging==26.3
+pillow==12.3.0
+psycopg==3.3.6
+PyJWT==2.15.1
+PyOTP==2.10.0
+pypdf==6.19.0
+qrcode==8.2
+redis==6.4.0
+reportlab==5.0.1
+sentry-sdk[django,celery]==2.40.0
+shapely==2.1.2
+webauthn==3.0.1

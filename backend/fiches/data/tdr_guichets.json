@@ -1,0 +1,544 @@
+{
+ "source": "Termes de référence des 12 guichets (TDR-GCL-<SIGLE>-2026, version octobre 2026)",
+ "guichets": {
+  "GCL-ATRC": {
+   "reference": "TDR-GCL-ATRC-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Le secteur des assurances en RDC se transforme, sous la supervision de son autorité de régulation. Les produits restent pourtant peu accessibles aux populations à faible revenu, aux agriculteurs et au secteur informel, et les assureurs supportent des coûts de distribution et de gestion des sinistres élevés. Ce guichet invite les étudiants en actuariat, statistiques, informatique et droit à concevoir des solutions d'assurance congolaises, simples, accessibles et fiables."
+   ],
+   "objectifs": [
+    "Rendre l'assurance accessible aux petits exploitants, aux transporteurs et aux ménages modestes.",
+    "Moderniser la gestion des sinistres et réduire la fraude.",
+    "Faire émerger des MPME congolaises de technologie de l'assurance, partenaires des compagnies et courtiers."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Micro-assurance et résilience agricole",
+     "objectif": "Protéger les populations et les activités exposées.",
+     "exemples": "Assurance indicielle fondée sur les données satellitaires ; micro-assurance payable par Mobile Money."
+    },
+    {
+     "nom": "Gestion des sinistres et conformité",
+     "objectif": "Accélérer et fiabiliser les indemnisations.",
+     "exemples": "Constat d'accident numérique ; détection automatique des fraudes ; indemnisation automatisée du fret."
+    },
+    {
+     "nom": "Distribution numérique",
+     "objectif": "Vendre l'assurance sans agence physique.",
+     "exemples": "Assistants conversationnels en langues nationales ; assurance intégrée aux plateformes de transport et de logistique."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Assurance indicielle sécheresse et inondation fondée sur les données satellitaires.",
+    "Micro-assurance santé ou accident payable par petites sommes via Mobile Money.",
+    "Constat d'accident numérique et géolocalisé.",
+    "Détection automatique de la fraude aux sinistres de santé.",
+    "Assistant conversationnel multilingue pour expliquer et vendre les contrats.",
+    "Assurance du fret intégrée aux plateformes logistiques."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux compagnies d'assurance, courtiers, banques, opérateurs de Mobile Money, transporteurs et coopératives agricoles."
+  },
+  "GCL-BLAS": {
+   "reference": "TDR-GCL-BLAS-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "L'autonomie industrielle, sanitaire et environnementale de la RDC dépend de sa capacité à analyser, transformer et contrôler la matière sur son propre sol. Or les mines, les industries agroalimentaires, les brasseries et les laboratoires de santé importent l'essentiel de leurs réactifs, floculants, milieux de culture, kits de diagnostic et consommables. Les diplômés en biologie, biotechnologie, chimie, pharmacie et techniques de laboratoire ont les compétences pour concevoir une partie de ces produits. Ce guichet relie leurs travaux aux besoins des laboratoires et des industries."
+   ],
+   "objectifs": [
+    "Financer la mise au point en laboratoire de produits chimiques et biologiques de substitution aux importations.",
+    "Renforcer les capacités nationales de diagnostic rapide, d'analyse environnementale et de contrôle de la qualité.",
+    "Accompagner la création de MPME de formulation, d'analyse et de contrôle qualité."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Diagnostic rapide et riposte sanitaire",
+     "objectif": "Rendre les laboratoires de santé moins dépendants de l'importation.",
+     "exemples": "Milieux de culture à base de nutriments locaux ; kits de diagnostic rapide à bas coût pour les épidémies ; stabilisation de réactifs."
+    },
+    {
+     "nom": "Chimie industrielle et formulation",
+     "objectif": "Produire localement les intrants chimiques des industries.",
+     "exemples": "Bio-floculants végétaux pour la décantation des boues ; réactifs éco-responsables pour l'hydrométallurgie."
+    },
+    {
+     "nom": "Analyse environnementale et contrôle qualité",
+     "objectif": "Accélérer et localiser les analyses de conformité.",
+     "exemples": "Bio-indicateurs de pollution aux métaux lourds ; contrôle rapide de la potabilité de l'eau et de la qualité des boissons."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Milieux de culture bactériologiques standardisés à base de nutriments locaux.",
+    "Kits de détection rapide et à bas coût pour les épidémies en zone rurale.",
+    "Bio-floculants d'origine végétale pour la décantation des boues minières.",
+    "Réactifs chimiques locaux et éco-responsables pour l'hydrométallurgie.",
+    "Bio-indicateurs locaux de pollution aux métaux lourds.",
+    "Procédure rapide de contrôle de la potabilité et de détection microbiologique pour les distributeurs d'eau et l'industrie des boissons."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux laboratoires d'analyse et de santé, sociétés minières, industries agroalimentaires et brasseries, distributeurs d'eau, organismes de contrôle de la qualité."
+  },
+  "GCL-CEIDA": {
+   "reference": "TDR-GCL-CEIDA-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Les entreprises installées en RDC importent leurs emballages, leur mobilier, une partie de leur communication visuelle et confient souvent l'aménagement de leurs locaux à des cabinets étrangers. Les diplômés en arts, design et architecture peinent pourtant à trouver des débouchés. Ce guichet relie la créativité congolaise aux besoins concrets des entreprises, pour faire naître des studios de design, des ateliers de fabrication et des agences capables de travailler en sous-traitance."
+   ],
+   "objectifs": [
+    "Orienter les travaux de fin d'études en arts, design et architecture vers des commandes réelles.",
+    "Remplacer des produits et services créatifs importés par une offre congolaise de qualité.",
+    "Accompagner la création de MPME de design industriel, de communication visuelle et d'aménagement."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Design industriel et éco-emballage",
+     "objectif": "Concevoir des produits fabriqués en série en RDC.",
+     "exemples": "Emballages biodégradables en fibres végétales locales ; mobilier modulaire en matériaux locaux ; céramique normée pour l'hôtellerie."
+    },
+    {
+     "nom": "Arts visuels, jeux sérieux et animation 3D",
+     "objectif": "Produire localement les contenus visuels des entreprises.",
+     "exemples": "Animations 3D de formation à la sécurité ; jeux sérieux de prévention ; interfaces d'applications."
+    },
+    {
+     "nom": "Architecture intérieure, scénographie et aménagement",
+     "objectif": "Aménager des espaces fonctionnels et durables.",
+     "exemples": "Aménagement éco-responsable de bureaux et d'établissements ; scénographie d'événements ; aménagement de centres de santé communautaires."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Emballages biodégradables en fibres végétales locales pour les produits agroalimentaires.",
+    "Mobilier modulaire hôtelier et de bureau fabriqué en série par des ateliers congolais.",
+    "Vaisselle et objets utilitaires en céramique normée pour l'hôtellerie.",
+    "Contenus animés en 3D pour la formation à la sécurité industrielle.",
+    "Supports visuels et jeux sérieux pour les campagnes de prévention sanitaire.",
+    "Aménagement intérieur éco-responsable de sièges sociaux et d'écolodges.",
+    "Scénographie physique et numérique des grands événements."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux entreprises industrielles et agroalimentaires, hôtels, banques, sociétés minières, organisateurs d'événements et institutions."
+  },
+  "GCL-DFIC": {
+   "reference": "TDR-GCL-DFIC-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "La RDC connaît une transformation numérique rapide portée par le Mobile Money, la banque digitale et les nouvelles solutions de paiement. Mais les logiciels, les passerelles de paiement et les solutions de sécurité utilisés par les institutions financières sont en grande partie importés. Ce guichet mobilise les étudiants en informatique, mathématiques appliquées, économie et droit pour concevoir des solutions financières numériques congolaises, sûres et adaptées aux réalités locales."
+   ],
+   "objectifs": [
+    "Développer des solutions de paiement et de financement adaptées aux zones mal connectées et aux MPME.",
+    "Faciliter l'intégration des MPME sous-traitantes dans la facturation et le paiement des grandes entreprises.",
+    "Faire émerger des MPME congolaises de technologie financière, dans le respect de la réglementation applicable aux services de paiement."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Inclusion financière et chaînes de valeur",
+     "objectif": "Rendre les services financiers accessibles à tous.",
+     "exemples": "Paiement hors ligne ; épargne communautaire numérique ; micro-crédit agricole."
+    },
+    {
+     "nom": "Interopérabilité et outils pour la sous-traitance",
+     "objectif": "Fluidifier les paiements entre grandes entreprises et MPME.",
+     "exemples": "Passerelles de facturation multi-opérateurs ; plateformes d'affacturage numérique pour les factures des MPME."
+    },
+    {
+     "nom": "Conformité, cybersécurité et gouvernance",
+     "objectif": "Sécuriser les transactions et les données.",
+     "exemples": "Vérification d'identité numérique adaptée aux pièces locales ; audit financier automatisé ; traçabilité des transactions."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Protocole de paiement hors ligne pour les zones sans réseau.",
+    "Épargne communautaire numérique et micro-crédit agricole.",
+    "Passerelle de facturation automatisée multi-opérateurs pour les MPME.",
+    "Affacturage numérique des factures des MPME sous-traitantes.",
+    "Vérification d'identité numérique adaptée aux pièces d'identité locales.",
+    "Traçabilité et audit des transactions en temps réel."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux banques, institutions de microfinance, opérateurs de Mobile Money, grandes entreprises et leurs services financiers, coopératives."
+  },
+  "GCL-DSEC": {
+   "reference": "TDR-GCL-DSEC-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Les forces de défense et de sécurité figurent parmi les plus grands acheteurs institutionnels du pays. Une grande partie de leurs besoins non létaux, logistique, pièces de rechange, alimentation, logiciels de gestion, soutien médico-psychologique, équipements de casernement, est importée ou confiée à l'étranger, ce qui constitue une vulnérabilité. Ce guichet porte exclusivement sur des besoins non létaux. En raison de la nature des sujets, il obéit à des dispositions particulières de confidentialité et de sécurité."
+   ],
+   "objectifs": [
+    "Orienter la recherche universitaire vers les besoins non létaux des forces de défense et de sécurité.",
+    "Renforcer l'autonomie nationale en matière de logistique, d'alimentation et de maintenance.",
+    "Faire émerger des MPME congolaises capables de répondre à ces besoins dans le respect des règles applicables."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Logistique et maintenance",
+     "objectif": "Réduire la dépendance aux pièces et services importés.",
+     "exemples": "Fabrication de pièces de rechange par impression 3D ; logiciels de gestion logistique ; matériaux et structures de casernement."
+    },
+    {
+     "nom": "Alimentation et soutien de vie",
+     "objectif": "Assurer l'autonomie alimentaire et sanitaire des unités.",
+     "exemples": "Rations de longue conservation à base de produits locaux ; purification d'eau mobile ; équipements de casernement."
+    },
+    {
+     "nom": "Santé et soutien psychologique",
+     "objectif": "Prendre soin des personnels.",
+     "exemples": "Soutien psychologique sécurisé ; rééducation des blessés ; prévention du stress post-traumatique."
+    },
+    {
+     "nom": "Design et équipement",
+     "objectif": "Concevoir des équipements adaptés et fabriqués localement.",
+     "exemples": "Uniformes en fibres locales ; ergonomie des équipements ; aménagement des infrastructures."
+    }
+   ],
+   "problematiquesIntro": "En raison de leur nature, les problématiques de ce guichet ne sont pas publiées sur la plateforme. Elles sont communiquées aux candidats retenus, après signature d'un engagement de confidentialité.",
+   "problematiquesIndicatives": [],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux institutions de défense et de sécurité, dans le respect des procédures de commande publique et des règles qui leur sont propres.",
+   "dispositionsParticulieres": [
+    "Le guichet porte exclusivement sur des besoins non létaux. Avant toute candidature, les étudiants et chercheurs contactent l'Incubateur Génération Contenu Local ou le Ministère de la Défense nationale pour connaître les dispositions particulières applicables. Les candidats retenus peuvent être soumis aux vérifications prévues par les autorités compétentes. Les problématiques, les travaux et leurs résultats sont couverts par une confidentialité renforcée ; leur publication, y compris académique, est soumise à autorisation préalable."
+   ]
+  },
+  "GCL-GIC": {
+   "reference": "TDR-GCL-GIC-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Les grandes entreprises, en particulier minières, doivent répondre à des exigences environnementales croissantes : gestion de l'eau, réhabilitation des sites, énergie, déchets, émissions. Elles achètent aujourd'hui à l'étranger une grande partie des technologies et des services correspondants. La RDC dispose pourtant de ressources naturelles, de matériaux et de compétences pour développer ces solutions. Ce guichet couvre aussi les infrastructures hydrauliques et le traitement des eaux industrielles."
+   ],
+   "objectifs": [
+    "Orienter la recherche vers des solutions environnementales et énergétiques adaptées au contexte congolais.",
+    "Développer des MPME congolaises de services environnementaux, d'énergie et de valorisation des déchets.",
+    "Aider les entreprises à atteindre leurs objectifs environnementaux avec des fournisseurs locaux."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Énergie propre et infrastructures",
+     "objectif": "Fournir une énergie fiable aux sites et aux ateliers.",
+     "exemples": "Micro-centrales hydroélectriques ; mini-réseaux solaires et hybrides ; briquettes de biomasse en substitution du charbon de bois."
+    },
+    {
+     "nom": "Éco-responsabilité industrielle et eau",
+     "objectif": "Réduire l'impact des activités industrielles et traiter les eaux.",
+     "exemples": "Traitement des eaux d'exhaure et des eaux industrielles ; phytoremédiation ; valorisation des scories en matériaux de construction ; infrastructures hydrauliques."
+    },
+    {
+     "nom": "Bio-économie et capital naturel",
+     "objectif": "Valoriser durablement les ressources naturelles.",
+     "exemples": "Mesure de la séquestration du carbone des forêts ; bio-pesticides et bio-fertilisants à base d'extraits végétaux locaux."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Micro-centrales hydroélectriques modulaires pour l'électrification d'ateliers et de MPME.",
+    "Briquettes écologiques à partir de résidus agricoles et forestiers.",
+    "Traitement des eaux d'exhaure minière chargées en métaux par filtres biologiques locaux.",
+    "Valorisation des scories industrielles en matériaux de construction.",
+    "Mesure numérique de la séquestration du carbone par imagerie satellitaire.",
+    "Bio-pesticides et bio-fertilisants à partir de plantes locales."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux sociétés minières et industrielles, producteurs et distributeurs d'énergie et d'eau, exploitants forestiers et agricoles, collectivités et entreprises publiques."
+  },
+  "GCL-HCRC": {
+   "reference": "TDR-GCL-HCRC-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "L'accès aux soins et l'approvisionnement en intrants médicaux restent des défis majeurs en RDC, aggravés par des épidémies récurrentes (choléra, Ebola, Mpox, rougeole) et par une crise silencieuse de santé mentale. Les structures spécialisées sont rares en dehors des grandes villes. Ce guichet oriente les travaux des facultés de médecine, pharmacie, psychologie, santé publique et informatique vers des solutions congolaises. Il couvre l'eau, l'hygiène et l'assainissement (WASH) dans leur dimension sanitaire."
+   ],
+   "objectifs": [
+    "Renforcer la surveillance et la riposte aux épidémies au plus près des communautés.",
+    "Rendre l'accompagnement psychologique accessible, y compris sans internet.",
+    "Développer des solutions locales de logistique sanitaire, d'eau potable et d'hygiène.",
+    "Faire émerger des MPME de services de santé numériques et de logistique sanitaire."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Riposte épidémique et surveillance communautaire",
+     "objectif": "Détecter et suivre plus vite les épidémies.",
+     "exemples": "Suivi des contacts hors ligne ; alerte précoce par SMS ; cartographie des risques."
+    },
+    {
+     "nom": "Santé numérique et santé mentale",
+     "objectif": "Rendre le soutien psychologique accessible.",
+     "exemples": "Écoute psychologique anonyme par SMS et en ligne ; outils d'aide au diagnostic ; prévention de l'épuisement professionnel et des addictions."
+    },
+    {
+     "nom": "Logistique sanitaire, eau, hygiène et assainissement",
+     "objectif": "Sécuriser la chaîne du froid et l'accès à l'eau potable.",
+     "exemples": "Glacières solaires connectées ; stations mobiles de potabilisation ; production locale de désinfectants."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Suivi des contacts hors ligne et cartographie prédictive des épidémies.",
+    "Alerte précoce communautaire par SMS en langues nationales.",
+    "Plateforme anonyme de soutien psychologique par SMS et en ligne.",
+    "Prévention de l'épuisement professionnel et des addictions en milieu de travail.",
+    "Glacière solaire connectée pour la chaîne du froid des vaccins.",
+    "Station mobile de potabilisation et désinfectants normés pour les foyers de choléra."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux hôpitaux et réseaux de santé, programmes de santé publique, services médicaux des entreprises, distributeurs d'eau, organisations humanitaires."
+  },
+  "GCL-HGTT": {
+   "reference": "TDR-GCL-HGTT-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "L'hôtellerie, la restauration et le tourisme connaissent une forte fuite de valeur : les grands établissements importent leurs produits alimentaires, leurs concepts culinaires, leurs logiciels de gestion et une partie de leurs cadres, et la destination RDC est souvent présentée selon des standards pensés ailleurs. Ce guichet invite les étudiants en gestion hôtelière, tourisme, arts culinaires, nutrition et informatique à proposer des produits et services congolais aux normes internationales."
+   ],
+   "objectifs": [
+    "Standardiser et valoriser la cuisine et les produits congolais selon les normes d'hygiène internationales.",
+    "Développer des outils numériques hôteliers adaptés au contexte local.",
+    "Faire émerger des MPME de restauration, d'approvisionnement, de tourisme et de services hôteliers."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Gastronomie et approvisionnement alimentaire",
+     "objectif": "Remplacer les produits importés par des produits locaux normés.",
+     "exemples": "Standardisation des recettes congolaises ; conservation et emballage ; approvisionnement direct des hôtels et bases-vie ; menus adaptés aux travailleurs."
+    },
+    {
+     "nom": "Tourisme d'affaires et écotourisme",
+     "objectif": "Développer une offre touristique congolaise structurée.",
+     "exemples": "Circuits écotouristiques numérisés ; guides virtuels ; certification écologique et gestion des déchets des établissements."
+    },
+    {
+     "nom": "Technologies hôtelières",
+     "objectif": "Équiper les établissements d'outils locaux et fiables.",
+     "exemples": "Logiciels de gestion hôtelière adaptés aux coupures d'électricité et connectés au Mobile Money ; suivi des consommations d'énergie et d'eau."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Standardisation, conservation et emballage normé de recettes congolaises pour la restauration haut de gamme.",
+    "Approvisionnement « de la ferme à l'hôtel » et menus adaptés aux travailleurs de force.",
+    "Circuits écotouristiques numérisés et guides virtuels.",
+    "Certification écologique et gestion circulaire des déchets des hôtels.",
+    "Logiciel de gestion hôtelière local connecté au Mobile Money.",
+    "Suivi intelligent des consommations d'énergie et d'eau par chambre."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux hôtels et complexes hôteliers, bases-vie et services de restauration collective, agences de voyage et de tourisme d'affaires, organisateurs d'événements."
+  },
+  "GCL-MVCS": {
+   "reference": "TDR-GCL-MVCS-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "La RDC possède des gisements de classe mondiale en cuivre, cobalt, lithium et coltan. Pourtant, une grande partie de la valeur ajoutée échappe au pays : les pièces d'usure et de rechange, les réactifs chimiques de traitement, l'ingénierie de précision et de nombreux services de maintenance sont importés. Ces importations exposent les exploitations à des ruptures d'approvisionnement, à de longs délais et au risque de change. Elles représentent aussi un marché considérable pour des entreprises congolaises capables de produire localement, avec la qualité exigée par l'industrie minière."
+   ],
+   "objectifs": [
+    "Orienter les mémoires et travaux de recherche vers les besoins réels des sociétés minières et de leurs sous-traitants.",
+    "Substituer progressivement à l'importation des réactifs, des pièces d'usure et des services de maintenance produits en RDC.",
+    "Accompagner la création ou le renforcement de MPME congolaises capables d'intégrer les circuits fournisseurs du secteur minier.",
+    "Contribuer à une exploitation minière plus traçable et plus respectueuse de l'environnement."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Transformation locale et métallurgie extractive",
+     "objectif": "Créer plus de valeur au pays avant l'exportation.",
+     "exemples": "Optimisation de procédés d'électrolyse ou de pyrométallurgie ; traitement des minerais de lithium ; production locale de réactifs de flottation et de floculants."
+    },
+    {
+     "nom": "Maintenance industrielle et usinage de précision",
+     "objectif": "Réduire la dépendance aux pièces et services importés.",
+     "exemples": "Rétro-ingénierie de pièces d'usure de broyeurs et d'engins ; maintenance prédictive des flottes ; automatisation des circuits hydrauliques."
+    },
+    {
+     "nom": "Traçabilité des minerais et mine responsable",
+     "objectif": "Garantir une origine propre et une exploitation responsable.",
+     "exemples": "Traçabilité numérique des minerais artisanaux ; sécurité des coopératives en transition ; outils d'audit environnemental et de réhabilitation des sols."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Optimisation du traitement des concentrés de lithium pour produire des composés de plus haute pureté.",
+    "Formulation de réactifs de flottation et de floculants d'origine végétale pour la récupération du cuivre et du cobalt.",
+    "Rétro-ingénierie et fabrication locale de pièces d'usure en acier au manganèse pour broyeurs.",
+    "Maintenance prédictive par analyse vibratoire des engins lourds.",
+    "Traçabilité « de la mine au port » du cobalt et du coltan artisanal.",
+    "Mesure de l'empreinte carbone des sites et dépollution des sols par les plantes."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux sociétés minières et de traitement, sous-traitants miniers, ateliers de maintenance, coopératives minières, entreprises publiques du secteur et administrations concernées."
+  },
+  "GCL-RAIT": {
+   "reference": "TDR-GCL-RAIT-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Le milieu rural concentre l'essentiel des richesses agricoles, forestières et minières du pays, mais manque d'énergie, de chaîne du froid, de connectivité et d'eau potable. Une part importante des récoltes se perd avant d'atteindre les villes, tandis que les bases-vie des grands sites achètent des denrées importées. Ce déficit est aussi une opportunité : les grandes entreprises présentes en zone rurale doivent sous-traiter et investir localement. Des MPME rurales peuvent répondre à leurs besoins, transformer la production locale et améliorer la vie des territoires."
+   ],
+   "objectifs": [
+    "Réduire les pertes après récolte par la transformation et la conservation sur place.",
+    "Fournir aux sites industriels et aux populations rurales des services locaux : alimentation, eau, énergie, paiement.",
+    "Faire émerger des MPME rurales capables de travailler avec les grandes entreprises implantées dans leur territoire."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Transformation et conservation",
+     "objectif": "Valoriser les récoltes et approvisionner les sites.",
+     "exemples": "Séchage et conditionnement ; conservation hors réseau électrique ; fourniture alimentaire des bases-vie."
+    },
+    {
+     "nom": "Eau et assainissement en milieu rural",
+     "objectif": "Rendre l'eau potable accessible aux villages et aux chantiers.",
+     "exemples": "Purification d'eau modulaire à bas coût ; contrôle microbiologique mobile ; valorisation des boues en biogaz ou en engrais."
+    },
+    {
+     "nom": "Énergie et services numériques ruraux",
+     "objectif": "Électrifier les ateliers et inclure les coopératives.",
+     "exemples": "Micro-centrales et mini-réseaux ; paiement et épargne hors ligne pour les coopératives."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Séchage semi-industriel et conservation solaire pour réduire les pertes après récolte.",
+    "Chambres froides solaires en paiement à l'usage pour les marchés ruraux.",
+    "Purification d'eau modulaire à bas coût pour les villages et les bases-vie.",
+    "Mini-laboratoires mobiles de contrôle microbiologique de l'eau et des aliments.",
+    "Valorisation des boues d'assainissement en biogaz ou en engrais.",
+    "Mini-réseaux électriques pour les ateliers ruraux.",
+    "Paiement et épargne hors ligne pour les coopératives isolées."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux sociétés minières et forestières, agro-industries, bases-vie et chantiers, coopératives, distributeurs d'eau et d'énergie, programmes de développement territorial."
+  },
+  "GCL-SECE": {
+   "reference": "TDR-GCL-SECE-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Beaucoup de blocages de projets en RDC ne sont pas techniques mais humains : tensions foncières, crises d'acceptabilité sociale autour des sites industriels, rumeurs et résistances lors des campagnes sanitaires. Les entreprises confient souvent leurs études d'impact, leurs audits sociaux et leur médiation à des cabinets étrangers. Ce guichet oriente les travaux en sociologie, anthropologie, psychologie sociale, communication et sciences politiques vers ces besoins, pour faire naître des cabinets congolais d'audit social, de médiation et de communication."
+   ],
+   "objectifs": [
+    "Améliorer le dialogue entre entreprises et communautés et prévenir les conflits.",
+    "Fournir aux entreprises des outils locaux de mesure de leurs impacts sociaux et de leurs critères ESG.",
+    "Favoriser l'inclusion des jeunes, des femmes et des personnes vulnérables dans la sous-traitance."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Acceptabilité sociale et médiation",
+     "objectif": "Prévenir les conflits autour des projets.",
+     "exemples": "Cartographie des acteurs pour les négociations foncières ; mise en œuvre des cahiers des charges ; risques psychosociaux en milieu industriel."
+    },
+    {
+     "nom": "Communication et santé communautaire",
+     "objectif": "Faire adopter les bons comportements.",
+     "exemples": "Communication pour le changement de comportement ; lutte contre les rumeurs en période d'épidémie ; déstigmatisation des troubles psychiques."
+    },
+    {
+     "nom": "Inclusion et audits d'impact",
+     "objectif": "Mesurer et améliorer l'impact social.",
+     "exemples": "Reconversion des jeunes creuseurs artisanaux ; intégration des femmes dans la sous-traitance ; audits d'impact social."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Cartographie des acteurs coutumiers et prévention des conflits fonciers.",
+    "Mesure des risques psychosociaux en milieu industriel.",
+    "Communication pour le changement de comportement en période d'épidémie.",
+    "Déstigmatisation et réinsertion des personnes souffrant de troubles psychiques.",
+    "Reconversion des jeunes creuseurs artisanaux vers la sous-traitance.",
+    "Intégration des femmes dans la chaîne de valeur de la sous-traitance."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux sociétés minières et industrielles, services RSE et ESG, programmes de santé publique, organisations de développement, collectivités."
+  },
+  "GCL-SMAP": {
+   "reference": "TDR-GCL-SMAP-2026",
+   "version": "Octobre 2026",
+   "contexte": [
+    "Les clubs, les fédérations et les entreprises dépensent chaque année d'importantes sommes pour importer des compétences médicales, des compléments nutritionnels, des équipements de rééducation et des logiciels de suivi. Les grandes entreprises investissent aussi dans la santé et l'ergonomie de leurs équipes, souvent avec des prestataires étrangers. Ce guichet invite les étudiants en médecine, kinésithérapie, nutrition, électronique et informatique à concevoir des solutions congolaises pour la santé des sportifs et des travailleurs."
+   ],
+   "objectifs": [
+    "Développer des équipements et protocoles de rééducation fabriqués localement.",
+    "Formuler des produits nutritionnels à base de produits du terroir, aux normes d'hygiène.",
+    "Créer des outils de suivi médical et de prévention adaptés aux sportifs et aux travailleurs."
+   ],
+   "sousGuichets": [
+    {
+     "nom": "Rééducation connectée",
+     "objectif": "Rendre la rééducation accessible et mesurable.",
+     "exemples": "Dispositifs connectés de mesure du mouvement ; équipements de récupération à base de matériaux locaux ; téléréhabilitation."
+    },
+    {
+     "nom": "Nutrition de la performance",
+     "objectif": "Remplacer les compléments importés.",
+     "exemples": "Boissons d'effort et barres de récupération à base de produits du terroir, aux normes d'hygiène."
+    },
+    {
+     "nom": "Données et suivi médical",
+     "objectif": "Prévenir les accidents et le surentraînement.",
+     "exemples": "Dossier médical partagé du sportif ; analyse de la charge d'entraînement ; santé et ergonomie au travail."
+    }
+   ],
+   "problematiquesIntro": "Les problématiques ci-dessous illustrent les besoins du secteur. La liste à jour des verrous, déposés par les entreprises, est publiée sur la plateforme dans l'appel à problématiques du guichet ; seuls les verrous publiés peuvent faire l'objet d'une candidature.",
+   "problematiquesIndicatives": [
+    "Dispositif connecté de mesure articulaire pour la rééducation après blessure.",
+    "Équipements de récupération par le froid et le chaud à base de matériaux locaux.",
+    "Boissons d'effort et de réhydratation à base de produits du terroir.",
+    "Barres de récupération éco-responsables.",
+    "Dossier médical partagé du sportif et prévention des accidents cardiaques.",
+    "Analyse de la charge d'entraînement et prévention du surentraînement."
+   ],
+   "entreprisesConcernees": "Le guichet s'adresse en particulier aux clubs et fédérations sportives, centres de santé et de rééducation, services de santé au travail des entreprises, distributeurs de produits nutritionnels."
+  }
+ },
+ "commun": {
+  "fonctionnement": [
+   {
+    "etape": "1. Appel à problématiques",
+    "texte": "Les entreprises et institutions déposent leurs verrous sur la plateforme. Une entreprise peut publier un verrou sans son nom, à condition de déclarer son identité au Programme."
+   },
+   {
+    "etape": "2. Appel à candidatures",
+    "texte": "Les étudiants et chercheurs choisissent un verrou publié et déposent leur dossier, à la période communiquée sur la plateforme."
+   },
+   {
+    "etape": "3. Sélection et mise en relation",
+    "texte": "L'Incubateur examine les dossiers et constitue l'équipe : étudiant-chercheur, directeur de mémoire, laboratoire et tuteur désigné par l'entreprise."
+   },
+   {
+    "etape": "4. Convention",
+    "texte": "Une convention tripartite fixe l'objectif technique, les livrables, la bourse et les règles de propriété intellectuelle."
+   },
+   {
+    "etape": "5. Recherche",
+    "texte": "Douze mois de travaux (année 1), en deux périodes de six mois : la seconde est accordée si le rapport à mi-parcours est validé. Objectif : une solution au niveau de maturité TRL 5 au moins et un dossier technique d'industrialisation préliminaire."
+   },
+   {
+    "etape": "6. Jury Spécial",
+    "texte": "La solution est évaluée sous l'angle des affaires ; l'entreprise partenaire y siège avec voix délibérative."
+   },
+   {
+    "etape": "7. Après le Jury",
+    "texte": "Création d'une entreprise de sous-traitance, embauche par l'entreprise, ou Bootcamp de renforcement des capacités. Les projets dont la technologie est validée peuvent rejoindre le Bootcamp industriel NMVF."
+   },
+   {
+    "etape": "8. Accès au marché",
+    "texte": "La solution retenue peut déboucher sur une commande ferme de 36 mois et sur l'intégration de la MPME dans les circuits fournisseurs de l'entreprise."
+   }
+  ],
+  "laureats": [
+   "Une bourse d'amorçage pendant la durée du projet. Son montant n'est pas fixe : il dépend de la rentabilité et de la faisabilité du sujet, et il est précisé dans la convention.",
+   "La prise en charge des frais d'expérimentation et d'analyses prévus au projet.",
+   "Un double encadrement, scientifique et industriel, et l'accès aux installations de l'entreprise ou du laboratoire si le projet l'exige.",
+   "L'accompagnement de l'Incubateur jusqu'au premier contrat de sous-traitance ou jusqu'à la validation finale de la solution.",
+   "L'accès aux outils du Programme dans le tableau de bord : calculateur de viabilité, modèle de plan de recherche."
+  ],
+  "gratuite": "L'inscription, le dépôt du dossier et la mise en relation sont gratuits. Personne n'est autorisé à demander de l'argent au nom du Programme.",
+  "engagementsEntreprises": [
+   "Décrire précisément le verrou : besoin, volumes, spécifications, normes, contraintes.",
+   "Désigner un tuteur industriel et faciliter l'accès aux données et aux sites nécessaires au projet.",
+   "Financer le projet de recherche correspondant à son verrou (commande ferme R&D), le cas échéant en co-incubation.",
+   "Participer au Jury Spécial et, si la solution est validée, examiner de bonne foi une commande ferme de 36 mois.",
+   "Respecter la confidentialité et les droits des chercheurs prévus par la convention."
+  ],
+  "calendrier": "L'appel à problématiques est ouvert en continu. Les périodes de l'appel à candidatures, les dates des sessions du Jury Spécial et celles des bootcamps sont communiquées sur la plateforme et dans l'Agenda des événements.",
+  "participer": [
+   {
+    "profil": "Étudiant ou chercheur",
+    "demarche": "Créer un compte sur la plateforme, choisir un verrou du guichet, compléter la fiche FE-GCL-ETUDIANT-2026 et déposer : pièce d'identité, résumé du projet (1 à 2 pages), accord du directeur de mémoire, attestation d'inscription et relevé de notes (ou CV)."
+   },
+   {
+    "profil": "Entreprise ou institution",
+    "demarche": "Créer un compte, compléter la fiche FE-GCL-DONNEUR-ORDRES-2026 et déposer un verrou dans l'appel à problématiques du guichet."
+   },
+   {
+    "profil": "Encadreur ou laboratoire",
+    "demarche": "Créer un compte et compléter la fiche FE-GCL-ENCADREUR-2026 ou FE-GCL-LABORATOIRE-2026."
+   }
+  ]
+ }
+}

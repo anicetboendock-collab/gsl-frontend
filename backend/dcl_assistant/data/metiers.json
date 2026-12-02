@@ -1,0 +1,262 @@
+{
+  "source": "Assistant plan d'affaires — Foi et Prospérité, document de conception version 2 du 29 octobre 2026, section 9 « Liste des métiers ». Les listes donnent des postes, jamais de prix.",
+  "familles": [
+    {"code": "ALI", "libelle": "Alimentation"},
+    {"code": "AGR", "libelle": "Agriculture et élevage"},
+    {"code": "ART", "libelle": "Confection et artisanat"},
+    {"code": "COM", "libelle": "Commerce"},
+    {"code": "TRA", "libelle": "Transport et logistique"},
+    {"code": "SEN", "libelle": "Services aux entreprises"},
+    {"code": "SPE", "libelle": "Services aux personnes"}
+  ],
+  "metiers": [
+    {
+      "code": "ALI-01", "famille": "ALI", "libelle": "Boulangerie et pâtisserie",
+      "materiel": ["Four (gaz, électrique ou bois)", "pétrin", "diviseuse", "balance", "plaques et moules", "tables en inox", "étagères", "groupe électrogène"],
+      "stock": ["Farine", "levure", "sucre", "sel", "huile", "beurre", "œufs", "emballages"],
+      "charges": ["Loyer", "énergie (gaz, bois, électricité, carburant)", "salaires des boulangers et vendeurs", "eau", "livraison"],
+      "unites": ["Pain", "gâteau", "commande"],
+      "vigilance": "Hygiène et autorisation sanitaire ; contrats possibles avec écoles, hôtels et cantines d’entreprise",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ALI-02", "famille": "ALI", "libelle": "Restauration, traiteur et cantine d’entreprise",
+      "materiel": ["Cuisinières", "marmites", "congélateurs", "réfrigérateur", "ustensiles", "vaisselle", "tables et chaises", "véhicule de livraison (option)"],
+      "stock": ["Denrées alimentaires", "gaz ou charbon", "emballages", "produits d’entretien"],
+      "charges": ["Loyer", "énergie", "salaires (cuisiniers, serveurs)", "eau", "transport"],
+      "unites": ["Repas", "contrat mensuel"],
+      "vigilance": "Hygiène ; marché type du contenu local (restauration des bases vie et des chantiers)",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ALI-03", "famille": "ALI", "libelle": "Transformation du manioc et du maïs",
+      "materiel": ["Râpeuse", "presse", "moulin ou broyeur", "séchoir", "balance", "ensacheuse", "groupe électrogène"],
+      "stock": ["Manioc", "maïs", "sacs et emballages", "carburant"],
+      "charges": ["Énergie", "main-d’œuvre", "transport des matières premières", "entretien du moulin"],
+      "unites": ["Sac", "kilogramme"],
+      "vigilance": "Approvisionnement régulier auprès des producteurs ; contrats possibles avec les cantines d’entreprise",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ALI-04", "famille": "ALI", "libelle": "Jus, eau et boissons non alcoolisées",
+      "materiel": ["Presse-fruits", "pasteurisateur", "cuves", "réfrigérateurs", "capsuleuse", "système de traitement de l’eau"],
+      "stock": ["Fruits", "sucre", "bouteilles", "bouchons", "étiquettes"],
+      "charges": ["Loyer", "énergie", "salaires", "distribution"],
+      "unites": ["Bouteille", "sachet", "carton"],
+      "vigilance": "Normes d’hygiène et autorisations de mise sur le marché",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "AGR-01", "famille": "AGR", "libelle": "Maraîchage",
+      "materiel": ["Motopompe", "tuyaux", "arrosoirs", "outils (houes, bêches, brouettes)", "clôture", "bâches", "petite serre (option)"],
+      "stock": ["Semences", "engrais organiques", "produits de traitement autorisés"],
+      "charges": ["Location du terrain", "main-d’œuvre", "carburant de la motopompe", "transport vers le marché"],
+      "unites": ["Kilogramme", "botte", "cageot"],
+      "vigilance": "Accès à l’eau toute l’année ; contrats possibles avec restaurants et cantines",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "AGR-02", "famille": "AGR", "libelle": "Pisciculture",
+      "materiel": ["Étangs ou bassins (creusement, aménagement)", "filets", "bacs", "balance", "petit matériel"],
+      "stock": ["Alevins", "aliment pour poissons"],
+      "charges": ["Aliment", "main-d’œuvre", "gardiennage", "entretien des étangs"],
+      "unites": ["Kilogramme de poisson"],
+      "vigilance": "Cycle de production de plusieurs mois : prévoir le fonds de roulement jusqu’à la première récolte",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "AGR-03", "famille": "AGR", "libelle": "Aviculture (poulets de chair, pondeuses)",
+      "materiel": ["Poulailler", "mangeoires", "abreuvoirs", "éclairage et chauffage", "couveuse (option)", "groupe électrogène"],
+      "stock": ["Poussins", "aliment", "vaccins et soins"],
+      "charges": ["Aliment", "vétérinaire", "énergie", "main-d’œuvre"],
+      "unites": ["Poulet", "plateau d’œufs"],
+      "vigilance": "Biosécurité et vaccination ; débouchés vers restaurants et cantines",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "AGR-04", "famille": "AGR", "libelle": "Élevage de chèvres et de moutons",
+      "materiel": ["Enclos", "abris", "abreuvoirs", "petit matériel"],
+      "stock": ["Animaux de départ", "compléments alimentaires", "soins"],
+      "charges": ["Alimentation", "vétérinaire", "berger"],
+      "unites": ["Tête de bétail"],
+      "vigilance": "Cycle long : premières ventes après plusieurs mois",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "AGR-05", "famille": "AGR", "libelle": "Élevage de porcs",
+      "materiel": ["Porcherie", "mangeoires", "abreuvoirs", "petit matériel"],
+      "stock": ["Porcelets", "aliment", "soins"],
+      "charges": ["Aliment", "vétérinaire", "main-d’œuvre", "eau"],
+      "unites": ["Porc", "kilogramme"],
+      "vigilance": "Non proposé aux communautés du Vendredi et du Sabbat, dont les règles alimentaires excluent le porc",
+      "propose_aux": ["DIMANCHE"], "propose_aux_texte": "Dimanche seulement"
+    },
+    {
+      "code": "ART-01", "famille": "ART", "libelle": "Couture et confection (uniformes, tenues de travail)",
+      "materiel": ["Machines piqueuses industrielles", "surjeteuses", "brodeuse (option)", "table de coupe", "fers et presse", "mannequins", "groupe électrogène"],
+      "stock": ["Tissus", "fils", "boutons", "fermetures", "bandes réfléchissantes"],
+      "charges": ["Loyer", "électricité ou carburant", "salaires des couturiers", "transport"],
+      "unites": ["Pièce", "lot"],
+      "vigilance": "Marché type du contenu local : uniformes scolaires, tenues de travail et vêtements de sécurité des entreprises",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ART-02", "famille": "ART", "libelle": "Savonnerie et produits d’entretien",
+      "materiel": ["Cuves", "mélangeurs", "moules", "balances", "équipements de protection"],
+      "stock": ["Huile de palme", "soude caustique", "parfums", "colorants", "emballages"],
+      "charges": ["Loyer", "énergie", "salaires", "distribution"],
+      "unites": ["Savon", "bidon", "carton"],
+      "vigilance": "Sécurité des produits chimiques et formation du personnel",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ART-03", "famille": "ART", "libelle": "Menuiserie et ébénisterie",
+      "materiel": ["Scie", "raboteuse", "toupie", "perceuses", "établis", "serre-joints", "groupe électrogène"],
+      "stock": ["Bois", "contreplaqué", "colle", "vernis", "quincaillerie"],
+      "charges": ["Loyer de l’atelier", "énergie", "salaires des menuisiers", "transport"],
+      "unites": ["Meuble", "porte", "commande"],
+      "vigilance": "Mobilier de bureau, de bases vie et d’écoles : débouchés du contenu local",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ART-04", "famille": "ART", "libelle": "Soudure et menuiserie métallique",
+      "materiel": ["Postes à souder", "meuleuses", "perceuse à colonne", "cisaille", "équipements de protection", "groupe électrogène"],
+      "stock": ["Tubes", "tôles", "cornières", "électrodes", "peinture"],
+      "charges": ["Loyer", "énergie", "salaires des soudeurs", "transport"],
+      "unites": ["Ouvrage", "contrat"],
+      "vigilance": "Sécurité au travail ; petits ouvrages pour chantiers et entreprises",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "ART-05", "famille": "ART", "libelle": "Fabrication de briques et de parpaings",
+      "materiel": ["Presse ou moules", "bétonnière", "brouettes", "outils", "aire de séchage"],
+      "stock": ["Ciment", "sable", "gravier", "eau"],
+      "charges": ["Main-d’œuvre", "transport", "location du terrain"],
+      "unites": ["Brique", "parpaing", "camion"],
+      "vigilance": "Qualité constante pour vendre aux chantiers",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "COM-01", "famille": "COM", "libelle": "Alimentation générale et dépôt de produits de consommation",
+      "materiel": ["Étagères", "réfrigérateurs et congélateurs", "balance", "caisse", "enseigne"],
+      "stock": ["Produits de consommation courante"],
+      "charges": ["Loyer", "électricité", "vendeurs", "transport des marchandises"],
+      "unites": ["Vente", "panier"],
+      "vigilance": "Marge faible : volume de ventes et rotation du stock à surveiller",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "COM-02", "famille": "COM", "libelle": "Quincaillerie et matériaux de construction",
+      "materiel": ["Étagères", "balance", "petit véhicule (option)"],
+      "stock": ["Ciment", "fers", "outils", "peinture", "plomberie", "électricité"],
+      "charges": ["Loyer", "magasinier", "transport", "gardiennage"],
+      "unites": ["Vente", "livraison"],
+      "vigilance": "Stock important à financer ; clients chantiers et entreprises",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "COM-03", "famille": "COM", "libelle": "Pièces détachées (motos, véhicules, engins)",
+      "materiel": ["Étagères", "outillage de contrôle", "ordinateur de gestion du stock"],
+      "stock": ["Pièces courantes"],
+      "charges": ["Loyer", "vendeurs", "transport"],
+      "unites": ["Pièce", "commande"],
+      "vigilance": "Connaître les modèles les plus utilisés dans la ville",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "COM-04", "famille": "COM", "libelle": "Pharmacie et dépôt pharmaceutique",
+      "materiel": ["Étagères", "réfrigérateur pour médicaments", "ordinateur"],
+      "stock": ["Médicaments et produits de santé"],
+      "charges": ["Loyer", "pharmacien responsable", "énergie"],
+      "unites": ["Vente"],
+      "vigilance": "Ouvert seulement avec un pharmacien qualifié et les autorisations exigées",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "TRA-01", "famille": "TRA", "libelle": "Flotte de motos ou de tricycles de livraison",
+      "materiel": ["Plusieurs motos ou tricycles", "casques", "coffres de livraison", "téléphone"],
+      "stock": ["Pièces d’usure de rechange"],
+      "charges": ["Carburant", "entretien", "assurance", "taxes", "conducteurs"],
+      "unites": ["Course", "livraison", "contrat"],
+      "vigilance": "Un seul véhicule ne suffit pas pour atteindre le montant minimum : le projet vise une petite flotte ; assurances et documents obligatoires",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "TRA-02", "famille": "TRA", "libelle": "Transport de marchandises (camionnette, camion léger)",
+      "materiel": ["Véhicule", "bâches", "sangles", "outillage"],
+      "stock": ["Pièces d’usure de rechange"],
+      "charges": ["Carburant", "chauffeur", "entretien", "assurance", "taxes"],
+      "unites": ["Voyage", "tonne", "contrat"],
+      "vigilance": "Sous-traitance logistique pour les entreprises : marché type du contenu local",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SEN-01", "famille": "SEN", "libelle": "Nettoyage et entretien de locaux",
+      "materiel": ["Aspirateurs", "autolaveuse", "chariots", "échelles", "équipements de protection", "uniformes"],
+      "stock": ["Produits d’entretien", "consommables"],
+      "charges": ["Salaires des agents", "transport des équipes", "assurance"],
+      "unites": ["Contrat mensuel"],
+      "vigilance": "Marché type du contenu local : bureaux, bases vie et sites industriels",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SEN-02", "famille": "SEN", "libelle": "Gardiennage",
+      "materiel": ["Uniformes", "radios", "lampes", "équipements de protection"],
+      "stock": [],
+      "charges": ["Salaires des agents", "formation", "transport", "assurance"],
+      "unites": ["Contrat mensuel", "poste"],
+      "vigilance": "Activité soumise à agrément : à vérifier avant le dépôt",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SEN-03", "famille": "SEN", "libelle": "Maintenance électrique, plomberie et froid",
+      "materiel": ["Caisses à outils", "appareils de mesure", "échelles", "équipements de protection", "véhicule (option)"],
+      "stock": ["Câbles", "raccords", "gaz réfrigérant", "consommables"],
+      "charges": ["Techniciens", "transport", "assurance"],
+      "unites": ["Intervention", "contrat d’entretien"],
+      "vigilance": "Qualifications des techniciens ; contrats d’entretien avec entreprises",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SEN-04", "famille": "SEN", "libelle": "Informatique, impression et services de bureau",
+      "materiel": ["Ordinateurs", "imprimantes", "photocopieur", "onduleurs", "connexion internet", "plastifieuse"],
+      "stock": ["Papier", "encre", "consommables"],
+      "charges": ["Loyer", "énergie", "internet", "salaires"],
+      "unites": ["Page", "service", "contrat"],
+      "vigilance": "Services aux entreprises et aux administrations",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SEN-05", "famille": "SEN", "libelle": "Blanchisserie industrielle",
+      "materiel": ["Machines à laver et séchoirs professionnels", "fers et presses", "groupe électrogène"],
+      "stock": ["Lessive", "produits de traitement"],
+      "charges": ["Énergie", "eau", "salaires", "transport du linge"],
+      "unites": ["Kilogramme de linge", "contrat"],
+      "vigilance": "Marché type du contenu local : linge des hôtels, hôpitaux et bases vie",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SPE-01", "famille": "SPE", "libelle": "Salon de coiffure et d’esthétique",
+      "materiel": ["Fauteuils", "séchoirs", "tondeuses", "miroirs", "lavabos"],
+      "stock": ["Produits capillaires et cosmétiques"],
+      "charges": ["Loyer", "électricité", "eau", "coiffeurs"],
+      "unites": ["Prestation"],
+      "vigilance": "Emplacement et fidélisation de la clientèle",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    },
+    {
+      "code": "SPE-02", "famille": "SPE", "libelle": "Centre de formation, cours et crèche",
+      "materiel": ["Tables", "chaises", "tableaux", "ordinateurs (option)", "matériel pédagogique"],
+      "stock": ["Fournitures"],
+      "charges": ["Loyer", "formateurs ou éducateurs", "énergie"],
+      "unites": ["Inscription mensuelle", "session"],
+      "vigilance": "Autorisations d’ouverture ; formation aux métiers recherchés par les entreprises",
+      "propose_aux": ["DIMANCHE", "VENDREDI", "SABBAT"], "propose_aux_texte": "Dimanche, Vendredi, Sabbat"
+    }
+  ],
+  "autre_activite": {
+    "code": "AUTRE",
+    "libelle": "Autre activité",
+    "texte": "Un projet qui ne correspond à aucun de ces métiers reste possible : le fidèle choisit « Autre activité » et remplit lui-même les listes. GCL ajoute un nouveau métier à la liste dès qu’il revient souvent."
+  }
+}

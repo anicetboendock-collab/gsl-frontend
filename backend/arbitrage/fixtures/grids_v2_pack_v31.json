@@ -1,0 +1,567 @@
+{
+ "grids": [
+  {
+   "code": "IVP",
+   "title": "Indice de Valeur Partagée (PME soumissionnaire)",
+   "source_url": "docs/contenus/pack-v3.1/Classeurs/Grille_IVP_PME_GENERATION_CONTENU_LOCAL_v3.xlsx",
+   "source_date": "2026-10-01",
+   "source_sha256": "45f32e83f6591a767977c61474af66bacf4c471383dc638a8205b8d8ffb2ef1d",
+   "change_note": "Pack developpeur v3.1 : classeur Grille_IVP_PME version 3. Seuil du veto social (Pilier 2) porte de 12 a 15 / 25 (cellule D57). Baremes precises : paliers a 0 pt explicites, palier intermediaire a 2 pts ajoute a P2.4 et P2.5, P1.3 et P4.2 cumulables, P3.3 non cumulable. Maximums, ponderations et paliers de classe (85/60/35) inchanges. Source : docs/contenus/pack-v3.1/Classeurs/Grille_IVP_PME_GENERATION_CONTENU_LOCAL_v3.xlsx (SHA-256 45f32e83f6591a767977c61474af66bacf4c471383dc638a8205b8d8ffb2ef1d).",
+   "max_total": 100.0,
+   "pillar_minimums": {
+    "P2": 15
+   },
+   "pillars": [
+    {
+     "code": "P1",
+     "kind": "PILIER",
+     "title": "ACTIONNARIAT, CAPITAL & GOUVERNANCE NATIONALE",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "P1.1",
+       "label": "Taux de détention du capital par des nationaux congolais",
+       "scale": "≥ 51 % à 70 % : 6 pts | > 70 % à 90 % : 9 pts | > 90 % : 12 pts | < 51 % : 0 pt",
+       "max_points": 12.0,
+       "sample_score": 12.0,
+       "proof": "Statuts notariés, Registre d'actionnaires greffe, Certificat ARSP",
+       "control_body": "Contrôle greffe & validation ARSP",
+       "sheet_row": 12,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        6.0,
+        9.0,
+        12.0
+       ]
+      },
+      {
+       "ref": "P1.2",
+       "label": "Gouvernance exécutive & Direction Générale résidente",
+       "scale": "DG et PCA congolais : 5 pts | DG seul congolais : 3 pts | DG non résident / délégué offshore : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "PV Assemblée Générale / CA, Pièce d'identité nationale du mandataire",
+       "control_body": "Contrôle identité nationale",
+       "sheet_row": 13,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        3.0,
+        5.0
+       ]
+      },
+      {
+       "ref": "P1.3",
+       "label": "Régularité fiscale & conformité statutaire en RDC",
+       "scale": "Attestation fiscale DGI valide : 1,5 pt | RCCM & DGRAD réguliers : 1,5 pt (cumulables) | Aucun : 0 pt",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Attestation de régularité DGI, Numéro Impôt actif, Certificat RCCM",
+       "control_body": "Vérification télé-déclaration DGI",
+       "sheet_row": 14,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        1.5,
+        3.0
+       ]
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "kind": "PILIER",
+     "title": "TRAVAIL DÉCENT, SALAIRES JUSTES & DIALOGUE SOCIAL (DOUBLE VALIDATION)",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "P2.1",
+       "label": "Couverture sociale CNSS & mutuelle santé famille (Critère Verrou)",
+       "scale": "100% déclarés avec cotisations à jour + mutuelle : 6 pts | Irrégularités : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Attestation de régularité CNSS (< 3 mois), Preuve de paiement cotisations, Police santé",
+       "control_body": "Audit CNSS + Validation anonyme travailleurs",
+       "sheet_row": 16,
+       "is_lock": true,
+       "allowed_scores": [
+        0.0,
+        6.0
+       ]
+      },
+      {
+       "ref": "P2.2",
+       "label": "Niveau de rémunération & Salaire Décent (SMIG général, Décret n° 25/22 du 30 mai 2025)",
+       "scale": "Salaire de base ≥ 150 % du SMIG en vigueur : 7 pts | 110 % à < 150 % : 4 pts | < 110 % (dont SMIG strict) : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Fiches de paie anonymisées certifiées, Ordres de virement bancaire nominatifs",
+       "control_body": "Interdiction paiement cash + Sondage USSD",
+       "sheet_row": 17,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        4.0,
+        7.0
+       ]
+      },
+      {
+       "ref": "P2.3",
+       "label": "Stabilité contractuelle & lutte contre la précarité journalière",
+       "scale": "≥ 70 % de l'effectif en CDI : 4 pts | 40 % à < 70 % : 2 pts | < 40 % ou abus de journaliers : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Registre d'employeur côté et paraphé Inspection du Travail, Contrats visés ONEM",
+       "control_body": "Contrôle inspection du travail",
+       "sheet_row": 18,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        2.0,
+        4.0
+       ]
+      },
+      {
+       "ref": "P2.4",
+       "label": "Respect du Code du Travail (Heures supplémentaires & repos)",
+       "scale": "100 % conforme, registre d'heures tenu et heures sup payées : 4 pts | Écarts mineurs régularisés avant audit : 2 pts | Heures sup non payées : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 2.0,
+       "proof": "Déclaration Inspection Générale du Travail, Registre d'heures supplémentaires",
+       "control_body": "Audit micro-sondage WhatsApp/SMS",
+       "sheet_row": 19,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        2.0,
+        4.0
+       ]
+      },
+      {
+       "ref": "P2.5",
+       "label": "Compagnonnage formel (12 mois) & budget formation certifiante",
+       "scale": "Convention de tutorat signée (12 mois) + budget formation ≥ 3 % de la MS : 4 pts | Formation certifiante sans convention de tutorat : 2 pts | Aucune : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Convention de compagnonnage, Factures organismes (INPP, OEM), Certificats",
+       "control_body": "Attestations de fin de stage/formation",
+       "sheet_row": 20,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        2.0,
+        4.0
+       ]
+      }
+     ]
+    },
+    {
+     "code": "P3",
+     "kind": "PILIER",
+     "title": "CAPACITÉ INDUSTRIELLE, ATELIERS LOCAUX & TECH TRANSFER",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "P3.1",
+       "label": "Emprise physique, base logistique & ateliers en RDC",
+       "scale": "Atelier lourd / laboratoire en propre : 8 pts | Bail commercial actif : 4 pts | Aucune emprise en RDC : 0 pt",
+       "max_points": 8.0,
+       "sample_score": 8.0,
+       "proof": "Titre de propriété industrielle notarié ou Contrat de bail, Rapport d'audit avec photos",
+       "control_body": "Visite d'audit physique géolocalisée",
+       "sheet_row": 22,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        4.0,
+        8.0
+       ]
+      },
+      {
+       "ref": "P3.2",
+       "label": "Niveau d'autonomie SAV & bancs de diagnostic sur site",
+       "scale": "Maintenance niveaux 3 & 4 sous 24h : 7 pts | Niveaux 1 & 2 : 3 pts | Recours offshore : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Inventaire immobilisé outillage lourd, Factures d'acquisition bancs de test, SLA",
+       "control_body": "Contrôle outillage atelier",
+       "sheet_row": 23,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        3.0,
+        7.0
+       ]
+      },
+      {
+       "ref": "P3.3",
+       "label": "Détention de licences industrielles ou brevets en RDC",
+       "scale": "Licence exclusive OEM (coentreprise conforme à la réglementation congolaise en vigueur) ou brevet déposé à la Direction de la Propriété Industrielle (RDC) : 5 pts (non cumulables) | Aucun : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Contrat de licence technologique enregistré, Certificat d'enregistrement Direction de la Propriété Industrielle (RDC) — OMPI comme cadre international de référence",
+       "control_body": "Vérification registre DPI (RDC)",
+       "sheet_row": 24,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        5.0
+       ]
+      }
+     ]
+    },
+    {
+     "code": "P4",
+     "kind": "PILIER",
+     "title": "CHAÎNE DE VALEUR & INTÉGRATION ÉCONOMIQUE LOCALE",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "P4.1",
+       "label": "Dépenses d'approvisionnement auprès de sous-traitants ARSP",
+       "scale": "≥ 60% achats locaux : 12 pts | 40% à 59% : 8 pts | 20% à 39% : 4 pts | < 20% : 0 pt",
+       "max_points": 12.0,
+       "sample_score": 8.0,
+       "proof": "Grand livre comptes fournisseurs, Factures avec n° ARSP des sous-traitants rang 2",
+       "control_body": "Croisement base de données ARSP",
+       "sheet_row": 26,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        4.0,
+        8.0,
+        12.0
+       ]
+      },
+      {
+       "ref": "P4.2",
+       "label": "Bancarisation domestique intégrale & devises nationales",
+       "scale": "100 % des comptes dans des banques agréées BCC : 3 pts | Règlements locaux en francs congolais / circuits RDC : 2 pts (cumulables) | Aucun : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Relevés bancaires certifiés, Attestation de domiciliation bancaire en RDC",
+       "control_body": "Contrôle relevés bancaires",
+       "sheet_row": 27,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        2.0,
+        3.0,
+        5.0
+       ]
+      },
+      {
+       "ref": "P4.3",
+       "label": "Couverture des risques auprès d'assureurs agréés ARCA",
+       "scale": "100% des polices souscrites en RDC (RC, bris machine) : 3 pts | Offshore : 0 pt",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Certificats d'assurance en cours de validité délivrés par compagnies agréées ARCA",
+       "control_body": "Contrôle registre ARCA",
+       "sheet_row": 28,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        3.0
+       ]
+      }
+     ]
+    },
+    {
+     "code": "P5",
+     "kind": "PILIER",
+     "title": "CONFORMITÉ HSE, PASSEPORT MINIER & RSE COMMUNAUTAIRE",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "P5.1",
+       "label": "Passeport Santé, sécurité minière & médecine du travail",
+       "scale": "100 % du personnel terrain avec visite médicale valide + EPI certifiés : 6 pts | Non conforme : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Certificats médicaux d'aptitude (spirométrie, audiogrammes), Registre HSE de chantier",
+       "control_body": "Contrôle service médical agréé",
+       "sheet_row": 30,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        6.0
+       ]
+      },
+      {
+       "ref": "P5.2",
+       "label": "Impact sur l'emploi riverain direct des sites d'exploitation",
+       "scale": "≥ 30 % des effectifs non-cadres issus des riverains : 5 pts | 15 % à < 30 % : 3 pts | < 15 % : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 3.0,
+       "proof": "Attestations de résidence autorité coutumière / territoriale, Registre du personnel",
+       "control_body": "Contrôle territorialité ONEM",
+       "sheet_row": 31,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        3.0,
+        5.0
+       ]
+      },
+      {
+       "ref": "P5.3",
+       "label": "Alignement & cofinancement dotation RSE minière (0,3% CA minimum, Art. 258 bis, Code Minier)",
+       "scale": "Projet de formation/santé aligné formellement sur le cahier des charges RSE : 4 pts | Non aligné : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Convention avec l'Organisme Spécialisé (OS) de gestion de la dotation (Art. 285 octies, Code Minier ; Art. 414 sexies-septies, Règlement minier) — preuve de versement annuel",
+       "control_body": "Vérification convention RSE",
+       "sheet_row": 32,
+       "is_lock": false,
+       "allowed_scores": [
+        0.0,
+        4.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "PCL",
+   "title": "Plan de Conformite au Contenu Local & Diaspora (donneur d'ordre)",
+   "source_url": "docs/contenus/pack-v3.1/Classeurs/IVP_Plan_Conformite_Contenu_Local.xlsx",
+   "source_date": "2026-10-01",
+   "source_sha256": "acb72845b8f474c503476cd75700548f56d810eebaa7ec84268ec772b1b1d8c1",
+   "change_note": "Pack developpeur v3.1 : classeur IVP_Plan_Conformite_Contenu_Local. Intitule du Pilier 3, libelles PCL3.2 et PCL5.1, bareme PCL2.3 et preuve PCL3.2 reformules (mentions 51/49 et decret SMIG retirees). Maximums et ponderations inchanges. Verrous PCL3.2 et PCL5.1 conserves (Cahier V3.6) : le classeur n'a plus de formule de verdict. Source : docs/contenus/pack-v3.1/Classeurs/IVP_Plan_Conformite_Contenu_Local.xlsx (SHA-256 acb72845b8f474c503476cd75700548f56d810eebaa7ec84268ec772b1b1d8c1).",
+   "max_total": 100.0,
+   "pillar_minimums": {},
+   "pillars": [
+    {
+     "code": "P1",
+     "kind": "PILIER",
+     "title": "CADRES NATIONAUX, MOBILISATION DE LA DIASPORA & COMPAGNONNAGE",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "PCL1.1",
+       "label": "Taux de cadres et ingénieurs congolais dans l'état-major technique",
+       "scale": "≥ 75% cadres techniques nationaux : 8 pts | 50-74% : 5 pts | < 50% : 0 pt",
+       "max_points": 8.0,
+       "sample_score": 7.0,
+       "proof": "Organigramme certifié, fiches de paie direction, déclarations ONEM/CNSS",
+       "control_body": "Inspection Générale du Travail",
+       "sheet_row": 12,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL1.2",
+       "label": "Recrutement & intégration de cadres congolais issus de la Diaspora (Repats)",
+       "scale": "≥ 5% postes direction/experts occupés par diaspora de retour : 6 pts | < 2% : 2 pts",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Contrats de travail experts rapatriés, diplômes internationaux, passeports RDC",
+       "control_body": "Ministère des Congolais de l'Étranger & RH",
+       "sheet_row": 13,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL1.3",
+       "label": "Plan formel de compagnonnage technique (Remplacement des expatriés)",
+       "scale": "Plan nominatif de doublure (12-24 mois) avec jalons validés : 6 pts | 0 plan : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Contrats de compagnonnage visés, livrets de montée en compétences",
+       "control_body": "Secrétariat Général au Travail & INPP",
+       "sheet_row": 14,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL1.4",
+       "label": "Investissement formation continue certifiante & Chaires universitaires",
+       "scale": "Budget formation ≥ 4% masse salariale + conventions universités techniques RDC : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Factures certifiées INPP/OEM, conventions universités (UNILU, UNIKOL, ISTA)",
+       "control_body": "Comité d'Entreprise & Rectorats",
+       "sheet_row": 15,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "kind": "PILIER",
+     "title": "QUOTAS DE MARCHÉS INCLUSIFS (JEUNES < 35 ANS, FEMMES, PVH) & PME DIASPORA",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "PCL2.1",
+       "label": "Marchés spécifiques attribués aux Jeunes entrepreneurs (< 35 ans)",
+       "scale": "≥ 10% volume marchés sous-traités : 8 pts | 5-9% : 4 pts | < 5% : 0 pt",
+       "max_points": 8.0,
+       "sample_score": 7.0,
+       "proof": "Bordereau annuel marchés PME Jeunes, Pièces d'identité gérants, Attestations ARSP",
+       "control_body": "Ministère de la Jeunesse & ARSP",
+       "sheet_row": 17,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL2.2",
+       "label": "Marchés confiés à des PME dirigées par des Femmes (Actionnariat ≥ 51%)",
+       "scale": "≥ 8% volume marchés sous-traités : 7 pts | 4-7% : 4 pts | < 4% : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 6.0,
+       "proof": "RCCM, Statuts notariés (gérance féminine ≥ 51%), Attestation ARSP",
+       "control_body": "Ministère du Genre & ARSP",
+       "sheet_row": 18,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL2.3",
+       "label": "Marchés d'ingénierie & haute technologie confiés à des PME de la Diaspora",
+       "scale": "≥ 5% marchés technologiques confiés à des PME créées par la diaspora, conformes à la réglementation congolaise en vigueur : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Statuts PME Diaspora (51% Congolais expatriés/repats), contrats transfert technique",
+       "control_body": "Direction Contenu Local & Aff. Étrangères",
+       "sheet_row": 19,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL2.4",
+       "label": "Marchés adaptés attribués aux Personnes Vivant avec Handicap (PVH)",
+       "scale": "≥ 2% marchés adaptés attribués aux entrepreneurs PVH : 5 pts | 0% : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Contrats sous-traitance PVH, agréments Ministère Affaires Sociales / PVH",
+       "control_body": "Secrétariat Général aux PVH",
+       "sheet_row": 20,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P3",
+     "kind": "PILIER",
+     "title": "PLAN FORMEL DE CONTENU LOCAL, CAPITAL CONGOLAIS RÉGLEMENTAIRE & CONSORTIUMS OBLIGATOIRES",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "PCL3.1",
+       "label": "Homologation du Plan Triennal de Contenu Local par l'ARSP (Clause Verrou)",
+       "scale": "Plan validé par l'ARSP avec quotas annuels d'achats : 7 pts | Non déposé : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Récépissé officiel d'homologation Direction Générale de l'ARSP",
+       "control_body": "Direction du Contenu Local ARSP",
+       "sheet_row": 22,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL3.2",
+       "label": "Taux d'achats auprès de PME congolaises certifiées ARSP, conformes à la réglementation congolaise en vigueur (Loi n° 26/017)",
+       "scale": "≥ 60% achats locaux : 7 pts | 40-59% : 4 pts | < 40% : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Grand livre fournisseurs audité, attestations d'enregistrement ARSP des PME fournisseurs",
+       "control_body": "Brigade de Contrôle ARSP & DGI",
+       "sheet_row": 23,
+       "is_lock": true
+      },
+      {
+       "ref": "PCL3.3",
+       "label": "Consortiums obligatoires : PME Diaspora / PME Nationale avec PME Autochtone",
+       "scale": "Obligation de co-traitance associant PME locale riveraine sur marchés complexes : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Accords de joint-venture et groupements momentanés d'entreprises enregistrés",
+       "control_body": "Parquet Général & Commission Anti-Fraude",
+       "sheet_row": 24,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P4",
+     "kind": "PILIER",
+     "title": "DÉLOTISSEMENT DES MARCHÉS & DÉLAIS DE PAIEMENT (PROTECTION BFR PME)",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "PCL4.1",
+       "label": "Délotissement systématique des DAO (Suppression des macro-lots fermés)",
+       "scale": "100% segments sous-traitables découpés à la taille financière des PME : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Dossiers d'Appels d'Offres (DAO) dégroupés et publiés sur www.generationcontenulocal.cd",
+       "control_body": "Direction des Marchés ARSP",
+       "sheet_row": 26,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL4.2",
+       "label": "Délais de paiement contractuels effectifs (≤ 30 jours pour protéger le BFR)",
+       "scale": "Règlement effectif sous 30 jours : 6 pts | 31-60 jours : 2 pts | > 60 jours : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Rapprochement bancaire : date validation facture vs date d'émission virement",
+       "control_body": "Observatoire des Délais de Paiement",
+       "sheet_row": 27,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL4.3",
+       "label": "Avances de démarrage & facilitation d'affacturage bancaire local",
+       "scale": "Avance démarrage (15-30%) ou convention d'affacturage avec banques locales : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Conventions tripartites banques locales / PME pour cession de créances",
+       "control_body": "Association Congolaise des Banques (ACB)",
+       "sheet_row": 28,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P5",
+     "kind": "PILIER",
+     "title": "DEVOIR DE VIGILANCE SOCIALE, SMIG MINIER & INTERDICTION DU CASH",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "PCL5.1",
+       "label": "Audit du SMIG minier et interdiction absolue du paiement en cash",
+       "scale": "Contrôle strict imposant le salaire bancarisé chez 100% sous-traitants site : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Rapports d'audits inopinés aux barrières, fiches de contrôle de virement bancaire",
+       "control_body": "Inspection Générale du Travail",
+       "sheet_row": 30,
+       "is_lock": true
+      },
+      {
+       "ref": "PCL5.2",
+       "label": "Quota de main-d'œuvre locale non-cadre (≥ 60%) & non-discrimination provinciale",
+       "scale": "Priorité aux résidents du terroir pour les postes ouvriers sans repli tribal : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Registres d'embauche ONEM territorial, déclarations nominatives main-d'œuvre",
+       "control_body": "ONEM Territorial & Ministère du Travail",
+       "sheet_row": 31,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL5.3",
+       "label": "Égalité de traitement sur concession & canal d'alerte sans représailles",
+       "scale": "Accès égalitaire cantines, bus, vestiaires et ligne de signalement ouverte : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Règlement intérieur de site unifié, registre des doléances traitées",
+       "control_body": "Délégations Syndicales & CHS Unifié",
+       "sheet_row": 32,
+       "is_lock": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

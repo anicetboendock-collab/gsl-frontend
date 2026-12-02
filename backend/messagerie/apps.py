@@ -1,0 +1,10 @@
+from django.apps import AppConfig
+
+
+class MessagerieConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "messagerie"
+    verbose_name = "Messagerie étudiant ou chercheur et professeur référent"
+
+    def ready(self):
+        from messagerie import signals  # noqa: F401

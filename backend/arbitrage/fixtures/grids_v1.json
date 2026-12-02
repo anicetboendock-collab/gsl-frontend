@@ -1,0 +1,1136 @@
+{
+ "grids": [
+  {
+   "code": "PCL",
+   "version": 1,
+   "title": "Plan de Conformite au Contenu Local & Diaspora (donneur d'ordre)",
+   "source_url": "https://docs.google.com/spreadsheets/d/1-EDxpQbmNOpzcxRZ-A9utUpV3dJ5X9XesyVv96S3MBw",
+   "source_date": "2026-09-19",
+   "max_total": 100.0,
+   "pillar_minimums": {},
+   "pillars": [
+    {
+     "code": "P1",
+     "kind": "PILIER",
+     "title": "CADRES NATIONAUX, MOBILISATION DE LA DIASPORA & COMPAGNONNAGE",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "PCL1.1",
+       "label": "Taux de cadres et ingénieurs congolais dans l'état-major technique",
+       "scale": "≥ 75% cadres techniques nationaux : 8 pts | 50-74% : 5 pts | < 50% : 0 pt",
+       "max_points": 8.0,
+       "sample_score": 7.0,
+       "proof": "Organigramme certifié, fiches de paie direction, déclarations ONEM/CNSS",
+       "control_body": "Inspection Générale du Travail",
+       "sheet_row": 12,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL1.2",
+       "label": "Recrutement & intégration de cadres congolais issus de la Diaspora (Repats)",
+       "scale": "≥ 5% postes direction/experts occupés par diaspora de retour : 6 pts | < 2% : 2 pts",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Contrats de travail experts rapatriés, diplômes internationaux, passeports RDC",
+       "control_body": "Ministère des Congolais de l'Étranger & RH",
+       "sheet_row": 13,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL1.3",
+       "label": "Plan formel de compagnonnage technique (Remplacement des expatriés)",
+       "scale": "Plan nominatif de doublure (12-24 mois) avec jalons validés : 6 pts | 0 plan : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Contrats de compagnonnage visés, livrets de montée en compétences",
+       "control_body": "Secrétariat Général au Travail & INPP",
+       "sheet_row": 14,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL1.4",
+       "label": "Investissement formation continue certifiante & Chaires universitaires",
+       "scale": "Budget formation ≥ 4% masse salariale + conventions universités techniques RDC : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Factures certifiées INPP/OEM, conventions universités (UNILU, UNIKOL, ISTA)",
+       "control_body": "Comité d'Entreprise & Rectorats",
+       "sheet_row": 15,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "kind": "PILIER",
+     "title": "QUOTAS DE MARCHÉS INCLUSIFS (JEUNES < 35 ANS, FEMMES, PVH) & PME DIASPORA",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "PCL2.1",
+       "label": "Marchés spécifiques attribués aux Jeunes entrepreneurs (< 35 ans)",
+       "scale": "≥ 10% volume marchés sous-traités : 8 pts | 5-9% : 4 pts | < 5% : 0 pt",
+       "max_points": 8.0,
+       "sample_score": 7.0,
+       "proof": "Bordereau annuel marchés PME Jeunes, Pièces d'identité gérants, Attestations ARSP",
+       "control_body": "Ministère de la Jeunesse & ARSP",
+       "sheet_row": 17,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL2.2",
+       "label": "Marchés confiés à des PME dirigées par des Femmes (Actionnariat ≥ 51%)",
+       "scale": "≥ 8% volume marchés sous-traités : 7 pts | 4-7% : 4 pts | < 4% : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 6.0,
+       "proof": "RCCM, Statuts notariés (gérance féminine ≥ 51%), Attestation ARSP",
+       "control_body": "Ministère du Genre & ARSP",
+       "sheet_row": 18,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL2.3",
+       "label": "Marchés d'ingénierie & haute technologie confiés à des PME de la Diaspora",
+       "scale": "≥ 5% marchés technologiques confiés à des PME 51/49 créées par la diaspora : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Statuts PME Diaspora (51% Congolais expatriés/repats), contrats transfert technique",
+       "control_body": "Direction Contenu Local & Aff. Étrangères",
+       "sheet_row": 19,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL2.4",
+       "label": "Marchés adaptés attribués aux Personnes Vivant avec Handicap (PVH)",
+       "scale": "≥ 2% marchés adaptés attribués aux entrepreneurs PVH : 5 pts | 0% : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Contrats sous-traitance PVH, agréments Ministère Affaires Sociales / PVH",
+       "control_body": "Secrétariat Général aux PVH",
+       "sheet_row": 20,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P3",
+     "kind": "PILIER",
+     "title": "PLAN FORMEL DE CONTENU LOCAL, RÈGLE 51/49 & CONSORTIUMS OBLIGATOIRES",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "PCL3.1",
+       "label": "Homologation du Plan Triennal de Contenu Local par l'ARSP (Clause Verrou)",
+       "scale": "Plan validé par l'ARSP avec quotas annuels d'achats : 7 pts | Non déposé : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Récépissé officiel d'homologation Direction Générale de l'ARSP",
+       "control_body": "Direction du Contenu Local ARSP",
+       "sheet_row": 22,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL3.2",
+       "label": "Taux d'achats auprès de PME congolaises 51/49 certifiées (Art. 3, Loi 26/017)",
+       "scale": "≥ 60% achats locaux : 7 pts | 40-59% : 4 pts | < 40% : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Grand livre fournisseurs audité, attestations d'enregistrement ARSP 51/49",
+       "control_body": "Brigade de Contrôle ARSP & DGI",
+       "sheet_row": 23,
+       "is_lock": true
+      },
+      {
+       "ref": "PCL3.3",
+       "label": "Consortiums obligatoires : PME Diaspora / PME Nationale avec PME Autochtone",
+       "scale": "Obligation de co-traitance associant PME locale riveraine sur marchés complexes : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Accords de joint-venture et groupements momentanés d'entreprises enregistrés",
+       "control_body": "Parquet Général & Commission Anti-Fraude",
+       "sheet_row": 24,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P4",
+     "kind": "PILIER",
+     "title": "DÉLOTISSEMENT DES MARCHÉS & DÉLAIS DE PAIEMENT (PROTECTION BFR PME)",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "PCL4.1",
+       "label": "Délotissement systématique des DAO (Suppression des macro-lots fermés)",
+       "scale": "100% segments sous-traitables découpés à la taille financière des PME : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Dossiers d'Appels d'Offres (DAO) dégroupés et publiés sur www.generationcontenulocal.cd",
+       "control_body": "Direction des Marchés ARSP",
+       "sheet_row": 26,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL4.2",
+       "label": "Délais de paiement contractuels effectifs (≤ 30 jours pour protéger le BFR)",
+       "scale": "Règlement effectif sous 30 jours : 6 pts | 31-60 jours : 2 pts | > 60 jours : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Rapprochement bancaire : date validation facture vs date d'émission virement",
+       "control_body": "Observatoire des Délais de Paiement",
+       "sheet_row": 27,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL4.3",
+       "label": "Avances de démarrage & facilitation d'affacturage bancaire local",
+       "scale": "Avance démarrage (15-30%) ou convention d'affacturage avec banques locales : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Conventions tripartites banques locales / PME pour cession de créances",
+       "control_body": "Association Congolaise des Banques (ACB)",
+       "sheet_row": 28,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P5",
+     "kind": "PILIER",
+     "title": "DEVOIR DE VIGILANCE SOCIALE, SMIG MINIER & INTERDICTION DU CASH",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "PCL5.1",
+       "label": "Audit du SMIG (Décret n° 25/22 du 30 mai 2025) et interdiction absolue du paiement en cash",
+       "scale": "Contrôle strict imposant le salaire bancarisé chez 100% sous-traitants site : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Rapports d'audits inopinés aux barrières, fiches de contrôle de virement bancaire",
+       "control_body": "Inspection Générale du Travail",
+       "sheet_row": 30,
+       "is_lock": true
+      },
+      {
+       "ref": "PCL5.2",
+       "label": "Quota de main-d'œuvre locale non-cadre (≥ 60%) & non-discrimination provinciale",
+       "scale": "Priorité aux résidents du terroir pour les postes ouvriers sans repli tribal : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Registres d'embauche ONEM territorial, déclarations nominatives main-d'œuvre",
+       "control_body": "ONEM Territorial & Ministère du Travail",
+       "sheet_row": 31,
+       "is_lock": false
+      },
+      {
+       "ref": "PCL5.3",
+       "label": "Égalité de traitement sur concession & canal d'alerte sans représailles",
+       "scale": "Accès égalitaire cantines, bus, vestiaires et ligne de signalement ouverte : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Règlement intérieur de site unifié, registre des doléances traitées",
+       "control_body": "Délégations Syndicales & CHS Unifié",
+       "sheet_row": 32,
+       "is_lock": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SIC",
+   "version": 1,
+   "title": "Score International Complementaire (sur 30, en sus du score national)",
+   "source_url": "https://docs.google.com/spreadsheets/d/1-EDxpQbmNOpzcxRZ-A9utUpV3dJ5X9XesyVv96S3MBw",
+   "source_date": "2026-09-19",
+   "max_total": 30.0,
+   "pillar_minimums": {},
+   "pillars": [
+    {
+     "code": "A",
+     "kind": "PILIER",
+     "title": "CONSULTATION ET CONSENTEMENT DES COMMUNAUTÉS DU TERROIR (FPIC)",
+     "max_points": 10,
+     "criteria": [
+      {
+       "ref": "SIC-A1",
+       "label": "Processus de consultation libre, préalable et informée engagé avant le démarrage des travaux affectant le terroir",
+       "scale": "Processus documenté et daté, antérieur au démarrage des travaux : 4 pts | Consultation a posteriori ou partielle : 1 pt",
+       "max_points": 4.0,
+       "sample_score": 0.0,
+       "proof": "Procès-verbaux de consultation communautaire, datés et contresignés par les représentants du terroir",
+       "control_body": "IFC PS7, §12-16 ; ICMM Position Statement: Indigenous Peoples and Mining",
+       "sheet_row": 6,
+       "is_lock": false
+      },
+      {
+       "ref": "SIC-A2",
+       "label": "Accord formel de partage des bénéfices avec les communautés du terroir",
+       "scale": "Accord écrit signé, avec mécanisme de suivi : 3 pts | Accord verbal ou non suivi : 1 pt",
+       "max_points": 3.0,
+       "sample_score": 0.0,
+       "proof": "Convention de partage des bénéfices, registre de versements",
+       "control_body": "IFC PS7, §18 ; ICMM Position Statement",
+       "sheet_row": 7,
+       "is_lock": false
+      },
+      {
+       "ref": "SIC-A3",
+       "label": "Étude d'impact social spécifique aux communautés du terroir, distincte de l'étude d'impact environnemental générale",
+       "scale": "Étude dédiée réalisée par un tiers indépendant : 3 pts | Étude interne ou absente : 0 pt",
+       "max_points": 3.0,
+       "sample_score": 0.0,
+       "proof": "Rapport d'étude d'impact social, identité du cabinet réalisateur",
+       "control_body": "IFC PS1 ; GRI 411 (2016)",
+       "sheet_row": 8,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "B",
+     "kind": "PILIER",
+     "title": "GESTION ENVIRONNEMENTALE",
+     "max_points": 10,
+     "criteria": [
+      {
+       "ref": "SIC-B1",
+       "label": "Évaluation et Système de Gestion Environnementale et Sociale (ESMS) certifié",
+       "scale": "ESMS conforme IFC PS1, audité annuellement : 4 pts | ESMS interne non audité : 1 pt | Absent : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 0.0,
+       "proof": "Certificat ESMS, rapport d'audit annuel",
+       "control_body": "IFC PS1 — Assessment and Management of E&S Risks and Impacts",
+       "sheet_row": 12,
+       "is_lock": false
+      },
+      {
+       "ref": "SIC-B2",
+       "label": "Gestion des ressources et prévention de la pollution (eau, résidus miniers, émissions)",
+       "scale": "Plan de gestion documenté avec suivi trimestriel des rejets : 3 pts | Suivi ponctuel ou absent : 0 pt",
+       "max_points": 3.0,
+       "sample_score": 0.0,
+       "proof": "Rapports de suivi des rejets, résultats de laboratoire indépendant",
+       "control_body": "IFC PS3 — Resource Efficiency and Pollution Prevention",
+       "sheet_row": 13,
+       "is_lock": false
+      },
+      {
+       "ref": "SIC-B3",
+       "label": "Conservation de la biodiversité sur l'emprise et les zones riveraines",
+       "scale": "Plan de conservation avec zones tampons délimitées : 3 pts | Absent : 0 pt",
+       "max_points": 3.0,
+       "sample_score": 0.0,
+       "proof": "Cartographie des zones tampons, rapport d'un écologue indépendant",
+       "control_body": "IFC PS6 — Biodiversity Conservation",
+       "sheet_row": 14,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "C",
+     "kind": "PILIER",
+     "title": "VÉRIFICATION INDÉPENDANTE, MÉCANISME DE GRIEFS & TRANSPARENCE",
+     "max_points": 10,
+     "criteria": [
+      {
+       "ref": "SIC-C1",
+       "label": "Vérification du score par un cabinet tiers indépendant non-étatique",
+       "scale": "Audit tiers accrédité, distinct des organes publics de contrôle : 4 pts | Auto-évaluation seule : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 0.0,
+       "proof": "Rapport d'audit tiers, accréditation du cabinet vérificateur",
+       "control_body": "Modèle SANAS (B-BBEE) ; audits tiers type KPMG/ITIE",
+       "sheet_row": 17,
+       "is_lock": false
+      },
+      {
+       "ref": "SIC-C2",
+       "label": "Mécanisme de griefs conforme aux 8 critères d'efficacité UNGP",
+       "scale": "Mécanisme documenté satisfaisant les 8 critères (voir liste ci-dessous) : 4 pts | Canal d'alerte simple sans les 8 critères : 1 pt",
+       "max_points": 4.0,
+       "sample_score": 0.0,
+       "proof": "Procédure de griefs écrite, registre des plaintes et délais de traitement",
+       "control_body": "UNGP, Principe 31 (2011)",
+       "sheet_row": 18,
+       "is_lock": false
+      },
+      {
+       "ref": "SIC-C3",
+       "label": "Publication annuelle du score IVP et de ses composantes",
+       "scale": "Score publié (rapport public ou site du Programme GCL) : 2 pts | Score communiqué uniquement à l'ARSP : 0 pt",
+       "max_points": 2.0,
+       "sample_score": 0.0,
+       "proof": "Lien ou copie de la publication annuelle",
+       "control_body": "GRI 2 (2021) ; principe de disclosure ITIE",
+       "sheet_row": 19,
+       "is_lock": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IIAC",
+   "version": 1,
+   "title": "Indice d'Integrite, Transparence & Anti-Corruption (ISO 37001)",
+   "source_url": "https://docs.google.com/spreadsheets/d/1FC7HEiDsr37ZXh0pMT9oSRaq1M2cYfjgiBz9RoSfZJs",
+   "source_date": "2026-09-19",
+   "max_total": 100.0,
+   "pillar_minimums": {},
+   "pillars": [
+    {
+     "code": "P1",
+     "kind": "PILIER",
+     "title": "BÉNÉFICIAIRES EFFECTIFS (UBO), PEPs & CONFLITS D'INTÉRÊTS",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "AC1.1",
+       "label": "Déclaration certifiée des Bénéficiaires Effectifs (UBO)",
+       "scale": "Registre transparent jusqu'aux personnes physiques ultimes : 8 pts | Prête-nom avéré : 0 pt (VERROU)",
+       "max_points": 8.0,
+       "sample_score": 8.0,
+       "proof": "Attestation notariée de transparence actionnariale, déclaration Guichet Unique / CENAREF",
+       "control_body": "CENAREF, Greffe & Commission Anti-Fraude ARSP",
+       "sheet_row": 12,
+       "is_lock": true
+      },
+      {
+       "ref": "AC1.2",
+       "label": "Filtrage des Personnes Politiquement Exposées (PEPs) & Familles",
+       "scale": "Zéro attribution de marché à des entités liées à des décideurs publics sans appel public : 7 pts",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Rapports de due diligence KYC/AML, déclarations de patrimoine des mandataires",
+       "control_body": "Inspection Générale des Finances (IGF) & ARSP",
+       "sheet_row": 13,
+       "is_lock": false
+      },
+      {
+       "ref": "AC1.3",
+       "label": "Politique stricte de gestion & déclaration des conflits d'intérêts",
+       "scale": "Registre formel des liens familiaux/financiers entre acheteurs et fournisseurs : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Fiches annuelles de déclaration d'intérêts signées par tous les acheteurs et décideurs",
+       "control_body": "Direction de la Conformité (Compliance)",
+       "sheet_row": 14,
+       "is_lock": false
+      },
+      {
+       "ref": "AC1.4",
+       "label": "Clause d'intégrité & anti-corruption obligatoire dans tous les contrats",
+       "scale": "Insertion de la clause de résiliation immédiate en cas de tentative de corruption : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Copies des contrats types avec clause de conformité légale et résolution de plein droit",
+       "control_body": "Direction Juridique & Auditeurs Externes",
+       "sheet_row": 15,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "kind": "PILIER",
+     "title": "PASSATION DÉMATÉRIALISÉE DES MARCHÉS & LUTTE CONTRE LES ENTENTES",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "AC2.1",
+       "label": "Passation 100% numérique des marchés via la plateforme centrale",
+       "scale": "Zéro soumission papier de la main à la main, traçabilité des plis chiffrés : 7 pts",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Horodatage blockchain / logs de soumission sur www.generationcontenulocal.cd",
+       "control_body": "Direction des Marchés ARSP & Plateforme",
+       "sheet_row": 17,
+       "is_lock": false
+      },
+      {
+       "ref": "AC2.2",
+       "label": "Transparence des critères d'adjudication & publication des PV d'ouverture",
+       "scale": "Procès-verbaux d'ouverture et rapports d'analyse publiés sous quinzaine : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Procès-verbaux de dépouillement signés avec grille de calcul TCO/IVP affichée",
+       "control_body": "Observatoire National des Marchés",
+       "sheet_row": 18,
+       "is_lock": false
+      },
+      {
+       "ref": "AC2.3",
+       "label": "Détection & sanctions des cartels et ententes de prix illicites",
+       "scale": "Audit algorithmique des offres anormalement proches ou ententes de soumissionnaires : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Rapports d'analyse comparative des prix et dispersion statistique des offres",
+       "control_body": "Commission de la Concurrence (Loi organique n°18-020 du 9 juillet 2018)",
+       "sheet_row": 19,
+       "is_lock": false
+      },
+      {
+       "ref": "AC2.4",
+       "label": "Audits réguliers de rotation des acheteurs & comités de sélection mixtes",
+       "scale": "Commissions d'adjudication pluridisciplinaires avec membres tournants : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Ordres de mission des comités de sélection et charte de rotation des acheteurs",
+       "control_body": "Comité d'Audit du Conseil d'Administration",
+       "sheet_row": 20,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P3",
+     "kind": "PILIER",
+     "title": "PISTE D'AUDIT BANCAIRE ABSOLUE & ZERO FACILITATION PAYMENTS",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "AC3.1",
+       "label": "Interdiction absolue du paiement en espèces (Politique Zero Cash)",
+       "scale": "100% des décaissements et règlements de sous-traitance opérés par virement bancaire : 8 pts",
+       "max_points": 8.0,
+       "sample_score": 8.0,
+       "proof": "Relevés bancaires certifiés, rapprochement comptable zéro transaction cash",
+       "control_body": "Commissaires aux Comptes & IGF",
+       "sheet_row": 22,
+       "is_lock": false
+      },
+      {
+       "ref": "AC3.2",
+       "label": "Traque des paiements de facilitation & pots-de-vin aux agents publics",
+       "scale": "Interdiction stricte des gratifications ou pourboires administratifs : 5 pts | Infraction : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Grand livre des dépenses diverses audité, zéro compte de caisse noir déguisé",
+       "control_body": "Brigade Financière & Auditeurs Forensic",
+       "sheet_row": 23,
+       "is_lock": true
+      },
+      {
+       "ref": "AC3.3",
+       "label": "Encadrement strict des cadeaux, voyages & frais de réception",
+       "scale": "Plafonnement et registre public de déclaration des cadeaux (> 50 USD) : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Registre public des cadeaux et hospitalités validé par le Compliance Officer",
+       "control_body": "Direction de la Conformité",
+       "sheet_row": 24,
+       "is_lock": false
+      },
+      {
+       "ref": "AC3.4",
+       "label": "Contrôle des flux vers les juridictions non-coopératives (Paradis fiscaux)",
+       "scale": "Zéro facturation de prestations de management fees fictives vers des paradis fiscaux : 3 pts",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Bilan comptable audité, déclarations de retenue à la source DGI (taux à vérifier — non confirmé sur source officielle)",
+       "control_body": "Direction Générale des Impôts (DGI)",
+       "sheet_row": 25,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P4",
+     "kind": "PILIER",
+     "title": "DISPOSITIF D'ALERTE ÉTHIQUE (WHISTLEBLOWING) & PROTECTION DU DÉNONCIATEUR",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "AC4.1",
+       "label": "Canal de signalement d'abus crypté & indépendant (Norme ISO 37002)",
+       "scale": "Ligne d'alerte éthique sécurisée (web/téléphone) gérée par un tiers neutre : 7 pts",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Attestation de mise en œuvre d'une plateforme d'alerte certifiée indépendante",
+       "control_body": "Comité d'Éthique & Auditeur Indépendant",
+       "sheet_row": 27,
+       "is_lock": false
+      },
+      {
+       "ref": "AC4.2",
+       "label": "Garantie formelle d'immunité & protection contre les représailles",
+       "scale": "Charte écrite garantissant le maintien de l'emploi et l'anonymat du dénonciateur : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Règlement intérieur enregistré à l'Inspection du Travail avec clause anti-représailles",
+       "control_body": "Inspection Générale du Travail & Société Civile",
+       "sheet_row": 28,
+       "is_lock": false
+      },
+      {
+       "ref": "AC4.3",
+       "label": "Enquêtes internes documentées & sanctions des cadres corrompus",
+       "scale": "Instruction obligatoire sous 30 jours de tout signalement avec sanctions effectives : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Rapports anonymisés d'enquêtes internes et décisions de sanctions disciplinaires",
+       "control_body": "Direction Générale & Conseil d'Administration",
+       "sheet_row": 29,
+       "is_lock": false
+      },
+      {
+       "ref": "AC4.4",
+       "label": "Formation certifiante annuelle anti-corruption pour 100% des cadres",
+       "scale": "Sensibilisation obligatoire sur les délits de concussion, trafic d'influence et corruption : 3 pts",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Listes d'émargement des sessions de formation et évaluations individuelles",
+       "control_body": "Organismes certifiés en éthique des affaires",
+       "sheet_row": 30,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P5",
+     "kind": "PILIER",
+     "title": "HISTORIQUE JUDICIAIRE, VÉRIFICATION FORENSIC & RÉGULARITÉ",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "AC5.1",
+       "label": "Zéro condamnation pour corruption, concussion ou blanchiment",
+       "scale": "Casier judiciaire vierge des dirigeants et de l'entité sur les 5 dernières années : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Extraits de casier judiciaire des mandataires, attestation de non-condamnation",
+       "control_body": "Ministère de la Justice & Parquet Général",
+       "sheet_row": 32,
+       "is_lock": false
+      },
+      {
+       "ref": "AC5.2",
+       "label": "Audit Forensic indépendant bisannuel sans réserve majeure",
+       "scale": "Rapport d'audit forensic mené par un cabinet international agréé : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Rapport d'audit de conformité anti-corruption délivré par un cabinet d'audit",
+       "control_body": "Cabinets d'Audit Internationaux (Big Four)",
+       "sheet_row": 33,
+       "is_lock": false
+      },
+      {
+       "ref": "AC5.3",
+       "label": "Coopération proactive avec les organes étatiques de contrôle (IGF, ARSP)",
+       "scale": "Transparence totale et mise à disposition immédiate des livres comptables lors des audits : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Procès-verbaux de contrôle sans entrave dressés par les brigades officielles",
+       "control_body": "Inspection Générale des Finances (IGF) & ARSP",
+       "sheet_row": 34,
+       "is_lock": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IAC",
+   "version": 1,
+   "title": "Barometre Citoyen d'Acceptabilite Communautaire",
+   "source_url": "https://docs.google.com/spreadsheets/d/1KkPSUiN0lF2yaaQVa7L-vy1d_C9ENP7Jqai1wkfK2D8",
+   "source_date": "2026-09-19",
+   "max_total": 100.0,
+   "pillar_minimums": {},
+   "pillars": [
+    {
+     "code": "P1",
+     "kind": "AXE",
+     "title": "CLIMAT DE CONFIANCE, RESPECT COUTUMIER & CONSENTEMENT CLPE",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "AC1.1",
+       "label": "Tenue régulière & sincérité des assemblées de consultation riveraine",
+       "scale": "Réunions trimestrielles effectives sans militarisation : 8 pts | Sous contrainte : 0 pt",
+       "max_points": 8.0,
+       "sample_score": 7.0,
+       "proof": "PV d'assemblées communautaires signés par les comités de village",
+       "control_body": "Société Civile locale & Chefs coutumiers",
+       "sheet_row": 12,
+       "is_lock": false
+      },
+      {
+       "ref": "AC1.2",
+       "label": "Transparence sur les impacts de la concession en langues locales",
+       "scale": "Information claire accessible en Swahili/Tshiluba/Lingala : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Enregistrements audio d'annonces publiques, fiches distribuées",
+       "control_body": "Médiateurs coutumiers & Radios locales",
+       "sheet_row": 13,
+       "is_lock": false
+      },
+      {
+       "ref": "AC1.3",
+       "label": "Indice de perception générale et réputation locale (Sondage USSD)",
+       "scale": "≥ 75% opinions favorables : 6 pts | 50-74% : 3 pts | < 50% : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 4.0,
+       "proof": "Résultats agrégés du micro-sondage USSD/SMS (*404#) auprès des riverains",
+       "control_body": "Plateforme GCL & Observatoire Citoyen",
+       "sheet_row": 14,
+       "is_lock": false
+      },
+      {
+       "ref": "AC1.4",
+       "label": "Respect des autorités traditionnelles et légitimités coutumières",
+       "scale": "Zéro conflit ouvert ou contestation de dignité avec la chefferie : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Déclaration écrite conjointe du Conseil des Notables et chefs de groupement",
+       "control_body": "Chefferie territoriale & Notables",
+       "sheet_row": 15,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "kind": "AXE",
+     "title": "CONTRÔLE CITOYEN DES RÉALISATIONS DU CAHIER DES CHARGES RSE",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "AC2.1",
+       "label": "Fonctionnalité réelle des ouvrages livrés (Écoles avec bancs, robinets d'eau)",
+       "scale": "Infrastructures réceptionnées, équipées et fonctionnelles : 10 pts | Bâtiments vides : 0 pt",
+       "max_points": 10.0,
+       "sample_score": 8.0,
+       "proof": "PV de contre-expertise citoyenne et constats physiques par les usagers",
+       "control_body": "Comité de Suivi Communautaire (CSC)",
+       "sheet_row": 17,
+       "is_lock": false
+      },
+      {
+       "ref": "AC2.2",
+       "label": "Qualité des infrastructures et absence de malfaçons majeures",
+       "scale": "Bâtiments durables sans fissures précoces ni effondrement : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Rapports d'évaluation technique indépendante commandés par la communauté",
+       "control_body": "Association des Parents d'Élèves & Médecins chefs",
+       "sheet_row": 18,
+       "is_lock": false
+      },
+      {
+       "ref": "AC2.3",
+       "label": "Traçabilité & perception de la gestion de la dotation minière 0,3%",
+       "scale": "Perception communautaire que l'argent sert les villages et n'est pas capté : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Vote annuel de quitus lors de l'Assemblée Générale de l'Organisme Spécialisé (OS)",
+       "control_body": "Organisme Spécialisé (OS, Art. 285 octies Code Minier) & Comité de supervision",
+       "sheet_row": 19,
+       "is_lock": false
+      },
+      {
+       "ref": "AC2.4",
+       "label": "Équité de localisation des projets entre les différents villages impactés",
+       "scale": "Répartition juste des investissements sans privilégier un clan/village : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Cartographie des investissements validée par les délégués de village",
+       "control_body": "Comités inter-villages & Société Civile",
+       "sheet_row": 20,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P3",
+     "kind": "AXE",
+     "title": "REGARD SUR L'EMPLOI DES JEUNES RIVERAINS & ÉQUITÉ DE RECRUTEMENT",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "AC3.1",
+       "label": "Perception de justice dans l'embauche (Fin des pots-de-vin et vente de postes)",
+       "scale": "Recrutement transparent sans favoritisme : 7 pts | Pratiques de pots-de-vin : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 5.0,
+       "proof": "Enquêtes de terrain auprès des jeunes sans emploi et associations locales",
+       "control_body": "Collectif des Jeunes Riverains & ONEM",
+       "sheet_row": 22,
+       "is_lock": false
+      },
+      {
+       "ref": "AC3.2",
+       "label": "Accès des ressortissants locaux aux postes stables (Non cantonnés aux journaliers)",
+       "scale": "Jeunes autochtones promus techniciens ou agents de maîtrise : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Témoignages vérifiés d'employés riverains et listes nominatives de promotion",
+       "control_body": "Délégation syndicale de site & Société Civile",
+       "sheet_row": 23,
+       "is_lock": false
+      },
+      {
+       "ref": "AC3.3",
+       "label": "Marchés de sous-traitance confiés aux entrepreneurs résidents du cru",
+       "scale": "Artisans et entrepreneurs réellement issus du milieu contractualisés : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Registre des PME communautaires créées et opérant sur le site",
+       "control_body": "Chambre de Commerce Locale & Notables",
+       "sheet_row": 24,
+       "is_lock": false
+      },
+      {
+       "ref": "AC3.4",
+       "label": "Bourses d'apprentissage et formation professionnelle pour les enfants locaux",
+       "scale": "Bourses de formation accordées aux jeunes diplômés riverains : 3 pts",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Listes d'attestation de bourses délivrées aux jeunes riverains",
+       "control_body": "Établissements scolaires & Centres INPP",
+       "sheet_row": 25,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P4",
+     "kind": "AXE",
+     "title": "GESTION DES NUISANCES, TERRES, POLLUTION DE L'EAU & DOMMAGES",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "AC4.1",
+       "label": "Indemnisation juste des terres agricoles & relocalisation concertée",
+       "scale": "Compensations payées au prix du marché avec accord unanime : 6 pts | Litige : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 5.0,
+       "proof": "Contrats d'indemnisation signés, procès-verbaux de réinstallation acceptée",
+       "control_body": "Commission provinciale de délocalisation",
+       "sheet_row": 27,
+       "is_lock": false
+      },
+      {
+       "ref": "AC4.2",
+       "label": "Préservation absolue des rivières et sources d'eau communautaires",
+       "scale": "Zéro pollution toxique avérée des cours d'eau consommés : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Prélèvements et analyses citoyennes de l'eau par des ONG indépendantes",
+       "control_body": "Comités locaux d'eau & ONG Environnementales",
+       "sheet_row": 28,
+       "is_lock": false
+      },
+      {
+       "ref": "AC4.3",
+       "label": "Maîtrise des tirs de mines et réparation immédiate des maisons fissurées",
+       "scale": "Zéro fissure non réparée, protocoles d'alerte respectés : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Constats d'huissier des bâtis villageois, registre des réparations prises en charge",
+       "control_body": "Comité de vigilance villageoise",
+       "sheet_row": 29,
+       "is_lock": false
+      },
+      {
+       "ref": "AC4.4",
+       "label": "Contrôle des poussières toxiques et circulation des camions lourds",
+       "scale": "Arrosage systématique des pistes villageoises et vitesse régulée : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 3.0,
+       "proof": "Rapports de surveillance citoyenne sur la circulation des bennes",
+       "control_body": "Brigade de sécurité villageoise & Police locale",
+       "sheet_row": 30,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P5",
+     "kind": "AXE",
+     "title": "MÉCANISME CITOYEN DES GRIEFS & PRÉVENTION DES CONFLITS",
+     "max_points": 10,
+     "criteria": [
+      {
+       "ref": "AC5.1",
+       "label": "Accessibilité & efficacité du traitement des doléances villageoises",
+       "scale": "Traitement effectif sous 30 jours des plaintes déposées au registre : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Registre public des doléances avec date de clôture signée par le plaignant",
+       "control_body": "Comité mixte de médiation Concession-Village",
+       "sheet_row": 32,
+       "is_lock": false
+      },
+      {
+       "ref": "AC5.2",
+       "label": "Protection absolue des lanceurs d'alerte et manifestants pacifiques",
+       "scale": "Zéro arrestation arbitraire ou brutalité policière contre les manifestants : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Rapports des observateurs indépendants des Droits de l'Homme",
+       "control_body": "Observatoire des Droits Humains & Barreau",
+       "sheet_row": 33,
+       "is_lock": false
+      },
+      {
+       "ref": "AC5.3",
+       "label": "Coexistence pacifique durable (Zéro émeute ou barricade sur l'année)",
+       "scale": "Zéro journée de blocage de route ou émeute violente : 2 pts | Émeute grave : 0 pt",
+       "max_points": 2.0,
+       "sample_score": 2.0,
+       "proof": "Historique sécuritaire territorial et rapports de l'Administrateur du Territoire",
+       "control_body": "Comité Territorial de Sécurité & Société Civile",
+       "sheet_row": 34,
+       "is_lock": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IVP",
+   "version": 1,
+   "title": "Indice de Valeur Partagee (PME soumissionnaire)",
+   "source_url": "https://docs.google.com/spreadsheets/d/1nlGQp9GSvK816OBu6pF4FKurvdQ4F6_syAMAG2ixsF4",
+   "source_date": "2026-09-19",
+   "max_total": 100.0,
+   "pillar_minimums": {
+    "P2": 12
+   },
+   "pillars": [
+    {
+     "code": "P1",
+     "kind": "PILIER",
+     "title": "ACTIONNARIAT, CAPITAL & GOUVERNANCE NATIONALE",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "P1.1",
+       "label": "Taux de détention du capital par des nationaux congolais",
+       "scale": "≥ 51% à 70% : 6 pts | 71% à 90% : 9 pts | > 90% à 100% : 12 pts",
+       "max_points": 12.0,
+       "sample_score": 12.0,
+       "proof": "Statuts notariés, Registre d'actionnaires greffe, Certificat ARSP",
+       "control_body": "Contrôle greffe & validation ARSP",
+       "sheet_row": 12,
+       "is_lock": false
+      },
+      {
+       "ref": "P1.2",
+       "label": "Gouvernance exécutive & Direction Générale résidente",
+       "scale": "DG et PCA congolais : 5 pts | Seul DG congolais : 3 pts | DG délégué offshore : 0 pt",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "PV Assemblée Générale / CA, Pièce d'identité nationale du mandataire",
+       "control_body": "Contrôle identité nationale",
+       "sheet_row": 13,
+       "is_lock": false
+      },
+      {
+       "ref": "P1.3",
+       "label": "Régularité fiscale & conformité statutaire en RDC",
+       "scale": "Attestation fiscale DGI valide : 1,5 pt | RCCM & DGRAD réguliers : 1,5 pt",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Attestation de régularité DGI, Numéro Impôt actif, Certificat RCCM",
+       "control_body": "Vérification télé-déclaration DGI",
+       "sheet_row": 14,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "kind": "PILIER",
+     "title": "TRAVAIL DÉCENT, SALAIRES JUSTES & DIALOGUE SOCIAL (DOUBLE VALIDATION)",
+     "max_points": 25,
+     "criteria": [
+      {
+       "ref": "P2.1",
+       "label": "Couverture sociale CNSS & mutuelle santé famille (Critère Verrou)",
+       "scale": "100% déclarés avec cotisations à jour + mutuelle : 6 pts | Irrégularités : 0 pt",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Attestation de régularité CNSS (< 3 mois), Preuve de paiement cotisations, Police santé",
+       "control_body": "Audit CNSS + Validation anonyme travailleurs",
+       "sheet_row": 16,
+       "is_lock": true
+      },
+      {
+       "ref": "P2.2",
+       "label": "Niveau de rémunération & Salaire Décent (SMIG général, Décret n° 25/22 du 30 mai 2025)",
+       "scale": "Salaire de base ≥ 150% du SMIG en vigueur : 7 pts | 110% à 149% : 4 pts | SMIG strict : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Fiches de paie anonymisées certifiées, Ordres de virement bancaire nominatifs",
+       "control_body": "Interdiction paiement cash + Sondage USSD",
+       "sheet_row": 17,
+       "is_lock": false
+      },
+      {
+       "ref": "P2.3",
+       "label": "Stabilité contractuelle & lutte contre la précarité journalière",
+       "scale": "≥ 70% de l'effectif en CDI : 4 pts | 40% à 69% en CDI : 2 pts | Abus journaliers : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Registre d'employeur côté et paraphé Inspection du Travail, Contrats visés ONEM",
+       "control_body": "Contrôle inspection du travail",
+       "sheet_row": 18,
+       "is_lock": false
+      },
+      {
+       "ref": "P2.4",
+       "label": "Respect du Code du Travail (Heures supplémentaires & repos)",
+       "scale": "100% conforme avec registre d'heures : 4 pts | Heures sup non payées : 0 pt",
+       "max_points": 4.0,
+       "sample_score": 3.0,
+       "proof": "Déclaration Inspection Générale du Travail, Registre d'heures supplémentaires",
+       "control_body": "Audit micro-sondage WhatsApp/SMS",
+       "sheet_row": 19,
+       "is_lock": false
+      },
+      {
+       "ref": "P2.5",
+       "label": "Compagnonnage formel (12 mois) & budget formation certifiante",
+       "scale": "Convention tutorat signée (12 mois) + budget formation ≥ 3% MS : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Convention de compagnonnage, Factures organismes (INPP, OEM), Certificats",
+       "control_body": "Attestations de fin de stage/formation",
+       "sheet_row": 20,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P3",
+     "kind": "PILIER",
+     "title": "CAPACITÉ INDUSTRIELLE, ATELIERS LOCAUX & TECH TRANSFER",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "P3.1",
+       "label": "Emprise physique, base logistique & ateliers en RDC",
+       "scale": "Atelier lourd / laboratoire en propre : 8 pts | Bail commercial actif : 4 pts",
+       "max_points": 8.0,
+       "sample_score": 8.0,
+       "proof": "Titre de propriété industrielle notarié ou Contrat de bail, Rapport d'audit avec photos",
+       "control_body": "Visite d'audit physique géolocalisée",
+       "sheet_row": 22,
+       "is_lock": false
+      },
+      {
+       "ref": "P3.2",
+       "label": "Niveau d'autonomie SAV & bancs de diagnostic sur site",
+       "scale": "Maintenance niveaux 3 & 4 sous 24h : 7 pts | Niveaux 1 & 2 : 3 pts | Recours offshore : 0 pt",
+       "max_points": 7.0,
+       "sample_score": 7.0,
+       "proof": "Inventaire immobilisé outillage lourd, Factures d'acquisition bancs de test, SLA",
+       "control_body": "Contrôle outillage atelier",
+       "sheet_row": 23,
+       "is_lock": false
+      },
+      {
+       "ref": "P3.3",
+       "label": "Détention de licences industrielles ou brevets en RDC",
+       "scale": "Licence exclusive OEM (structure 51/49) : 5 pts | Brevet déposé Direction de la Propriété Industrielle (RDC) : 5 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Contrat de licence technologique enregistré, Certificat d'enregistrement Direction de la Propriété Industrielle (RDC) — OMPI comme cadre international de référence",
+       "control_body": "Vérification registre DPI (RDC)",
+       "sheet_row": 24,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P4",
+     "kind": "PILIER",
+     "title": "CHAÎNE DE VALEUR & INTÉGRATION ÉCONOMIQUE LOCALE",
+     "max_points": 20,
+     "criteria": [
+      {
+       "ref": "P4.1",
+       "label": "Dépenses d'approvisionnement auprès de sous-traitants ARSP",
+       "scale": "≥ 60% achats locaux : 12 pts | 40% à 59% : 8 pts | 20% à 39% : 4 pts | < 20% : 0 pt",
+       "max_points": 12.0,
+       "sample_score": 8.0,
+       "proof": "Grand livre comptes fournisseurs, Factures avec n° ARSP des sous-traitants rang 2",
+       "control_body": "Croisement base de données ARSP",
+       "sheet_row": 26,
+       "is_lock": false
+      },
+      {
+       "ref": "P4.2",
+       "label": "Bancarisation domestique intégrale & devises nationales",
+       "scale": "100% comptes dans banques agréées BCC : 3 pts | Règlements locaux en Francs / circuits RDC : 2 pts",
+       "max_points": 5.0,
+       "sample_score": 5.0,
+       "proof": "Relevés bancaires certifiés, Attestation de domiciliation bancaire en RDC",
+       "control_body": "Contrôle relevés bancaires",
+       "sheet_row": 27,
+       "is_lock": false
+      },
+      {
+       "ref": "P4.3",
+       "label": "Couverture des risques auprès d'assureurs agréés ARCA",
+       "scale": "100% des polices souscrites en RDC (RC, bris machine) : 3 pts | Offshore : 0 pt",
+       "max_points": 3.0,
+       "sample_score": 3.0,
+       "proof": "Certificats d'assurance en cours de validité délivrés par compagnies agréées ARCA",
+       "control_body": "Contrôle registre ARCA",
+       "sheet_row": 28,
+       "is_lock": false
+      }
+     ]
+    },
+    {
+     "code": "P5",
+     "kind": "PILIER",
+     "title": "CONFORMITÉ HSE, PASSEPORT MINIER & RSE COMMUNAUTAIRE",
+     "max_points": 15,
+     "criteria": [
+      {
+       "ref": "P5.1",
+       "label": "Passeport Santé, sécurité minière & médecine du travail",
+       "scale": "100% personnel terrain avec visite médicale valide + EPI certifiés : 6 pts",
+       "max_points": 6.0,
+       "sample_score": 6.0,
+       "proof": "Certificats médicaux d'aptitude (spirométrie, audiogrammes), Registre HSE de chantier",
+       "control_body": "Contrôle service médical agréé",
+       "sheet_row": 30,
+       "is_lock": false
+      },
+      {
+       "ref": "P5.2",
+       "label": "Impact sur l'emploi riverain direct des sites d'exploitation",
+       "scale": "≥ 30% des effectifs non-cadres issus des riverains : 5 pts | 15% à 29% : 3 pts",
+       "max_points": 5.0,
+       "sample_score": 4.0,
+       "proof": "Attestations de résidence autorité coutumière / territoriale, Registre du personnel",
+       "control_body": "Contrôle territorialité ONEM",
+       "sheet_row": 31,
+       "is_lock": false
+      },
+      {
+       "ref": "P5.3",
+       "label": "Alignement & cofinancement dotation RSE minière (0,3% CA minimum, Art. 258 bis, Code Minier)",
+       "scale": "Projet de formation/santé aligné formellement sur cahier des charges RSE : 4 pts",
+       "max_points": 4.0,
+       "sample_score": 4.0,
+       "proof": "Convention avec l'Organisme Spécialisé (OS) de gestion de la dotation (Art. 285 octies, Code Minier ; Art. 414 sexies-septies, Règlement minier) — preuve de versement annuel",
+       "control_body": "Vérification convention RSE",
+       "sheet_row": 32,
+       "is_lock": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

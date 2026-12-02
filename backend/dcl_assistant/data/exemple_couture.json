@@ -1,0 +1,72 @@
+{
+  "source": "Section 6 du document de conception : Atelier de confection « Mama Esther » (exemple fictif). Exemple inventé pour illustrer le fonctionnement de l’assistant. Les montants (en USD) ne sont ni des prix de référence ni des recommandations. Seules les réponses données par le document sont saisies ; les autres restent vides (« à compléter »).",
+  "fictif": true,
+  "answers": {
+    "nom_projet": "Atelier de confection « Mama Esther » (exemple fictif)",
+    "metier_actuel": "Couturière depuis 6 ans à domicile",
+    "metier_code": "ART-01",
+    "phrase_projet": "Créer un atelier de confection d’uniformes scolaires et de tenues de travail pour les entreprises.",
+    "types_clients": ["ECOLES", "ENTREPRISES"],
+    "grande_entreprise": true,
+    "grande_entreprise_detail": "Cinq écoles de la commune, une société de gardiennage et une entreprise de nettoyage qui travaillent pour une société minière.",
+    "concurrents": "Ateliers du marché, tenues importées plus chères.",
+    "prix_concurrents_texte": "Ateliers du marché à 14 USD la pièce, tenues importées plus chères",
+    "prix_concurrents": 14,
+    "pourquoi_chez_vous": "Délai garanti de 10 jours, broderie du logo, retouches gratuites.",
+    "devise": "USD",
+    "produits": [
+      {
+        "nom": "Pièce moyenne",
+        "unite": "Pièce",
+        "couts": [{"libelle": "Matières et fournitures", "montant": 7}],
+        "prix_vente": 13,
+        "ventes_debut": 300,
+        "ventes_6_mois": 450,
+        "prix_concurrents": null
+      }
+    ],
+    "materiel": [
+      {"libelle": "Six machines piqueuses", "montant": 3600, "deja": false},
+      {"libelle": "Deux surjeteuses", "montant": 1400, "deja": false},
+      {"libelle": "Table de coupe et mobilier", "montant": 800, "deja": false},
+      {"libelle": "Fers et presse", "montant": 600, "deja": false},
+      {"libelle": "Groupe électrogène", "montant": 1500, "deja": false}
+    ],
+    "stock": [{"libelle": "Stock de tissus", "montant": 2500}],
+    "frais": [{"libelle": "Aménagement et formalisation", "montant": 1000}],
+    "fonds_roulement": 2000,
+    "apport_montant": 1400,
+    "charges": [
+      {"libelle": "Loyer", "montant": 300},
+      {"libelle": "Électricité et carburant", "montant": 200},
+      {"libelle": "Six couturières", "montant": 720},
+      {"libelle": "Transport et téléphone", "montant": 80}
+    ],
+    "remuneration_porteur": 200,
+    "saison_varie": false,
+    "lieu_travail": "LOCAL_LOUE",
+    "lieu_travail_detail": "Atelier loué",
+    "emplois_total": 7,
+    "emplois_jeunes": 4,
+    "equipe_detail": "La porteuse et six couturières, dont quatre jeunes.",
+    "forme_juridique": "Société à responsabilité limitée (SARL)",
+    "risques": [
+      {"type": "PANNE", "libelle": "Panne de machine", "solution": "Contrat d’entretien et une machine de réserve"},
+      {"type": "AUTRE", "libelle": "Retard de paiement des écoles", "solution": "Acompte de 50 % à la commande"},
+      {"type": "AUTRE", "libelle": "Coupure d’électricité", "solution": "Groupe électrogène"}
+    ]
+  },
+  "attendu": {
+    "besoin_total": 13400,
+    "montant_demande": 12000,
+    "fourchette": "DANS_FOURCHETTE",
+    "charges_fixes": 1500,
+    "cout_revient": 7,
+    "prix_vente": 13,
+    "marge": 6,
+    "seuil_unites": 250,
+    "resultat_mensuel_debut": 300,
+    "resultat_mensuel_6_mois": 1200,
+    "phrase_seuil": "Vous devez vendre au moins 250 pièces par mois pour couvrir toutes vos charges, y compris votre propre rémunération. Vous en prévoyez 300 au début : votre projet couvre ses charges dès le premier mois, avec une marge de sécurité de 50 pièces."
+  }
+}
