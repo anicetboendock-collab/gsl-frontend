@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
 /**
@@ -66,6 +67,7 @@ export default function AdminEquipePage() {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<FormState>(EMPTY);
   const [editing, setEditing] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -87,6 +89,7 @@ export default function AdminEquipePage() {
       }
       setForm(EMPTY);
       setEditing(null);
+      setFormOpen(false);
       await refresh();
     } catch (error) {
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
@@ -115,10 +118,16 @@ export default function AdminEquipePage() {
     void act(fiche.id, () => apiClient.upload(`/admin/equipe/${fiche.id}/photo`, data), "Photo enregistrée");
   }
 
+  function startCreate() {
+    setEditing(null);
+    setForm(EMPTY);
+    setFormOpen(true);
+  }
+
   function startEdit(fiche: EquipeFicheAdmin) {
     setEditing(fiche.id);
     setForm(toForm(fiche));
-    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    setFormOpen(true);
   }
 
   const data = query.data;
@@ -126,35 +135,65 @@ export default function AdminEquipePage() {
 
   return (
     <div className="min-w-0 space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-foreground">Gouvernance : Conseil et équipe</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Fiches des sections « Le Conseil d&apos;Administration » et « Rencontrer notre équipe » de la page{" "}
-          <a href="/gouvernance" className="text-primary underline" target="_blank" rel="noreferrer">
-            Gouvernance
-          </a>
-          . Sans accord écrit enregistré (case cochée et date), seul l&apos;intitulé de la fonction est publié : ni nom, ni
-          photo, ni présentation. Aucun numéro de téléphone ni aucune adresse électronique personnelle : le seul contact
-          affiché est {data?.contact ?? "contact@generationcontenulocal.cd"}.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-foreground">Gouvernance : Conseil et équipe</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Fiches des sections « Le Conseil d&apos;Administration » et « Rencontrer notre équipe » de la page{" "}
+            <a href="/gouvernance" className="text-primary underline" target="_blank" rel="noreferrer">
+              Gouvernance
+            </a>
+            . Sans accord écrit enregistré (case cochée et date), seul l&apos;intitulé de la fonction est publié : ni nom, ni
+            photo, ni présentation. Aucun numéro de téléphone ni aucune adresse électronique personnelle : le seul contact
+            affiché est {data?.contact ?? "contact@generationcontenulocal.cd"}.
+          </p>
+        </div>
+        <Button type="button" onClick={startCreate}>
+          <Plus className="h-4 w-4" />
+          Nouvelle fiche
+        </Button>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{editing ? "Modifier la fiche" : "Nouvelle fiche"}</CardTitle>
-          <CardDescription>
-            Une fiche par personne. Exemple : pour un membre du Conseil supplémentaire, ajoutez une fiche « Membre du Conseil
-            d&apos;Administration ».
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form
-            className="grid gap-4 md:grid-cols-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
+      <Modal
+        open={formOpen}
+        onClose={() => {
+          setFormOpen(false);
+          setEditing(null);
+          setForm(EMPTY);
+        }}
+        title={editing ? "Modifier la fiche" : "Nouvelle fiche"}
+        description="Une fiche par personne. Exemple : pour un membre du Conseil supplémentaire, ajoutez une fiche « Membre du Conseil d'Administration »."
+        size="lg"
+        locked={saving}
+        footer={
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={saving}
+              onClick={() => {
+                setFormOpen(false);
+                setEditing(null);
+                setForm(EMPTY);
+              }}
+            >
+              Annuler
+            </Button>
+            <Button type="submit" form="admin-equipe-form" loading={saving}>
+              {editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+              {editing ? "Enregistrer" : "Ajouter la fiche"}
+            </Button>
+          </>
+        }
+      >
+        <form
+          id="admin-equipe-form"
+          className="grid gap-4 md:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void save();
+          }}
+        >
             <div className="min-w-0">
               <Label htmlFor="eq-section">Section</Label>
               <Select id="eq-section" value={form.section} onChange={(e) => setForm({ ...form, section: e.target.value as EquipeSection })}>
@@ -224,27 +263,8 @@ export default function AdminEquipePage() {
               />
               <HelpText>Quelques lignes, sans numéro de téléphone ni adresse électronique.</HelpText>
             </div>
-            <div className="flex flex-wrap justify-end gap-2 md:col-span-2">
-              {editing && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => {
-                    setEditing(null);
-                    setForm(EMPTY);
-                  }}
-                >
-                  Annuler
-                </Button>
-              )}
-              <Button type="submit" loading={saving}>
-                {editing ? <Pencil className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                {editing ? "Enregistrer" : "Ajouter la fiche"}
-              </Button>
-            </div>
           </form>
-        </CardContent>
-      </Card>
+      </Modal>
 
       {query.isLoading ? (
         <div className="space-y-3">

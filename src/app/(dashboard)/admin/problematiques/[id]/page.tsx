@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,10 +13,10 @@ import { useToast } from "@/components/ui/toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, Textarea, Label, FieldError } from "@/components/ui/form-fields";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
-import { PROBLEM_STATUS_LABELS } from "@/lib/status-labels";
+import { Modal } from "@/components/ui/modal";
 import { AnonymousBadge } from "@/components/problems/anonymity";
+import { ConfidentialityBadge, ProblemStatusBadge } from "@/components/problems/confidentiality";
 
 interface Problem {
   id: string;
@@ -33,10 +34,20 @@ interface Problem {
   company: { name: string };
 }
 
-const reviewSchema = z.object({
-  decision: z.enum(["UNDER_REVIEW", "PUBLISHED", "REJECTED", "CLOSED"]),
-  comment: z.string().trim().max(2000).optional(),
-});
+const reviewSchema = z
+  .object({
+    decision: z.enum(["UNDER_REVIEW", "PUBLISHED", "REJECTED", "CLOSED"]),
+    comment: z.string().trim().max(2000).optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.decision === "REJECTED" && (!data.comment || data.comment.length < 5)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["comment"],
+        message: "Un motif d'au moins 5 caractères est obligatoire en cas de rejet.",
+      });
+    }
+  });
 type ReviewInput = z.infer<typeof reviewSchema>;
 
 const DECISION_OPTIONS: { value: ReviewInput["decision"]; label: string }[] = [
@@ -51,6 +62,7 @@ export default function ProblematiqueDetailPage() {
   const { push } = useToast();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const [decisionOpen, setDecisionOpen] = useState(false);
 
   const { data: problem, isLoading } = useQuery({
     queryKey: ["admin", "problematiques", params.id],
@@ -63,16 +75,19 @@ export default function ProblematiqueDetailPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ReviewInput>({
     resolver: zodResolver(reviewSchema),
     defaultValues: { decision: "UNDER_REVIEW" },
   });
+  const selectedDecision = watch("decision");
 
   async function onSubmit(values: ReviewInput) {
     try {
       await apiClient.post(`/problematiques/${params.id}/review`, values);
       push({ title: "Décision enregistrée", variant: "success" });
+      setDecisionOpen(false);
       queryClient.invalidateQueries({ queryKey: ["admin", "problematiques"] });
       router.refresh();
     } catch (error) {
@@ -95,8 +110,6 @@ export default function ProblematiqueDetailPage() {
     return <p className="text-sm text-muted-foreground">Problématique introuvable.</p>;
   }
 
-  const status = PROBLEM_STATUS_LABELS[problem.status] ?? { label: problem.status, tone: "default" as const };
-
   return (
     <div className="max-w-3xl space-y-6">
       <Link
@@ -118,7 +131,8 @@ export default function ProblematiqueDetailPage() {
               </CardDescription>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1.5">
-              <Badge tone={status.tone}>{status.label}</Badge>
+              <ProblemStatusBadge status={problem.status} />
+              <ConfidentialityBadge value={problem.confidentiality} />
               {problem.isAnonymous && <AnonymousBadge />}
             </div>
           </div>
@@ -130,7 +144,6 @@ export default function ProblematiqueDetailPage() {
             {problem.budgetIndicative != null && (
               <span>Budget indicatif : {problem.budgetIndicative.toLocaleString("fr-FR")} USD</span>
             )}
-            <span>Confidentialité : {problem.confidentiality}</span>
           </div>
 
           <div>
@@ -146,38 +159,56 @@ export default function ProblematiqueDetailPage() {
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Décision</CardTitle>
-          <CardDescription>Enregistrez la décision de révision pour cette problématique.</CardDescription>
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <CardTitle>Décision</CardTitle>
+            <CardDescription>Enregistrez la décision de révision pour cette problématique.</CardDescription>
+          </div>
+          <Button type="button" onClick={() => setDecisionOpen(true)}>
+            Enregistrer une décision
+          </Button>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-            <div>
-              <Label htmlFor="decision">Décision</Label>
-              <Select id="decision" {...register("decision")}>
-                {DECISION_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </Select>
-              <FieldError message={errors.decision?.message} />
-            </div>
-
-            <div>
-              <Label htmlFor="comment">Commentaire (optionnel)</Label>
-              <Textarea id="comment" rows={4} {...register("comment")} />
-              <FieldError message={errors.comment?.message} />
-            </div>
-
-            <div className="flex justify-end">
-              <Button type="submit" loading={isSubmitting}>
-                Enregistrer la décision
-              </Button>
-            </div>
-          </form>
-        </CardContent>
       </Card>
+
+      <Modal
+        open={decisionOpen}
+        onClose={() => setDecisionOpen(false)}
+        title="Décision de révision"
+        description="Choisissez le statut de révision et précisez un motif si nécessaire."
+        locked={isSubmitting}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setDecisionOpen(false)} disabled={isSubmitting}>
+              Annuler
+            </Button>
+            <Button type="submit" form="problematique-review-form" loading={isSubmitting}>
+              Enregistrer la décision
+            </Button>
+          </>
+        }
+      >
+        <form id="problematique-review-form" onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <div>
+            <Label htmlFor="decision">Décision</Label>
+            <Select id="decision" {...register("decision")}>
+              {DECISION_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </Select>
+            <FieldError message={errors.decision?.message} />
+          </div>
+
+          <div>
+            <Label htmlFor="comment">
+              {selectedDecision === "REJECTED" ? "Motif du rejet (obligatoire)" : "Commentaire (optionnel)"}
+            </Label>
+            <Textarea id="comment" rows={4} {...register("comment")} />
+            <FieldError message={errors.comment?.message} />
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

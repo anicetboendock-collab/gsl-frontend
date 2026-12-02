@@ -97,6 +97,7 @@ test("le Programme suit un boursier, valide la tranche d'un livrable (paiement p
   await expect(admin.page.getByTestId("deliverable-timeline").locator(":scope > li")).toHaveCount(4);
 
   // Bourse, convention et fichier signe.
+  await admin.page.getByRole("button", { name: "Modifier la fiche" }).click();
   await admin.page.locator("#fu-total").fill("4000");
   await admin.page.locator("#fu-conv-ref").fill("CONV-E2E-001");
   await admin.page.locator("#fu-conv-date").fill(new Date().toISOString().slice(0, 10));
@@ -105,6 +106,7 @@ test("le Programme suit un boursier, valide la tranche d'un livrable (paiement p
   await expect(admin.page.getByText("Fiche enregistrée")).toBeVisible({ timeout: 15_000 });
 
   // Plan : 4 livrables, repartition a parts egales (1 000 chacun), somme egale au total.
+  await admin.page.getByRole("button", { name: "Modifier le plan" }).click();
   await expect(admin.page.getByTestId("plan-sum")).toContainText("Écart", { timeout: 10_000 });
   await admin.page.getByRole("button", { name: "Répartir à parts égales" }).click();
   await expect(admin.page.getByTestId("plan-sum")).toContainText("Équilibré");
@@ -112,6 +114,7 @@ test("le Programme suit un boursier, valide la tranche d'un livrable (paiement p
   await expect(admin.page.getByText("Plan enregistré")).toBeVisible({ timeout: 15_000 });
 
   // Convention sans validation du tuteur industriel : celle du directeur de memoire suffit.
+  await admin.page.getByRole("button", { name: "Modifier la fiche" }).click();
   await admin.page.locator("#fu-tutor-validation").uncheck();
   await admin.page.getByRole("button", { name: "Enregistrer la fiche" }).click();
   await expect(admin.page.getByText("Fiche enregistrée").first()).toBeVisible({ timeout: 15_000 });

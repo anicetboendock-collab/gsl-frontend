@@ -6,11 +6,12 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { UserPlus } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { errorMessage, useEntities, useInvitations } from "@/components/arbitrage/queries";
 import { formatDate, type Invitation } from "@/lib/arbitrage";
@@ -33,6 +34,7 @@ function AuditeursContent() {
   const invitations = useInvitations();
   const { push } = useToast();
   const queryClient = useQueryClient();
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   async function revoke(id: string) {
     try {
@@ -49,8 +51,13 @@ function AuditeursContent() {
       <PageHeader
         title="Auditeurs invités"
         description="Invitations nominatives, limitées dans le temps, émises par la Coordination Générale ou l'ARSP, jamais par l'entité auditée (MoU §13.1)."
+        action={
+          <Button type="button" onClick={() => setInviteOpen(true)}>
+            <UserPlus className="h-4 w-4" /> Inviter un auditeur
+          </Button>
+        }
       />
-      <InviteForm />
+      <InviteModal open={inviteOpen} onClose={() => setInviteOpen(false)} />
       <Card>
         <CardHeader>
           <CardTitle>Invitations</CardTitle>
@@ -93,7 +100,7 @@ function AuditeursContent() {
   );
 }
 
-function InviteForm() {
+function InviteModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const params = useSearchParams();
   const { push } = useToast();
   const queryClient = useQueryClient();
@@ -122,6 +129,7 @@ function InviteForm() {
       });
       push({ title: "Auditeur invité", description: "Une notification lui a été envoyée.", variant: "success" });
       setForm((f) => ({ ...f, auditorId: "", mission: "" }));
+      onClose();
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "invitations"] });
     } catch (err) {
       push({ title: "Invitation impossible", description: errorMessage(err), variant: "error" });
@@ -131,52 +139,60 @@ function InviteForm() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Nouvelle invitation</CardTitle>
-        <CardDescription>L&apos;auditeur accède à l&apos;entité, à ses évaluations et à leurs pièces pendant la durée de la mission.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="inv-auditor">Auditeur</Label>
-            <Select id="inv-auditor" value={form.auditorId} onChange={(e) => setForm((f) => ({ ...f, auditorId: e.target.value }))}>
-              <option value="">{auditors.isLoading ? "Chargement…" : "Choisir…"}</option>
-              {(auditors.data ?? []).map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.fullName} ({a.email})
-                </option>
-              ))}
-            </Select>
-            <HelpText>Comptes actifs accrédités comme auditeurs par la Coordination Générale.</HelpText>
-          </div>
-          <div>
-            <Label htmlFor="inv-entity">Entité à auditer</Label>
-            <Select id="inv-entity" value={form.entityId} onChange={(e) => setForm((f) => ({ ...f, entityId: e.target.value }))}>
-              <option value="">Choisir…</option>
-              {(entities.data ?? []).map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.name}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div className="sm:col-span-2">
-            <Label htmlFor="inv-mission">Mission</Label>
-            <Textarea id="inv-mission" maxLength={3000} value={form.mission} onChange={(e) => setForm((f) => ({ ...f, mission: e.target.value }))} />
-          </div>
-          <div>
-            <Label htmlFor="inv-days">Durée (jours)</Label>
-            <Input id="inv-days" type="number" min={1} max={180} value={form.days} onChange={(e) => setForm((f) => ({ ...f, days: e.target.value }))} />
-          </div>
-          <div className="sm:col-span-2">
-            <FieldError message={error} />
-            <Button type="submit" loading={busy}>
-              <UserPlus className="h-4 w-4" /> Inviter
-            </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Nouvelle invitation"
+      description="L'auditeur accède à l'entité, à ses évaluations et à leurs pièces pendant la durée de la mission."
+      size="lg"
+      locked={busy}
+      footer={
+        <>
+          <Button type="button" variant="outline" onClick={onClose} disabled={busy}>
+            Annuler
+          </Button>
+          <Button type="submit" form="auditor-invite-form" loading={busy}>
+            <UserPlus className="h-4 w-4" /> Inviter
+          </Button>
+        </>
+      }
+    >
+      <form id="auditor-invite-form" onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="inv-auditor">Auditeur</Label>
+          <Select id="inv-auditor" value={form.auditorId} onChange={(e) => setForm((f) => ({ ...f, auditorId: e.target.value }))}>
+            <option value="">{auditors.isLoading ? "Chargement…" : "Choisir…"}</option>
+            {(auditors.data ?? []).map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.fullName} ({a.email})
+              </option>
+            ))}
+          </Select>
+          <HelpText>Comptes actifs accrédités comme auditeurs par la Coordination Générale.</HelpText>
+        </div>
+        <div>
+          <Label htmlFor="inv-entity">Entité à auditer</Label>
+          <Select id="inv-entity" value={form.entityId} onChange={(e) => setForm((f) => ({ ...f, entityId: e.target.value }))}>
+            <option value="">Choisir…</option>
+            {(entities.data ?? []).map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="sm:col-span-2">
+          <Label htmlFor="inv-mission">Mission</Label>
+          <Textarea id="inv-mission" maxLength={3000} value={form.mission} onChange={(e) => setForm((f) => ({ ...f, mission: e.target.value }))} />
+        </div>
+        <div>
+          <Label htmlFor="inv-days">Durée (jours)</Label>
+          <Input id="inv-days" type="number" min={1} max={180} value={form.days} onChange={(e) => setForm((f) => ({ ...f, days: e.target.value }))} />
+        </div>
+        <div className="sm:col-span-2">
+          <FieldError message={error} />
+        </div>
+      </form>
+    </Modal>
   );
 }

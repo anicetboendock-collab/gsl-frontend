@@ -8,11 +8,11 @@ import { apiClient, errorMessage } from "@/lib/api-client";
 import { EVENT_TYPE_LABELS, AUDIENCE_LABELS } from "@/lib/event-labels";
 import type { EventAudience } from "@/lib/server-api";
 import { useToast } from "@/components/ui/toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 
 /**
  * Administration de l'agenda des evenements (fiche B10) : creation, modification, publication.
@@ -181,24 +181,31 @@ export default function AdminEvenementsPage() {
             . Un événement passé bascule automatiquement dans les archives.
           </p>
         </div>
-        {editingId === null && (
-          <Button onClick={startCreate} className="inline-flex items-center gap-2">
-            <CalendarPlus className="h-4 w-4" />
-            Nouvel événement
-          </Button>
-        )}
+        <Button onClick={startCreate} className="inline-flex items-center gap-2">
+          <CalendarPlus className="h-4 w-4" />
+          Nouvel événement
+        </Button>
       </div>
 
-      {editingId !== null && (
-        <Card>
-          <CardHeader>
-            <CardTitle>{editingId === "new" ? "Nouvel événement" : "Modifier l'événement"}</CardTitle>
-            <CardDescription>
-              Aucun chiffre de participation et aucun intervenant non confirmé ne sont publiés.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      <Modal
+        open={editingId !== null}
+        onClose={() => setEditingId(null)}
+        title={editingId === "new" ? "Nouvel événement" : "Modifier l'événement"}
+        description="Aucun chiffre de participation et aucun intervenant non confirmé ne sont publiés."
+        size="lg"
+        locked={saving}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setEditingId(null)} disabled={saving}>
+              Annuler
+            </Button>
+            <Button type="submit" form="admin-event-form" loading={saving} disabled={form.name.trim().length < 3}>
+              Enregistrer
+            </Button>
+          </>
+        }
+      >
+        <form id="admin-event-form" onSubmit={onSubmit} className="space-y-5" noValidate>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <Label htmlFor="ev-name">Intitulé</Label>
@@ -369,18 +376,8 @@ export default function AdminEvenementsPage() {
                 </span>
               </label>
 
-              <div className="flex flex-wrap justify-end gap-3">
-                <Button type="button" variant="ghost" onClick={() => setEditingId(null)}>
-                  Annuler
-                </Button>
-                <Button type="submit" loading={saving} disabled={form.name.trim().length < 3}>
-                  Enregistrer
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      )}
+        </form>
+      </Modal>
 
       {isLoading ? (
         <Skeleton className="h-40 w-full" />

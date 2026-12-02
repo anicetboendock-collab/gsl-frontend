@@ -58,7 +58,7 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - Revue de sécurité — Journaliser côté serveur : changements de statut de dossier, décisions de tranche, accès d'audit, affectations de chef de projet, seuils de convention, activation du MFA, changement de mot de passe, consultation de l'annuaire du suivi. Confirmer que les notifications annoncées existent.
 - Revue de sécurité — `/auth/mfa/setup` : une seule forme de réponse, secret non rejouable, limitation de débit sur `/auth/mfa/verify` et `/auth/change-password`. Motifs de décision sous un nom de champ stable et visibles du seul propriétaire et de l'administration.
 - Revue de sécurité — Formulaires publics : revalider côté serveur consentement, honeypot, ALTCHA, longueurs et formats, avec limitation de débit par IP ou appareil.
-- B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
+- B-06 / B-10 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office (avec rejet `403 MFA_REQUIRED` sur les endpoints admin sensibles).
 
 ## Journal
 

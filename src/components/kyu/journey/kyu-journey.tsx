@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Lock, Clock, LogOut, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
 import { apiClient, ApiClientError } from "@/lib/api-client";
@@ -115,6 +116,7 @@ export function KyuJourney() {
   const config = useKyuConfig();
   const dossierQuery = useKyuDossier();
   const refresh = useRefreshKyu();
+  const [journeyModalOpen, setJourneyModalOpen] = useState(true);
   const dossier = dossierQuery.data;
 
   const firstOpen = useMemo(() => {
@@ -180,55 +182,85 @@ export function KyuJourney() {
             Référence {dossier.status.reference} · {dossier.status.label}
           </p>
         </div>
-        {statusCode === "BROUILLON" && (
-          <Button type="button" variant="outline" onClick={() => void later()}>
-            <LogOut className="h-4 w-4" /> Reprendre plus tard
-          </Button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {(statusCode === "BROUILLON" || statusCode === "COMPLEMENT_DEMANDE") && !journeyModalOpen && (
+            <Button type="button" onClick={() => setJourneyModalOpen(true)}>
+              Ouvrir le dossier
+            </Button>
+          )}
+          {statusCode === "BROUILLON" && (
+            <Button type="button" variant="outline" onClick={() => void later()}>
+              <LogOut className="h-4 w-4" /> Reprendre plus tard
+            </Button>
+          )}
+        </div>
       </div>
 
       {statusCode === "COMPLEMENT_DEMANDE" ? (
-        <ComplementView dossier={dossier} config={cfg} onChange={onChange} />
+        <Modal
+          open={journeyModalOpen}
+          onClose={() => setJourneyModalOpen(false)}
+          title="Complément de dossier KYU"
+          description={`Référence ${dossier.status.reference} · ${dossier.status.label}`}
+          size="lg"
+        >
+          <ComplementView dossier={dossier} config={cfg} onChange={onChange} />
+        </Modal>
       ) : statusCode === "BROUILLON" ? (
-        <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-          <div className="min-w-0 space-y-3">
-            <Stepper steps={dossier.steps} current={current} onSelect={select} />
-            <Card className="hidden lg:block">
-              <CardContent className="flex gap-2 pt-5 text-xs text-muted-foreground">
-                <Clock className="h-4 w-4 shrink-0" />
-                Un brouillon non soumis est supprimé 30 jours après sa création ; un rappel vous est envoyé avant.
-              </CardContent>
-            </Card>
-          </div>
-          <div className="min-w-0" data-testid={`step-panel-${current}`}>
-            {current === 1 && <StepAccount dossier={dossier} onChange={onChange} />}
-            {current === 2 && <StepIdentity key={dossier.status.dossierId} dossier={dossier} config={cfg} editable={dossier.editable} onSaved={onChange} />}
-            {current === 3 && <StepIdDocument dossier={dossier} config={cfg} onUploaded={onChange} />}
-            {current === 4 && <StepPresence dossier={dossier} config={cfg} onUploaded={onChange} />}
-            {current === 5 && <StepUniversity key={dossier.status.dossierId} dossier={dossier} config={cfg} editable={dossier.editable} onSaved={onChange} />}
-            {current === 6 && <StepLegitimacy dossier={dossier} config={cfg} onUploaded={onChange} />}
-            {current === 7 && (
-              <StepRecap
-                dossier={dossier}
-                config={cfg}
-                onSubmitted={() => {
-                  onChange();
-                  router.push("/kyu/statut");
-                }}
-              />
-            )}
-            {current < 7 && (
-              <div className="mt-6 flex justify-between gap-2 border-t border-border pt-4">
-                <Button type="button" variant="ghost" disabled={current === 1} onClick={() => select(current - 1)}>
-                  Étape précédente
+        <Modal
+          open={journeyModalOpen}
+          onClose={() => setJourneyModalOpen(false)}
+          title="Mon dossier de vérification"
+          description={`Référence ${dossier.status.reference} · Étape ${current} sur 7`}
+          size="lg"
+          footer={
+            <div className="flex w-full items-center justify-between gap-2">
+              <Button type="button" variant="ghost" disabled={current === 1} onClick={() => select(current - 1)}>
+                Précédent
+              </Button>
+              <div className="flex gap-2">
+                <Button type="button" variant="outline" onClick={() => void later()}>
+                  <LogOut className="h-4 w-4" /> Reprendre plus tard
                 </Button>
-                <Button type="button" variant="outline" disabled={dossier.steps[current]?.locked} onClick={() => select(current + 1)}>
-                  Étape suivante
-                </Button>
+                {current < 7 && (
+                  <Button type="button" disabled={dossier.steps[current]?.locked} onClick={() => select(current + 1)}>
+                    Suivant
+                  </Button>
+                )}
               </div>
-            )}
+            </div>
+          }
+        >
+          <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+            <div className="min-w-0 space-y-3">
+              <Stepper steps={dossier.steps} current={current} onSelect={select} />
+              <Card className="hidden lg:block">
+                <CardContent className="flex gap-2 pt-5 text-xs text-muted-foreground">
+                  <Clock className="h-4 w-4 shrink-0" />
+                  Un brouillon non soumis est supprimé 30 jours après sa création ; un rappel vous est envoyé avant.
+                </CardContent>
+              </Card>
+            </div>
+            <div className="min-w-0" data-testid={`step-panel-${current}`}>
+              {current === 1 && <StepAccount dossier={dossier} onChange={onChange} />}
+              {current === 2 && <StepIdentity key={dossier.status.dossierId} dossier={dossier} config={cfg} editable={dossier.editable} onSaved={onChange} />}
+              {current === 3 && <StepIdDocument dossier={dossier} config={cfg} onUploaded={onChange} />}
+              {current === 4 && <StepPresence dossier={dossier} config={cfg} onUploaded={onChange} />}
+              {current === 5 && <StepUniversity key={dossier.status.dossierId} dossier={dossier} config={cfg} editable={dossier.editable} onSaved={onChange} />}
+              {current === 6 && <StepLegitimacy dossier={dossier} config={cfg} onUploaded={onChange} />}
+              {current === 7 && (
+                <StepRecap
+                  dossier={dossier}
+                  config={cfg}
+                  onSubmitted={() => {
+                    onChange();
+                    router.push("/kyu/statut");
+                  }}
+                />
+              )}
+            </div>
           </div>
-        </div>
+        </Modal>
       ) : null}
     </div>
   );

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select, Textarea, Label } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
@@ -402,9 +403,24 @@ function DecisionPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }
         {ready && !uniOk && <p className="text-xs text-muted-foreground">Validation impossible : l&apos;établissement n&apos;est pas vérifié (G7).</p>}
         {ready && !alertsLifted && <p className="text-xs text-muted-foreground">Validation impossible : une alerte est maintenue.</p>}
 
-        {mode === "complement" && canAct && (
-          <div className="space-y-2 rounded-xl border border-border p-3">
-            <p className="text-sm font-medium">Pièces attendues (seules celles-ci redeviendront modifiables)</p>
+        <Modal
+          open={mode === "complement" && canAct}
+          onClose={() => setMode("none")}
+          title="Demander un complément"
+          description="Pièces attendues (seules celles-ci redeviendront modifiables)."
+          size="md"
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setMode("none")}>
+                Annuler
+              </Button>
+              <Button type="button" disabled={!kinds.length} onClick={() => void decide({ decision: "REQUEST_COMPLEMENT", pieces: kinds, comment: comment.trim() }, "Complément demandé")}>
+                Envoyer la demande
+              </Button>
+            </>
+          }
+        >
+          <div className="space-y-3">
             <div className="grid gap-1 sm:grid-cols-2">
               {COMPLEMENT_KINDS.map((k) => (
                 <label key={k} className="flex items-center gap-2 text-sm">
@@ -420,39 +436,51 @@ function DecisionPanel({ d, canAct }: { d: KyuReviewerDossier; canAct: boolean }
             </div>
             <Textarea aria-label="Commentaire de la demande de complément" className="min-h-[56px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire interne (facultatif)" />
             <p className="text-xs text-muted-foreground">Demandes déjà faites : {d.complementCount}. Le chronomètre SLA est suspendu pendant l&apos;attente.</p>
-            <Button type="button" size="sm" disabled={!kinds.length} onClick={() => void decide({ decision: "REQUEST_COMPLEMENT", pieces: kinds, comment: comment.trim() }, "Complément demandé")}>
-              Envoyer la demande
-            </Button>
           </div>
-        )}
-        {mode === "reject" && canAct && (
-          <div className="space-y-2 rounded-xl bg-danger/5 p-3">
-            <Label htmlFor="reject-reason">Motif interne (jamais communiqué au demandeur)</Label>
-            <Select id="reject-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
-              <option value="">Choisir…</option>
-              {REJECT_REASONS.map((r) => (
-                <option key={r.code} value={r.code}>
-                  {r.label}
-                </option>
-              ))}
-            </Select>
+        </Modal>
+
+        <Modal
+          open={mode === "reject" && canAct}
+          onClose={() => setMode("none")}
+          title="Proposer un rejet"
+          description="Motif interne (jamais communiqué au demandeur)."
+          size="md"
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setMode("none")}>
+                Annuler
+              </Button>
+              <Button
+                type="button"
+                variant="danger"
+                disabled={!reason || comment.trim().length < 10}
+                onClick={() => void decide({ decision: "REJECT", reasonCode: reason, comment: comment.trim(), isFraud: fraud }, "Rejet proposé : contre-validation par un superviseur")}
+              >
+                Proposer le rejet
+              </Button>
+            </>
+          }
+        >
+          <div className="space-y-3">
+            <div>
+              <Label htmlFor="reject-reason">Motif interne (jamais communiqué au demandeur)</Label>
+              <Select id="reject-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
+                <option value="">Choisir…</option>
+                {REJECT_REASONS.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {r.label}
+                  </option>
+                ))}
+              </Select>
+            </div>
             <Textarea aria-label="Commentaire du rejet" className="min-h-[72px]" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Commentaire (10 caractères au moins)" />
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" className="accent-danger" checked={fraud || reason === "DOCUMENT_FRAUD" || reason === "EXCLUSION"} disabled={reason === "DOCUMENT_FRAUD" || reason === "EXCLUSION"} onChange={(e) => setFraud(e.target.checked)} />
               Fraude : inscription sur la liste d&apos;exclusion à la confirmation
             </label>
             <p className="text-xs text-muted-foreground">Le rejet ne sera effectif qu&apos;après contre-validation par un superviseur différent.</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="danger"
-              disabled={!reason || comment.trim().length < 10}
-              onClick={() => void decide({ decision: "REJECT", reasonCode: reason, comment: comment.trim(), isFraud: fraud }, "Rejet proposé : contre-validation par un superviseur")}
-            >
-              Proposer le rejet
-            </Button>
           </div>
-        )}
+        </Modal>
       </CardContent>
     </Card>
   );
@@ -695,17 +723,18 @@ export function ReviewDossierView({ id }: { id: string }) {
         </Card>
       </div>
 
-      {conflictOpen && (
-        <Card>
-          <CardContent className="space-y-2 pt-5">
-            <p className="text-sm">
-              Vous connaissez le demandeur ou avez un intérêt personnel dans ce dossier : il retournera dans la file et vous deviendra inaccessible
-              définitivement (KYU-ACT-02).
-            </p>
-            <Textarea aria-label="Motif du conflit d'intérêts" className="min-h-[56px]" value={conflictReason} onChange={(e) => setConflictReason(e.target.value)} placeholder="Motif (facultatif)" />
+      <Modal
+        open={conflictOpen}
+        onClose={() => setConflictOpen(false)}
+        title="Déclarer un conflit d'intérêts"
+        size="sm"
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setConflictOpen(false)}>
+              Annuler
+            </Button>
             <Button
               type="button"
-              size="sm"
               variant="danger"
               onClick={async () => {
                 if (await act(() => apiClient.post(`/kyu/revue/dossiers/${d.id}/conflit`, { reason: conflictReason.trim() }), "Conflit d'intérêts déclaré")) router.push("/kyu-revue");
@@ -713,9 +742,17 @@ export function ReviewDossierView({ id }: { id: string }) {
             >
               Déclarer le conflit et rendre le dossier
             </Button>
-          </CardContent>
-        </Card>
-      )}
+          </>
+        }
+      >
+        <div className="space-y-3">
+          <p className="text-sm">
+            Vous connaissez le demandeur ou avez un intérêt personnel dans ce dossier : il retournera dans la file et vous deviendra inaccessible
+            définitivement (KYU-ACT-02).
+          </p>
+          <Textarea aria-label="Motif du conflit d'intérêts" className="min-h-[56px]" value={conflictReason} onChange={(e) => setConflictReason(e.target.value)} placeholder="Motif (facultatif)" />
+        </div>
+      </Modal>
 
       {d.returnedComment && (
         <p className="rounded-xl bg-warning/10 p-3 text-sm">Renvoyé pour nouvel examen : « {d.returnedComment} »</p>

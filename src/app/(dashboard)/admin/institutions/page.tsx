@@ -9,9 +9,10 @@ import { USER_STATUS_LABELS } from "@/lib/status-labels";
 import { Reveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { HelpText, Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { INSTITUTION_TYPE_LABELS, InstitutionTypeControl } from "@/components/admin-v75/institution-type-control";
 
@@ -68,6 +69,7 @@ export default function AdminInstitutionsPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState("");
   const [creating, setCreating] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
   const { data: invitations, isLoading } = useQuery({
@@ -106,6 +108,7 @@ export default function AdminInstitutionsPage() {
         variant: "success",
       });
       setForm(EMPTY_FORM);
+      setInviteOpen(false);
       void refresh();
     } catch (error) {
       push({ title: "Invitation impossible", description: errorMessage(error), variant: "error" });
@@ -134,65 +137,76 @@ export default function AdminInstitutionsPage() {
 
   return (
     <div className="min-w-0 space-y-6">
-      <Reveal>
-        <h1 className="font-display text-2xl font-bold text-foreground">Institutions</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Les comptes « Institutions » (ministères, régulateurs, organismes et entreprises publics) ne sont ouverts que par
-          l&apos;équipe du Programme : aucune inscription libre. La personne de contact reçoit par e-mail un lien
-          personnel, valable 30 jours, pour créer son compte ; si elle a déjà un compte, elle se connecte et accepte
-          l&apos;invitation.
-        </p>
+      <Reveal className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-foreground">Institutions</h1>
+          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+            Les comptes « Institutions » (ministères, régulateurs, organismes et entreprises publics) ne sont ouverts que par
+            l&apos;équipe du Programme : aucune inscription libre. La personne de contact reçoit par e-mail un lien
+            personnel, valable 30 jours, pour créer son compte ; si elle a déjà un compte, elle se connecte et accepte
+            l&apos;invitation.
+          </p>
+        </div>
+        <Button type="button" onClick={() => setInviteOpen(true)}>
+          Inviter une institution
+        </Button>
       </Reveal>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Inviter une institution</CardTitle>
-          <CardDescription>Le nom de l&apos;institution devient celui de son espace ; il reste corrigeable à l&apos;inscription.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={invite} className="grid gap-3 sm:grid-cols-2" noValidate data-testid="institution-invite-form">
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor="institution-name">Nom de l&apos;institution</Label>
-              <Input id="institution-name" required value={form.organizationName} onChange={set("organizationName")} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="institution-contact-name">Nom du contact</Label>
-              <Input id="institution-contact-name" required autoComplete="off" value={form.contactName} onChange={set("contactName")} />
-            </div>
-            <div className="min-w-0">
-              <Label htmlFor="institution-contact-title">Fonction du contact (facultatif)</Label>
-              <Input id="institution-contact-title" autoComplete="off" value={form.contactTitle} onChange={set("contactTitle")} />
-            </div>
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor="institution-type">Type d&apos;institution (validé ensuite par l&apos;Incubateur)</Label>
-              <Select id="institution-type" value={form.institutionType} onChange={(e) => setForm((f) => ({ ...f, institutionType: e.target.value }))}>
-                {Object.entries(INSTITUTION_TYPE_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="min-w-0 sm:col-span-2">
-              <Label htmlFor="institution-contact-email">Adresse e-mail du contact</Label>
-              <Input
-                id="institution-contact-email"
-                type="email"
-                required
-                autoComplete="off"
-                value={form.email}
-                onChange={set("email")}
-              />
-              <HelpText>Le compte sera créé à cette adresse, qui reçoit l&apos;invitation.</HelpText>
-            </div>
-            <div className="sm:col-span-2">
-              <Button type="submit" loading={creating} disabled={!valid}>
-                Envoyer l&apos;invitation
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <Modal
+        open={inviteOpen}
+        onClose={() => setInviteOpen(false)}
+        title="Inviter une institution"
+        description="Le nom de l'institution devient celui de son espace ; il reste corrigeable à l'inscription."
+        size="lg"
+        locked={creating}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setInviteOpen(false)} disabled={creating}>
+              Annuler
+            </Button>
+            <Button type="submit" form="institution-invite-form" loading={creating} disabled={!valid}>
+              Envoyer l&apos;invitation
+            </Button>
+          </>
+        }
+      >
+        <form id="institution-invite-form" onSubmit={invite} className="grid gap-3 sm:grid-cols-2" noValidate data-testid="institution-invite-form">
+          <div className="min-w-0 sm:col-span-2">
+            <Label htmlFor="institution-name">Nom de l&apos;institution</Label>
+            <Input id="institution-name" required value={form.organizationName} onChange={set("organizationName")} />
+          </div>
+          <div className="min-w-0">
+            <Label htmlFor="institution-contact-name">Nom du contact</Label>
+            <Input id="institution-contact-name" required autoComplete="off" value={form.contactName} onChange={set("contactName")} />
+          </div>
+          <div className="min-w-0">
+            <Label htmlFor="institution-contact-title">Fonction du contact (facultatif)</Label>
+            <Input id="institution-contact-title" autoComplete="off" value={form.contactTitle} onChange={set("contactTitle")} />
+          </div>
+          <div className="min-w-0 sm:col-span-2">
+            <Label htmlFor="institution-type">Type d&apos;institution (validé ensuite par l&apos;Incubateur)</Label>
+            <Select id="institution-type" value={form.institutionType} onChange={(e) => setForm((f) => ({ ...f, institutionType: e.target.value }))}>
+              {Object.entries(INSTITUTION_TYPE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className="min-w-0 sm:col-span-2">
+            <Label htmlFor="institution-contact-email">Adresse e-mail du contact</Label>
+            <Input
+              id="institution-contact-email"
+              type="email"
+              required
+              autoComplete="off"
+              value={form.email}
+              onChange={set("email")}
+            />
+            <HelpText>Le compte sera créé à cette adresse, qui reçoit l&apos;invitation.</HelpText>
+          </div>
+        </form>
+      </Modal>
 
       <section aria-labelledby="institution-invitations-title" className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">

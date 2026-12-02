@@ -4,15 +4,16 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PlusCircle, X } from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import { createArticleSchema, type CreateArticleInput } from "@/modules/articles/schemas";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea, FieldError } from "@/components/ui/form-fields";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 
 interface Article {
   id: string;
@@ -119,52 +120,55 @@ export default function AdminActualitesPage() {
             Rédigez et modérez les articles publiés sur la plateforme.
           </p>
         </div>
-        <Button onClick={() => setFormOpen((v) => !v)}>
-          {formOpen ? <X className="h-4 w-4" /> : <PlusCircle className="h-4 w-4" />}
-          {formOpen ? "Fermer" : "Créer un article"}
+        <Button onClick={() => setFormOpen(true)}>
+          <PlusCircle className="h-4 w-4" />
+          Créer un article
         </Button>
       </div>
 
-      {formOpen && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Nouvel article</CardTitle>
-            <CardDescription>L&apos;article est créé en brouillon ; publiez-le ensuite depuis la liste.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-              <div>
-                <Label htmlFor="title">Titre</Label>
-                <Input id="title" {...register("title")} />
-                <FieldError message={errors.title?.message} />
-              </div>
+      <Modal
+        open={formOpen}
+        onClose={() => setFormOpen(false)}
+        title="Nouvel article"
+        description="L'article est créé en brouillon ; publiez-le ensuite depuis la liste."
+        size="lg"
+        locked={isSubmitting}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setFormOpen(false)} disabled={isSubmitting}>
+              Annuler
+            </Button>
+            <Button type="submit" form="admin-article-form" loading={isSubmitting}>
+              Créer l&apos;article
+            </Button>
+          </>
+        }
+      >
+        <form id="admin-article-form" onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <div>
+            <Label htmlFor="title">Titre</Label>
+            <Input id="title" {...register("title")} />
+            <FieldError message={errors.title?.message} />
+          </div>
 
-              <div>
-                <Label htmlFor="excerpt">Extrait (optionnel)</Label>
-                <Textarea id="excerpt" rows={2} {...register("excerpt")} />
-                <FieldError message={errors.excerpt?.message} />
-              </div>
+          <div>
+            <Label htmlFor="excerpt">Extrait (optionnel)</Label>
+            <Textarea id="excerpt" rows={2} {...register("excerpt")} />
+            <FieldError message={errors.excerpt?.message} />
+          </div>
 
-              <div>
-                <Label htmlFor="content">Contenu</Label>
-                <Textarea id="content" rows={10} {...register("content")} />
-                <FieldError message={errors.content?.message} />
-              </div>
+          <div>
+            <Label htmlFor="content">Contenu</Label>
+            <Textarea id="content" rows={10} {...register("content")} />
+            <FieldError message={errors.content?.message} />
+          </div>
 
-              <div>
-                <Label htmlFor="tags">Tags (séparés par des virgules, optionnel)</Label>
-                <Input id="tags" placeholder="agriculture, innovation, formation" {...register("tags")} />
-              </div>
-
-              <div className="flex justify-end">
-                <Button type="submit" loading={isSubmitting}>
-                  Créer l&apos;article
-                </Button>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      )}
+          <div>
+            <Label htmlFor="tags">Tags (séparés par des virgules, optionnel)</Label>
+            <Input id="tags" placeholder="agriculture, innovation, formation" {...register("tags")} />
+          </div>
+        </form>
+      </Modal>
 
       {isLoading ? (
         <div className="space-y-3">

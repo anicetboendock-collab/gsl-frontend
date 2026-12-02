@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { HashText } from "@/components/juries/shared";
 
@@ -174,6 +175,7 @@ export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: A
   const year = new Date().getFullYear();
   const [period, setPeriod] = useState({ periodStart: `${year}-01-01`, periodEnd: new Date().toISOString().slice(0, 10) });
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   async function generate(e: FormEvent) {
     e.preventDefault();
@@ -181,6 +183,7 @@ export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: A
     try {
       await apiClient.post<ActivityReport>("/suivi-jurys/rapports", period);
       push({ variant: "success", title: "Rapport d'activité généré" });
+      setOpen(false);
       onGenerated();
     } catch (error) {
       push({ variant: "error", title: "Génération impossible", description: errorMessage(error) });
@@ -191,13 +194,36 @@ export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: A
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Rapports d&apos;activité</CardTitle>
-        <CardDescription>Rapports périodiques destinés à la Coordination Générale et aux partenaires, avec l&apos;empreinte du fichier.</CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <CardTitle>Rapports d&apos;activité</CardTitle>
+          <CardDescription>Rapports périodiques destinés à la Coordination Générale et aux partenaires, avec l&apos;empreinte du fichier.</CardDescription>
+        </div>
+        {canGenerate && (
+          <Button type="button" onClick={() => setOpen(true)} className="shrink-0">
+            <FileBarChart className="h-4 w-4" aria-hidden /> Générer un rapport
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
-        {canGenerate && (
-          <form onSubmit={generate} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Générer un rapport d'activité"
+          size="sm"
+          locked={busy}
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+                Annuler
+              </Button>
+              <Button type="submit" form="generate-report-form" loading={busy}>
+                <FileBarChart className="h-4 w-4" aria-hidden /> Générer le rapport
+              </Button>
+            </>
+          }
+        >
+          <form id="generate-report-form" onSubmit={generate} className="space-y-3">
             <div className="min-w-0">
               <Label htmlFor={`${id}-start`}>Du</Label>
               <Input id={`${id}-start`} type="date" value={period.periodStart} onChange={(e) => setPeriod({ ...period, periodStart: e.target.value })} required />
@@ -206,11 +232,8 @@ export function ReportsPanel({ reports, canGenerate, onGenerated }: { reports: A
               <Label htmlFor={`${id}-end`}>Au</Label>
               <Input id={`${id}-end`} type="date" value={period.periodEnd} onChange={(e) => setPeriod({ ...period, periodEnd: e.target.value })} required />
             </div>
-            <Button type="submit" loading={busy} className="shrink-0">
-              <FileBarChart className="h-4 w-4" aria-hidden /> Générer le rapport
-            </Button>
           </form>
-        )}
+        </Modal>
         {reports.length === 0 ? (
           <p className="text-sm text-muted-foreground">Aucun rapport généré.</p>
         ) : (

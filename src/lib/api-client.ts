@@ -47,9 +47,15 @@ function redirectIfKyuPending(status: number, code: string) {
   if (!window.location.pathname.startsWith("/kyu")) window.location.assign("/kyu");
 }
 
+function notifyIfMfaRequired(status: number, code: string) {
+  if (status !== 403 || code !== "MFA_REQUIRED" || typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent("gcl:mfa-required"));
+}
+
 async function raise(res: Response, body?: ApiEnvelope<unknown>): Promise<never> {
   const err = body?.error ?? { code: "UNKNOWN", message: "Une erreur est survenue." };
   redirectIfKyuPending(res.status, err.code);
+  notifyIfMfaRequired(res.status, err.code);
   throw new ApiClientError(res.status, err.code, err.message, err.issues, err.details);
 }
 

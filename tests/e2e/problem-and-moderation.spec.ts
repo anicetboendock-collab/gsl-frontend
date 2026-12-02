@@ -64,6 +64,7 @@ test("company submits a problem, admin publishes it, and it becomes publicly vis
   await admin.page.goto(`/admin/problematiques/${problemId}`);
   await expect(admin.page.getByText(title)).toBeVisible({ timeout: 15_000 });
 
+  await admin.page.getByRole("button", { name: "Enregistrer une décision" }).click();
   await admin.page.locator("#decision").selectOption("PUBLISHED");
   await admin.page.locator("#comment").fill("Validee pour publication (test e2e).");
   await admin.page.getByRole("button", { name: "Enregistrer la décision" }).click();

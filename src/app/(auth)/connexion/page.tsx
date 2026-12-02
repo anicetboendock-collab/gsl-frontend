@@ -9,6 +9,7 @@ import { ShieldCheck } from "lucide-react";
 import { loginSchema, type LoginInput } from "@/modules/auth/schemas";
 import { Button } from "@/components/ui/button";
 import { Input, Label, FieldError } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { ResendVerificationLink } from "@/components/kyu/kyu-register-form";
@@ -71,11 +72,15 @@ function LoginForm() {
   }
 
   return (
-    <div>
-      <h1 className="font-display text-2xl font-bold text-foreground">Connexion</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Accédez à votre espace GCL.</p>
-
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+    <Modal
+      open={true}
+      onClose={() => router.push("/")}
+      title="Connexion"
+      description="Accédez à votre espace GCL."
+      size="sm"
+      locked={submitting}
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         <div>
           <Label htmlFor="email">Adresse email</Label>
           <Input id="email" type="email" autoComplete="email" {...register("email")} />
@@ -122,13 +127,13 @@ function LoginForm() {
         </div>
       )}
 
-      <p className="mt-8 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         Pas encore de compte ?{" "}
         <Link href={signupHref(searchParams.get("next"))} className="font-medium text-primary hover:underline">
           Rejoindre le programme
         </Link>
       </p>
-    </div>
+    </Modal>
   );
 }
 

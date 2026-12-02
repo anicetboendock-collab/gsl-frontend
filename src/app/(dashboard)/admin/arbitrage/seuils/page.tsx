@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, HelpText, Input, Label, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { errorMessage, useThresholds } from "@/components/arbitrage/queries";
 import { formatDate, formatScore, type ThresholdSet } from "@/lib/arbitrage";
@@ -48,6 +49,7 @@ export default function AdminSeuilsPage() {
   const [form, setForm] = useState<Form>({});
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
     const a = data?.active;
@@ -70,6 +72,7 @@ export default function AdminSeuilsPage() {
         note: form.note!.trim(),
       });
       push({ title: "Nouvelle version des seuils active", description: "Les décisions passées conservent leur version.", variant: "success" });
+      setModalOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "seuils"] });
     } catch (err) {
       push({ title: "Enregistrement impossible", description: errorMessage(err), variant: "error" });
@@ -85,41 +88,53 @@ export default function AdminSeuilsPage() {
       <PageHeader
         title="Seuils du moteur"
         description="Paliers unifiés 35 / 60 / 85 du MoU. Chaque modification crée une nouvelle version active ; les décisions rendues gardent la version qui les a produites."
+        action={
+          <Button type="button" onClick={() => setModalOpen(true)}>
+            <Save className="h-4 w-4" /> Publier une nouvelle version
+          </Button>
+        }
       />
-      <Card>
-        <CardHeader>
-          <CardTitle>Nouvelle version (actuelle : v{data?.active.version})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {NUMERIC.map(({ key, label, help, step }) => (
-              <div key={key}>
-                <Label htmlFor={`t-${key}`}>{label}</Label>
-                <Input id={`t-${key}`} type="number" step={step ?? "0.01"} value={form[key] ?? ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
-                {help && <HelpText>{help}</HelpText>}
-              </div>
-            ))}
-            <div>
-              <Label htmlFor="t-rse-delay">Retard RSE toléré (mois)</Label>
-              <Input id="t-rse-delay" type="number" min={1} max={36} value={form.rseMaxDelayMonths ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseMaxDelayMonths: e.target.value }))} />
+
+      <Modal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title={`Nouvelle version des seuils (actuelle : v${data?.active.version})`}
+        size="lg"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setModalOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form="admin-seuils-form" loading={busy}>
+              <Save className="h-4 w-4" /> Publier la version {(data?.active.version ?? 0) + 1}
+            </Button>
+          </>
+        }
+      >
+        <form id="admin-seuils-form" onSubmit={submit} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {NUMERIC.map(({ key, label, help, step }) => (
+            <div key={key}>
+              <Label htmlFor={`t-${key}`}>{label}</Label>
+              <Input id={`t-${key}`} type="number" step={step ?? "0.01"} value={form[key] ?? ""} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
+              {help && <HelpText>{help}</HelpText>}
             </div>
-            <div>
-              <Label htmlFor="t-rse-pillar">Pilier PCL ramené à zéro (verrou RSE)</Label>
-              <Input id="t-rse-pillar" maxLength={8} value={form.rseZeroedPclPillar ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseZeroedPclPillar: e.target.value }))} />
-            </div>
-            <div className="sm:col-span-2 lg:col-span-3">
-              <Label htmlFor="t-note">Motif de la nouvelle version</Label>
-              <Textarea id="t-note" maxLength={2000} value={form.note ?? ""} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} />
-              <FieldError message={error} />
-            </div>
-            <div className="sm:col-span-2 lg:col-span-3">
-              <Button type="submit" loading={busy}>
-                <Save className="h-4 w-4" /> Publier la version {(data?.active.version ?? 0) + 1}
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+          ))}
+          <div>
+            <Label htmlFor="t-rse-delay">Retard RSE toléré (mois)</Label>
+            <Input id="t-rse-delay" type="number" min={1} max={36} value={form.rseMaxDelayMonths ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseMaxDelayMonths: e.target.value }))} />
+          </div>
+          <div>
+            <Label htmlFor="t-rse-pillar">Pilier PCL ramené à zéro (verrou RSE)</Label>
+            <Input id="t-rse-pillar" maxLength={8} value={form.rseZeroedPclPillar ?? ""} onChange={(e) => setForm((f) => ({ ...f, rseZeroedPclPillar: e.target.value }))} />
+          </div>
+          <div className="sm:col-span-2 lg:col-span-3">
+            <Label htmlFor="t-note">Motif de la nouvelle version</Label>
+            <Textarea id="t-note" maxLength={2000} value={form.note ?? ""} onChange={(e) => setForm((f) => ({ ...f, note: e.target.value }))} />
+            <FieldError message={error} />
+          </div>
+        </form>
+      </Modal>
 
       <Card>
         <CardHeader>

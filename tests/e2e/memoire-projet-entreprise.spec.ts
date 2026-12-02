@@ -27,6 +27,7 @@ async function acceptRequest(page: Page, listPath: string, candidate: string) {
 }
 
 async function decide(page: Page, decision: string) {
+  await page.getByRole("button", { name: "Enregistrer une décision" }).click();
   await page.locator("#decision").selectOption(decision);
   await page.getByRole("button", { name: "Enregistrer la décision" }).click();
   await expect(page.getByText("Décision enregistrée")).toBeVisible({ timeout: 10_000 });

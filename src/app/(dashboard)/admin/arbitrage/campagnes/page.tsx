@@ -7,10 +7,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, PlusCircle } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { CampaignStatusBadge, PageHeader } from "@/components/arbitrage/badges";
 import { PolygonEditor, type GeoPolygon } from "@/components/arbitrage/polygon-editor";
 import { errorMessage, useCampaigns, useEntities } from "@/components/arbitrage/queries";
@@ -26,14 +27,12 @@ export default function AdminCampagnesPage() {
         title="Campagnes IAC"
         description="Baromètre citoyen d'acceptabilité communautaire : périmètre de la concession, chefferies, brigades et règles de recevabilité. L'IAC n'est jamais saisi : il est calculé sur une campagne close et recevable."
         action={
-          !creating && (
-            <Button onClick={() => setCreating(true)}>
-              <PlusCircle className="h-4 w-4" /> Nouvelle campagne
-            </Button>
-          )
+          <Button onClick={() => setCreating(true)}>
+            <PlusCircle className="h-4 w-4" /> Nouvelle campagne
+          </Button>
         }
       />
-      {creating && <CreateCampaign onCancel={() => setCreating(false)} />}
+      <CreateCampaignModal open={creating} onClose={() => setCreating(false)} />
       <Card>
         <CardContent className="pt-5">
           {campaigns.isLoading ? (
@@ -69,7 +68,7 @@ export default function AdminCampagnesPage() {
   );
 }
 
-function CreateCampaign({ onCancel }: { onCancel: () => void }) {
+function CreateCampaignModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { push } = useToast();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -121,6 +120,7 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
       });
       push({ title: "Campagne créée (brouillon)", description: "Affectez les brigades puis ouvrez la collecte.", variant: "success" });
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "campagnes"] });
+      onClose();
       if (res.data) router.push(`/admin/arbitrage/campagnes/${res.data.id}`);
     } catch (err) {
       push({ title: "Création impossible", description: errorMessage(err), variant: "error" });
@@ -130,13 +130,25 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Nouvelle campagne</CardTitle>
-        <CardDescription>Les formulaires hors périmètre, trop imprécis (GPS), sans photos ou en doublon sont refusés à la synchronisation.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Nouvelle campagne"
+      description="Les formulaires hors périmètre, trop imprécis (GPS), sans photos ou en doublon sont refusés à la synchronisation."
+      size="lg"
+      locked={busy}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose} disabled={busy}>
+            Annuler
+          </Button>
+          <Button type="submit" form="create-campaign-form" loading={busy}>
+            Créer la campagne
+          </Button>
+        </>
+      }
+    >
+      <form id="create-campaign-form" onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="c-entity">Concession (donneur d&apos;ordre)</Label>
             <Select id="c-entity" value={form.entityId} onChange={set("entityId")}>
@@ -189,19 +201,10 @@ function CreateCampaign({ onCancel }: { onCancel: () => void }) {
             <Label htmlFor="c-photos">Photos minimum par formulaire</Label>
             <Input id="c-photos" type="number" min={0} max={10} value={form.minPhotos} onChange={set("minPhotos")} />
           </div>
-          <div className="flex gap-2 sm:col-span-2">
-            <FieldError message={error} />
-          </div>
-          <div className="flex gap-2 sm:col-span-2">
-            <Button type="submit" loading={busy}>
-              Créer la campagne
-            </Button>
-            <Button type="button" variant="ghost" onClick={onCancel}>
-              Annuler
-            </Button>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+        <div className="flex gap-2 sm:col-span-2">
+          <FieldError message={error} />
+        </div>
+      </form>
+    </Modal>
   );
 }

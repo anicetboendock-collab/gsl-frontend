@@ -27,11 +27,12 @@ test.describe("Suivi-évaluation et organisation des jurys", () => {
 
     await page.goto("/suivi-jurys/sessions");
     const title = `Jury Spécial E2E ${Date.now()}`;
+    await page.getByRole("button", { name: "Planifier une session" }).click();
     const form = page.getByTestId("session-form");
     await form.getByLabel("Intitulé").fill(title);
     await form.getByLabel("Date et heure").fill("2027-03-15T09:00");
     await form.getByLabel("Lieu").fill("Kinshasa, salle E2E");
-    await form.getByRole("button", { name: "Planifier" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Planifier" }).click();
     await page.waitForURL(/\/suivi-jurys\/sessions\/[0-9a-f-]{36}$/);
     await expect(page.getByRole("heading", { name: title })).toBeVisible();
     await expect(page.getByText(/Composition incomplète/).first()).toBeVisible();

@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { HashText } from "@/components/juries/shared";
 
@@ -71,74 +72,102 @@ export function PlanningPanel({ session, onChange }: { session: SessionDetail; o
   });
   const [form, setForm] = useState(initial);
   const [reason, setReason] = useState("");
+  const [open, setOpen] = useState(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => setForm(initial()), [session.id, session.scheduledAt, session.status]);
   const { busy, run } = useAction(onChange);
 
   async function save(e: FormEvent) {
     e.preventDefault();
-    await run(
-      "save",
-      () =>
-        apiClient.patch<SessionDetail>(base(session), {
-          ...form,
-          scheduledAt: new Date(form.scheduledAt).toISOString(),
-          endsAt: form.endsAt ? new Date(form.endsAt).toISOString() : null,
-        }),
-      "Planification enregistrée",
-    );
+    if (
+      await run(
+        "save",
+        () =>
+          apiClient.patch<SessionDetail>(base(session), {
+            ...form,
+            scheduledAt: new Date(form.scheduledAt).toISOString(),
+            endsAt: form.endsAt ? new Date(form.endsAt).toISOString() : null,
+          }),
+        "Planification enregistrée",
+      )
+    ) {
+      setOpen(false);
+    }
   }
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Planification</CardTitle>
-        <CardDescription>
-          Une replanification après convocation envoie une nouvelle convocation à chaque membre (nouvel accusé de réception).
-        </CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <CardTitle>Planification</CardTitle>
+          <CardDescription>
+            Une replanification après convocation envoie une nouvelle convocation à chaque membre (nouvel accusé de réception).
+          </CardDescription>
+        </div>
+        {editable && (
+          <Button type="button" variant="outline" onClick={() => setOpen(true)}>
+            Modifier la planification
+          </Button>
+        )}
       </CardHeader>
       <CardContent>
-        <form onSubmit={save} className="grid gap-4 sm:grid-cols-2">
-          <div className="min-w-0 sm:col-span-2">
-            <Label htmlFor={`${id}-title`}>Intitulé</Label>
-            <Input id={`${id}-title`} value={form.title} disabled={!editable} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor={`${id}-start`}>Début</Label>
-            <Input id={`${id}-start`} type="datetime-local" value={form.scheduledAt} disabled={!editable} onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })} required />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor={`${id}-end`}>Fin (facultatif)</Label>
-            <Input id={`${id}-end`} type="datetime-local" value={form.endsAt} disabled={!editable} onChange={(e) => setForm({ ...form, endsAt: e.target.value })} />
-          </div>
-          <div className="min-w-0">
-            <Label htmlFor={`${id}-mode`}>Modalité</Label>
-            <Select id={`${id}-mode`} value={form.mode} disabled={!editable} onChange={(e) => setForm({ ...form, mode: e.target.value as SessionMode })}>
-              <option value="PRESENTIEL">Présentiel</option>
-              <option value="VISIO">Visioconférence</option>
-            </Select>
-          </div>
-          {form.mode === "VISIO" ? (
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Modifier la planification"
+          description="Une replanification après convocation envoie une nouvelle convocation à chaque membre."
+          size="lg"
+          locked={busy === "save"}
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy === "save"}>
+                Annuler
+              </Button>
+              {editable && (
+                <Button type="submit" form="jury-planning-form" loading={busy === "save"}>
+                  Enregistrer
+                </Button>
+              )}
+            </>
+          }
+        >
+          <form id="jury-planning-form" onSubmit={save} className="grid gap-4 sm:grid-cols-2">
+            <div className="min-w-0 sm:col-span-2">
+              <Label htmlFor={`${id}-title`}>Intitulé</Label>
+              <Input id={`${id}-title`} value={form.title} disabled={!editable} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
+            </div>
             <div className="min-w-0">
-              <Label htmlFor={`${id}-link`}>Lien de visioconférence</Label>
-              <Input id={`${id}-link`} type="url" value={form.videoLink} disabled={!editable} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} placeholder="https://…" />
+              <Label htmlFor={`${id}-start`}>Début</Label>
+              <Input id={`${id}-start`} type="datetime-local" value={form.scheduledAt} disabled={!editable} onChange={(e) => setForm({ ...form, scheduledAt: e.target.value })} required />
             </div>
-          ) : (
             <div className="min-w-0">
-              <Label htmlFor={`${id}-place`}>Lieu</Label>
-              <Input id={`${id}-place`} value={form.place} disabled={!editable} onChange={(e) => setForm({ ...form, place: e.target.value })} />
+              <Label htmlFor={`${id}-end`}>Fin (facultatif)</Label>
+              <Input id={`${id}-end`} type="datetime-local" value={form.endsAt} disabled={!editable} onChange={(e) => setForm({ ...form, endsAt: e.target.value })} />
             </div>
-          )}
-          <div className="min-w-0 sm:col-span-2">
-            <Label htmlFor={`${id}-notes`}>Notes d&apos;organisation</Label>
-            <Textarea id={`${id}-notes`} rows={2} value={form.notes} disabled={!editable} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
-          </div>
-          {editable && (
-            <div className="flex flex-wrap gap-2 sm:col-span-2">
-              <Button type="submit" loading={busy === "save"}>Enregistrer</Button>
+            <div className="min-w-0">
+              <Label htmlFor={`${id}-mode`}>Modalité</Label>
+              <Select id={`${id}-mode`} value={form.mode} disabled={!editable} onChange={(e) => setForm({ ...form, mode: e.target.value as SessionMode })}>
+                <option value="PRESENTIEL">Présentiel</option>
+                <option value="VISIO">Visioconférence</option>
+              </Select>
             </div>
-          )}
-        </form>
+            {form.mode === "VISIO" ? (
+              <div className="min-w-0">
+                <Label htmlFor={`${id}-link`}>Lien de visioconférence</Label>
+                <Input id={`${id}-link`} type="url" value={form.videoLink} disabled={!editable} onChange={(e) => setForm({ ...form, videoLink: e.target.value })} placeholder="https://…" />
+              </div>
+            ) : (
+              <div className="min-w-0">
+                <Label htmlFor={`${id}-place`}>Lieu</Label>
+                <Input id={`${id}-place`} value={form.place} disabled={!editable} onChange={(e) => setForm({ ...form, place: e.target.value })} />
+              </div>
+            )}
+            <div className="min-w-0 sm:col-span-2">
+              <Label htmlFor={`${id}-notes`}>Notes d&apos;organisation</Label>
+              <Textarea id={`${id}-notes`} rows={2} value={form.notes} disabled={!editable} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+            </div>
+          </form>
+        </Modal>
         {editable && session.status !== "EN_EVALUATION" && (
           <div className="mt-6 border-t border-border pt-4">
             <Label htmlFor={`${id}-cancel`}>Annuler la session (motif obligatoire)</Label>
@@ -740,6 +769,7 @@ export function CertificationPanel({ session, onChange }: { session: SessionDeta
   const cert = session.certification;
   const [form, setForm] = useState({ firm: cert?.firm ?? "", status: cert?.status ?? "A_TRANSMETTRE", dueDate: cert?.dueDate ?? "", comment: "" });
   const [file, setFile] = useState<File | null>(null);
+  const [certOpen, setCertOpen] = useState(false);
   const { busy, run } = useAction(onChange);
   const { push } = useToast();
   useEffect(() => {
@@ -764,17 +794,25 @@ export function CertificationPanel({ session, onChange }: { session: SessionDeta
     }
     if (await run("cert", () => apiClient.put<SessionDetail>(`${base(session)}/certification`, { ...form, reportDocumentId }), "Certification mise à jour")) {
       setFile(null);
+      setCertOpen(false);
     }
   }
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Certification des résultats</CardTitle>
-        <CardDescription>
-          Cabinet indépendant : {cert.firm} · échéance {formatDate(cert.dueDate)}{" "}
-          {cert.overdue && <Badge tone="danger">En retard</Badge>}
-        </CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <CardTitle>Certification des résultats</CardTitle>
+          <CardDescription>
+            Cabinet indépendant : {cert.firm} · échéance {formatDate(cert.dueDate)}{" "}
+            {cert.overdue && <Badge tone="danger">En retard</Badge>}
+          </CardDescription>
+        </div>
+        {!closed && (
+          <Button type="button" size="sm" variant="outline" onClick={() => setCertOpen(true)}>
+            Mettre à jour la certification
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
         <ol className="space-y-1 text-sm" aria-label="Historique de la certification">
@@ -792,8 +830,24 @@ export function CertificationPanel({ session, onChange }: { session: SessionDeta
             <Download className="h-4 w-4" aria-hidden /> Rapport du cabinet
           </Button>
         )}
-        {!closed && (
-          <form onSubmit={save} className="grid gap-3 sm:grid-cols-2">
+        <Modal
+          open={certOpen}
+          onClose={() => setCertOpen(false)}
+          title="Certification des résultats"
+          size="lg"
+          locked={busy === "cert"}
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setCertOpen(false)} disabled={busy === "cert"}>
+                Annuler
+              </Button>
+              <Button type="submit" form="jury-certification-form" loading={busy === "cert"}>
+                Enregistrer
+              </Button>
+            </>
+          }
+        >
+          <form id="jury-certification-form" onSubmit={save} className="grid gap-3 sm:grid-cols-2">
             <div className="min-w-0">
               <Label htmlFor={`${id}-firm`}>Cabinet</Label>
               <Input id={`${id}-firm`} value={form.firm} onChange={(e) => setForm({ ...form, firm: e.target.value })} />
@@ -818,11 +872,8 @@ export function CertificationPanel({ session, onChange }: { session: SessionDeta
               <Label htmlFor={`${id}-comment`}>Commentaire</Label>
               <Textarea id={`${id}-comment`} rows={2} value={form.comment} onChange={(e) => setForm({ ...form, comment: e.target.value })} />
             </div>
-            <div className="sm:col-span-2">
-              <Button type="submit" loading={busy === "cert"}>Enregistrer</Button>
-            </div>
           </form>
-        )}
+        </Modal>
       </CardContent>
     </Card>
   );

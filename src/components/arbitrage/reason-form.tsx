@@ -3,10 +3,11 @@
 import { useId, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError, HelpText, Label, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 
 /**
  * Formulaire de motif (revision, contestation, arbitrage d'une contestation) :
- * un bouton ouvre un champ de texte ; la validation locale reprend les
+ * un bouton ouvre une modale ; la validation locale reprend les
  * bornes de l'API (10 a 3000 caracteres par defaut).
  */
 export function ReasonForm({
@@ -53,29 +54,41 @@ export function ReasonForm({
     }
   }
 
-  if (!open) {
-    return (
+  return (
+    <>
       <Button type="button" variant={variant} size="sm" onClick={() => setOpen(true)}>
         {trigger}
       </Button>
-    );
-  }
-
-  return (
-    <div className="w-full rounded-xl border border-border bg-surface-muted/40 p-4">
-      <Label htmlFor={id}>{label}</Label>
-      <Textarea id={id} value={value} maxLength={maxLength} onChange={(e) => setValue(e.target.value)} />
-      {help && <HelpText>{help}</HelpText>}
-      <FieldError message={error} />
-      {extra}
-      <div className="mt-3 flex gap-2">
-        <Button type="button" size="sm" variant={variant === "outline" ? "primary" : variant} loading={busy} onClick={submit}>
-          {submitLabel}
-        </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>
-          Annuler
-        </Button>
-      </div>
-    </div>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={label}
+        size="md"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button
+              type="button"
+              variant={variant === "outline" ? "primary" : variant}
+              loading={busy}
+              onClick={submit}
+            >
+              {submitLabel}
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-3">
+          <Label htmlFor={id}>{label}</Label>
+          <Textarea id={id} value={value} maxLength={maxLength} onChange={(e) => setValue(e.target.value)} />
+          {help && <HelpText>{help}</HelpText>}
+          <FieldError message={error} />
+          {extra}
+        </div>
+      </Modal>
+    </>
   );
 }

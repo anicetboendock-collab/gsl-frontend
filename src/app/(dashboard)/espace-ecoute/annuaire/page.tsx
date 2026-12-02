@@ -6,11 +6,12 @@ import { apiClient, errorMessage } from "@/lib/api-client";
 import { ECOUTE_RESOURCE_KIND_LABELS } from "@/lib/ecoute";
 import { PROVINCES } from "@/lib/public-forms";
 import type { OrientationResource } from "@/components/ecoute/team-types";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
 const EMPTY = { province: "Kinshasa", city: "", name: "", kind: "HEALTH", phone: "", email: "", address: "" };
@@ -21,6 +22,7 @@ export default function EcouteDirectoryPage() {
   const queryClient = useQueryClient();
   const [province, setProvince] = useState("");
   const [form, setForm] = useState(EMPTY);
+  const [addOpen, setAddOpen] = useState(false);
   const query = useQuery({
     queryKey: ["ecoute-directory", province],
     queryFn: async () => (await apiClient.get<OrientationResource[]>(`/ecoute/equipe/annuaire${province ? `?province=${encodeURIComponent(province)}` : ""}`)).data ?? [],
@@ -30,67 +32,81 @@ export default function EcouteDirectoryPage() {
       body.id ? apiClient.patch(`/ecoute/equipe/annuaire/${body.id}`, { active: body.active }) : apiClient.post("/ecoute/equipe/annuaire", body),
     onSuccess: () => {
       setForm(EMPTY);
+      setAddOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["ecoute-directory"] });
     },
     onError: (error) => push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" }),
   });
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">Orientation : annuaire par province</h1>
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Ajouter une structure</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form
-            className="grid gap-3 sm:grid-cols-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              save.mutate(form);
-            }}
-          >
-            <div>
-              <Label htmlFor="dir-province">Province</Label>
-              <Select id="dir-province" value={form.province} onChange={(e) => setForm({ ...form, province: e.target.value })}>
-                {PROVINCES.map((p) => (
-                  <option key={p}>{p}</option>
-                ))}
-              </Select>
-            </div>
-            <div>
-              <Label htmlFor="dir-kind">Type</Label>
-              <Select id="dir-kind" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
-                {Object.entries(ECOUTE_RESOURCE_KIND_LABELS).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div>
-              <Label htmlFor="dir-name">Nom</Label>
-              <Input id="dir-name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-            </div>
-            <div>
-              <Label htmlFor="dir-city">Ville</Label>
-              <Input id="dir-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
-            </div>
-            <div>
-              <Label htmlFor="dir-phone">Téléphone</Label>
-              <Input id="dir-phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-            </div>
-            <div>
-              <Label htmlFor="dir-address">Adresse</Label>
-              <Input id="dir-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
-            </div>
-            <div className="sm:col-span-3">
-              <Button type="submit" loading={save.isPending}>
-                Ajouter
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="font-display text-2xl font-bold">Orientation : annuaire par province</h1>
+        <Button type="button" onClick={() => setAddOpen(true)}>
+          Ajouter une structure
+        </Button>
+      </div>
+
+      <Modal
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        title="Ajouter une structure"
+        size="lg"
+        locked={save.isPending}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setAddOpen(false)} disabled={save.isPending}>
+              Annuler
+            </Button>
+            <Button type="submit" form="ecoute-directory-form" loading={save.isPending}>
+              Ajouter
+            </Button>
+          </>
+        }
+      >
+        <form
+          id="ecoute-directory-form"
+          className="grid gap-3 sm:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            save.mutate(form);
+          }}
+        >
+          <div>
+            <Label htmlFor="dir-province">Province</Label>
+            <Select id="dir-province" value={form.province} onChange={(e) => setForm({ ...form, province: e.target.value })}>
+              {PROVINCES.map((p) => (
+                <option key={p}>{p}</option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="dir-kind">Type</Label>
+            <Select id="dir-kind" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
+              {Object.entries(ECOUTE_RESOURCE_KIND_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="dir-name">Nom</Label>
+            <Input id="dir-name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </div>
+          <div>
+            <Label htmlFor="dir-city">Ville</Label>
+            <Input id="dir-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} />
+          </div>
+          <div>
+            <Label htmlFor="dir-phone">Téléphone</Label>
+            <Input id="dir-phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          </div>
+          <div>
+            <Label htmlFor="dir-address">Adresse</Label>
+            <Input id="dir-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
+          </div>
+        </form>
+      </Modal>
       <div className="max-w-xs">
         <Label htmlFor="dir-filter">Filtrer par province</Label>
         <Select id="dir-filter" value={province} onChange={(e) => setProvince(e.target.value)}>

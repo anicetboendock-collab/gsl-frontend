@@ -87,6 +87,7 @@ const NAV_ITEMS: DashboardNavItem[] = [
   // Agenda public des evenements (fiche B10).
   { href: "/admin/evenements", label: "Agenda des événements", icon: CalendarDays },
   { href: "/admin/audit", label: "Journal d'audit", icon: ShieldCheck },
+  { href: "/admin/securite", label: "Sécurité du compte", icon: KeyRound },
   // Moteur d'arbitrage (MoU Partie III)
   { href: "/admin/arbitrage", label: "Moteur d'arbitrage", icon: Scale, exact: true },
   { href: "/admin/arbitrage/grilles", label: "Grilles d'évaluation", icon: Table2 },

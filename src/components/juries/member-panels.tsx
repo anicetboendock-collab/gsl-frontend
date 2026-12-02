@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { HashText } from "@/components/juries/shared";
 
@@ -40,6 +41,7 @@ export function MemberSteps({ session, onChange }: { session: MemberSession; onC
   const [accept, setAccept] = useState(false);
   const [attest, setAttest] = useState(false);
   const [conflicts, setConflicts] = useState<Record<string, string>>({});
+  const [coiOpen, setCoiOpen] = useState(false);
   const me = session.me;
   const acknowledged = Boolean(me.convocation?.acknowledgedAt);
   const confidential = Boolean(me.confidentialityAt);
@@ -66,6 +68,7 @@ export function MemberSteps({ session, onChange }: { session: MemberSession; onC
       .map(([dossierId, nature]) => ({ dossierId, nature }));
     await call("coi", `${base}/conflits`, { conflicts: rows, attestation: attest }, "Déclaration enregistrée");
     setAttest(false);
+    setCoiOpen(false);
   }
 
   return (
@@ -118,34 +121,54 @@ export function MemberSteps({ session, onChange }: { session: MemberSession; onC
           <Step done={me.coi.complete} title="3. Déclarer mes éventuels conflits d'intérêts">
             {me.coi.declaredAt && <p className="text-sm text-muted-foreground">Dernière déclaration le {formatDateTime(me.coi.declaredAt)}.</p>}
             {confidential && declarable && !me.coi.complete && (
-              <form onSubmit={declare} className="mt-2 space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Indiquez la nature du conflit pour chaque dossier concerné ; laissez vide si vous n&apos;avez aucun lien. Un conflit déclaré vous
-                  retire automatiquement de l&apos;évaluation de ce dossier et ne peut pas être retiré.
-                </p>
-                {session.dossiers
-                  .filter((d) => me.coi.uncoveredDossierIds.includes(d.id))
-                  .map((d) => (
-                    <div key={d.id} className="min-w-0">
-                      <Label htmlFor={`${id}-${d.id}`}>
-                        {d.title} · {d.candidateName}
-                      </Label>
-                      <Input
-                        id={`${id}-${d.id}`}
-                        value={conflicts[d.id] ?? ""}
-                        placeholder="Nature du conflit (facultatif)"
-                        onChange={(e) => setConflicts({ ...conflicts, [d.id]: e.target.value })}
-                      />
-                    </div>
-                  ))}
-                <label className="flex items-start gap-2 text-sm">
-                  <input type="checkbox" className="mt-0.5 h-4 w-4" checked={attest} onChange={(e) => setAttest(e.target.checked)} />
-                  J&apos;atteste sur l&apos;honneur l&apos;exactitude de cette déclaration.
-                </label>
-                <Button type="submit" size="sm" disabled={!attest} loading={busy === "coi"}>
-                  Enregistrer ma déclaration
+              <>
+                <Button type="button" size="sm" className="mt-2" onClick={() => setCoiOpen(true)}>
+                  Déclarer mes conflits d&apos;intérêts
                 </Button>
-              </form>
+                <Modal
+                  open={coiOpen}
+                  onClose={() => setCoiOpen(false)}
+                  title="Déclaration de conflits d'intérêts"
+                  description="Indiquez la nature du conflit pour chaque dossier concerné ; laissez vide si vous n'avez aucun lien."
+                  size="lg"
+                  locked={busy === "coi"}
+                  footer={
+                    <>
+                      <Button type="button" variant="outline" onClick={() => setCoiOpen(false)} disabled={busy === "coi"}>
+                        Annuler
+                      </Button>
+                      <Button type="submit" form="member-coi-form" disabled={!attest} loading={busy === "coi"}>
+                        Enregistrer ma déclaration
+                      </Button>
+                    </>
+                  }
+                >
+                  <form id="member-coi-form" onSubmit={declare} className="space-y-3">
+                    <p className="text-sm text-muted-foreground">
+                      Un conflit déclaré vous retire automatiquement de l&apos;évaluation de ce dossier et ne peut pas être retiré.
+                    </p>
+                    {session.dossiers
+                      .filter((d) => me.coi.uncoveredDossierIds.includes(d.id))
+                      .map((d) => (
+                        <div key={d.id} className="min-w-0">
+                          <Label htmlFor={`${id}-${d.id}`}>
+                            {d.title} · {d.candidateName}
+                          </Label>
+                          <Input
+                            id={`${id}-${d.id}`}
+                            value={conflicts[d.id] ?? ""}
+                            placeholder="Nature du conflit (facultatif)"
+                            onChange={(e) => setConflicts({ ...conflicts, [d.id]: e.target.value })}
+                          />
+                        </div>
+                      ))}
+                    <label className="flex items-start gap-2 text-sm">
+                      <input type="checkbox" className="mt-0.5 h-4 w-4" checked={attest} onChange={(e) => setAttest(e.target.checked)} />
+                      J&apos;atteste sur l&apos;honneur l&apos;exactitude de cette déclaration.
+                    </label>
+                  </form>
+                </Modal>
+              </>
             )}
           </Step>
         </ol>
@@ -281,6 +304,7 @@ export function ScoringForm({ dossier, onScored }: { dossier: MemberDossier; onS
   const [values, setValues] = useState<Record<string, string>>({});
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
+  const [scoringOpen, setScoringOpen] = useState(false);
   const criteria = dossier.grid.criteria;
   const complete = criteria.every((c) => values[c.code] !== undefined && values[c.code] !== "");
 
@@ -319,6 +343,7 @@ export function ScoringForm({ dossier, onScored }: { dossier: MemberDossier; onS
       const res = await apiClient.post<MemberDossier>(`/jurys/dossiers/${dossier.id}/notes`, { scores, comment });
       if (res.data) onScored(res.data);
       push({ variant: "success", title: "Notes enregistrées" });
+      setScoringOpen(false);
     } catch (error) {
       push({ variant: "error", title: "Notes refusées", description: errorMessage(error) });
     } finally {
@@ -328,12 +353,35 @@ export function ScoringForm({ dossier, onScored }: { dossier: MemberDossier; onS
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Grille d&apos;évaluation (version {dossier.grid.version})</CardTitle>
-        <CardDescription>Vos notes sont définitives une fois envoyées ; les autres membres ne les voient pas.</CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <CardTitle>Grille d&apos;évaluation (version {dossier.grid.version})</CardTitle>
+          <CardDescription>Vos notes sont définitives une fois envoyées ; les autres membres ne les voient pas.</CardDescription>
+        </div>
+        <Button type="button" onClick={() => setScoringOpen(true)}>
+          Noter le dossier
+        </Button>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="space-y-4" data-testid="scoring-form">
+
+      <Modal
+        open={scoringOpen}
+        onClose={() => setScoringOpen(false)}
+        title={`Grille d'évaluation (version ${dossier.grid.version})`}
+        description="Vos notes sont définitives une fois envoyées ; les autres membres ne les voient pas."
+        size="lg"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setScoringOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form="member-scoring-form" disabled={!complete} loading={busy}>
+              Envoyer mes notes
+            </Button>
+          </>
+        }
+      >
+        <form id="member-scoring-form" onSubmit={submit} className="space-y-4" data-testid="scoring-form">
           {criteria.map((c) => (
             <div key={c.code} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <Label htmlFor={`${id}-${c.code}`} className="min-w-0 [overflow-wrap:anywhere]">
@@ -357,11 +405,8 @@ export function ScoringForm({ dossier, onScored }: { dossier: MemberDossier; onS
             <Textarea id={`${id}-comment`} rows={3} value={comment} onChange={(e) => setComment(e.target.value)} />
             <HelpText>Visible du responsable des jurys uniquement.</HelpText>
           </div>
-          <Button type="submit" disabled={!complete} loading={busy}>
-            Envoyer mes notes
-          </Button>
         </form>
-      </CardContent>
+      </Modal>
     </Card>
   );
 }

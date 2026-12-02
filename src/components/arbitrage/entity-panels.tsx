@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, HelpText, Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import {
   ENTITY_KIND_LABELS,
   GRID_LABELS,
@@ -40,6 +41,7 @@ export function CreateEntityCard({ kind }: { kind: EntityKind }) {
   const [form, setForm] = useState({ name: "", rccm: "", nif: "", arspNumber: "", sector: "", territory: "" });
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -52,6 +54,7 @@ export function CreateEntityCard({ kind }: { kind: EntityKind }) {
     try {
       await apiClient.post<Entity>("/arbitrage/entites", { kind, ...form, name: form.name.trim() });
       push({ title: "Entité déclarée", variant: "success" });
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites"] });
     } catch (err) {
       push({ title: "Déclaration impossible", description: errorMessage(err), variant: "error" });
@@ -69,17 +72,46 @@ export function CreateEntityCard({ kind }: { kind: EntityKind }) {
   );
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Déclarer votre entité</CardTitle>
-        <CardDescription>
-          {kind === "SME"
+    <>
+      <Card>
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <CardTitle>Déclarer votre entité</CardTitle>
+            <CardDescription>
+              {kind === "SME"
+                ? "Votre MPME doit être déclarée avant toute auto-évaluation IVP."
+                : "Votre société doit être déclarée avant l'auto-évaluation PCL et la décision LSO."}
+            </CardDescription>
+          </div>
+          <Button type="button" onClick={() => setOpen(true)}>
+            <Building2 className="h-4 w-4" /> Déclarer votre entité
+          </Button>
+        </CardHeader>
+      </Card>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Déclarer votre entité"
+        description={
+          kind === "SME"
             ? "Votre MPME doit être déclarée avant toute auto-évaluation IVP."
-            : "Votre société doit être déclarée avant l'auto-évaluation PCL et la décision LSO."}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+            : "Votre société doit être déclarée avant l'auto-évaluation PCL et la décision LSO."
+        }
+        size="lg"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form="create-entity-form" loading={busy}>
+              <Building2 className="h-4 w-4" /> Déclarer l&apos;entité
+            </Button>
+          </>
+        }
+      >
+        <form id="create-entity-form" onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Label htmlFor="entity-name">Raison sociale</Label>
             <Input id="entity-name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
@@ -90,14 +122,9 @@ export function CreateEntityCard({ kind }: { kind: EntityKind }) {
           {field("arspNumber", "N° d'agrément ARSP")}
           {field("sector", "Secteur")}
           {field("territory", "Territoire / province")}
-          <div className="sm:col-span-2">
-            <Button type="submit" loading={busy}>
-              <Building2 className="h-4 w-4" /> Déclarer l&apos;entité
-            </Button>
-          </div>
         </form>
-      </CardContent>
-    </Card>
+      </Modal>
+    </>
   );
 }
 
@@ -290,6 +317,7 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
   const queryClient = useQueryClient();
   const [form, setForm] = useState({ fullName: "", nationality: "", sharePercent: "", isPep: false });
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   const declared = entity.beneficialOwners.reduce((s, b) => s + (toNumber(b.sharePercent) ?? 0), 0);
 
   async function add(e: React.FormEvent) {
@@ -299,6 +327,7 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
       await apiClient.post(`/arbitrage/entites/${entity.id}/beneficiaires`, form);
       push({ title: "Bénéficiaire effectif ajouté", variant: "success" });
       setForm({ fullName: "", nationality: "", sharePercent: "", isPep: false });
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites", entity.id] });
     } catch (err) {
       push({ title: "Ajout impossible", description: errorMessage(err), variant: "error" });
@@ -309,12 +338,19 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Bénéficiaires effectifs</CardTitle>
-        <CardDescription>
-          Registre jusqu&apos;aux personnes physiques ultimes (IIAC AC1.1, contrôle des prête-noms). Parts déclarées :{" "}
-          {formatScore(declared)} %.
-        </CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <CardTitle>Bénéficiaires effectifs</CardTitle>
+          <CardDescription>
+            Registre jusqu&apos;aux personnes physiques ultimes (IIAC AC1.1, contrôle des prête-noms). Parts déclarées :{" "}
+            {formatScore(declared)} %.
+          </CardDescription>
+        </div>
+        {canEdit && (
+          <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)}>
+            <UserPlus className="h-4 w-4" /> Ajouter un bénéficiaire
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
         {entity.beneficialOwners.length === 0 ? (
@@ -337,8 +373,23 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
             ))}
           </ul>
         )}
-        {canEdit && (
-          <form onSubmit={add} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-4">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Ajouter un bénéficiaire effectif"
+          locked={busy}
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+                Annuler
+              </Button>
+              <Button type="submit" form="add-bo-form" loading={busy}>
+                <UserPlus className="h-4 w-4" /> Ajouter
+              </Button>
+            </>
+          }
+        >
+          <form id="add-bo-form" onSubmit={add} className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Label htmlFor="bo-name">Nom complet</Label>
               <Input id="bo-name" required value={form.fullName} onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))} />
@@ -360,17 +411,12 @@ export function BeneficialOwnersCard({ entity, canEdit }: { entity: EntityDetail
                 onChange={(e) => setForm((f) => ({ ...f, sharePercent: e.target.value }))}
               />
             </div>
-            <label className="flex items-center gap-2 text-sm sm:col-span-3">
+            <label className="flex items-center gap-2 text-sm sm:col-span-2">
               <input type="checkbox" checked={form.isPep} onChange={(e) => setForm((f) => ({ ...f, isPep: e.target.checked }))} />
               Personne politiquement exposée (PPE)
             </label>
-            <div className="sm:text-right">
-              <Button type="submit" size="sm" loading={busy}>
-                <UserPlus className="h-4 w-4" /> Ajouter
-              </Button>
-            </div>
           </form>
-        )}
+        </Modal>
       </CardContent>
     </Card>
   );
@@ -384,6 +430,7 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
   const [form, setForm] = useState({ period: currentPeriod(), amountDue: "", dueDate: "", amountPaid: "0", paidAt: "" });
   const [proof, setProof] = useState<{ id: string; originalName: string; scanStatus: string }[]>([]);
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
 
   async function declare(e: React.FormEvent) {
     e.preventDefault();
@@ -397,6 +444,7 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
       push({ title: "Dotation RSE déclarée", variant: "success" });
       setForm({ period: currentPeriod(), amountDue: "", dueDate: "", amountPaid: "0", paidAt: "" });
       setProof([]);
+      setOpen(false);
       await queryClient.invalidateQueries({ queryKey: ["arbitrage", "entites", entity.id] });
     } catch (err) {
       push({ title: "Déclaration impossible", description: errorMessage(err), variant: "error" });
@@ -407,12 +455,19 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Dotation RSE (0,3 % du chiffre d&apos;affaires)</CardTitle>
-        <CardDescription>
-          Art. 258 bis du Code minier : un retard de versement au-delà du délai fixé par les seuils ramène le pilier PCL
-          concerné à zéro (verrou RSE).
-        </CardDescription>
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <CardTitle>Dotation RSE (0,3 % du chiffre d&apos;affaires)</CardTitle>
+          <CardDescription>
+            Art. 258 bis du Code minier : un retard de versement au-delà du délai fixé par les seuils ramène le pilier PCL
+            concerné à zéro (verrou RSE).
+          </CardDescription>
+        </div>
+        {canEdit && (
+          <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)}>
+            Déclarer une dotation
+          </Button>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
         {entity.rseDotations.length === 0 ? (
@@ -450,8 +505,24 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
             </table>
           </div>
         )}
-        {canEdit && (
-          <form onSubmit={declare} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-3">
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Déclarer une dotation RSE"
+          size="lg"
+          locked={busy}
+          footer={
+            <>
+              <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+                Annuler
+              </Button>
+              <Button type="submit" form="declare-rse-form" loading={busy}>
+                Déclarer la dotation
+              </Button>
+            </>
+          }
+        >
+          <form id="declare-rse-form" onSubmit={declare} className="grid gap-3 sm:grid-cols-2">
             <div>
               <Label htmlFor="rse-period">Période</Label>
               <Input id="rse-period" required minLength={4} value={form.period} onChange={(e) => setForm((f) => ({ ...f, period: e.target.value }))} />
@@ -476,13 +547,8 @@ export function RseCard({ entity, canEdit }: { entity: EntityDetail; canEdit: bo
               <p className="mb-1.5 text-sm font-medium text-foreground">Preuve de versement</p>
               <EvidenceUpload value={proof} onChange={setProof} max={1} />
             </div>
-            <div className="sm:col-span-3">
-              <Button type="submit" size="sm" loading={busy}>
-                Déclarer la dotation
-              </Button>
-            </div>
           </form>
-        )}
+        </Modal>
       </CardContent>
     </Card>
   );

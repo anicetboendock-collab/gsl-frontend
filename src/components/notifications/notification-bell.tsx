@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Bell, Check } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -64,6 +65,13 @@ export function NotificationBell() {
             >
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
                 <span className="font-sans text-sm font-semibold">Notifications</span>
+                <Link
+                  href="/notifications"
+                  onClick={() => setOpen(false)}
+                  className="text-xs font-medium text-primary hover:underline"
+                >
+                  Tout voir
+                </Link>
               </div>
               <div className="max-h-96 overflow-y-auto">
                 {items.length === 0 && (

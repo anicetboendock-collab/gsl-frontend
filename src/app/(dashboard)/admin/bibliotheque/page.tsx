@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
 interface LibraryEntry {
@@ -39,6 +40,7 @@ export default function AdminBibliothequePage() {
   const [form, setForm] = useState(EMPTY);
   const [file, setFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
   const query = useQuery({
@@ -71,6 +73,7 @@ export default function AdminBibliothequePage() {
       push({ variant: "success", title: "Document ajouté", description: form.publish ? "Il est proposé dans « À consulter »." : "Publiez-le quand il est prêt." });
       setForm(EMPTY);
       setFile(null);
+      setAddOpen(false);
       await refresh();
     } catch (error) {
       push({ variant: "error", title: "Ajout impossible", description: errorMessage(error) });
@@ -111,12 +114,17 @@ export default function AdminBibliothequePage() {
 
   return (
     <div className="min-w-0 space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-foreground">Bibliothèque du Programme</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Guides, manuels et notes proposés dans la rubrique « À consulter » des tableaux de bord. Tant qu&apos;un document attendu n&apos;est pas
-          publié, il s&apos;affiche « À paraître ».
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-bold text-foreground">Bibliothèque du Programme</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Guides, manuels et notes proposés dans la rubrique « À consulter » des tableaux de bord. Tant qu&apos;un document attendu n&apos;est pas
+            publié, il s&apos;affiche « À paraître ».
+          </p>
+        </div>
+        <Button type="button" onClick={() => setAddOpen(true)}>
+          <Upload className="h-4 w-4" aria-hidden /> Ajouter un document
+        </Button>
       </div>
 
       {query.isLoading || !data ? (
@@ -140,18 +148,31 @@ export default function AdminBibliothequePage() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Ajouter un document</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form
-                className="grid gap-4 md:grid-cols-2"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void create();
-                }}
-              >
+          <Modal
+            open={addOpen}
+            onClose={() => setAddOpen(false)}
+            title="Ajouter un document"
+            size="lg"
+            locked={saving}
+            footer={
+              <>
+                <Button type="button" variant="outline" onClick={() => setAddOpen(false)} disabled={saving}>
+                  Annuler
+                </Button>
+                <Button type="submit" form="admin-library-form" loading={saving} disabled={!file || form.title.trim().length < 2}>
+                  <Upload className="h-4 w-4" aria-hidden /> Ajouter
+                </Button>
+              </>
+            }
+          >
+            <form
+              id="admin-library-form"
+              className="grid gap-4 md:grid-cols-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void create();
+              }}
+            >
                 <div className="min-w-0">
                   <Label htmlFor="library-code">Document attendu</Label>
                   <Select
@@ -220,14 +241,8 @@ export default function AdminBibliothequePage() {
                   <input type="checkbox" checked={form.publish} onChange={(e) => setForm({ ...form, publish: e.target.checked })} />
                   Publier tout de suite
                 </label>
-                <div className="md:col-span-2">
-                  <Button type="submit" loading={saving} disabled={!file || form.title.trim().length < 2}>
-                    <Upload className="h-4 w-4" aria-hidden /> Ajouter
-                  </Button>
-                </div>
               </form>
-            </CardContent>
-          </Card>
+          </Modal>
 
           {data.items.length === 0 ? (
             <EmptyState title="Bibliothèque vide" description="Aucun document n'a encore été ajouté." />

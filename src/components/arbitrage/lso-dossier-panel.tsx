@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { Modal } from "@/components/ui/modal";
 import {
   ATTESTATION_STATUS_LABELS,
   LSO_PILLARS,
@@ -255,6 +256,7 @@ function Item({ label, value }: { label: string; value: string }) {
 }
 
 function DossierForm({ decision, busy, onSave }: { decision: LsoDecision; busy: boolean; onSave: (body: unknown) => Promise<boolean> }) {
+  const [open, setOpen] = useState(false);
   const [site, setSite] = useState(decision.site);
   const [province, setProvince] = useState(decision.province);
   const [sector, setSector] = useState<string>(decision.lsoSector);
@@ -268,16 +270,37 @@ function DossierForm({ decision, busy, onSave }: { decision: LsoDecision; busy: 
   const total = complete ? notes.reduce((a, b) => a + b, 0) : null;
 
   return (
-    <form
-      className="space-y-4 border-t border-border pt-4"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const body: Record<string, unknown> = { site, province, lsoSector: sector, eliminatoryClause: clause, gclGroupLink: gcl };
-        if (complete) Object.assign(body, { pillarNotes: notes, totalNote: total });
-        void onSave(body);
-      }}
-    >
-      <p className="font-medium text-foreground">Saisie du dossier (brouillon)</p>
+    <>
+      <Button type="button" variant="outline" onClick={() => setOpen(true)}>
+        Saisir le dossier LSO
+      </Button>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Saisie du dossier LSO (brouillon)"
+        size="lg"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form="lso-dossier-form" loading={busy}>
+              Enregistrer le dossier
+            </Button>
+          </>
+        }
+      >
+        <form
+          id="lso-dossier-form"
+          className="space-y-4"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const body: Record<string, unknown> = { site, province, lsoSector: sector, eliminatoryClause: clause, gclGroupLink: gcl };
+            if (complete) Object.assign(body, { pillarNotes: notes, totalNote: total });
+            if (await onSave(body)) setOpen(false);
+          }}
+        >
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <Label htmlFor="lso-site">Site évalué</Label>
@@ -332,14 +355,13 @@ function DossierForm({ decision, busy, onSave }: { decision: LsoDecision; busy: 
         <input type="checkbox" checked={clause} onChange={(e) => setClause(e.target.checked)} className="h-5 w-5 accent-primary" />
         Clause éliminatoire établie (classe D, aucune publication)
       </label>
-      <label className="flex items-center gap-3">
-        <input type="checkbox" checked={gcl} onChange={(e) => setGcl(e.target.checked)} className="h-5 w-5 accent-primary" />
-        Lien déclaré avec GCL Group SAS (évaluation confiée à une équipe distincte)
-      </label>
-      <Button type="submit" loading={busy}>
-        Enregistrer le dossier
-      </Button>
-    </form>
+        <label className="flex items-center gap-3">
+          <input type="checkbox" checked={gcl} onChange={(e) => setGcl(e.target.checked)} className="h-5 w-5 accent-primary" />
+          Lien déclaré avec GCL Group SAS (évaluation confiée à une équipe distincte)
+        </label>
+      </form>
+    </Modal>
+  </>
   );
 }
 
@@ -368,45 +390,53 @@ function InlineAction({
   const [value, setValue] = useState(field?.initial ?? "");
   const [text, setText] = useState("");
   const id = label.toLowerCase().replace(/[^a-z]+/g, "-");
-  if (!open) {
-    return (
+  return (
+    <>
       <div className="space-y-1">
-        <Button variant={variant} onClick={() => setOpen(true)} disabled={disabled}>
+        <Button type="button" variant={variant} onClick={() => setOpen(true)} disabled={disabled}>
           {icon} {label}
         </Button>
         {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       </div>
-    );
-  }
-  return (
-    <form
-      className="space-y-3 rounded-md border border-border p-4"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (await onSubmit(value, text)) setOpen(false);
-      }}
-    >
-      <p className="font-medium text-foreground">{label}</p>
-      {field && (
-        <div className="max-w-xs">
-          <Label htmlFor={`${id}-date`}>{field.label}</Label>
-          <Input id={`${id}-date`} type="date" value={value} max={today()} required onChange={(e) => setValue(e.target.value)} />
-        </div>
-      )}
-      {textarea && (
-        <div>
-          <Label htmlFor={`${id}-texte`}>{textarea}</Label>
-          <Textarea id={`${id}-texte`} rows={4} minLength={10} required value={text} onChange={(e) => setText(e.target.value)} />
-        </div>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" loading={busy} variant={variant}>
-          Confirmer
-        </Button>
-        <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-          Annuler
-        </Button>
-      </div>
-    </form>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={label}
+        size="md"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form={`lso-action-${id}`} loading={busy} variant={variant}>
+              Confirmer
+            </Button>
+          </>
+        }
+      >
+        <form
+          id={`lso-action-${id}`}
+          className="space-y-3"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (await onSubmit(value, text)) setOpen(false);
+          }}
+        >
+          {field && (
+            <div className="max-w-xs">
+              <Label htmlFor={`${id}-date`}>{field.label}</Label>
+              <Input id={`${id}-date`} type="date" value={value} max={today()} required onChange={(e) => setValue(e.target.value)} />
+            </div>
+          )}
+          {textarea && (
+            <div>
+              <Label htmlFor={`${id}-texte`}>{textarea}</Label>
+              <Textarea id={`${id}-texte`} rows={4} minLength={10} required value={text} onChange={(e) => setText(e.target.value)} />
+            </div>
+          )}
+        </form>
+      </Modal>
+    </>
   );
 }

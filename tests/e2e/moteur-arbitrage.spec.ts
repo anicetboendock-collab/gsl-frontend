@@ -102,6 +102,7 @@ test("parcours LSO : PCL saisi par le donneur d'ordre, validation, décision et 
   await loginViaUi(principal, accounts.principal.email, accounts.principal.password, "/tableau-de-bord/donneur-ordre");
 
   // 2. Declaration de l'entite puis auto-evaluation PCL pilotee par la grille.
+  await principal.getByRole("button", { name: "Déclarer votre entité" }).click();
   await principal.locator("#entity-name").fill(entityName);
   await principal.locator("#entity-rccm").fill("CD/KZI/RCCM/26-B-777");
   await principal.getByRole("button", { name: "Déclarer l'entité" }).click();

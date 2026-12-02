@@ -71,6 +71,7 @@ export function FicheForm({ followUp, onChange }: { followUp: FollowUpDetail; on
   const [form, setForm] = useState(initial);
   const [convention, setConvention] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => setForm(initial()), [followUp.id, followUp.status]);
 
@@ -105,6 +106,7 @@ export function FicheForm({ followUp, onChange }: { followUp: FollowUpDetail; on
       const res = await apiClient.patch<FollowUpDetail>(`/admin/suivis/${followUp.id}`, body);
       push({ variant: "success", title: "Fiche enregistrée" });
       setConvention(null);
+      setOpen(false);
       onChange(res.data!);
     } catch (error) {
       push({ variant: "error", title: "Enregistrement impossible", description: errorMessage(error) });
@@ -117,17 +119,48 @@ export function FicheForm({ followUp, onChange }: { followUp: FollowUpDetail; on
     setForm({ ...form, [key]: e.target.value });
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Fiche du dossier</CardTitle>
-        <CardDescription>
-          {signed
-            ? "Convention signée : le montant, la devise, le financeur et la convention ne changent que par avenant au plan. Les autres ajustements sont historisés."
-            : "Renseignez la convention tripartite et le montant de la bourse avant de marquer la convention signée."}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={save} className="grid gap-4 md:grid-cols-2" data-testid="fiche-form">
+    <>
+      <Card>
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <CardTitle>Fiche du dossier</CardTitle>
+            <CardDescription>
+              {signed
+                ? "Convention signée : le montant, la devise, le financeur et la convention ne changent que par avenant au plan. Les autres ajustements sont historisés."
+                : "Renseignez la convention tripartite et le montant de la bourse avant de marquer la convention signée."}
+            </CardDescription>
+          </div>
+          {!closed && (
+            <Button type="button" onClick={() => setOpen(true)}>
+              Modifier la fiche
+            </Button>
+          )}
+        </CardHeader>
+      </Card>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Fiche du dossier"
+        description={
+          signed
+            ? "Convention signée : le montant, la devise, le financeur et la convention ne changent que par avenant au plan."
+            : "Renseignez la convention tripartite et le montant de la bourse avant de marquer la convention signée."
+        }
+        size="lg"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            <Button type="submit" form="followup-fiche-form" loading={busy} disabled={closed}>
+              <Save className="h-4 w-4" aria-hidden /> Enregistrer la fiche
+            </Button>
+          </>
+        }
+      >
+        <form id="followup-fiche-form" onSubmit={save} className="grid gap-4 md:grid-cols-2" data-testid="fiche-form">
           <fieldset disabled={closed} className="contents">
             <div className="min-w-0 md:col-span-2">
               <Label htmlFor="fu-title">Titre du projet</Label>
@@ -250,15 +283,10 @@ export function FicheForm({ followUp, onChange }: { followUp: FollowUpDetail; on
                 <Input id="fu-reason" value={form.reason} onChange={set("reason")} maxLength={2000} placeholder="Ex. report de la fin du projet accepté par les trois parties" />
               </div>
             )}
-            <div className="md:col-span-2">
-              <Button type="submit" loading={busy}>
-                <Save className="h-4 w-4" aria-hidden /> Enregistrer la fiche
-              </Button>
-            </div>
           </fieldset>
         </form>
-      </CardContent>
-    </Card>
+      </Modal>
+    </>
   );
 }
 
@@ -301,6 +329,7 @@ export function PlanEditor({ followUp, onChange }: { followUp: FollowUpDetail; o
   const [total, setTotal] = useState(followUp.totalAmount ?? "0");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     setRows(toRows(followUp));
     setTotal(followUp.totalAmount ?? "0");
@@ -345,6 +374,7 @@ export function PlanEditor({ followUp, onChange }: { followUp: FollowUpDetail; o
       });
       push({ variant: "success", title: signed ? "Avenant enregistré" : "Plan enregistré" });
       setReason("");
+      setOpen(false);
       onChange(res.data!);
     } catch (error) {
       push({ variant: "error", title: "Plan non enregistré", description: errorMessage(error) });
@@ -354,15 +384,44 @@ export function PlanEditor({ followUp, onChange }: { followUp: FollowUpDetail; o
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Plan de livrables et tranches</CardTitle>
-        <CardDescription>
-          Livrables minimaux du modèle D1 : plan de recherche, rapport à mi-parcours, mémoire, livrable technique. La répartition proposée (25 % chacun)
-          est à valider par la direction. {signed ? "Après la signature, toute modification est un avenant motivé." : ""}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <>
+      <Card>
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <CardTitle>Plan de livrables et tranches</CardTitle>
+            <CardDescription>
+              Livrables minimaux du modèle D1 : plan de recherche, rapport à mi-parcours, mémoire, livrable technique. La répartition proposée (25 % chacun)
+              est à valider par la direction. {signed ? "Après la signature, toute modification est un avenant motivé." : ""}
+            </CardDescription>
+          </div>
+          {!closed && (
+            <Button type="button" onClick={() => setOpen(true)}>
+              {signed ? "Modifier le plan (avenant)" : "Modifier le plan"}
+            </Button>
+          )}
+        </CardHeader>
+      </Card>
+
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Plan de livrables et tranches"
+        size="lg"
+        locked={busy}
+        footer={
+          <>
+            <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
+              Annuler
+            </Button>
+            {!closed && (
+              <Button type="button" onClick={() => void save()} loading={busy} disabled={signed && (!balanced || reason.trim().length < 5)}>
+                <Save className="h-4 w-4" aria-hidden /> {signed ? "Enregistrer l'avenant" : "Enregistrer le plan"}
+              </Button>
+            )}
+          </>
+        }
+      >
+        <div className="space-y-4">
         <ol className="space-y-3" data-testid="plan-editor">
           {rows.map((r, index) => (
             <li key={r.key} className="grid gap-3 rounded-xl border border-border p-3 md:grid-cols-12" data-testid={`plan-row-${index + 1}`}>
@@ -483,13 +542,9 @@ export function PlanEditor({ followUp, onChange }: { followUp: FollowUpDetail; o
             <Textarea id="plan-reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={2000} className="min-h-[56px]" />
           </div>
         )}
-        {!closed && (
-          <Button type="button" onClick={() => void save()} loading={busy} disabled={signed && (!balanced || reason.trim().length < 5)}>
-            <Save className="h-4 w-4" aria-hidden /> {signed ? "Enregistrer l'avenant" : "Enregistrer le plan"}
-          </Button>
-        )}
-      </CardContent>
-    </Card>
+        </div>
+      </Modal>
+    </>
   );
 }
 

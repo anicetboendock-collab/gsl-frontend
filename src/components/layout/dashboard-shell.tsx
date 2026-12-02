@@ -16,6 +16,7 @@ import { ReportButton } from "@/components/signalements/report-dialog";
 import { PolicyGate } from "@/components/politiques/policy-gate";
 import { TalkToSomeoneButton, TalkToSomeonePanel } from "@/components/ecoute/talk-to-someone";
 import { isBeneficiarySpace } from "@/lib/ecoute";
+import { SessionTimeoutWarning } from "@/components/auth/session-timeout-warning";
 
 /** Pages ouvertes a un etudiant dont le dossier KYU n'est pas valide (KYU-INS-11). */
 const isKyuApplicantPath = (pathname: string) => pathname === "/kyu" || pathname.startsWith("/kyu/");
@@ -214,6 +215,7 @@ export function DashboardShell({
             <PolicyGate>{children}</PolicyGate>
           )}
         </main>
+        <SessionTimeoutWarning />
       </div>
     </div>
   );

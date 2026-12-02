@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Select, Textarea, Input, Label, FieldError } from "@/components/ui/form-fields";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
+import { Modal } from "@/components/ui/modal";
 import { APPLICATION_STATUS_LABELS } from "@/lib/status-labels";
 import { EndorsementSummary, type Endorsement } from "@/components/candidate/encadrement";
 
@@ -36,14 +37,27 @@ interface Application {
   endorsements?: Endorsement[];
 }
 
-const reviewSchema = z.object({
-  decision: z.enum(["UNDER_REVIEW", "INCOMPLETE", "VALIDATED", "REJECTED"]),
-  decisionComment: z.string().trim().max(3000).optional(),
-  score: z
-    .union([z.number().int().min(0).max(100), z.nan()])
-    .optional()
-    .transform((v) => (v === undefined || Number.isNaN(v) ? undefined : v)),
-});
+const reviewSchema = z
+  .object({
+    decision: z.enum(["UNDER_REVIEW", "INCOMPLETE", "VALIDATED", "REJECTED"]),
+    decisionComment: z.string().trim().max(3000).optional(),
+    score: z
+      .union([z.number().int().min(0).max(100), z.nan()])
+      .optional()
+      .transform((v) => (v === undefined || Number.isNaN(v) ? undefined : v)),
+  })
+  .superRefine((data, ctx) => {
+    if (
+      (data.decision === "REJECTED" || data.decision === "INCOMPLETE") &&
+      (!data.decisionComment || data.decisionComment.length < 5)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["decisionComment"],
+        message: "Un motif d'au moins 5 caractères est obligatoire pour cette décision.",
+      });
+    }
+  });
 type ReviewInput = z.infer<typeof reviewSchema>;
 
 const DECISION_OPTIONS: { value: ReviewInput["decision"]; label: string }[] = [
@@ -75,6 +89,7 @@ export default function CandidatureDetailPage() {
     enabled: validated,
   });
   const [opening, setOpening] = useState(false);
+  const [decisionOpen, setDecisionOpen] = useState(false);
   async function openFollowUp() {
     setOpening(true);
     try {
@@ -90,16 +105,19 @@ export default function CandidatureDetailPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ReviewInput>({
     resolver: zodResolver(reviewSchema),
     defaultValues: { decision: "UNDER_REVIEW" },
   });
+  const selectedDecision = watch("decision");
 
   async function onSubmit(values: ReviewInput) {
     try {
       await apiClient.post(`/candidatures/${params.id}/review`, values);
       push({ title: "Décision enregistrée", variant: "success" });
+      setDecisionOpen(false);
       queryClient.invalidateQueries({ queryKey: ["admin", "candidatures"] });
       router.refresh();
     } catch (error) {
@@ -274,45 +292,65 @@ export default function CandidatureDetailPage() {
       )}
 
       <Card>
-        <CardHeader>
-          <CardTitle>Décision</CardTitle>
-          <CardDescription>Enregistrez la décision de révision pour cette candidature.</CardDescription>
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <CardTitle>Décision</CardTitle>
+            <CardDescription>Enregistrez la décision de révision pour cette candidature.</CardDescription>
+          </div>
+          <Button type="button" onClick={() => setDecisionOpen(true)}>
+            Enregistrer une décision
+          </Button>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="decision">Décision</Label>
-                <Select id="decision" {...register("decision")}>
-                  {DECISION_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </Select>
-                <FieldError message={errors.decision?.message} />
-              </div>
-              <div>
-                <Label htmlFor="score">Score (0-100, optionnel)</Label>
-                <Input id="score" type="number" min={0} max={100} {...register("score", { valueAsNumber: true })} />
-                <FieldError message={errors.score?.message} />
-              </div>
-            </div>
-
-            <div>
-              <Label htmlFor="decisionComment">Commentaire (optionnel)</Label>
-              <Textarea id="decisionComment" rows={4} {...register("decisionComment")} />
-              <FieldError message={errors.decisionComment?.message} />
-            </div>
-
-            <div className="flex justify-end">
-              <Button type="submit" loading={isSubmitting}>
-                Enregistrer la décision
-              </Button>
-            </div>
-          </form>
-        </CardContent>
       </Card>
+
+      <Modal
+        open={decisionOpen}
+        onClose={() => setDecisionOpen(false)}
+        title="Décision de révision"
+        description="Attribuez un statut, un score éventuel et un motif de décision."
+        locked={isSubmitting}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setDecisionOpen(false)} disabled={isSubmitting}>
+              Annuler
+            </Button>
+            <Button type="submit" form="candidature-review-form" loading={isSubmitting}>
+              Enregistrer la décision
+            </Button>
+          </>
+        }
+      >
+        <form id="candidature-review-form" onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="decision">Décision</Label>
+              <Select id="decision" {...register("decision")}>
+                {DECISION_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </Select>
+              <FieldError message={errors.decision?.message} />
+            </div>
+            <div>
+              <Label htmlFor="score">Score (0-100, optionnel)</Label>
+              <Input id="score" type="number" min={0} max={100} {...register("score", { valueAsNumber: true })} />
+              <FieldError message={errors.score?.message} />
+            </div>
+          </div>
+
+          <div>
+            <Label htmlFor="decisionComment">
+              {selectedDecision === "REJECTED" || selectedDecision === "INCOMPLETE"
+                ? "Motif de la décision (obligatoire)"
+                : "Commentaire (optionnel)"}
+            </Label>
+            <Textarea id="decisionComment" rows={4} {...register("decisionComment")} />
+            <FieldError message={errors.decisionComment?.message} />
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { PlusCircle } from "lucide-react";
@@ -8,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { GuichetCreateModal } from "@/components/guichets/guichet-create-modal";
 
 interface Guichet {
   id: string;
@@ -31,6 +33,7 @@ const GUICHET_STATUS_LABELS: Record<string, { label: string; tone: Tone }> = {
 };
 
 export default function AdminGuichetsPage() {
+  const [createOpen, setCreateOpen] = useState(false);
   const { data: guichets, isLoading } = useQuery({
     queryKey: ["admin", "guichets"],
     queryFn: async () => {
@@ -50,13 +53,13 @@ export default function AdminGuichetsPage() {
             Gérez les guichets sectoriels du programme, leur statut et leurs paramètres.
           </p>
         </div>
-        <Link href="/admin/guichets/nouveau">
-          <Button>
-            <PlusCircle className="h-4 w-4" />
-            Créer un guichet
-          </Button>
-        </Link>
+        <Button type="button" onClick={() => setCreateOpen(true)}>
+          <PlusCircle className="h-4 w-4" />
+          Créer un guichet
+        </Button>
       </div>
+
+      <GuichetCreateModal open={createOpen} onClose={() => setCreateOpen(false)} />
 
       {isLoading ? (
         <div className="space-y-3">
@@ -69,12 +72,10 @@ export default function AdminGuichetsPage() {
           title="Aucun guichet pour le moment"
           description="Créez le premier guichet sectoriel du programme."
           action={
-            <Link href="/admin/guichets/nouveau">
-              <Button>
-                <PlusCircle className="h-4 w-4" />
-                Créer un guichet
-              </Button>
-            </Link>
+            <Button type="button" onClick={() => setCreateOpen(true)}>
+              <PlusCircle className="h-4 w-4" />
+              Créer un guichet
+            </Button>
           }
         />
       ) : (
