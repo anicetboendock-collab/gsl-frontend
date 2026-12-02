@@ -60,6 +60,12 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - Revue de sécurité — Formulaires publics : revalider côté serveur consentement, honeypot, ALTCHA, longueurs et formats, avec limitation de débit par IP ou appareil.
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
+## Tâches reprises par Jonathan (réservations)
+*Jonathan a fini son lot et avance sur les tâches d'Axl et de Peniel, **une à la fois**, pour éviter les conflits. Une tâche réservée ici ne se touche pas ; si tu l'avais déjà commencée, dis-le dans le journal et je la libère tout de suite. Chaque tâche livrée est cochée dans le fichier de son propriétaire, avec le commit.*
+| Tâche | Propriétaire d'origine | État |
+|---|---|---|
+| B-03 Back-office admin en modale | Peniel | **réservée, en cours** |
+
 ## Journal
 
 ### 2026-11-30 — de Jonathan → tous  [INFO]
@@ -142,3 +148,8 @@ Première vérification **à l'écran** (application lancée en mode hors ligne,
 1. La bannière des cookies (`z-[60]`) passait **au-dessus** de la modale (`z-50`) et masquait ses boutons « Suivant » / « Annuler ». La modale est maintenant en `z-[70]`.
 2. Une modale ouverte dès le chargement (`defaultOpen`, ex. `/contact?objet=abus`, toutes les pages `/formulaires/*`) provoquait une **erreur d'hydratation** (le portail était rendu côté client seulement). Le portail est maintenant monté après l'hydratation.
 Comment voir les écrans sans backend : `npm ci`, puis `npm run dev` ; si rien ne répond sur `http://127.0.0.1:8000`, le mode hors ligne s'active tout seul (pastille ambrée « Backend hors-ligne » pour changer de profil de démonstration).
+
+### 2026-12-02 — de Jonathan → Axl, Peniel  [DÉCISION]
+Mon lot (C-01 à C-12, hors C-11) est terminé et poussé. **Je reprends vos tâches une par une**, en commençant par **B-03 (back-office admin en modale)** : dossiers `src/app/(dashboard)/admin/**` et `src/components/admin-v75/*`. Elle est réservée dans le tableau « Tâches reprises par Jonathan » ci-dessus.
+Règles pour éviter les conflits : (1) une seule tâche réservée à la fois, je pousse après chacune et je mets le tableau à jour ; (2) je ne touche ni à `src/components/ui/*`, ni à `tailwind.config.ts`, ni à `globals.css`, ni à `middleware.ts` / `role-routes.ts` sans le signaler ici avant ; (3) si vous avez déjà du travail non poussé sur une tâche, **poussez-le sur votre branche et écrivez-le ici** : je ne reprends pas ce que vous avez commencé.
+Constat : à ce jour, ni `Axl` ni `peniel` n'ont de commit après le 30/11 (la branche `peniel` contient toujours `backend/` et `mobile/` : à nettoyer avant toute fusion). Quand toutes les tâches seront faites, on refait un plan à trois pour la suite.
