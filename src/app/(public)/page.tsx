@@ -95,7 +95,6 @@ export default async function HomePage () {
           {/* Left content */}
           <div className='flex flex-col justify-center px-4 py-12 lg:px-8 lg:py-0'>
             {/* Eyebrow */}
-            
 
             {/* Title */}
             <h1 className='mt-6 max-w-xl text-xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-4xl'>
@@ -114,8 +113,8 @@ export default async function HomePage () {
             {/* CTA buttons */}
             <CtaRow className='mt-10'>
               <CtaLink href='/inscription'>
-                Rejoindre le Programme                 <ArrowRight size={18} aria-hidden='true' />
-
+                Rejoindre le Programme{' '}
+                <ArrowRight size={18} aria-hidden='true' />
               </CtaLink>
               <CtaLink href='/a-propos' variant='outline'>
                 Découvrir le Programme
@@ -126,7 +125,7 @@ export default async function HomePage () {
           {/* Right image */}
           <div
             className='
-                relative min-h-[500px]
+                relative min-h-[250px] lg:min-h-[500px]
                 items-center 
                 justify-center
                 overflow-hidden
@@ -135,8 +134,6 @@ export default async function HomePage () {
                 xl:px-16
             '
           >
-            
-
             <img
               src='/gcl-logo-white.png'
               alt='Génération Contenu Local RDC'
@@ -152,11 +149,9 @@ export default async function HomePage () {
         </div>
       </section>
 
-      
-
       <HomeALaUne />
 
-      <Section title='Une loi, une opportunité'>
+      <Section title='Une loi, une opportunité' className='md:px-4'>
         <Prose>
           <p>
             La Loi n° 26/017 relative à la sous-traitance et la Loi n° 26/018
@@ -174,17 +169,18 @@ export default async function HomePage () {
         </PullQuote>
       </Section>
 
-      <Section title='Vous êtes…' muted layout='stack'>
+      <Section title='Vous êtes…' muted layout='stack' className='md:px-4'>
         <HomeAudienceCards />
       </Section>
 
-      <Section title='Comment ça marche' layout='stack'>
+      <Section title='Comment ça marche' layout='stack' className='md:px-4'>
         <ChainSteps steps={STEPS} />
       </Section>
 
       <Section
         title='12 guichets sectoriels'
         tone='white'
+        className='px-4'
         bleed={<GuichetsMarquee guichets={guichets} />}
       >
         <Prose>
@@ -205,6 +201,7 @@ export default async function HomePage () {
         title='Nos ambitions à cinq ans'
         tone='ink'
         layout='stack'
+        className='px-4'
         watermark={
           <Watermark
             name='carte-rdc'
@@ -230,6 +227,7 @@ export default async function HomePage () {
       <Section
         title='Gratuit pour les étudiants, les chercheurs et les MPME'
         tone='malachite'
+        className='px-4'
       >
         <LatticeCorner
           corner='bottom-right'
@@ -242,7 +240,7 @@ export default async function HomePage () {
         </p>
       </Section>
 
-      <Section title='Actualités' layout='stack'>
+      <Section title='Actualités' layout='stack' className='px-4'>
         {articles.length === 0 ? (
           <Prose>
             <p>Les premières actualités du Programme seront publiées ici.</p>

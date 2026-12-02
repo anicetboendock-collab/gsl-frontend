@@ -195,9 +195,7 @@ export function BulletList({ items, className }: { items: ReactNode[]; className
       ))}
     </ul>
   );
-}
-
-/**
+}/**
  * Numérotation des listes d'étapes (note GCL-SITE-2026-11-COR, section 8 : plus de « 1. 1. » ni de « 1. 01 »).
  * La liste reste un <ol> (rang porté par la liste elle-même) ; le grand numéro « 01 » est décoratif, tiré d'un compteur
  * CSS : il n'existe pas dans le texte de la page et n'est pas lu. `STEP_LIST` se place sur le <ol>, `STEP_ITEM` sur chaque
@@ -207,10 +205,30 @@ export const STEP_LIST = "[counter-reset:gcl-step]";
 export const STEP_ITEM = "[counter-increment:gcl-step]";
 
 export function StepNumber({ className }: { className?: string }) {
-  return <span aria-hidden data-step-number className={cn("before:content-[counter(gcl-step,decimal-leading-zero)]", className)} />;
+  return (
+    <span
+      aria-hidden
+      data-step-number
+      className={cn("before:content-[counter(gcl-step,decimal-leading-zero)]", className)}
+    />
+  );
 }
 
-/** Etapes numerotees (« 1. Un besoin reel » ...) : titre en H3, texte dessous. */
+/**
+ * Etapes numerotees — refonte « éditorial magazine ».
+ *
+ * Chaque étape n'est plus une carte mais une bande éditoriale :
+ *
+ *     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ← filet supérieur, s'allume au survol
+ *                                       ┌───┐
+ *     Titre de l'étape                  │ 01│  ← numéro surdimensionné en filigrane,
+ *     Texte descriptif qui explique…    └───┘    passe du gris au rouge au survol
+ *
+ * • Aucun cadre, aucune ombre, aucune pastille — la mise en page repose sur les filets.
+ * • Le numéro "01" est un filigrane décoratif en 8rem, à peine visible (6 %),
+ *   qui révèle la couleur kicker (rouge de marque) à l'interaction.
+ * • Le texte reste sur une seule colonne de lecture propre.
+ */
 export function Steps({
   steps,
   columns = 2,
@@ -221,14 +239,46 @@ export function Steps({
   /** Numero de la premiere etape (liste coupee par un visuel, fiche B22). */
   start?: number;
 }) {
-  const grid = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" }[columns];
+  const grid = {
+    2: "md:grid-cols-2",
+    3: "md:grid-cols-2 lg:grid-cols-3",
+    4: "md:grid-cols-2 lg:grid-cols-4",
+  }[columns];
+
   return (
-    <ol start={start} className={cn("grid gap-x-10 gap-y-12", grid)} style={{ counterReset: `gcl-step ${start - 1}` }}>
+    <ol
+      start={start}
+      className={cn("grid gap-x-8 gap-y-10", grid)}
+      style={{ counterReset: `gcl-step ${start - 1}` }}
+    >
       {steps.map((step, index) => (
-        <li key={index} className={cn("relative min-w-0 border-t border-foreground/15 pt-6", STEP_ITEM)}>
-          <StepNumber className="block font-display text-4xl font-bold leading-none tabular-nums text-kicker" />
-          <H3 className="mt-4 text-xl text-foreground">{step.title}</H3>
-          <p className="mt-2.5 text-base leading-relaxed text-foreground/80">{step.text}</p>
+        <li
+          key={index}
+          className={cn(
+            "group relative min-w-0 overflow-hidden",
+            "border-t-2 border-foreground/15 pt-6 pb-2",
+            "transition-colors duration-300 hover:border-kicker/60",
+            STEP_ITEM,
+          )}
+        >
+          {/* Numéro-filigrane surdimensionné, purement décoratif */}
+          <StepNumber
+            className={cn(
+              "pointer-events-none absolute -right-2 -top-3 select-none",
+              "font-display text-[6rem] md:text-[8rem] font-black leading-none tabular-nums",
+              "text-foreground/[0.06] transition-colors duration-300",
+              "group-hover:text-kicker/20",
+            )}
+          />
+
+          <div className="relative">
+            <H3 className="text-xl font-bold leading-snug text-foreground">
+              {step.title}
+            </H3>
+            <p className="mt-2.5 text-base leading-relaxed text-foreground/80">
+              {step.text}
+            </p>
+          </div>
         </li>
       ))}
     </ol>
@@ -236,9 +286,21 @@ export function Steps({
 }
 
 /**
- * Tableau de la fiche. Sous 640 px, chaque ligne devient une carte : tout le texte
- * est conserve et le nom de la colonne precede chaque valeur (aucun defilement horizontal).
- * Entre 640 px et la largeur du conteneur, un tableau trop large defile dans son cadre au lieu d'etre coupe.
+ * Tableau de la fiche — refonte « rapport financier ».
+ *
+ * ────┬───────────────────┬───────────────────┬────────────
+ *     │ PART              │ DÉTAIL            │ VALEUR      ← en-tête small-caps sur filet 2px,
+ * ━━━━┿━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━    sans fond, à même la page
+ *     │ Motorisation      │ Électrique 220 V  │ 36,3 %      ← ligne mince, pas de zébrure
+ * ────┼───────────────────┼───────────────────┼────────────
+ *     │ Maintenance       │ Contrat annuel    │ 12,4 %      ← survol très léger
+ * ━━━━┷━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━━━━━━━━━┷━━━━━━━━━━━    filet 2px de clôture
+ *
+ * • Plus de carte à bord arrondi, plus de remplissage ink : uniquement des règles.
+ * • En-tête en petites capitales, espacement étendu, sur le filet d'ouverture.
+ * • Sur mobile : chaque ligne devient une carte bordée indépendante, la première
+ *   cellule sert de titre de carte, chaque valeur garde son libellé de colonne.
+ *   Le libellé prend la couleur kicker de la marque pour la scannabilité.
  */
 export function DataTable({
   headers,
@@ -250,33 +312,48 @@ export function DataTable({
   caption?: string;
 }) {
   return (
-    <div className="max-w-4xl overflow-x-auto rounded-lg border border-border bg-surface">
+    <div className="max-w-4xl overflow-x-auto">
       <table className="w-full border-collapse text-left text-[0.9375rem] max-sm:block">
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-ink text-ink-foreground max-sm:hidden">
+
+        <thead className="border-y-2 border-foreground max-sm:hidden">
           <tr>
             {headers.map((header) => (
-              <th key={header} scope="col" className="px-5 py-3.5 text-sm font-semibold">
+              <th
+                key={header}
+                scope="col"
+                className="px-4 py-4 text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-foreground"
+              >
                 {header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border max-sm:block">
+
+        <tbody className="border-b-2 border-foreground max-sm:block max-sm:border-0 max-sm:space-y-4">
           {rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="align-top even:bg-surface-muted/40 max-sm:block max-sm:px-4 max-sm:py-3">
+            <tr
+              key={rowIndex}
+              className={cn(
+                "border-b border-foreground/15 align-top",
+                "transition-colors duration-150 hover:bg-foreground/[0.03]",
+                "max-sm:block max-sm:rounded-lg max-sm:border-2 max-sm:border-foreground/15 max-sm:p-4",
+              )}
+            >
               {row.map((cell, cellIndex) => (
                 <td
                   key={cellIndex}
                   className={cn(
-                    "px-5 py-4 leading-relaxed max-sm:block max-sm:px-0 max-sm:py-1",
-                    cellIndex === 0 ? "font-semibold text-foreground" : "text-foreground/85",
+                    "px-4 py-5 leading-relaxed max-sm:block max-sm:px-0 max-sm:py-1.5",
+                    cellIndex === 0
+                      ? "font-bold text-foreground"
+                      : "text-foreground/80",
                   )}
                 >
                   {cellIndex > 0 && (
                     // Libellé de colonne affiché sur téléphone (tableau linéarisé). Le séparateur masqué évite que le libellé
                     // soit lu collé à la valeur (« Part36,3 % ») par un lecteur d'écran ou une extraction du texte.
-                    <span className="block text-xs font-medium text-muted-foreground sm:hidden">
+                    <span className="block text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-kicker/80 sm:hidden">
                       {headers[cellIndex]}
                       <span className="sr-only"> : </span>
                     </span>
@@ -327,7 +404,7 @@ export function CtaLink({
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-center text-[0.9375rem] font-semibold transition-colors duration-200",
+        "focus-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-center text-[0.9375rem] font-semibold transition-colors duration-200",
         CTA_CLASSES[variant],
         className,
       )}
@@ -339,7 +416,7 @@ export function CtaLink({
 }
 
 export function CtaRow({ children, className, center }: { children: ReactNode; className?: string; center?: boolean }) {
-  return <div className={cn("flex flex-wrap gap-3", center && "justify-center", className)}>{children}</div>;
+  return <div className={cn("flex flex-col gap-3 sm:flex-row", center && "justify-center", className)}>{children}</div>;
 }
 
 /** Questions frequentes : chaque question en H3, la reponse dessous (toujours visible). */
