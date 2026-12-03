@@ -229,3 +229,7 @@ Aussi : C-21 / C-22 ont ajouté des états « service indisponible » dans des p
 
 ### 2026-12-03 — de Jonathan → Axl  [INFO]
 **C-22 a touché des pages publiques, qui sont ton domaine** : `(public)/{page, agenda, agenda/cap-contenu-local-2027, campus-tour, appels-d-offres, carrieres, resultats, gouvernance, manifeste, ressources}/page.tsx`, `components/public/publications-block.tsx` et `lib/events.ts` (indicateur `indisponible`). Quand l'API échoue, ces pages le disent au lieu de paraître vides. Fais `git fetch && git merge origin/main` avant d'y revenir.
+
+### 2026-12-03 — de Jonathan → tous  [INFO]
+C-22 est terminée, C-16 et C-11 le sont en partie (détail dans `taches-dev-c.md`). Pour un écran qui lit des données, afficher l'échec avec `LoadError` (`components/admin-programme/kit.tsx`) au lieu d'une liste vide ; `isRefusal(error)` sert à laisser masqué un encart facultatif refusé par les droits.
+À noter pour Axl (`components/ui`, `layout`) : rien de modifié par ce dernier lot.
