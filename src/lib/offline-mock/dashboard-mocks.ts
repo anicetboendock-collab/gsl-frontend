@@ -25,19 +25,19 @@ export function handleDashboardMockRequest(
           firstLogin: false,
           firstSeenAt: "2026-09-15T10:00:00Z",
           presentation: {
-            heading: "Programme GÃ©nÃ©ration Contenu Local",
+            heading: "Programme Génération Contenu Local",
             title: `Bienvenue dans votre espace ${activeProfile.label}`,
             paragraphs: [
               activeProfile.description,
-              "Cet espace fonctionne actuellement avec des donnÃ©es de dÃ©monstration fidÃ¨les au backend (mode hors-ligne).",
+              "Cet espace fonctionne actuellement avec des données de démonstration fidèles au backend (mode hors-ligne).",
             ],
             itemsIntro: "Dans cet espace, vous pouvez :",
             items: [
               "Consulter vos indicateurs et dossiers en cours",
-              "AccÃ©der aux outils de calcul et d'Ã©valuation du Programme",
-              "TÃ©lÃ©charger ou dÃ©poser les piÃ¨ces officielles",
+              "Accéder aux outils de calcul et d'évaluation du Programme",
+              "Télécharger ou déposer les pièces officielles",
             ],
-            closing: "Ensemble, bÃ¢tissons la souverainetÃ© industrielle de la RDC.",
+            closing: "Ensemble, bâtissons la souveraineté industrielle de la RDC.",
             signature: "La Coordination Nationale du Programme GCL",
           },
           welcome: null,
@@ -227,17 +227,17 @@ export function handleDashboardMockRequest(
       id: "conv-msg-01",
       kind: "REFERENT",
       status: "OPEN",
-      subject: "Encadrement MÃ©moire-Projet â€” Lixiviation douce",
+      subject: "Encadrement Mémoire-Projet — Lixiviation douce",
       closedReason: "",
       closedAt: null,
       other: {
         id: "prof-ref-01",
-        fullName: "Prof. LÃ©onard Mabiala",
-        roleLabel: "Professeur rÃ©fÃ©rent",
+        fullName: "Prof. Léonard Mabiala",
+        roleLabel: "Professeur référent",
       },
       unreadCount: 1,
       lastMessageAt: new Date().toISOString(),
-      lastMessagePreview: "Bonjour, votre note de cadrage a bien Ã©tÃ© relue.",
+      lastMessagePreview: "Bonjour, votre note de cadrage a bien été relue.",
       lastMessageMine: false,
     };
 
@@ -252,7 +252,7 @@ export function handleDashboardMockRequest(
               authorId: activeProfile.id,
               authorName: activeProfile.fullName,
               mine: true,
-              body: "Bonjour Professeur, je vous ai transmis la version rÃ©visÃ©e de la note de cadrage.",
+              body: "Bonjour Professeur, je vous ai transmis la version révisée de la note de cadrage.",
               attachment: null,
               createdAt: new Date(Date.now() - 3600_000).toISOString(),
               readByOther: true,
@@ -260,9 +260,9 @@ export function handleDashboardMockRequest(
             {
               id: "msg-02",
               authorId: "prof-ref-01",
-              authorName: "Prof. LÃ©onard Mabiala",
+              authorName: "Prof. Léonard Mabiala",
               mine: false,
-              body: "Bonjour, votre note de cadrage a bien Ã©tÃ© relue. Nous pouvons passer Ã  la phase d'essais.",
+              body: "Bonjour, votre note de cadrage a bien été relue. Nous pouvons passer à la phase d'essais.",
               attachment: null,
               createdAt: new Date().toISOString(),
               readByOther: false,
@@ -291,19 +291,39 @@ export function handleDashboardMockRequest(
   ) {
     return NextResponse.json({ data: [] });
   }
+  if (norm === "/centres-recherche/mes-centres") {
+    return NextResponse.json({
+      data: [
+        {
+          id: "cr-ex-1",
+          name: "Centre de recherche d'exemple",
+          acronym: "CRE",
+          city: "Kinshasa",
+          province: "Kinshasa",
+          contactEmail: "contact@exemple.cd",
+          description: "Centre fictif de démonstration.",
+          status: "ACTIVE",
+          verifiedAt: "2026-09-01T08:00:00Z",
+          createdAt: "2026-09-01T08:00:00Z",
+          university: null,
+          members: [{ id: "mb-ex-1", userId: activeProfile.id, fullName: activeProfile.fullName, roleLabel: "Responsable" }],
+        },
+      ],
+    });
+  }
   if (norm.startsWith("/centres-recherche")) {
     return NextResponse.json({
       data: [
         {
           id: "cr-01",
-          name: "CRGM â€” Centre de Recherches GÃ©ologiques et MiniÃ¨res",
+          name: "CRGM — Centre de Recherches Géologiques et Minières",
           city: "Kinshasa",
           province: "Kinshasa",
           status: "VALIDATED",
         },
         {
           id: "cr-02",
-          name: "INERA â€” Institut National pour l'Ã‰tude et la Recherche Agronomiques",
+          name: "INERA — Institut National pour l'Étude et la Recherche Agronomiques",
           city: "Yangambi",
           province: "Tshopo",
           status: "VALIDATED",
@@ -316,93 +336,64 @@ export function handleDashboardMockRequest(
       data: {
         institution: "CRGM Kinshasa",
         grade: "Chercheur Senior",
-        domains: ["HydromÃ©tallurgie", "MinÃ©raux critiques"],
-        bio: "Recherche appliquÃ©e en valorisation locale.",
+        domains: ["Hydrométallurgie", "Minéraux critiques"],
+        bio: "Recherche appliquée en valorisation locale.",
       },
     });
   }
 
-  // 4. Arbitrage, RÃ©gulateur, Auditeur, Brigade, Collecte, DolÃ©ances
+  // 4. Arbitrage, Régulateur, Auditeur, Brigade, Collecte, Doléances
   if (norm === "/arbitrage/tableau-de-bord") {
     return NextResponse.json({
-      data: {
-        counts: { entities: 3, principals: 2, smes: 1, lsoValidated: 1, alerts: 2 },
-        entities: [
-          {
-            id: "ent-nzuri",
-            name: "Nzuri Cuivre & Cobalt SA",
-            kind: "PRINCIPAL",
-            territory: "Kolwezi, Lualaba",
-            pclScore: 92,
-            iiacScore: 92,
-            lsoClass: "A",
-            lsoStatus: "VALIDATED",
-          },
-          {
-            id: "ent-kitoko",
-            name: "Kitoko Mining Resources SA",
-            kind: "PRINCIPAL",
-            territory: "Likasi, Haut-Katanga",
-            pclScore: 82,
-            iiacScore: 71,
-            lsoClass: "B",
-            lsoStatus: "CONDITIONAL",
-          },
-          {
-            id: "ent-tshikala",
-            name: "Tshikala Services & Maintenance SARL",
-            kind: "SME",
-            territory: "Kolwezi, Lualaba",
-            ivpScore: 84,
-            lsoClass: "A",
-            lsoStatus: "VALIDATED",
-          },
-        ],
-        alerts: [],
-      },
+      data: { entities: 3, blockedEntities: 0, pendingValidations: 1, openContestations: 0, byClass: { A: 2, B: 1 }, byOutcome: {}, gapAnalysis: [] },
     });
   }
-  if (norm.startsWith("/arbitrage/entites")) {
-    return NextResponse.json({
-      data: [
-        {
-          id: "ent-nzuri",
-          name: "Nzuri Cuivre & Cobalt SA",
-          rccm: "CD/KZI/RCCM/19-B-00412",
-          kind: "PRINCIPAL",
-          sector: "Extraction et hydromÃ©tallurgie cuivre-cobalt",
-          territory: "Kolwezi, Lualaba",
-          evaluations: [
-            { id: "ev-1", gridCode: "PCL", status: "VALIDATED", totalScore: 92, period: "2026" },
-            { id: "ev-2", gridCode: "IIAC", status: "VALIDATED", totalScore: 92, period: "2026" },
-          ],
-        },
-        {
-          id: "ent-tshikala",
-          name: "Tshikala Services & Maintenance SARL",
-          rccm: "CD/KZI/RCCM/21-B-00890",
-          kind: "SME",
-          sector: "Maintenance industrielle & usinage",
-          territory: "Kolwezi, Lualaba",
-          evaluations: [{ id: "ev-3", gridCode: "IVP", status: "VALIDATED", totalScore: 84, period: "2026" }],
-        },
-      ],
+  const entityMatch = norm.match(/^\/arbitrage\/entites(?:\/([^/]+))?$/);
+  if (entityMatch) {
+    const entity = (id: string, kind: "PRINCIPAL" | "SME", name: string, sector: string) => ({
+      id,
+      kind,
+      name: `${name} (exemple)`,
+      rccm: "CD/KZI/RCCM/EXEMPLE",
+      nif: "EXEMPLE",
+      arspNumber: "",
+      sector,
+      territory: "Kolwezi, Lualaba",
+      ownerId: activeProfile.id,
+      isBlocked: false,
+      blockedReason: "",
+      createdAt: "2026-09-01T08:00:00Z",
+      updatedAt: "2026-09-01T08:00:00Z",
     });
+    const entities = [
+      entity("ent-nzuri", "PRINCIPAL", "Nzuri Cuivre & Cobalt SA", "Extraction et hydrométallurgie cuivre-cobalt"),
+      entity("ent-tshikala", "SME", "Tshikala Services & Maintenance SARL", "Maintenance industrielle & usinage"),
+    ];
+    if (!entityMatch[1]) return NextResponse.json({ data: entities });
+    const found = entities.find((e) => e.id === entityMatch[1]) ?? entities[0]!;
+    return NextResponse.json({ data: { ...found, beneficialOwners: [], rseDotations: [], evaluations: [], decisions: [] } });
   }
   if (norm === "/arbitrage/seuils") {
-    return NextResponse.json({
-      data: {
-        active: {
-          id: "thresh-01",
-          version: "v1.0",
-          lsoMinPcl: 70,
-          lsoMinIiac: 70,
-          lsoMinIac: 65,
-          createdAt: "2026-01-15T00:00:00Z",
-        },
-        history: [],
-      },
-    });
+    const active = {
+      id: "thresh-01",
+      version: 1,
+      isActive: true,
+      classAMin: "80",
+      classBMin: "60",
+      classCMin: "40",
+      iiacRejectBelow: "35",
+      iiacClearFrom: "60",
+      iacVetoBelow: "40",
+      discordanceMinGap: "20",
+      lsoWeightPcl: "0.6",
+      lsoWeightIac: "0.4",
+      rseMaxDelayMonths: 6,
+      rseZeroedPclPillar: "",
+      note: "Seuils d'exemple (mode hors-ligne), sans valeur officielle",
+      createdById: null,
+      createdAt: "2026-01-15T00:00:00Z",
+    };
+    return NextResponse.json({ data: { active, history: [active] } });
   }
   if (norm.startsWith("/arbitrage/index/apercu") || norm.startsWith("/arbitrage/index/activation")) {
     return NextResponse.json({
@@ -411,9 +402,6 @@ export function handleDashboardMockRequest(
   }
   if (norm.startsWith("/arbitrage") || norm.startsWith("/collecte")) {
     return NextResponse.json({ data: [] });
-  }
-  if (norm === "/doleances/statistiques") {
-    return NextResponse.json({ data: { total: 14, open: 3, inProgress: 4, resolved: 7 } });
   }
   if (norm.startsWith("/doleances")) {
     return NextResponse.json({ data: [] });
@@ -433,17 +421,12 @@ export function handleDashboardMockRequest(
       },
     });
   }
-  if (norm.startsWith("/kyu/tableau-de-bord")) {
-    return NextResponse.json({
-      data: { pending: 12, inReview: 5, validated: 148, rejected: 7, daily: [] },
-    });
-  }
   if (norm.startsWith("/kyu")) {
     return NextResponse.json({ data: [] });
   }
 
   // 6. Suivi Incubateur & Jurys (/suivi-memoire, /suivi-pme, /suivi-jurys, /jurys)
-  if (norm.startsWith("/suivi-memoire/indicateurs") || norm.startsWith("/admin/suivis/indicateurs")) {
+  if (norm.startsWith("/admin/suivis/indicateurs")) {
     return NextResponse.json({
       data: {
         activeFollowUps: 84,
@@ -473,16 +456,6 @@ export function handleDashboardMockRequest(
           ],
         },
       },
-    });
-  }
-  if (norm.startsWith("/suivi-pme/indicateurs")) {
-    return NextResponse.json({
-      data: { totalPme: 46, activePlans: 32, attestationsIssued: 18, pendingAttestations: 9, alertsCount: 3 },
-    });
-  }
-  if (norm.startsWith("/suivi-jurys/apercu")) {
-    return NextResponse.json({
-      data: { totalSessions: 6, upcomingSessions: 2, dossiersToReview: 24, completedDecisions: 41 },
     });
   }
   if (
@@ -520,7 +493,7 @@ export function handleDashboardMockRequest(
     return NextResponse.json({ data: [] });
   }
 
-  // 8. Registre de PropriÃ©tÃ© RÃ©elle (/registre)
+  // 8. Registre de Propriété Réelle (/registre)
   if (norm === "/registre/contexte") {
     return NextResponse.json({
       data: { role: activeProfile.role, canValidate: true, canManageAgents: true },
@@ -541,16 +514,21 @@ export function handleDashboardMockRequest(
     return NextResponse.json({ data: [] });
   }
 
-  // 9. Sujets, ComitÃ© Technique, DÃ©tenteur, RÃ©serve IngÃ©nieurs, Institution
-  if (norm === "/tableau-de-bord/institution/indicateurs") {
+  // 9. Sujets, Comité Technique, Détenteur, Réserve Ingénieurs, Institution
+  if (norm === "/institution/type") {
+    const buyer = activeProfile.role === "PUBLIC_BUYER";
     return NextResponse.json({
-      data: { guichetsCount: 12, subjectsCount: 464, smesCount: 138, studentsCount: 860 },
+      data: {
+        institutionType: buyer ? "ACHETEUR_PUBLIC" : "AUTORITE",
+        label: `${activeProfile.fullName} (exemple)`,
+        validated: true,
+        buyerTools: buyer,
+        tools: ["Consultation des indicateurs (exemple)"],
+        notice: "Le calculateur TCO est réservé aux acheteurs publics validés.",
+      },
     });
   }
-  if (norm === "/institution/type") {
-    return NextResponse.json({ data: { type: "MINISTERE", verified: true, label: activeProfile.fullName } });
-  }
-  if (norm === "/detenteur/profil" || norm === "/detenteur/vue-ensemble") {
+  if (norm === "/detenteur/profil") {
     return NextResponse.json({
       data: {
         organization: activeProfile.fullName,
@@ -563,164 +541,11 @@ export function handleDashboardMockRequest(
   if (norm === "/detenteur/accord-confidentialite") {
     return NextResponse.json({ data: { accepted: true, acceptedAt: "2026-09-10T10:00:00Z", version: "2026.1" } });
   }
-  if (norm === "/pme/sujets/profil") {
-    return NextResponse.json({ data: { declaredCount: 2, maxAllowed: 5, capacities: [] } });
-  }
-  const routageMatch = norm.match(/^\/sujets-routage\/(etudiant|chercheur|professeur|centre-recherche|guichet|partenaire)/);
-  if (routageMatch) {
-    const espace = routageMatch[1]!;
-    return NextResponse.json({
-      data: {
-        espace,
-        elargi: false,
-        regle: "Sujets alignÃ©s sur vos domaines et votre niveau d'Ã©tudes (mode hors-ligne).",
-        profil: {
-          domaines: [{ value: "mines", label: "Mines & HydromÃ©tallurgie" }],
-          niveaux: [{ value: "M2", label: "Master 2" }],
-          source: "profil",
-          manquants: [],
-          ficheHref: "/registration/fiche",
-        },
-        items: [
-          {
-            id: "suj-001",
-            sujetId: "suj-001",
-            code: "GCL-MIN-042",
-            titre: "RÃ©cupÃ©ration hydromÃ©tallurgique du cobalt Ã  partir des rejets de Kolwezi",
-            recueil: "Recueil 2026 â€” Mines & MÃ©tallurgie",
-            filiere: "hydrometallurgie",
-            filiereLabel: "HydromÃ©tallurgie",
-            guichetCode: "GCL-MIN",
-            guichet: { id: "g-min", code: "GCL-MIN", name: "Mines, MÃ©tallurgie & MatÃ©riaux", isSensitive: false },
-            province: "Lualaba",
-            nature: "PROTOTYPE_PILOTE",
-            niveau: "MOYEN",
-            apportUsd: 15000,
-            porteursCode: "ETU-M2",
-            domaines: ["HydromÃ©tallurgie", "GÃ©nie des ProcÃ©dÃ©s"],
-            niveauxAdmis: ["M2", "ING5", "DOCTORANT"],
-            institutionRequise: false,
-            horsLigne: false,
-            statut: "PUBLIE",
-            statutLabel: "PubliÃ©",
-            phase: "FINANCE_OUVERT",
-            phaseLabel: "Financement ouvert",
-            publie: true,
-            score: 92,
-            raisons: [
-              { code: "domain", label: "Correspondance domaine", points: 50 },
-              { code: "level", label: "Niveau Ã©ligible", points: 42 },
-            ],
-            eligible: true,
-            motif: null,
-            horsLigneMessage: null,
-            trl: "TRL 4",
-            actions: {
-              candidater: true,
-              suivre: true,
-              ENCADRER: true,
-              PORTER: true,
-              CO_PORTER: true,
-              ACCUEILLIR_ESSAIS: true,
-              CONTRIBUER: true,
-            },
-            etat: { suivi: false, appuis: [], candidature: null },
-          },
-          {
-            id: "suj-002",
-            sujetId: "suj-002",
-            code: "GCL-CEIDA-018",
-            titre: "Micro-rÃ©seau solaire hybride pour unitÃ© artisanale de transformation agricole",
-            recueil: "Recueil 2026 â€” Ã‰nergies & NumÃ©rique",
-            filiere: "energie_solaire",
-            filiereLabel: "Ã‰nergie Solaire",
-            guichetCode: "GCL-CEIDA",
-            guichet: { id: "g-ceida", code: "GCL-CEIDA", name: "Ã‰nergie, Ã‰lectrification & NumÃ©rique", isSensitive: false },
-            province: "Haut-Katanga",
-            nature: "ETUDE",
-            niveau: "LEGER",
-            apportUsd: 8500,
-            porteursCode: "ETU-M2",
-            domaines: ["Ã‰nergie", "GÃ©nie Ã‰lectrique"],
-            niveauxAdmis: ["LICENCE", "M1", "M2"],
-            institutionRequise: false,
-            horsLigne: false,
-            statut: "PUBLIE",
-            statutLabel: "PubliÃ©",
-            phase: "VALIDE",
-            phaseLabel: "ValidÃ©",
-            publie: true,
-            score: 81,
-            raisons: [{ code: "open", label: "Guichet ouvert", points: 81 }],
-            eligible: true,
-            motif: null,
-            horsLigneMessage: null,
-            trl: "TRL 3",
-            actions: {
-              candidater: true,
-              suivre: true,
-              ENCADRER: true,
-              PORTER: true,
-              CO_PORTER: true,
-              ACCUEILLIR_ESSAIS: true,
-              CONTRIBUER: true,
-            },
-            etat: { suivi: false, appuis: [], candidature: null },
-          },
-        ],
-        total: 2,
-        page: 1,
-        pageSize: 24,
-        autresNiveaux: [],
-        guichets: [
-          { value: "GCL-MIN", label: "GCL-MIN â€” Mines & MÃ©tallurgie" },
-          { value: "GCL-CEIDA", label: "GCL-CEIDA â€” Ã‰nergies & NumÃ©rique" },
-        ],
-      },
-    });
-  }
-
-  if (norm === "/sujets/referentiels") {
-    return NextResponse.json({
-      data: {
-        filieres: [
-          { value: "MINES", label: "Mines et Métallurgie" },
-          { value: "ENERGIE", label: "Énergie et Numérique" },
-        ],
-        guichets: [
-          { value: "GCL-MIN", label: "GCL-MIN — Mines & Métallurgie", isSensitive: false },
-          { value: "GCL-CEIDA", label: "GCL-CEIDA — Énergies & Numérique", isSensitive: false },
-        ],
-        domaines: [
-          { value: "hydrometallurgie", label: "Hydrométallurgie" },
-          { value: "energie", label: "Énergie" },
-        ],
-        niveaux: [
-          { value: "M2", label: "Master 2" },
-          { value: "DOCTORANT", label: "Doctorat" },
-        ],
-        natures: [{ value: "APPLIQUE", label: "Recherche appliquée" }],
-        porteurs: [{ value: "ETUDIANT", label: "Étudiant / Chercheur" }],
-        recueils: [{ value: "RECUEIL_2026", label: "Recueil 2026" }],
-        statuts: [
-          { value: "PUBLIE", label: "Publié" },
-          { value: "BROUILLON", label: "Brouillon" },
-          { value: "EN_VALIDATION", label: "En validation" },
-        ],
-        phases: [{ value: "PHASE_1", label: "Phase 1" }],
-        niveauxEtudes: [{ value: "M2", label: "Master 2" }],
-        provinces: ["Kinshasa", "Lualaba", "Haut-Katanga"],
-        questionnaire: [],
-        echeances: [{ value: "2026-12-31", label: "Fin décembre 2026" }],
-      },
-    });
-  }
-
-  if (norm.startsWith("/comite-technique") || norm.startsWith("/sujets") || norm.startsWith("/pme/sujets") || norm.startsWith("/detenteur") || norm.startsWith("/reserve-ingenieurs")) {
+  if (norm.startsWith("/detenteur") || norm.startsWith("/reserve-ingenieurs")) {
     return NextResponse.json({ data: [] });
   }
 
-  // 10. Ã‰coute, Signalements, Particuliers, Parrains, DCL, Documentaire
+  // 10. Écoute, Signalements, Particuliers, Parrains, DCL, Documentaire
   if (norm === "/ecoute/espace") {
     return NextResponse.json({
       data: {
@@ -728,9 +553,9 @@ export function handleDashboardMockRequest(
           phone: "0999 900 057",
           phoneHref: "tel:+243999900057",
           email: "ecoute@generationcontenulocal.cd",
-          availability: "du lundi au samedi de 8 h Ã  20 h (24 h/24 sur WhatsApp)",
-          danger: "En cas de danger immÃ©diat, contactez les urgences locales ou un proche de confiance.",
-          confidentiality: "Ã‰changes strictement confidentiels et cloisonnÃ©s : aucune information n'est transmise Ã  l'administration ou Ã  votre universitÃ©.",
+          availability: "du lundi au samedi de 8 h à 20 h (24 h/24 sur WhatsApp)",
+          danger: "En cas de danger immédiat, contactez les urgences locales ou un proche de confiance.",
+          confidentiality: "Échanges strictement confidentiels et cloisonnés : aucune information n'est transmise à l'administration ou à votre université.",
         },
         space: "ETUDIANT",
         canAskAdvice: true,
@@ -739,11 +564,11 @@ export function handleDashboardMockRequest(
           {
             id: "ws-ecoute-01",
             kind: "WORKSHOP",
-            title: "GÃ©rer le stress et la charge de travail du mÃ©moire-projet",
-            description: "Atelier animÃ© par les psychologues et assistants sociaux de la cellule d'Ã©coute.",
+            title: "Gérer le stress et la charge de travail du mémoire-projet",
+            description: "Atelier animé par les psychologues et assistants sociaux de la cellule d'écoute.",
             startsAt: "2026-12-05T14:00:00Z",
             durationMinutes: 90,
-            location: "En ligne (visioconfÃ©rence sÃ©curisÃ©e)",
+            location: "En ligne (visioconférence sécurisée)",
             capacity: 30,
             status: "OPEN",
             registered: false,
@@ -755,14 +580,8 @@ export function handleDashboardMockRequest(
       },
     });
   }
-  if (norm === "/ecoute/statistiques") {
-    return NextResponse.json({ data: { openRequests: 4, workshopsCount: 3, counselorsCount: 8 } });
-  }
   if (norm === "/signalements/bilan") {
     return NextResponse.json({ data: { total: 6, open: 2, closed: 4 } });
-  }
-  if (norm === "/particulier/tableau-de-bord" || norm === "/parrain/tableau-de-bord") {
-    return NextResponse.json({ data: { activeProjects: 2, mentorships: 3, totalContributionsUsd: 1500 } });
   }
   if (
     norm.startsWith("/ecoute") ||
@@ -882,67 +701,7 @@ export function handleDashboardMockRequest(
     return NextResponse.json({ data: [] });
   }
 
-  // 12. Admin & Listes paginées (/admin/sujets, /admin/classeurs, etc.)
-  if (norm.startsWith("/admin/sujets?") || norm === "/admin/sujets") {
-    return NextResponse.json({ data: { items: [], total: 0, page: 1, pageSize: 50, parStatut: {} } });
-  }
-  if (norm.startsWith("/admin/sujets-suivi/synthese")) {
-    return NextResponse.json({
-      data: {
-        synthese: {
-          parStatut: [
-            { statut: "VALIDE", libelle: "Validé", nombre: 5, part: 42 },
-            { statut: "VALIDE_PROGRAMME", libelle: "Validé par le Programme", nombre: 3, part: 25 },
-            { statut: "A_VALIDER", libelle: "À valider", nombre: 4, part: 33 },
-          ],
-          total: 12,
-          partValideeProgramme: 67,
-          lettresInteret: 5,
-          parGuichet: [
-            { guichet: "MIN", cahiers: 7, valides: 5, apportEngageUsd: 120000, apportTotalUsd: 160000 },
-            { guichet: "CEIDA", cahiers: 5, valides: 3, apportEngageUsd: 60000, apportTotalUsd: 90000 },
-          ],
-          totauxGuichets: { cahiers: 12, valides: 8, apportEngageUsd: 180000, apportTotalUsd: 250000 },
-          sujetsPortesEntreprise: 4,
-          participationConvenueUsd: "180 000",
-          portefeuilles: [],
-        },
-      },
-    });
-  }
-  if (norm.startsWith("/admin/sujets-suivi/indicateurs")) {
-    return NextResponse.json({
-      data: {
-        indicateurs: {
-          total: 12,
-          parStatut: [],
-          parPhase: [],
-          parStatutSuivi: [],
-          parGuichet: [],
-          parProvince: [],
-          invitations: {
-            destinataires: 25,
-            aEnvoyer: 2,
-            envoyees: 20,
-            echecs: 0,
-            opposition: 0,
-            relances: 3,
-            consultees: 14,
-            utilisees: 8,
-            repondues: 6,
-            tauxConsultation: 70,
-            tauxReponse: 30,
-          },
-        },
-      },
-    });
-  }
-  if (norm.startsWith("/admin/sujets-suivi")) {
-    return NextResponse.json({ data: { items: [], total: 0 } });
-  }
-  if (norm.startsWith("/admin/sujets-campagnes")) {
-    return NextResponse.json({ data: { items: [], total: 0 } });
-  }
+  // Admin & listes paginées
   if (norm.startsWith("/admin/manifeste/signatures")) {
     return NextResponse.json({ data: { counts: { PENDING: 0, VALIDATED: 12, REJECTED: 0 }, items: [] } });
   }

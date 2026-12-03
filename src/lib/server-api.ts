@@ -1,5 +1,7 @@
 import { cookies, headers } from "next/headers";
 import { isBackendReachable } from "@/lib/offline-mock/backend-probe";
+import { MOCK_PROBLEMS } from "@/lib/offline-mock/problems-mocks";
+import { isSujetsPath } from "@/lib/offline-mock/sujets-closed";
 
 /**
  * Appels a l'API Django depuis les Server Components. Le navigateur passe par
@@ -19,6 +21,14 @@ export class ServerApiNotFound extends Error {}
 export async function serverApi<T>(path: string): Promise<T> {
   // La sonde n'est meme pas lancee en production.
   if (process.env.NODE_ENV !== "production" && !(await isBackendReachable())) {
+    if (isSujetsPath(path)) throw new ServerApiNotFound(path);
+    if (path.startsWith("/tco/verification/")) {
+      // Charge a la demande : ce module embarque les gros jeux de calcul TCO.
+      const { findTcoMockVerification } = await import("@/lib/offline-mock/tco-handler");
+      const found = findTcoMockVerification(path.slice("/tco/verification/".length));
+      if (!found) throw new ServerApiNotFound(path);
+      return found as unknown as T;
+    }
     return getOfflineMockData<T>(path);
   }
 
@@ -38,8 +48,13 @@ export async function serverApi<T>(path: string): Promise<T> {
 }
 
 function getOfflineMockData<T>(path: string): T {
+  if (path.startsWith("/problematiques")) {
+    const guichetId = new URLSearchParams(path.split("?")[1]).get("guichetId");
+    return MOCK_PROBLEMS.filter((p) => !guichetId || p.guichetId === guichetId) as unknown as T;
+  }
+
   if (path.startsWith("/guichets")) {
-    return [
+    const guichets = [
       {
         id: "g-ceida",
         code: "GCL-CEIDA",
@@ -86,10 +101,15 @@ function getOfflineMockData<T>(path: string): T {
         resources: [],
         problems: [],
       },
-    ] as unknown as T;
+    ];
+    const slug = path.split("?")[0]!.split("/")[2];
+    if (!slug) return guichets as unknown as T;
+    const found = guichets.find((g) => g.slug === slug);
+    if (!found) throw new ServerApiNotFound(path);
+    return found as unknown as T;
   }
 
-  if (path.startsWith("/fiches/guichets")) {
+  if (path === "/fiches/guichets") {
     return [
       {
         code: "GCL-CEIDA",
@@ -113,7 +133,7 @@ function getOfflineMockData<T>(path: string): T {
   }
 
   if (path.startsWith("/articles") || path.startsWith("/actualites")) {
-    return [
+    const articles = [
       {
         id: "art-01",
         slug: "lancement-officiel-gcl-2026",
@@ -124,10 +144,23 @@ function getOfflineMockData<T>(path: string): T {
         author: { fullName: "Équipe GCL" },
         category: { name: "Actualités du programme" },
       },
-    ] as unknown as T;
+    ];
+    const slug = path.split("?")[0]!.split("/")[2];
+    if (!slug) return articles as unknown as T;
+    const article = articles.find((a) => a.slug === slug);
+    if (!article) throw new ServerApiNotFound(path);
+    return article as unknown as T;
   }
 
-  if (path.startsWith("/projects/events")) {
+  if (path.startsWith("/appels-d-offres")) return [] as unknown as T;
+
+  if (path.startsWith("/evenements/")) {
+    const found = getOfflineMockData<{ events: { id: string }[] }>("/evenements").events.find((e) => path === `/evenements/${e.id}`);
+    if (!found) throw new ServerApiNotFound(path);
+    return found as unknown as T;
+  }
+
+  if (/^\/(projects\/events|evenements)(\?|$)/.test(path)) {
     return {
       events: [
         {
@@ -151,7 +184,8 @@ function getOfflineMockData<T>(path: string): T {
     } as unknown as T;
   }
 
-  return {} as T;
+  // Route sans donnees de demonstration : la page appelante affiche son etat « indisponible ».
+  throw new Error(`Mode hors ligne : aucune donnée pour ${path}`);
 }
 
 // --- Formes renvoyees par les routes publiques ---------------------------------

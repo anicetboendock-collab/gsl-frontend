@@ -9,6 +9,10 @@ import { MOCK_PROFILE_COOKIE_NAME } from "./backend-probe";
 import { handleTcoMockRequest } from "./tco-handler";
 import { handleDashboardMockRequest } from "./dashboard-mocks";
 import { handleElleFournitMockRequest } from "./elle-fournit-mocks";
+import { dclMockData } from "./dcl-mocks";
+import { MOCK_PROBLEMS } from "./problems-mocks";
+import { hasNoOfflineData, unavailableBody } from "./unavailable";
+import { isSujetsPath, sujetsClosedBody } from "./sujets-closed";
 
 export function getSelectedMockProfile(req: NextRequest): MockProfileEntry {
   const cookieVal = req.cookies.get(MOCK_PROFILE_COOKIE_NAME)?.value;
@@ -26,6 +30,21 @@ export function handleMockApiRequest(
   bodyText?: string,
 ): NextResponse {
   const norm = pathname.replace(/^\/api\/v1/, "");
+
+  const query = req.nextUrl?.searchParams ?? new URLSearchParams();
+
+  // Module Sujets fermé : même réponse que l'API quand SUJETS_ENABLED est faux.
+  if (isSujetsPath(norm)) return NextResponse.json(sujetsClosedBody, { status: 404 });
+
+  if (method === "GET" && hasNoOfflineData(norm)) return NextResponse.json(unavailableBody, { status: 503 });
+
+  // Foi et Prospérité : lectures `/dcl/*` (données d'exemple) ; une route inconnue répond « introuvable ».
+  if (norm.startsWith("/dcl/") && method === "GET") {
+    const data = dclMockData(norm, query, activeProfile.role, activeProfile.fullName);
+    return data === null
+      ? NextResponse.json({ error: { code: "NOT_FOUND", message: "Donnée non disponible en mode hors ligne." } }, { status: 404 })
+      : NextResponse.json({ data });
+  }
 
   // Health
   if (norm === "/health") {
@@ -71,7 +90,7 @@ export function handleMockApiRequest(
       message: `Connexion réussie (mode hors-ligne : profil ${matched.label})`,
     });
 
-    res.cookies.set(MOCK_PROFILE_COOKIE_NAME, matched.role, {
+    res.cookies.set(MOCK_PROFILE_COOKIE_NAME, matched.id, {
       path: "/",
       maxAge: 86400 * 7,
       sameSite: "lax",
@@ -104,7 +123,7 @@ export function handleMockApiRequest(
       message: `Profil basculé vers ${matched.label}`,
     });
 
-    res.cookies.set(MOCK_PROFILE_COOKIE_NAME, matched.role, {
+    res.cookies.set(MOCK_PROFILE_COOKIE_NAME, matched.id, {
       path: "/",
       maxAge: 86400 * 7,
       sameSite: "lax",
@@ -421,7 +440,7 @@ export function handleMockApiRequest(
   }
 
   // Calculateurs TCO & Viabilité (schémas et résultats exacts du moteur Python backend)
-  const tcoResponse = handleTcoMockRequest(norm, method, activeProfile, bodyText);
+  const tcoResponse = handleTcoMockRequest(norm, method, activeProfile, bodyText, query);
   if (tcoResponse) return tcoResponse;
 
   // Candidatures (liste et détail)
@@ -470,58 +489,17 @@ export function handleMockApiRequest(
 
   // Problématiques (liste et détail)
   if (norm.startsWith("/problematiques")) {
-    const mockProblems = [
-      {
-        id: "prob-01",
-        title: "Traitement et valorisation des boues résiduelles de cobalt",
-        status: "PUBLISHED",
-        confidentiality: "PUBLIC",
-        description: "Recherche d'un procédé de récupération hydrométallurgique à faible empreinte carbone et coût maîtrisé.",
-        challenge: "Récupérer au moins 75 % du cobalt résiduel sans réactifs importés coûteux.",
-        constraints: "Température ambiante ou modérée, effluents neutralisés conformes aux normes environnementales RDC.",
-        deliverables: "Note de procédé, essais laboratoire sur 50 kg d'échantillon, étude technico-économique.",
-        requiredSkills: ["Hydrométallurgie", "Lixiviation", "Chimie minérale"],
-        budgetIndicative: 18000,
-        deadline: "2026-12-31",
-        location: "Kolwezi, Lualaba",
-        createdAt: "2026-06-01T09:00:00Z",
-        guichetId: "g-min",
-        guichet: { id: "g-min", code: "GCL-MIN", name: "Mines et Métallurgie", slug: "gcl-min", sector: "Mines & Métallurgie" },
-        company: { id: "comp-01", name: "Nzuri Cuivre & Cobalt SA" },
-        documents: [],
-      },
-      {
-        id: "prob-02",
-        title: "Conservation solaire post-récolte du maïs en milieu tropical humide",
-        status: "PUBLISHED",
-        confidentiality: "PUBLIC",
-        description: "Conception de silos ventilés à énergie photovoltaïque décentralisée pour coopératives agricoles.",
-        challenge: "Maintenir le taux d'humidité sous 13 % pendant 6 mois sans raccordement au réseau électrique.",
-        constraints: "Matériaux disponibles localement (tôle galvanisée, briques stabilisées, capteurs solaires).",
-        deliverables: "Plans mécaniques, prototype 2 tonnes, guide de maintenance pour coopératives.",
-        requiredSkills: ["Génie Thermique", "Énergie Solaire", "Agro-industrie"],
-        budgetIndicative: 12000,
-        deadline: "2026-11-30",
-        location: "Lubumbashi, Haut-Katanga",
-        createdAt: "2026-06-15T10:00:00Z",
-        guichetId: "g-agro",
-        guichet: { id: "g-agro", code: "GCL-AGRO", name: "Agro-industrie", slug: "gcl-agro", sector: "Agro-industrie" },
-        company: { id: "comp-02", name: "Katanga Agro-Industrie SARL" },
-        documents: [],
-      },
-    ];
     const probDetailMatch = norm.match(/^\/problematiques\/([^/]+)$/);
     if (probDetailMatch) {
-      const found = mockProblems.find((p) => p.id === probDetailMatch[1]) ?? mockProblems[0]!;
+      const found = MOCK_PROBLEMS.find((p) => p.id === probDetailMatch[1]) ?? MOCK_PROBLEMS[0]!;
       return NextResponse.json({ data: found });
     }
-    return NextResponse.json({ data: mockProblems });
+    return NextResponse.json({ data: MOCK_PROBLEMS });
   }
 
   // Guichets
   if (norm.startsWith("/guichets")) {
-    return NextResponse.json({
-      data: [
+    const guichets = [
         {
           id: "g-ceida",
           code: "GCL-CEIDA",
@@ -549,8 +527,13 @@ export function handleMockApiRequest(
           callStatus: "OPEN",
           _count: { applications: 95, projects: 32, problems: 12 },
         },
-      ],
-    });
+    ];
+    const wanted = norm.split("/")[2];
+    if (!wanted) return NextResponse.json({ data: guichets });
+    const found = guichets.find((g) => g.id === wanted || g.slug === wanted);
+    return found
+      ? NextResponse.json({ data: { ...found, subGuichets: [], resources: [], problems: [] } })
+      : NextResponse.json(unavailableBody, { status: 503 });
   }
 
   // Registre de la propriété réelle (Partie F)
@@ -637,7 +620,10 @@ export function handleMockApiRequest(
   const dashboardResponse = handleDashboardMockRequest(norm, method, activeProfile);
   if (dashboardResponse) return dashboardResponse;
 
-  // Réponse générique pour toutes les autres routes API GET/POST
+  // Lecture sans données de démonstration : « indisponible » plutôt qu'un objet qui n'a pas la forme attendue.
+  if (method === "GET") return NextResponse.json(unavailableBody, { status: 503 });
+
+  // Écritures : accusé de réception fictif.
   return NextResponse.json({
     data: {
       success: true,

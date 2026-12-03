@@ -34,6 +34,69 @@ const MOCK_EXCHANGE_RATE = {
   createdAt: "2026-11-26T08:00:00Z",
 };
 
+/** Empreinte fictive de 64 caractères hexadécimaux (forme d'un SHA-256), stable pour un dossier d'exemple. */
+const exampleFingerprint = (id: string) => `e${id.slice(-3)}`.padEnd(8, "0").repeat(8);
+
+/** Porteurs possibles d'un dossier selon l'outil. */
+const OWNER_ROLES: Record<string, string[]> = {
+  ETU: ["STUDENT", "RESEARCHER"],
+  PME: ["SME"],
+  DO: ["PRINCIPAL", "COMPANY"],
+};
+
+const MOCK_PARAMETERS = {
+  id: "params-v1",
+  version: 1,
+  isActive: true,
+  createdBy: null,
+  createdByName: "Administration (exemple)",
+  createdAt: "2026-09-01T00:00:00Z",
+  note: "Paramètres d'exemple (mode hors-ligne), sans valeur officielle",
+  values: {
+    factors: Array.from({ length: 10 }, (_, i) => ({ key: `f${i + 1}`, label: `Surcoût d'importation f${i + 1} (exemple)`, lo: 1, hi: 5, source: "Exemple", note: "" })),
+    localRisks: Array.from({ length: 4 }, (_, i) => ({ key: `r${i + 1}`, label: `Risque local r${i + 1} (exemple)`, lo: 1, hi: 4, source: "Exemple", note: "" })),
+    ivpThreshold: 0.7,
+    ivpBonusCoefficient: 5,
+    nonResidentWithholding: 14,
+    defaultUncertainty: 10,
+    defaultLearningRate: 90,
+    etuRiskDiscount: { lo: 10, hi: 30 },
+  },
+};
+
+/** Vérification publique d'une empreinte : `null` si elle ne correspond à aucun dossier d'exemple. */
+export function findTcoMockVerification(fingerprint: string) {
+  const d = MOCK_DOSSIERS.find((x) => exampleFingerprint(x.id) === fingerprint.toLowerCase());
+  if (!d) return null;
+  const signed = d.status !== "DRAFT";
+  return {
+    fingerprint: exampleFingerprint(d.id),
+    tool: d.tool,
+    toolLabel: d.toolLabel,
+    tab: d.tab,
+    tabLabel: d.tabLabel,
+    version: 1,
+    signed,
+    signedAt: d.submittedAt,
+    signerName: signed ? `${d.ownerName} (exemple)` : null,
+    status: d.status,
+  };
+}
+
+/** Droits d'un profil sur un dossier : le porteur modifie un brouillon, le Jury Spécial décide d'un dossier soumis. */
+function dossierRights(dossier: { tool: string; status: string }, role: string) {
+  const owner = (OWNER_ROLES[dossier.tool] ?? []).includes(role);
+  const editable = owner && (dossier.status === "DRAFT" || dossier.status === "CHANGES_REQUESTED");
+  return {
+    canEdit: editable,
+    canSubmit: editable,
+    canComment: true,
+    canDecide: role === "JURY" && dossier.status === "SUBMITTED",
+    canShare: owner && dossier.tool === "PME",
+    sharedWithMe: !owner && dossier.tool === "PME" && (OWNER_ROLES.DO ?? []).includes(role),
+  };
+}
+
 const MOCK_DOSSIERS = [
   {
     id: "11111111-1111-4111-8111-111111111101",
@@ -90,11 +153,13 @@ export function handleTcoMockRequest(
   method: string,
   activeProfile: MockProfileEntry,
   bodyText?: string,
+  query: URLSearchParams = new URLSearchParams(),
 ): NextResponse | null {
   if (!norm.startsWith("/tco")) return null;
 
   // 1. Liste des outils accessibles selon le profil
   if (norm === "/tco/outils") {
+    const allowed = Object.keys(OWNER_ROLES).filter((tool) => (OWNER_ROLES[tool] ?? []).includes(activeProfile.role));
     return NextResponse.json({
       data: [
         {
@@ -121,7 +186,7 @@ export function handleTcoMockRequest(
             { tab: "service", label: "Service ou consultance" },
           ],
         },
-      ],
+      ].filter((t) => activeProfile.role === "ADMIN" || allowed.includes(t.tool)),
     });
   }
 
@@ -184,27 +249,17 @@ export function handleTcoMockRequest(
     });
   }
 
-  // 5. Paramètres de référence
+  // 5. Paramètres de référence (liste des versions, la première est active)
   if (norm === "/tco/parametres") {
-    return NextResponse.json({
-      data: {
-        active: {
-          id: "params-v1",
-          version: 1,
-          isActive: true,
-          createdAt: "2026-09-01T00:00:00Z",
-          note: "Paramètres officiels v1 (mode hors-ligne)",
-          values: {
-            ivp_threshold: 0.7,
-            ivp_bonus_coefficient: 5,
-            non_resident_withholding: 14,
-            default_uncertainty: 10,
-            default_learning_rate: 90,
-          },
-        },
-        history: [],
-      },
-    });
+    return NextResponse.json({ data: method === "POST" ? MOCK_PARAMETERS : [MOCK_PARAMETERS] });
+  }
+
+  const verification = norm.match(/^\/tco\/verification\/([^/]+)$/);
+  if (verification) {
+    const found = findTcoMockVerification(verification[1]!);
+    return found
+      ? NextResponse.json({ data: found })
+      : NextResponse.json({ error: { code: "NOT_FOUND", message: "Empreinte inconnue du mode hors ligne." } }, { status: 404 });
   }
 
   // 6. Liste des dossiers TCO
@@ -241,7 +296,7 @@ export function handleTcoMockRequest(
               currency: (body.currency as string) ?? "USD",
               exchangeRate: MOCK_EXCHANGE_RATE,
               paramsVersion: 1,
-              fingerprint: "mock-sha256-fingerprint-001",
+              fingerprint: exampleFingerprint("11111111-1111-4111-8111-111111111199"),
               changesCount: 0,
               signature: null,
               hypotheses: body.hypotheses ?? bundle.form.blank,
@@ -261,13 +316,25 @@ export function handleTcoMockRequest(
             canEdit: true,
             canSubmit: true,
             canComment: true,
-            canDecide: activeProfile.role === "JURY" || activeProfile.role === "ADMIN",
+            canDecide: false,
             canShare: tool === "PME",
             shares: [],
           },
         });
       }
-      return NextResponse.json({ data: MOCK_DOSSIERS });
+      const scope = query.get("scope") ?? "own";
+      const status = query.get("status");
+      const role = activeProfile.role;
+      if (scope === "jury" && role !== "JURY" && role !== "ADMIN") {
+        return NextResponse.json({ error: { code: "FORBIDDEN", message: "Réservé au Jury Spécial et à l'administration." } }, { status: 403 });
+      }
+      const visible = MOCK_DOSSIERS.filter((d) => {
+        if (scope === "jury") return d.status !== "DRAFT";
+        if (scope === "supervised") return d.tool === "ETU";
+        if (scope === "shared") return d.tool === "PME" && (OWNER_ROLES.DO ?? []).includes(role);
+        return (OWNER_ROLES[d.tool] ?? []).includes(role);
+      }).filter((d) => !status || d.status === status);
+      return NextResponse.json({ data: visible });
     }
 
     const dossierId = idMatch[1]!;
@@ -277,6 +344,17 @@ export function handleTcoMockRequest(
     const vKey = dossier.tool === "ETU" ? "bien" : "default";
     const calc = bundle.calcs[vKey] ?? Object.values(bundle.calcs)[0]!;
     const ex = bundle.form.examples[vKey] ?? bundle.form.blank;
+
+    const signature = dossier.submittedAt
+      ? {
+          versionNumber: 1,
+          signerName: `${dossier.ownerName} (exemple)`,
+          signerOrganisation: dossier.ownerName,
+          signedAt: dossier.submittedAt,
+          fingerprint: exampleFingerprint(dossier.id),
+          declaration: "Déclaration d'exemple (mode hors-ligne).",
+        }
+      : null;
 
     const fullVersion = {
       id: `ver-${dossier.id}-1`,
@@ -289,9 +367,9 @@ export function handleTcoMockRequest(
       currency: "USD",
       exchangeRate: MOCK_EXCHANGE_RATE,
       paramsVersion: 1,
-      fingerprint: "a1b2c3d4e5f60708090a0b0c0d0e0f10",
+      fingerprint: exampleFingerprint(dossier.id),
       changesCount: 0,
-      signature: null,
+      signature,
       hypotheses: ex,
       finances: bundle.form.financesDefault,
       results: {
@@ -305,8 +383,12 @@ export function handleTcoMockRequest(
       changes: [],
     };
 
-    if (subPath === "/versions") {
+    if (subPath === "/versions" && method === "GET") {
       return NextResponse.json({ data: [fullVersion] });
+    }
+    if (subPath === "/comparer") {
+      const side = { number: 1, createdAt: dossier.createdAt, authorName: dossier.ownerName, note: fullVersion.note, paramsVersion: 1, fingerprint: fullVersion.fingerprint };
+      return NextResponse.json({ data: { a: side, b: side, hypotheses: [], unchangedCount: 0, results: [] } });
     }
     if (subPath.startsWith("/versions/")) {
       return NextResponse.json({ data: fullVersion });
@@ -318,16 +400,15 @@ export function handleTcoMockRequest(
     return NextResponse.json({
       data: {
         ...dossier,
-        ownerId: activeProfile.id,
+        ownerId: (OWNER_ROLES[dossier.tool] ?? []).includes(activeProfile.role) ? activeProfile.id : dossier.ownerId,
         versionsCount: 1,
         latestVersion: fullVersion,
-        signatures: [],
-        reviews: [],
-        canEdit: true,
-        canSubmit: true,
-        canComment: true,
-        canDecide: activeProfile.role === "JURY" || activeProfile.role === "ADMIN",
-        canShare: dossier.tool === "PME",
+        signatures: signature ? [signature] : [],
+        reviews:
+          dossier.status === "ACCEPTED"
+            ? [{ versionNumber: 1, decision: "ACCEPT", comment: "Avis d'exemple.", decidedByName: "Jury Spécial (exemple)", createdAt: dossier.updatedAt }]
+            : [],
+        ...dossierRights(dossier, activeProfile.role),
         shares: [],
       },
     });

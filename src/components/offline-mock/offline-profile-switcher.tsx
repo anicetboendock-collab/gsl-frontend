@@ -38,12 +38,13 @@ export function OfflineProfileSwitcher() {
 
   const currentRole = user?.roles[0]?.role;
   const currentProfile =
-    MOCK_PROFILES.find((p) => p.role === currentRole) ?? MOCK_PROFILES[0]!;
+    MOCK_PROFILES.find((p) => p.id === user?.id) ?? MOCK_PROFILES.find((p) => p.role === currentRole) ?? MOCK_PROFILES[0]!;
 
   async function handleSelectProfile(profile: MockProfileEntry) {
     setSwitching(true);
     try {
-      await apiClient.post("/auth/switch-profile", { role: profile.role });
+      // Identifiant du profil : plusieurs comptes de demonstration partagent le meme role.
+      await apiClient.post("/auth/switch-profile", { id: profile.id });
       invalidateSession();
       setOpen(false);
       // Redirige vers le dashboard du profil selectionne
@@ -58,7 +59,7 @@ export function OfflineProfileSwitcher() {
   const categories = Array.from(new Set(MOCK_PROFILES.map((p) => p.category)));
 
   return (
-    <div className="fixed bottom-4 right-4 z-[9999]">
+    <div className="fixed bottom-4 right-4 z-[9999] [body:has([aria-modal=true])_&]:hidden">
       <div className="relative">
         <button
           onClick={() => setOpen((prev) => !prev)}
@@ -81,7 +82,7 @@ export function OfflineProfileSwitcher() {
               className="fixed inset-0 z-40 bg-black/20"
               onClick={() => setOpen(false)}
             />
-            <div className="absolute bottom-12 right-0 z-50 flex max-h-[80vh] w-96 flex-col overflow-hidden rounded-2xl border border-border bg-surface p-0 shadow-2xl">
+            <div className="absolute bottom-12 right-0 z-50 flex max-h-[80vh] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-surface p-0 shadow-2xl">
               <div className="border-b border-border bg-amber-50/70 p-3.5">
                 <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
                   <ShieldAlert className="h-4 w-4 text-amber-600" />
@@ -102,7 +103,7 @@ export function OfflineProfileSwitcher() {
                     <div className="space-y-1">
                       {MOCK_PROFILES.filter((p) => p.category === category).map(
                         (profile) => {
-                          const isSelected = profile.role === currentRole;
+                          const isSelected = profile.id === currentProfile.id;
                           return (
                             <button
                               key={profile.id}

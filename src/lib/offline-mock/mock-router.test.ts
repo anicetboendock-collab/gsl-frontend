@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { NextRequest } from "next/server";
+import { handleMockApiRequest } from "./mock-router";
+import { findMockProfile } from "./profiles";
+
+async function call(path: string, role = "STUDENT", init: { method?: string; body?: string } = {}) {
+  const req = new NextRequest(`http://localhost:3000/api/v1${path}`);
+  const res = handleMockApiRequest(req.nextUrl.pathname, init.method ?? "GET", req, findMockProfile(role), init.body);
+  return { res, body: (await res.json()) as { data?: any; error?: { code: string } } }; // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+
+describe("mode hors ligne : formes des réponses", () => {
+  it("module Sujets fermé : 404 SUJETS_DISABLED", async () => {
+    for (const path of ["/sujets/referentiels", "/sujets-routage/etudiant", "/admin/sujets", "/pme/sujets/profil"]) {
+      const { res, body } = await call(path, "ADMIN");
+      expect(res.status).toBe(404);
+      expect(body.error?.code).toBe("SUJETS_DISABLED");
+    }
+  });
+
+  it("paramètres TCO en liste, empreintes de 64 caractères vérifiables", async () => {
+    expect(Array.isArray((await call("/tco/parametres", "ADMIN")).body.data)).toBe(true);
+    const detail = (await call("/tco/dossiers/11111111-1111-4111-8111-111111111102", "SME")).body.data;
+    const fingerprint: string = detail.latestVersion.fingerprint;
+    expect(fingerprint).toMatch(/^[0-9a-f]{64}$/);
+    expect((await call(`/tco/verification/${fingerprint}`)).body.data.signed).toBe(true);
+    expect((await call(`/tco/verification/${"0".repeat(64)}`)).res.status).toBe(404);
+  });
+
+  it("droits TCO cohérents : le Jury Spécial décide d'un dossier soumis sans le modifier, le porteur ne modifie qu'un brouillon", async () => {
+    const submitted = "/tco/dossiers/11111111-1111-4111-8111-111111111102";
+    expect((await call(submitted, "JURY")).body.data).toMatchObject({ canDecide: true, canEdit: false, canSubmit: false });
+    expect((await call(submitted, "SME")).body.data).toMatchObject({ canDecide: false, canEdit: false, canShare: true });
+    expect((await call("/tco/dossiers/11111111-1111-4111-8111-111111111101", "STUDENT")).body.data).toMatchObject({ canEdit: true, canDecide: false });
+    expect((await call("/tco/dossiers?scope=jury", "STUDENT")).res.status).toBe(403);
+  });
+
+  it("Foi et Prospérité : listes en tableaux, route inconnue introuvable", async () => {
+    expect((await call("/dcl/mes-communautes", "DCL_COMMUNITY")).body.data.length).toBeGreaterThan(0);
+    expect((await call("/dcl/eglises/egl-ex-1/membres", "DCL_COMMUNITY")).body.data.membresValides).toBeDefined();
+    expect((await call("/dcl/inconnue", "FIDELE")).res.status).toBe(404);
+  });
+
+  it("le changement de profil garde le compte choisi, pas seulement son rôle", async () => {
+    const { res } = await call("/auth/switch-profile", "ADMIN", { method: "POST", body: JSON.stringify({ id: "mock-student-2" }) });
+    expect(res.cookies.get("gcl_mock_profile")?.value).toBe("mock-student-2");
+    expect(findMockProfile("mock-student-2").id).toBe("mock-student-2");
+  });
+});
