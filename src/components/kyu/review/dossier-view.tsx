@@ -31,6 +31,7 @@ import {
 import { GATE_CODES, useAgent } from "@/components/kyu/review/agent-gate";
 import { ProtectedImage, ProtectedVideo } from "@/components/kyu/review/protected-media";
 import { ReadRow } from "@/components/kyu/journey/common";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /**
  * Ecran de verification (spec §8) : alertes en tete avec leur explication
@@ -641,7 +642,7 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
             <Button type="button" size="sm" variant="outline" onClick={() => openDialog("reassign")}>
               Réaffecter
             </Button>
-            {agents.error && <p className="text-xs text-danger">La liste des agents n&apos;a pas pu être chargée.</p>}
+            <AnnexError query={agents} message="La liste des agents n'a pas pu être chargée." />
           </div>
         )}
 
@@ -693,7 +694,7 @@ function SupervisorPanel({ d }: { d: KyuReviewerDossier }) {
             </option>
           ))}
         </Select>
-        {agents.error && <p className="mt-1 text-xs text-danger">La liste des agents n&apos;a pas pu être chargée.</p>}
+        <AnnexError query={agents} message="La liste des agents n'a pas pu être chargée." />
         {!agents.isLoading && !agents.error && approved.length === 0 && <p className="mt-1 text-xs text-muted-foreground">Aucun agent approuvé disponible.</p>}
       </FormModal>
       <KyuReasonModal

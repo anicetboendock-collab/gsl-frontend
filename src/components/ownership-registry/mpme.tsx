@@ -69,7 +69,7 @@ function MpmeOverview({ base }: { base: string }) {
   const file = useMyFile();
   const [busy, setBusy] = useState(false);
   if (file.isLoading) return <Skeleton className="h-64 w-full" />;
-  if (file.error) return <ErrorNote error={file.error} />;
+  if (file.error) return <ErrorNote error={file.error} onRetry={() => void file.refetch()} />;
   const data = file.data!;
   const start = async (nature: Nature) => {
     setBusy(true);
@@ -222,7 +222,7 @@ function MeasuresPanel({ file }: { file: MyFile }) {
 }
 
 export function MpmeDeclarationPage({ id, base = MPME_BASE }: { id: string; base?: string }) {
-  const { data, isLoading, error } = useQuery({ queryKey: ["propriete-reelle", "declaration", id], queryFn: async () => (await apiClient.get<Detail>(`/propriete-reelle/declarations/${id}`)).data! });
+  const { data, isLoading, error, refetch } = useQuery({ queryKey: ["propriete-reelle", "declaration", id], queryFn: async () => (await apiClient.get<Detail>(`/propriete-reelle/declarations/${id}`)).data! });
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
@@ -232,7 +232,7 @@ export function MpmeDeclarationPage({ id, base = MPME_BASE }: { id: string; base
         </Link>
       </header>
       <RegistryGate>
-        {isLoading ? <Skeleton className="h-96 w-full" /> : error ? <ErrorNote error={error} /> : data ? <DeclarationBody detail={data} /> : <EmptyState title="Déclaration introuvable" />}
+        {isLoading ? <Skeleton className="h-96 w-full" /> : error ? <ErrorNote error={error} onRetry={() => void refetch()} /> : data ? <DeclarationBody detail={data} /> : <EmptyState title="Déclaration introuvable" />}
       </RegistryGate>
     </div>
   );

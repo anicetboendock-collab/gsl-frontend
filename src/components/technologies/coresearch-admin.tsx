@@ -39,7 +39,7 @@ import {
   EventList,
   MilestoneList,
 } from "@/components/technologies/coresearch-shared";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const ADMIN_BASE = "/admin/technologies/binomes";
 
@@ -366,7 +366,7 @@ function ConfigForm({ bounds }: { bounds: GrantBounds }) {
 
 export function AdminBinomeDetail() {
   const { id } = useParams<{ id: string }>();
-  const { data: binome, isLoading, isError } = useQuery({
+  const { data: binome, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "binome", id],
     queryFn: async () => (await apiClient.get<Binome>(`/admin/co-research/binomes/${id}`)).data ?? null,
     enabled: !!id,
@@ -384,6 +384,7 @@ export function AdminBinomeDetail() {
       </div>
     );
   }
+  if (isError && !binome && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isError || !binome || !binome.work) {
     return (
       <div className="space-y-6">

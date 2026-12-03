@@ -34,6 +34,7 @@ import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { TermsConsent } from "@/components/auth/terms-consent";
 import { PoliciesConsent } from "@/components/auth/policies-consent";
 import { ErrorNote, Field, Loading, checkboxClass } from "@/components/dcl/ui";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 const SESSION_PENDING = "Vérification de votre session en cours : patientez un instant.";
 
@@ -356,7 +357,7 @@ export function FideleRegistrationForm({ tradition: initial }: { tradition: Trad
       )}
       <div className="sm:col-span-3">
         <p className="mb-1.5 text-sm font-medium">Département(s) ou ministère(s) ({meta.sousEntree})</p>
-        {deps.isError && <p className="text-sm text-muted-foreground">La liste n&apos;a pas pu être chargée.</p>}
+        <AnnexError query={deps} message="La liste des départements n'a pas pu être chargée." className="mb-1.5" />
         <div className="flex flex-wrap gap-2">
           {(deps.data ?? []).map((d) => (
             <label key={d.id} className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm">

@@ -6,11 +6,13 @@ import { ArrowLeft } from "lucide-react";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { DecisionView } from "@/components/arbitrage/decision-view";
 import { errorMessage, useDecision } from "@/components/arbitrage/queries";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 export default function RegulateurDecisionPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: decision, isLoading, error } = useDecision(id);
+  const { data: decision, isLoading, error, refetch } = useDecision(id);
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (!decision && error && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!decision) return <EmptyState title="Décision introuvable" description={error ? errorMessage(error) : undefined} />;
   return (
     <div className="space-y-4">

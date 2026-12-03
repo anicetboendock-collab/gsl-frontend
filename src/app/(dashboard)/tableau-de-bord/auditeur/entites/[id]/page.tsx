@@ -9,11 +9,13 @@ import { Badge } from "@/components/ui/badge";
 import { DecisionsTable, EntityProfileCard, EvaluationsTable } from "@/components/arbitrage/entity-panels";
 import { errorMessage, useEntity } from "@/components/arbitrage/queries";
 import { formatScore } from "@/lib/arbitrage";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 export default function AuditeurEntitePage() {
   const { id } = useParams<{ id: string }>();
-  const { data: entity, isLoading, error } = useEntity(id);
+  const { data: entity, isLoading, error, refetch } = useEntity(id);
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (!entity && error && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!entity) {
     return (
       <EmptyState

@@ -15,6 +15,7 @@ import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/tco/dialog";
 import { ReferenceRegister } from "@/components/verification/reference-register";
+import { AnnexError, LoadError } from "@/components/admin-programme/kit";
 
 interface KindInfo {
   kind: string;
@@ -204,6 +205,7 @@ export default function AdminDocumentsOfficielsPage() {
               ) : (
                 <>
                   <Input id="official-holder" value={userSearch} onChange={(e) => setUserSearch(e.target.value)} placeholder="Nom ou e-mail du titulaire" />
+                  <AnnexError query={users} message="La recherche du titulaire a échoué." />
                   {(users.data ?? []).length > 0 && (
                     <ul className="mt-1 max-h-48 overflow-y-auto rounded-lg border border-border" data-testid="official-holder-results">
                       {(users.data ?? []).slice(0, 8).map((u) => (
@@ -246,6 +248,7 @@ export default function AdminDocumentsOfficielsPage() {
                   </option>
                 ))}
               </Select>
+              <AnnexError query={kinds} message="Les types de documents n'ont pas pu être chargés." />
             </div>
             <div className="min-w-0">
               <Label htmlFor="official-title">Intitulé</Label>
@@ -308,6 +311,7 @@ export default function AdminDocumentsOfficielsPage() {
               </option>
             ))}
           </Select>
+          <AnnexError query={kinds} message="Les types de documents n'ont pas pu être chargés." />
         </div>
         <div className="min-w-0 flex-1 sm:max-w-xs">
           <Label htmlFor="filter-search">Recherche</Label>
@@ -318,12 +322,7 @@ export default function AdminDocumentsOfficielsPage() {
       {list.isLoading ? (
         <Skeleton className="h-48 w-full" />
       ) : list.isError ? (
-        <div role="alert" className="space-y-2 rounded-xl border border-danger/40 bg-surface p-4 text-sm">
-          <p className="font-medium text-foreground">Impossible de charger les documents.</p>
-          <Button variant="outline" size="sm" onClick={() => void list.refetch()}>
-            Réessayer
-          </Button>
-        </div>
+        <LoadError error={list.error} onRetry={() => void list.refetch()} />
       ) : (list.data ?? []).length === 0 ? (
         <EmptyState title="Aucun document" description="Aucun document officiel ne correspond à ces critères." />
       ) : (

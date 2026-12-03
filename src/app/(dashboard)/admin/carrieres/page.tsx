@@ -29,6 +29,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { FormModal, MotifModal } from "@/components/admin/motif-modal";
 import { appendMotifToNotes } from "@/lib/admin-motif";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Note GCL-SITE-2026-11-CAR : candidatures du formulaire de la page « Carrières et engagement ». Espace réservé à
@@ -238,7 +239,7 @@ function CandidatureDetailPanel({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const [notes, setNotes] = useState<string | null>(null);
   const [dialog, setDialog] = useState<"notes" | "refus" | "accord" | null>(null);
-  const { data: c, isLoading, isError } = useQuery({
+  const { data: c, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "carrieres", "detail", id],
     queryFn: async () =>
       (
@@ -247,7 +248,7 @@ function CandidatureDetailPanel({ id }: { id: string }) {
         )
       ).data,
   });
-  if (isError) return <p className="m-4 text-sm text-danger">Ce dossier n&apos;a pas pu être chargé.</p>;
+  if (isError && !c) return <div className="m-4"><LoadError error={error} onRetry={() => void refetch()} /></div>;
   if (isLoading || !c) return <Skeleton className="m-4 h-32" />;
   const locked = Boolean(c.anonymiseLe);
   const currentNotes = notes ?? c.notesInternes;

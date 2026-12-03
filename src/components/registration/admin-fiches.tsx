@@ -11,7 +11,7 @@ import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/componen
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { FormModal } from "@/components/admin/motif-modal";
-import { QueryState } from "@/components/admin-programme/kit";
+import { QueryState, LoadError, isRefusal } from "@/components/admin-programme/kit";
 import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, errorMessage } from "@/lib/api-client";
@@ -276,7 +276,7 @@ function ParameterItem({ param }: { param: RegistrationParameter }) {
 
 /** Detail d'une fiche : toutes les reponses et pieces, puis le Cadre réservé à GCL (decision). */
 export function AdminFicheDetailPage({ id }: { id: string }) {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "fiche-enregistrement", id],
     queryFn: async () => (await apiClient.get<AdminFicheDetail>(`/admin/fiches-enregistrement/${id}`)).data ?? null,
   });
@@ -287,6 +287,7 @@ export function AdminFicheDetailPage({ id }: { id: string }) {
     </Link>
   );
   if (isLoading) return <Skeleton className="h-64 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isError || !data) {
     return (
       <div className="space-y-6">

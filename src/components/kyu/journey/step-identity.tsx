@@ -12,6 +12,7 @@ import { addDaysIso, ageOn, isValidName, normalizeIdNumber, todayIso } from "@/l
 import type { KyuApplicantDossier, KyuConfiguration } from "@/lib/kyu/types";
 import { Field, IssueList, StepIntro } from "@/components/kyu/journey/common";
 import { DivisionSelects, type LocationValue } from "@/components/kyu/journey/division-selects";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /**
  * Etape 2 (spec §5) : identite, localisation, piece d'identite, saisies a la main
@@ -233,6 +234,7 @@ export function StepIdentity({
                 </option>
               ))}
             </Select>
+            <AnnexError query={nationalities} message="La liste des nationalités n'a pas pu être chargée." />
           </Field>
         </CardContent>
       </Card>

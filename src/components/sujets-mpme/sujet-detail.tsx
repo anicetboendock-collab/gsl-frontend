@@ -24,7 +24,7 @@ import {
   type SujetMpmeDetail,
 } from "./api";
 import { HorsLigneNote, NiveauBadge, PiecesInput, Section, StatutBadge } from "./shared";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const CAHIER_LABELS: [keyof Cahier, string][] = [
   ["verrou", "Verrou technologique"],
@@ -40,10 +40,11 @@ const CAHIER_LABELS: [keyof Cahier, string][] = [
 ];
 
 export function SujetMpmeDetailView({ code }: { code: string }) {
-  const { data: sujet, isLoading, error } = useSujetMpme(code);
+  const { data: sujet, isLoading, error, refetch } = useSujetMpme(code);
   const { data: mine } = useMesSujets();
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (error && !sujet && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (error || !sujet) return <EmptyState title="Sujet introuvable" description={errorMessage(error, "Ce sujet n'est pas disponible.")} />;
   const a = sujet.actionsMpme;
   const cahier = sujet.fiche.cahier;

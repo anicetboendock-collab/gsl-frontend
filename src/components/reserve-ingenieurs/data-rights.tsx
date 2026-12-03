@@ -12,6 +12,7 @@ import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { downloadFromApi, useEngineerOverview } from "./use-engineer";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Droits de l'ingénieur sur ses données (note GCL-SITE-2026-11-RIT, chapitre 7) : consulter (tableau de bord et pièces),
@@ -20,13 +21,13 @@ import { downloadFromApi, useEngineerOverview } from "./use-engineer";
  */
 export function EngineerDataRights() {
   const { push } = useToast();
-  const { data, isLoading, isError, error, refresh } = useEngineerOverview();
+  const { data, isLoading, isError, error, refresh, refetch } = useEngineerOverview();
   const [message, setMessage] = useState("");
   const [confirming, setConfirming] = useState(false);
   const [sending, setSending] = useState(false);
 
   if (isLoading) return <Skeleton className="h-96" />;
-  if (isError || !data) return <p className="text-sm text-danger">{errorMessage(error)}</p>;
+  if (isError || !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   const dossier = data.dossier;
 
   async function exportData() {

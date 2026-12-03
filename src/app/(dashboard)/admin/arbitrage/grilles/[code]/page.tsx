@@ -15,13 +15,14 @@ import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { errorMessage, useGrid } from "@/components/arbitrage/queries";
 import { formatDate, formatScore, toNumber, type Criterion, type GridCode } from "@/lib/arbitrage";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 type Editable = Pick<Criterion, "label" | "scale" | "maxPoints" | "proof" | "controlBody" | "isLock">;
 const FIELDS: (keyof Editable)[] = ["label", "scale", "maxPoints", "proof", "controlBody", "isLock"];
 
 export default function AdminGrillePage() {
   const { code } = useParams<{ code: string }>();
-  const { data: grid, isLoading, error } = useGrid(code.toUpperCase() as GridCode);
+  const { data: grid, isLoading, error, refetch } = useGrid(code.toUpperCase() as GridCode);
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -35,6 +36,7 @@ export default function AdminGrillePage() {
   const maxTotal = toNumber(grid?.maxTotal) ?? 0;
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (!grid && error && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!grid) return <EmptyState title="Grille introuvable" description={error ? errorMessage(error) : undefined} />;
 
   function closeEditor() {

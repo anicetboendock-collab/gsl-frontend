@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { apiClient, errorMessage } from "@/lib/api-client";
+import { apiClient } from "@/lib/api-client";
 import { NIVEAU_TONE, STATUT_TONE, referencePath, type LigneDocument } from "@/lib/documentaire";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface EspaceReponse {
   espace: string;
@@ -39,9 +40,7 @@ export default function EspaceAdministrateursPage() {
       {query.isLoading ? (
         <Skeleton className="h-48 w-full" />
       ) : query.isError ? (
-        <p role="alert" className="text-sm text-danger">
-          {errorMessage(query.error)}
-        </p>
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : documents.length === 0 ? (
         <EmptyState title="Aucun document pour le moment" description="Les projets déposés par le Secrétariat Général apparaîtront ici." />
       ) : (

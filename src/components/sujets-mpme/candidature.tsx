@@ -21,7 +21,7 @@ import {
   type Piece,
 } from "./api";
 import { HorsLigneNote, PiecesInput, Section } from "./shared";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 const EMPTY = {
   capitauxCongolais: false,
@@ -102,7 +102,8 @@ function CandidatureForm({
   const [references, setReferences] = useState<Piece[]>([]);
   const [tresorerie, setTresorerie] = useState<Piece[]>([]);
   const [busy, setBusy] = useState(false);
-  const { data: ref } = useReferentiels();
+  const referentiels = useReferentiels();
+  const ref = referentiels.data;
   const qc = useQueryClient();
   const { push } = useToast();
 
@@ -161,6 +162,7 @@ function CandidatureForm({
                 </option>
               ))}
             </Select>
+            <AnnexError query={referentiels} message="La liste des provinces n'a pas pu être chargée." />
           </div>
         )}
       </Section>

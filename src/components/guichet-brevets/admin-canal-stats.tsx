@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 import { CANAL_PAGE_LABELS } from "@/lib/canal-public";
 import { Skeleton } from "@/components/ui/misc";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * Statistiques des canaux d'accès du Guichet Brevets et de la Réserve des ingénieurs (note GCL-SITE-2026-11-RIT,
@@ -22,7 +23,7 @@ interface PageCanalStat {
 }
 
 export function PageCanalStats() {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "canaux"],
     queryFn: async () => (await apiClient.get<PageCanalStat[]>("/admin/canaux")).data ?? [],
     retry: false,
@@ -40,6 +41,8 @@ export function PageCanalStats() {
       </p>
       {isLoading ? (
         <Skeleton className="h-40" />
+      ) : isError && !isRefusal(error) ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : isError ? (
         <p className="text-sm text-muted-foreground">Statistiques indisponibles pour votre compte (permission « reporting:read-all »).</p>
       ) : (

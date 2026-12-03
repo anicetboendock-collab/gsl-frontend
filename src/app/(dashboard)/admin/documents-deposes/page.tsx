@@ -12,6 +12,7 @@ import { Input, Label, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/tco/dialog";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const FILTERS = [
   { value: "IN_REVIEW", label: "À examiner" },
@@ -107,7 +108,7 @@ export default function AdminDocumentsDeposesPage() {
       {query.isLoading ? (
         <Skeleton className="h-48 w-full" />
       ) : query.error ? (
-        <EmptyState title="File indisponible" description={errorMessage(query.error)} />
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : rows.length === 0 ? (
         <EmptyState title="Aucune pièce" description={status === "IN_REVIEW" ? "Aucune pièce n'attend d'examen." : "Aucune pièce dans cette catégorie."} />
       ) : (

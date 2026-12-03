@@ -12,6 +12,7 @@ import { useFollowUp } from "@/components/followup/participant-pages";
 import { DecisionForm, EventHistory, PaymentRequestStatus, SupervisionStatus } from "@/components/followup/admin-panels";
 import { ProjectJourney } from "@/components/followup/project-journey";
 import { OutcomeBanner, ProjectThread } from "@/components/followup/project-thread";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * Fiche d'un projet pour le responsable du suivi : acteurs, calendrier, livrables et validations de la
@@ -21,12 +22,13 @@ import { OutcomeBanner, ProjectThread } from "@/components/followup/project-thre
 export default function SuiviMemoireProjectPage() {
   const params = useParams<{ id: string }>();
   const queryClient = useQueryClient();
-  const { data, isLoading, isError } = useFollowUp(params.id);
+  const { data, isLoading, isError, error, refetch } = useFollowUp(params.id);
   const onChange = (detail: FollowUpDetail) => {
     queryClient.setQueryData(["suivis", params.id], detail);
     void queryClient.invalidateQueries({ queryKey: ["suivi-memoire"] });
   };
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isError || !data) {
     return <EmptyState title="Projet introuvable" description="Ce projet n'existe pas, ou il n'a pas pu être chargé. Retournez à la liste des projets." />;
   }

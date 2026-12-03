@@ -22,12 +22,12 @@ import { FieldError, HelpText, Input, Label, Select } from "@/components/ui/form
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { uploadPiece } from "@/components/finance/expense-detail";
 import { FormModal, NoPaymentNotice, errProps, useFinanceSubmit } from "@/components/finance/modals";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /** Libellé de l'unique référentiel utilisé par les listes (chargement et erreur visibles dans la modale). */
-function RefsHint({ loading, failed }: { loading: boolean; failed: boolean }) {
-  if (loading) return <p className="text-sm text-muted-foreground" role="status">Chargement des listes (conventions, lignes, comptes)…</p>;
-  if (failed) return <p className="text-sm text-danger" role="alert">Les listes de référence sont indisponibles : réessayez dans un instant.</p>;
-  return null;
+function RefsHint({ refs }: { refs: ReturnType<typeof useReferentials> }) {
+  if (refs.isLoading) return <p className="text-sm text-muted-foreground" role="status">Chargement des listes (conventions, lignes, comptes)…</p>;
+  return <AnnexError query={refs} message="Les listes de référence (conventions, lignes, comptes) n'ont pas pu être chargées." />;
 }
 
 /**
@@ -109,7 +109,7 @@ export function CommitExpenseModal({ basePath, open, onClose }: { basePath: stri
           content: (
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <RefsHint loading={refs.isLoading} failed={!!refs.error} />
+                <RefsHint refs={refs} />
               </div>
               <div>
                 <Label htmlFor="commit-conv">Convention</Label>
@@ -133,7 +133,7 @@ export function CommitExpenseModal({ basePath, open, onClose }: { basePath: stri
                   ))}
                 </Select>
                 <FieldError id="commit-line-error" message={errors.budgetLineId} />
-                {lines.length === 0 && !refs.isLoading && <HelpText>Aucune ligne budgétaire disponible pour ce périmètre.</HelpText>}
+                {lines.length === 0 && refs.data && <HelpText>Aucune ligne budgétaire disponible pour ce périmètre.</HelpText>}
               </div>
             </div>
           ),
@@ -278,7 +278,7 @@ export function ReceiptModal({ open, onClose }: { open: boolean; onClose: () => 
           content: (
             <div className="space-y-3">
               <NoPaymentNotice>Vous saisissez un virement déjà reçu sur un compte.</NoPaymentNotice>
-              <RefsHint loading={refs.isLoading} failed={!!refs.error} />
+              <RefsHint refs={refs} />
               <div>
                 <Label htmlFor="rec-conv">Convention</Label>
                 <Select id="rec-conv" value={form.conventionId} onChange={set("conventionId")} {...errProps(errors, "conventionId", "rec-conv")}>
@@ -411,6 +411,7 @@ export function FileImportModal({ kind, open, onClose }: { kind: "releve" | "com
               ))}
             </Select>
             <FieldError id={`${id}-account-error`} message={errors.account} />
+            <RefsHint refs={refs} />
           </div>
         )}
         <div>

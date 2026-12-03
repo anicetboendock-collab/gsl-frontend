@@ -13,7 +13,7 @@ import { Input, Select, Label } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { ROLE_LABELS, ROLE_OPTIONS as SHARED_ROLE_OPTIONS, USER_STATUS_LABELS } from "@/lib/status-labels";
 import type { SessionRole } from "@/hooks/use-session";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 type RoleValue = SessionRole["role"];
 
@@ -75,13 +75,14 @@ function AdminUtilisateurs() {
     },
   });
 
-  const { data: guichets } = useQuery({
+  const guichetsQuery = useQuery({
     queryKey: ["admin", "guichets", "picker"],
     queryFn: async () => {
       const res = await apiClient.get<Guichet[]>("/guichets");
       return res.data ?? [];
     },
   });
+  const guichets = guichetsQuery.data;
 
   function refetchUsers() {
     queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
@@ -291,6 +292,7 @@ function AdminUtilisateurs() {
                                     Ajouter
                                   </Button>
                                 </div>
+                                <AnnexError query={guichetsQuery} message="La liste des guichets n'a pas pu être chargée." />
                               </div>
                             </div>
                           </td>

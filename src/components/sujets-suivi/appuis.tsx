@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Mail } from "lucide-react";
-import { apiClient, errorMessage } from "@/lib/api-client";
+import { apiClient } from "@/lib/api-client";
 import { query } from "@/components/public-forms/admin-kit";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -64,7 +64,7 @@ export function AppuisPanel({ filtres }: { filtres: FiltresSuivi }) {
   const [nature, setNature] = useState("");
   const [statutAppui, setStatutAppui] = useState("ACTIVE");
   // Le statut de validation (colonne M) est calculé ligne à ligne : il ne filtre pas les offres.
-  const { data, isLoading, error } = useOffres({ ...filtres, statutSuivi: "", nature, statutAppui });
+  const { data, isLoading, error, refetch } = useOffres({ ...filtres, statutSuivi: "", nature, statutAppui });
   return (
     <div className="space-y-4">
       <Card>
@@ -93,7 +93,7 @@ export function AppuisPanel({ filtres }: { filtres: FiltresSuivi }) {
       {isLoading ? (
         <Skeleton className="h-64" />
       ) : error ? (
-        <EmptyState title="Offres indisponibles" description={errorMessage(error)} />
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : !data || data.items.length === 0 ? (
         <EmptyState title="Aucune offre d'appui" description="Aucune offre ne correspond aux filtres sur les sujets de votre périmètre." />
       ) : (

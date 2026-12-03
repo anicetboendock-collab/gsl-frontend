@@ -7,9 +7,9 @@ import { apiClient } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { EvaluationStatusBadge, PageHeader } from "@/components/arbitrage/badges";
-import { errorMessage } from "@/components/arbitrage/queries";
 import { ResolveContestation } from "@/components/arbitrage/evaluation-workspace";
 import { formatDate, formatScore, type ContestationSummary, type EvaluationSummary } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const BASE = "/tableau-de-bord/regulateur";
 
@@ -49,7 +49,7 @@ export default function RegulateurFilePage() {
           {contestations.isLoading ? (
             <Skeleton className="h-32 w-full" />
           ) : contestations.isError ? (
-            <EmptyState title="Contestations indisponibles" description={errorMessage(contestations.error)} />
+            <LoadError error={contestations.error} onRetry={() => void contestations.refetch()} />
           ) : (contestations.data ?? []).length === 0 ? (
             <EmptyState title="Aucune contestation ouverte" />
           ) : (
@@ -80,7 +80,7 @@ export default function RegulateurFilePage() {
           {toValidate.isLoading ? (
             <Skeleton className="h-32 w-full" />
           ) : toValidate.isError ? (
-            <EmptyState title="File de validation indisponible" description={errorMessage(toValidate.error)} />
+            <LoadError error={toValidate.error} onRetry={() => void toValidate.refetch()} />
           ) : (toValidate.data ?? []).length === 0 ? (
             <EmptyState title="Aucune évaluation en attente" />
           ) : (

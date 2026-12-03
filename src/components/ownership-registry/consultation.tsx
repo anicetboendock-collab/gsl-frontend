@@ -100,7 +100,7 @@ function ConsultationSearch({ base }: { base: string }) {
           <Search className="h-4 w-4" aria-hidden /> Rechercher
         </Button>
       </form>
-      {results.error ? <ErrorNote error={results.error} /> : null}
+      {results.error ? <ErrorNote error={results.error} onRetry={() => void results.refetch()} /> : null}
       {results.data && (
         <ul className="divide-y divide-border text-sm">
           {results.data.length === 0 && <li className="py-2 text-muted-foreground">Aucune MPME décidée ne correspond.</li>}
@@ -217,7 +217,7 @@ export function ConsultationPage({ id, base }: { id: string; base: string }) {
           ) : view.isLoading ? (
             <Skeleton className="h-96 w-full" />
           ) : view.error ? (
-            <ErrorNote error={view.error instanceof ApiClientError ? view.error : new Error("Consultation impossible.")} />
+            <ErrorNote error={view.error instanceof ApiClientError ? view.error : new Error("Consultation impossible.")} onRetry={() => void view.refetch()} />
           ) : view.data?.declaration ? (
             <div className="space-y-4">
               <p className="text-sm text-muted-foreground">

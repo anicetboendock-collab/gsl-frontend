@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, Info, Share2, UserMinus } from "lucide-react";
-import { ConfirmModal, FormError, QueryState } from "@/components/admin-programme/kit";
+import { ConfirmModal, FormError, QueryState, AnnexError } from "@/components/admin-programme/kit";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { TCO_INDICATIVE_NOTICE, TCO_TOOL_VERSION } from "@/lib/dashboard";
 import { formatDateTime, type TcoComparison, type TcoDossierDetail, type TcoShare } from "@/lib/tco";
@@ -405,7 +405,7 @@ export function SharePanel({ dossier }: { dossier: TcoDossierDetail }) {
           ) : recipients.isLoading ? (
             <Skeleton className="h-10 w-full" />
           ) : recipients.error ? (
-            <p className="text-sm text-danger">Recherche impossible : {errorMessage(recipients.error)}</p>
+            <AnnexError query={recipients} message="Recherche impossible." />
           ) : !recipients.data?.length ? (
             <p className="text-xs text-muted-foreground">Aucun donneur d&apos;ordre trouvé.</p>
           ) : (

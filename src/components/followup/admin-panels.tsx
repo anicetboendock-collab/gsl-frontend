@@ -25,6 +25,7 @@ import { useToast } from "@/components/ui/toast";
 import { Modal } from "@/components/ui/modal";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { canShowAmounts, validateDecision, type DecisionOutcome } from "@/lib/followup-logic";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 type OnChange = (detail: FollowUpDetail) => void;
 
@@ -330,12 +331,17 @@ export function FicheForm({ followUp, onChange }: { followUp: FollowUpDetail; on
                   <Label htmlFor="fu-officer">Responsable du suivi attitré</Label>
                   <Select id="fu-officer" value={form.officerId} onChange={set("officerId")}>
                     <option value="">Aucun (tous les responsables du suivi)</option>
+                    {/* Responsable déjà désigné gardé affiché même si la liste manque. */}
+                    {followUp.officer && !(officers.data?.facets.officers ?? []).some((o) => o.value === followUp.officer?.id) && (
+                      <option value={followUp.officer.id}>{followUp.officer.fullName}</option>
+                    )}
                     {(officers.data?.facets.officers ?? []).map((o) => (
                       <option key={o.value} value={o.value}>
                         {o.label}
                       </option>
                     ))}
                   </Select>
+                  <AnnexError query={officers} message="La liste des responsables du suivi n'a pas pu être chargée." />
                   <HelpText>S&apos;il est désigné, lui seul valide les tranches de ce projet (avec l&apos;administration).</HelpText>
                 </div>
                 <label className="flex items-start gap-2 text-sm md:col-span-2">

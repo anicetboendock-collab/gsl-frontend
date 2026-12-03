@@ -19,6 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { EMPTY_OFFICER_FILTER, activeOfficerFilters, officerQuery } from "@/lib/suivi-memoire-logic";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 export function useOfficerIndicators(params = "") {
   return useQuery({
@@ -109,11 +110,7 @@ export function OfficerOverview() {
         </p>
       </div>
 
-      {indicators.isError && (
-        <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
-          Les indicateurs n&apos;ont pas pu être chargés. Actualisez la page ou réessayez dans un instant.
-        </p>
-      )}
+      {indicators.isError && !indicators.data && <LoadError error={indicators.error} onRetry={() => void indicators.refetch()} />}
 
       {k && !k.financeAvailable && (
         <p role="alert" className="rounded-xl bg-warning/10 px-4 py-3 text-sm text-foreground">
@@ -185,6 +182,7 @@ export function OfficerOverview() {
               />
             </div>
           </div>
+          <AnnexError query={indicators} message="Les listes des filtres n'ont pas pu être chargées." />
           <div className="flex flex-wrap gap-4">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" className="h-4 w-4" checked={filter.late} onChange={(e) => setFilter({ ...filter, late: e.target.checked })} />
@@ -293,9 +291,7 @@ export function OfficerOverview() {
           {candidatures.isLoading ? (
             <Skeleton className="h-12 w-full" />
           ) : candidatures.isError ? (
-            <p role="alert" className="text-sm text-danger">
-              La liste des candidatures n&apos;a pas pu être chargée.
-            </p>
+            <AnnexError query={candidatures} message="La liste des candidatures n'a pas pu être chargée." />
           ) : candidatures.data && candidatures.data.length > 0 ? (
             <ul className="divide-y divide-border">
               {candidatures.data.map((a) => (

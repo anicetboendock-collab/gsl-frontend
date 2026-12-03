@@ -9,12 +9,13 @@ import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { useProfilCapacite, useReferentiels } from "./api";
 import { Section } from "./shared";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 /** Déclaration « Services et compétences » (facultative) : sert au routage des sujets vers l'entreprise. */
 export function ProfilCapaciteForm() {
   const { data: profil, isLoading, isError, error, refetch } = useProfilCapacite();
-  const { data: ref } = useReferentiels();
+  const referentiels = useReferentiels();
+  const ref = referentiels.data;
   const [form, setForm] = useState({ domaines: [] as string[], guichets: [] as string[], provinces: [] as string[], services: "", equipements: "", effectif: "", references: "" });
   const [busy, setBusy] = useState(false);
   const qc = useQueryClient();
@@ -64,6 +65,7 @@ export function ProfilCapaciteForm() {
             : "Déclarez vos services et compétences pour recevoir les sujets qui vous correspondent."}{" "}
         Cette déclaration est facultative et se remplit une seule fois.
       </p>
+      <AnnexError query={referentiels} message="Les listes (domaines, guichets, provinces) n'ont pas pu être chargées." />
       <Section title="Domaines de compétence" description="Mêmes domaines que les compétences requises par les sujets.">
         <fieldset className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           <legend className="sr-only">Domaines</legend>

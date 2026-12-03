@@ -9,11 +9,11 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ClassBadge, OutcomeBadge, PageHeader, StatCard } from "@/components/arbitrage/badges";
 import { ClassDistributionChart, IAC_COLOR, PCL_COLOR, ScoreGauge } from "@/components/arbitrage/charts";
-import { errorMessage } from "@/components/arbitrage/queries";
 import { OUTCOME_LABELS, formatScore, toNumber, type RegulatorDashboard } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export default function RegulateurDashboardPage() {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["arbitrage", "tableau-de-bord"],
     queryFn: async () => (await apiClient.get<RegulatorDashboard>("/arbitrage/tableau-de-bord")).data ?? null,
   });
@@ -30,7 +30,7 @@ export default function RegulateurDashboardPage() {
         description="Dernière décision LSO par entité, verrous et écarts entre engagements déclarés (PCL) et constat communautaire (IAC)."
       />
 
-      {error && <p className="text-sm text-danger">{errorMessage(error)}</p>}
+      {error && !data && <LoadError error={error} onRetry={() => void refetch()} />}
 
       <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>

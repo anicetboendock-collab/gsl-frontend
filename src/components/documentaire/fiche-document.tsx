@@ -22,6 +22,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { LecteurPdf } from "@/components/documentaire/lecteur-pdf";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 async function telecharger(path: string, nom: string) {
   const { blob } = await apiClient.getBlob(path);
@@ -51,6 +52,7 @@ export function FicheDocument({ reference, version, basePath = "/documents" }: {
   });
 
   if (query.isLoading) return <Skeleton className="h-64 w-full" />;
+  if (query.isError && !query.data && !isRefusal(query.error)) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (query.isError || !query.data) {
     return (
       <Card>

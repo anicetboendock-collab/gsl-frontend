@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
 import { downloadFromApi, useEngineerOverview } from "./use-engineer";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Tableau de bord de l'ingénieur (note GCL-SITE-2026-11-RIT, chapitre 6, première ligne) : statut et étapes restantes,
@@ -26,11 +27,11 @@ import { downloadFromApi, useEngineerOverview } from "./use-engineer";
  * rapport de formation et attestation de Référent : livrables de 2027 (chapitre 8).
  */
 export function EngineerDashboard() {
-  const { data, isLoading, isError, error } = useEngineerOverview();
+  const { data, isLoading, isError, error, refetch } = useEngineerOverview();
   const { push } = useToast();
 
   if (isLoading) return <Skeleton className="h-96" />;
-  if (isError || !data) return <p className="text-sm text-danger">{errorMessage(error)}</p>;
+  if (isError || !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   const dossier = data.dossier;
 
   async function downloadPiece(id: string, name: string) {

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { History, Plus } from "lucide-react";
-import { FormError } from "@/components/admin-programme/kit";
+import { FormError, LoadError } from "@/components/admin-programme/kit";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -512,7 +512,7 @@ export function TcoRatesAdmin() {
           {isLoading ? (
             <Skeleton className="h-16 w-full" />
           ) : error ? (
-            <p className="text-sm text-muted-foreground">Taux indisponible pour le moment.</p>
+            <LoadError error={error} onRetry={() => void refetch()} />
           ) : latest ? (
             <div data-testid="tco-latest-rate">
               <p className="font-display text-3xl font-bold tabular-nums text-foreground">{formatNumber(parseNumber(latest.rate))} CDF</p>

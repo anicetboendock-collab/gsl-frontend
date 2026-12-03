@@ -11,6 +11,7 @@ import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { SujetCard } from "@/components/sujets/display";
 import { Checks, ErrorNote, Fieldset, SujetsGate } from "@/components/sujets/common";
 import { useSujetsReferentiels } from "@/components/sujets/use-sujets";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /**
  * « Proposer un sujet ou déposer une problématique » (GCL-SPEC-VAL-2026-01 §4.3). Deux voies : 1, « Je rédige mon
@@ -34,6 +35,8 @@ export function ProposerSujet({ base }: { base: EspaceSujets }) {
   const [anonyme, setAnonyme] = useState(false);
   const [conflit, setConflit] = useState(false);
   const [proches, setProches] = useState<SujetSummary[]>([]);
+  const [prochesEchec, setProchesEchec] = useState(false);
+  const [prochesEssai, setProchesEssai] = useState(0);
   const [created, setCreated] = useState<Created | null>(null);
   const set = (k: string, value: string) => setV((p) => ({ ...p, [k]: value }));
 
@@ -44,11 +47,17 @@ export function ProposerSujet({ base }: { base: EspaceSujets }) {
     const t = setTimeout(() => {
       apiClient
         .get<SujetSummary[]>(`/sujets/espace/proches${sujetQuery({ q: texte.slice(0, 500), guichet: v.guichetCode, province: v.province })}`)
-        .then((r) => setProches(r.data ?? []))
-        .catch(() => setProches([]));
+        .then((r) => {
+          setProches(r.data ?? []);
+          setProchesEchec(false);
+        })
+        .catch(() => {
+          setProches([]);
+          setProchesEchec(true);
+        });
     }, 700);
     return () => clearTimeout(t);
-  }, [texte, v.guichetCode, v.province]);
+  }, [texte, v.guichetCode, v.province, prochesEssai]);
 
   const send = useMutation({
     mutationFn: async () =>
@@ -154,6 +163,13 @@ export function ProposerSujet({ base }: { base: EspaceSujets }) {
               <Textarea id="p-livrable" required minLength={10} rows={2} placeholder={EXEMPLES.livrable} value={v.livrable ?? ""} onChange={(e) => set("livrable", e.target.value)} />
             </div>
           </Fieldset>
+
+          {texte.length >= 8 && (
+            <AnnexError
+              query={{ isError: prochesEchec, error: null, data: undefined, refetch: () => setProchesEssai((n) => n + 1) }}
+              message="La recherche des sujets proches n'a pas abouti."
+            />
+          )}
 
           {proches.length > 0 && (
             <section aria-live="polite" className="space-y-3 rounded-lg bg-accent-100/40 p-4">

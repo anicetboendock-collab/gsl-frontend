@@ -11,6 +11,7 @@ import { Input, Label } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { type Engagement, type TableauApport, dateFr, useTableauApport, usd } from "@/components/sujets-comite/api";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * Engagement de l'apport (GCL-SPEC-VAL-2026-01 §7.5) : enveloppe de l'exercice saisie par l'administrateur (décision Q9 :
@@ -18,8 +19,9 @@ import { type Engagement, type TableauApport, dateFr, useTableauApport, usd } fr
  * Le comité technique consulte, il ne finance pas : les boutons n'apparaissent qu'aux comptes habilités (contrôle serveur).
  */
 export default function ApportPage() {
-  const { data, isLoading, error } = useTableauApport();
+  const { data, isLoading, error, refetch } = useTableauApport();
   if (isLoading) return <Skeleton className="h-96" />;
+  if (error && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (error || !data) return <EmptyState title="Apport indisponible" description={errorMessage(error)} />;
   return (
     <div className="min-w-0 space-y-6">

@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { MessagesSquare, ShieldCheck } from "lucide-react";
-import { errorMessage } from "@/lib/api-client";
 import { Badge } from "@/components/ui/badge";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
 import { APPLICATION_STATUS_LABELS, INVITATION_LABELS, MPME_SUJETS_BASE, formatDate, useMesSujets } from "./api";
 import { Section } from "./shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const sujetHref = (code: string) => `${MPME_SUJETS_BASE}/${encodeURIComponent(code)}`;
 
 /** « Mes sujets » : la même entreprise peut porter des sujets et en valider d'autres (GCL-SPEC-DASH-2026-01 §4.4). */
 export function MesSujetsMpme() {
-  const { data, isLoading, error } = useMesSujets();
+  const { data, isLoading, error, refetch } = useMesSujets();
   if (isLoading) return <Skeleton className="h-80 w-full" />;
-  if (error || !data) return <EmptyState title="Indisponible" description={errorMessage(error)} />;
+  if (error || !data) return <LoadError error={error} onRetry={() => void refetch()} />;
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">

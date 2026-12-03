@@ -33,6 +33,7 @@ import { FormModal } from "@/components/admin/motif-modal";
 import { ConfirmButton, ModalTrigger, MotifButton, run } from "@/components/dcl/modals";
 import { EmptyState } from "@/components/ui/misc";
 import { Block, ErrorNote, Field, KeyValue, Loading, PageTitle, QueryBlock, SimpleTable, StatutBadge, checkboxClass, useDcl, useDclAction } from "@/components/dcl/ui";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 export const communityHref = (id: string, tab = "") => `${DCL_BASE}/communaute/${id}${tab ? `/${tab}` : ""}`;
 
@@ -535,6 +536,7 @@ export function CommunityProjects({ id }: { id: string }) {
   return (
     <div className="min-w-0 space-y-6">
       <PageTitle title="Projets de mes fidèles" lead="La fiche complète est visible après l'envoi par GCL." />
+      <AnnexError query={dash} message="Vos rôles n'ont pas pu être chargés : les actions sur les tranches sont masquées." hideRefusal />
       <ul className="space-y-3">
         {q.data.projets.map((p) => (
           <li key={p.id} className="rounded-2xl border border-border bg-surface p-4 text-sm">

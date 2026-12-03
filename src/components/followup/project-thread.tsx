@@ -13,6 +13,7 @@ import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-f
 import { Modal } from "@/components/ui/modal";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const KIND_TONE: Record<ProjectMessage["kind"], "default" | "primary" | "warning"> = {
   MESSAGE: "default",
@@ -50,7 +51,7 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
   const { push } = useToast();
   const queryClient = useQueryClient();
   const key = ["suivis", followUp.id, "messages"];
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<ProjectMessage[]>(`/suivis/${followUp.id}/messages`)).data ?? [],
     retry: false,
@@ -98,9 +99,7 @@ export function ProjectThread({ followUp, allowAttachments = false }: { followUp
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : isError ? (
-          <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
-            Le fil d&apos;échanges n&apos;a pas pu être chargé. Actualisez la page ou réessayez plus tard.
-          </p>
+          <LoadError error={error} onRetry={() => void refetch()} />
         ) : !data || data.length === 0 ? (
           <p className="text-sm text-muted-foreground">Aucun échange pour le moment.</p>
         ) : (

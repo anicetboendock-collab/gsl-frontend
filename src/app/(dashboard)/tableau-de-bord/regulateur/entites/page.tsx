@@ -8,11 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
-import { errorMessage, useEntities } from "@/components/arbitrage/queries";
+import { useEntities } from "@/components/arbitrage/queries";
 import { ENTITY_KIND_LABELS } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export default function RegulateurEntitesPage() {
-  const { data, isLoading, error } = useEntities();
+  const { data, isLoading, error, refetch } = useEntities();
   const [kind, setKind] = useState("");
   const [search, setSearch] = useState("");
   const items = (data ?? []).filter(
@@ -41,7 +42,7 @@ export default function RegulateurEntitesPage() {
           {isLoading ? (
             <Skeleton className="h-40 w-full" />
           ) : error ? (
-            <EmptyState title="Entités indisponibles" description={errorMessage(error)} />
+            <LoadError error={error} onRetry={() => void refetch()} />
           ) : items.length === 0 ? (
             <EmptyState title="Aucune entité" />
           ) : (

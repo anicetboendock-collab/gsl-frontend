@@ -7,6 +7,7 @@ import { FieldError, HelpText, Label, Textarea } from "@/components/ui/form-fiel
 import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { ApiClientError, errorMessage } from "@/lib/api-client";
+import { cn } from "@/lib/cn";
 import { validateReason } from "@/lib/admin-programme";
 
 /** Briques communes des pages d'administration « gestion du programme » (états de liste, champs, décisions). */
@@ -34,6 +35,40 @@ export function LoadError({ error, onRetry }: { error?: unknown; onRetry?: () =>
  */
 export function isRefusal(error: unknown): boolean {
   return error instanceof ApiClientError && error.status >= 400 && error.status < 500;
+}
+
+type AnnexQuery = { isError: boolean; error: unknown; data: unknown; refetch: () => unknown };
+
+/**
+ * Échec de lecture d'une donnée annexe (liste déroulante, filtres, libellés) : message discret avec « Réessayer »,
+ * sans bloquer le formulaire autour. Rien ne s'affiche tant que les données sont là. `hideRefusal` : encart facultatif,
+ * laissé masqué sur un refus de l'API.
+ */
+export function AnnexError({
+  query,
+  message,
+  hideRefusal = false,
+  className,
+}: {
+  query: AnnexQuery | AnnexQuery[];
+  message: string;
+  hideRefusal?: boolean;
+  className?: string;
+}) {
+  const failed = (Array.isArray(query) ? query : [query]).filter(
+    (q) => q.isError && q.data === undefined && !(hideRefusal && isRefusal(q.error)),
+  );
+  if (failed.length === 0) return null;
+  return (
+    <div role="alert" data-testid="donnee-annexe-impossible" className={cn("mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-danger", className)}>
+      <span className="min-w-0 break-words">
+        {message} {errorMessage(failed[0]!.error, "")}
+      </span>
+      <button type="button" className="focus-ring min-h-6 rounded font-medium underline underline-offset-2" onClick={() => failed.forEach((q) => void q.refetch())}>
+        Réessayer
+      </button>
+    </div>
+  );
 }
 
 /** Chargement, erreur (avec « Réessayer ») et état vide d'une liste. */

@@ -12,7 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 interface VersionModele {
   id: string;
@@ -48,7 +48,7 @@ interface AdminListe {
  * (empreinte de structure calculee par la plateforme), retrait d'une version, registre des exemplaires et revocation.
  */
 export default function AdminClasseursPage() {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "classeurs", "outils"],
     queryFn: async () => (await apiClient.get<AdminOutils>("/admin/classeurs/outils")).data!,
     retry: false,
@@ -62,7 +62,8 @@ export default function AdminClasseursPage() {
           les résultats recalculés par la plateforme font foi.
         </p>
       </div>
-      {isError && <EmptyState title="Module indisponible" description="Le contrôle des classeurs n'est pas ouvert sur ce serveur." />}
+      {isError && isRefusal(error) && <EmptyState title="Module indisponible" description="Le contrôle des classeurs n'est pas ouvert sur ce serveur." />}
+      {isError && !data && !isRefusal(error) && <LoadError error={error} onRetry={() => void refetch()} />}
       {isLoading && <Skeleton className="h-40 w-full" />}
       {data && (
         <>

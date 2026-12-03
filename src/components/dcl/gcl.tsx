@@ -53,6 +53,7 @@ import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { ConfirmButton, ModalTrigger, MotifButton, run } from "@/components/dcl/modals";
 import { useToast } from "@/components/ui/toast";
 import { Block, ErrorNote, Field, Frise, KeyValue, Loading, PageTitle, QueryBlock, SimpleTable, StatutBadge, checkboxClass, useDcl, useDclAction } from "@/components/dcl/ui";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 const gclHref = (tab = "") => `${DCL_BASE}/gcl${tab ? `/${tab}` : ""}`;
 
@@ -1218,6 +1219,7 @@ export function GclKit() {
   return (
     <div className="min-w-0 space-y-6">
       <PageTitle title="Bibliothèque du Kit Foi et Prospérité" lead="Contenu chargé et modifié ici, jamais codé en dur. Les guides du Vendredi restent « à valider » jusqu'à la validation religieuse." />
+      <AnnexError query={stats} message="Les statistiques d'usage n'ont pas pu être chargées." hideRefusal />
       {stats.data?.parAction && (
         <p className="text-sm text-muted-foreground">
           Usage : {Object.entries(stats.data.parAction).map(([k, v]) => `${k.toLowerCase()} ${v}`).join(" · ") || "aucun"}

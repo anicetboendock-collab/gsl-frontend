@@ -45,6 +45,7 @@ import {
   useDcl,
   useDclAction,
 } from "@/components/dcl/ui";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 interface FideleDashboard {
   fidele: { nom: string; identiteVerifiee: boolean };
@@ -430,6 +431,7 @@ export function ProjectWizard({ projetId }: { projetId?: string }) {
           {TRADITION_META[dates.tradition].sousEntree.split(" ")[0]} de la levée de fonds : <strong>{fmtDate(dates.prochaineLeveeFonds)}</strong>.
         </p>
       )}
+      <AnnexError query={[config, dashboard]} message="Les dates des prochaines échéances n'ont pas pu être chargées." hideRefusal />
       {projetId && existing.isLoading && <Loading />}
       {projetId && <ErrorNote error={existing.error} onRetry={() => void existing.refetch()} />}
       {ready && (

@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 export default function EcouteRequestDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -97,12 +97,17 @@ export default function EcouteRequestDetailPage() {
               onChange={(e) => run.mutate({ path: base, method: "patch", body: { assignedToId: e.target.value || null } })}
             >
               <option value="">Non attribuée</option>
+              {/* Personne déjà attribuée gardée affichée même si la liste de l'équipe manque. */}
+              {r.assignedTo && !(members.data ?? []).some((m) => m.id === r.assignedTo?.id) && (
+                <option value={r.assignedTo.id}>{r.assignedTo.fullName ?? "Personne attribuée"}</option>
+              )}
               {(members.data ?? []).map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.fullName}
                 </option>
               ))}
             </Select>
+            <AnnexError query={members} message="La liste de l'équipe n'a pas pu être chargée." />
           </div>
           <div>
             <Label htmlFor="ecoute-theme">Thème (statistiques anonymes)</Label>
@@ -213,6 +218,7 @@ export default function EcouteRequestDetailPage() {
               Orienter
             </Button>
           </div>
+          <AnnexError query={directory} message="L'annuaire des structures n'a pas pu être chargé." />
         </CardContent>
       </Card>
     </div>

@@ -23,6 +23,7 @@ import {
   usd,
 } from "./api";
 import { AppuisSujet } from "./appuis";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export function filtresQuery(f: FiltresSuivi): string {
   return query({ ...f });
@@ -221,12 +222,12 @@ export function SuiviTableau({ filtres }: { filtres: FiltresSuivi }) {
   const { roles } = useSession();
   const canEdit = roles.includes("ADMIN") || roles.includes("FOLLOWUP_OFFICER");
   const [open, setOpen] = useState<string | null>(null);
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["sujets-suivi", "lignes", filtres],
     queryFn: async () => (await apiClient.get<{ items: LigneSuivi[]; total: number }>(`/admin/sujets-suivi${filtresQuery(filtres)}`)).data,
   });
   if (isLoading) return <Skeleton className="h-64" />;
-  if (error) return <EmptyState title="Tableau indisponible" description={errorMessage(error)} />;
+  if (error) return <LoadError error={error} onRetry={() => void refetch()} />;
   const items = data?.items ?? [];
   if (items.length === 0) return <EmptyState title="Aucun sujet" description="Aucun sujet ne correspond aux filtres." />;
   return (

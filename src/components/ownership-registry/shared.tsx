@@ -68,12 +68,18 @@ export function OutcomeBadge({ outcome }: { outcome: Outcome | null | undefined 
   return <Badge tone={OUTCOME_TONES[outcome]}>{OUTCOME_LABELS[outcome]}</Badge>;
 }
 
-export function ErrorNote({ error }: { error: unknown }) {
+/** Erreur affichée en place ; `onRetry` (lectures) ajoute « Réessayer ». */
+export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
-    <p role="alert" className="flex items-start gap-2 rounded-lg bg-danger/5 p-3 text-sm text-danger">
+    <div role="alert" className="flex flex-wrap items-start gap-2 rounded-lg bg-danger/5 p-3 text-sm text-danger">
       <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-      {errorMessage(error)}
-    </p>
+      <span className="min-w-0 flex-1">{errorMessage(error)}</span>
+      {onRetry && (
+        <button type="button" className="focus-ring rounded font-medium underline underline-offset-2" onClick={onRetry}>
+          Réessayer
+        </button>
+      )}
+    </div>
   );
 }
 

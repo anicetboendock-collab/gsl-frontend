@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { AlertBadges, ClassBadge } from "@/components/pme-followup/shared";
+import { AnnexError, LoadError } from "@/components/admin-programme/kit";
 
 const EMPTY = { step: "", classification: "", sector: "", territory: "", alert: "", search: "" };
 
@@ -104,6 +105,7 @@ export function PmeList() {
               </Select>
             </div>
           </form>
+          <AnnexError query={facets} message="Les filtres « Secteur » et « Territoire » n'ont pas pu être chargés." />
           {Object.values(filter).some(Boolean) && (
             <Button variant="ghost" size="sm" className="mt-3" onClick={() => setFilter(EMPTY)}>
               Effacer les filtres
@@ -115,9 +117,7 @@ export function PmeList() {
       {list.isLoading ? (
         <Skeleton className="h-64" />
       ) : list.isError ? (
-        <p role="alert" className="rounded-xl bg-danger/10 p-4 text-sm text-danger">
-          La liste des MPME n&apos;a pas pu être chargée.
-        </p>
+        <LoadError error={list.error} onRetry={() => void list.refetch()} />
       ) : !list.data?.length ? (
         <EmptyState title="Aucune MPME" description="Aucune MPME ne correspond à ces filtres." />
       ) : (

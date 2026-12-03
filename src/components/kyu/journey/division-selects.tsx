@@ -4,6 +4,7 @@ import { Input, Select } from "@/components/ui/form-fields";
 import { useDivisions } from "@/lib/kyu/queries";
 import { DIVISION_LEVEL_LABELS } from "@/lib/kyu/labels";
 import { Field } from "@/components/kyu/journey/common";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 export interface LocationValue {
   provinceId: string;
@@ -102,6 +103,7 @@ export function DivisionSelects({
           </Select>
         </Field>
       )}
+      <AnnexError query={[provinces, cities, communes]} message="La liste des provinces, villes ou communes n'a pas pu être chargée." className="sm:col-span-3" />
     </div>
   );
 }
@@ -112,6 +114,7 @@ export function useLocationNames(value: { provinceId: string | null; cityId: str
   const cities = useDivisions(value.provinceId ?? undefined, !!value.provinceId);
   const communes = useDivisions(value.cityId ?? undefined, !!value.cityId);
   return {
+    queries: [provinces, cities, communes],
     province: provinces.data?.find((p) => p.id === value.provinceId)?.name,
     city: cities.data?.find((c) => c.id === value.cityId)?.name,
     commune: communes.data?.find((c) => c.id === value.communeId)?.name,

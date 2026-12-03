@@ -194,6 +194,7 @@ function ThreadView({ basePath, conversationId }: { basePath: string; conversati
   const [reporting, setReporting] = useState<ChatMessage | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastRef = useRef<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const messagesRef = useRef<ChatMessage[]>([]);
   useEffect(() => {
     messagesRef.current = messages;
@@ -230,7 +231,7 @@ function ThreadView({ basePath, conversationId }: { basePath: string; conversati
     return () => {
       cancelled = true;
     };
-  }, [conversationId, markRead, scrollToEnd]);
+  }, [conversationId, markRead, scrollToEnd, attempt]);
 
   // Rafraichissement toutes les 10 secondes tant que la conversation est ouverte a l'ecran.
   const loaded = thread !== null;
@@ -301,7 +302,22 @@ function ThreadView({ basePath, conversationId }: { basePath: string; conversati
     return (
       <div className="p-6">
         <BackLink basePath={basePath} />
-        <EmptyState title="Conversation introuvable" description={error} />
+        <EmptyState
+          title="Conversation indisponible"
+          description={error}
+          action={
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setError(null);
+                setAttempt((n) => n + 1);
+              }}
+            >
+              Réessayer
+            </Button>
+          }
+        />
       </div>
     );
   }

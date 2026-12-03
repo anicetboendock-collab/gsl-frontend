@@ -26,7 +26,7 @@ export function ConsentPage({ token }: { token: string }) {
   const [signed, setSigned] = useState(false);
   const [kind, setKind] = useState("RECTIFICATION");
   const [message, setMessage] = useState("");
-  const { data, error, isLoading } = useQuery({ queryKey: ["consentement", token], queryFn: async () => (await apiClient.get<ConsentData>(`/propriete-reelle/consentement/${token}`)).data!, retry: false });
+  const { data, error, isLoading, refetch } = useQuery({ queryKey: ["consentement", token], queryFn: async () => (await apiClient.get<ConsentData>(`/propriete-reelle/consentement/${token}`)).data!, retry: false });
   if (signed) {
     return (
       <p role="status" className="flex items-center gap-2 rounded-lg bg-success/5 p-4 text-sm">
@@ -35,7 +35,7 @@ export function ConsentPage({ token }: { token: string }) {
     );
   }
   if (isLoading) return <Skeleton className="h-64 w-full" />;
-  if (error || !data) return <ErrorNote error={error ?? new Error("Lien invalide.")} />;
+  if (error || !data) return <ErrorNote error={error ?? new Error("Lien invalide.")} onRetry={() => void refetch()} />;
   const p = data.person;
   return (
     <div className="space-y-6">

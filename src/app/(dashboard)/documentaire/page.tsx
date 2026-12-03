@@ -13,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 const VIDE = {
   reference: "",
@@ -94,6 +94,8 @@ export default function RegistreDocumentairePage() {
           </Button>
         )}
       </div>
+
+      {gestion && <AnnexError query={referentiel} message="Le référentiel documentaire n'a pas pu être chargé : la création de fiche attend son chargement." />}
 
       {gestion && ouvert && ref && (
         <Card>

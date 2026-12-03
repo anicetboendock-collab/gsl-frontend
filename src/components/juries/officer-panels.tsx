@@ -39,7 +39,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { HelpText, Input, Select, Textarea } from "@/components/ui/form-fields";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
-import { ConfirmModal, Field, FormError, ReasonModal } from "@/components/admin-programme/kit";
+import { ConfirmModal, Field, FormError, ReasonModal, AnnexError } from "@/components/admin-programme/kit";
 import { HashText } from "@/components/juries/shared";
 
 type OnChange = (detail: SessionDetail) => void;
@@ -332,7 +332,7 @@ function AddMemberModal({ session, onChange, editable, open, onClose }: { sessio
                 </div>
               </Field>
               {search.trim().length >= 2 && candidates.isLoading && <p className="mt-2 text-sm text-muted-foreground" role="status">Recherche en cours…</p>}
-              {candidates.isError && <p className="mt-2 text-sm text-danger" role="alert">Recherche impossible : {errorMessage(candidates.error)}</p>}
+              <AnnexError query={candidates} message="Recherche impossible." />
               {!picked && candidates.isSuccess && (candidates.data ?? []).length === 0 && (
                 <p className="mt-2 text-sm text-muted-foreground">Aucune personne trouvée.</p>
               )}
@@ -607,7 +607,7 @@ function AddDossierModal({ session, onChange, open, onClose }: { session: Sessio
                   </Select>
                 </Field>
               )}
-              {available.isError && <p role="alert" className="text-sm text-danger">Liste indisponible : {errorMessage(available.error)}</p>}
+              <AnnexError query={available} message="La liste n'a pas pu être chargée." />
               <FormError message={error} />
             </div>
           ),

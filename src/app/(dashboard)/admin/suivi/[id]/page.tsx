@@ -10,18 +10,20 @@ import { DeliverableTimeline } from "@/components/followup/deliverable-timeline"
 import { FollowUpHeaderCard } from "@/components/followup/follow-up-header";
 import { useFollowUp } from "@/components/followup/participant-pages";
 import { DecisionForm, EventHistory, FicheForm, PaymentRequestStatus, PlanEditor, ReversalButton, StatusActions } from "@/components/followup/admin-panels";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /** Dossier de suivi (Programme) : fiche, plan et tranches, statut, frise des livrables avec controle de conformite, demande de paiement et versements, historique. */
 export default function AdminSuiviDetailPage() {
   const params = useParams<{ id: string }>();
   const queryClient = useQueryClient();
-  const { data, isLoading, isError } = useFollowUp(params.id);
+  const { data, isLoading, isError, error, refetch } = useFollowUp(params.id);
   const onChange = (detail: FollowUpDetail) => {
     queryClient.setQueryData(["suivis", params.id], detail);
     void queryClient.invalidateQueries({ queryKey: ["admin", "suivis"] });
   };
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isError || !data) return <EmptyState title="Dossier introuvable" description="Ce dossier de suivi n'existe pas." />;
 
   return (

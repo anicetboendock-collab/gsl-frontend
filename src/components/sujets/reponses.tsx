@@ -2,6 +2,7 @@
 
 import { useSujetsReferentiels } from "@/components/sujets/use-sujets";
 import type { QuestionLibelle } from "@/lib/sujets";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /**
  * Réponses d'une validation affichées par libellés : question (« 2. Comment y répondez-vous... ») et choix retenus
@@ -21,7 +22,8 @@ function valeur(v: unknown, question: QuestionLibelle | undefined): string {
 const camel = (cle: string) => cle.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
 export function ReponsesLibellees({ data }: { data: Record<string, unknown> | null | undefined }) {
-  const { data: refs } = useSujetsReferentiels();
+  const referentiels = useSujetsReferentiels();
+  const refs = referentiels.data;
   if (!data) return null;
   const questions = refs?.questionnaire ?? [];
   const parCle = new Map(questions.flatMap((q) => [[q.cle, q] as const, [camel(q.cle), q] as const]));
@@ -31,16 +33,19 @@ export function ReponsesLibellees({ data }: { data: Record<string, unknown> | nu
     .sort(([a], [b]) => (ordre.get(a) ?? 999) - (ordre.get(b) ?? 999));
   if (entries.length === 0) return <p className="text-sm text-muted-foreground">Aucune réponse.</p>;
   return (
-    <dl className="grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-      {entries.map(([k, v]) => {
-        const question = parCle.get(k);
-        return (
-          <div key={k} className="contents">
-            <dt className="font-medium text-foreground">{question?.libelle ?? k}</dt>
-            <dd className="whitespace-pre-line break-words text-muted-foreground">{valeur(v, question)}</dd>
-          </div>
-        );
-      })}
-    </dl>
+    <>
+      <AnnexError query={referentiels} message="Les libellés des questions n'ont pas pu être chargés." className="mb-2" />
+      <dl className="grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        {entries.map(([k, v]) => {
+          const question = parCle.get(k);
+          return (
+            <div key={k} className="contents">
+              <dt className="font-medium text-foreground">{question?.libelle ?? k}</dt>
+              <dd className="whitespace-pre-line break-words text-muted-foreground">{valeur(v, question)}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </>
   );
 }

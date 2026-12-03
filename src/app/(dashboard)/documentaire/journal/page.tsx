@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { apiClient, errorMessage } from "@/lib/api-client";
+import { apiClient } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Ligne {
   sequence: number;
@@ -96,9 +97,7 @@ export default function JournalDocumentairePage() {
       {query.isLoading ? (
         <Skeleton className="h-64 w-full" />
       ) : query.isError || !data ? (
-        <p role="alert" className="text-sm text-danger">
-          {errorMessage(query.error)}
-        </p>
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border">
           <table className="w-full min-w-[720px] text-left text-sm" data-testid="gd-journal">

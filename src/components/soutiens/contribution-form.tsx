@@ -31,6 +31,7 @@ import {
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
 import { Declarations, Notice, parseAmount, RadioGroup, Section, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 const DRAFT_KEY = "gcl:fiche-contributeur-sante";
 const STEPS = ["Type et identification", "Montant et modalité", "Origine des fonds", "Affectation", "Transparence", "Déclaration"];
@@ -119,6 +120,8 @@ function ContributionModal({ onClose }: { onClose: () => void }) {
   const [errorStep, setErrorStep] = useState(0);
   const [recheck, setRecheck] = useState<string | null>(null);
   const [thresholds, setThresholds] = useState<Threshold[] | null>(null);
+  const [thresholdsFailed, setThresholdsFailed] = useState(false);
+  const [thresholdsAttempt, setThresholdsAttempt] = useState(0);
   const [receipt, setReceipt] = useState<{ reference: string; enhancedRequired?: boolean } | null>(null);
   const { submit, sending, failure } = usePublicSubmit<{ reference: string; enhancedRequired?: boolean }>();
   const set = <K extends keyof Draft>(key: K, v: Draft[K]) => setValue((prev) => ({ ...prev, [key]: v }));
@@ -127,12 +130,20 @@ function ContributionModal({ onClose }: { onClose: () => void }) {
     let alive = true;
     apiClient
       .get<{ thresholds: Threshold[] }>("/formulaires/contribution-sante/parametres")
-      .then((res) => alive && setThresholds(res.data?.thresholds ?? []))
-      .catch(() => alive && setThresholds([]));
+      .then((res) => {
+        if (!alive) return;
+        setThresholds(res.data?.thresholds ?? []);
+        setThresholdsFailed(false);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setThresholds([]);
+        setThresholdsFailed(true);
+      });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [thresholdsAttempt]);
 
   const threshold = useMemo(() => thresholds?.find((t) => t.currency === d.currency) ?? null, [thresholds, d.currency]);
   const amount = parseAmount(d.amount);
@@ -324,7 +335,12 @@ function ContributionModal({ onClose }: { onClose: () => void }) {
               />
               <SelectField label="Devise" required options={[...CURRENCIES]} {...field("currency")} />
             </div>
-            <p className="text-sm text-muted-foreground" data-testid="threshold-notice">
+            {/* Un echec de lecture n'est pas un seuil « à confirmer » : on le dit, la fiche reste utilisable. */}
+            <AnnexError
+              query={{ isError: thresholdsFailed, error: null, data: undefined, refetch: () => setThresholdsAttempt((n) => n + 1) }}
+              message="Le seuil des sections 4 et 5 n'a pas pu être chargé."
+            />
+            <p className="text-sm text-muted-foreground" data-testid="threshold-notice" hidden={thresholdsFailed}>
               {threshold
                 ? `Seuil défini par GCL pour cette devise : ${formatAmount(threshold.amount, threshold.currency)}. Au-delà, les sections 4 et 5 deviennent obligatoires.`
                 : "Seuil des sections 4 et 5 : à confirmer par GCL. À ce jour, ces sections sont facultatives ; leurs informations peuvent être demandées par GCL."}

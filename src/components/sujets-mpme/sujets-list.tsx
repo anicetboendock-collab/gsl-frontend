@@ -7,9 +7,9 @@ import { ArrowRight, Building2, MapPin, Search, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { errorMessage } from "@/lib/api-client";
 import { MPME_SUJETS_BASE, formatUsd, useReferentiels, useSujetsMpme, type SujetMpme } from "./api";
 import { EncartMpme, NiveauBadge, StatutBadge } from "./shared";
+import { AnnexError, LoadError } from "@/components/admin-programme/kit";
 
 /** « Sujets pour votre entreprise » (doc 2 §5.1) : sujets routés, filtres, « Élargir à tout le catalogue ». */
 export function SujetsMpmeList() {
@@ -23,8 +23,9 @@ export function SujetsMpmeList() {
     elargir: "",
     page: "1",
   });
-  const { data, isLoading, error } = useSujetsMpme(filters);
-  const { data: ref } = useReferentiels();
+  const { data, isLoading, error, refetch } = useSujetsMpme(filters);
+  const referentiels = useReferentiels();
+  const ref = referentiels.data;
   const set = (key: keyof typeof filters, value: string) => setFilters((f) => ({ ...f, [key]: value, page: key === "page" ? value : "1" }));
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
@@ -92,6 +93,7 @@ export function SujetsMpmeList() {
             </Select>
           </div>
         </form>
+        <AnnexError query={referentiels} message="Les listes des filtres (guichets, provinces) n'ont pas pu être chargées." />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -116,7 +118,7 @@ export function SujetsMpmeList() {
             ))}
           </div>
         ) : error ? (
-          <EmptyState title="Liste indisponible" description={errorMessage(error)} />
+          <LoadError error={error} onRetry={() => void refetch()} />
         ) : !data || data.items.length === 0 ? (
           <EmptyState
             title="Aucun sujet pour ces critères"

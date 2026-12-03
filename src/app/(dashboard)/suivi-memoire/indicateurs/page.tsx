@@ -3,8 +3,9 @@
 import { Award, CheckCircle2, GraduationCap, Wallet } from "lucide-react";
 import { formatMoney } from "@/lib/followup";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
 import { StatTile, useOfficerIndicators } from "@/components/followup/officer-overview";
+import { LoadError } from "@/components/admin-programme/kit";
 
 function Bars({ rows, label }: { rows: { key: string; label: string; count: number }[]; label: string }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
@@ -27,11 +28,9 @@ function Bars({ rows, label }: { rows: { key: string; label: string; count: numb
 
 /** Indicateurs du Mémoire-projet : étapes, guichets, retards, livrables validés, bourses versées / prévues, issues. */
 export default function SuiviMemoireIndicatorsPage() {
-  const { data: k, isLoading, isError } = useOfficerIndicators();
+  const { data: k, isLoading, isError, error, refetch } = useOfficerIndicators();
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (isError || !k) {
-    return <EmptyState title="Indicateurs indisponibles" description="Les indicateurs n'ont pas pu être chargés. Actualisez la page ou réessayez plus tard." />;
-  }
+  if (isError || !k) return <LoadError error={error} onRetry={() => void refetch()} />;
   const outcomes = k.outcomes.reduce((sum, o) => sum + o.count, 0);
   return (
     <div className="min-w-0 space-y-6">

@@ -14,7 +14,7 @@ import { Label, Select } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { DepotResult, EcartsTable } from "@/components/classeurs/ecarts";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /** Depot d'un fichier (titulaire ou delegataire) ou simple comparaison sans enregistrement (Incubateur, suivi). */
 export function DepotForm({ identifiant, mode, onDone }: { identifiant?: string; mode: "depot" | "comparaison"; onDone?: () => void }) {
@@ -143,6 +143,13 @@ export function ExemplairePrive({ identifiant }: { identifiant: string }) {
     enabled: session.isAuthenticated,
   });
   if (session.isLoading || (session.isAuthenticated && query.isLoading)) return <Skeleton className="mt-8 h-32 w-full" />;
+  if (session.isAuthenticated && query.error && !query.data && !isRefusal(query.error)) {
+    return (
+      <div className="mt-8">
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
+      </div>
+    );
+  }
   if (!session.isAuthenticated || query.error || !query.data) {
     return !session.isAuthenticated ? (
       <p className="mt-8 text-sm text-muted-foreground">

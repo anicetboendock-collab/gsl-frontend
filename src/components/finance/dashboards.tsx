@@ -46,6 +46,7 @@ import {
   ReceiptModal,
 } from "@/components/finance/forms";
 import { NoPaymentNotice } from "@/components/finance/modals";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 export type Variant =
   | "gestion"
@@ -153,6 +154,7 @@ export function InternalOverview({
         value={filters}
         onChange={setFilters}
       />
+      <AnnexError query={refs} message="La liste des conventions n'a pas pu être chargée." />
       {d.consolidatedUsd && !single && (
         <Section
           title="Consolidé toutes conventions"
@@ -514,6 +516,7 @@ export function ReceiptsPage() {
               Aucune ligne en attente d&apos;affectation.
             </p>
           )}
+        <AnnexError query={refs} message="La liste des conventions n'a pas pu être chargée : l'affectation attend son chargement." />
         {(lines.data ?? []).length > 0 && (
           <ul className="mt-4 divide-y divide-border text-sm">
             {(lines.data ?? []).map((l) => (

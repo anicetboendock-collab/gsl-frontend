@@ -22,6 +22,7 @@ import {
   usd,
 } from "@/components/sujets-comite/api";
 import { PlafondCard } from "@/components/sujets-comite/plafond";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const CAHIER_LABELS: Record<string, string> = {
   verrou: "Verrou",
@@ -39,9 +40,10 @@ const CAHIER_LABELS: Record<string, string> = {
 /** Dossier d'un sujet examiné par le comité technique : cahier complet, validations, preuves, décision motivée. */
 export default function DossierComitePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
-  const { data, isLoading, error } = useDossier(decodeURIComponent(code));
+  const { data, isLoading, error, refetch } = useDossier(decodeURIComponent(code));
 
   if (isLoading) return <Skeleton className="h-96" />;
+  if (error && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (error || !data) return <EmptyState title="Dossier indisponible" description={errorMessage(error)} />;
 
   return (

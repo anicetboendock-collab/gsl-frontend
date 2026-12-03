@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
-import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { ConfirmModal, Field, FormError, QueryState, AnnexError } from "@/components/admin-programme/kit";
 import { hasErrors, validateCenter, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 import { CenterStatusBadge, type ResearchCenter } from "@/components/supervision/research-center";
@@ -42,10 +42,11 @@ export default function AdminCentresRecherchePage() {
     queryFn: async () =>
       (await apiClient.get<AdminResearchCenter[]>(`/admin/centres-recherche${status ? `?status=${status}` : ""}`)).data ?? [],
   });
-  const { data: universities } = useQuery({
+  const universitiesQuery = useQuery({
     queryKey: ["universites"],
     queryFn: async () => (await apiClient.get<University[]>("/universites")).data ?? [],
   });
+  const universities = universitiesQuery.data;
 
   const centers = centersQuery.data;
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["admin", "centres-recherche"] });
@@ -148,6 +149,7 @@ export default function AdminCentresRecherchePage() {
                       </option>
                     ))}
                   </Select>
+                  <AnnexError query={universitiesQuery} message="La liste des universités n'a pas pu être chargée." />
                 </Field>
                 <Field id="admin-center-city" label="Ville">
                   <Input id="admin-center-city" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} />

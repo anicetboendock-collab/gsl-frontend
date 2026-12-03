@@ -24,6 +24,7 @@ import { useToast } from "@/components/ui/toast";
 import { FormModal, MotifModal } from "@/components/admin/motif-modal";
 import { motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
 import { downloadFromApi } from "./use-engineer";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const SECTEURS: [string, string][] = [
   ["RAFFINAGE_MINERAIS", "Raffinage des minerais"],
@@ -157,9 +158,7 @@ function DossierList({ onOpen }: { onOpen: (id: string) => void }) {
       {query.isLoading ? (
         <Skeleton className="h-64" />
       ) : query.isError || !data ? (
-        <p role="alert" className="text-sm text-danger">
-          Les fiches PME n&apos;ont pas pu être chargées : {errorMessage(query.error)}
-        </p>
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : data.items.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aucun dossier ne correspond.</p>
       ) : (
@@ -261,7 +260,7 @@ function DossierDetail({ id, onBack }: { id: string; onBack: () => void }) {
       {query.isLoading ? (
         <Skeleton className="h-96" />
       ) : query.isError || !d ? (
-        <p className="text-sm text-danger">{errorMessage(query.error)}</p>
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : (
         <>
           <Card>
@@ -498,7 +497,7 @@ function PmePanel() {
       {query.isLoading ? (
         <Skeleton className="h-40" />
       ) : query.isError || !query.data ? (
-        <p className="text-sm text-danger">{errorMessage(query.error)}</p>
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : query.data.items.length === 0 ? (
         <p className="text-sm text-muted-foreground">{onlyExcluded ? "Aucune PME n'est exclue." : "Aucune fiche PME."}</p>
       ) : (

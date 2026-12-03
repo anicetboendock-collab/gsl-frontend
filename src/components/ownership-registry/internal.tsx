@@ -29,7 +29,7 @@ import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { DeclarationReadView } from "./declaration-view";
 import { ErrorNote, OutcomeBadge, PrivateToolNote, RegistryGate, Section, StatusBadge, downloadFile } from "./shared";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, AnnexError } from "@/components/admin-programme/kit";
 
 export const REGISTRY_BASE = "/registre";
 
@@ -138,9 +138,9 @@ interface Dashboard {
 
 export function InternalDashboard() {
   const ctx = useRegistryContext();
-  const { data, isLoading, error } = useQuery({ queryKey: ["registre", "tableau-de-bord"], queryFn: async () => (await apiClient.get<Dashboard>("/registre/tableau-de-bord")).data! });
+  const { data, isLoading, error, refetch } = useQuery({ queryKey: ["registre", "tableau-de-bord"], queryFn: async () => (await apiClient.get<Dashboard>("/registre/tableau-de-bord")).data! });
   if (isLoading) return <Skeleton className="h-64 w-full" />;
-  if (error) return <ErrorNote error={error} />;
+  if (error) return <ErrorNote error={error} onRetry={() => void refetch()} />;
   const d = data!;
   return (
     <div className="space-y-6">
@@ -295,7 +295,7 @@ export function DossierPage({ id }: { id: string }) {
       </Section>
     );
   }
-  if (query.error) return <ErrorNote error={query.error} />;
+  if (query.error) return <ErrorNote error={query.error} onRetry={() => void query.refetch()} />;
   const d = query.data!;
   return (
     <div className="space-y-6">
@@ -514,6 +514,7 @@ function AgentActions({ d }: { d: Detail }) {
               </Select>
               <Input aria-label="Motivation" placeholder="Motivation" value={sector.reason} onChange={(e) => setSector({ ...sector, reason: e.target.value })} />
             </div>
+            <AnnexError query={sectors} message="La liste des secteurs n'a pas pu être chargée." />
             <Button variant="outline" size="sm" loading={busy} onClick={() => run("Secteur enregistré", () => apiClient.post(`${base}/secteur`, sector))}>
               Enregistrer le secteur
             </Button>

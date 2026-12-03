@@ -48,7 +48,7 @@ function useOwnApplications() {
 export default function CandidateOverviewPage() {
   const base = useCandidateBase();
   const { user } = useSession();
-  const { data: applications, isLoading, isError, refetch } = useOwnApplications();
+  const { data: applications, isLoading, isError, error, refetch } = useOwnApplications();
 
   const firstName = user?.fullName?.split(" ")[0] ?? "";
 
@@ -154,7 +154,7 @@ export default function CandidateOverviewPage() {
                 <Skeleton className="h-14 w-full" />
               </div>
             ) : isError ? (
-              <EmptyState title="Candidatures indisponibles" description="Réessayez dans un instant." />
+              <LoadError error={error} onRetry={() => void refetch()} />
             ) : recent.length === 0 ? (
               <EmptyState
                 title="Aucune candidature pour l'instant"

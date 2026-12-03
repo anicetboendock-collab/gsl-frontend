@@ -11,6 +11,7 @@ import { HelpText, Label } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { FormModal } from "@/components/admin/motif-modal";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface PackStatus {
   release: { id: string; publishedAt: string; originalName: string; sizeBytes: number; scanStatus: string } | null;
@@ -33,7 +34,7 @@ export default function AdminPackMaturitePage() {
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "pack-maturite"],
     queryFn: async () => (await apiClient.get<PackStatus>("/admin/pack-maturite")).data!,
   });
@@ -68,9 +69,7 @@ export default function AdminPackMaturitePage() {
         publication ». Dès la publication, chaque demande en attente reçoit un lien de téléchargement valable 30 jours.
       </AdminHeading>
       {isError ? (
-        <p role="alert" className="text-sm text-danger">
-          L&apos;état du Pack Maturité n&apos;a pas pu être chargé. Rechargez la page.
-        </p>
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : isLoading || !data ? (
         <Skeleton className="h-32" />
       ) : (

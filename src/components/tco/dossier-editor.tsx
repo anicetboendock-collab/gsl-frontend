@@ -559,6 +559,9 @@ function Workspace({ dossier, form, basePath }: { dossier: TcoDossierDetail; for
             {rates.error && (
               <Banner tone="warning">
                 <p>Les taux de change n&apos;ont pas pu être chargés : la saisie en CDF et les équivalents sont indisponibles pour le moment.</p>
+                <button type="button" className="focus-ring rounded font-medium underline underline-offset-2" onClick={() => void rates.refetch()}>
+                  Réessayer
+                </button>
               </Banner>
             )}
             {live.error && editable && (

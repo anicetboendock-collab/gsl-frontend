@@ -9,6 +9,7 @@ import { formatAmount, type PmeAlertRow, type PmeIndicators } from "@/lib/pme-fo
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { StatTile } from "@/components/pme-followup/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 function Bars({ rows, total }: { rows: { key: string; label: string; count: number }[]; total: number }) {
   return (
@@ -56,11 +57,7 @@ export function PmeOverview() {
         </p>
       </div>
 
-      {indicators.isError && (
-        <p role="alert" className="rounded-xl bg-danger/10 p-4 text-sm text-danger">
-          Les indicateurs n&apos;ont pas pu être chargés.
-        </p>
-      )}
+      {indicators.isError && !indicators.data && <LoadError error={indicators.error} onRetry={() => void indicators.refetch()} />}
 
       <section aria-labelledby="pme-kpis" className="space-y-3">
         <h2 id="pme-kpis" className="sr-only">
@@ -190,9 +187,7 @@ export function PmeOverview() {
             {alerts.isLoading ? (
               <Skeleton className="h-24" />
             ) : alerts.isError ? (
-              <p role="alert" className="rounded-xl bg-danger/10 p-4 text-sm text-danger">
-                Les alertes n&apos;ont pas pu être chargées.
-              </p>
+              <LoadError error={alerts.error} onRetry={() => void alerts.refetch()} />
             ) : alerts.data?.length ? (
               <ul className="divide-y divide-border" data-testid="pme-alert-list">
                 {alerts.data.map((alert, index) => (

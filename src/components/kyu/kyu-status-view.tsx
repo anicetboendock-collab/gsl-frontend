@@ -17,6 +17,7 @@ import { useKyuConfig, useKyuDossier, useKyuStatus, useRefreshKyu } from "@/lib/
 import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { MIN_APPEAL_LENGTH, validateAppeal } from "@/lib/kyu/forms";
 import { DossierSummary } from "@/components/kyu/journey/step-recap";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /**
  * Page de statut du demandeur (KYU-NOT-04) : exactement le statut des
@@ -254,6 +255,8 @@ export function KyuStatusView() {
       />
 
       {s.status === "REJETE" && appeal.possible && !appeal.filedAt && <AppealForm deadline={appeal.deadline} onFiled={refresh} />}
+
+      {["SOUMIS", "VALIDE"].includes(s.status) && <AnnexError query={[dossier, config]} message="Le détail de votre dossier n'a pas pu être chargé." hideRefusal />}
 
       {dossier.data && config.data && ["SOUMIS", "VALIDE"].includes(s.status) && (
         <section className="space-y-3">

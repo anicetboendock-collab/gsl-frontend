@@ -27,6 +27,7 @@ import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-f
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { AlertBadges, ClassBadge, FileLink, FilePicker, ModalSection, SubmitRow, today, useAction } from "@/components/pme-followup/shared";
 import { DossierCard } from "@/components/pme-followup/dossiers";
+import { AnnexError, LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 type OnChange = (detail: PmeDetail) => void;
 
@@ -688,6 +689,7 @@ function MarketSection({ pme, onChange }: { pme: PmeDetail; onChange: OnChange }
                   </option>
                 ))}
               </Select>
+              <AnnexError query={principals} message="La liste des donneurs d'ordre n'a pas pu être chargée." />
               <SubmitRow busy={refer.busy} disabled={!principalId}>
                 Référencer
               </SubmitRow>
@@ -902,6 +904,8 @@ export function PmeFile({ id }: { id: string }) {
   const refresh = () => void queryClient.invalidateQueries({ queryKey: ["suivi-pme"] });
 
   if (query.isLoading) return <Skeleton className="h-96" />;
+  // Une panne se réessaie ; seul un refus de l'API veut dire « introuvable ».
+  if (query.isError && !query.data && !isRefusal(query.error)) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (query.isError || !query.data) {
     return <EmptyState title="MPME introuvable" description="Cette fiche n'existe pas ou n'est pas accessible." action={<Link href="/suivi-pme/pme" className="text-primary-700 underline">Retour à la liste</Link>} />;
   }

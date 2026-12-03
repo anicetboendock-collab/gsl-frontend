@@ -14,6 +14,7 @@ import { IssueList, ReadRow, StepIntro } from "@/components/kyu/journey/common";
 import { useLocationNames } from "@/components/kyu/journey/division-selects";
 import { ApplicantPiecePreview } from "@/components/kyu/piece-slot";
 import { useNationalities } from "@/lib/kyu/queries";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 /** Recapitulatif complet de ses donnees et pieces (KYU-INS-07), en lecture seule. */
 export function DossierSummary({ dossier, config }: { dossier: KyuApplicantDossier; config: KyuConfiguration }) {
@@ -27,6 +28,7 @@ export function DossierSummary({ dossier, config }: { dossier: KyuApplicantDossi
 
   return (
     <div className="space-y-4" data-testid="dossier-summary">
+      <AnnexError query={[countries, ...names.queries]} message="Certains libellés (nationalité, localisation) n'ont pas pu être chargés." />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>

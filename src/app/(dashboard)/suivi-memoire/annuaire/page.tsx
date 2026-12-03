@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { filterDirectory } from "@/lib/suivi-memoire-logic";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const KINDS = {
   UNIVERSITE: { label: "Université", icon: Landmark },
@@ -22,7 +23,7 @@ const KINDS = {
 export default function SuiviMemoireDirectoryPage() {
   const [kind, setKind] = useState("");
   const [search, setSearch] = useState("");
-  const { data: all, isLoading, isError } = useQuery({
+  const { data: all, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["suivi-memoire", "annuaire", kind],
     queryFn: async () => (await apiClient.get<DirectoryEntry[]>(`/suivi-memoire/annuaire${kind ? `?type=${kind}` : ""}`)).data ?? [],
     retry: false,
@@ -54,9 +55,7 @@ export default function SuiviMemoireDirectoryPage() {
       {isLoading ? (
         <Skeleton className="h-64 w-full" />
       ) : isError ? (
-        <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
-          L&apos;annuaire n&apos;a pas pu être chargé. Actualisez la page ou réessayez plus tard.
-        </p>
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : !data || data.length === 0 ? (
         <EmptyState
           title="Aucun interlocuteur"

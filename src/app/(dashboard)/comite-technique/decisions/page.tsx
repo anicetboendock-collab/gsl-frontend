@@ -9,12 +9,13 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { dateFr, telecharger, useDecisions } from "@/components/sujets-comite/api";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const TONES = { VALIDE_PROGRAMME: "accent", NON_CONFIRME: "danger", AJOURNE: "muted" } as const;
 
 /** Décisions du comité technique et leurs procès-verbaux (contenu figé, empreinte SHA-256). */
 export default function DecisionsComitePage() {
-  const { data, isLoading, error } = useDecisions();
+  const { data, isLoading, error, refetch } = useDecisions();
   const { push } = useToast();
   return (
     <div className="min-w-0 space-y-6">
@@ -22,7 +23,7 @@ export default function DecisionsComitePage() {
         Chaque décision est motivée, rattachée à la version du cahier examinée et enregistrée au journal d&apos;audit.
       </AdminHeading>
       {isLoading && <Skeleton className="h-48" />}
-      {error && <EmptyState title="Décisions indisponibles" description={errorMessage(error)} />}
+      {error && !data && <LoadError error={error} onRetry={() => void refetch()} />}
       {data && data.length === 0 && <EmptyState title="Aucune décision" description="Le comité n'a encore rendu aucune décision." />}
       {data && data.length > 0 && (
         <ul className="space-y-3" data-testid="decisions-comite">

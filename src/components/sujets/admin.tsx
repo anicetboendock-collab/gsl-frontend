@@ -127,7 +127,7 @@ export function AdminCatalogue() {
             </Button>
           </div>
         </form>
-        {q.error && <ErrorNote error={q.error} />}
+        {q.error && <ErrorNote error={q.error} onRetry={() => void q.refetch()} />}
         {!q.data ? (
           <Skeleton className="h-96 w-full" />
         ) : (
@@ -247,7 +247,7 @@ export function AdminFicheView({ code }: { code: string }) {
     },
   });
 
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.error) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Skeleton className="h-96 w-full" />;
   const f = q.data;
   const s = f.sujet;
@@ -527,7 +527,7 @@ export function AdminVerification() {
                 <option value="">Toutes</option>
               </Select>
             </div>
-            {validations.error && <ErrorNote error={validations.error} />}
+            {validations.error && <ErrorNote error={validations.error} onRetry={() => void validations.refetch()} />}
             {!validations.data ? (
               <Skeleton className="h-48 w-full" />
             ) : validations.data.length === 0 ? (
@@ -539,7 +539,7 @@ export function AdminVerification() {
         )}
         {onglet === "propositions" &&
           (propositions.error ? (
-            <ErrorNote error={propositions.error} />
+            <ErrorNote error={propositions.error} onRetry={() => void propositions.refetch()} />
           ) : !propositions.data ? (
             <Skeleton className="h-48 w-full" />
           ) : propositions.data.length === 0 ? (
@@ -564,7 +564,7 @@ export function AdminVerification() {
               ))}
             </ul>
           ))}
-        {onglet === "verrous" && (verrous.error ? <ErrorNote error={verrous.error} /> : !verrous.data ? <Skeleton className="h-48 w-full" /> : <VerrousList rows={verrous.data} />)}
+        {onglet === "verrous" && (verrous.error ? <ErrorNote error={verrous.error} onRetry={() => void verrous.refetch()} /> : !verrous.data ? <Skeleton className="h-48 w-full" /> : <VerrousList rows={verrous.data} />)}
       </div>
     </SujetsGate>
   );
@@ -624,7 +624,7 @@ export function AdminValidation({ id }: { id: string }) {
       qc.invalidateQueries({ queryKey: ["admin-sujets-validation", id] });
     },
   });
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.error) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Skeleton className="h-64 w-full" />;
   const v = q.data;
   const open = v.statutVerification === "EN_ATTENTE" || v.statutVerification === "PRECISION_DEMANDEE";
@@ -743,7 +743,7 @@ export function AdminProposition({ code }: { code: string }) {
       }),
     onSuccess: refresh,
   });
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.error) return <ErrorNote error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Skeleton className="h-64 w-full" />;
   const p = q.data.find((x) => x.code === code || x.codeProvisoire === code);
   if (!p) return <EmptyState title="Proposition introuvable" />;

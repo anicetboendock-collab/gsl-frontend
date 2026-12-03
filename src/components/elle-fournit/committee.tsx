@@ -35,6 +35,7 @@ import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 type Options = { value: string; label: string }[];
 const OUI_NON: Options = [
@@ -275,7 +276,7 @@ export function ElleFournitCommittee() {
       {list.isLoading ? (
         <Skeleton className="h-40" />
       ) : list.isError ? (
-        <p className="text-sm text-danger">{errorMessage(list.error)}</p>
+        <LoadError error={list.error} onRetry={() => void list.refetch()} />
       ) : (data?.items ?? []).length === 0 ? (
         <EmptyState title="Aucun dossier soumis" description="Aucun dossier ne correspond à ces critères." />
       ) : (
@@ -375,7 +376,7 @@ function ApplicationDetail({ id, statuses }: { id: string; statuses: { value: St
     queryFn: async () => (await apiClient.get<CommitteeDetail>(`${ELLE_FOURNIT_COMMITTEE_API}/${id}`)).data as CommitteeDetail,
   });
   if (detail.isLoading) return <Skeleton className="h-64" />;
-  if (detail.isError || !detail.data) return <p className="text-sm text-danger">{errorMessage(detail.error)}</p>;
+  if (detail.isError || !detail.data) return <LoadError error={detail.error} onRetry={() => void detail.refetch()} />;
   const d = detail.data;
   const a: Answers = d.answers ?? {};
   const normes = (a.normes as Record<string, string | null>) ?? {};

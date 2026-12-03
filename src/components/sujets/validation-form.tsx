@@ -116,6 +116,7 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
   const type = institution ? "INSTITUTIONNELLE" : "DONNEUR_ORDRE";
   const [form, setForm] = useState<Ouverture | null>(null);
   const [openError, setOpenError] = useState<unknown>(null);
+  const [essai, setEssai] = useState(0);
   const [values, setValues] = useState<Values>({});
   const [lu, setLu] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
@@ -133,7 +134,13 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
         if (r.data!.brouillon) setValues(r.data!.brouillon.reponses);
       })
       .catch(setOpenError);
-  }, [code, type]);
+  }, [code, type, essai]);
+
+  function rouvrir() {
+    opened.current = false;
+    setOpenError(null);
+    setEssai((n) => n + 1);
+  }
 
   const set = (k: string, v: unknown) => {
     setValues((prev) => {
@@ -188,7 +195,7 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
           <Link href={base} className="focus-ring rounded text-sm text-primary hover:underline">
             Retour à la liste
           </Link>
-          {err instanceof ApiClientError && err.code === "SUJET_HORS_LIGNE" ? <HorsLigne texte={err.message || PROCEDURE_HORS_LIGNE} /> : <ErrorNote error={openError} />}
+          {err instanceof ApiClientError && err.code === "SUJET_HORS_LIGNE" ? <HorsLigne texte={err.message || PROCEDURE_HORS_LIGNE} /> : <ErrorNote error={openError} onRetry={rouvrir} />}
         </div>
       </SujetsGate>
     );

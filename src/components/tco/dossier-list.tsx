@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
-import { FormError } from "@/components/admin-programme/kit";
+import { FormError, AnnexError } from "@/components/admin-programme/kit";
 import { AccessDenied, TcoAccessGuard } from "@/components/tco/access";
 import { Modal } from "@/components/tco/dialog";
 import { IndicativeNotice } from "@/components/tco/dossier-tools";
@@ -147,11 +147,7 @@ function NewDossierDialog({ open, onClose, tool, basePath }: { open: boolean; on
                 </option>
               ))}
             </select>
-            {applications.error && (
-              <p role="alert" className="mt-1 text-xs text-danger">
-                Vos candidatures n&apos;ont pas pu être chargées : le dossier peut être créé sans rattachement.
-              </p>
-            )}
+            <AnnexError query={applications} message="Vos candidatures n'ont pas pu être chargées : le dossier peut être créé sans rattachement." />
             <p className="mt-1 text-xs text-muted-foreground">
               Rattachée à votre mémoire, la fiche est visible de votre encadreur et de votre centre de recherche.
             </p>

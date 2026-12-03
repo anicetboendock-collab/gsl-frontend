@@ -16,16 +16,18 @@ import { CampaignStatusBadge } from "@/components/arbitrage/badges";
 import { PolygonPreview } from "@/components/arbitrage/polygon-editor";
 import { errorMessage, useCampaign } from "@/components/arbitrage/queries";
 import { formatDate, formatScore, type EvaluationDetail } from "@/lib/arbitrage";
+import { LoadError, isRefusal, AnnexError } from "@/components/admin-programme/kit";
 
 export default function AdminCampagnePage() {
   const { id } = useParams<{ id: string }>();
-  const { data: c, isLoading, error } = useCampaign(id);
+  const { data: c, isLoading, error, refetch } = useCampaign(id);
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
   const [iac, setIac] = useState<EvaluationDetail | null>(null);
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (!c && error && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!c) return <EmptyState title="Campagne introuvable" description={error ? errorMessage(error) : undefined} />;
 
   async function act(key: string, fn: () => Promise<void>) {
@@ -247,7 +249,7 @@ function Surveyors({ campaignId, assigned }: { campaignId: string; assigned: { i
             ))}
           </Select>
           {candidates.isLoading && <HelpText>Chargement des comptes…</HelpText>}
-          {candidates.isError && <HelpText>Liste des enquêteurs indisponible pour l&apos;instant.</HelpText>}
+          <AnnexError query={candidates} message="La liste des enquêteurs n'a pas pu être chargée." />
           {!candidates.isLoading && !candidates.isError && available.length === 0 && <HelpText>Aucun enquêteur disponible à affecter.</HelpText>}
           <HelpText>Comptes ayant le rôle « Enquêteur de brigade » (Administration › Utilisateurs).</HelpText>
         </Modal>

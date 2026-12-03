@@ -23,13 +23,15 @@ import { errorMessage, useEntity } from "@/components/arbitrage/queries";
 import { FormDialog } from "@/components/arbitrage/form-dialog";
 import { ReasonForm } from "@/components/arbitrage/reason-form";
 import { currentPeriod, type Decision, type GridCode } from "@/lib/arbitrage";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const BASE = "/tableau-de-bord/regulateur";
 
 export default function RegulateurEntitePage() {
   const { id } = useParams<{ id: string }>();
-  const { data: entity, isLoading, error } = useEntity(id);
+  const { data: entity, isLoading, error, refetch } = useEntity(id);
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (!entity && error && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!entity) return <EmptyState title="Entité introuvable" description={error ? errorMessage(error) : undefined} />;
 
   const grids: GridCode[] = entity.kind === "PRINCIPAL" ? ["IIAC", "PCL", "SIC"] : ["IIAC", "IVP", "SIC"];

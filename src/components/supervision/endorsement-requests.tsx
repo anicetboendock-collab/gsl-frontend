@@ -22,6 +22,7 @@ import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { useToast } from "@/components/ui/toast";
 import { IdentityAccessPanel } from "@/components/problems/identity-access";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * Demandes d'encadrement recues (GET /encadrements) : un professeur y voit les memoires qu'on lui
@@ -169,7 +170,7 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
   const [deciding, setDeciding] = useState<string | null>(null);
   const [reasonError, setReasonError] = useState<string | null>(null);
   const [replyOpen, setReplyOpen] = useState(false);
-  const { data: request, isLoading, isError } = useQuery({
+  const { data: request, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["encadrement", id],
     queryFn: async () => (await apiClient.get<EndorsementRequest>(`/encadrements/${id}`)).data ?? null,
     enabled: !!id,
@@ -217,6 +218,7 @@ export function EndorsementRequestDetail({ id, basePath }: { id: string; basePat
       </div>
     );
   }
+  if (isError && !request && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isError || !request) {
     return (
       <div className="space-y-6">

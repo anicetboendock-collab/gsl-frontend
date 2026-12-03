@@ -13,6 +13,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { FormModal, MotifModal } from "@/components/admin/motif-modal";
 import { appendMotifToNotes } from "@/lib/admin-motif";
+import { AnnexError, LoadError } from "@/components/admin-programme/kit";
 
 interface ContactMessage {
   id: string;
@@ -145,14 +146,15 @@ function MessagesView() {
 function MessageDetail({ id }: { id: string }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data: message, isLoading, isError } = useQuery({
+  const { data: message, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "message", id],
     queryFn: async () => (await apiClient.get<ContactMessage>(`/admin/messages/${id}`)).data!,
   });
-  const { data: assignables } = useQuery({
+  const assignablesQuery = useQuery({
     queryKey: ["admin", "messages", "attributaires"],
     queryFn: async () => (await apiClient.get<Assignable[]>("/admin/messages/attributaires")).data ?? [],
   });
+  const assignables = assignablesQuery.data;
   const [notes, setNotes] = useState("");
   const [routedTo, setRoutedTo] = useState("");
   const [busy, setBusy] = useState(false);
@@ -184,7 +186,7 @@ function MessageDetail({ id }: { id: string }) {
     }
   }
 
-  if (isError) return <EmptyState title="Message introuvable" description="Ce message n'a pas pu être chargé." />;
+  if (isError && !message) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isLoading || !message) return <Skeleton className="h-64" />;
   const locked = Boolean(message.anonymizedAt);
   const rows: [string, string][] = [
@@ -241,12 +243,17 @@ function MessageDetail({ id }: { id: string }) {
               onChange={(e) => update({ assignedToId: e.target.value || null }, "Attribution enregistrée")}
             >
               <option value="">Personne</option>
+              {/* Attributaire actuel gardé affiché même si la liste manque. */}
+              {message.assignedToId && !(assignables ?? []).some((u) => u.id === message.assignedToId) && (
+                <option value={message.assignedToId}>{message.assignedToName ?? "Attributaire actuel"}</option>
+              )}
               {(assignables ?? []).map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.fullName}
                 </option>
               ))}
             </Select>
+            <AnnexError query={assignablesQuery} message="La liste des destinataires n'a pas pu être chargée." />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-medium text-foreground">Adresse de routage</p>

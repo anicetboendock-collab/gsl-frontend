@@ -25,6 +25,7 @@ import { FollowUpHeaderCard } from "./follow-up-header";
 import { ProjectJourney } from "./project-journey";
 import { canShowAmounts } from "@/lib/followup-logic";
 import { DepositForm, OpinionForm } from "./participant-forms";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const SCOPE: Record<FollowUpSpace, FollowUpScope> = {
   etudiant: "own",
@@ -150,12 +151,13 @@ function TrancheSummary({ followUp }: { followUp: FollowUpDetail }) {
 /** Dossier vu par un participant (boursier, encadreur, centre, entreprise) : formulaires selon son role. */
 export function FollowUpParticipantDetail({ id, space, showBack = true }: { id: string; space: FollowUpSpace; showBack?: boolean }) {
   const queryClient = useQueryClient();
-  const { data, isLoading, isError } = useFollowUp(id);
+  const { data, isLoading, isError, error, refetch: reload } = useFollowUp(id);
   const refresh = (detail: FollowUpDetail) => {
     queryClient.setQueryData(["suivis", id], detail);
     void queryClient.invalidateQueries({ queryKey: ["suivis", "list"] });
   };
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void reload()} />;
   if (isError || !data) {
     return (
       <EmptyState

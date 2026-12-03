@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { FieldError, HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { ErrorBlock, LoadingBlock, PageHeader, Section, StatusBadge } from "@/components/finance/common";
 import { FormModal, NoPaymentNotice, errProps, useFinanceSubmit } from "@/components/finance/modals";
+import { AnnexError } from "@/components/admin-programme/kit";
 
 type OpenModal = null | "attach" | "approve" | "reject" | "pay" | "reverse";
 
@@ -413,6 +414,7 @@ function PaymentModal({ expenseId, amount, currency, open, onClose, onDone }: { 
             ))}
           </Select>
           <FieldError id="pay-account-error" message={errors.accountId} />
+          <AnnexError query={refs} message="La liste des comptes n'a pas pu être chargée." />
         </div>
         <div>
           <Label htmlFor="pay-ref">Référence de l&apos;opération</Label>
