@@ -14,12 +14,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PROBLEM_STATUS_LABELS } from "@/lib/status-labels";
 import { formatDate } from "@/lib/dashboard";
-
-export interface AggregateCell {
-  label: string;
-  value: number | null;
-  masked: boolean;
-}
+import { BreakdownChart, IndicatorCard } from "@/components/reporting";
+import { aggregateItems, guichetLabel, type AggregateCell } from "@/lib/institution-reporting";
 
 export interface InstitutionOwnProblem {
   id: string;
@@ -70,79 +66,38 @@ export function useInstitutionDashboard() {
   });
 }
 
-export function StatTile({ label, value, hint }: { label: string; value: number | null | undefined; hint?: string }) {
-  return (
-    <Card>
-      <CardContent className="p-5">
-        <p className="font-display text-2xl font-bold text-foreground">{value == null ? "-" : value.toLocaleString("fr-FR")}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">{label}</p>
-        {hint && <p className="mt-1 text-xs italic text-muted-foreground">{hint}</p>}
-      </CardContent>
-    </Card>
-  );
-}
-
-/** Repartition en barres horizontales (une seule mesure, une seule teinte, valeur toujours ecrite). */
-export function AggregateBars({
+/** Répartition agrégée avec les composants de reporting communs ; case masquée par le serveur : « < 3 ». */
+function AggregateChart({
+  title,
   cells,
-  names,
+  labelFor,
   testId,
 }: {
+  title: string;
   cells: AggregateCell[];
-  names?: Record<string, string>;
-  testId?: string;
+  labelFor?: (label: string) => string;
+  testId: string;
 }) {
-  const max = Math.max(1, ...cells.map((c) => c.value ?? 0));
   if (cells.length === 0) return <p className="text-sm text-muted-foreground">Aucune donnée pour le moment.</p>;
-  return (
-    <ul className="space-y-2" data-testid={testId}>
-      {cells.map((cell) => {
-        const name = names?.[cell.label];
-        const text = cell.masked ? "< 3" : (cell.value ?? 0).toLocaleString("fr-FR");
-        return (
-          <li key={cell.label} className="min-w-0" title={`${name ?? cell.label} : ${text}`}>
-            <div className="flex items-baseline justify-between gap-3 text-xs">
-              <span className="min-w-0 text-foreground [overflow-wrap:anywhere]">
-                {name ? (
-                  <>
-                    <span className="font-mono font-semibold">{cell.label}</span> {name}
-                  </>
-                ) : (
-                  cell.label
-                )}
-              </span>
-              <span className="shrink-0 font-semibold tabular-nums text-foreground" data-testid="aggregate-value">
-                {text}
-              </span>
-            </div>
-            <div className="mt-1 h-2 w-full rounded-full bg-surface-muted" aria-hidden>
-              {!cell.masked && (cell.value ?? 0) > 0 && (
-                <div className="h-2 rounded-full bg-primary-600" style={{ width: `${((cell.value ?? 0) / max) * 100}%` }} />
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  return <BreakdownChart title={title} items={aggregateItems(cells, labelFor)} testId={testId} />;
 }
 
 const PRIVACY_NOTE =
-  "Données agrégées uniquement : aucune donnée individuelle ni information confidentielle d'entreprise. Les cases de moins de 3 éléments sont masquées (« < 3 »).";
+  "Données agrégées uniquement : aucune donnée individuelle ni information confidentielle d'entreprise. Les cases de moins de 3 éléments sont masquées (« < 3 ») ; les parts en % portent sur les seules valeurs affichées.";
 
 /** Indicateurs nationaux du Programme, par guichet, par province et par universite. */
 export function NationalIndicators({ data }: { data: InstitutionDashboardData["national"] }) {
-  const names = Object.fromEntries(data.guichets.map((g) => [g.code, g.name]));
+  const byGuichetLabel = guichetLabel(data.guichets);
   return (
     <div className="space-y-6" data-testid="national-indicators">
       <p className="text-xs text-muted-foreground">
         {PRIVACY_NOTE} Mise à jour : {formatDate(data.generatedAt)}.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile label="Projets de recherche" value={data.researchProjects.total} />
-        <StatTile label="MPME accompagnées" value={data.smes.accompanied} />
-        <StatTile label="Emplois (entreprises créées)" value={data.enterprises.jobs} />
-        <StatTile
+        <IndicatorCard label="Projets de recherche" value={data.researchProjects.total} />
+        <IndicatorCard label="MPME accompagnées" value={data.smes.accompanied} />
+        <IndicatorCard label="Emplois (entreprises créées)" value={data.enterprises.jobs} />
+        <IndicatorCard
           label="Contrats de sous-traitance"
           value={data.subcontractingContracts}
           hint={data.subcontractingContracts == null ? "Indicateur en cours de constitution." : undefined}
@@ -158,7 +113,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <AggregateBars cells={data.researchProjects.byGuichet} names={names} testId="research-by-guichet" />
+            <AggregateChart title="Projets de recherche par guichet" cells={data.researchProjects.byGuichet} labelFor={byGuichetLabel} testId="research-by-guichet" />
           </CardContent>
         </Card>
         <Card>
@@ -169,7 +124,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <AggregateBars cells={data.smes.byClass.map((c) => ({ ...c, label: `Classe ${c.label}` }))} testId="smes-by-class" />
+            <AggregateChart title="MPME accompagnées par classe IVP-MPME" cells={data.smes.byClass} labelFor={(label) => `Classe ${label}`} testId="smes-by-class" />
           </CardContent>
         </Card>
         <Card>
@@ -177,7 +132,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
             <CardTitle>Projets de recherche par province</CardTitle>
           </CardHeader>
           <CardContent>
-            <AggregateBars cells={data.researchProjects.byProvince} testId="research-by-province" />
+            <AggregateChart title="Projets de recherche par province" cells={data.researchProjects.byProvince} testId="research-by-province" />
           </CardContent>
         </Card>
         <Card>
@@ -185,7 +140,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
             <CardTitle>Projets de recherche par université</CardTitle>
           </CardHeader>
           <CardContent>
-            <AggregateBars cells={data.researchProjects.byUniversity} testId="research-by-university" />
+            <AggregateChart title="Projets de recherche par université" cells={data.researchProjects.byUniversity} testId="research-by-university" />
           </CardContent>
         </Card>
         <Card>
@@ -196,7 +151,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <AggregateBars cells={data.problems.byGuichet} names={names} testId="problems-by-guichet" />
+            <AggregateChart title="Verrous déposés par guichet" cells={data.problems.byGuichet} labelFor={byGuichetLabel} testId="problems-by-guichet" />
           </CardContent>
         </Card>
         <Card>
@@ -204,7 +159,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
             <CardTitle>Verrous par statut</CardTitle>
           </CardHeader>
           <CardContent>
-            <AggregateBars cells={data.problems.byStatus} testId="problems-by-status" />
+            <AggregateChart title="Verrous par statut" cells={data.problems.byStatus} labelFor={(status) => PROBLEM_STATUS_LABELS[status]?.label ?? status} testId="problems-by-status" />
           </CardContent>
         </Card>
       </div>

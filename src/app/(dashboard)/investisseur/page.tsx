@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Lightbulb, Sparkles } from "lucide-react";
+import { ArrowRight, Lightbulb } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { useSession } from "@/hooks/use-session";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { LoadError } from "@/components/admin-programme/kit";
+import { FundingNotice } from "@/components/investisseur/interest";
 
 interface Problem {
   id: string;
@@ -59,23 +60,7 @@ export default function InvestisseurOverviewPage() {
       </Reveal>
 
       <Reveal delay={0.05}>
-        <Card className="bg-primary-50/50">
-          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-display text-base font-semibold text-foreground">
-                Le module « opportunités d&apos;investissement » arrive bientôt
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Le catalogue des MPME et projets ouverts à l&apos;investissement est en cours de préparation.
-                En attendant, explorez les problématiques publiées par les entreprises : elles donnent une
-                première lecture du marché et des besoins par secteur.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+        <FundingNotice />
       </Reveal>
 
       <Reveal delay={0.1}>
@@ -108,7 +93,7 @@ export default function InvestisseurOverviewPage() {
         <RevealGroup className="grid gap-4 sm:grid-cols-2">
           {recent.map((problem) => (
             <RevealItem key={problem.id}>
-              <Link href="/investisseur/opportunites">
+              <Link href={`/investisseur/opportunites/${problem.id}`}>
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg hover:shadow-primary/5">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-3">

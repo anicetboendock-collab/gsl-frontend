@@ -48,9 +48,11 @@ test("détenteur : inscription, accord de confidentialité, fiche, appariement e
   await page.getByRole("button", { name: "Lire et signer l'accord" }).click();
   // Version 1 deja publiee en base (jamais modifiee) : elle peut encore porter l'ancien tiret long.
   await expect(page.getByTestId("nda-text")).toContainText(/Projet\s*(—\s*)?à valider par la direction/);
+  // La signature s'ouvre en modale.
+  await page.getByRole("button", { name: "Signer l'accord" }).click();
   await page.locator("#signatureName").fill(user.fullName);
   await page.locator("#ndaAccept").check();
-  await page.getByRole("button", { name: "Signer l'accord" }).click();
+  await page.getByRole("button", { name: "Confirmer la signature" }).click();
   await expect(page.getByTestId("nda-accepted")).toBeVisible({ timeout: 10_000 });
 
   // --- 3. Fiche FE-GCL-BREVET-2026 : brouillon enregistre automatiquement, puis soumission ---------
@@ -63,11 +65,16 @@ test("détenteur : inscription, accord de confidentialité, fiche, appariement e
   await page
     .locator("#description")
     .fill("Procédé de rechargement laser de pièces d'usure de broyeurs, exploité depuis 2019 dans des mines de cuivre.");
+  // La fiche s'ouvre en modale à étapes.
+  const next = page.getByRole("button", { name: "Suivant" });
+  await next.click();
   await page.locator("#trl").selectOption("9");
   await page.locator("#maturityEvidence").fill("Exploitation industrielle continue depuis 2019.");
+  await next.click();
   await page.locator("#applications").fill("Revêtements de broyeurs à boulets et de concasseurs.");
   await page.locator("#sector-MINES_METALLURGIE").check();
   await page.locator("#industrialReferences").fill("Trois concentrateurs de cuivre au Pérou (2019-2026).");
+  await next.click();
   await page.locator("#patentStatus").selectOption("NONE");
   await page.locator("#licenceConditions").fill("Licence non exclusive, redevance sur le chiffre d'affaires.");
   await expect(page.getByTestId("autosave-status")).toContainText("Brouillon enregistré à", { timeout: 15_000 });
@@ -84,6 +91,7 @@ test("détenteur : inscription, accord de confidentialité, fiche, appariement e
   // Brouillon retrouve apres rechargement (enregistrement automatique).
   await page.reload();
   await expect(page.locator("#title")).toHaveValue(title, { timeout: 15_000 });
+  for (let i = 0; i < 4; i++) await next.click();
   await page.getByRole("button", { name: "Soumettre la fiche" }).click();
   await expect(page.getByText("Fiche soumise").first()).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText("Soumise", { exact: true }).first()).toBeVisible();

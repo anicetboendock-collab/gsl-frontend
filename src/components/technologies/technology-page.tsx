@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, Download, FileText, MessageSquare, Paperclip, Send, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, Download, FileText, MessageSquare, Paperclip, Pencil, Trash2 } from "lucide-react";
 import { apiClient, errorMessage } from "@/lib/api-client";
 import {
   DOCUMENT_KIND_LABELS,
@@ -27,6 +27,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
+import { MultiStepModal, type ModalStep } from "@/components/ui/multi-step-modal";
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { HOLDER_BASE, NdaRequired, ReadOnlyField, TechnologyStatusBadge } from "@/components/technologies/shared";
@@ -219,6 +220,9 @@ function DraftEditor({ technology }: { technology: Technology }) {
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [open, setOpen] = useState(true);
+  const [blocked, setBlocked] = useState(false);
+  const missingRef = useRef(technology.missingForSubmission);
   const dirty = useRef<Set<keyof DraftForm>>(new Set());
   const formRef = useRef(form);
   const timer = useRef<number | null>(null);
@@ -226,7 +230,7 @@ function DraftEditor({ technology }: { technology: Technology }) {
     formRef.current = form;
   }, [form]);
 
-  const flush = useCallback(async (): Promise<boolean> => {
+  const save = useCallback(async (): Promise<boolean> => {
     if (timer.current) {
       window.clearTimeout(timer.current);
       timer.current = null;
@@ -238,7 +242,10 @@ function DraftEditor({ technology }: { technology: Technology }) {
     setSaveState("saving");
     try {
       const res = await apiClient.patch<Technology>(`/technologies/${technology.id}`, payload);
-      if (res.data) setMissing(res.data.missingForSubmission);
+      if (res.data) {
+        missingRef.current = res.data.missingForSubmission;
+        setMissing(res.data.missingForSubmission);
+      }
       setSaveState("saved");
       setSavedAt(new Date().toISOString());
       return true;
@@ -249,6 +256,13 @@ function DraftEditor({ technology }: { technology: Technology }) {
       return false;
     }
   }, [technology.id, push]);
+
+  // Les enregistrements se suivent : la soumission attend celui qui est en cours.
+  const pending = useRef<Promise<boolean>>(Promise.resolve(true));
+  const flush = useCallback((): Promise<boolean> => {
+    pending.current = pending.current.then(save);
+    return pending.current;
+  }, [save]);
 
   useEffect(
     () => () => {
@@ -274,6 +288,10 @@ function DraftEditor({ technology }: { technology: Technology }) {
     setSubmitting(true);
     try {
       if (!(await flush())) return;
+      if (missingRef.current.length > 0) {
+        setBlocked(true);
+        return;
+      }
       await apiClient.post(`/technologies/${technology.id}/soumettre`);
       push({ title: "Fiche soumise", description: "Votre technologie a été transmise au Guichet international.", variant: "success" });
       void queryClient.invalidateQueries({ queryKey: ["technologie", technology.id] });
@@ -286,6 +304,14 @@ function DraftEditor({ technology }: { technology: Technology }) {
     }
   }
 
+  function close() {
+    setOpen(false);
+    setBlocked(false);
+    void flush().then((saved) => {
+      if (saved) void queryClient.invalidateQueries({ queryKey: ["technologie", technology.id] });
+    });
+  }
+
   const saveLabel =
     saveState === "saving"
       ? "Enregistrement…"
@@ -295,18 +321,15 @@ function DraftEditor({ technology }: { technology: Technology }) {
           ? `Brouillon enregistré à ${new Date(savedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
           : "Brouillon enregistré automatiquement";
 
-  return (
-    <div className="space-y-6" data-testid="technology-draft">
-      <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="autosave-status">
-        {saveLabel}
-      </p>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">1. Votre technologie</CardTitle>
-          <CardDescription>Nous recherchons des technologies matures, déjà utilisées en conditions réelles d&apos;exploitation.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
+  const steps: ModalStep[] = [
+    {
+      id: "technologie",
+      label: "Votre technologie",
+      content: (
+        <div className="space-y-5">
+          <p className="text-sm text-muted-foreground">
+            Nous recherchons des technologies matures, déjà utilisées en conditions réelles d&apos;exploitation.
+          </p>
           <div>
             <Label htmlFor="title">Titre de la technologie</Label>
             <Input id="title" value={form.title} maxLength={220} onChange={(e) => update("title", e.target.value)} onBlur={() => void flush()} />
@@ -316,14 +339,14 @@ function DraftEditor({ technology }: { technology: Technology }) {
             <Textarea id="description" rows={6} value={form.description} onChange={(e) => update("description", e.target.value)} onBlur={() => void flush()} />
             <HelpText>Procédé, produit obtenu, avantages par rapport aux solutions importées (50 caractères au moins).</HelpText>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">2. Maturité</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-5">
+        </div>
+      ),
+    },
+    {
+      id: "maturite",
+      label: "Maturité",
+      content: (
+        <div className="space-y-5">
           <div>
             <Label htmlFor="trl">Niveau de maturité technologique</Label>
             <Select id="trl" value={form.trl} onChange={(e) => update("trl", e.target.value)}>
@@ -340,14 +363,14 @@ function DraftEditor({ technology }: { technology: Technology }) {
             <Textarea id="maturityEvidence" rows={4} value={form.maturityEvidence} onChange={(e) => update("maturityEvidence", e.target.value)} onBlur={() => void flush()} />
             <HelpText>Exploitation en conditions réelles, essais, certifications, volumes produits.</HelpText>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">3. Applications et filières</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-5">
+        </div>
+      ),
+    },
+    {
+      id: "applications",
+      label: "Applications",
+      content: (
+        <div className="space-y-5">
           <div>
             <Label htmlFor="applications">Applications</Label>
             <Textarea id="applications" rows={4} value={form.applications} onChange={(e) => update("applications", e.target.value)} onBlur={() => void flush()} />
@@ -372,31 +395,25 @@ function DraftEditor({ technology }: { technology: Technology }) {
               ))}
             </div>
           </fieldset>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">4. Références industrielles</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Label htmlFor="industrialReferences">Références industrielles</Label>
-          <Textarea
-            id="industrialReferences"
-            rows={4}
-            value={form.industrialReferences}
-            onChange={(e) => update("industrialReferences", e.target.value)}
-            onBlur={() => void flush()}
-          />
-          <HelpText>Sites, clients ou partenaires qui exploitent la technologie, avec les années.</HelpText>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">5. Brevet</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-5">
+          <div>
+            <Label htmlFor="industrialReferences">Références industrielles</Label>
+            <Textarea
+              id="industrialReferences"
+              rows={4}
+              value={form.industrialReferences}
+              onChange={(e) => update("industrialReferences", e.target.value)}
+              onBlur={() => void flush()}
+            />
+            <HelpText>Sites, clients ou partenaires qui exploitent la technologie, avec les années.</HelpText>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "brevet",
+      label: "Brevet et conditions",
+      content: (
+        <div className="space-y-5">
           <div>
             <Label htmlFor="patentStatus">Situation</Label>
             <Select id="patentStatus" value={form.patentStatus} onChange={(e) => update("patentStatus", e.target.value)}>
@@ -427,14 +444,6 @@ function DraftEditor({ technology }: { technology: Technology }) {
               </div>
             </>
           )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">6. Conditions envisagées</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-5">
           <div>
             <Label htmlFor="licenceConditions">Conditions de licence et de transfert envisagées</Label>
             <Textarea id="licenceConditions" rows={4} value={form.licenceConditions} onChange={(e) => update("licenceConditions", e.target.value)} onBlur={() => void flush()} />
@@ -443,24 +452,53 @@ function DraftEditor({ technology }: { technology: Technology }) {
             <Label htmlFor="transferSupport">Assistance technique et formation proposées</Label>
             <Textarea id="transferSupport" rows={3} value={form.transferSupport} onChange={(e) => update("transferSupport", e.target.value)} onBlur={() => void flush()} />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      ),
+    },
+    {
+      id: "envoi",
+      label: "Pièces et envoi",
+      content: (
+        <div className="space-y-5">
+          <DocumentsCard technology={technology} editable />
+          {missing.length > 0 ? (
+          <div className="flex items-start gap-2 text-sm text-foreground" data-testid="missing-fields" role={blocked ? "alert" : undefined}>
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
+            <div className="min-w-0">
+              <p className="font-medium">{blocked ? "La fiche n'a pas été soumise. À compléter :" : "À compléter avant la soumission :"}</p>
+              <ul className="mt-1 list-disc pl-5 text-muted-foreground">
+                {missing.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <p className="flex items-center gap-2 text-sm text-foreground">
+            <CheckCircle2 className="h-5 w-5 text-success" />
+            Fiche complète : vous pouvez la soumettre au Guichet international.
+          </p>
+        )}
+        </div>
+      ),
+    },
+  ];
 
-      <DocumentsCard technology={technology} editable />
-
+  return (
+    <div data-testid="technology-draft">
       <Card>
         <CardContent className="space-y-4 p-6">
+          <p className="text-sm text-muted-foreground" aria-live="polite" data-testid="autosave-status">
+            {saveLabel}
+          </p>
           {missing.length > 0 ? (
-            <div className="flex items-start gap-2 text-sm text-foreground" data-testid="missing-fields">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
-              <div className="min-w-0">
-                <p className="font-medium">À compléter avant la soumission :</p>
-                <ul className="mt-1 list-disc pl-5 text-muted-foreground">
-                  {missing.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
-              </div>
+            <div className="text-sm text-foreground">
+              <p className="font-medium">À compléter avant la soumission :</p>
+              <ul className="mt-1 list-disc pl-5 text-muted-foreground">
+                {missing.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
             </div>
           ) : (
             <p className="flex items-center gap-2 text-sm text-foreground">
@@ -468,12 +506,24 @@ function DraftEditor({ technology }: { technology: Technology }) {
               Fiche complète : vous pouvez la soumettre au Guichet international.
             </p>
           )}
-          <Button onClick={submit} loading={submitting} disabled={missing.length > 0 || saveState === "saving"}>
-            <Send className="h-4 w-4" />
-            Soumettre la fiche
+          <Button type="button" onClick={() => setOpen(true)} data-testid="technology-edit">
+            <Pencil className="h-4 w-4" aria-hidden />
+            Compléter ma fiche
           </Button>
         </CardContent>
       </Card>
+      <MultiStepModal
+        open={open}
+        onClose={close}
+        title="Présenter ma technologie"
+        description={`${saveLabel}. Vous pouvez fermer la fenêtre et reprendre plus tard.`}
+        icon={<FileText />}
+        size="lg"
+        steps={steps}
+        onSubmit={submit}
+        submitLabel="Soumettre la fiche"
+        submitting={submitting}
+      />
     </div>
   );
 }
@@ -578,7 +628,7 @@ function DocumentsCard({ technology, editable }: { technology: Technology; edita
         </CardTitle>
         <CardDescription>
           Titre ou demande de brevet, fiche technique et preuves de maturité, conditions de licence envisagées, documents de la
-          société. Chaque pièce est chiffrée et analysée par l&apos;antivirus.
+          société. Aucune analyse antivirus n&apos;est branchée : les pièces sont « non analysées ».
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -652,6 +702,7 @@ function LicenceProposalForm({ technology }: { technology: Technology }) {
   const proposal = technology.licenceProposal;
   const [form, setForm] = useState(() => (proposal ? { ...EMPTY_LICENCE, ...pick(proposal) } : EMPTY_LICENCE));
   const [saving, setSaving] = useState<"save" | "submit" | null>(null);
+  const [open, setOpen] = useState(false);
 
   function pick(p: NonNullable<Technology["licenceProposal"]>) {
     return {
@@ -675,6 +726,7 @@ function LicenceProposalForm({ technology }: { technology: Technology }) {
     try {
       await apiClient.put(`/technologies/${technology.id}/licence`, { ...form, submit });
       push({ title: submit ? "Proposition transmise" : "Proposition enregistrée", variant: "success" });
+      setOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["technologie", technology.id] });
     } catch (error) {
       push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" });
@@ -683,17 +735,11 @@ function LicenceProposalForm({ technology }: { technology: Technology }) {
     }
   }
 
-  return (
-    <Card data-testid="licence-proposal">
-      <CardHeader>
-        <CardTitle className="text-base">Proposition de conditions de licence</CardTitle>
-        <CardDescription>
-          Licence, assistance technique, formation des équipes : les conditions de chaque transfert sont définies au cas par cas,
-          selon la valeur de la technologie et du marché, conformément à la réglementation congolaise.
-          {proposal?.submittedAt ? ` Dernière transmission le ${formatDateTime(proposal.submittedAt)}.` : ""}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
+  const steps: ModalStep[] = [
+    {
+      id: "perimetre",
+      label: "Forme et périmètre",
+      content: (
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="min-w-0">
             <Label htmlFor="licenceType">Forme envisagée</Label>
@@ -722,32 +768,63 @@ function LicenceProposalForm({ technology }: { technology: Technology }) {
             <Input id="royalties" value={form.royalties} onChange={(e) => set("royalties", e.target.value)} />
           </div>
         </div>
-        <div>
-          <Label htmlFor="technicalAssistance">Assistance technique</Label>
-          <Textarea id="technicalAssistance" rows={3} value={form.technicalAssistance} onChange={(e) => set("technicalAssistance", e.target.value)} />
-        </div>
-        <div>
-          <Label htmlFor="training">Formation des équipes</Label>
-          <Textarea id="training" rows={3} value={form.training} onChange={(e) => set("training", e.target.value)} />
-        </div>
-        <div>
-          <Label htmlFor="otherConditions">Autres conditions</Label>
-          <Textarea id="otherConditions" rows={3} value={form.otherConditions} onChange={(e) => set("otherConditions", e.target.value)} />
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => void save(false)} loading={saving === "save"} disabled={saving !== null}>
-            Enregistrer
+      ),
+    },
+    {
+      id: "accompagnement",
+      label: "Accompagnement",
+      content: (
+        <div className="space-y-5">
+          <div>
+            <Label htmlFor="technicalAssistance">Assistance technique</Label>
+            <Textarea id="technicalAssistance" rows={3} value={form.technicalAssistance} onChange={(e) => set("technicalAssistance", e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="training">Formation des équipes</Label>
+            <Textarea id="training" rows={3} value={form.training} onChange={(e) => set("training", e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="otherConditions">Autres conditions</Label>
+            <Textarea id="otherConditions" rows={3} value={form.otherConditions} onChange={(e) => set("otherConditions", e.target.value)} />
+          </div>
+          <Button type="button" variant="outline" onClick={() => void save(false)} loading={saving === "save"} disabled={saving !== null}>
+            Enregistrer sans transmettre
           </Button>
-          <Button onClick={() => void save(true)} loading={saving === "submit"} disabled={saving !== null}>
-            <Send className="h-4 w-4" />
-            Transmettre au Guichet
-          </Button>
         </div>
+      ),
+    },
+  ];
+
+  return (
+    <Card data-testid="licence-proposal">
+      <CardHeader>
+        <CardTitle className="text-base">Proposition de conditions de licence</CardTitle>
+        <CardDescription>
+          Licence, assistance technique, formation des équipes : les conditions de chaque transfert sont définies au cas par cas,
+          selon la valeur de la technologie et du marché, conformément à la réglementation congolaise.
+          {proposal?.submittedAt ? ` Dernière transmission le ${formatDateTime(proposal.submittedAt)}.` : ""}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
         {proposal && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Forme actuellement enregistrée : {LICENCE_TYPE_LABELS[proposal.licenceType] ?? proposal.licenceType}.
           </p>
         )}
+        <Button type="button" variant="outline" onClick={() => setOpen(true)}>
+          <Pencil className="h-4 w-4" aria-hidden />
+          {proposal ? "Modifier ma proposition" : "Préparer une proposition"}
+        </Button>
+        <MultiStepModal
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Conditions de licence"
+          size="lg"
+          steps={steps}
+          onSubmit={() => save(true)}
+          submitLabel="Transmettre au Guichet"
+          submitting={saving !== null}
+        />
       </CardContent>
     </Card>
   );

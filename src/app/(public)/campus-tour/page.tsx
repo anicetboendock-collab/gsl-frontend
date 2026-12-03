@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { FORMS, inscriptionHref } from "@/lib/public-links";
+import { inscriptionHref } from "@/lib/public-links";
 import { loadEvents } from "@/lib/events";
 import { BulletList, CtaLink, CtaRow, Faq, H3, PageHero, Prose, Section } from "@/components/public/ui";
-import { EventList } from "@/components/public/event-list";
+import { CampusEtapes, CampusStatistiques } from "@/components/public/campus-tour-etapes";
+import { ConfiguredForm } from "@/components/public-forms/configured-form";
+import { campusStats, campusTourSteps } from "@/lib/campus-tour";
 import { InfographicSection } from "@/components/public/infographic";
 import { SideIllustration } from "@/components/public/visuels";
 import { ServiceUnavailable } from "@/components/verification/service-unavailable";
@@ -18,8 +20,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function CampusTourPage() {
   // Calendrier des etapes : evenements « Campus Tour » publies et dates de l'agenda (aucune date en dur).
-  const { events, indisponible } = await loadEvents({ periode: "a-venir" });
-  const steps = events.filter((event) => event.type === "CAMPUS_TOUR");
+  const [upcoming, past] = await Promise.all([loadEvents({ periode: "a-venir" }), loadEvents({ periode: "passes" })]);
+  const { events, indisponible } = upcoming;
+  const steps = campusTourSteps(events);
+  const stats = campusStats(events, past.events);
 
   return (
     <>
@@ -195,7 +199,7 @@ export default async function CampusTourPage() {
           {indisponible ? (
             <ServiceUnavailable>Le calendrier des étapes est momentanément indisponible.</ServiceUnavailable>
           ) : (
-            <EventList events={steps} emptyText="Les prochaines dates seront annoncées ici." />
+            <CampusEtapes steps={steps} />
           )}
         </div>
         <CtaRow className="mt-8">
@@ -203,13 +207,19 @@ export default async function CampusTourPage() {
             Voir les prochaines étapes
           </CtaLink>
           <CtaLink href={inscriptionHref("etudiant")}>M&apos;inscrire au Programme</CtaLink>
-          <CtaLink href={FORMS.campusTour} variant="outline">
-            Inviter le Campus Tour dans mon université
-          </CtaLink>
-          <CtaLink href={FORMS.ambassadeur} variant="outline">
-            Devenir ambassadeur
-          </CtaLink>
         </CtaRow>
+        <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row">
+          <ConfiguredForm slug="campus-tour" label="Inviter le Campus Tour dans mon université" hint={null} variant="outline" />
+          <ConfiguredForm slug="ambassadeur" label="Devenir ambassadeur" hint={null} variant="outline" />
+        </div>
+      </Section>
+
+      <Section id="campus" title="Les étapes par campus">
+        {indisponible || past.indisponible ? (
+          <ServiceUnavailable>Les chiffres par campus sont momentanément indisponibles.</ServiceUnavailable>
+        ) : (
+          <CampusStatistiques stats={stats} />
+        )}
       </Section>
     </>
   );

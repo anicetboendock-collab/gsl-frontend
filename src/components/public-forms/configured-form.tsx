@@ -341,18 +341,48 @@ function fieldError(field: FieldDef, value: string): string | undefined {
 }
 
 /** Bouton + modale du formulaire `slug` (voir `FormLauncher`) : `defaultOpen` l'ouvre d'emblée sur les pages dédiées. */
-export function ConfiguredForm({ slug, defaultOpen = false }: { slug: FormSlug; defaultOpen?: boolean }) {
-  const config: FormConfig = FORM_CONFIGS[slug];
+export function ConfiguredForm({
+  slug,
+  defaultOpen = false,
+  label = "Ouvrir le formulaire",
+  hint,
+  variant,
+}: {
+  slug: FormSlug;
+  defaultOpen?: boolean;
+  label?: string;
+  /** `null` : aucun texte au-dessus du bouton. */
+  hint?: ReactNode;
+  variant?: "primary" | "outline";
+}) {
   return (
-    <FormLauncher defaultOpen={defaultOpen} label="Ouvrir le formulaire" icon={Send} testId={`open-${slug}`}>
-      {(onClose) => <ConfiguredFormModal slug={slug} title={config.title} onClose={onClose} />}
+    <FormLauncher defaultOpen={defaultOpen} label={label} hint={hint} variant={variant} icon={Send} testId={`open-${slug}`}>
+      {(onClose) => <ConfiguredFormModal slug={slug} onClose={onClose} />}
     </FormLauncher>
   );
 }
 
-function ConfiguredFormModal({ slug, title, onClose }: { slug: FormSlug; title: string; onClose: () => void }) {
+/** Modale seule du formulaire `slug`, réutilisable dans les espaces connectés : champs préremplis (modifiables), même requête. */
+export function ConfiguredFormModal({
+  slug,
+  title,
+  description,
+  initialValues,
+  successContent,
+  onClose,
+}: {
+  slug: FormSlug;
+  title?: string;
+  description?: string;
+  initialValues?: Record<string, string>;
+  /** Remplace le texte de confirmation du formulaire public. */
+  successContent?: ReactNode;
+  onClose: () => void;
+}) {
   const config: FormConfig = FORM_CONFIGS[slug];
-  const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(config.fields.map((f) => [f.name, ""])));
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(config.fields.map((f) => [f.name, initialValues?.[f.name] ?? ""])),
+  );
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -459,7 +489,8 @@ function ConfiguredFormModal({ slug, title, onClose }: { slug: FormSlug; title: 
     <MultiStepModal
       open
       onClose={onClose}
-      title={title}
+      title={title ?? config.title}
+      description={description}
       size="lg"
       steps={steps}
       onSubmit={onSubmit}
@@ -468,7 +499,7 @@ function ConfiguredFormModal({ slug, title, onClose }: { slug: FormSlug; title: 
       success={
         receipt ? (
           <SuccessPanel title={config.successTitle} reference={receipt.reference}>
-            {config.success(receipt)}
+            {successContent ?? config.success(receipt)}
           </SuccessPanel>
         ) : undefined
       }

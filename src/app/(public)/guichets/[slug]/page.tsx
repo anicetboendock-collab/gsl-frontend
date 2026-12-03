@@ -15,6 +15,8 @@ import { GuichetDocuments, GuichetFacts, guichetAnchor } from "@/components/guic
 // Analyse du 9 novembre 2026 : chaine besoin-capacite du guichet et signalement d'une fiche.
 import { GuichetChaineSections } from "@/components/fiches/guichet-chaine";
 import { signalerHref, type GuichetChaine } from "@/lib/fiches";
+import { GuichetApercu } from "@/components/guichets/guichet-apercu";
+import { isSensitiveGuichet, publicResources } from "@/lib/guichets-public";
 
 /**
  * Fiche d'un guichet sectoriel, coherente avec la fiche B14 : presentation, tableau des trois
@@ -70,7 +72,8 @@ export default async function GuichetDetailPage({ params }: Props) {
   const guichet = await loadGuichet(slug);
   if (!guichet) notFound();
 
-  const downloadable = guichet.resources.filter((resource) => resource.downloadUrl);
+  const sensitive = isSensitiveGuichet(guichet);
+  const downloadable = publicResources(guichet);
   // Chaine du besoin a la capacite (GET /fiches/guichets/<slug>) ; indisponible : la fiche B14 reste affichee seule.
   const chaine = await serverApi<GuichetChaine>(`/fiches/guichets/${encodeURIComponent(guichet.slug)}`).catch(() => null);
 
@@ -129,9 +132,27 @@ export default async function GuichetDetailPage({ params }: Props) {
         )}
       </Section>
 
+      {!sensitive && (
+        <GuichetApercu
+          guichet={guichet}
+          resourceCount={downloadable.length}
+          // Les axes du TDR sont déjà présentés par la fiche : ne pas les répéter.
+          showSubGuichets={!chaine?.tdr?.sousGuichets.length}
+        />
+      )}
+
       {chaine && <GuichetChaineSections chaine={chaine} />}
 
-      {downloadable.length > 0 && (
+      {downloadable.length === 0 ? (
+        // Le bouton du TDR, plus haut, suffit quand il est la seule ressource publiée.
+        !guichet.tdrDownloadUrl && (
+        <Section title="Documents" muted>
+          <p className="max-w-3xl text-base text-foreground/90">
+            Aucune ressource n&apos;est disponible au téléchargement pour ce guichet pour le moment.
+          </p>
+        </Section>
+        )
+      ) : (
         <Section title="Documents" muted>
           <ul className="max-w-4xl divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
             {downloadable.map((resource) => {
@@ -167,7 +188,7 @@ export default async function GuichetDetailPage({ params }: Props) {
       )}
 
       <Section id="verrous" title="Appel à problématiques (verrous)" layout="stack">
-        {guichet.isSensitive ? (
+        {sensitive ? (
           <CtaRow>
             <Link
               href={contactHref("donneur-ordre")}

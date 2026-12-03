@@ -4,10 +4,12 @@ import { CalendarDays } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { serverApi, ServerApiNotFound, type ArticleSummary } from "@/lib/server-api";
 import { CtaLink, CtaRow, PageHero, Prose, Section } from "@/components/public/ui";
+import Link from "next/link";
+import { ACTUALITES_LISTE_PATH, formatArticleDate, relatedArticles } from "@/lib/actualites";
 
 /**
  * Lecture d'un article d'actualité publié (demande du 19 novembre 2026 : « publier une première actualité le jour de
- * l'ouverture »). Les cartes de la section « Actualités » de la page d'accueil mènent ici ; seule la liste /actualites
+ * l'ouverture »). Les cartes de l'accueil et de /actualites/toutes mènent ici ; seule l'adresse /actualites
  * reste redirigée vers /appels-d-offres (next.config.ts, note GCL-SITE-2026-11-AO). Seuls les articles au statut
  * « Publié » sont servis par l'API (/api/v1/actualites/<slug>) ; brouillon, modération ou archive : 404. Les articles
  * sont rédigés et publiés depuis Administration > Actualités.
@@ -40,14 +42,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
   if (!article) notFound();
 
   const paragraphs = article.content.split(/\n{2,}/).filter((p) => p.trim().length > 0);
-  const publishedDate = article.publishedAt
-    ? new Date(article.publishedAt).toLocaleDateString("fr-FR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "Africa/Kinshasa",
-      })
-    : null;
+  const publishedDate = formatArticleDate(article.publishedAt);
+  // Encart facultatif : absent si la liste ne répond pas.
+  const related = relatedArticles(await serverApi<ArticleSummary[]>("/actualites").catch(() => []), article);
 
   return (
     <article data-testid="article-actualite">
@@ -76,11 +73,29 @@ export default async function ArticlePage({ params }: { params: Params }) {
           )}
         </Prose>
         <CtaRow className="mt-10">
+          <CtaLink href={ACTUALITES_LISTE_PATH}>Toutes les actualités</CtaLink>
           <CtaLink href="/" variant="outline">
             Retour à l&apos;accueil
           </CtaLink>
         </CtaRow>
       </Section>
+
+      {related.length > 0 && (
+        <Section title="Dans la même catégorie" muted>
+          <ul className="max-w-3xl space-y-3">
+            {related.map((other) => (
+              <li key={other.id}>
+                <Link href={`/actualites/${other.slug}`} className="focus-ring rounded font-semibold text-primary underline-offset-4 hover:underline">
+                  {other.title}
+                </Link>
+                {formatArticleDate(other.publishedAt) && (
+                  <span className="block text-sm text-muted-foreground">Publié le {formatArticleDate(other.publishedAt)}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </article>
   );
 }

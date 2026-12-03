@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { FORMS, demandeInvitationHref } from "@/lib/public-links";
 import { AUDIENCE_LABELS, loadEvents } from "@/lib/events";
+import { ACTUALITES_LISTE_PATH } from "@/lib/actualites";
 import { AGENDA_PAGES, CAP_CONTENU_LOCAL_EVENT_TYPE, listProgrammedEvents } from "@/lib/agenda-programme";
 import type { EventAudience } from "@/lib/server-api";
 import { CtaLink, CtaRow, H3, PageHero, Prose, Section } from "@/components/public/ui";
@@ -172,6 +173,9 @@ export default async function AgendaPage({ searchParams }: Props) {
           <CtaLink href={demandeInvitationHref()}>Demander une invitation</CtaLink>
           <CtaLink href={FORMS.newsletterAgenda} variant="outline">
             Recevoir l&apos;agenda par courriel
+          </CtaLink>
+          <CtaLink href={ACTUALITES_LISTE_PATH} variant="outline">
+            Toutes les actualités
           </CtaLink>
         </CtaRow>
       </Section>

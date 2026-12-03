@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Send } from "lucide-react";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { FormLauncher } from "@/components/public-forms/form-launcher";
@@ -21,16 +21,32 @@ import {
 const EMPTY = { fullName: "", institution: "", function: "", email: "", motive: "" };
 
 /** Bouton + modale « Demander une invitation » ; `defaultOpen` ouvre la modale d'emblée sur la page de l'événement. */
-export function InvitationForm({ eventId, defaultOpen = false }: { eventId: string; defaultOpen?: boolean }) {
+export function InvitationForm({
+  eventId,
+  eventName,
+  defaultOpen = false,
+  label = "Ouvrir le formulaire",
+  hint,
+  testId = "invitation-open",
+}: {
+  eventId: string;
+  /** Rappelé dans la modale quand elle s'ouvre depuis une liste d'événements. */
+  eventName?: string;
+  defaultOpen?: boolean;
+  label?: string;
+  /** `null` : aucun texte au-dessus du bouton. */
+  hint?: ReactNode;
+  testId?: string;
+}) {
   return (
-    <FormLauncher defaultOpen={defaultOpen} label="Ouvrir le formulaire" icon={Send} testId="invitation-open">
-      {(onClose) => <InvitationModal eventId={eventId} onClose={onClose} />}
+    <FormLauncher defaultOpen={defaultOpen} label={label} hint={hint} icon={Send} testId={testId}>
+      {(onClose) => <InvitationModal eventId={eventId} eventName={eventName} onClose={onClose} />}
     </FormLauncher>
   );
 }
 
 /** Formulaire « Demander une invitation » (B10) : nom, institution, fonction, motif (et courriel pour l'invitation nominative). */
-function InvitationModal({ eventId, onClose }: { eventId: string; onClose: () => void }) {
+function InvitationModal({ eventId, eventName, onClose }: { eventId: string; eventName?: string; onClose: () => void }) {
   const [form, setForm] = useState(EMPTY);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
@@ -77,7 +93,7 @@ function InvitationModal({ eventId, onClose }: { eventId: string; onClose: () =>
       open
       onClose={onClose}
       title="Votre demande d'invitation"
-      description="Le Programme examine chaque demande selon le public visé et le nombre de places disponibles."
+      description={`${eventName ? `${eventName}. ` : ""}Le Programme examine chaque demande selon le public visé et le nombre de places disponibles.`}
       size="lg"
       submitLabel="Demander une invitation"
       submitting={sending}

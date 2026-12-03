@@ -7,6 +7,8 @@ import { demandeInvitationHref } from "@/lib/public-links";
 import { EVENT_TYPE_LABELS, formatEventDate, formatEventTime, loadEvent } from "@/lib/events";
 import { AGENDA_PAGES, CAP_CONTENU_LOCAL_EVENT_TYPE } from "@/lib/agenda-programme";
 import { CtaLink, CtaRow, H2, Prose, Section } from "@/components/public/ui";
+import { InvitationForm } from "@/components/public-forms/invitation-form";
+import { serverApi, ServerApiNotFound } from "@/lib/server-api";
 
 /**
  * Fiche detaillee d'un evenement de l'agenda (note d'integration de la fiche B10) : date, heure,
@@ -26,6 +28,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: [formatEventDate(event), event.city, event.description].filter(Boolean).join(" · ").slice(0, 300),
     path: `/agenda/${event.id}`,
   });
+}
+
+/** Même lecture que la page du formulaire : l'API dit si l'événement accepte des demandes d'invitation. */
+async function invitationState(id: string): Promise<"open" | "closed" | "unknown"> {
+  try {
+    await serverApi(`/formulaires/evenements/${encodeURIComponent(id)}`);
+    return "open";
+  } catch (error) {
+    return error instanceof ServerApiNotFound ? "closed" : "unknown";
+  }
 }
 
 function Paragraphs({ text }: { text: string }) {
@@ -50,6 +62,7 @@ export default async function EventPage({ params }: Props) {
   // Cap Contenu Local 2027 a sa page a adresse stable (QR codes) : l'evenement de l'administration n'y ouvre que les inscriptions.
   if (event.type === CAP_CONTENU_LOCAL_EVENT_TYPE) redirect(AGENDA_PAGES.capContenuLocal);
   const place = [event.location, event.city].filter(Boolean).join(", ");
+  const invitation = event.isPast ? "closed" : await invitationState(event.id);
 
   return (
     <>
@@ -94,7 +107,18 @@ export default async function EventPage({ params }: Props) {
               <Paragraphs text={event.description} />
             </Prose>
           )}
-          {!event.isPast && (
+          {!event.isPast && invitation === "open" && (
+            <div className="mt-8">
+              <InvitationForm eventId={event.id} eventName={event.name} label="Demander une invitation" hint={null} />
+            </div>
+          )}
+          {!event.isPast && invitation === "closed" && (
+            <p className="mt-8 max-w-3xl text-sm text-muted-foreground" data-testid="invitation-closed">
+              Cet événement n&apos;est pas ouvert aux demandes d&apos;invitation.
+            </p>
+          )}
+          {/* État inconnu : la page du formulaire revérifie et explique. */}
+          {!event.isPast && invitation === "unknown" && (
             <CtaRow className="mt-8">
               <CtaLink href={demandeInvitationHref(event.id)} arrow>
                 Demander une invitation

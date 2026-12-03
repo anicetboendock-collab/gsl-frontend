@@ -10,10 +10,10 @@ import { InstitutionTypePanel } from "@/components/admin-v75/institution-type-pa
 import {
   InstitutionSkeleton,
   OwnProblemsFollowup,
-  StatTile,
   useInstitutionDashboard,
 } from "@/components/dashboard/institution-indicators";
 import { LoadError } from "@/components/admin-programme/kit";
+import { IndicatorCard } from "@/components/reporting";
 
 /** Vue d'ensemble de l'espace « Institutions » (dossier v3.1, Partie C). */
 export default function InstitutionOverviewPage() {
@@ -52,10 +52,10 @@ export default function InstitutionOverviewPage() {
               Le suivi de vos verrous
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatTile label="Verrous déposés" value={data.own.total} />
-              <StatTile label="Propositions reçues" value={data.own.proposals} />
-              <StatTile label="Projets de recherche en cours" value={data.own.researchProjects} />
-              <StatTile label="Solutions validées" value={data.own.validatedSolutions} />
+              <IndicatorCard label="Verrous déposés" value={data.own.total} />
+              <IndicatorCard label="Propositions reçues" value={data.own.proposals} />
+              <IndicatorCard label="Projets de recherche en cours" value={data.own.researchProjects} />
+              <IndicatorCard label="Solutions validées" value={data.own.validatedSolutions} />
             </div>
             <Card>
               <CardContent className="p-5">
@@ -70,10 +70,10 @@ export default function InstitutionOverviewPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <StatTile label="Projets de recherche" value={data.national.researchProjects.total} />
-                <StatTile label="MPME accompagnées" value={data.national.smes.accompanied} />
-                <StatTile label="Emplois (entreprises créées)" value={data.national.enterprises.jobs} />
-                <StatTile label="Verrous déposés" value={data.national.problems.total} />
+                <IndicatorCard label="Projets de recherche" value={data.national.researchProjects.total} />
+                <IndicatorCard label="MPME accompagnées" value={data.national.smes.accompanied} />
+                <IndicatorCard label="Emplois (entreprises créées)" value={data.national.enterprises.jobs} />
+                <IndicatorCard label="Verrous déposés" value={data.national.problems.total} />
               </div>
               <Link
                 href="/institution/indicateurs"

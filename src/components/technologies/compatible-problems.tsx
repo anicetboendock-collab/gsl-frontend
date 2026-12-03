@@ -11,7 +11,7 @@ import { Skeleton, Spinner, EmptyState } from "@/components/ui/misc";
 import { ProblemCatalog, ProblemDetailSections, ProblemHeader, type ProblemDetailData } from "@/components/problems/problem-views";
 import { MatchCard } from "@/components/technologies/match-report";
 import { HOLDER_BASE, PageHeading } from "@/components/technologies/shared";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * « Verrous compatibles » : verrous rapproches de ses technologies par le Guichet (rapports publies),
@@ -74,7 +74,7 @@ export function CompatibleProblemsPage() {
 /** Detail d'un verrou publie, vu par le detenteur (memes regles que le catalogue public). */
 export function HolderProblemDetail() {
   const { id } = useParams<{ id: string }>();
-  const { data: problem, isLoading, isError } = useQuery({
+  const { data: problem, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["problematique", "public", id],
     queryFn: async () => (await apiClient.get<ProblemDetailData>(`/problematiques/${id}`)).data ?? null,
     enabled: !!id,
@@ -94,11 +94,15 @@ export function HolderProblemDetail() {
       </div>
     );
   }
-  if (isError || !problem) {
+  if (!problem) {
     return (
       <div className="space-y-6">
         {back}
-        <EmptyState title="Verrou introuvable" description="Il n'existe pas ou n'est plus publié." />
+        {isError && !isRefusal(error) ? (
+          <LoadError error={error} onRetry={() => void refetch()} />
+        ) : (
+          <EmptyState title="Verrou introuvable" description="Il n'existe pas ou n'est plus publié." />
+        )}
       </div>
     );
   }
