@@ -20,6 +20,7 @@ import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { AgentsTable } from "@/components/kyu/review/review-pages";
 import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { QueryState } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Administration du KYU (spec §2 « Administrateur », §12) : parametres,
@@ -668,7 +669,13 @@ export function KyuAgentsAdmin() {
     setBusy(true);
     try {
       await apiClient.post("/kyu/admin/agents", { email: form.email.trim(), fullName: form.fullName.trim(), phone: form.phone.trim() || undefined, role: form.role });
-      push({ title: "Compte d'agent créé", description: "Un lien de définition du mot de passe (48 h) lui est envoyé. Son rôle attend l'approbation d'un superviseur.", variant: "success" });
+      push({
+        title: "Compte d'agent créé",
+        description: COURRIEL_BRANCHE
+          ? "Un lien de définition du mot de passe (48 h) lui est envoyé. Son rôle attend l'approbation d'un superviseur."
+          : "L'envoi de courriels n'est pas encore actif : le lien de définition du mot de passe ne lui parvient pas. Son rôle attend l'approbation d'un superviseur.",
+        variant: "success",
+      });
       setForm({ email: "", fullName: "", phone: "", role: "KYU_VERIFIER" });
       setCreating(false);
       void queryClient.invalidateQueries({ queryKey: ["kyu", "admin", "agents"] });
@@ -704,7 +711,11 @@ export function KyuAgentsAdmin() {
         open={creating}
         onClose={() => setCreating(false)}
         title="Créer un compte d'agent"
-        description="Un lien de définition du mot de passe (48 h) est envoyé à l'agent."
+        description={
+          COURRIEL_BRANCHE
+            ? "Un lien de définition du mot de passe (48 h) est envoyé à l'agent."
+            : "L'envoi de courriels n'est pas encore actif : le lien de définition du mot de passe n'est ni reçu par l'agent ni affiché."
+        }
         submitLabel="Créer"
         canSubmit={form.fullName.trim().length >= 3 && form.email.includes("@") && !busy}
         onSubmit={create}

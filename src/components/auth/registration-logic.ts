@@ -1,5 +1,6 @@
 import type { RegisterInput } from "@/modules/auth/schemas";
 import { normalizePhone } from "@/lib/kyu/validation";
+import { ApiClientError } from "@/lib/api-client";
 
 /** Logique pure de l'inscription (profil, retour demande, etapes, corps des requetes). */
 
@@ -105,6 +106,14 @@ export function invitationErrors(step: InvitationStep, values: InvitationValues,
   if (!values.acceptTerms) errors.acceptTerms = "Vous devez accepter les Conditions d'utilisation et la Politique de confidentialité.";
   if (!values.acceptPolicies) errors.acceptPolicies = "Vous devez accepter la Politique anticorruption et la Politique de tolérance zéro.";
   return errors;
+}
+
+/**
+ * Lecture d'une invitation en échec : refus de l'API (lien inconnu, utilisé ou expiré) ou simple panne ? Réseau coupé,
+ * erreur serveur, délai dépassé ou limite de débit ne disent rien du lien.
+ */
+export function isInvitationRefused(error: unknown): boolean {
+  return error instanceof ApiClientError && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429;
 }
 
 /** Corps de `POST /auth/register` par lien d'invitation (hors preuve ALTCHA). */

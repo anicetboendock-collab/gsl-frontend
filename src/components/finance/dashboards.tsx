@@ -26,7 +26,7 @@ import {
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
-import { BudgetChart, MonthlyChart } from "@/components/finance/charts";
+import { BudgetChart, MonthlyChart } from "@/components/finance/charts-lazy";
 import {
   AlertList,
   ErrorBlock,

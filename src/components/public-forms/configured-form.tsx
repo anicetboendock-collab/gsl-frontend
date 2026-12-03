@@ -29,6 +29,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { AccuseReception, COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 /*
  * Formulaires publics decrits par configuration : un formulaire = une liste de
@@ -93,7 +94,9 @@ const MESSAGE: FieldDef = { name: "message", label: "Message", kind: "textarea",
 const standardSuccess = () => (
   <>
     <p>Nous répondons sous 5 jours ouvrables.</p>
-    <p>Un accusé de réception vous a été adressé par courriel.</p>
+    <AccuseReception>
+      <p>Un accusé de réception vous a été adressé par courriel.</p>
+    </AccuseReception>
   </>
 );
 
@@ -107,7 +110,11 @@ export const FORM_CONFIGS = {
     success: (receipt) =>
       receipt.packAvailable && receipt.downloadUrl ? (
         <>
-          <p>Le lien de téléchargement vous a aussi été envoyé par courriel (valable 30 jours).</p>
+          <p>
+            {COURRIEL_BRANCHE
+              ? "Le lien de téléchargement vous a aussi été envoyé par courriel (valable 30 jours)."
+              : "Téléchargez-le maintenant : l'envoi de courriels n'est pas encore actif, le lien ne vous est pas envoyé."}
+          </p>
           <a
             href={receipt.downloadUrl}
             className="focus-ring inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-700"
@@ -115,8 +122,13 @@ export const FORM_CONFIGS = {
             <Download className="h-4 w-4" aria-hidden /> Télécharger le Pack Maturité 2027 (PDF)
           </a>
         </>
-      ) : (
+      ) : COURRIEL_BRANCHE ? (
         <p className="font-medium text-foreground">Le Pack Maturité 2027 vous sera envoyé par courriel dès sa publication.</p>
+      ) : (
+        <p className="font-medium text-foreground">
+          Le Pack Maturité 2027 n&apos;est pas encore disponible au téléchargement. L&apos;envoi de courriels n&apos;est pas encore
+          actif : il ne vous sera pas envoyé automatiquement. <LienContact />.
+        </p>
       ),
   },
   "demande-presentation": {
@@ -172,7 +184,13 @@ export const FORM_CONFIGS = {
       { name: "investorType", label: "Type d'investisseur", kind: "select", required: true, max: 200, options: INVESTOR_TYPES },
       EMAIL,
     ],
-    success: () => <p>La présentation du Programme vous sera adressée par courriel. Nous répondons sous 5 jours ouvrables.</p>,
+    success: () => (
+      <p>
+        {COURRIEL_BRANCHE
+          ? "La présentation du Programme vous sera adressée par courriel. Nous répondons sous 5 jours ouvrables."
+          : "L'envoi de courriels n'est pas encore actif : la présentation du Programme ne vous est pas envoyée automatiquement. Nous répondons sous 5 jours ouvrables."}
+      </p>
+    ),
   },
   "campus-tour": {
     endpoint: "/formulaires/campus-tour",
@@ -276,7 +294,9 @@ export const FORM_CONFIGS = {
     success: () => (
       <>
         <p>Le NMVF est un programme intensif et gratuit de quatre mois.</p>
-        <p>Un accusé de réception vous a été adressé par courriel.</p>
+        <AccuseReception>
+          <p>Un accusé de réception vous a été adressé par courriel.</p>
+        </AccuseReception>
       </>
     ),
   },
@@ -319,7 +339,11 @@ export const FORM_CONFIGS = {
       },
     ],
     success: () => (
-<p>Vous serez informé par courriel de l&apos;ouverture de Cash-Flow Direct aux investisseurs.</p>
+      <p>
+        {COURRIEL_BRANCHE
+          ? "Vous serez informé par courriel de l'ouverture de Cash-Flow Direct aux investisseurs."
+          : "L'envoi de courriels n'est pas encore actif : aucun avis d'ouverture de Cash-Flow Direct ne peut vous être envoyé pour l'instant."}
+      </p>
     ),
   },
 } satisfies Record<string, FormConfig>;

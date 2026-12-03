@@ -3,6 +3,7 @@ import { HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
 import { ManageCookiesButton } from "@/components/cookies/manage-cookies-button";
 import { GclLogo } from "@/components/layout/gcl-logo";
 import { CELLULE_ECOUTE, ECOUTE_PAGE_PATH } from "@/lib/ecoute";
+import { ACTUALITES_LISTE_PATH } from "@/lib/actualites";
 
 /**
  * Pied de page de toutes les pages publiques (dossier des contenus v3.1, mode d'emploi
@@ -25,6 +26,7 @@ const COLUMNS = [
       { href: "/resultats", label: "Résultats du Programme" },
       // Note GCL-SITE-2026-11-AO : « Appels d'offres » remplace « Actualités ».
       { href: "/appels-d-offres", label: "Appels d'offres" },
+      { href: ACTUALITES_LISTE_PATH, label: "Toutes les actualités" },
       // Note GCL-SITE-2026-11-CAR : page « Carrières et engagement », rubrique « Le Programme ».
       { href: "/carrieres", label: "Carrières et engagement" },
       { href: "/ressources", label: "Ressources" },

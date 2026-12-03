@@ -36,7 +36,7 @@ test("détenteur : inscription, accord de confidentialité, fiche, appariement e
   await page.locator("#acceptPolicies").check(); // dossier v7.5 : politiques acceptees en ligne
   await throttle("register", 6, 70_000);
   await page.getByRole("button", { name: "Créer mon compte" }).click();
-  await expect(page.getByText("Vérifiez votre boîte mail")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Inscription enregistrée")).toBeVisible({ timeout: 15_000 });
   await loginViaUi(page, user.email, user.password, "/detenteur");
 
   // --- 2. Accord de confidentialite exige avant la fiche ------------------------------------------

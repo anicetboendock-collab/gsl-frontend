@@ -20,6 +20,7 @@ test("menu et pied de page : « Appels d'offres » à la place d'« Actualités 
   const footer = page.locator("footer");
   await expect(footer.getByRole("link", { name: "Appels d'offres", exact: true })).toHaveAttribute("href", "/appels-d-offres");
   await expect(footer.getByRole("link", { name: "Actualités", exact: true })).toHaveCount(0);
+  await expect(footer.getByRole("link", { name: "Toutes les actualités", exact: true })).toHaveAttribute("href", "/actualites/toutes");
 });
 
 test("ancienne liste /actualites redirigée en 301 (les articles restent lisibles à /actualites/<slug>)", async ({ request }) => {

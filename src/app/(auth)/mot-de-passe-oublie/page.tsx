@@ -14,6 +14,7 @@ import { Modal } from "@/components/ui/modal";
 import { apiClient } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
 import { RESET_ANTIBOT_MESSAGE, passwordResetFailure } from "@/lib/password-reset";
+import { COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 type FormValues = z.infer<typeof requestPasswordResetSchema>;
 
@@ -56,11 +57,13 @@ export default function ForgotPasswordPage() {
     <Modal
       open={true}
       onClose={() => router.push("/connexion")}
-      title={sent ? "Email envoyé" : "Mot de passe oublié"}
+      title={sent ? (COURRIEL_BRANCHE ? "Email envoyé" : "Demande transmise") : "Mot de passe oublié"}
       description={
         sent
           ? undefined
-          : "Indiquez votre adresse email, nous vous enverrons un lien de réinitialisation."
+          : COURRIEL_BRANCHE
+            ? "Indiquez votre adresse email, nous vous enverrons un lien de réinitialisation."
+            : "L'envoi de courriels n'est pas encore actif : le lien de réinitialisation ne vous parviendra pas."
       }
       size="sm"
       locked={submitting}
@@ -68,10 +71,17 @@ export default function ForgotPasswordPage() {
       {sent ? (
         <div className="text-center">
           <MailCheck className="mx-auto h-12 w-12 text-primary" />
-          <p className="mt-4 text-sm text-muted-foreground">
-            Si un compte existe avec cette adresse, un lien de réinitialisation valable 15 minutes vient
-            d&apos;être envoyé.
-          </p>
+          {COURRIEL_BRANCHE ? (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Si un compte existe avec cette adresse, un lien de réinitialisation valable 15 minutes vient
+              d&apos;être envoyé.
+            </p>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              L&apos;envoi de courriels n&apos;est pas encore actif : aucun lien de réinitialisation ne vous parviendra. Pour
+              retrouver l&apos;accès à votre compte, <LienContact>contactez l&apos;équipe du Programme</LienContact>.
+            </p>
+          )}
           <Link href="/connexion">
             <Button className="mt-6 w-full justify-center">Retour à la connexion</Button>
           </Link>
@@ -88,8 +98,13 @@ export default function ForgotPasswordPage() {
               {failure}
             </p>
           )}
+          {!COURRIEL_BRANCHE && (
+            <p className="text-sm text-muted-foreground">
+              Pour retrouver l&apos;accès à votre compte, <LienContact>contactez l&apos;équipe du Programme</LienContact>.
+            </p>
+          )}
           <Button type="submit" className="w-full justify-center" size="lg" loading={submitting}>
-            Envoyer le lien
+            {COURRIEL_BRANCHE ? "Envoyer le lien" : "Envoyer la demande"}
           </Button>
         </form>
       )}

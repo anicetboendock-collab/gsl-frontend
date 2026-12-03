@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { FormPage } from "@/components/public-forms/page-layout";
 import { ConfiguredForm } from "@/components/public-forms/configured-form";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 export const metadata: Metadata = {
   title: "Recevoir la présentation du Programme",
-  description: "Investisseurs : recevez la présentation du Programme Génération Contenu Local par courriel.",
+  description: COURRIEL_BRANCHE
+    ? "Investisseurs : recevez la présentation du Programme Génération Contenu Local par courriel."
+    : "Investisseurs : demandez la présentation du Programme Génération Contenu Local.",
 };
 
 export default function PresentationProgrammePage() {
@@ -13,7 +16,11 @@ export default function PresentationProgrammePage() {
       title="Recevoir la présentation du Programme"
       intro={
         <>
-          <p>Contactez notre équipe investisseurs : la présentation du Programme vous est adressée par courriel.</p>
+          <p>
+            {COURRIEL_BRANCHE
+              ? "Contactez notre équipe investisseurs : la présentation du Programme vous est adressée par courriel."
+              : "Contactez notre équipe investisseurs. L'envoi de courriels n'est pas encore actif : la présentation ne vous est pas envoyée automatiquement."}
+          </p>
         </>
       }
       aside={

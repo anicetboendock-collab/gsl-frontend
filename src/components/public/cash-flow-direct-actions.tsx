@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { useSession } from "@/hooks/use-session";
 import { CtaLink, CtaRow } from "@/components/public/ui";
 import { contactHref, inscriptionHref } from "@/lib/public-links";
-import { CFD_CLOSED_MESSAGE } from "@/lib/cash-flow-direct";
+import { CFD_CLOSED_MESSAGE, CFD_CLOSED_MESSAGE_SANS_AVIS } from "@/lib/cash-flow-direct";
 import { REGISTRE_OUVERT } from "@/components/public/service-notices";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Boutons de la section « 10. Accéder au service » (fiche B17, dossier v7.5).
@@ -76,7 +77,7 @@ export function CashFlowDirectActions() {
       </CtaLink>
       {!open && (
         <p id="cfd-soumettre-info" className="w-full text-sm font-medium text-foreground" data-testid="cfd-ferme-actions">
-          {CFD_CLOSED_MESSAGE}
+          {COURRIEL_BRANCHE ? CFD_CLOSED_MESSAGE : CFD_CLOSED_MESSAGE_SANS_AVIS}
         </p>
       )}
     </CtaRow>

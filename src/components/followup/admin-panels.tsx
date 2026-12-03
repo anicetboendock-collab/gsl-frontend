@@ -26,6 +26,7 @@ import { Modal } from "@/components/ui/modal";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { canShowAmounts, validateDecision, type DecisionOutcome } from "@/lib/followup-logic";
 import { AnnexError } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 type OnChange = (detail: FollowUpDetail) => void;
 
@@ -234,7 +235,11 @@ export function FicheForm({ followUp, onChange }: { followUp: FollowUpDetail; on
                 <div className="min-w-0">
                   <Label htmlFor="fu-tutor-email">E-mail du tuteur</Label>
                   <Input id="fu-tutor-email" type="email" value={form.tutorEmail} onChange={set("tutorEmail")} />
-                  <HelpText>S&apos;il a un compte entreprise, il donne son avis sur la plateforme ; sinon il est prévenu par e-mail.</HelpText>
+                  <HelpText>
+                    {COURRIEL_BRANCHE
+                      ? "S'il a un compte entreprise, il donne son avis sur la plateforme ; sinon il est prévenu par e-mail."
+                      : "S'il a un compte entreprise, il donne son avis sur la plateforme. Sinon, il n'est pas prévenu : l'envoi de courriels n'est pas encore actif."}
+                  </HelpText>
                 </div>
                 <div className="min-w-0">
                   <Label htmlFor="fu-start">Début du projet</Label>

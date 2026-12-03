@@ -97,7 +97,7 @@ test("chercheur indépendant : fiche FE-GCL-ETUDIANT-2026 remplie, soumise puis 
   await acceptTermsOnRegistration(page);
   await throttle("register", 6, 70_000);
   await page.getByRole("button", { name: "Créer mon compte" }).click();
-  await expect(page.getByText("Vérifiez votre boîte mail")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Inscription enregistrée")).toBeVisible({ timeout: 15_000 });
   await loginViaUi(page, user.email, user.password, "/chercheur");
 
   // --- 2. Le menu de l'espace mene a la fiche des la premiere connexion (le message court

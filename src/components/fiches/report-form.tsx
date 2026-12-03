@@ -18,6 +18,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { AccuseReception } from "@/components/public/service-notices";
 
 /**
  * Formulaire « Signaler une fiche obsolète ou erronée » (analyse du 9 novembre 2026, §7) et « Écrire au responsable du
@@ -77,7 +78,11 @@ export function FicheReportForm({ page, problemId, question }: { page: string; p
     return (
       <SuccessPanel title={question ? "Votre message a bien été transmis" : "Merci, votre signalement a bien été reçu"} reference={receipt.reference}>
         <p>Il a été transmis à : {receipt.destinataire}.</p>
-        {contactEmail.trim() && <p>Un accusé de réception vous a été adressé par courriel.</p>}
+        {contactEmail.trim() && (
+          <AccuseReception>
+            <p>Un accusé de réception vous a été adressé par courriel.</p>
+          </AccuseReception>
+        )}
       </SuccessPanel>
     );
   }

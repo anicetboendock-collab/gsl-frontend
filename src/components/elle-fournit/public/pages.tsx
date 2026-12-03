@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
 import { AGENDA_PAGES, PARTENAIRES_CONFIRMES } from "@/lib/agenda-programme";
@@ -164,12 +165,14 @@ function ElleFournitPoster({ lang }: { lang: EfLang }) {
   return (
     <figure className="mx-auto max-w-sm lg:max-w-none" data-testid="ef-affiche">
       <a href={EF_POSTER.pdf} target="_blank" rel="noopener noreferrer" className="block">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={EF_POSTER.png}
           alt={text.alt}
           width={EF_POSTER.width}
           height={EF_POSTER.height}
+          sizes="(min-width: 1024px) 480px, 384px"
+          quality={90}
+          priority
           className="h-auto w-full rotate-[1.5deg] rounded-3xl border-4 border-white shadow-[0_18px_40px_rgba(166,30,85,0.22)]"
         />
       </a>

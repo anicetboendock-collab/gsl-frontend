@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { BulletList, Callout, CtaLink, CtaRow, DataTable, H3, Note, PageHero, Prose, Section } from "@/components/public/ui";
 import { CashFlowDirectActions } from "@/components/public/cash-flow-direct-actions";
-import { CFD_CLOSED_MESSAGE } from "@/lib/cash-flow-direct";
+import { CFD_CLOSED_MESSAGE, CFD_CLOSED_MESSAGE_SANS_AVIS } from "@/lib/cash-flow-direct";
 import { InfographicSection } from "@/components/public/infographic";
 import { SideIllustration } from "@/components/public/visuels";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Fiche B17 « Cash-Flow Direct » du dossier des contenus v7.5 (fait foi). Aucun délai ni taux publié ;
@@ -208,7 +209,7 @@ export default function CashFlowDirectPage() {
                 En ligne, dans le <strong>tableau de bord MPME</strong>, rubrique « Cash-Flow Direct » (accessible aux MPME
                 titulaires de l&apos;Attestation GCL et vérifiées au Registre).{" "}
                 <span className="mt-2 block font-medium text-foreground" data-testid="cfd-ferme">
-                  {CFD_CLOSED_MESSAGE}
+                  {COURRIEL_BRANCHE ? CFD_CLOSED_MESSAGE : CFD_CLOSED_MESSAGE_SANS_AVIS}
                 </span>
               </>,
             ],

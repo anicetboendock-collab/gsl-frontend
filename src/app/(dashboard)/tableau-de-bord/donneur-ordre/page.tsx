@@ -28,7 +28,7 @@ import {
   StatCard,
   EntityLoadError,
 } from "@/components/arbitrage/badges";
-import { BiAxialChart } from "@/components/arbitrage/charts";
+import { BiAxialChart } from "@/components/arbitrage/charts-lazy";
 import {
   CreateEntityCard,
   EntityProfileCard,

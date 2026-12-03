@@ -32,6 +32,7 @@ import {
 } from "@/components/public-forms/form-kit";
 import { Declarations, Notice, parseAmount, RadioGroup, Section, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
 import { AnnexError } from "@/components/admin-programme/kit";
+import { AccuseReception, COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 const DRAFT_KEY = "gcl:fiche-contributeur-sante";
 const STEPS = ["Type et identification", "Montant et modalité", "Origine des fonds", "Affectation", "Transparence", "Déclaration"];
@@ -384,10 +385,17 @@ function ContributionModal({ onClose }: { onClose: () => void }) {
                 <li key={p.value}>{p.label}</li>
               ))}
             </ul>
-            <p className="text-sm text-muted-foreground">
-              Aucune pièce n&apos;est jointe sur ce formulaire : si elles sont nécessaires, GCL vous adressera par courriel un lien sécurisé et
-              personnel pour les transmettre.
-            </p>
+            {COURRIEL_BRANCHE ? (
+              <p className="text-sm text-muted-foreground">
+                Aucune pièce n&apos;est jointe sur ce formulaire : si elles sont nécessaires, GCL vous adressera par courriel un lien sécurisé et
+                personnel pour les transmettre.
+              </p>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Aucune pièce n&apos;est jointe sur ce formulaire. Elles se transmettent par un lien sécurisé envoyé par courriel, et
+                l&apos;envoi de courriels n&apos;est pas encore actif : si elles sont nécessaires, contactez l&apos;équipe du Programme.
+              </p>
+            )}
           </Section>
         </div>
       ),
@@ -492,10 +500,19 @@ function ContributionModal({ onClose }: { onClose: () => void }) {
         receipt ? (
           <SuccessPanel title="Votre contribution est enregistrée" reference={receipt.reference}>
             <p>Merci pour votre soutien à la campagne « Soutenir la Santé ».</p>
-            <p>Cette fiche enregistre votre engagement : elle ne déclenche aucun paiement. Un accusé de réception vous a été adressé par courriel.</p>
-            {receipt.enhancedRequired && (
-              <p>Au regard du montant indiqué, GCL vous adressera un lien sécurisé pour transmettre les pièces justificatives (section 5).</p>
-            )}
+            <p>Cette fiche enregistre votre engagement : elle ne déclenche aucun paiement.</p>
+            <AccuseReception>
+              <p>Un accusé de réception vous a été adressé par courriel.</p>
+            </AccuseReception>
+            {receipt.enhancedRequired &&
+              (COURRIEL_BRANCHE ? (
+                <p>Au regard du montant indiqué, GCL vous adressera un lien sécurisé pour transmettre les pièces justificatives (section 5).</p>
+              ) : (
+                <p>
+                  Au regard du montant indiqué, des pièces justificatives sont demandées (section 5). Le lien sécurisé pour les
+                  transmettre ne peut pas vous être envoyé pour l&apos;instant. <LienContact />.
+                </p>
+              ))}
             <p>L&apos;Incubateur ne vous demandera jamais de verser de l&apos;argent sur un compte personnel.</p>
           </SuccessPanel>
         ) : undefined

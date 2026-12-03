@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { FormModal } from "@/components/admin/motif-modal";
 import { LoadError } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 interface PackStatus {
   release: { id: string; publishedAt: string; originalName: string; sizeBytes: number; scanStatus: string } | null;
@@ -48,7 +49,7 @@ export default function AdminPackMaturitePage() {
       await apiClient.upload("/admin/pack-maturite", form);
       push({
         title: "Pack Maturité 2027 publié",
-        description: "Les demandes en attente reçoivent le lien par courriel.",
+        description: COURRIEL_BRANCHE ? "Les demandes en attente reçoivent le lien par courriel." : "L'envoi de courriels n'est pas encore actif : les demandeurs ne reçoivent pas le lien.",
         variant: "success",
       });
       setFile(null);
@@ -65,8 +66,9 @@ export default function AdminPackMaturitePage() {
   return (
     <div className="min-w-0 space-y-6">
       <AdminHeading title="Pack Maturité 2027">
-        Tant que le PDF n&apos;est pas publié, les demandeurs voient « Le Pack Maturité 2027 vous sera envoyé par courriel dès sa
-        publication ». Dès la publication, chaque demande en attente reçoit un lien de téléchargement valable 30 jours.
+        {COURRIEL_BRANCHE
+          ? "Tant que le PDF n'est pas publié, les demandeurs voient « Le Pack Maturité 2027 vous sera envoyé par courriel dès sa publication ». Dès la publication, chaque demande en attente reçoit un lien de téléchargement valable 30 jours."
+          : "Tant que le PDF n'est pas publié, les demandeurs voient qu'il n'est pas encore disponible au téléchargement. L'envoi de courriels n'est pas encore actif : à la publication, les demandes en attente ne reçoivent rien."}
       </AdminHeading>
       {isError ? (
         <LoadError error={error} onRetry={() => void refetch()} />
@@ -122,19 +124,21 @@ export default function AdminPackMaturitePage() {
             <HelpText>PDF uniquement, 50 Mo au plus.</HelpText>
           </div>
           <Button onClick={() => setConfirming(true)} disabled={!file || busy}>
-            <Upload className="h-4 w-4" aria-hidden /> Publier et envoyer aux demandes en attente
+            <Upload className="h-4 w-4" aria-hidden /> {COURRIEL_BRANCHE ? "Publier et envoyer aux demandes en attente" : "Publier la version"}
           </Button>
           <FormModal
             open={confirming}
             onClose={() => setConfirming(false)}
             title="Publier le Pack Maturité 2027"
             size="sm"
-            submitLabel="Publier et envoyer"
+            submitLabel={COURRIEL_BRANCHE ? "Publier et envoyer" : "Publier"}
             onSubmit={publish}
           >
             <p className="text-sm text-foreground">
-              Le fichier « {file?.name} » devient la version publiée. {data?.pendingRequests ?? 0} demande(s) en attente reçoivent
-              aussitôt un lien de téléchargement par courriel. Les courriels déjà partis ne peuvent pas être rappelés.
+              Le fichier « {file?.name} » devient la version publiée.{" "}
+              {COURRIEL_BRANCHE
+                ? `${data?.pendingRequests ?? 0} demande(s) en attente reçoivent aussitôt un lien de téléchargement par courriel. Les courriels déjà partis ne peuvent pas être rappelés.`
+                : `L'envoi de courriels n'est pas encore actif : les ${data?.pendingRequests ?? 0} demande(s) en attente ne reçoivent pas le lien.`}
             </p>
           </FormModal>
         </CardContent>

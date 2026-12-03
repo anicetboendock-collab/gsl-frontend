@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
+import { COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 export default function VerifyEmailPage() {
   const { token } = useParams<{ token: string }>();
@@ -44,6 +45,12 @@ export default function VerifyEmailPage() {
           <XCircle className="mx-auto h-12 w-12 text-danger" />
           <h1 className="mt-4 font-display text-2xl font-bold text-foreground">Lien invalide</h1>
           <p className="mt-2 text-sm text-muted-foreground">{message}</p>
+          {!COURRIEL_BRANCHE && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              L&apos;envoi de courriels n&apos;est pas encore actif : un nouveau lien ne peut pas vous parvenir.{" "}
+              <LienContact />.
+            </p>
+          )}
         </>
       )}
     </div>

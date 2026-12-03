@@ -30,6 +30,7 @@ import {
 } from "@/lib/registration";
 import { FicheField, FicheNote } from "@/components/registration/fiche-fields";
 import { FicheAnswers } from "@/components/registration/fiche-summary";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 const BASE = "/admin/fiches-enregistrement";
 
@@ -494,7 +495,11 @@ function DecisionForm({ data }: { data: AdminFicheDetail }) {
         <div>
           <Label htmlFor="review-message">Message au candidat (facultatif)</Label>
           <Textarea id="review-message" rows={3} value={message} maxLength={3000} disabled={locked} onChange={(e) => setMessage(e.target.value)} />
-          <HelpText>Joint à la notification de la décision (application et e-mail) et affiché sur sa fiche.</HelpText>
+          <HelpText>
+            {COURRIEL_BRANCHE
+              ? "Joint à la notification de la décision (application et e-mail) et affiché sur sa fiche."
+              : "Joint à la notification de la décision dans la plateforme (aucun courriel ne part) et affiché sur sa fiche."}
+          </HelpText>
         </div>
                 </div>
               ),

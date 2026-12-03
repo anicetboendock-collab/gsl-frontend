@@ -12,6 +12,7 @@ import { ConfirmModal, Field, FormError, QueryState, AnnexError } from "@/compon
 import { hasErrors, validateCenter, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 import { CenterStatusBadge, type ResearchCenter } from "@/components/supervision/research-center";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 interface AdminResearchCenter extends ResearchCenter {
   _count: { members: number; endorsements: number };
@@ -119,7 +120,11 @@ export default function AdminCentresRecherchePage() {
         open={createOpen}
         onClose={() => setCreateOpen(false)}
         title="Ajouter un centre vérifié"
-        description="Le responsable indiqué est rattaché au centre s'il a déjà un compte ; sinon il reçoit une invitation par e-mail."
+        description={
+          COURRIEL_BRANCHE
+            ? "Le responsable indiqué est rattaché au centre s'il a déjà un compte ; sinon il reçoit une invitation par e-mail."
+            : "Le responsable indiqué est rattaché au centre s'il a déjà un compte. Sinon, l'invitation ne lui parviendra pas : l'envoi de courriels n'est pas encore actif."
+        }
         submitLabel="Créer le centre"
         submitting={creating}
         onSubmit={create}

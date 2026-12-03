@@ -10,6 +10,7 @@ import { FieldError, HelpText, Label, Select, Textarea } from "@/components/ui/f
 import { FormModal } from "@/components/admin/motif-modal";
 import { useToast } from "@/components/ui/toast";
 import { formatDateTime } from "@/components/public-forms/admin-kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /** Briques communes des pages /admin/contributeurs-sante et /admin/partenaires-sponsors (`soutiens:manage`). */
 
@@ -133,7 +134,11 @@ export function PiecesPanel({
   async function request() {
     try {
       await apiClient.post(`${basePath}/demande-pieces`, { message: note.trim() });
-      push({ variant: "success", title: "Lien de dépôt envoyé au déposant" });
+      push(
+        COURRIEL_BRANCHE
+          ? { variant: "success", title: "Lien de dépôt envoyé au déposant" }
+          : { variant: "success", title: "Demande de pièces enregistrée", description: "L'envoi de courriels n'est pas encore actif : le déposant ne reçoit pas le lien de dépôt." },
+      );
       setNote("");
       setDialog(null);
       onChanged();
@@ -201,8 +206,8 @@ export function PiecesPanel({
             open={dialog === "request"}
             onClose={() => setDialog(null)}
             title="Demander les pièces au déposant"
-            description="Un lien de dépôt est envoyé au déposant."
-            submitLabel="Envoyer la demande"
+            description={COURRIEL_BRANCHE ? "Un lien de dépôt est envoyé au déposant." : "L'envoi de courriels n'est pas encore actif : le déposant ne recevra pas le lien de dépôt."}
+            submitLabel={COURRIEL_BRANCHE ? "Envoyer la demande" : "Enregistrer la demande"}
             onSubmit={request}
           >
             <Label htmlFor={`${basePath}-note`}>Précision jointe à la demande (facultatif)</Label>

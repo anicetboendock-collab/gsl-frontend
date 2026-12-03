@@ -24,6 +24,7 @@ import { StepIdDocument, StepLegitimacy, StepPresence, findPiece, VideoSlot, Tra
 import { StepUniversity } from "@/components/kyu/journey/step-university";
 import { StepRecap, SubmitPanel, type SubmitControls } from "@/components/kyu/journey/step-recap";
 import { PieceSlot } from "@/components/kyu/piece-slot";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Parcours KYU du demandeur (spec §4) : six étapes de saisie puis la soumission, dans une MODALE À ÉTAPES
@@ -352,7 +353,9 @@ export function KyuJourney() {
             {!isComplement && (
               <p className="flex gap-2 text-xs text-muted-foreground">
                 <Clock className="h-4 w-4 shrink-0" />
-                Un brouillon non soumis est supprimé 30 jours après sa création ; un rappel vous est envoyé avant.
+                {COURRIEL_BRANCHE
+                  ? "Un brouillon non soumis est supprimé 30 jours après sa création ; un rappel vous est envoyé avant."
+                  : "Un brouillon non soumis est supprimé 30 jours après sa création. L'envoi de courriels n'est pas encore actif : aucun rappel par courriel ne vous parviendra."}
               </p>
             )}
           </CardContent>

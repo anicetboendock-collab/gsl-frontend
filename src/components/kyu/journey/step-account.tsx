@@ -10,6 +10,7 @@ import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { normalizePhone } from "@/lib/kyu/validation";
 import type { KyuApplicantDossier, KyuOtpSent } from "@/lib/kyu/types";
 import { Field, StepIntro } from "@/components/kyu/journey/common";
+import { SMS_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Etape 1 (KYU-INS-01 a 05) : e-mail confirme (deja fait pour se connecter),
@@ -97,8 +98,9 @@ function PhoneVerification({ dossier, onDone }: { dossier: KyuApplicantDossier; 
           <MessageSquareText className="h-4 w-4 text-primary" /> Vérifier votre téléphone
         </CardTitle>
         <CardDescription>
-          Un code à 6 chiffres vous est envoyé ; il est valable 10 minutes. L&apos;envoi réel par SMS dépend d&apos;un service externe : sur un serveur de
-          démonstration, le code s&apos;affiche à l&apos;écran à la place.
+          {SMS_BRANCHE
+            ? "Un code à 6 chiffres vous est envoyé ; il est valable 10 minutes. L'envoi réel par SMS dépend d'un service externe : sur un serveur de démonstration, le code s'affiche à l'écran à la place."
+            : "Demandez un code à 6 chiffres, valable 10 minutes. L'envoi de SMS n'est pas encore actif : sur un serveur de démonstration, le code s'affiche à l'écran."}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

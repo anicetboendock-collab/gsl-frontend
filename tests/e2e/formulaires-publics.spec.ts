@@ -100,7 +100,7 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   await newsletterDialog.locator("#newsletter-email").fill(subscriber);
   await newsletterDialog.getByRole("checkbox", { name: /J'accepte les Conditions d'utilisation et la Politique de confidentialité/ }).check();
   await newsletterDialog.getByRole("button", { name: "M'inscrire" }).click();
-  await expect(newsletterDialog.getByTestId("form-success")).toContainText("Vérifiez votre boîte de réception", { timeout: 60_000 });
+  await expect(newsletterDialog.getByTestId("form-success")).toContainText("Votre demande est transmise", { timeout: 60_000 });
   await newsletterDialog.getByRole("button", { name: "Fermer" }).last().click();
   await expect(newsletterDialog).toBeHidden();
 
@@ -157,10 +157,10 @@ test("public forms: abuse report, newsletter double opt-in, invitation request, 
   await admin.page.goto(`/admin/invitations?evenement=${eventId}`);
   const request = admin.page.getByTestId("invitation-requests").locator("div", { hasText: guest }).first();
   await expect(request).toBeVisible({ timeout: 15_000 });
-  await admin.page.getByTestId("invitation-requests").getByRole("button", { name: "Accepter et envoyer l'invitation" }).first().click();
-  // Confirmation en modale : l'envoi de l'invitation est définitif.
-  await admin.page.getByRole("dialog", { name: "Accepter la demande" }).getByRole("button", { name: "Accepter et envoyer l'invitation" }).click();
-  await expect(admin.page.getByText("Invitation envoyée")).toBeVisible({ timeout: 10_000 });
+  await admin.page.getByTestId("invitation-requests").getByRole("button", { name: "Accepter la demande" }).first().click();
+  // Confirmation en modale : la décision est définitive.
+  await admin.page.getByRole("dialog", { name: "Accepter la demande" }).getByRole("button", { name: "Confirmer l'acceptation" }).click();
+  await expect(admin.page.getByText("Demande acceptée")).toBeVisible({ timeout: 10_000 });
 
   await admin.context.close();
 });

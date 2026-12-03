@@ -14,7 +14,7 @@ import type { Referentiels } from "@/lib/sujets";
  */
 export type Audience = "mpme" | "entreprise" | "etudiant" | "laboratoire" | "investisseur";
 
-const PATHS: Record<Audience, { steps: string[]; primary: { href: string; label: string } | "verrou"; defaults?: { nature?: string; niveau?: string } }> = {
+const PATHS: Record<Audience, { steps: string[]; /** Étapes tant que le catalogue des sujets n'est pas consultable. */ stepsSansSujets?: string[]; primary: { href: string; label: string } | "verrou"; defaults?: { nature?: string; niveau?: string } }> = {
   mpme: {
     steps: ["Choisir un secteur", "Consulter les besoins des acheteurs", "Évaluer les exigences", "Identifier vos écarts de capacité", "Accéder à un accompagnement ou à une opportunité"],
     primary: { href: inscriptionHref("pme"), label: "Commencer le Parcours MPME" },
@@ -22,15 +22,18 @@ const PATHS: Record<Audience, { steps: string[]; primary: { href: string; label:
   },
   entreprise: {
     steps: ["Choisir votre secteur", "Vérifier les besoins déjà publiés", "Valider un sujet ou déposer un verrou", "Suivre les solutions et les fournisseurs préparés"],
+    stepsSansSujets: ["Choisir votre secteur", "Vérifier les besoins déjà publiés", "Déposer un verrou", "Suivre les solutions et les fournisseurs préparés"],
     primary: "verrou",
   },
   etudiant: {
     steps: ["Choisir un secteur", "Consulter les verrous et les sujets", "Lire le cahier des charges", "Candidater avec votre directeur de mémoire"],
+    stepsSansSujets: ["Choisir un secteur", "Consulter les verrous publiés", "Candidater avec votre directeur de mémoire"],
     primary: { href: inscriptionHref("etudiant"), label: "Candidater" },
     defaults: { nature: "ETUDE" },
   },
   laboratoire: {
     steps: ["Choisir un secteur", "Consulter les verrous et les sujets", "Proposer un encadrement ou un accueil en laboratoire"],
+    stepsSansSujets: ["Choisir un secteur", "Consulter les verrous publiés", "Proposer un encadrement ou un accueil en laboratoire"],
     primary: { href: inscriptionHref("professeur"), label: "Devenir encadreur" },
   },
   investisseur: {
@@ -40,12 +43,12 @@ const PATHS: Record<Audience, { steps: string[]; primary: { href: string; label:
   },
 };
 
-async function loadReferentiels(): Promise<Referentiels | null> {
+/** `"ferme"` : module Sujets fermé (404). `"panne"` : lecture impossible, sans rien dire de son ouverture. */
+async function loadReferentiels(): Promise<Referentiels | "ferme" | "panne"> {
   try {
     return await serverApi<Referentiels>("/sujets/referentiels");
   } catch (error) {
-    if (error instanceof ServerApiNotFound) return null;
-    return null;
+    return error instanceof ServerApiNotFound ? "ferme" : "panne";
   }
 }
 
@@ -73,14 +76,16 @@ const SELECT = "focus-ring h-11 w-full min-w-0 rounded-lg border border-border b
 
 export async function AudienceEntry({ audience }: { audience: Audience }) {
   const path = PATHS[audience];
-  const [refs, guichets] = await Promise.all([loadReferentiels(), serverApi<GuichetSummary[]>("/guichets").catch(() => [] as GuichetSummary[])]);
+  const [lecture, guichets] = await Promise.all([loadReferentiels(), serverApi<GuichetSummary[]>("/guichets").catch(() => [] as GuichetSummary[])]);
+  const refs = typeof lecture === "string" ? null : lecture;
+  const steps = refs ? path.steps : (path.stepsSansSujets ?? path.steps);
   const publicGuichets = guichets.filter((g) => !g.isSensitive);
 
   return (
     <Section title="Votre parcours" layout="stack" tone="white">
       <div className="space-y-8">
         <ol className="flex max-w-5xl flex-wrap gap-2" aria-label="Étapes du parcours">
-          {path.steps.map((step, i) => (
+          {steps.map((step, i) => (
             <li key={step} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm">
               <span aria-hidden className="font-semibold text-kicker">{i + 1}</span> {step}
             </li>
@@ -198,6 +203,11 @@ export async function AudienceEntry({ audience }: { audience: Audience }) {
               <Search aria-hidden className="h-4 w-4" /> Voir les verrous
             </button>
             <DsecNote className="w-full text-sm text-muted-foreground" />
+            <Note className="w-full">
+              {lecture === "ferme"
+                ? "Le catalogue des sujets n'est pas encore ouvert sur la plateforme : en attendant, la recherche porte sur les verrous publiés."
+                : "Le catalogue des sujets n'a pas pu être consulté pour le moment : la recherche porte sur les verrous publiés."}
+            </Note>
           </form>
         )}
       </div>

@@ -20,6 +20,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { AccuseReception } from "@/components/public/service-notices";
 
 const EMPTY = {
   fullName: "",
@@ -277,7 +278,9 @@ export function ContactForm({
         reference ? (
           <SuccessPanel title="Votre message a bien été envoyé" reference={reference}>
             <p>Nous répondons sous 5 jours ouvrables.</p>
-            <p>Un accusé de réception vous a été adressé par courriel.</p>
+            <AccuseReception>
+              <p>Un accusé de réception vous a été adressé par courriel.</p>
+            </AccuseReception>
           </SuccessPanel>
         ) : undefined
       }

@@ -11,6 +11,7 @@ import { Input, Label, FieldError, HelpText } from "@/components/ui/form-fields"
 import { Modal } from "@/components/ui/modal";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
+import { COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 const formSchema = z.object({ newPassword: passwordSchema });
 type FormValues = z.infer<typeof formSchema>;
@@ -63,6 +64,12 @@ export default function ResetPasswordPage() {
         <Button type="submit" className="w-full justify-center" size="lg" loading={submitting}>
           Réinitialiser le mot de passe
         </Button>
+        {!COURRIEL_BRANCHE && (
+          <p className="text-sm text-muted-foreground">
+            Lien expiré ? L&apos;envoi de courriels n&apos;est pas encore actif : un nouveau lien ne peut pas vous parvenir.{" "}
+            <LienContact />.
+          </p>
+        )}
       </form>
     </Modal>
   );

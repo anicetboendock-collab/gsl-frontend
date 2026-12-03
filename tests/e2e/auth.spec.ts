@@ -54,8 +54,8 @@ test("registers a STUDENT account successfully", async ({ page }) => {
   const user = makeTestUser("STUDENT", "register");
   await registerViaUi(page, user);
   // registerViaUi already asserts the confirmation screen (KYU step 1); the
-  // resend link and the "go to login" affordance must be present too.
-  await expect(page.getByRole("button", { name: "Renvoyer le lien de confirmation" })).toBeVisible();
+  // contact link (no e-mail service yet) and the "go to login" affordance must be present too.
+  await expect(page.getByRole("link", { name: "Contacter l'équipe du Programme" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Aller à la connexion" })).toBeVisible();
 });
 
@@ -76,7 +76,7 @@ test("rejects a weak password on registration", async ({ page }) => {
   // A validation error must surface and the form must not proceed to the
   // "check your inbox" confirmation screen.
   await expect(page.locator("p.text-danger").first()).toBeVisible();
-  await expect(page.getByText("Vérifiez votre boîte mail")).not.toBeVisible();
+  await expect(page.getByText("Inscription enregistrée")).not.toBeVisible();
   await expect(page).toHaveURL(/\/inscription/);
 });
 

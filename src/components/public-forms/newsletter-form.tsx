@@ -18,6 +18,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 type ListSlug = keyof typeof NEWSLETTER_LISTS;
 
@@ -76,20 +77,34 @@ function NewsletterModal({ initialList, onClose }: { initialList: ListSlug; onCl
       open
       onClose={onClose}
       title="Recevoir nos messages"
-      description="Un courriel de confirmation vous sera envoyé : rien n'est enregistré avant votre clic sur le lien."
+      description={
+        COURRIEL_BRANCHE
+          ? "Un courriel de confirmation vous sera envoyé : rien n'est enregistré avant votre clic sur le lien."
+          : "L'envoi de courriels n'est pas encore actif : une inscription ne peut pas être confirmée pour l'instant."
+      }
       size="md"
       submitLabel="M'inscrire"
       submitting={sending}
       onSubmit={onSubmit}
       success={
         done ? (
-          <SuccessPanel title="Vérifiez votre boîte de réception">
-            <p>
-              Un courriel de confirmation vous a été envoyé. Ouvrez le lien qu&apos;il contient pour confirmer votre inscription
-              (valable 7 jours).
-            </p>
-            <p>Sans confirmation de votre part, vous ne recevrez aucun message.</p>
-          </SuccessPanel>
+          COURRIEL_BRANCHE ? (
+            <SuccessPanel title="Vérifiez votre boîte de réception">
+              <p>
+                Un courriel de confirmation vous a été envoyé. Ouvrez le lien qu&apos;il contient pour confirmer votre inscription
+                (valable 7 jours).
+              </p>
+              <p>Sans confirmation de votre part, vous ne recevrez aucun message.</p>
+            </SuccessPanel>
+          ) : (
+            <SuccessPanel title="Votre demande est transmise">
+              <p>
+                L&apos;envoi de courriels n&apos;est pas encore actif : le courriel de confirmation ne vous parviendra pas et votre
+                inscription ne peut pas être confirmée pour l&apos;instant.
+              </p>
+              <p>Sans confirmation, vous ne recevrez aucun message.</p>
+            </SuccessPanel>
+          )
         ) : undefined
       }
       steps={[

@@ -31,6 +31,7 @@ import { FieldError } from "@/components/ui/form-fields";
 import { FormError, QueryState, LoadError } from "@/components/admin-programme/kit";
 import { hasErrors, validatePartnerDecision, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 interface Partner {
   id: string;
@@ -429,7 +430,11 @@ function PartnerDecision({ p, onSaved }: { p: Partner; onSaved: () => void }) {
                 <div className="min-w-0">
                   <Label htmlFor={`pnotify-${p.id}`}>Prévenir le candidat</Label>
                   <Select id={`pnotify-${p.id}`} value={form.notify ? "1" : "0"} onChange={(e) => setForm((f) => ({ ...f, notify: e.target.value === "1" }))}>
-                    <option value="1">Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)</option>
+                    <option value="1">
+                      {COURRIEL_BRANCHE
+                        ? "Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)"
+                        : "Oui, si la recevabilité change (courriel pas encore actif : rien ne part)"}
+                    </option>
                     <option value="0">Non</option>
                   </Select>
                 </div>

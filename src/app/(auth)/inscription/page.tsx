@@ -26,6 +26,7 @@ import {
   STANDARD_STEP_FIELDS,
   invitationBody,
   invitationErrors,
+  isInvitationRefused,
   isLabNameMissing,
   registerBody,
   roleFromProfileParam,
@@ -34,6 +35,7 @@ import {
   type InvitationValues,
   type RegisterRole,
 } from "@/components/auth/registration-logic";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 const ROLE_OPTIONS: { value: RegisterRole; label: string }[] = [
   { value: "STUDENT", label: "Étudiant" },
@@ -137,11 +139,19 @@ function InstitutionNotice() {
         <div className="flex items-start gap-3 rounded-xl bg-primary-50/60 p-4 text-sm text-foreground">
           <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <div className="min-w-0 space-y-2">
-            <p>
-              Les comptes des institutions (ministères, régulateurs, organismes et entreprises publics) sont créés par
-              l&apos;équipe du Programme. La personne désignée par votre institution reçoit une invitation par e-mail avec son
-              lien d&apos;inscription.
-            </p>
+            {COURRIEL_BRANCHE ? (
+              <p>
+                Les comptes des institutions (ministères, régulateurs, organismes et entreprises publics) sont créés par
+                l&apos;équipe du Programme. La personne désignée par votre institution reçoit une invitation par e-mail avec son
+                lien d&apos;inscription.
+              </p>
+            ) : (
+              <p>
+                Les comptes des institutions (ministères, régulateurs, organismes et entreprises publics) sont créés par
+                l&apos;équipe du Programme, sur invitation. L&apos;envoi de courriels n&apos;est pas encore actif : l&apos;invitation
+                ne peut pas parvenir par e-mail, contactez l&apos;équipe du Programme.
+              </p>
+            )}
             <p className="text-muted-foreground">
               Votre institution souhaite rejoindre la plateforme ? Écrivez à l&apos;équipe du Programme en précisant le nom de
               l&apos;institution, ainsi que le nom, la fonction et l&apos;adresse e-mail de la personne de contact.
@@ -181,7 +191,9 @@ function RegistrationDone({ active, institution }: { active?: boolean; instituti
           ? "Connectez-vous pour ouvrir l'espace de votre institution."
           : active
             ? "Connectez-vous pour consulter la demande qui vous a été adressée et y répondre."
-            : "Un lien de confirmation vient de vous être envoyé. Cliquez dessus pour activer votre compte."}
+            : COURRIEL_BRANCHE
+              ? "Un lien de confirmation vient de vous être envoyé. Cliquez dessus pour activer votre compte."
+              : "L'envoi de courriels n'est pas encore actif : vous ne recevrez pas de lien de confirmation. Connectez-vous avec votre adresse et votre mot de passe : la connexion active votre compte."}
       </p>
       <Button className="mt-8 w-full justify-center" onClick={() => router.push(withNext("/connexion", next))}>
         Aller à la connexion
@@ -190,7 +202,8 @@ function RegistrationDone({ active, institution }: { active?: boolean; instituti
   );
 }
 
-const doneTitle = (active?: boolean) => (active ? "Votre compte est prêt" : "Vérifiez votre boîte mail");
+const doneTitle = (active?: boolean) =>
+  active ? "Votre compte est prêt" : COURRIEL_BRANCHE ? "Vérifiez votre boîte mail" : "Inscription enregistrée";
 
 /**
  * Inscription libre en modale a etapes : profil, identite, puis mot de passe et accords. Profil « Étudiant » : le
@@ -403,7 +416,7 @@ function InvitationRegistration({ token }: { token: string }) {
   const { push } = useToast();
   const router = useRouter();
   const { user } = useSession();
-  const { data: invitation, isLoading, isError } = useQuery({
+  const { data: invitation, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["invitation", token],
     queryFn: async () => (await apiClient.get<PublicInvitation>(`/invitations/${encodeURIComponent(token)}`)).data ?? null,
     retry: false,
@@ -436,7 +449,7 @@ function InvitationRegistration({ token }: { token: string }) {
     );
   }
 
-  if (isError || !invitation) {
+  if (isError && isInvitationRefused(error)) {
     return (
       <Modal open={true} onClose={close} title="Invitation invalide ou expirée" size="lg">
         <div className="space-y-6" data-testid="invitation-invalid">
@@ -447,6 +460,23 @@ function InvitationRegistration({ token }: { token: string }) {
           <Link href="/inscription">
             <Button variant="outline">Créer un compte</Button>
           </Link>
+        </div>
+      </Modal>
+    );
+  }
+
+  // Panne (réseau, serveur, trop de demandes) : le lien n'est pas en cause, on propose de réessayer.
+  if (!invitation) {
+    return (
+      <Modal open={true} onClose={close} title="Invitation impossible à vérifier" size="lg">
+        <div className="space-y-6" data-testid="invitation-indisponible">
+          <p role="alert" className="text-sm text-muted-foreground">
+            Votre invitation n&apos;a pas pu être lue pour le moment. Cela ne signifie pas qu&apos;elle est invalide : réessayez
+            dans un instant. {errorMessage(error, "")}
+          </p>
+          <Button type="button" onClick={() => void refetch()}>
+            Réessayer
+          </Button>
         </div>
       </Modal>
     );

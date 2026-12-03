@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
   // « en flux » inserees dans <body>).
   htmlLimitedBots: /.*/,
   images: {
+    // 90 : affiches (texte fin) ; 75 : valeur par defaut.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

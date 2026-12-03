@@ -50,6 +50,7 @@ import {
 } from "@/components/problems/confidentiality";
 import { STATUS_FILTERS, confidentialityLabel, countByStatus, filterByStatus } from "@/lib/problems";
 import { LoadError, isRefusal } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 export type OwnProblemsVariant = "default" | "institution";
 
@@ -737,8 +738,8 @@ function RetainedCandidates({ candidates }: { candidates: RetainedCandidate[] })
         {candidates.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             Aucun candidat retenu pour l&apos;instant. Les étudiants qui proposent leur mémoire sur cette problématique
-            apparaissent ici une fois leur candidature validée par l&apos;équipe du programme ; vous serez prévenu par
-            notification et par email.
+            apparaissent ici une fois leur candidature validée par l&apos;équipe du programme ; vous serez prévenu{" "}
+            {COURRIEL_BRANCHE ? "par notification et par email." : "par notification dans la plateforme."}
           </p>
         ) : (
           <ul className="divide-y divide-border">

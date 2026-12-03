@@ -19,6 +19,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /** Catégories de signataires (backend/manifeste/models.py `SignatureCategory`), dans l'ordre du formulaire. */
 export const MANIFESTO_CATEGORIES = [
@@ -123,11 +124,20 @@ export function ManifestoSignForm() {
   if (done) {
     return (
       <SuccessPanel title="Merci pour votre engagement">
-        <p>
-          Un courriel de confirmation vous a été envoyé à l&apos;adresse indiquée. Ouvrez le lien qu&apos;il contient (valable 72 heures) pour
-          confirmer votre signature.
-        </p>
-        <p>Votre signature sera publiée après sa validation par l&apos;Incubateur Génération Contenu Local.</p>
+        {COURRIEL_BRANCHE ? (
+          <>
+            <p>
+              Un courriel de confirmation vous a été envoyé à l&apos;adresse indiquée. Ouvrez le lien qu&apos;il contient (valable 72 heures) pour
+              confirmer votre signature.
+            </p>
+            <p>Votre signature sera publiée après sa validation par l&apos;Incubateur Génération Contenu Local.</p>
+          </>
+        ) : (
+          <p>
+            L&apos;envoi de courriels n&apos;est pas encore actif : le courriel de confirmation ne vous parviendra pas. Votre signature
+            reste en attente de confirmation et ne peut pas encore être validée ni publiée.
+          </p>
+        )}
       </SuccessPanel>
     );
   }
@@ -188,7 +198,11 @@ export function ManifestoSignForm() {
         maxLength={255}
         autoComplete="email"
         inputMode="email"
-        help="Un lien de confirmation y sera envoyé. Jamais publié."
+        help={
+          COURRIEL_BRANCHE
+            ? "Un lien de confirmation y sera envoyé. Jamais publié."
+            : "L'envoi de courriels n'est pas encore actif : aucun lien de confirmation ne vous parvient pour l'instant. Jamais publié."
+        }
         error={errors.email}
       />
       <TextField

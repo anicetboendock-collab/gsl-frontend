@@ -16,6 +16,9 @@ import { normalizePhone } from "@/lib/kyu/validation";
 import { TermsConsent } from "@/components/auth/terms-consent";
 import { PoliciesConsent } from "@/components/auth/policies-consent";
 import { KYU_STEP_FIELDS, kyuRegisterBody } from "@/components/auth/registration-logic";
+import { COURRIEL_BRANCHE, SMS_BRANCHE } from "@/components/public/service-notices";
+import { contactHref } from "@/lib/public-links";
+import { cn } from "@/lib/cn";
 
 /**
  * Etape 1 du KYU (KYU-INS-01 a 03, 06) : e-mail, telephone (E.164, +243 par
@@ -70,6 +73,15 @@ export function ResendVerificationLink({ email, className }: { email: string; cl
     }
   }
 
+  // Courriel non branché : un renvoi n'arriverait pas, le recours est le Programme.
+  if (!COURRIEL_BRANCHE) {
+    return (
+      <Link href={contactHref("technique")} className={cn("focus-ring inline-flex min-h-10 items-center rounded-lg border border-border px-4 text-sm font-semibold hover:bg-surface-muted", className)}>
+        Contacter l&apos;équipe du Programme
+      </Link>
+    );
+  }
+
   return (
     <Button type="button" variant="outline" className={className} loading={busy} disabled={cooldown > 0} onClick={() => void resend()}>
       {cooldown > 0 ? `Renvoyer le lien (${cooldown} s)` : "Renvoyer le lien de confirmation"}
@@ -95,10 +107,18 @@ export function KyuRegisterDone({ email }: { email: string }) {
   return (
     <div className="text-center">
       <MailCheck className="mx-auto h-12 w-12 text-success" />
-      <p className="mt-4 text-sm text-muted-foreground">
-        Un lien de confirmation a été envoyé à <span className="font-medium text-foreground">{email}</span>. Il est valable 24 heures.
-        Cliquez dessus avant toute autre étape : sans confirmation, la connexion reste impossible.
-      </p>
+      {COURRIEL_BRANCHE ? (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Un lien de confirmation a été envoyé à <span className="font-medium text-foreground">{email}</span>. Il est valable 24 heures.
+          Cliquez dessus avant toute autre étape : sans confirmation, la connexion reste impossible.
+        </p>
+      ) : (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Votre inscription avec <span className="font-medium text-foreground">{email}</span> est enregistrée. L&apos;envoi de
+          courriels n&apos;est pas encore actif : le lien de confirmation ne peut pas vous parvenir, et sans confirmation la
+          connexion reste impossible. Contactez l&apos;équipe du Programme.
+        </p>
+      )}
       <p className="mt-3 text-sm text-muted-foreground">
         Vous poursuivrez ensuite votre dossier de vérification : téléphone, application d&apos;authentification, identité, pièces et vidéo.
       </p>
@@ -194,7 +214,11 @@ export function useKyuRegistration() {
             <Label htmlFor="phone">Téléphone mobile</Label>
             <Input id="phone" type="tel" autoComplete="tel" inputMode="tel" {...register("phone")} />
             <FieldError message={errors.phone?.message} />
-            <HelpText>Format international, +243 par défaut. Un code de vérification vous sera envoyé par SMS.</HelpText>
+            <HelpText>
+              {SMS_BRANCHE
+                ? "Format international, +243 par défaut. Un code de vérification vous sera envoyé par SMS."
+                : "Format international, +243 par défaut. L'envoi de SMS n'est pas encore actif."}
+            </HelpText>
           </div>
         </div>
       ),

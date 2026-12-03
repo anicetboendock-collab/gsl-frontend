@@ -18,6 +18,7 @@ import { KyuConfirmModal } from "@/components/kyu/confirm-modal";
 import { MIN_APPEAL_LENGTH, validateAppeal } from "@/lib/kyu/forms";
 import { DossierSummary } from "@/components/kyu/journey/step-recap";
 import { AnnexError } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE, SMS_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Page de statut du demandeur (KYU-NOT-04) : exactement le statut des
@@ -28,7 +29,10 @@ import { AnnexError } from "@/components/admin-programme/kit";
 /** Precision affichee sous le statut : jamais de detail interne. */
 const STATUS_TEXT: Record<string, string> = {
   BROUILLON: "Votre dossier n'est pas encore soumis. Complétez les étapes puis soumettez-le.",
-  SOUMIS: "Votre dossier est en cours de traitement. Une décision vous sera notifiée par e-mail et SMS dans les 72 heures suivant la soumission.",
+  SOUMIS:
+    COURRIEL_BRANCHE && SMS_BRANCHE
+      ? "Votre dossier est en cours de traitement. Une décision vous sera notifiée par e-mail et SMS dans les 72 heures suivant la soumission."
+      : "Votre dossier est en cours de traitement ; la décision est attendue dans les 72 heures suivant la soumission. Les courriels et les SMS ne sont pas encore actifs : revenez sur cette page pour la consulter.",
   COMPLEMENT_DEMANDE: "Un agent vous demande de renvoyer certaines pièces avant la date limite.",
   VALIDE: "Votre compte étudiant est actif : vous avez accès à toute la plateforme.",
   REJETE: "Votre dossier n'a pas pu être validé.",

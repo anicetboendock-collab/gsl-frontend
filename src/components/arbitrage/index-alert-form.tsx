@@ -15,6 +15,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 const CONSENT =
   "J'accepte que l'Incubateur Génération Contenu Local utilise mon adresse électronique pour m'informer de la publication de l'index LSO. Je peux me désinscrire à tout moment.";
@@ -73,7 +74,11 @@ function IndexAlertModal({ onClose }: { onClose: () => void }) {
       open
       onClose={onClose}
       title="Être averti de la publication"
-      description="Un courriel unique vous sera envoyé à l'ouverture de l'index, après confirmation de votre adresse."
+      description={
+        COURRIEL_BRANCHE
+          ? "Un courriel unique vous sera envoyé à l'ouverture de l'index, après confirmation de votre adresse."
+          : "L'envoi de courriels n'est pas encore actif : votre adresse ne peut pas être confirmée et aucun avis ne part pour l'instant."
+      }
       size="md"
       icon={<Bell />}
       submitLabel="M'avertir"
@@ -81,9 +86,18 @@ function IndexAlertModal({ onClose }: { onClose: () => void }) {
       onSubmit={onSubmit}
       success={
         done ? (
-          <SuccessPanel title="Vérifiez votre boîte de réception">
-            <p>Un courriel de confirmation vous a été envoyé. Votre inscription n&apos;est valable qu&apos;après un clic sur le lien qu&apos;il contient.</p>
-          </SuccessPanel>
+          COURRIEL_BRANCHE ? (
+            <SuccessPanel title="Vérifiez votre boîte de réception">
+              <p>Un courriel de confirmation vous a été envoyé. Votre inscription n&apos;est valable qu&apos;après un clic sur le lien qu&apos;il contient.</p>
+            </SuccessPanel>
+          ) : (
+            <SuccessPanel title="Votre demande est transmise">
+              <p>
+                L&apos;envoi de courriels n&apos;est pas encore actif : le courriel de confirmation ne vous parviendra pas, et une
+                inscription n&apos;est valable qu&apos;après confirmation.
+              </p>
+            </SuccessPanel>
+          )
         ) : undefined
       }
       steps={[

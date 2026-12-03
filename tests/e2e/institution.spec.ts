@@ -42,8 +42,8 @@ test("institution : invitation par l'administration, verrou « institution publi
   await admin.page.locator("#institution-contact-name").fill(user.fullName);
   await admin.page.locator("#institution-contact-title").fill("Directeur de cabinet");
   await admin.page.locator("#institution-contact-email").fill(user.email);
-  await admin.page.getByRole("button", { name: "Envoyer l'invitation" }).click();
-  await expect(admin.page.getByText("Invitation envoyée")).toBeVisible({ timeout: 15_000 });
+  await admin.page.getByRole("button", { name: "Enregistrer l'invitation" }).click();
+  await expect(admin.page.getByText("Invitation enregistrée")).toBeVisible({ timeout: 15_000 });
   const row = admin.page.getByTestId("institution-invitation").filter({ hasText: name });
   await expect(row).toContainText("En attente", { timeout: 15_000 });
   await expect(row).toContainText(user.email);

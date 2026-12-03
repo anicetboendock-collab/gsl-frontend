@@ -38,6 +38,7 @@ import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { ErrorNote, IndicatorsPanel, OtpSignature, PrivateToolNote, Section, maskPhone } from "./shared";
 import { LoadError } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 const STEPS: { key: number; label: string }[] = [
   { key: 1, label: "1. Nature" },
@@ -271,7 +272,11 @@ export function DeclarationWizard({ declaration }: { declaration: Detail }) {
             flush={flush}
             onChange={() => controls.refetch()}
             onDeposited={async () => {
-              push({ title: "Déclaration déposée", description: "Un accusé de dépôt vous a été envoyé.", variant: "success" });
+              push({
+                  title: "Déclaration déposée",
+                  description: COURRIEL_BRANCHE ? "Un accusé de dépôt vous a été envoyé." : "L'envoi de courriels n'est pas encore actif : aucun accusé de dépôt n'est envoyé par courriel.",
+                  variant: "success",
+                });
               await queryClient.invalidateQueries({ queryKey: ["propriete-reelle"] });
             }}
           />

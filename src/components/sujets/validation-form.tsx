@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { CheckCircle2, Clock, Save, Send } from "lucide-react";
-import { ApiClientError, apiClient } from "@/lib/api-client";
+import { ApiClientError, apiClient, errorMessage } from "@/lib/api-client";
 import { fieldKey, formatDate, type Accuse, type EspaceSujets, type Ouverture, type Question } from "@/lib/sujets";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { CahierView, HorsLigne, PROCEDURE_HORS_LIGNE, StatutBadge, SujetMeta, VerificationBadge } from "@/components/sujets/display";
 import { Checks, ErrorNote, Fieldset, Radio, SujetsGate } from "@/components/sujets/common";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Formulaire de validation en ligne (GCL-SPEC-VAL-2026-01 §4.2 ; questionnaire GCL-VAL-CDC-2026-01 §3, blocs A à F),
@@ -120,6 +121,7 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
   const [values, setValues] = useState<Values>({});
   const [lu, setLu] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
+  const [draftError, setDraftError] = useState<unknown>(null);
   const [accuse, setAccuse] = useState<Accuse | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const opened = useRef(false);
@@ -142,20 +144,28 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
     setEssai((n) => n + 1);
   }
 
+  function saveDraft(current: Values) {
+    const draft = cleaned(current);
+    delete draft.absenceConflit;
+    delete draft.engagementAccepte;
+    delete draft.societesGroupe;
+    apiClient
+      .put<{ modifieLe: string }>(`/sujets/${encodeURIComponent(code)}/validation/brouillon`, { ...draft, type })
+      .then((r) => {
+        setSaved(r.data?.modifieLe ?? null);
+        setDraftError(null);
+      })
+      .catch((error: unknown) => {
+        setSaved(null);
+        setDraftError(error);
+      });
+  }
+
   const set = (k: string, v: unknown) => {
     setValues((prev) => {
       const next = { ...prev, [k]: v };
       if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => {
-        const draft = cleaned(next);
-        delete draft.absenceConflit;
-        delete draft.engagementAccepte;
-        delete draft.societesGroupe;
-        apiClient
-          .put<{ modifieLe: string }>(`/sujets/${encodeURIComponent(code)}/validation/brouillon`, { ...draft, type })
-          .then((r) => setSaved(r.data?.modifieLe ?? null))
-          .catch(() => setSaved(null));
-      }, 1500);
+      timer.current = setTimeout(() => saveDraft(next), 1500);
       return next;
     });
   };
@@ -216,7 +226,11 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
           <div className="space-y-2">
             <p className="font-display text-lg font-semibold">Validation n° {accuse.numero}</p>
             <p className="text-sm">{accuse.message}</p>
-            <p className="text-xs text-muted-foreground">Un accusé de réception vous a aussi été envoyé par courriel.</p>
+            <p className="text-xs text-muted-foreground">
+              {COURRIEL_BRANCHE
+                ? "Un accusé de réception vous a aussi été envoyé par courriel."
+                : "L'envoi de courriels n'est pas encore actif : aucun accusé de réception ne vous est envoyé. Conservez le numéro de validation."}
+            </p>
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -363,10 +377,24 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
           </Fieldset>
 
           {submit.error && <ErrorNote error={submit.error} />}
+          {draftError !== null && (
+            <div role="alert" data-testid="brouillon-echec" className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-danger/5 p-3 text-sm text-danger">
+              <span className="min-w-0 flex-1 break-words">
+                Le brouillon n&apos;a pas pu être enregistré : vos dernières réponses ne sont pas sauvegardées. {errorMessage(draftError, "")}
+              </span>
+              <button type="button" className="focus-ring rounded font-medium underline underline-offset-2" onClick={() => saveDraft(values)}>
+                Réessayer
+              </button>
+            </div>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
               <Save aria-hidden className="h-3.5 w-3.5" />
-              {saved ? `Brouillon enregistré à ${new Date(saved).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "Brouillon enregistré automatiquement"}
+              {draftError !== null
+                ? "Brouillon non enregistré"
+                : saved
+                  ? `Brouillon enregistré à ${new Date(saved).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`
+                  : "Brouillon enregistré automatiquement"}
             </p>
             <Button type="submit" loading={submit.isPending} disabled={!lu || !values.absenceConflit} className="w-full sm:w-auto">
               <Send aria-hidden className="h-4 w-4" />

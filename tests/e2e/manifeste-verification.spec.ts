@@ -67,7 +67,7 @@ test.describe("Signer le Manifeste", () => {
     await expect(page.locator("main").getByRole("alert")).toBeVisible();
   });
 
-  test("après envoi, un courriel de confirmation est annoncé et rien n'est publié", async ({ page }) => {
+  test("après envoi, l'absence de courriel de confirmation est annoncée et rien n'est publié", async ({ page }) => {
     const name = `Signataire E2E ${Date.now()}`;
     await page.goto("/manifeste#signer");
     await page.getByLabel("Nom et prénom").fill(name);
@@ -80,7 +80,7 @@ test.describe("Signer le Manifeste", () => {
     await page.getByLabel("J'accepte que mon nom et ma qualité soient publiés").check();
     await page.getByLabel(/J'accepte la/).check();
     await page.getByRole("button", { name: "Envoyer ma signature" }).click();
-    await expect(page.getByTestId("form-success")).toContainText("courriel de confirmation");
+    await expect(page.getByTestId("form-success")).toContainText("le courriel de confirmation ne vous parviendra pas");
 
     const res = await page.request.get("/api/v1/manifeste/signataires");
     const body = await res.text();

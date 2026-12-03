@@ -17,6 +17,7 @@ import {
   usePublicSubmit,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 const EMPTY = { fullName: "", institution: "", function: "", email: "", motive: "" };
 
@@ -101,10 +102,18 @@ function InvitationModal({ eventId, eventName, onClose }: { eventId: string; eve
       success={
         reference ? (
           <SuccessPanel title="Votre demande d'invitation est enregistrée" reference={reference}>
-            <p>
-              Le Programme examine chaque demande selon le public visé et le nombre de places disponibles. Si elle est retenue, vous
-              recevrez votre invitation nominative par courriel.
-            </p>
+            {COURRIEL_BRANCHE ? (
+              <p>
+                Le Programme examine chaque demande selon le public visé et le nombre de places disponibles. Si elle est retenue, vous
+                recevrez votre invitation nominative par courriel.
+              </p>
+            ) : (
+              <p>
+                Le Programme examine chaque demande selon le public visé et le nombre de places disponibles. L&apos;envoi de courriels
+                n&apos;est pas encore actif : une invitation ne vous parviendra pas automatiquement. Conservez votre numéro de
+                référence. <LienContact />.
+              </p>
+            )}
           </SuccessPanel>
         ) : undefined
       }
@@ -157,7 +166,11 @@ function InvitationModal({ eventId, eventName, onClose }: { eventId: string; eve
                 value={form.email}
                 onChange={set("email")}
                 error={errors["invitation-email"]}
-                help="L'invitation nominative vous est envoyée à cette adresse."
+                help={
+                  COURRIEL_BRANCHE
+                    ? "L'invitation nominative vous est envoyée à cette adresse."
+                    : "L'envoi de courriels n'est pas encore actif : aucune invitation ne part automatiquement à cette adresse."
+                }
               />
               <TextAreaField
                 id="invitation-motive"

@@ -16,6 +16,7 @@ import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-p
 import { hasErrors, validateInstitutionInvite, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 import { INSTITUTION_TYPE_LABELS, InstitutionTypeControl } from "@/components/admin-v75/institution-type-control";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 /**
  * Comptes « Institutions » (dossier v3.1, Partie C) : ouverts uniquement par l'administration, sur
@@ -109,10 +110,12 @@ export default function AdminInstitutionsPage() {
         institutionType: form.institutionType,
       });
       push({
-        title: "Invitation envoyée",
+        title: COURRIEL_BRANCHE ? "Invitation envoyée" : "Invitation enregistrée",
         description: res.data?.hasAccount
           ? "Un compte existe déjà à cette adresse : la personne se connecte puis accepte l'invitation."
-          : "La personne de contact a reçu son lien d'inscription (valable 30 jours).",
+          : COURRIEL_BRANCHE
+            ? "La personne de contact a reçu son lien d'inscription (valable 30 jours)."
+            : "L'envoi de courriels n'est pas encore actif : la personne de contact ne reçoit pas son lien d'inscription.",
         variant: "success",
       });
       setForm(EMPTY_FORM);
@@ -131,8 +134,13 @@ export default function AdminInstitutionsPage() {
     try {
       await apiClient.post(`/admin/institutions/invitations/${invitation.id}/${action}`);
       push({
-        title: action === "renvoyer" ? "Invitation renvoyée" : "Invitation révoquée",
-        description: action === "renvoyer" ? "Un nouveau lien, valable 30 jours, remplace le précédent." : "Le lien ne fonctionne plus.",
+        title: action === "renvoyer" ? (COURRIEL_BRANCHE ? "Invitation renvoyée" : "Lien renouvelé") : "Invitation révoquée",
+        description:
+          action === "renvoyer"
+            ? COURRIEL_BRANCHE
+              ? "Un nouveau lien, valable 30 jours, remplace le précédent."
+              : "Un nouveau lien remplace le précédent, mais il n'est pas reçu : l'envoi de courriels n'est pas encore actif."
+            : "Le lien ne fonctionne plus.",
         variant: "success",
       });
       setRevoking(null);
@@ -150,9 +158,10 @@ export default function AdminInstitutionsPage() {
         <h1 className="font-display text-2xl font-bold text-foreground">Institutions</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
           Les comptes « Institutions » (ministères, régulateurs, organismes et entreprises publics) ne sont ouverts que par
-          l&apos;équipe du Programme : aucune inscription libre. La personne de contact reçoit par e-mail un lien
-          personnel, valable 30 jours, pour créer son compte ; si elle a déjà un compte, elle se connecte et accepte
-          l&apos;invitation.
+          l&apos;équipe du Programme : aucune inscription libre.{" "}
+          {COURRIEL_BRANCHE
+            ? "La personne de contact reçoit par e-mail un lien personnel, valable 30 jours, pour créer son compte ; si elle a déjà un compte, elle se connecte et accepte l'invitation."
+            : "L'envoi de courriels n'est pas encore actif : le lien personnel d'inscription n'est ni reçu ni affiché. Une personne qui a déjà un compte se connecte pour accepter l'invitation."}
         </p>
       </Reveal>
 
@@ -165,7 +174,7 @@ export default function AdminInstitutionsPage() {
         onClose={() => setInviteOpen(false)}
         title="Inviter une institution"
         description="Le nom de l'institution devient celui de son espace ; il reste corrigeable à l'inscription."
-        submitLabel="Envoyer l'invitation"
+        submitLabel={COURRIEL_BRANCHE ? "Envoyer l'invitation" : "Enregistrer l'invitation"}
         submitting={creating}
         onSubmit={invite}
         steps={[
@@ -215,7 +224,7 @@ export default function AdminInstitutionsPage() {
                   id="institution-contact-email"
                   label="Adresse e-mail du contact"
                   error={errors.email}
-                  help="Le compte sera créé à cette adresse, qui reçoit l'invitation."
+                  help={COURRIEL_BRANCHE ? "Le compte sera créé à cette adresse, qui reçoit l'invitation." : "Le compte sera créé à cette adresse ; aucun courriel n'y est envoyé pour l'instant."}
                   className="min-w-0 sm:col-span-2"
                 >
                   <Input id="institution-contact-email" type="email" required autoComplete="off" value={form.email} onChange={set("email")} />
@@ -298,9 +307,9 @@ export default function AdminInstitutionsPage() {
                             variant="outline"
                             onClick={() => act(invitation, "renvoyer")}
                             loading={busy === `${invitation.id}:renvoyer`}
-                            aria-label={`Renvoyer l'invitation de ${invitation.organizationName ?? invitation.email}`}
+                            aria-label={`${COURRIEL_BRANCHE ? "Renvoyer l'invitation" : "Renouveler le lien"} de ${invitation.organizationName ?? invitation.email}`}
                           >
-                            Renvoyer
+                            {COURRIEL_BRANCHE ? "Renvoyer" : "Renouveler le lien"}
                           </Button>
                         )}
                         {invitation.status === "PENDING" && (

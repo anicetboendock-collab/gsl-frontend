@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { CalendarDays, Clock, MapPin, Users } from "lucide-react";
 
@@ -50,14 +51,14 @@ export function PosterGallery({ posters }: { posters: Poster[] }) {
         <li key={poster.id} className="min-w-0" data-poster={poster.id}>
           <figure>
             <a href={poster.png} className="focus-ring block overflow-hidden rounded-lg border border-border bg-surface">
-              {/* eslint-disable-next-line @next/next/no-img-element -- affiche fournie en PNG, servie telle quelle */}
-              <img
+              {/* Affichage redimensionne et converti par next/image ; les liens servent le PNG d'origine. */}
+              <Image
                 src={poster.png}
                 alt={poster.alt}
                 width={poster.width}
                 height={poster.height}
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                quality={90}
                 className="h-auto w-full"
               />
             </a>

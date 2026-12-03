@@ -13,6 +13,7 @@ import { Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { FormModal, MotifModal } from "@/components/admin/motif-modal";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 interface EventSummary {
   id: string;
@@ -66,8 +67,9 @@ function InvitationsView() {
   return (
     <div className="min-w-0 space-y-6">
       <AdminHeading title="Demandes d'invitation">
-        Tous les événements se tiennent sur invitation. Accepter une demande envoie l&apos;invitation nominative par courriel ; refuser
-        envoie une réponse courtoise.
+        {COURRIEL_BRANCHE
+          ? "Tous les événements se tiennent sur invitation. Accepter une demande envoie l'invitation nominative par courriel ; refuser envoie une réponse courtoise."
+          : "Tous les événements se tiennent sur invitation. L'envoi de courriels n'est pas encore actif : la décision est enregistrée, mais ni l'invitation nominative ni la réponse ne parviennent au demandeur."}
       </AdminHeading>
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" data-testid="invitation-events">
@@ -162,8 +164,13 @@ function RequestCard({ request }: { request: InvitationRequest }) {
     try {
       await apiClient.post(`/admin/invitations/${request.id}/decision`, { decision });
       push({
-        title: decision === "ACCEPTED" ? "Invitation envoyée" : "Demande refusée",
-        description: decision === "ACCEPTED" ? `L'invitation nominative part à ${request.email}.` : undefined,
+        title: decision === "ACCEPTED" ? (COURRIEL_BRANCHE ? "Invitation envoyée" : "Demande acceptée") : "Demande refusée",
+        description:
+          decision === "ACCEPTED"
+            ? COURRIEL_BRANCHE
+              ? `L'invitation nominative part à ${request.email}.`
+              : `L'envoi de courriels n'est pas encore actif : rien n'est reçu à ${request.email}.`
+            : undefined,
         variant: "success",
       });
       void queryClient.invalidateQueries({ queryKey: ["admin", "invitations"] });
@@ -197,7 +204,7 @@ function RequestCard({ request }: { request: InvitationRequest }) {
         {request.status === "PENDING" && !request.anonymizedAt ? (
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={() => setDialog("accepter")} disabled={busy}>
-              Accepter et envoyer l&apos;invitation
+              {COURRIEL_BRANCHE ? "Accepter et envoyer l'invitation" : "Accepter la demande"}
             </Button>
             <Button size="sm" variant="outline" onClick={() => setDialog("refuser")} disabled={busy}>
               Refuser
@@ -213,19 +220,27 @@ function RequestCard({ request }: { request: InvitationRequest }) {
         title="Accepter la demande"
         description={`Demande ${request.reference}`}
         size="sm"
-        submitLabel="Accepter et envoyer l'invitation"
+        submitLabel={COURRIEL_BRANCHE ? "Accepter et envoyer l'invitation" : "Confirmer l'acceptation"}
         onSubmit={() => decide("ACCEPTED")}
       >
-        <p className="text-sm text-foreground">
-          L&apos;invitation nominative pour « {request.eventName} » part par courriel à{" "}
-          <span className="break-all font-medium">{request.email}</span>. Cet envoi ne peut pas être annulé.
-        </p>
+        {COURRIEL_BRANCHE ? (
+          <p className="text-sm text-foreground">
+            L&apos;invitation nominative pour « {request.eventName} » part par courriel à{" "}
+            <span className="break-all font-medium">{request.email}</span>. Cet envoi ne peut pas être annulé.
+          </p>
+        ) : (
+          <p className="text-sm text-foreground">
+            Vous acceptez la demande pour « {request.eventName} ». L&apos;envoi de courriels n&apos;est pas encore actif :
+            l&apos;invitation nominative ne parvient pas à <span className="break-all font-medium">{request.email}</span>. La
+            décision ne peut pas être annulée.
+          </p>
+        )}
       </FormModal>
       <MotifModal
         open={dialog === "refuser"}
         onClose={() => setDialog(null)}
         title="Refuser la demande"
-        description={`Demande ${request.reference}. Une réponse courtoise est envoyée au demandeur ; la décision est définitive.`}
+        description={`Demande ${request.reference}. ${COURRIEL_BRANCHE ? "Une réponse courtoise est envoyée au demandeur" : "La réponse ne parvient pas au demandeur (courriel pas encore actif)"} ; la décision est définitive.`}
         confirmLabel="Refuser la demande"
         danger
         help="Au moins 10 caractères. L'API n'a pas de champ pour ce motif : il n'est pas transmis. Consignez-le dans votre suivi interne."

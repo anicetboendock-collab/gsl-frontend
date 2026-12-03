@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ClassBadge, OutcomeBadge, PageHeader, StatCard } from "@/components/arbitrage/badges";
-import { ClassDistributionChart, IAC_COLOR, PCL_COLOR, ScoreGauge } from "@/components/arbitrage/charts";
+import { ClassDistributionChart, IAC_COLOR, PCL_COLOR, ScoreGauge } from "@/components/arbitrage/charts-lazy";
 import { OUTCOME_LABELS, formatScore, toNumber, type RegulatorDashboard } from "@/lib/arbitrage";
 import { LoadError } from "@/components/admin-programme/kit";
 

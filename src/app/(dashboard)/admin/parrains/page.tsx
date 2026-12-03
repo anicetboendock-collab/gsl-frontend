@@ -32,6 +32,7 @@ import { Modal } from "@/components/ui/modal";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { useToast } from "@/components/ui/toast";
 import { ConfirmModal, Field, FormError, QueryState } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 interface AdminMandate extends ParrainMandate {
   invitationStatus: string | null;
@@ -103,7 +104,11 @@ export default function AdminParrainsPage() {
     mutationFn: () => apiClient.post("/admin/parrains", { ...invite, fronts: parseFronts(invite.fronts) }),
     onSuccess: () => {
       setModal(null);
-      push({ title: "Invitation envoyée", description: "Le parrain a reçu son lien personnel (30 jours).", variant: "success" });
+      push({
+        title: COURRIEL_BRANCHE ? "Invitation envoyée" : "Invitation enregistrée",
+        description: COURRIEL_BRANCHE ? "Le parrain a reçu son lien personnel (30 jours)." : "L'envoi de courriels n'est pas encore actif : le parrain ne reçoit pas son lien personnel.",
+        variant: "success",
+      });
       refresh();
     },
     onError: (error) => {
@@ -304,7 +309,7 @@ export default function AdminParrainsPage() {
         open={modal === "invite"}
         onClose={() => setModal(null)}
         title="Inviter un parrain désigné par le Conseil d'administration"
-        submitLabel="Envoyer l'invitation"
+        submitLabel={COURRIEL_BRANCHE ? "Envoyer l'invitation" : "Enregistrer l'invitation"}
         submitting={inviteMutation.isPending}
         onSubmit={() => inviteMutation.mutateAsync().then(() => undefined, () => undefined)}
         steps={[

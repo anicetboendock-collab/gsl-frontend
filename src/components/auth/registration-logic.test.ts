@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   invitationBody,
   invitationErrors,
+  isInvitationRefused,
   isLabNameMissing,
   kyuRegisterBody,
   registerBody,
@@ -10,6 +11,7 @@ import {
   type InvitationValues,
 } from "./registration-logic";
 import { registerSchema } from "@/modules/auth/schemas";
+import { ApiClientError } from "@/lib/api-client";
 
 const base = {
   email: "jean@exemple.cd",
@@ -18,6 +20,14 @@ const base = {
   acceptTerms: true as const,
   acceptPolicies: true as const,
 };
+
+describe("lecture d'une invitation en echec", () => {
+  it("ne declare l'invitation invalide que sur un refus de l'API", () => {
+    for (const status of [400, 404, 409, 410]) expect(isInvitationRefused(new ApiClientError(status, "X", "x"))).toBe(true);
+    for (const status of [408, 429, 500, 502, 503]) expect(isInvitationRefused(new ApiClientError(status, "X", "x"))).toBe(false);
+    expect(isInvitationRefused(new TypeError("reseau"))).toBe(false);
+  });
+});
 
 describe("profil et retour demande", () => {
   it("preselectionne le profil de ?profil=, « Étudiant » par defaut", () => {

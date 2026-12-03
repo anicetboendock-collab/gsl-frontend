@@ -85,7 +85,7 @@ export async function registerViaUi(page: Page, user: TestUser): Promise<void> {
     await acceptTermsOnRegistration(page);
     await throttle("register", 6, 70_000);
     await page.getByRole("button", { name: "Créer mon compte" }).click();
-    await expect(page.getByText("Vérifiez votre boîte mail")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("Inscription enregistrée")).toBeVisible({ timeout: 15_000 });
     return;
   }
   await page.locator("#fullName").fill(user.fullName);
@@ -112,7 +112,7 @@ export async function registerViaUi(page: Page, user: TestUser): Promise<void> {
   // tests/support/rate-limit.ts.
   await throttle("register", 6, 70_000);
   await page.getByRole("button", { name: "Créer mon compte" }).click();
-  await expect(page.getByText("Vérifiez votre boîte mail")).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText("Inscription enregistrée")).toBeVisible({ timeout: 10_000 });
 }
 
 /** Remplit et soumet le formulaire de connexion (ne verifie pas le resultat). */

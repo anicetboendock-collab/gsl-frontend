@@ -35,6 +35,7 @@ import {
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
 import { CheckGroup, Declarations, Notice, parseAmount, RadioGroup, Section, todayLabel, YesNo, useSessionDraft } from "./fiche-kit";
+import { AccuseReception, COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
 
 const DRAFT_KEY = "gcl:fiche-partenaire-sponsor";
 const STEPS = ["Identification", "Soutien et engagement", "Valeur et contrepartie", "Réputation et conflits d'intérêts", "Versement et documents", "Déclaration"];
@@ -487,10 +488,17 @@ function PartnerModal({ onClose }: { onClose: () => void }) {
                 <li key={p.value}>{p.label}</li>
               ))}
             </ul>
-            <p className="text-sm text-muted-foreground">
-              Préparez ces documents : après l&apos;enregistrement de votre fiche, GCL vous adressera par courriel un lien sécurisé et
-              personnel pour les joindre à votre dossier.
-            </p>
+            {COURRIEL_BRANCHE ? (
+              <p className="text-sm text-muted-foreground">
+                Préparez ces documents : après l&apos;enregistrement de votre fiche, GCL vous adressera par courriel un lien sécurisé et
+                personnel pour les joindre à votre dossier.
+              </p>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Préparez ces documents. Ils se joignent au dossier par un lien sécurisé envoyé par courriel, et l&apos;envoi de
+                courriels n&apos;est pas encore actif : après l&apos;enregistrement de votre fiche, contactez l&apos;équipe du Programme.
+              </p>
+            )}
           </Section>
         </div>
       ),
@@ -541,10 +549,20 @@ function PartnerModal({ onClose }: { onClose: () => void }) {
         reference ? (
           <SuccessPanel title="Votre candidature est enregistrée" reference={reference}>
             <p>Merci pour votre intérêt pour le Programme Génération Contenu Local.</p>
-            <p>
-              GCL examine chaque candidature et vous adressera, le cas échéant, un lien sécurisé pour joindre les documents demandés. Un accusé
-              de réception vous a été adressé par courriel.
-            </p>
+            {COURRIEL_BRANCHE ? (
+              <p>
+                GCL examine chaque candidature et vous adressera, le cas échéant, un lien sécurisé pour joindre les documents demandés. Un accusé
+                de réception vous a été adressé par courriel.
+              </p>
+            ) : (
+              <>
+                <p>
+                  GCL examine chaque candidature. Le lien sécurisé pour joindre les documents demandés ne peut pas vous être envoyé
+                  pour l&apos;instant. <LienContact />.
+                </p>
+                <AccuseReception>{null}</AccuseReception>
+              </>
+            )}
           </SuccessPanel>
         ) : undefined
       }

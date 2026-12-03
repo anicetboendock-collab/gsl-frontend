@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { QueryState } from "@/components/parrains/query-state";
 import { useToast } from "@/components/ui/toast";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 export default function ParticulierHomePage() {
   const { user } = useSession();
@@ -22,7 +23,11 @@ export default function ParticulierHomePage() {
   const interest = useMutation({
     mutationFn: () => apiClient.post("/particulier/cash-flow-direct/etre-informe"),
     onSuccess: () => {
-      push({ title: "Votre intérêt est enregistré", description: "Vous serez informé(e) de toute ouverture.", variant: "success" });
+      push({
+        title: "Votre intérêt est enregistré",
+        description: COURRIEL_BRANCHE ? "Vous serez informé(e) de toute ouverture." : "L'envoi de courriels n'est pas encore actif : aucun avis ne part pour l'instant.",
+        variant: "success",
+      });
       void queryClient.invalidateQueries({ queryKey: ["particulier-dashboard"] });
     },
     onError: (error) => push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" }),

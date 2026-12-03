@@ -131,7 +131,7 @@ test("candidature : consentement et pièces obligatoires, envoi, puis examen par
   await expect(form.getByRole("alert")).toContainText("Cochez la case de consentement");
   await consent.check();
   await form.getByRole("button", { name: "Envoyer ma candidature" }).click();
-  await expect(page.getByTestId("form-success")).toContainText("accusé de réception", { timeout: 30_000 });
+  await expect(page.getByTestId("form-success")).toContainText("aucun accusé de réception ne vous est envoyé", { timeout: 30_000 });
   const reference = (await page.getByTestId("form-success").locator(".font-mono").textContent())?.trim();
   expect(reference).toMatch(/^CAR-\d{4}-[0-9A-F]{6}$/);
 

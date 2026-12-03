@@ -17,7 +17,7 @@ import {
   type LsoDecision,
 } from "@/lib/arbitrage";
 import { ClassBadge, GateBadge, HashText, OutcomeBadge } from "./badges";
-import { BiAxialChart } from "./charts";
+import { BiAxialChart } from "./charts-lazy";
 import { downloadSignedLink, errorMessage, useThresholds } from "./queries";
 import { LsoDossierPanel, type LsoPanelMode } from "./lso-dossier-panel";
 

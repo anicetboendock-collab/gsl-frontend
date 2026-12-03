@@ -31,6 +31,7 @@ import { FormModal } from "@/components/admin/motif-modal";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { appendMotifToNotes, motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
 import { LoadError } from "@/components/admin-programme/kit";
+import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 interface Contribution {
   id: string;
@@ -299,7 +300,11 @@ function ContributionDetail({ id }: { id: string }) {
   async function issueAttestation() {
     try {
       await apiClient.post(`/admin/contributeurs-sante/${id}/attestation`);
-      push({ variant: "success", title: "Attestation de don émise", description: "Le contributeur la reçoit par courriel." });
+      push({
+        variant: "success",
+        title: "Attestation de don émise",
+        description: COURRIEL_BRANCHE ? "Le contributeur la reçoit par courriel." : "L'envoi de courriels n'est pas encore actif : le contributeur ne la reçoit pas.",
+      });
       setConfirmAttestation(false);
       refresh();
     } catch (error) {
@@ -373,7 +378,9 @@ function ContributionDetail({ id }: { id: string }) {
               onSubmit={issueAttestation}
             >
               <p className="text-sm text-foreground">
-                Un document officiel numéroté est créé et envoyé par courriel au contributeur. Cette émission est définitive.
+                {COURRIEL_BRANCHE
+                  ? "Un document officiel numéroté est créé et envoyé par courriel au contributeur. Cette émission est définitive."
+                  : "Un document officiel numéroté est créé. L'envoi de courriels n'est pas encore actif : le contributeur ne le reçoit pas. Cette émission est définitive."}
               </p>
             </FormModal>
           </>
@@ -534,7 +541,11 @@ function ContributionDecision({ c, onSaved }: { c: Contribution; onSaved: () => 
                     value={form.notify ? "1" : "0"}
                     onChange={(e) => setForm((f) => ({ ...f, notify: e.target.value === "1" }))}
                   >
-                    <option value="1">Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)</option>
+                    <option value="1">
+                      {COURRIEL_BRANCHE
+                        ? "Oui, par courriel si la recevabilité change (sans le contenu du cadre interne)"
+                        : "Oui, si la recevabilité change (courriel pas encore actif : rien ne part)"}
+                    </option>
                     <option value="0">Non</option>
                   </Select>
                 </div>

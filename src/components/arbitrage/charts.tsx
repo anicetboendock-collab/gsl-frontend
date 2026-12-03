@@ -11,16 +11,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { IAC_COLOR, PCL_COLOR } from "./score-gauge";
 import { formatScore, toNumber, type Decision, type DecisionAxis } from "@/lib/arbitrage";
-
-/**
- * Couleurs de series : bleu contre rouge-orange (paire distinguee par les daltoniens,
- * contraste >= 3:1 sur la surface claire : 5.2:1 et 4.5:1) :
- * PCL = bleu du logo officiel (#0050B8, deja utilise par le tableau de
- * bord admin), IAC = rouge-orange fonce, derive du second accent de la charte.
- */
-export const PCL_COLOR = "#0050b8";
-export const IAC_COLOR = "#b80000";
 
 function axesOf(decision: Decision): DecisionAxis[] {
   if (decision.axes && decision.axes.length > 0) return decision.axes;
@@ -158,27 +150,6 @@ export function ClassDistributionChart({ byClass }: { byClass: Record<string, nu
           <Bar dataKey="total" fill={PCL_COLOR} radius={[4, 4, 0, 0]} maxBarSize={48} />
         </BarChart>
       </ResponsiveContainer>
-    </div>
-  );
-}
-
-/** Jauge horizontale 0-100 avec reperes des seuils 35 / 60 / 85 (tableau d'ecarts du regulateur). */
-export function ScoreGauge({ value, color = PCL_COLOR, label }: { value: string | null; color?: string; label: string }) {
-  const n = toNumber(value);
-  return (
-    <div className="min-w-[120px]" aria-label={`${label} : ${n === null ? "non disponible" : formatScore(n)}`}>
-      <div className="flex items-baseline justify-between text-xs">
-        <span className="text-muted-foreground">{label}</span>
-        <span className="font-medium text-foreground">{formatScore(n)}</span>
-      </div>
-      <div className="relative mt-1 h-2 rounded-full bg-surface-muted">
-        {n !== null && (
-          <div className="h-2 rounded-full" style={{ width: `${Math.max(0, Math.min(100, n))}%`, backgroundColor: color }} />
-        )}
-        {[35, 60, 85].map((t) => (
-          <span key={t} className="absolute top-[-2px] h-3 w-px bg-muted-foreground/50" style={{ left: `${t}%` }} />
-        ))}
-      </div>
     </div>
   );
 }

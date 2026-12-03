@@ -84,7 +84,8 @@ test.describe("KYU — inscription et accès", () => {
     await registerViaUi(page, user);
     await fillLoginForm(page, user.email, user.password);
     await expect(page.getByText("Adresse e-mail non confirmée")).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole("button", { name: "Renvoyer le lien de confirmation" })).toBeVisible();
+    // Courriel non branché : pas de renvoi de lien, le recours est le Programme.
+    await expect(page.getByRole("link", { name: "Contacter l'équipe du Programme" })).toBeVisible();
     await expect(page).toHaveURL(/\/connexion/);
     // Sans session, l'etape 2 est inaccessible.
     const step2 = await page.request.patch("/api/v1/kyu/demandeur/identite", { data: { lastName: "Test" } });

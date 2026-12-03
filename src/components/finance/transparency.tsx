@@ -18,7 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
-import { BudgetChart, MonthlyChart } from "@/components/finance/charts";
+import { BudgetChart, MonthlyChart } from "@/components/finance/charts-lazy";
 import { ErrorBlock, KpiTiles, LinesTable, LoadingBlock, PageHeader, RowsTable, Section, SyncBanner, TableWrap } from "@/components/finance/common";
 
 const RESEARCH_STATUS: Record<string, string> = {

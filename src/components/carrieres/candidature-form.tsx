@@ -32,6 +32,7 @@ import {
   TextField,
   type FieldErrors,
 } from "@/components/public-forms/form-kit";
+import { AccuseReception, COURRIEL_BRANCHE } from "@/components/public/service-notices";
 
 const EMAIL_CARRIERE = "carriere@generationcontenulocal.cd";
 const EMAIL_PROTECTION = "protection.donnees@generationcontenulocal.cd";
@@ -254,7 +255,9 @@ export function CandidatureForm({
         title="Votre candidature a bien été envoyée"
         reference={reference}
       >
-        <p>Un accusé de réception vous est adressé par courriel.</p>
+        <AccuseReception>
+          <p>Un accusé de réception vous est adressé par courriel.</p>
+        </AccuseReception>
         <p>
           Le Programme ne demande aucune somme d&apos;argent pour un
           recrutement, un stage ou une inscription. Pour toute question :{" "}
@@ -410,7 +413,11 @@ export function CandidatureForm({
         value={form.email}
         onChange={set("email")}
         error={errors["car-email"]}
-        help="L'accusé de réception vous est envoyé à cette adresse."
+        help={
+          COURRIEL_BRANCHE
+            ? "L'accusé de réception vous est envoyé à cette adresse."
+            : "L'envoi de courriels n'est pas encore actif : aucun accusé de réception n'est envoyé pour l'instant."
+        }
       />
       <TextField
         id="car-ville"
