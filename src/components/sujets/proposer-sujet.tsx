@@ -12,6 +12,7 @@ import { SujetCard } from "@/components/sujets/display";
 import { Checks, ErrorNote, Fieldset, SujetsGate } from "@/components/sujets/common";
 import { useSujetsReferentiels } from "@/components/sujets/use-sujets";
 import { AnnexError } from "@/components/admin-programme/kit";
+import { scrollToTop } from "@/lib/scroll";
 
 /**
  * « Proposer un sujet ou déposer une problématique » (GCL-SPEC-VAL-2026-01 §4.3). Deux voies : 1, « Je rédige mon
@@ -71,7 +72,7 @@ export function ProposerSujet({ base }: { base: EspaceSujets }) {
       ).data!,
     onSuccess: (d) => {
       setCreated(d);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
     },
   });
 

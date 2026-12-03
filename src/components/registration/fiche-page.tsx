@@ -33,6 +33,7 @@ import {
 import { FicheField, FicheNote, REQUIRED_MARK, SectionHeading } from "@/components/registration/fiche-fields";
 import { DocumentLine, FicheAnswers } from "@/components/registration/fiche-summary";
 import { LoadError } from "@/components/admin-programme/kit";
+import { scrollToTop } from "@/lib/scroll";
 
 const AUTOSAVE_DELAY_MS = 1200;
 /** Nombre maximal de rubriques manquantes listées dans le récapitulatif d'erreurs. */
@@ -53,12 +54,6 @@ function headerOf(fiche: FicheState): Header {
     signatoryName: fiche.signatoryName,
     signatoryFunction: fiche.signatoryFunction,
   };
-}
-
-/** Défilement doux, sauf si la personne a demandé moins de mouvement. */
-function scrollToTop() {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 }
 
 /** « Ma fiche d'enregistrement » : fiche du profil, brouillon enregistre automatiquement, soumission, decision. */

@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { GclLogo } from "@/components/layout/gcl-logo";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LogOut, Menu, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { SkipLink, MAIN_ID } from "@/components/layout/skip-link";
+import { pushModal } from "@/components/ui/modal-stack";
 import { useInvalidateSession, useSession, type SessionRole } from "@/hooks/use-session";
 import { dashboardPathForRole } from "@/lib/role-routes";
 import { apiClient } from "@/lib/api-client";
@@ -93,6 +95,26 @@ export function DashboardShell({
   }, [roleDenied, primaryRole, router]);
   const invalidateSession = useInvalidateSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Menu latéral sur petit écran : focus dedans et piégé, Échap le ferme, retour au bouton « Ouvrir le menu ».
+  const drawerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const panel = drawerRef.current;
+    if (!mobileOpen || !panel) return;
+    const release = pushModal({
+      panel,
+      trigger: document.activeElement as HTMLElement | null,
+      onEscape: () => setMobileOpen(false),
+    });
+    panel.focus();
+    // Passage en grand écran : le menu disparaît, le piège de focus ne doit pas lui survivre.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setMobileOpen(false);
+    wide.addEventListener("change", onWide);
+    return () => {
+      wide.removeEventListener("change", onWide);
+      release();
+    };
+  }, [mobileOpen]);
   // Note GCL-SITE-2026-11-SM : « Parler à quelqu'un » dans les espaces des bénéficiaires (état local seulement).
   const beneficiary = isBeneficiarySpace(pathname);
   const [talkOpen, setTalkOpen] = useState(false);
@@ -161,6 +183,7 @@ export function DashboardShell({
 
   return (
     <div className="dashboard-type flex h-full overflow-hidden bg-surface-muted/40">
+      <SkipLink />
       <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-border bg-surface p-4 lg:flex">
         {sidebarContent}
       </aside>
@@ -176,6 +199,11 @@ export function DashboardShell({
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              tabIndex={-1}
               initial={{ x: -280 }}
               animate={{ x: 0 }}
               exit={{ x: -280 }}
@@ -206,7 +234,7 @@ export function DashboardShell({
           </div>
         </header>
         {beneficiary && <TalkToSomeonePanel open={talkOpen} onClose={() => setTalkOpen(false)} />}
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 lg:p-8">
+        <main id={MAIN_ID} tabIndex={-1} className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 outline-none lg:p-8">
           {kyuBlocked || roleBlocked ? (
             <div className="flex justify-center py-16">
               <Spinner />

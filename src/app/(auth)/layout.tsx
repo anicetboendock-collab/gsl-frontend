@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PatternStrip } from "@/components/public/illustrations";
 import HeroScene from "@/components/public/hero-scenes";
 import { GclLogo } from "@/components/layout/gcl-logo";
+import { SkipLink, MAIN_ID } from "@/components/layout/skip-link";
 
 /**
  * Connexion, inscription et liens a jeton (reinitialisation, verification du courriel) : jamais indexes. Un robot qui suit
@@ -15,10 +16,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="flex flex-col justify-center bg-background px-6 py-12 sm:px-12 lg:px-20">
+        <SkipLink />
         <Link href="/" className="focus-ring mb-12 flex w-fit rounded-md">
           <GclLogo height={72} priority adaptive />
         </Link>
-        <div className="mx-auto w-full max-w-sm">{children}</div>
+        <main id={MAIN_ID} tabIndex={-1} className="mx-auto w-full max-w-sm outline-none">
+          {children}
+        </main>
       </div>
       <div className="tone-ink relative hidden overflow-hidden lg:block">
         {/* Motif net en haut du panneau, fondu vers le bleu uni sous la citation (aucun voile sur les

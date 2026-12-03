@@ -39,6 +39,7 @@ import { useToast } from "@/components/ui/toast";
 import { ErrorNote, IndicatorsPanel, OtpSignature, PrivateToolNote, Section, maskPhone } from "./shared";
 import { LoadError } from "@/components/admin-programme/kit";
 import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
+import { scrollToTop } from "@/lib/scroll";
 
 const STEPS: { key: number; label: string }[] = [
   { key: 1, label: "1. Nature" },
@@ -197,7 +198,7 @@ export function DeclarationWizard({ declaration }: { declaration: Detail }) {
   const go = async (next: number) => {
     await flush();
     setStep(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   };
 
   const subject = draft.entities.find((e) => e.isSubject);

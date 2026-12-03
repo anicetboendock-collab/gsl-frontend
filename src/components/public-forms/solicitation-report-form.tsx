@@ -256,7 +256,7 @@ function SolicitationReportModal({ onClose }: { onClose: () => void }) {
               type="file"
               accept={ACCEPT}
               aria-invalid={errors["sig-file"] ? true : undefined}
-              aria-describedby="sig-file-help"
+              aria-describedby={errors["sig-file"] ? "sig-file-help sig-file-error" : "sig-file-help"}
               className="focus-ring mt-1 block w-full text-sm text-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-2 file:text-sm file:font-medium"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             />

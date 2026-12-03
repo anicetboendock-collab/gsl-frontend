@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { ApiClientError, apiClient } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
@@ -263,23 +263,82 @@ export function Honeypot({ value, onChange }: { value: string; onChange: (value:
   );
 }
 
+const NAME_MAX = 80;
+
+/** Texte d'un libelle, sans la mention « (facultatif) », l'asterisque ni les textes d'aide en bloc. */
+function labelText(node: Element | null | undefined): string {
+  if (!node) return "";
+  const copy = node.cloneNode(true) as Element;
+  copy.querySelectorAll(".block, [aria-hidden='true'], .sr-only").forEach((child) => child.remove());
+  const text = (copy.textContent ?? "")
+    .replace(/\s+/g, " ")
+    .replace(/\(facultatif\)/gi, "")
+    .replace(/[\s*:.]+$/, "")
+    .trim();
+  if (text.length <= NAME_MAX) return text;
+  return `${text.slice(0, NAME_MAX).replace(/\s+\S*$/, "")}…`;
+}
+
+/** Nom affiche d'un champ, lu dans la page : `<legend>` pour un groupe de choix, sinon son `<label>`. */
+export function fieldName(id: string, root: ParentNode = document): string {
+  if (id === "consent" || id.endsWith("-consentement")) return "Consentement";
+  const target = root.querySelector(`[id="${id}"]`);
+  if (!target) return "";
+  if (target.tagName === "FIELDSET" || target.getAttribute("type") === "radio") {
+    const legend = labelText((target.closest("fieldset") ?? target).querySelector("legend"));
+    if (legend) return legend;
+  }
+  return labelText(root.querySelector(`label[for="${id}"]`));
+}
+
+/** Place le focus sur un champ ; si c'est un bouton radio desactive, sur le premier choix actif du groupe. */
+function focusField(id: string, root: ParentNode = document) {
+  let target = root.querySelector<HTMLElement>(`[id="${id}"]`);
+  if (target?.matches(":disabled")) target = target.closest("fieldset")?.querySelector<HTMLElement>("input:not(:disabled)") ?? null;
+  target?.focus();
+  target?.scrollIntoView?.({ block: "nearest" });
+}
+
+/** Formulaire ou modale du recapitulatif : deux formulaires d'une page peuvent partager un identifiant (« consent »). */
+const scopeOf = (node: Element | null): ParentNode => node?.closest("form, [role='dialog']") ?? document;
+
+/** Recapitulatif des erreurs : chaque ligne nomme son champ et y conduit (clic ou Entree). */
 export function ErrorSummary({ errors, message }: { errors: FieldErrors; message: string | null }) {
-  const count = Object.keys(errors).length;
+  const ref = useRef<HTMLDivElement>(null);
+  const [names, setNames] = useState<Record<string, string>>({});
+  const entries = Object.entries(errors);
+  const count = entries.length;
+  // Les libelles sont lus apres le rendu ; l'etat n'est remplace que s'ils changent.
+  useEffect(() => {
+    const root = scopeOf(ref.current);
+    const next = Object.fromEntries(Object.keys(errors).map((id) => [id, fieldName(id, root)]));
+    setNames((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  }, [errors]);
+
   if (!message && count === 0) return null;
+
+  function goTo(event: MouseEvent, id: string) {
+    event.preventDefault();
+    focusField(id, scopeOf(ref.current));
+  }
+
   return (
-    <div role="alert" className="flex gap-3 rounded-xl bg-danger/5 p-4 text-sm text-danger sm:col-span-2">
+    <div ref={ref} role="alert" className="flex gap-3 rounded-xl bg-danger/5 p-4 text-sm text-danger sm:col-span-2">
       <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
       <div className="min-w-0">
         <p className="font-medium">{message ?? (count === 1 ? "Un champ est à corriger." : `${count} champs sont à corriger.`)}</p>
         {count > 0 && (
           <ul className="mt-1 list-disc pl-5">
-            {Object.entries(errors).map(([field, error]) => (
-              <li key={field}>
-                <a href={`#${field}`} className="underline underline-offset-2">
-                  {error}
-                </a>
-              </li>
-            ))}
+            {entries.map(([field, error]) => {
+              const name = names[field];
+              return (
+                <li key={field} className="break-words">
+                  <a href={`#${field}`} onClick={(e) => goTo(e, field)} className="focus-ring rounded underline underline-offset-2">
+                    {name && !error.startsWith(name) ? `${name} : ${error}` : error}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
@@ -355,5 +414,5 @@ export function usePublicSubmit<T>() {
 /** Deplace le focus sur le premier champ en erreur (lecteurs d'ecran, clavier). */
 export function focusFirstError(errors: FieldErrors) {
   const first = Object.keys(errors)[0];
-  if (first) document.getElementById(first)?.focus();
+  if (first) focusField(first);
 }

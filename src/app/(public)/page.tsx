@@ -118,7 +118,7 @@ export default async function HomePage () {
             </h1>
 
             {/* Description */}
-            <p className='mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg'>
+            <p className='mt-6 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg'>
               Génération Contenu Local relie les besoins des grandes
               entreprises, la recherche des universités congolaises et
               l&apos;énergie des jeunes entrepreneurs, pour que la RDC fabrique

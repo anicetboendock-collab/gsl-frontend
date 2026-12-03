@@ -40,6 +40,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
+import { scrollToTop } from "@/lib/scroll";
 
 const QUERY_KEY = ["elle-fournit", "2027"];
 const NUMERIC = new Set(["employes_total", "employes_femmes", "part_capital_femmes", "part_votes_femmes"]);
@@ -183,7 +184,7 @@ export function ElleFournitApplicationForm() {
       const res = await apiClient.post<Overview>(`${ELLE_FOURNIT_API}/candidature/valider`);
       refresh(res.data);
       setOpen(false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
     } catch (error) {
       if (error instanceof ApiClientError && Array.isArray(error.details?.issues)) setSubmitIssues(error.details.issues as Issue[]);
       push({ title: "Candidature non soumise", description: errorMessage(error), variant: "error" });

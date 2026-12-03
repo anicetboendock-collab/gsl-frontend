@@ -15,13 +15,13 @@ export function EcouteBar() {
         <span>
           <strong className="font-semibold">Besoin de parler ?</strong> Cellule d&apos;écoute gratuite et confidentielle,
           24 h sur 24 :{" "}
-          <a href={CELLULE_ECOUTE.whatsappHref} className="font-semibold underline underline-offset-2 hover:no-underline">
+          <a href={CELLULE_ECOUTE.whatsappHref} className="font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-accent-300">
             {CELLULE_ECOUTE.phone} sur WhatsApp
           </a>
         </span>
         <Link
           href={ECOUTE_PAGE_PATH}
-          className="font-semibold text-accent underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="font-semibold text-accent-300 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-300"
         >
           Santé mentale et bien-être
         </Link>

@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/misc";
 import { CahierView, HorsLigne, PROCEDURE_HORS_LIGNE, StatutBadge, SujetMeta, VerificationBadge } from "@/components/sujets/display";
 import { Checks, ErrorNote, Fieldset, Radio, SujetsGate } from "@/components/sujets/common";
 import { COURRIEL_BRANCHE } from "@/components/public/service-notices";
+import { scrollToTop } from "@/lib/scroll";
 
 /**
  * Formulaire de validation en ligne (GCL-SPEC-VAL-2026-01 §4.2 ; questionnaire GCL-VAL-CDC-2026-01 §3, blocs A à F),
@@ -193,7 +194,7 @@ export function ValidationForm({ code, base, institution = false }: { code: stri
     onSuccess: (data) => {
       if (timer.current) clearTimeout(timer.current);
       setAccuse(data);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
     },
   });
 

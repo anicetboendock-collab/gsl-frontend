@@ -198,12 +198,12 @@ const config: Config = {
            ===================================== */
 
         success: {
-          DEFAULT: "#15803d",
+          DEFAULT: "#126c33",
           foreground: "#ecfdf3",
         },
 
         warning: {
-          DEFAULT: "#b45309",
+          DEFAULT: "#9a4708",
           foreground: "#fffbeb",
         },
 

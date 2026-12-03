@@ -53,7 +53,7 @@ export function HomeALaUne({ now = new Date() }: { now?: Date }) {
         {/* Announcement header */}
         <div className="border-b border-border px-6 py-5 sm:px-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="inline-flex items-center rounded-md bg-flame/10 px-3 py-1.5 text-xs font-bold text-flame">
+            <span className="inline-flex items-center rounded-md bg-flame/10 px-3 py-1.5 text-xs font-bold text-flame-700">
               {periode === "ouvert" ? "Appel à candidatures" : periode === "clos" ? "Candidatures closes" : "Candidatures à venir"}
             </span>
 
