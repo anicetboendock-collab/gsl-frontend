@@ -37,7 +37,8 @@ Dossiers ajoutés : `src/middleware.ts`, `src/lib/role-routes.ts`, `src/lib/admi
   - Livrée : traitement des signalements en modale, clôture avec réponse de 10 caractères puis confirmation, aucune donnée gardée en cache, saisie remise à zéro d'un signalement à l'autre.
 - [x] **C-20 Composants partagés du back-office restés en ligne (ex B-13).** `fiches/admin-reports`, `technologies/admin-technologies`, `arbitrage/grievances` (à vérifier), `soutiens/admin-shared` (`PiecesPanel`), grilles KYU et éditions en ligne des tableaux KYU, « Valeurs à arrêter par la direction » de `registration/admin-fiches.tsx`.
   - Livrée : notes des signalements de fiches, publication de l'accord de confidentialité (2 étapes), pièces, écrans KYU (grilles, paramètres, divisions, clés) et valeurs de la direction en modale. *Les changements de statut des signalements de fiches restent en un clic.*
-- [ ] **C-21 Centre de notifications (ex B-05 / B-10).** Page dédiée avec les appels existants seulement : **pas** de `POST /notifications/read-all` ni de préférences (aucun endpoint) ; lien depuis la cloche ; sécurité côté interface restante.
+- [x] **C-21 Centre de notifications (ex B-05 / B-10).** Page dédiée avec les appels existants seulement : **pas** de `POST /notifications/read-all` ni de préférences (aucun endpoint) ; lien depuis la cloche ; sécurité côté interface restante.
+  - Livrée : page `/notifications` (réservée aux comptes connectés), lien depuis la cloche, appels existants seulement.
 - [ ] **C-22 Qualité et client API (ex B-11 / B-12).** Avertissements eslint restants, fins de ligne (Q5), gestion d'erreurs homogène, états des listes, `/api-docs`.
 
 ## Ne pas faire / à ne pas présenter comme disponible
