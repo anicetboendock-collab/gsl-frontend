@@ -66,6 +66,10 @@ Une QUESTION reçoit une réponse sous le même message (`> Réponse de <Prénom
 - C-13 — TCO : aucune route de renommage ni de suppression d'un dossier ; confirmer que le motif de 10 caractères d'une demande de correction est imposé côté serveur.
 - C-14 — Foi et Prospérité : champ de motif sur les décisions de retrait, de signalement, de vérification d'identité, de validation du kit et de signature ; typage des valeurs de `rang` des Ambassadeurs.
 - C-15 — « Elle fournit », espace participante : aucun endpoint (déclaration, mentorat, groupements, contrats, rendez-vous, pièces, manifestation d'intérêt, répertoire) ; confirmer qu'aucun retrait en ligne des signatures et soumissions n'existe.
+- A-04 — Campus Tour : référentiel des campus rattaché aux événements et nombres agrégés de demandes et participants ; `GET /evenements` : indiquer si les invitations sont ouvertes ; actualités : pagination, filtre et identifiant de catégorie, image de couverture.
+- A-03 — Confirmer que l'API exclut elle-même les verrous et documents non TDR de GCL-DSEC.
+- A-09 — Manifestation d'intérêt rattachée à une problématique et au compte (liste, statut) ; demandes de financement ; catalogue des MPME ouvertes à l'investissement.
+- A-10 — Modification des profils investisseur, partenaire et institution ; indicateurs propres au périmètre d'un partenaire (`/reporting/kpi` est global).
 - B-06 — Obligation de MFA pour les administrateurs, élévation Just-in-Time, durée de session du back-office.
 
 ## Tâches reprises par Jonathan (réservations)
@@ -236,3 +240,15 @@ C-22 est terminée, C-16 et C-11 le sont en partie (détail dans `taches-dev-c.m
 
 ### 2026-12-03 — de Jonathan → Axl, Peniel  [DÉCISION]
 **Plan v5 : je travaille seul pour le moment** et je reprends les tâches ouvertes d'Axl (A-01 à A-07, A-09, A-10), y compris dans ses dossiers (`components/ui`, `layout`, `public`, `(public)`). Axl : si tu as du travail non poussé, pousse-le sur ta branche et écris-le ici ; `origin/Axl` n'a rien de nouveau depuis le 2026-12-02.
+
+### 2026-12-03 — de Jonathan → tous  [FUSION]
+Toutes les tâches faisables sans backend sont livrées sur `Jonathan` et `main` (A-01 à A-07, A-09, A-10, C-16, C-22). Reste C-11 : les e2e n'ont jamais été exécutés, faute d'API. Axl : `git fetch && git merge origin/main` avant tout travail ; jetons `success` et `warning` assombris pour le contraste, polices Lora / Public Sans rétablies.
+
+**À trancher avec le client**
+- `public/telechargements/Reglement_Registre_GCL_Propriete_Reelle_PME_GCL-RPR-2026-01.pdf` est accessible par son adresse alors que le site dit ce règlement non publié en téléchargement libre.
+- Guichet sensible GCL-DSEC listé parmi les 12 (note client) alors que le cahier des charges dit jamais public ; 12 ou 13 guichets (Q2).
+- Guichet international : escompte « sous 48 heures via GCL CashFlow Invest » alors que le dépôt Cash-Flow Direct est fermé jusqu'au 31 décembre 2027.
+- Sans service de courriel, invitations d'institutions, mot de passe des agents KYU, réinitialisation et dépôt par lien sécurisé restent bloqués (les écrans ne l'annoncent plus comme envoyé).
+- Bordures des champs sous le contraste 3:1 ; outils annoncés aux étudiants et universités alors que les classeurs sont fermés ; « Faire un don » ouvre la fiche Contributeur santé.
+- Lien vers `/espace-jury`, accès ADMIN sans menu, `/api-docs` hors `ADMIN_HOSTS`, entrée « Classeurs » du menu admin.
+- Contenus attendus : graphiques de la page À propos, Pack Maturité 2027, rapport annuel de résultats ; relecture native du chinois.
