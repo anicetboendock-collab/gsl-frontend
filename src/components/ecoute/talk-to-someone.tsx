@@ -25,7 +25,10 @@ export function TalkToSomeoneButton({ open, onToggle }: { open: boolean; onToggl
       className="focus-ring inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-muted hover:text-foreground"
     >
       <HeartHandshake aria-hidden className="h-4 w-4 shrink-0" />
-      Parler à quelqu&apos;un
+      <span aria-hidden className="sm:hidden">
+        Parler
+      </span>
+      <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">Parler à quelqu&apos;un</span>
     </button>
   );
 }

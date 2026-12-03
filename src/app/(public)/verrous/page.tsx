@@ -74,7 +74,7 @@ export default async function VerrousPage({ searchParams }: Props) {
       <Section>
         {guichets && (
           <form method="get" action="/verrous" className="mb-8 flex max-w-4xl flex-wrap items-end gap-4" aria-label="Filtrer les verrous">
-            <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:max-w-md">
+            <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-auto sm:max-w-md sm:flex-1">
               <label htmlFor="filtre-guichet" className="text-sm font-medium">
                 Guichet
               </label>
@@ -92,7 +92,7 @@ export default async function VerrousPage({ searchParams }: Props) {
                 ))}
               </select>
             </div>
-            <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:min-w-[14rem]">
+            <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-auto sm:min-w-[14rem] sm:flex-1">
               <label htmlFor="filtre-recherche" className="text-sm font-medium">
                 Mot-clé
               </label>
@@ -106,7 +106,7 @@ export default async function VerrousPage({ searchParams }: Props) {
                 className="focus-ring h-11 w-full min-w-0 rounded-lg border border-border bg-surface px-3 text-sm"
               />
             </div>
-            <div className="flex min-w-0 flex-col gap-1.5">
+            <div className="flex w-full min-w-0 flex-col gap-1.5 sm:w-auto">
               <label htmlFor="filtre-echeance" className="text-sm font-medium">
                 Échéance
               </label>
@@ -123,7 +123,7 @@ export default async function VerrousPage({ searchParams }: Props) {
             </div>
             <button
               type="submit"
-              className="focus-ring h-11 rounded-lg border border-border bg-surface px-5 text-sm font-semibold hover:bg-surface-muted"
+              className="focus-ring h-11 w-full rounded-lg border border-border bg-surface px-5 text-sm font-semibold hover:bg-surface-muted sm:w-auto"
             >
               Filtrer
             </button>

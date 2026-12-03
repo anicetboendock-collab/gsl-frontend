@@ -56,17 +56,18 @@ export function IndicatorCard({
 }) {
   const toneClass =
     tone === "success" ? "bg-success/10 text-success" : tone === "accent" ? "bg-accent-100 text-accent-foreground" : "bg-primary-50 text-primary-700";
+  const shown = value == null ? "–" : format(value);
   return (
     <Card data-testid={testId}>
-      <CardContent className="flex items-center gap-4 p-5">
+      <CardContent className="flex flex-wrap items-center gap-4 p-5">
         {Icon && (
           <div className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", toneClass)} aria-hidden>
             <Icon className="h-5 w-5" />
           </div>
         )}
-        <div className="min-w-0">
-          <p className="truncate text-2xl font-bold text-foreground" aria-busy={value === undefined}>
-            {value == null ? "–" : format(value)}
+        <div className="min-w-min flex-1">
+          <p className={cn("whitespace-nowrap font-bold text-foreground", shown.length > 9 ? "text-lg" : "text-2xl")} aria-busy={value === undefined}>
+            {shown}
           </p>
           <p className="text-xs text-muted-foreground">{label}</p>
           {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
@@ -177,7 +178,7 @@ export function StatusBar({
           );
         })}
       </div>
-      <ul className="mt-3 grid gap-1.5 text-xs sm:grid-cols-2" aria-label={`Légende : ${title}`}>
+      <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-1.5 text-xs" aria-label={`Légende : ${title}`}>
         {rows.map((row, i) => {
           const style = SEGMENT_STYLES[i % SEGMENT_STYLES.length]!;
           return (

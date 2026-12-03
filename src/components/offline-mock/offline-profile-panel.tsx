@@ -37,7 +37,7 @@ export default function OfflineProfilePanel() {
   const categories = Array.from(new Set(MOCK_PROFILES.map((p) => p.category)));
 
   return (
-    <div className="fixed bottom-4 right-4 z-[9999] [body:has([aria-modal=true])_&]:hidden">
+    <div className="fixed bottom-[calc(var(--cookie-banner-height,0px)+1rem)] right-4 z-[9999] [body:has([aria-modal=true])_&]:hidden">
       <div className="relative">
         <button
           onClick={() => setOpen((prev) => !prev)}

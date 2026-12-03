@@ -740,6 +740,11 @@ summary:focus-visible {
       1px solid hsl(var(--border));
   }
 
+  .p-0 > table.table-stack tr,
+  .p-0 > div > table.table-stack tr {
+    padding-inline: 1rem;
+  }
+
   table.table-stack td {
     display: flex;
     align-items: baseline;
