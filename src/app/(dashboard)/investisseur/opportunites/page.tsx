@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Problem {
   id: string;
@@ -23,7 +24,7 @@ interface Problem {
 }
 
 export default function InvestisseurOpportunitesPage() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["problematiques", "public"],
     queryFn: async () => {
       const res = await apiClient.get<Problem[]>("/problematiques?scope=public");
@@ -46,7 +47,9 @@ export default function InvestisseurOpportunitesPage() {
         </p>
       </div>
 
-      {isLoading ? (
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
         <div className="space-y-4">
           <Skeleton className="h-28 w-full" />
           <Skeleton className="h-28 w-full" />

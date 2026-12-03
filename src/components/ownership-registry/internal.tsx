@@ -29,6 +29,7 @@ import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { DeclarationReadView } from "./declaration-view";
 import { ErrorNote, OutcomeBadge, PrivateToolNote, RegistryGate, Section, StatusBadge, downloadFile } from "./shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export const REGISTRY_BASE = "/registre";
 
@@ -237,7 +238,7 @@ function Tile({ icon: Icon, label, value, tone }: { icon: typeof Clock; label: s
 export function DossierList() {
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["registre", "dossiers", status, q],
     queryFn: async () => (await apiClient.get<{ results: Summary[] }>(`/registre/dossiers?status=${status}&q=${encodeURIComponent(q)}`)).data!.results,
   });
@@ -261,7 +262,13 @@ export function DossierList() {
           <Input id="filter-q" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
       </div>
-      {isLoading ? <Skeleton className="h-40 w-full" /> : <DossierTable rows={data ?? []} />}
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
+        <Skeleton className="h-40 w-full" />
+      ) : (
+        <DossierTable rows={data ?? []} />
+      )}
     </div>
   );
 }
@@ -600,11 +607,13 @@ function CommitteeActions({ d }: { d: Detail }) {
 }
 
 export function AppealsPage() {
-  const { data, isLoading } = useQuery({ queryKey: ["registre", "recours"], queryFn: async () => (await apiClient.get<{ results: { id: string; declarationId: string; fileNumber: string; company: string; status: string; filedAt: string; outcome: string | null }[] }>("/registre/recours")).data!.results });
+  const { data, isLoading, isError, error, refetch } = useQuery({ queryKey: ["registre", "recours"], queryFn: async () => (await apiClient.get<{ results: { id: string; declarationId: string; fileNumber: string; company: string; status: string; filedAt: string; outcome: string | null }[] }>("/registre/recours")).data!.results });
   return (
     <div className="space-y-4">
       <h1 className="font-display text-2xl font-bold text-heading">Recours</h1>
-      {isLoading ? (
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
         <Skeleton className="h-40 w-full" />
       ) : !data?.length ? (
         <EmptyState title="Aucun recours" />
@@ -639,7 +648,7 @@ interface CompanyRow {
 
 export function CompaniesPage() {
   const { busy, run } = useAction();
-  const { data } = useQuery({ queryKey: ["registre", "entreprises"], queryFn: async () => (await apiClient.get<{ results: CompanyRow[] }>("/registre/entreprises")).data!.results });
+  const { data, isError, error, refetch } = useQuery({ queryKey: ["registre", "entreprises"], queryFn: async () => (await apiClient.get<{ results: CompanyRow[] }>("/registre/entreprises")).data!.results });
   const [measure, setMeasure] = useState<Record<string, { kind: string; facts: string; targetOutcome: string; exclusionUntil: string }>>({});
   const [decision, setDecision] = useState<Record<string, string>>({});
   const [tx, setTx] = useState<Record<string, { authority: string; reference: string; requestDate: string; scope: string; discretion: boolean; file: File | null }>>({});
@@ -649,6 +658,7 @@ export function CompaniesPage() {
       <p className="max-w-3xl text-sm text-muted-foreground">
         Le système ne prononce aucune mesure automatiquement. Suspension, retrait et exclusion suivent trois étapes enregistrées : notification des faits, quinze jours d&apos;observations, décision motivée (Art. 24 et 25).
       </p>
+      {isError && !data && <LoadError error={error} onRetry={() => void refetch()} />}
       {(data ?? []).map((c) => {
         const m = measure[c.id] ?? { kind: "RAPPEL", facts: "", targetOutcome: "", exclusionUntil: "" };
         const t = tx[c.id] ?? { authority: "", reference: "", requestDate: "", scope: "", discretion: false, file: null };
@@ -759,7 +769,8 @@ export function CompaniesPage() {
 
 function TransmissionsList() {
   const { push } = useToast();
-  const { data } = useQuery({ queryKey: ["registre", "transmissions"], queryFn: async () => (await apiClient.get<{ results: { id: string; company: string; authority: string; reference: string; discretion: boolean; exportSha256: string; createdAt: string }[] }>("/registre/transmissions")).data!.results });
+  const { data, isError, error, refetch } = useQuery({ queryKey: ["registre", "transmissions"], queryFn: async () => (await apiClient.get<{ results: { id: string; company: string; authority: string; reference: string; discretion: boolean; exportSha256: string; createdAt: string }[] }>("/registre/transmissions")).data!.results });
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data?.length) return null;
   return (
     <Section title="Transmissions aux autorités">
@@ -789,9 +800,12 @@ export function SettingsPage() {
   const [edit, setEdit] = useState({ code: "", naturalPersonThreshold: "", workerThreshold: "", validFrom: "", changeReason: "" });
   const [values, setValues] = useState<Record<string, string>>({});
   const current = (thresholds.data?.results ?? []).filter((t) => !t.validTo);
+  const reads = [thresholds, parameters, signals, agents];
+  const failed = reads.find((q) => q.isError && q.data === undefined);
   return (
     <div className="space-y-6">
       <h1 className="font-display text-2xl font-bold text-heading">Paramètres du Registre</h1>
+      {failed && <LoadError error={failed.error} onRetry={() => reads.forEach((q) => void q.refetch())} />}
       <Section title="Table des seuils de l'Art. 22 (seuils_art22)" description="Annexe 5 du règlement. Modifiable par le Responsable du Registre seulement, avec historique, pour suivre les décrets d'application.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
@@ -890,7 +904,8 @@ export function SettingsPage() {
 }
 
 export function StatsPage() {
-  const { data, isLoading } = useQuery({ queryKey: ["registre", "statistiques"], queryFn: async () => (await apiClient.get<{ byStatus: { label: string; count: number }[]; byOutcome: { label: string; count: number }[]; averageBusinessDays: number | null; pcrBySector: { sector: string; count: number | string; averagePcr: string | null }[]; signals: { label: string; count: number }[]; note: string }>("/registre/statistiques")).data! });
+  const { data, isLoading, isError, error, refetch } = useQuery({ queryKey: ["registre", "statistiques"], queryFn: async () => (await apiClient.get<{ byStatus: { label: string; count: number }[]; byOutcome: { label: string; count: number }[]; averageBusinessDays: number | null; pcrBySector: { sector: string; count: number | string; averagePcr: string | null }[]; signals: { label: string; count: number }[]; note: string }>("/registre/statistiques")).data! });
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isLoading || !data) return <Skeleton className="h-40 w-full" />;
   return (
     <div className="space-y-4">
@@ -913,10 +928,11 @@ export function StatsPage() {
 
 export function JournalPage() {
   const { busy, run } = useAction();
-  const { data } = useQuery({ queryKey: ["registre", "journal"], queryFn: async () => (await apiClient.get<{ entries: { sequence: number; at: string; actorRoles: string[]; action: string; objectType: string; discreet: boolean; entryHash: string }[]; verifications: { intact: boolean; verifiedAt: string; brokenAtSequence: number | null }[] }>("/registre/journal")).data! });
+  const { data, isError, error, refetch } = useQuery({ queryKey: ["registre", "journal"], queryFn: async () => (await apiClient.get<{ entries: { sequence: number; at: string; actorRoles: string[]; action: string; objectType: string; discreet: boolean; entryHash: string }[]; verifications: { intact: boolean; verifiedAt: string; brokenAtSequence: number | null }[] }>("/registre/journal")).data! });
   return (
     <div className="space-y-4">
       <h1 className="font-display text-2xl font-bold text-heading">Journal d&apos;audit chaîné</h1>
+      {isError && !data && <LoadError error={error} onRetry={() => void refetch()} />}
       <p className="text-sm text-muted-foreground">Ajout seul : chaque entrée contient l&apos;empreinte de la précédente ; une vérification d&apos;intégrité est lancée chaque nuit.</p>
       <Button variant="outline" loading={busy} onClick={() => run("Vérification effectuée", () => apiClient.post("/registre/journal/verification", {}))}>
         Vérifier l&apos;intégrité maintenant
@@ -955,10 +971,11 @@ export function JournalPage() {
 export function HabilitationsPage() {
   const { busy, run } = useAction();
   const [note, setNote] = useState("");
-  const { data } = useQuery({ queryKey: ["registre", "habilitations"], queryFn: async () => (await apiClient.get<{ results: { userId: string; name: string; email: string; role: string; status: string; mfaEnabled: boolean; lastLoginAt: string | null; independentOfInvestments: boolean; declaredLinks: number }[]; lastReview: string | null }>("/registre/habilitations")).data! });
+  const { data, isError, error, refetch } = useQuery({ queryKey: ["registre", "habilitations"], queryFn: async () => (await apiClient.get<{ results: { userId: string; name: string; email: string; role: string; status: string; mfaEnabled: boolean; lastLoginAt: string | null; independentOfInvestments: boolean; declaredLinks: number }[]; lastReview: string | null }>("/registre/habilitations")).data! });
   return (
     <div className="space-y-4">
       <h1 className="font-display text-2xl font-bold text-heading">Revue des habilitations</h1>
+      {isError && !data && <LoadError error={error} onRetry={() => void refetch()} />}
       <p className="text-sm text-muted-foreground">Revue trimestrielle par le Responsable du Registre. Dernière revue : {formatDateTime(data?.lastReview)}.</p>
       <ul className="divide-y divide-border text-sm">
         {(data?.results ?? []).map((u) => (
@@ -981,6 +998,8 @@ export function MyLinksPage() {
   const ctx = useRegistryContext();
   const [links, setLinks] = useState<{ kind: string; name: string; identifier: string; nature: string }[] | null>(null);
   const rows = links ?? ctx.data?.declaredLinks ?? [];
+  // Sans les liens enregistrés, ne rien afficher de modifiable : un envoi les remplacerait.
+  if (ctx.isError && !ctx.data) return <LoadError error={ctx.error} onRetry={() => void ctx.refetch()} />;
   return (
     <div className="space-y-4">
       <h1 className="font-display text-2xl font-bold text-heading">Mes liens déclarés</h1>

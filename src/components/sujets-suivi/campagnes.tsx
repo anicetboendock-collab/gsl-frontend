@@ -24,6 +24,7 @@ import {
   type InvitationsStats,
   pct,
 } from "./api";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const STATUT_TONES = { BROUILLON: "warning", ENVOYEE: "success", ANNULEE: "muted" } as const;
 
@@ -42,12 +43,12 @@ function StatsLine({ s }: { s: InvitationsStats }) {
 }
 
 export function CampagnesListe() {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["sujets-campagnes"],
     queryFn: async () => (await apiClient.get<{ campagne: Campagne }[]>("/admin/sujets-campagnes")).data?.map((x) => x.campagne) ?? [],
   });
   if (isLoading) return <Skeleton className="h-32" />;
-  if (error) return <EmptyState title="Campagnes indisponibles" description={errorMessage(error)} />;
+  if (error && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data?.length) return <EmptyState title="Aucune campagne" description="Importez un fichier de contacts pour préparer une première campagne." />;
   return (
     <Card className="overflow-hidden">
@@ -242,7 +243,8 @@ export function CampagneDetail({ id }: { id: string }) {
     onError: (e) => push({ title: "Action impossible", description: errorMessage(e), variant: "error" }),
   });
   if (campagne.isLoading) return <Skeleton className="h-48" />;
-  if (campagne.error || !campagne.data) return <EmptyState title="Campagne introuvable" description={errorMessage(campagne.error)} />;
+  if (campagne.isError && !campagne.data) return <LoadError error={campagne.error} onRetry={() => void campagne.refetch()} />;
+  if (!campagne.data) return <EmptyState title="Campagne introuvable" />;
   const c = campagne.data;
   return (
     <div className="space-y-6" data-testid="campagne-detail">
@@ -301,7 +303,11 @@ export function CampagneDetail({ id }: { id: string }) {
         <CardHeader>
           <CardTitle className="text-base">Destinataires</CardTitle>
         </CardHeader>
-        {destinataires.isLoading ? (
+        {destinataires.isError && !destinataires.data ? (
+          <div className="p-4">
+            <LoadError error={destinataires.error} onRetry={() => void destinataires.refetch()} />
+          </div>
+        ) : destinataires.isLoading ? (
           <Skeleton className="m-4 h-24" />
         ) : (
           <ul className="divide-y divide-border" data-testid="campagne-destinataires">

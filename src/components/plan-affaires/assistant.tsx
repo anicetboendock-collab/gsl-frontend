@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { Modal } from "@/components/ui/modal";
-import { EmptyState, Spinner } from "@/components/ui/misc";
+import { Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, ApiClientError, errorMessage } from "@/lib/api-client";
 import { cn } from "@/lib/cn";
@@ -52,6 +52,7 @@ import {
 import { UI_FR as UI } from "@/lib/plan-affaires/texts.fr";
 import { FieldInput, type FieldContext } from "@/components/plan-affaires/question-fields";
 import { CashTable, PlanPreview } from "@/components/plan-affaires/plan-preview";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const AUTOSAVE_DELAY_MS = 1200;
 const REVIEW = "relecture";
@@ -103,7 +104,17 @@ export function PlanAssistant() {
       </div>
     );
   }
-  if (!definition.data || !draft.data) return <EmptyState title={UI.pageTitle} description={UI.loadError} />;
+  if (!definition.data || !draft.data) {
+    return (
+      <LoadError
+        error={definition.error ?? draft.error}
+        onRetry={() => {
+          void definition.refetch();
+          void draft.refetch();
+        }}
+      />
+    );
+  }
   const def = definition.data;
   const env = draft.data;
   return (
@@ -120,6 +131,7 @@ export function PlanAssistant() {
 function StartOrLatest({ def, env }: { def: Definition; env: DraftEnvelope }) {
   const latest = usePlan(env.latestPlanId);
   if (env.latestPlanId && latest.isLoading) return <Spinner />;
+  if (latest.isError && !latest.data && !isRefusal(latest.error)) return <LoadError error={latest.error} onRetry={() => void latest.refetch()} />;
   if (latest.data && latest.data.status !== "DRAFT") return <FinishedPlan def={def} plan={latest.data} />;
   return <StartScreen def={def} />;
 }

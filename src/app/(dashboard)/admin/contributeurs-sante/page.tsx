@@ -30,6 +30,7 @@ import { useToast } from "@/components/ui/toast";
 import { FormModal } from "@/components/admin/motif-modal";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { appendMotifToNotes, motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Contribution {
   id: string;
@@ -186,7 +187,7 @@ function ContributionsView() {
 function ThresholdSettings() {
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data } = useQuery({
+  const { data, isError, error: loadError, refetch } = useQuery({
     queryKey: ["admin", "contributeurs-sante", "parametres"],
     queryFn: async () => (await apiClient.get<{ thresholds: { currency: string; amount: string }[] }>("/admin/contributeurs-sante/parametres")).data,
   });
@@ -212,6 +213,9 @@ function ThresholdSettings() {
       setBusy(false);
     }
   }
+
+  // Sans les seuils enregistrés, ne rien afficher de modifiable : un envoi les effacerait.
+  if (isError && !data) return <LoadError error={loadError} onRetry={() => void refetch()} />;
 
   return (
     <Card>
@@ -273,10 +277,17 @@ function ContributionDetail({ id }: { id: string }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [confirmAttestation, setConfirmAttestation] = useState(false);
-  const { data: c, refetch } = useQuery({
+  const { data: c, isError, error: loadError, refetch } = useQuery({
     queryKey: ["admin", "contributeurs-sante", "detail", id],
     queryFn: async () => (await apiClient.get<Contribution>(`/admin/contributeurs-sante/${id}`)).data!,
   });
+  if (isError && !c) {
+    return (
+      <div className="p-4">
+        <LoadError error={loadError} onRetry={() => void refetch()} />
+      </div>
+    );
+  }
   if (!c) return <Skeleton className="m-4 h-40" />;
   const refresh = () => {
     void refetch();

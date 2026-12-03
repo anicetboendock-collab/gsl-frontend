@@ -6,10 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FICHE_STATUS_META, useMyFiches } from "@/lib/registration";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /** Encart « Ma fiche d'enregistrement » des pages de profil : etat de la fiche et lien vers elle. */
 export function FicheCallout() {
-  const { data } = useMyFiches();
+  const { data, isError, error, refetch } = useMyFiches();
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   const items = (data ?? []).filter((f) => f.href);
   if (items.length === 0) return null;
   return (

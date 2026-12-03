@@ -19,6 +19,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { ProblemMeta, excerpt, type ProblemDetailData } from "@/components/problems/problem-views";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Guichet {
   id: string;
@@ -67,7 +68,13 @@ export function NewApplicationModal({ open, onClose, problemId }: NewApplication
     }
   }, [open]);
 
-  const { data: guichets, isLoading: guichetsLoading } = useQuery({
+  const {
+    data: guichets,
+    isLoading: guichetsLoading,
+    isError: guichetsFailed,
+    error: guichetsError,
+    refetch: reloadGuichets,
+  } = useQuery({
     queryKey: ["guichets"],
     queryFn: async () => (await apiClient.get<Guichet[]>("/guichets")).data ?? [],
     enabled: open && !problemId,
@@ -126,6 +133,8 @@ export function NewApplicationModal({ open, onClose, problemId }: NewApplication
     },
     content: problemId ? (
       <ProblemTarget problem={problem ?? null} loading={problemLoading} failed={problemError || (!problemLoading && !problem)} base={base} error={targetError} />
+    ) : guichetsFailed && !guichets ? (
+      <LoadError error={guichetsError} onRetry={() => void reloadGuichets()} />
     ) : (
       <GuichetChoice
         guichets={guichets}

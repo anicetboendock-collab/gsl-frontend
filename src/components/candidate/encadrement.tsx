@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { HelpText, Input, Label } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
 import { endorsementProgress, progressSentence } from "@/components/supervision/endorsement-logic";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Encadrement du memoire (Parcours 1) : avant de soumettre, le candidat designe l'encadreur et le
@@ -160,7 +161,7 @@ function SupervisorPicker({ onChoose }: { onChoose: (choice: SupervisorChoice) =
   const [inviting, setInviting] = useState(false);
   const [invite, setInvite] = useState({ fullName: "", email: "" });
   const debounced = useDebounced(query.trim());
-  const { data: results, isFetching } = useQuery({
+  const { data: results, isFetching, isError, error, refetch } = useQuery({
     queryKey: ["encadreurs", debounced],
     queryFn: async () => (await apiClient.get<SupervisorResult[]>(`/encadreurs?q=${encodeURIComponent(debounced)}`)).data ?? [],
     enabled: debounced.length >= 2,
@@ -191,6 +192,7 @@ function SupervisorPicker({ onChoose }: { onChoose: (choice: SupervisorChoice) =
         <HelpText>Tapez au moins 2 caractères. Seuls les professeurs inscrits sur la plateforme apparaissent.</HelpText>
       </div>
       {isFetching && <Spinner className="h-4 w-4" />}
+      {isError && !isFetching && <LoadError error={error} onRetry={() => void refetch()} />}
       {searched && (
         <ul id={listId} role="listbox" aria-label="Encadreurs trouvés" className="divide-y divide-border rounded-xl border border-border">
           {results.length === 0 ? (
@@ -268,7 +270,7 @@ function CenterPicker({ onChoose }: { onChoose: (choice: CenterChoice) => void }
   const [inviting, setInviting] = useState(false);
   const [invite, setInvite] = useState({ name: "", acronym: "", email: "" });
   const debounced = useDebounced(query.trim());
-  const { data: results, isFetching } = useQuery({
+  const { data: results, isFetching, isError, error, refetch } = useQuery({
     queryKey: ["centres-recherche", debounced],
     queryFn: async () => (await apiClient.get<CenterResult[]>(`/centres-recherche?q=${encodeURIComponent(debounced)}`)).data ?? [],
     enabled: debounced.length >= 2,
@@ -299,6 +301,7 @@ function CenterPicker({ onChoose }: { onChoose: (choice: CenterChoice) => void }
         <HelpText>Seuls les centres vérifiés par l&apos;administration apparaissent.</HelpText>
       </div>
       {isFetching && <Spinner className="h-4 w-4" />}
+      {isError && !isFetching && <LoadError error={error} onRetry={() => void refetch()} />}
       {searched && (
         <ul id={listId} role="listbox" aria-label="Centres trouvés" className="divide-y divide-border rounded-xl border border-border">
           {results.length === 0 ? (

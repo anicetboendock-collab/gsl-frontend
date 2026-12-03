@@ -49,6 +49,7 @@ import {
   ProblemStatusBadge,
 } from "@/components/problems/confidentiality";
 import { STATUS_FILTERS, confidentialityLabel, countByStatus, filterByStatus } from "@/lib/problems";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 export type OwnProblemsVariant = "default" | "institution";
 
@@ -361,7 +362,13 @@ function NewProblemModal({
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { data: guichets, isLoading: guichetsLoading } = useQuery({
+  const {
+    data: guichets,
+    isLoading: guichetsLoading,
+    isError: guichetsFailed,
+    error: guichetsError,
+    refetch: reloadGuichets,
+  } = useQuery({
     queryKey: ["guichets"],
     queryFn: async () => {
       const res = await apiClient.get<GuichetOption[]>("/guichets");
@@ -486,6 +493,8 @@ function NewProblemModal({
             </Select>
             <FieldError message={errors.guichetId?.message} />
           </div>
+
+          {guichetsFailed && !guichets && <LoadError error={guichetsError} onRetry={() => void reloadGuichets()} />}
 
           <div>
             <Label htmlFor="title">Titre</Label>
@@ -781,7 +790,7 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
   const params = useParams<{ id: string }>();
   const id = params.id;
 
-  const { data: problem, isLoading, isError } = useQuery({
+  const { data: problem, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["problematique", id],
     queryFn: async () => {
       const res = await apiClient.get<OwnProblemDetailData>(`/problematiques/${id}`);
@@ -804,7 +813,9 @@ export function OwnProblemDetail({ basePath, variant = "default" }: { basePath: 
         <div className="flex justify-center py-16">
           <Spinner />
         </div>
-      ) : isError || !problem ? (
+      ) : isError && !problem && !isRefusal(error) ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : !problem ? (
         <EmptyState
           title="Problématique introuvable"
           description="Elle n'existe pas, vous n'y avez pas accès, ou le chargement a échoué. Retournez à la liste puis réessayez."

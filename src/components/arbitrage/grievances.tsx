@@ -23,6 +23,7 @@ import {
 import { StatCard } from "./badges";
 import { FormDialog } from "./form-dialog";
 import { errorMessage } from "./queries";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const CLOSED = GRIEVANCE_CLOSED_STATUSES;
 
@@ -47,6 +48,8 @@ export function GrievancesPanel({ showEntity = false }: { showEntity?: boolean }
 
   return (
     <div className="space-y-6">
+      {stats.isError && !s && <LoadError error={stats.error} onRetry={() => void stats.refetch()} />}
+
       <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
           <StatCard icon={MessageSquareWarning} label="Signalements reçus" value={s?.total} />

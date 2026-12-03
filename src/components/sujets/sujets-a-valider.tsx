@@ -16,8 +16,9 @@ import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { SujetCard, VerificationBadge } from "@/components/sujets/display";
-import { ErrorNote, SujetsGate } from "@/components/sujets/common";
+import { SujetsGate } from "@/components/sujets/common";
 import { useSujetsReferentiels } from "@/components/sujets/use-sujets";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Rubrique « Sujets à valider » (GCL-SPEC-VAL-2026-01 §4.1) et, pour les institutions, « Validations
@@ -137,8 +138,8 @@ export function SujetsAValider({ base, mode = "donneur-ordre" }: { base: EspaceS
           </label>
         </div>
 
-        {list.error ? (
-          <ErrorNote error={list.error} />
+        {list.isError && !list.data ? (
+          <LoadError error={list.error} onRetry={() => void list.refetch()} />
         ) : !list.data ? (
           <Skeleton className="h-64 w-full" />
         ) : list.data.items.length === 0 ? (

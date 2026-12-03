@@ -30,6 +30,7 @@ import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-f
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { HOLDER_BASE, NdaRequired, ReadOnlyField, TechnologyStatusBadge } from "@/components/technologies/shared";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const AUTOSAVE_DELAY_MS = 1200;
 
@@ -87,7 +88,7 @@ function payloadValue(key: keyof DraftForm, form: DraftForm): unknown {
 export function TechnologyPage() {
   const { id } = useParams<{ id: string }>();
   const nda = useNdaStatus();
-  const { data: technology, isLoading, isError } = useTechnology(id);
+  const { data: technology, isLoading, isError, error, refetch } = useTechnology(id);
 
   const back = (
     <Link
@@ -106,7 +107,23 @@ export function TechnologyPage() {
       </div>
     );
   }
-  if (isError || !technology) {
+  // Une panne (fiche ou accord de confidentialité) n'est ni une fiche absente ni un accord non signé.
+  const failure = isError && !technology && !isRefusal(error) ? error : nda.isError && !nda.data ? nda.error : null;
+  if (failure) {
+    return (
+      <div className="space-y-6">
+        {back}
+        <LoadError
+          error={failure}
+          onRetry={() => {
+            void refetch();
+            void nda.refetch();
+          }}
+        />
+      </div>
+    );
+  }
+  if (!technology) {
     return (
       <div className="space-y-6">
         {back}

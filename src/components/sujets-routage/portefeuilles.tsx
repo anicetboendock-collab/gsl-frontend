@@ -7,14 +7,14 @@ import { MODULE_CLOSED, isModuleClosed, usePortefeuilles } from "@/lib/sujets-ro
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { errorMessage } from "@/lib/api-client";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Vue de l'administrateur (GCL-SPEC-DASH-2026-01 §4.9) : tous les sujets, organisés sous le responsable de suivi et
  * validation de leur guichet, avec le nombre de sujets par état. Réutilisable par l'administration des sujets.
  */
 export function Portefeuilles({ enabled = true }: { enabled?: boolean }) {
-  const { data, isLoading, error } = usePortefeuilles(enabled);
+  const { data, isLoading, error, refetch } = usePortefeuilles(enabled);
   const [open, setOpen] = useState<string | null>(null);
   if (isModuleClosed(error)) return <EmptyState title={MODULE_CLOSED} />;
   return (
@@ -26,8 +26,8 @@ export function Portefeuilles({ enabled = true }: { enabled?: boolean }) {
       <CardContent>
         {isLoading ? (
           <Skeleton className="h-40" />
-        ) : error ? (
-          <p className="text-sm text-danger">{errorMessage(error)}</p>
+        ) : error && !data ? (
+          <LoadError error={error} onRetry={() => void refetch()} />
         ) : (
           <ul className="divide-y divide-border">
             {(data ?? []).map((g) => {

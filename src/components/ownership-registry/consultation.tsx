@@ -15,6 +15,7 @@ import { useToast } from "@/components/ui/toast";
 import { MfaSetupRequired } from "@/components/internal/mfa-gate";
 import { DeclarationReadView } from "./declaration-view";
 import { ErrorNote, PrivateToolNote, RegistryGate, Section, downloadFile } from "./shared";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * Consultation contrôlée par un donneur d'ordres partenaire (Partie F §8 ; Art. 19) : un marché ou un référencement
@@ -145,7 +146,8 @@ function ConsultationSearch({ base }: { base: string }) {
 }
 
 function MyConsultations({ base }: { base: string }) {
-  const { data } = useQuery(consultationsQuery);
+  const { data, isError, error, refetch } = useQuery(consultationsQuery);
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data?.length) return null;
   return (
     <Section title="Mes consultations">
@@ -187,7 +189,9 @@ export function ConsultationPage({ id, base }: { id: string; base: string }) {
       </header>
       <RegistryGate>
         <ConsultationMfaGate>
-          {!meta ? (
+          {list.isError && !list.data ? (
+            <LoadError error={list.error} onRetry={() => void list.refetch()} />
+          ) : !meta ? (
             <Skeleton className="h-40 w-full" />
           ) : !meta.engaged && meta.engagementText ? (
             <Section title="Engagement de confidentialité" description={`Version ${meta.engagementText.version}${meta.engagementText.provisional ? " (texte provisoire)" : ""}. Rien n'est affiché avant votre acceptation.`}>

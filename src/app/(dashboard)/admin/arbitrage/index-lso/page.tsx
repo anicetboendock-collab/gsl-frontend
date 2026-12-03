@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { FieldError, Label, Textarea } from "@/components/ui/form-fields";
 import { Modal } from "@/components/ui/modal";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { AttestationTable } from "@/components/arbitrage/lso-public";
 import { DecisionView } from "@/components/arbitrage/decision-view";
@@ -30,7 +30,7 @@ export default function AdminIndexLsoPage() {
   const { user } = useSession();
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data: state, isLoading } = useIndexActivation();
+  const { data: state, isLoading, error: stateError, refetch: reloadState } = useIndexActivation();
   const preview = useIndexPreview(!!state?.rehearsal);
   const decided = useLsoDecisions("DECIDED");
   const published = useLsoDecisions("PUBLISHED");
@@ -54,7 +54,7 @@ export default function AdminIndexLsoPage() {
   }
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
-  if (!state) return <EmptyState title="État de l'index indisponible" />;
+  if (!state) return <LoadError error={stateError} onRetry={() => void reloadState()} />;
 
   const pending = state.pending;
   const mine = pending && pending.requestedById === user?.id;
@@ -285,8 +285,15 @@ export default function AdminIndexLsoPage() {
 }
 
 function SelectedDecision({ id }: { id: string }) {
-  const { data, isLoading } = useDecision(id);
+  const { data, isLoading, isError, error, refetch } = useDecision(id);
   if (isLoading) return <Skeleton className="mt-4 h-64 w-full" />;
+  if (isError && !data) {
+    return (
+      <div className="mt-4">
+        <LoadError error={error} onRetry={() => void refetch()} />
+      </div>
+    );
+  }
   if (!data) return null;
   return (
     <div className="mt-4">

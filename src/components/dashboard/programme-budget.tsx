@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiClientError, apiClient } from "@/lib/api-client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface BudgetLine {
   label: string;
@@ -29,12 +30,16 @@ const usd = (value: number) => `${new Intl.NumberFormat("fr-FR").format(value).r
  * donateurs, partenaires et autorités validés par la Coordination Générale (403 sinon, message affiché).
  */
 export function ProgrammeBudget() {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["documents-du-programme", "budget"],
     queryFn: async () => (await apiClient.get<Budget>("/documents-du-programme/budget")).data ?? null,
     retry: false,
   });
   if (isLoading) return <Skeleton className="h-48 w-full" />;
+  // Le refus (403) s'explique ci-dessous ; une panne se signale avec « Réessayer ».
+  if (error && !data && !(error instanceof ApiClientError && error.status === 403)) {
+    return <LoadError error={error} onRetry={() => void refetch()} />;
+  }
   if (error || !data) {
     const message =
       error instanceof ApiClientError && error.status === 403

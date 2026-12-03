@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { BookA, ChevronDown, Download, ExternalLink, Wrench } from "lucide-react";
-import { apiClient, errorMessage } from "@/lib/api-client";
+import { apiClient } from "@/lib/api-client";
 import type { DashboardSpace, GlossaryEntry, ToolCard, YourTools } from "@/lib/dashboard";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
 import { Modal } from "@/components/ui/modal";
 import { MesClasseurs } from "@/components/classeurs/mes-classeurs";
+import { LoadError } from "@/components/admin-programme/kit";
 
 // Specification GCL-CLS-2026-01-DEV : profils qui obtiennent un exemplaire numerote du classeur DTI pilote.
 const CLASSEURS_SPACES: DashboardSpace[] = ["etudiant", "chercheur", "professeur", "centre-recherche"];
@@ -134,8 +135,8 @@ export function YourToolsPage({ space }: { space: DashboardSpace }) {
       </div>
     );
   }
-  if (query.error || !query.data) {
-    return <EmptyState title="Rubrique indisponible" description={errorMessage(query.error)} />;
+  if (!query.data) {
+    return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   }
   const data = query.data;
 

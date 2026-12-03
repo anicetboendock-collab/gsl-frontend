@@ -5,11 +5,14 @@ import { XCircle } from "lucide-react";
 import { errorMessage } from "@/lib/api-client";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useSujetsReferentiels } from "@/components/sujets/use-sujets";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Contenu affiché seulement si le module est ouvert (drapeau SUJETS_ENABLED), sinon un message calme. */
 export function SujetsGate({ children }: { children: ReactNode }) {
-  const { data, isLoading } = useSujetsReferentiels();
+  const { data, isLoading, isError, error, refetch } = useSujetsReferentiels();
   if (isLoading) return <Skeleton className="h-40 w-full" />;
+  // Une panne n'est pas un module fermé (404, traduit en `null` par la lecture).
+  if (isError && data === undefined) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data) {
     return (
       <EmptyState

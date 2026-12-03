@@ -197,8 +197,9 @@ export function MesValidationsView({ base }: { base: EspaceSujets }) {
     <SujetsGate>
       <div className="space-y-8">
         <h1 className="font-display text-2xl font-bold">Mes validations et mes sujets</h1>
-        {q.error && <ErrorNote error={q.error} />}
-        {!q.data ? (
+        {q.isError && !q.data ? (
+          <LoadError error={q.error} onRetry={() => void q.refetch()} />
+        ) : !q.data ? (
           <Skeleton className="h-64 w-full" />
         ) : (
           <>
@@ -356,7 +357,7 @@ export function MaValidation({ id, base }: { id: string; base: EspaceSujets }) {
       apiClient.post(`/sujets/espace/validations/${id}/lettre`, { signataireNom: sign.nom, signataireFonction: sign.fonction, confirmation: sign.confirmation, code: sign.code }),
     onSuccess: refresh,
   });
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.isError && !q.data) return <LoadError error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Skeleton className="h-64 w-full" />;
   const v = q.data;
   return (
@@ -498,7 +499,7 @@ export function ConfirmationVersion({ id, base }: { id: string; base: EspaceSuje
       (await apiClient.post<Invitation>(`/sujets/espace/confirmations/${id}`, { reponse, commentaire, affichageId: q.data!.affichage.id })).data!,
     onSuccess: setDone,
   });
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.isError && !q.data) return <LoadError error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Skeleton className="h-64 w-full" />;
   const inv = done ?? q.data.invitation;
   return (
@@ -555,7 +556,7 @@ export function MaProposition({ code, base }: { code: string; base: EspaceSujets
     mutationFn: (decision: "ACCEPTER" | "REFUSER") => apiClient.post(`/sujets/espace/propositions/${encodeURIComponent(code)}/ajustements`, { decision, commentaire }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["sujets", "proposition", code] }),
   });
-  if (q.error) return <ErrorNote error={q.error} />;
+  if (q.isError && !q.data) return <LoadError error={q.error} onRetry={() => void q.refetch()} />;
   if (!q.data) return <Skeleton className="h-64 w-full" />;
   const p = q.data;
   return (

@@ -15,6 +15,7 @@ import { useToast } from "@/components/ui/toast";
 import { DeclarationReadView } from "./declaration-view";
 import { ErrorNote, OtpSignature, OutcomeBadge, PrivateToolNote, RegistryGate, Section, StatusBadge, downloadFile } from "./shared";
 import { DeclarationWizard } from "./wizard";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 function useMyFile() {
   return useQuery({ queryKey: ["propriete-reelle", "mon-dossier"], queryFn: async () => (await apiClient.get<MyFile>("/propriete-reelle/mon-dossier")).data! });
@@ -22,7 +23,8 @@ function useMyFile() {
 
 /** Carte « Propriété réelle » du tableau de bord MPME (Partie F §7). Invisible tant que le module est fermé. */
 export function OwnershipRegistryCard({ base = MPME_BASE }: { base?: string }) {
-  const { data } = useQuery({ queryKey: ["propriete-reelle", "carte"], queryFn: async () => (await apiClient.get<CardData>("/propriete-reelle/carte")).data!, retry: false });
+  const { data, isError, error, refetch } = useQuery({ queryKey: ["propriete-reelle", "carte"], queryFn: async () => (await apiClient.get<CardData>("/propriete-reelle/carte")).data!, retry: false });
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data?.enabled) return null;
   return (
     <Card data-testid="ownership-registry-card">

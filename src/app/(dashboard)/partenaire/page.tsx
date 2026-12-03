@@ -17,6 +17,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import Link from "next/link";
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface GlobalKpis {
   pipeline: {
@@ -44,7 +45,8 @@ function useKpis() {
 }
 
 export default function PartenaireDashboardPage() {
-  const { data: kpis, isLoading } = useKpis();
+  const { data: kpis, isLoading, isError, error, refetch } = useKpis();
+  const failed = isError && !kpis;
 
   const chartData = (kpis?.byGuichet ?? [])
     .filter((row) => row.guichet)
@@ -78,6 +80,8 @@ export default function PartenaireDashboardPage() {
           </p>
         </div>
       </Reveal>
+
+      {failed && <LoadError error={error} onRetry={() => void refetch()} />}
 
       <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
@@ -144,76 +148,78 @@ export default function PartenaireDashboardPage() {
         </RevealItem>
       </RevealGroup>
 
-      <Reveal delay={0.1}>
-        <Card>
-          <CardHeader>
-            <CardTitle>Projets par guichet</CardTitle>
-            <CardDescription>Nombre de projets enregistrés dans chacun des guichets sectoriels.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <Skeleton className="h-80 w-full" />
-            ) : chartData.length === 0 ? (
-              <EmptyState
-                title="Pas encore de données"
-                description="Les projets par guichet apparaîtront ici dès qu'ils seront enregistrés."
-              />
-            ) : (
-              <div style={{ height: Math.max(280, chartData.length * 42) }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart
-                    data={chartData}
-                    layout="vertical"
-                    margin={{ top: 4, right: 32, bottom: 4, left: 4 }}
-                    barCategoryGap={10}
-                  >
-                    <CartesianGrid horizontal={false} stroke="hsl(var(--border))" strokeDasharray="0" />
-                    <XAxis
-                      type="number"
-                      allowDecimals={false}
-                      tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-                      axisLine={{ stroke: "hsl(var(--border))" }}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      type="category"
-                      dataKey="name"
-                      width={170}
-                      tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
-                      axisLine={{ stroke: "hsl(var(--border))" }}
-                      tickLine={false}
-                    />
-                    <Tooltip
-                      cursor={{ fill: "hsl(var(--surface-muted))" }}
-                      content={({ active, payload }) => {
-                        if (!active || !payload?.length) return null;
-                        const first = payload[0];
-                        if (!first) return null;
-                        const row = first.payload as { name: string; code: string; projectsCount: number };
-                        return (
-                          <div className="rounded-lg border border-border bg-surface px-3 py-2 text-xs shadow-lg">
-                            <p className="font-medium text-foreground">{row.name}</p>
-                            <p className="mt-0.5 text-muted-foreground">
-                              {row.projectsCount} projet{row.projectsCount > 1 ? "s" : ""}
-                            </p>
-                          </div>
-                        );
-                      }}
-                    />
-                    <Bar dataKey="projectsCount" fill={BAR_COLOR} radius={[0, 4, 4, 0]} maxBarSize={22}>
-                      <LabelList
-                        dataKey="projectsCount"
-                        position="right"
-                        style={{ fill: "hsl(var(--foreground))", fontSize: 12 }}
+      {!failed && (
+        <Reveal delay={0.1}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Projets par guichet</CardTitle>
+              <CardDescription>Nombre de projets enregistrés dans chacun des guichets sectoriels.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <Skeleton className="h-80 w-full" />
+              ) : chartData.length === 0 ? (
+                <EmptyState
+                  title="Pas encore de données"
+                  description="Les projets par guichet apparaîtront ici dès qu'ils seront enregistrés."
+                />
+              ) : (
+                <div style={{ height: Math.max(280, chartData.length * 42) }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={chartData}
+                      layout="vertical"
+                      margin={{ top: 4, right: 32, bottom: 4, left: 4 }}
+                      barCategoryGap={10}
+                    >
+                      <CartesianGrid horizontal={false} stroke="hsl(var(--border))" strokeDasharray="0" />
+                      <XAxis
+                        type="number"
+                        allowDecimals={false}
+                        tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                        tickLine={false}
                       />
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </Reveal>
+                      <YAxis
+                        type="category"
+                        dataKey="name"
+                        width={170}
+                        tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                        axisLine={{ stroke: "hsl(var(--border))" }}
+                        tickLine={false}
+                      />
+                      <Tooltip
+                        cursor={{ fill: "hsl(var(--surface-muted))" }}
+                        content={({ active, payload }) => {
+                          if (!active || !payload?.length) return null;
+                          const first = payload[0];
+                          if (!first) return null;
+                          const row = first.payload as { name: string; code: string; projectsCount: number };
+                          return (
+                            <div className="rounded-lg border border-border bg-surface px-3 py-2 text-xs shadow-lg">
+                              <p className="font-medium text-foreground">{row.name}</p>
+                              <p className="mt-0.5 text-muted-foreground">
+                                {row.projectsCount} projet{row.projectsCount > 1 ? "s" : ""}
+                              </p>
+                            </div>
+                          );
+                        }}
+                      />
+                      <Bar dataKey="projectsCount" fill={BAR_COLOR} radius={[0, 4, 4, 0]} maxBarSize={22}>
+                        <LabelList
+                          dataKey="projectsCount"
+                          position="right"
+                          style={{ fill: "hsl(var(--foreground))", fontSize: 12 }}
+                        />
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </Reveal>
+      )}
     </div>
   );
 }
@@ -254,8 +260,7 @@ function StatTile({
             </div>
           ) : (
             <p className="mt-0.5 truncate font-display text-2xl font-bold text-foreground">
-              {(value ?? 0).toLocaleString("fr-FR")}
-              {suffix ?? ""}
+              {value == null ? "–" : `${value.toLocaleString("fr-FR")}${suffix ?? ""}`}
             </p>
           )}
         </div>

@@ -34,12 +34,14 @@ import { formatScore, latestEvaluation, toNumber } from "@/lib/arbitrage";
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
 import { OwnershipRegistryCard } from "@/components/ownership-registry/mpme";
 import { ToolsPanel } from "@/components/dashboard/tools-panel";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const BASE = "/tableau-de-bord/pme";
 
 export default function PmeOverviewPage() {
   const { entity, summary, isLoading, error } = useOwnEntity("SME");
-  const { data: grid } = useGrid("IVP");
+  const gridQuery = useGrid("IVP");
+  const { data: grid } = gridQuery;
 
   if (isLoading) {
     return (
@@ -158,7 +160,9 @@ export default function PmeOverviewPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {!latest || !grid || !latest.totalScore ? (
+            {gridQuery.isError && !grid ? (
+              <LoadError error={gridQuery.error} onRetry={() => void gridQuery.refetch()} />
+            ) : !latest || !grid || !latest.totalScore ? (
               <EmptyState
                 title="Pas encore de score"
                 description="Renseignez et soumettez votre auto-évaluation IVP ; le Programme la valide ensuite."

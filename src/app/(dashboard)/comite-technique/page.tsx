@@ -3,24 +3,26 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { errorMessage } from "@/lib/api-client";
 import { AdminHeading } from "@/components/public-forms/admin-kit";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useSujetsEnabled, useSujetsReferentiels } from "@/components/sujets/use-sujets";
 import { dateFr, useFileComite, usd } from "@/components/sujets-comite/api";
 import { PlafondCard } from "@/components/sujets-comite/plafond";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Comité technique (GCL-SPEC-VAL-2026-01 §7.4) : sujets restés sans validation au terme du délai de consultation,
  * examen des preuves et décision motivée. Accès vérifié par l'API (comité ; administration et coordination en lecture).
  */
 export default function ComiteTechniquePage() {
-  const { isLoading: refLoading } = useSujetsReferentiels();
+  const referentiels = useSujetsReferentiels();
+  const { isLoading: refLoading } = referentiels;
   const enabled = useSujetsEnabled();
   const [tous, setTous] = useState(false);
-  const { data, isLoading, error } = useFileComite(tous);
+  const { data, isLoading, error, refetch } = useFileComite(tous);
 
+  if (referentiels.isError && referentiels.data === undefined) return <LoadError error={referentiels.error} onRetry={() => void referentiels.refetch()} />;
   if (!refLoading && !enabled) return <EmptyState title="Module non ouvert" description="Le module des sujets n'est pas encore ouvert." />;
 
   return (
@@ -35,7 +37,7 @@ export default function ComiteTechniquePage() {
         Afficher aussi les sujets dont le délai de consultation court encore
       </label>
       {isLoading && <Skeleton className="h-64" />}
-      {error && <EmptyState title="File indisponible" description={errorMessage(error)} />}
+      {error && !data && <LoadError error={error} onRetry={() => void refetch()} />}
       {data && data.items.length === 0 && (
         <EmptyState title="Aucun sujet à examiner" description="Aucun sujet n'est resté sans validation au terme du délai." />
       )}

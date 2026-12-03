@@ -26,6 +26,7 @@ import { HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { ReadOnlyField, TechnologyStatusBadge } from "@/components/technologies/shared";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 const DECISIONS = [
   { value: "UNDER_REVIEW", label: "Mettre en examen" },
@@ -39,12 +40,12 @@ export function AdminTechnologyDetail() {
   const { id } = useParams<{ id: string }>();
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data: tech, isLoading, isError } = useQuery({
+  const { data: tech, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "technologie", id],
     queryFn: async () => (await apiClient.get<AdminTechnology>(`/admin/technologies/${id}`)).data ?? null,
     enabled: !!id,
   });
-  const { data: candidates } = useQuery({
+  const { data: candidates, isError: candidatesFailed, error: candidatesError, refetch: reloadCandidates } = useQuery({
     queryKey: ["admin", "technologie", id, "candidats"],
     queryFn: async () => (await apiClient.get<CandidateProblem[]>(`/admin/technologies/${id}/verrous-candidats`)).data ?? [],
     enabled: !!id,
@@ -96,7 +97,15 @@ export function AdminTechnologyDetail() {
       </div>
     );
   }
-  if (isError || !tech) {
+  if (isError && !tech && !isRefusal(error)) {
+    return (
+      <div className="space-y-6">
+        {back}
+        <LoadError error={error} onRetry={() => void refetch()} />
+      </div>
+    );
+  }
+  if (!tech) {
     return (
       <div className="space-y-6">
         {back}
@@ -228,6 +237,7 @@ export function AdminTechnologyDetail() {
               )}
               {!closed && (
                 <div className="space-y-3 rounded-xl border border-dashed border-border p-4">
+                  {candidatesFailed && !candidates && <LoadError error={candidatesError} onRetry={() => void reloadCandidates()} />}
                   <div>
                     <Label htmlFor="match-problem">Verrou publié</Label>
                     <Select id="match-problem" value={problemId} onChange={(e) => setProblemId(e.target.value)}>

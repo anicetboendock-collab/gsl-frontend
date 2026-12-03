@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { apiClient } from "@/lib/api-client";
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { ProblemCatalog, ProblemDetailSections, ProblemHeader, type ProblemDetailData } from "@/components/problems/problem-views";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /** Verrous publies (problematiques des entreprises), consultes depuis un tableau de bord (MPME, laboratoire). */
 export function PublishedProblemsPage({ base, title, description }: { base: string; title: string; description: string }) {
@@ -26,7 +27,7 @@ export function PublishedProblemsPage({ base, title, description }: { base: stri
 
 export function PublishedProblemDetailPage({ base }: { base: string }) {
   const { id } = useParams<{ id: string }>();
-  const { data: problem, isLoading, isError } = useQuery({
+  const { data: problem, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["problematique", id],
     queryFn: async () => (await apiClient.get<ProblemDetailData>(`/problematiques/${id}`)).data ?? null,
     enabled: !!id,
@@ -41,7 +42,9 @@ export function PublishedProblemDetailPage({ base }: { base: string }) {
         <div className="flex justify-center py-16">
           <Spinner />
         </div>
-      ) : isError || !problem ? (
+      ) : isError && !problem && !isRefusal(error) ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : !problem ? (
         <EmptyState title="Verrou introuvable" description="Il n'est pas (ou plus) publié." />
       ) : (
         <>

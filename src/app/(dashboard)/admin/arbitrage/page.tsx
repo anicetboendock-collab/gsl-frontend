@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { PageHeader } from "@/components/arbitrage/badges";
 import { useThresholds } from "@/components/arbitrage/queries";
 import { formatScore } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const LINKS = [
   { href: "/admin/arbitrage/grilles", label: "Grilles d'évaluation", description: "IVP, PCL, IAC, IIAC, SIC : consultation et nouvelles versions.", icon: Table2 },
@@ -20,7 +21,7 @@ const LINKS = [
 ];
 
 export default function AdminArbitragePage() {
-  const { data: thresholds } = useThresholds();
+  const { data: thresholds, isError, error, refetch } = useThresholds();
   const t = thresholds?.active;
 
   return (
@@ -45,6 +46,8 @@ export default function AdminArbitragePage() {
           </Link>
         ))}
       </div>
+
+      {isError && !thresholds && <LoadError error={error} onRetry={() => void refetch()} />}
 
       {t && (
         <Card>

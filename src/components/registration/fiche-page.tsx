@@ -32,6 +32,7 @@ import {
 } from "@/lib/registration";
 import { FicheField, FicheNote, REQUIRED_MARK, SectionHeading } from "@/components/registration/fiche-fields";
 import { DocumentLine, FicheAnswers } from "@/components/registration/fiche-summary";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const AUTOSAVE_DELAY_MS = 1200;
 /** Nombre maximal de rubriques manquantes listées dans le récapitulatif d'erreurs. */
@@ -62,7 +63,7 @@ function scrollToTop() {
 
 /** « Ma fiche d'enregistrement » : fiche du profil, brouillon enregistre automatiquement, soumission, decision. */
 export function RegistrationFichePage({ slug }: { slug: FicheSlug }) {
-  const { data, isLoading, isError, error } = useMyFiche(slug);
+  const { data, isLoading, isError, error, refetch } = useMyFiche(slug);
 
   if (isLoading) {
     return (
@@ -80,7 +81,8 @@ export function RegistrationFichePage({ slug }: { slug: FicheSlug }) {
       />
     );
   }
-  if (isError || !data) {
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
+  if (!data) {
     return <EmptyState title="Fiche indisponible" description="Votre fiche d'enregistrement n'a pas pu être chargée. Réessayez plus tard." />;
   }
   const { definition, fiche } = data;

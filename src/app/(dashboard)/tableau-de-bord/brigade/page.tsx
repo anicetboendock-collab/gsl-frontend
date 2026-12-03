@@ -6,8 +6,9 @@ import { apiClient } from "@/lib/api-client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { CampaignStatusBadge, PageHeader } from "@/components/arbitrage/badges";
-import { errorMessage, useCampaigns } from "@/components/arbitrage/queries";
+import { useCampaigns } from "@/components/arbitrage/queries";
 import type { CampaignDetail } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Page web minimale des brigades : la collecte se fait dans l'application
@@ -22,6 +23,8 @@ export default function BrigadePage() {
       queryFn: async () => (await apiClient.get<CampaignDetail>(`/collecte/campagnes/${c.id}`)).data ?? null,
     })),
   });
+
+  const failedDetails = details.filter((q) => q.isError && q.data === undefined);
 
   return (
     <div className="space-y-8">
@@ -52,11 +55,16 @@ export default function BrigadePage() {
           {campaigns.isLoading ? (
             <Skeleton className="h-32 w-full" />
           ) : campaigns.isError ? (
-            <EmptyState title="Campagnes indisponibles" description={errorMessage(campaigns.error)} />
+            <LoadError error={campaigns.error} onRetry={() => void campaigns.refetch()} />
           ) : (campaigns.data ?? []).length === 0 ? (
             <EmptyState title="Aucune campagne ouverte" description="L'administration vous affectera à une campagne avant son ouverture." />
           ) : (
             <ul className="space-y-4">
+              {failedDetails.length > 0 && (
+                <li>
+                  <LoadError error={failedDetails[0]!.error} onRetry={() => failedDetails.forEach((q) => void q.refetch())} />
+                </li>
+              )}
               {campaigns.data!.map((c, i) => {
                 const p = details[i]?.data?.progress;
                 const pct = p ? Math.min(100, Math.round((p.households / Math.max(1, c.minHouseholds)) * 100)) : 0;

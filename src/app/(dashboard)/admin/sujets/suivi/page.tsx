@@ -10,6 +10,7 @@ import { FILTRES_VIDES, type FiltresSuivi } from "@/components/sujets-suivi/api"
 import { AppuisPanel } from "@/components/sujets-suivi/appuis";
 import { ExportButtons, FiltresBar, SuiviTableau } from "@/components/sujets-suivi/suivi-tableau";
 import { IndicateursPanel, PortefeuillesPanel, SynthesePanel, useSynthese } from "@/components/sujets-suivi/synthese";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const ONGLETS = [
   { id: "tableau", label: "Tableau de suivi" },
@@ -26,12 +27,14 @@ type Onglet = (typeof ONGLETS)[number]["id"];
  * sujets de ses guichets).
  */
 export default function SujetsSuiviPage() {
-  const { isLoading } = useSujetsReferentiels();
+  const referentiels = useSujetsReferentiels();
+  const { isLoading } = referentiels;
   const enabled = useSujetsEnabled();
   const [onglet, setOnglet] = useState<Onglet>("tableau");
   const [filtres, setFiltres] = useState<FiltresSuivi>(FILTRES_VIDES);
   const synthese = useSynthese(filtres);
 
+  if (referentiels.isError && referentiels.data === undefined) return <LoadError error={referentiels.error} onRetry={() => void referentiels.refetch()} />;
   if (!isLoading && !enabled) return <EmptyState title="Module non ouvert" description="Le module des sujets n'est pas encore ouvert." />;
 
   return (

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FieldError, HelpText, Label, Textarea } from "@/components/ui/form-fields";
 import { Modal } from "@/components/ui/modal";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
-import { errorMessage } from "@/lib/api-client";
+import { ApiClientError, errorMessage } from "@/lib/api-client";
 import { validateReason } from "@/lib/admin-programme";
 
 /** Briques communes des pages d'administration « gestion du programme » (états de liste, champs, décisions). */
@@ -26,6 +26,14 @@ export function LoadError({ error, onRetry }: { error?: unknown; onRetry?: () =>
       )}
     </div>
   );
+}
+
+/**
+ * Refus de l'API (4xx : module fermé, profil sans accès) : un encart facultatif reste alors masqué.
+ * Une panne (réseau, 5xx), elle, doit être signalée avec `LoadError`.
+ */
+export function isRefusal(error: unknown): boolean {
+  return error instanceof ApiClientError && error.status >= 400 && error.status < 500;
 }
 
 /** Chargement, erreur (avec « Réessayer ») et état vide d'une liste. */

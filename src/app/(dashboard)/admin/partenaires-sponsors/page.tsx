@@ -28,7 +28,7 @@ import { Input, Label, Select } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { FieldError } from "@/components/ui/form-fields";
-import { FormError, QueryState } from "@/components/admin-programme/kit";
+import { FormError, QueryState, LoadError } from "@/components/admin-programme/kit";
 import { hasErrors, validatePartnerDecision, type FieldErrors } from "@/lib/admin-programme";
 import { useToast } from "@/components/ui/toast";
 
@@ -232,10 +232,17 @@ function PaymentDetails({ p }: { p: Partner }) {
 
 function PartnerDetail({ id }: { id: string }) {
   const queryClient = useQueryClient();
-  const { data: p, refetch } = useQuery({
+  const { data: p, isError, error: loadError, refetch } = useQuery({
     queryKey: ["admin", "partenaires-sponsors", "detail", id],
     queryFn: async () => (await apiClient.get<Partner>(`/admin/partenaires-sponsors/${id}`)).data!,
   });
+  if (isError && !p) {
+    return (
+      <div className="p-4">
+        <LoadError error={loadError} onRetry={() => void refetch()} />
+      </div>
+    );
+  }
   if (!p) return <Skeleton className="m-4 h-40" />;
   const refresh = () => {
     void refetch();

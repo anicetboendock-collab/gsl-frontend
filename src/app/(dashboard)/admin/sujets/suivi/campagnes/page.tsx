@@ -7,13 +7,16 @@ import { AdminHeading } from "@/components/public-forms/admin-kit";
 import { EmptyState } from "@/components/ui/misc";
 import { useSujetsEnabled, useSujetsReferentiels } from "@/components/sujets/use-sujets";
 import { CampagneForm, CampagnesListe, useCanManageCampagnes } from "@/components/sujets-suivi/campagnes";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Campagnes d'invitation à valider (GCL-SPEC-VAL-2026-01 §7.2 ; décision Q14 du 8 novembre 2026). */
 export default function CampagnesPage() {
   const router = useRouter();
-  const { isLoading } = useSujetsReferentiels();
+  const referentiels = useSujetsReferentiels();
+  const { isLoading } = referentiels;
   const enabled = useSujetsEnabled();
   const canManage = useCanManageCampagnes();
+  if (referentiels.isError && referentiels.data === undefined) return <LoadError error={referentiels.error} onRetry={() => void referentiels.refetch()} />;
   if (!isLoading && !enabled) return <EmptyState title="Module non ouvert" description="Le module des sujets n'est pas encore ouvert." />;
   return (
     <div className="min-w-0 space-y-6">

@@ -6,6 +6,7 @@ import { SPACE_BASE, type DashboardSpace } from "@/lib/dashboard";
 import { useYourTools } from "@/components/dashboard/your-tools-page";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Section « Outils » de la vue d'ensemble : les outils du profil deja integres a la plateforme (lien direct,
@@ -16,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export function ToolsPanel({ space }: { space: DashboardSpace }) {
   const query = useYourTools(space);
   const tools = (query.data?.cards ?? []).filter((c) => c.integrated);
+  if (query.isError && !query.data) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (!query.data) return null;
   const rubrique = `${SPACE_BASE[space]}/outils`;
   return (

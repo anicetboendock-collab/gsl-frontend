@@ -29,6 +29,7 @@ import { EvidenceUpload } from "./evidence-upload";
 import { FormDialog } from "./form-dialog";
 import { ReasonForm } from "./reason-form";
 import { errorMessage, useEvaluation, useGrid, useThresholds } from "./queries";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 export type WorkspaceMode = "owner" | "regulator" | "auditor";
 
@@ -60,8 +61,8 @@ export function EvaluationWorkspace({
   backHref: string;
   evaluationHref: (id: string) => string;
 }) {
-  const { data: evaluation, isLoading, error } = useEvaluation(evaluationId);
-  const { data: grid, isLoading: gridLoading } = useGrid(evaluation?.gridCode, evaluation?.gridVersion);
+  const { data: evaluation, isLoading, error, refetch } = useEvaluation(evaluationId);
+  const { data: grid, isLoading: gridLoading, error: gridError, refetch: reloadGrid } = useGrid(evaluation?.gridCode, evaluation?.gridVersion);
   const { data: thresholds } = useThresholds();
 
   if (isLoading || gridLoading) {
@@ -73,6 +74,8 @@ export function EvaluationWorkspace({
       </div>
     );
   }
+  if (!evaluation && error && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
+  if (evaluation && !grid && gridError) return <LoadError error={gridError} onRetry={() => void reloadGrid()} />;
   if (!evaluation || !grid) {
     return (
       <EmptyState

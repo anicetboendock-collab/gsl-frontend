@@ -6,7 +6,8 @@ import { ProgrammeBudget } from "@/components/dashboard/programme-budget";
 import type { ReactNode } from "react";
 import { apiClient } from "@/lib/api-client";
 import { Card, CardContent } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export interface ProgrammeDocument {
   code: string;
@@ -54,7 +55,7 @@ export function ProgrammeDocumentsPage({
   /** Note GCL-SITE-2026-11-TRA : budget prévisionnel du Programme (comptes validés seulement, servi par l'API). */
   budget?: boolean;
 }) {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["rubrique", endpoint],
     queryFn: async () =>
       (await apiClient.get<ProgrammeDocument[]>(endpoint)).data ?? [],
@@ -70,13 +71,9 @@ export function ProgrammeDocumentsPage({
         </div>
       </div>
       {budget && <ProgrammeBudget />}
-      {isError && (
-        <EmptyState
-          title="Chargement impossible"
-          description="Réessayez dans quelques instants."
-        />
-      )}
-      {isLoading ? (
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
         <Skeleton className="h-28 w-full" />
       ) : (
         <ul className="space-y-4">

@@ -2,10 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle } from "lucide-react";
-import { apiClient, errorMessage } from "@/lib/api-client";
+import { apiClient } from "@/lib/api-client";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { Skeleton } from "@/components/ui/misc";
 import { filtresQuery } from "./suivi-tableau";
 import {
   STATUT_SUIVI_LABELS,
@@ -18,6 +18,7 @@ import {
   pct,
   usd,
 } from "./api";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export function useSynthese(filtres: FiltresSuivi) {
   return useQuery({
@@ -68,9 +69,9 @@ function Table({ head, rows, testId }: { head: string[]; rows: (string | number)
 
 /** Feuille « Synthèse » du fichier 7, à l'identique (mêmes rubriques, mêmes formules). */
 export function SynthesePanel({ filtres }: { filtres: FiltresSuivi }) {
-  const { data, isLoading, error } = useSynthese(filtres);
+  const { data, isLoading, error, refetch } = useSynthese(filtres);
   if (isLoading) return <Skeleton className="h-64" />;
-  if (error || !data) return <EmptyState title="Synthèse indisponible" description={errorMessage(error)} />;
+  if (!data) return <LoadError error={error} onRetry={() => void refetch()} />;
   return (
     <div className="space-y-6" data-testid="suivi-synthese">
       <Card>
@@ -122,9 +123,9 @@ export function SynthesePanel({ filtres }: { filtres: FiltresSuivi }) {
 
 /** Doc 1 §4.9 : portefeuille de chaque responsable de suivi et état de ses sujets. */
 export function PortefeuillesPanel({ filtres, onSelect }: { filtres: FiltresSuivi; onSelect: (responsableId: string) => void }) {
-  const { data, isLoading, error } = useSynthese(filtres);
+  const { data, isLoading, error, refetch } = useSynthese(filtres);
   if (isLoading) return <Skeleton className="h-48" />;
-  if (error || !data) return <EmptyState title="Portefeuilles indisponibles" description={errorMessage(error)} />;
+  if (!data) return <LoadError error={error} onRetry={() => void refetch()} />;
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="suivi-portefeuilles">
       {data.portefeuilles.map((p) => (
@@ -176,13 +177,13 @@ function Liste({ titre, items }: { titre: string; items: Repartition[] }) {
 
 /** Indicateurs de doc 2 §7.6 (aussi disponibles en JSON : GET /admin/sujets-suivi/indicateurs). */
 export function IndicateursPanel({ filtres }: { filtres: FiltresSuivi }) {
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["sujets-suivi", "indicateurs", filtres],
     queryFn: async () =>
       (await apiClient.get<{ indicateurs: Indicateurs }>(`/admin/sujets-suivi/indicateurs${filtresQuery(filtres)}`)).data?.indicateurs,
   });
   if (isLoading) return <Skeleton className="h-64" />;
-  if (error || !data) return <EmptyState title="Indicateurs indisponibles" description={errorMessage(error)} />;
+  if (!data) return <LoadError error={error} onRetry={() => void refetch()} />;
   const inv = data.invitations;
   return (
     <div className="space-y-6" data-testid="suivi-indicateurs">

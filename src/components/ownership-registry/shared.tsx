@@ -24,6 +24,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export function useRegistryState() {
   return useQuery({
@@ -35,8 +36,9 @@ export function useRegistryState() {
 
 /** Affiche le contenu seulement si le module est ouvert (drapeau OWNERSHIP_REGISTRY_ENABLED). */
 export function RegistryGate({ children }: { children: ReactNode }) {
-  const { data, isLoading } = useRegistryState();
+  const { data, isLoading, isError, error, refetch } = useRegistryState();
   if (isLoading) return <Skeleton className="h-40 w-full" />;
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data?.enabled) {
     return (
       <EmptyState

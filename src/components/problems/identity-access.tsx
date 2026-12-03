@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText, Input, Label } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 interface AccessStatus {
   problemId: string;
@@ -32,7 +33,7 @@ export function IdentityAccessPanel({ problemId }: { problemId: string }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const key = ["problematique", problemId, "acces-identite"];
-  const { data: status } = useQuery({
+  const { data: status, isError, error, refetch } = useQuery({
     queryKey: key,
     queryFn: async () => (await apiClient.get<AccessStatus>(`/problematiques/${problemId}/acces-identite`)).data ?? null,
   });
@@ -41,6 +42,7 @@ export function IdentityAccessPanel({ problemId }: { problemId: string }) {
   const [busy, setBusy] = useState(false);
   const [identity, setIdentity] = useState<RevealedIdentity | null>(null);
 
+  if (isError && !status && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!status || !status.isAnonymous) return null;
 
   async function sign(event: React.FormEvent) {

@@ -5,8 +5,6 @@ import { ArrowRight, PlusCircle } from "lucide-react";
 import { useSession } from "@/hooks/use-session";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/misc";
-import { errorMessage } from "@/lib/api-client";
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
 import { InstitutionTypePanel } from "@/components/admin-v75/institution-type-panel";
 import {
@@ -15,6 +13,7 @@ import {
   StatTile,
   useInstitutionDashboard,
 } from "@/components/dashboard/institution-indicators";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Vue d'ensemble de l'espace « Institutions » (dossier v3.1, Partie C). */
 export default function InstitutionOverviewPage() {
@@ -45,7 +44,7 @@ export default function InstitutionOverviewPage() {
       {query.isLoading ? (
         <InstitutionSkeleton />
       ) : !data ? (
-        <EmptyState title="Indicateurs indisponibles" description={errorMessage(query.error)} />
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : (
         <>
           <section aria-labelledby="mes-verrous" className="space-y-4">

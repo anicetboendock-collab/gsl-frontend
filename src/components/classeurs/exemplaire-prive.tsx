@@ -14,6 +14,7 @@ import { Label, Select } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { DepotResult, EcartsTable } from "@/components/classeurs/ecarts";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Depot d'un fichier (titulaire ou delegataire) ou simple comparaison sans enregistrement (Incubateur, suivi). */
 export function DepotForm({ identifiant, mode, onDone }: { identifiant?: string; mode: "depot" | "comparaison"; onDone?: () => void }) {
@@ -115,6 +116,8 @@ function VersionsCompare({ identifiant, max }: { identifiant: string; max: numbe
       </div>
       {de === a ? (
         <p className="text-sm text-muted-foreground">Choisissez deux versions différentes.</p>
+      ) : query.isError && !query.data ? (
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : query.isLoading ? (
         <Skeleton className="h-24 w-full" />
       ) : (

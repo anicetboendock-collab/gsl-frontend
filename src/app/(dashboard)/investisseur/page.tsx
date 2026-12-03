@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Problem {
   id: string;
@@ -34,7 +35,7 @@ function usePublishedProblems() {
 
 export default function InvestisseurOverviewPage() {
   const { user } = useSession();
-  const { data: problems, isLoading } = usePublishedProblems();
+  const { data: problems, isLoading, isError, error, refetch } = usePublishedProblems();
 
   const investorProfile = user?.investorProfile as { name?: string } | null;
   const displayName = investorProfile?.name || user?.fullName?.split(" ")[0] || "";
@@ -89,7 +90,9 @@ export default function InvestisseurOverviewPage() {
         </div>
       </Reveal>
 
-      {isLoading ? (
+      {isError && !problems ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2">
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />

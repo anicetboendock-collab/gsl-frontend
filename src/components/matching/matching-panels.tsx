@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /** Raisons d'une suggestion : ce qui explique le score (domaine, université, disponibilité...). */
 export function ReasonList({ reasons }: { reasons: MatchingReason[] }) {
@@ -96,8 +97,9 @@ function ProblemSuggestion({ problem, href }: { problem: MatchingProblem; href: 
 
 /** Tableau de bord du candidat : professeur référent, professeurs et guichets suggérés, avec leurs raisons. */
 export function CandidateMatchingPanel({ base }: { base: "/etudiant" | "/chercheur" }) {
-  const { data, isLoading } = useCandidateRecommendations();
+  const { data, isLoading, isError, error, refetch } = useCandidateRecommendations();
   if (isLoading) return <Skeleton className="h-48 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data) return null;
   return (
     <Card data-testid="matching-panel">
@@ -197,8 +199,9 @@ export function CandidateMatchingPanel({ base }: { base: "/etudiant" | "/cherche
 
 /** Catalogue des problématiques : « Recommandé pour vous » (candidat). */
 export function RecommendedProblems({ base }: { base: "/etudiant" | "/chercheur" }) {
-  const { data, isLoading } = useCandidateRecommendations();
+  const { data, isLoading, isError, error, refetch } = useCandidateRecommendations();
   if (isLoading) return <Skeleton className="h-32 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data) return null;
   return (
     <section aria-labelledby="recommended-problems" className="rounded-2xl bg-primary-50/40 p-4 sm:p-5" data-testid="recommended-problems">
@@ -226,11 +229,12 @@ export function RecommendedProblems({ base }: { base: "/etudiant" | "/chercheur"
 
 /** Tableau de bord du professeur : étudiants et chercheurs qui cherchent un encadreur dans ses domaines. */
 export function ProfessorMatchingPanel() {
-  const { data, isLoading } = useProfessorSuggestions();
+  const { data, isLoading, isError, error, refetch } = useProfessorSuggestions();
   const queryClient = useQueryClient();
   const { push } = useToast();
   const [busy, setBusy] = useState<string | null>(null);
   if (isLoading) return <Skeleton className="h-48 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data) return null;
 
   async function signal(id: string) {
@@ -297,8 +301,9 @@ export function ProfessorMatchingPanel() {
 
 /** Problématiques publiées dans les domaines du professeur (« Recommandé pour vous »). */
 export function ProfessorRecommendedProblems() {
-  const { data, isLoading } = useProfessorSuggestions();
+  const { data, isLoading, isError, error, refetch } = useProfessorSuggestions();
   if (isLoading) return <Skeleton className="h-32 w-full" />;
+  if (isError && !data && !isRefusal(error)) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data || data.problems.length === 0) return null;
   return (
     <section aria-labelledby="professor-recommended" className="rounded-2xl bg-primary-50/40 p-4 sm:p-5">

@@ -37,6 +37,7 @@ import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { ErrorNote, IndicatorsPanel, OtpSignature, PrivateToolNote, Section, maskPhone } from "./shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const STEPS: { key: number; label: string }[] = [
   { key: 1, label: "1. Nature" },
@@ -206,6 +207,7 @@ export function DeclarationWizard({ declaration }: { declaration: Detail }) {
   }, [controls.data]);
   const index = STEPS.findIndex((s) => s.key === step);
 
+  if (refs.isError && !refs.data) return <LoadError error={refs.error} onRetry={() => void refs.refetch()} />;
   if (!refs.data) return <Skeleton className="h-96 w-full" />;
   const props = { draft, update, refs: refs.data, controls: controls.data, declaration, subjectId: subject?.id ?? "" };
 

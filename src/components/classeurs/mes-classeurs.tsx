@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/components/ui/toast";
-import { LoadError } from "@/components/admin-programme/kit";
+import { LoadError, isRefusal } from "@/components/admin-programme/kit";
 
 /**
  * « Mes classeurs numérotés » (specification GCL-CLS-2026-01-DEV) : chaque téléchargement depuis le compte reçoit son propre
@@ -47,6 +47,7 @@ export function MesClasseurs() {
     onError: (error) => push({ variant: "error", title: "Délivrance impossible", description: errorMessage(error) }),
   });
 
+  if (outils.isError && !isRefusal(outils.error)) return <LoadError error={outils.error} onRetry={() => void outils.refetch()} />;
   if (!outils.isSuccess || outils.data.length === 0) return null;
   return (
     <Card data-testid="mes-classeurs">

@@ -24,6 +24,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const TRANSITIONS: Record<StatutVersion, { statut: StatutVersion; label: string }[]> = {
   BROUILLON: [{ statut: "PROJET", label: "Passer au statut « projet »" }],
@@ -593,6 +594,8 @@ export default function FicheGestionPage({ params }: { params: Promise<{ id: str
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["documentaire"] });
 
   if (query.isLoading || referentiel.isLoading) return <Skeleton className="h-64 w-full" />;
+  const failed = [query, referentiel].find((q) => q.isError && q.data === undefined);
+  if (failed) return <LoadError error={failed.error} onRetry={() => [query, referentiel].forEach((q) => void q.refetch())} />;
   if (!query.data || !referentiel.data) return <p className="text-sm text-danger">{errorMessage(query.error, "Fiche introuvable.")}</p>;
   const fiche = query.data;
 

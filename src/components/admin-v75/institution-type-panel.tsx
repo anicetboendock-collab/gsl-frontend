@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface InstitutionTypeState {
   institutionType: string | null;
@@ -21,6 +22,7 @@ export function InstitutionTypePanel() {
     queryKey: ["institution-type"],
     queryFn: async () => (await apiClient.get<InstitutionTypeState>("/institution/type")).data,
   });
+  if (query.isError && !query.data) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (!query.data) return null;
   const s = query.data;
   return (

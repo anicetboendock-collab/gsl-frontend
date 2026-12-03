@@ -16,6 +16,7 @@ import {
   isOrcidInvalid,
 } from "@/components/candidate/researcher-profile-logic";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Profil chercheur (GET/PATCH /auth/profil-chercheur) : affiliation et parcours scientifique. */
 interface ResearcherProfile {
@@ -111,7 +112,7 @@ export function ResearcherProfileCard() {
   }, [open]);
 
   const trimmedQuery = centerQuery.trim();
-  const { data: centers } = useQuery({
+  const { data: centers, isError: centersFailed, error: centersError, refetch: reloadCenters } = useQuery({
     queryKey: ["centres-recherche", trimmedQuery],
     queryFn: async () => (await apiClient.get<CenterResult[]>(`/centres-recherche?q=${encodeURIComponent(trimmedQuery)}`)).data ?? [],
     enabled: open && trimmedQuery.length >= 2,
@@ -257,6 +258,11 @@ export function ResearcherProfileCard() {
                         onChange={(e) => setCenterQuery(e.target.value)}
                         autoComplete="off"
                       />
+                      {trimmedQuery.length >= 2 && centersFailed && !centers && (
+                        <div className="mt-2">
+                          <LoadError error={centersError} onRetry={() => void reloadCenters()} />
+                        </div>
+                      )}
                       {trimmedQuery.length >= 2 && centers && (
                         <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
                           {centers.length === 0 ? (

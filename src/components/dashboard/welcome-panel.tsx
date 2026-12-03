@@ -9,6 +9,7 @@ import type { DashboardSpace, PresentationMessage, WelcomeData } from "@/lib/das
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export function useWelcome(space: DashboardSpace) {
   return useQuery({
@@ -80,6 +81,7 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
   }, [data?.firstLogin, space, queryClient]);
 
   if (query.isLoading) return <Skeleton className="h-24 w-full" />;
+  if (query.isError && !data) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (!data) return null;
   const { presentation, welcome: w, short } = data;
 

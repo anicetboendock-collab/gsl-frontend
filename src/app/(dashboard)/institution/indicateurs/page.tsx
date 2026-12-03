@@ -1,8 +1,7 @@
 "use client";
 
-import { EmptyState } from "@/components/ui/misc";
-import { errorMessage } from "@/lib/api-client";
 import { InstitutionSkeleton, NationalIndicators, useInstitutionDashboard } from "@/components/dashboard/institution-indicators";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Indicateurs nationaux du Programme, en donnees agregees (dossier v3.1, Partie C). */
 export default function InstitutionIndicateursPage() {
@@ -21,7 +20,7 @@ export default function InstitutionIndicateursPage() {
       ) : query.data ? (
         <NationalIndicators data={query.data.national} />
       ) : (
-        <EmptyState title="Indicateurs indisponibles" description={errorMessage(query.error)} />
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       )}
     </div>
   );

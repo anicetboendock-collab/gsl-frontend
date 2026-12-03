@@ -33,6 +33,7 @@ import { Input, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const PAGE_SIZE = 24;
 
@@ -295,7 +296,7 @@ export function SujetsDashboard({ espace, title, intro }: { espace: Espace; titl
   const [term, setTerm] = useState("");
   const [page, setPage] = useState(1);
   const [guichet, setGuichet] = useState("");
-  const { data, isLoading, error } = useRoutage(espace, { elargir, q: term, guichet, page, pageSize: PAGE_SIZE });
+  const { data, isLoading, error, refetch } = useRoutage(espace, { elargir, q: term, guichet, page, pageSize: PAGE_SIZE });
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["sujets-routage", espace] });
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -371,8 +372,8 @@ export function SujetsDashboard({ espace, title, intro }: { espace: Espace; titl
                 </li>
               ))}
             </ul>
-          ) : error ? (
-            <EmptyState title="Chargement impossible" description={errorMessage(error)} />
+          ) : error && !data ? (
+            <LoadError error={error} onRetry={() => void refetch()} />
           ) : !data || data.items.length === 0 ? (
             <EmptyState
               title="Aucun sujet proposé pour le moment"

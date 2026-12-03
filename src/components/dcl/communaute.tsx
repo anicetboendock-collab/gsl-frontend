@@ -963,6 +963,7 @@ export function CommunityResources({ id }: { id: string }) {
   return (
     <div className="min-w-0 space-y-6">
       <PageTitle title={`Ressources · ${dash.data?.libelles.kit ?? "Kit Foi et Prospérité"}`} />
+      <ErrorNote error={dash.error} onRetry={() => void dash.refetch()} />
       <Block title="Guide du mois">
         {guide.isLoading ? (
           <Loading />

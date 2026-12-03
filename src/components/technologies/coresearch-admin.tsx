@@ -174,7 +174,7 @@ function CreateBinomeCard() {
     return () => clearTimeout(t);
   }, [query]);
 
-  const { data: technologies } = useQuery({
+  const { data: technologies, isError: technologiesFailed, error: technologiesError, refetch: reloadTechnologies } = useQuery({
     queryKey: ["admin", "technologies", "MATCHED"],
     queryFn: async () => (await apiClient.get<AdminTechnologyItem[]>("/admin/technologies?status=MATCHED")).data ?? [],
   });
@@ -183,7 +183,7 @@ function CreateBinomeCard() {
     queryFn: async () => (await apiClient.get<AdminTechnology>(`/admin/technologies/${technologyId}`)).data ?? null,
     enabled: !!technologyId,
   });
-  const { data: candidates, isFetching } = useQuery({
+  const { data: candidates, isFetching, isError: candidatesFailed, error: candidatesError, refetch: reloadCandidates } = useQuery({
     queryKey: ["admin", "binomes", "candidats", debounced],
     queryFn: async () => (await apiClient.get<CandidateSearchItem[]>(`/admin/co-research/candidats?q=${encodeURIComponent(debounced)}`)).data ?? [],
     enabled: debounced.length >= 2,
@@ -229,7 +229,13 @@ function CreateBinomeCard() {
                 </option>
               ))}
             </Select>
-            {(technologies ?? []).length === 0 && <HelpText>Aucune technologie appariée (rapport d&apos;appariement publié) pour le moment.</HelpText>}
+            {technologiesFailed && !technologies ? (
+              <div className="mt-2">
+                <LoadError error={technologiesError} onRetry={() => void reloadTechnologies()} />
+              </div>
+            ) : (
+              (technologies ?? []).length === 0 && <HelpText>Aucune technologie appariée (rapport d&apos;appariement publié) pour le moment.</HelpText>
+            )}
           </div>
           <div>
             <Label htmlFor="binome-problem">Verrou (sourcing)</Label>
@@ -255,7 +261,8 @@ function CreateBinomeCard() {
               onChange={(e) => setQuery(e.target.value)}
             />
             {isFetching && <Spinner />}
-            {debounced.length >= 2 && !isFetching && (candidates ?? []).length === 0 && (
+            {candidatesFailed && !isFetching && <LoadError error={candidatesError} onRetry={() => void reloadCandidates()} />}
+            {debounced.length >= 2 && !isFetching && !candidatesFailed && (candidates ?? []).length === 0 && (
               <p className="text-sm text-muted-foreground">Aucun compte étudiant ou chercheur actif ne correspond.</p>
             )}
             <ul className="max-h-64 space-y-1 overflow-y-auto">
