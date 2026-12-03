@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 import { CELLULE_ECOUTE, ECOUTE_PAGE_PATH } from "@/lib/ecoute";
-import { SideIllustration } from "@/components/public/visuels";
 
 /**
  * « À la une » de la page d'accueil (demande du client du 19 novembre 2026 : Elle Fournit et la santé mentale
@@ -20,14 +19,14 @@ export function HomeALaUne() {
 
     {/* Section introduction */}
     <header className="mb-9 flex flex-col gap-3 sm:mb-11">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-rdc-sky">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
         Actualités & initiatives
       </p>
 
       <div className="max-w-2xl">
         <h2
           id="actualites-titre"
-          className="font-display text-3xl font-bold tracking-tight text-rdc-charcoal sm:text-4xl"
+          className="font-display text-3xl font-bold tracking-tight text-heading sm:text-4xl"
         >
           À la une
         </h2>
@@ -146,7 +145,7 @@ export function HomeALaUne() {
 
         {/* Service header */}
         <div className="flex items-center gap-3 border-b border-border px-6 py-5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rdc-sky/10 text-rdc-sky">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <HeartHandshake aria-hidden className="h-5 w-5" />
           </div>
 
@@ -164,7 +163,7 @@ export function HomeALaUne() {
         {/* Service content */}
         <div className="flex flex-1 flex-col p-6">
 
-          <p className="text-xs font-semibold uppercase tracking-wider text-rdc-sky">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             Votre bien-être compte
           </p>
 
@@ -185,7 +184,7 @@ export function HomeALaUne() {
           </p>
 
           {/* Availability */}
-          <div className="mt-7 border-l-2 border-rdc-sky bg-surface-muted px-4 py-4">
+          <div className="mt-7 border-l-2 border-primary bg-surface-muted px-4 py-4">
             <p className="text-xs font-semibold text-muted-foreground">
               Disponibilité
             </p>

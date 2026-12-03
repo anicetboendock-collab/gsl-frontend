@@ -1,5 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -24,9 +23,8 @@
   --gcl-yellow: #F0C000;
   --gcl-yellow-light: #FFF5CC;
 
-  /* Typography */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Typographie : `--font-sans` (Public Sans) et `--font-display` (Lora) sont posées par next/font sur <html>
+     (src/app/layout.tsx), polices auto-hébergées. Ne pas les redéfinir ici. */
 
   /* Base */
   --background: 48 38% 94%;        /* ← was 48 100% 98% — warm cream, no glare */
@@ -58,6 +56,9 @@
   /* Focus */
   --ring: 214 100% 36.1%;
 
+  /* Voile derrière les modales */
+  --overlay: 0 0% 0%;
+
   /* Public Website Tokens */
   --heading: 214 100% 36.1%;
   --kicker: 0 100% 36.1%;
@@ -86,6 +87,7 @@
   --shadow-sm: 0 2px 8px rgba(15, 35, 65, 0.05);
   --shadow-md: 0 8px 24px rgba(15, 35, 65, 0.08);
   --shadow-lg: 0 16px 40px rgba(15, 35, 65, 0.10);
+  --shadow-footer: 0 -4px 12px -8px rgba(0, 0, 0, 0.25);
 
   /* TCO Chart Colors */
   --tco-navy: #1f3864;
@@ -266,7 +268,7 @@
   h6 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.01em;
 
     text-wrap: balance;
     overflow-wrap: break-word;
@@ -301,12 +303,12 @@
 .font-display {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 .dashboard-type .font-display {
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 .section-kicker {

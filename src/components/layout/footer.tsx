@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
 import { ManageCookiesButton } from "@/components/cookies/manage-cookies-button";
-import { LatticeCorner, PatternStrip } from "@/components/public/illustrations";
 import { GclLogo } from "@/components/layout/gcl-logo";
 import { CELLULE_ECOUTE, ECOUTE_PAGE_PATH } from "@/lib/ecoute";
 

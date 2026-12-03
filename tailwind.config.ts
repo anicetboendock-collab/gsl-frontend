@@ -61,6 +61,9 @@ const config: Config = {
 
         input: "hsl(var(--input))",
 
+        /* Voile derrière les modales */
+        overlay: "hsl(var(--overlay) / <alpha-value>)",
+
         /* =====================================
            PRIMARY - GCL BLUE
            ===================================== */
@@ -237,6 +240,7 @@ const config: Config = {
         sm: "var(--shadow-sm)",
         md: "var(--shadow-md)",
         lg: "var(--shadow-lg)",
+        footer: "var(--shadow-footer)",
       },
 
       /* =====================================
@@ -245,15 +249,15 @@ const config: Config = {
 
       fontFamily: {
         sans: [
-          "var(--font-sans)",
+          "var(--font-sans, ui-sans-serif)",
           "system-ui",
           "sans-serif",
         ],
 
         display: [
-          "var(--font-display)",
-          "system-ui",
-          "sans-serif",
+          "var(--font-display, ui-serif)",
+          "Georgia",
+          "serif",
         ],
       },
 

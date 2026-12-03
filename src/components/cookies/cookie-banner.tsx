@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { focusTopModal } from "@/components/ui/modal-stack";
 import {
   COOKIE_PREFERENCES_EVENT,
   type CookieConsentChoice,
@@ -19,6 +20,9 @@ import {
  * - Non modal : la page reste utilisable ; place en tete du document pour etre atteint en
  *   premier au clavier ; apres le choix, le focus passe au contenu principal.
  * - Aucun cookie de mesure d'audience n'est depose, quel que soit le choix.
+ * - Compatible avec les modales (pages d'authentification) : sa hauteur est publiee dans
+ *   `--cookie-banner-height` pour que la modale s'arrete au-dessus, et `data-modal-companion` l'inclut dans le
+ *   piege de focus.
  */
 export function CookieBanner({ initiallyOpen }: { initiallyOpen: boolean }) {
   const [open, setOpen] = useState(initiallyOpen);
@@ -36,9 +40,25 @@ export function CookieBanner({ initiallyOpen }: { initiallyOpen: boolean }) {
     return () => window.removeEventListener(COOKIE_PREFERENCES_EVENT, reopen);
   }, []);
 
+  useEffect(() => {
+    const region = regionRef.current;
+    if (!open || !region) return;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--cookie-banner-height", `${region.offsetHeight}px`);
+    publish();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(publish);
+    observer?.observe(region);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--cookie-banner-height");
+    };
+  }, [open]);
+
   function choose(choice: CookieConsentChoice) {
     writeCookieConsent(choice);
     setOpen(false);
+    // Une modale ouverte garde le focus ; sinon il passe au contenu principal.
+    if (focusTopModal()) return;
     const main = document.querySelector<HTMLElement>("main, [role='main']");
     if (main) {
       if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
@@ -56,6 +76,7 @@ export function CookieBanner({ initiallyOpen }: { initiallyOpen: boolean }) {
       aria-describedby={descriptionId}
       tabIndex={-1}
       data-testid="cookie-banner"
+      data-modal-companion=""
       className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur focus:outline-none print:hidden"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-6 sm:px-6">

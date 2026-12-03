@@ -70,7 +70,7 @@ export function FieldError({ message, id }: { message?: string; id?: string }) {
     <p id={id} role="alert" className="mt-1 flex items-start gap-1 text-sm text-danger">
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
       <span>
-        <span className="sr-only">Error: </span>
+        <span className="sr-only">Erreur : </span>
         {message}
       </span>
     </p>

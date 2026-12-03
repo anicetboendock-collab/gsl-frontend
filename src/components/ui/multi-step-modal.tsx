@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Modal, type ModalProps } from "@/components/ui/modal";
+import { FIELDS, isEnterSubmitTarget } from "@/components/ui/modal-stack";
 import { cn } from "@/lib/cn";
 
 export interface ModalStep {
@@ -36,6 +37,8 @@ export interface MultiStepModalProps extends Omit<ModalProps, "children" | "foot
  * Toutes les étapes restent montées (les non actives sont seulement masquées) : la saisie est
  * conservée en naviguant, et les champs masqués ne reçoivent pas le focus.
  * Une seule étape ? Le composant se comporte comme une modale simple avec « Envoyer ».
+ * Entrée dans un champ d'une ligne vaut « Suivant » / « Envoyer ».
+ * À plusieurs étapes, fermer après une saisie demande confirmation (`guardUnsaved={false}` pour s'en passer).
  */
 export function MultiStepModal({
   steps,
@@ -45,11 +48,17 @@ export function MultiStepModal({
   success,
   open,
   onClose,
+  guardUnsaved = steps.length > 1,
+  unsavedChanges,
   ...modalProps
 }: MultiStepModalProps) {
   const [index, setIndex] = useState(0);
   const [checking, setChecking] = useState(false);
   const reduceMotion = useReducedMotion();
+  const stepsRef = useRef<HTMLDivElement>(null);
+  // Verrou immédiat (l'état React n'est pas encore à jour entre deux frappes) : jamais deux envois.
+  const runningRef = useRef(false);
+  const shownIndexRef = useRef(0);
 
   // Une modale rouverte repart de la première étape.
   useEffect(() => {
@@ -70,42 +79,76 @@ export function MultiStepModal({
     }
   }
 
-  async function next() {
-    if (await runValidation()) setIndex((i) => Math.min(i + 1, steps.length - 1));
+  async function advance() {
+    if (runningRef.current || submitting) return;
+    runningRef.current = true;
+    try {
+      if (!(await runValidation())) return;
+      if (last) await onSubmit();
+      else setIndex((i) => Math.min(i + 1, steps.length - 1));
+    } finally {
+      runningRef.current = false;
+    }
   }
 
-  async function submit() {
-    if (await runValidation()) await onSubmit();
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Enter" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+    if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+    // Les touches d'une modale empilée remontent jusqu'ici : elles ne concernent pas ce formulaire.
+    if (!event.currentTarget.contains(event.target as Node) || !isEnterSubmitTarget(event.target)) return;
+    event.preventDefault();
+    if (!event.repeat) void advance();
   }
 
-  const footer = success ? (
-    <Button type="button" onClick={onClose}>
-      Fermer
-    </Button>
-  ) : (
-    <>
-      {index > 0 && (
-        <Button type="button" variant="outline" onClick={() => setIndex((i) => i - 1)} disabled={busy}>
-          Précédent
-        </Button>
-      )}
-      <Button type="button" variant="ghost" onClick={onClose} disabled={busy} className="text-muted-foreground">
-        Annuler
+  // Changement d'étape : si le champ ou le bouton actif a disparu, le focus va au premier champ de la nouvelle étape.
+  useEffect(() => {
+    if (shownIndexRef.current === index) return;
+    shownIndexRef.current = index;
+    const container = stepsRef.current;
+    const active = document.activeElement;
+    if (!container || (active && active !== document.body && !active.closest("section[hidden]"))) return;
+    const section = container.querySelector<HTMLElement>("section:not([hidden])");
+    (section?.querySelector<HTMLElement>(FIELDS) ?? container.closest<HTMLElement>('[role="dialog"]'))?.focus();
+  }, [index]);
+
+  const footer = (requestClose: () => void) =>
+    success ? (
+      <Button type="button" onClick={onClose}>
+        Fermer
       </Button>
-      {last ? (
-        <Button type="button" onClick={submit} loading={busy} className="sm:min-w-32">
-          {submitLabel}
+    ) : (
+      <>
+        {index > 0 && (
+          <Button type="button" variant="outline" onClick={() => setIndex((i) => i - 1)} disabled={busy}>
+            Précédent
+          </Button>
+        )}
+        <Button type="button" variant="ghost" onClick={requestClose} disabled={busy} className="text-muted-foreground">
+          Annuler
         </Button>
-      ) : (
-        <Button type="button" onClick={next} loading={busy} className="sm:min-w-32">
-          Suivant
-        </Button>
-      )}
-    </>
-  );
+        {last ? (
+          // Clés distinctes : « Suivant » ne devient pas « Envoyer » sous le doigt (Entrée maintenue, double clic).
+          <Button key="submit" type="button" onClick={() => void advance()} loading={busy} className="sm:min-w-32">
+            {submitLabel}
+          </Button>
+        ) : (
+          <Button key="next" type="button" onClick={() => void advance()} loading={busy} className="sm:min-w-32">
+            Suivant
+          </Button>
+        )}
+      </>
+    );
 
   return (
-    <Modal open={open} onClose={onClose} locked={submitting} footer={footer} {...modalProps}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      locked={submitting}
+      footer={footer}
+      guardUnsaved={!success && guardUnsaved}
+      unsavedChanges={success ? undefined : unsavedChanges}
+      {...modalProps}
+    >
       {success ?? (
         <>
           {steps.length > 1 && (
@@ -173,18 +216,20 @@ export function MultiStepModal({
               </ol>
             </nav>
           )}
-          {steps.map((step, i) => (
-            <motion.section
-              key={step.id}
-              hidden={i !== index}
-              aria-label={step.label}
-              initial={false}
-              animate={i === index ? { opacity: 1, x: 0 } : { opacity: 0, x: reduceMotion ? 0 : 12 }}
-              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
-            >
-              {step.content}
-            </motion.section>
-          ))}
+          <div ref={stepsRef} onKeyDown={onKeyDown}>
+            {steps.map((step, i) => (
+              <motion.section
+                key={step.id}
+                hidden={i !== index}
+                aria-label={step.label}
+                initial={false}
+                animate={i === index ? { opacity: 1, x: 0 } : { opacity: 0, x: reduceMotion ? 0 : 12 }}
+                transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+              >
+                {step.content}
+              </motion.section>
+            ))}
+          </div>
           {steps.length > 1 && (
             <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
               Prenez votre temps : vos réponses sont conservées si vous revenez en arrière.
