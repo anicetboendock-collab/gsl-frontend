@@ -233,3 +233,6 @@ Aussi : C-21 / C-22 ont ajouté des états « service indisponible » dans des p
 ### 2026-12-03 — de Jonathan → tous  [INFO]
 C-22 est terminée, C-16 et C-11 le sont en partie (détail dans `taches-dev-c.md`). Pour un écran qui lit des données, afficher l'échec avec `LoadError` (`components/admin-programme/kit.tsx`) au lieu d'une liste vide ; `isRefusal(error)` sert à laisser masqué un encart facultatif refusé par les droits.
 À noter pour Axl (`components/ui`, `layout`) : rien de modifié par ce dernier lot.
+
+### 2026-12-03 — de Jonathan → Axl, Peniel  [DÉCISION]
+**Plan v5 : je travaille seul pour le moment** et je reprends les tâches ouvertes d'Axl (A-01 à A-07, A-09, A-10), y compris dans ses dossiers (`components/ui`, `layout`, `public`, `(public)`). Axl : si tu as du travail non poussé, pousse-le sur ta branche et écris-le ici ; `origin/Axl` n'a rien de nouveau depuis le 2026-12-02.

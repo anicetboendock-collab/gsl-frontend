@@ -1,5 +1,7 @@
 # Tâches dev-a — Axl
 
+> **Plan v5 (2026-12-03) : toutes les tâches ouvertes ci-dessous sont reprises par Jonathan**, qui travaille seul pour le moment. Elles restent suivies dans ce fichier. Axl : avant de reprendre, lis `MESSAGES.md` et fais `git fetch && git merge origin/main`.
+
 **Plan du 2026-12-02 (v3).** Domaine front : site public, design system, guichets, événements, anglais / chinois, accessibilité, performance, puis espaces investisseur, partenaire, institution et détenteur de technologie.
 Branche : `Axl` · Messages : [MESSAGES.md](./MESSAGES.md)
 
