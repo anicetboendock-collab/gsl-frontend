@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Kicker, PageHero } from "@/components/public/ui";
 import { ExternalLink, HeartHandshake, MapPin, ShieldAlert, UserCheck } from "lucide-react";
@@ -8,11 +9,12 @@ import { PARTNERS_CONTACT, SPONSORING_CONTACT } from "@/components/public/contac
 import { CelluleEcouteBoutons } from "@/components/public/ecoute-blocks";
 import { CELLULE_ECOUTE, ECOUTE_PAGE_PATH } from "@/lib/ecoute";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Une question, un projet, un partenariat ? Écrivez à Génération Contenu Local : contact@generationcontenulocal.cd, +243 82 999 0005, Boulevard Sendwe n° 5058, Kalamu, Kinshasa.",
-};
+  path: "/contact",
+});
 
 // Carte : la CSP interdit les iframes et scripts tiers ; lien vers OpenStreetMap, ouvert dans un nouvel onglet.
 const MAP_URL = "https://www.openstreetmap.org/search?query=Boulevard%20Sendwe%2C%20Kalamu%2C%20Kinshasa";

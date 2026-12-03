@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Container } from "@/components/ui/misc";
 import { SideIllustration } from "@/components/public/visuels";
 import { ReferenceResult, loadReference } from "@/components/verification/reference-result";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Vérifier un document",
   description:
     "Vérifiez l'authenticité d'un document publié par l'Incubateur Génération Contenu Local à l'aide de son numéro (QR code ou code-barres).",
-};
+  path: "/verification",
+});
 
 export const dynamic = "force-dynamic";
 

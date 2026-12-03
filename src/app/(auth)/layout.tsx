@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PatternStrip } from "@/components/public/illustrations";
 import HeroScene from "@/components/public/hero-scenes";
 import { GclLogo } from "@/components/layout/gcl-logo";
+
+/**
+ * Connexion, inscription et liens a jeton (reinitialisation, verification du courriel) : jamais indexes. Un robot qui suit
+ * un lien vers un espace prive est renvoye par le middleware sur /connexion, donc sur une page elle aussi non indexee.
+ */
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 /** Pages d'authentification : formulaire sur papier, panneau bleu logo a motifs sur grand ecran. */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {

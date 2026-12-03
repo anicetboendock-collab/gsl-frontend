@@ -1,23 +1,38 @@
 import type { Metadata } from "next";
+import { EF_PATHS, efLanguages, type EfPage } from "@/lib/elle-fournit-public";
+
+/**
+ * Pages publiques traduites : alternatives hreflang de chaque groupe, francais par defaut (x-default).
+ * Source unique des balises <link rel="alternate"> et du sitemap : ajouter ici toute nouvelle page /en ou /zh.
+ */
+export const TRANSLATED_PAGES: Record<string, string>[] = [
+  { fr: "/guichet-international", en: "/en/international-desk", "x-default": "/guichet-international" },
+  { fr: "/guichet-brevets", en: "/en/guichet-brevets", "x-default": "/guichet-brevets" },
+  ...(Object.keys(EF_PATHS.fr) as EfPage[]).map(efLanguages),
+];
+
+/** Alternatives de langue de la page `path`, ou undefined si elle n'existe qu'en francais. */
+export function languageAlternates(path: string): Record<string, string> | undefined {
+  return TRANSLATED_PAGES.find((group) => Object.values(group).includes(path));
+}
 
 /**
  * Metadonnees d'une page publique : titre tire du H1, description tiree de l'accroche
- * ou de l'introduction de la fiche (dossier des contenus v1.8), adresse canonique.
- * Next.js les place toujours dans l'en-tete HTML (<head>).
+ * ou de l'introduction de la fiche (dossier des contenus v1.8), adresse canonique et,
+ * pour une page traduite, alternatives hreflang. Next.js les place toujours dans l'en-tete HTML (<head>).
  */
 export function pageMetadata({
   title,
   description,
   path,
   locale = "fr_CD",
-  languages,
 }: {
   title: string;
   description: string;
   path: string;
   locale?: string;
-  languages?: Record<string, string>;
 }): Metadata {
+  const languages = languageAlternates(path);
   return {
     title,
     description,

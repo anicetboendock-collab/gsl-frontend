@@ -8,7 +8,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Votre technologie a fait ses preuves ailleurs. Faites-la produire au Congo : le Guichet international relie les détenteurs de technologies éprouvées aux besoins réels des industriels congolais.",
   path: "/guichet-international",
-  languages: { fr: "/guichet-international", en: "/en/international-desk" },
 });
 
 export default function GuichetInternationalPage() {

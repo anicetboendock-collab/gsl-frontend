@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import {
   EF_OG_LOCALE,
   EF_PATHS,
-  efLanguages,
   type EfLang,
   type EfPage,
 } from "@/lib/elle-fournit-public";
@@ -17,6 +16,5 @@ export function elleFournitMetadata(lang: EfLang, page: EfPage): Metadata {
     description: meta.description,
     path: EF_PATHS[lang][page],
     locale: EF_OG_LOCALE[lang],
-    languages: efLanguages(page),
   });
 }

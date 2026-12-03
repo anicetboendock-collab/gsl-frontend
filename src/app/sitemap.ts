@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { PUBLIC_ROUTES } from "@/lib/seo";
+import { PUBLIC_ROUTES, languageAlternates } from "@/lib/seo";
 import { ECOUTE_PAGE_PATH } from "@/lib/ecoute";
 import { AGENDA_PAGES } from "@/lib/agenda-programme";
 import { EF_PUBLIC_ROUTES } from "@/lib/elle-fournit-public";
@@ -71,9 +71,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(await sujetRoutes()), // Lot 1
     ...(await articleRoutes()),
   ];
-  return routes.map((path) => ({
-    url: `${base}${path === "/" ? "" : path}`,
-    changeFrequency: path === "/appels-d-offres" || path === "/carrieres" || path === "/agenda" || path === "/verrous" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : 0.7,
-  }));
+  const absolute = (path: string) => `${base}${path === "/" ? "" : path}`;
+  return routes.map((path) => {
+    // Pages traduites : memes alternatives hreflang que les balises <link> de la page.
+    const languages = languageAlternates(path);
+    return {
+      url: absolute(path),
+      changeFrequency: path === "/appels-d-offres" || path === "/carrieres" || path === "/agenda" || path === "/verrous" ? "weekly" : "monthly",
+      priority: path === "/" ? 1 : 0.7,
+      ...(languages
+        ? { alternates: { languages: Object.fromEntries(Object.entries(languages).map(([lang, to]) => [lang, absolute(to)])) } }
+        : {}),
+    };
+  });
 }

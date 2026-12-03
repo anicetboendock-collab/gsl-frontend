@@ -9,7 +9,6 @@ export const metadata: Metadata = pageMetadata({
     "Your technology has proven itself elsewhere. Have it manufactured in the Congo: the International Desk connects holders of proven technologies with the real needs of Congolese industry.",
   path: "/en/international-desk",
   locale: "en_GB",
-  languages: { fr: "/guichet-international", en: "/en/international-desk" },
 });
 
 export default function InternationalDeskPage() {

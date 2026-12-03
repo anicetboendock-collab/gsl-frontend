@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/misc";
 import { SideIllustration } from "@/components/public/visuels";
 import { VerificationForm } from "@/components/dashboard/verification-form";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Vérifier une attestation",
   description: "Vérifiez l'authenticité d'un document délivré par l'Incubateur Génération Contenu Local à l'aide de son code de vérification.",
-};
+  path: "/verifier",
+});
 
 /**
  * Types de documents vérifiables (note GCL-SITE-2026-11-COR, section 7), dans l'ordre de la note. Chaque ligne indique
