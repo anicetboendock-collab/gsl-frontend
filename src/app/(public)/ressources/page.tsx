@@ -22,6 +22,7 @@ import {
   type ResourceLink,
 } from "@/components/public/resources-library";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * Fiche B21 « Ressources à télécharger » du dossier complet développeur v7.5 (menu Ressources ; pied de page) :
@@ -102,11 +103,11 @@ function infographicLinks(name: InfographicName): ResourceLink[] {
   });
 }
 
-async function loadGuichets(): Promise<GuichetSummary[]> {
+async function loadGuichets(): Promise<GuichetSummary[] | null> {
   try {
     return await serverApi<GuichetSummary[]>("/guichets");
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -225,7 +226,10 @@ export default async function RessourcesPage() {
     id: category.id,
     title: category.title,
     label: category.label,
-    rows: RESOURCE_ENTRIES.filter((entry) => entry.category === category.id).map((entry) => resolveEntry(entry, guichets, packAvailable)),
+    // API injoignable : les fiches des TDR sont retirées plutôt qu'annoncées « À paraître ».
+    rows: RESOURCE_ENTRIES.filter((entry) => entry.category === category.id && (guichets || entry.source.kind !== "tdr")).map((entry) =>
+      resolveEntry(entry, guichets ?? [], packAvailable),
+    ),
   }));
 
   return (
@@ -256,6 +260,9 @@ export default async function RessourcesPage() {
 
       <section className="py-16 sm:py-20" aria-label="Bibliothèque des documents">
         <div className="container">
+          {!guichets && (
+            <ServiceUnavailable className="mb-8">Les termes de référence (TDR) des guichets sont momentanément indisponibles.</ServiceUnavailable>
+          )}
           <ResourcesLibrary groups={groups} />
         </div>
       </section>

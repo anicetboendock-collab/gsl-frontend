@@ -9,6 +9,7 @@ import { CtaLink, CtaRow, H3, PageHero, Prose, Section } from "@/components/publ
 import { EventList } from "@/components/public/event-list";
 import { SponsoringContact } from "@/components/public/contact-blocks";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /** Fiche B10 « Agenda des événements » du dossier développeur v7.5. */
 export const metadata: Metadata = pageMetadata({
@@ -157,11 +158,16 @@ export default async function AgendaPage({ searchParams }: Props) {
             Filtrer
           </button>
         </form>
-        <EventList
-          events={notProgrammed(upcoming.events)}
-          programmed={programmedUpcoming.events}
-          emptyText="Les prochaines dates seront annoncées ici."
-        />
+        {upcoming.indisponible && (
+          <ServiceUnavailable className="mb-6">L&apos;agenda des événements est momentanément incomplet.</ServiceUnavailable>
+        )}
+        {(!upcoming.indisponible || programmedUpcoming.events.length > 0) && (
+          <EventList
+            events={notProgrammed(upcoming.events)}
+            programmed={programmedUpcoming.events}
+            emptyText="Les prochaines dates seront annoncées ici."
+          />
+        )}
         <CtaRow className="mt-8">
           <CtaLink href={demandeInvitationHref()}>Demander une invitation</CtaLink>
           <CtaLink href={FORMS.newsletterAgenda} variant="outline">
@@ -201,6 +207,9 @@ export default async function AgendaPage({ searchParams }: Props) {
             annoncés.
           </p>
         </Prose>
+        {past?.indisponible && (
+          <ServiceUnavailable className="mt-6">Les archives des événements sont momentanément indisponibles.</ServiceUnavailable>
+        )}
         {past && past.events.length + (programmedPast?.events.length ?? 0) > 0 && (
           <div className="mt-6">
             <EventList events={notProgrammed(past.events)} programmed={programmedPast?.events} order="desc" emptyText="" />

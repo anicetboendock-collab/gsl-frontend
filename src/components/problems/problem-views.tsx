@@ -11,6 +11,7 @@ import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Problematiques publiees (catalogue public : PUBLISHED + PUBLIC, guichet non sensible),
@@ -160,7 +161,7 @@ export function ProblemCatalog({
   initialGuichetId?: string;
   emptyDescription: string;
 }) {
-  const { data, isLoading } = usePublishedProblems();
+  const { data, isLoading, isError, error, refetch } = usePublishedProblems();
   const [guichetId, setGuichetId] = useState(initialGuichetId);
   const [search, setSearch] = useState("");
 
@@ -221,7 +222,9 @@ export function ProblemCatalog({
         </div>
       </div>
 
-      {isLoading ? (
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
         <div className="grid gap-4 md:grid-cols-2">
           <Skeleton className="h-56 w-full" />
           <Skeleton className="h-56 w-full" />

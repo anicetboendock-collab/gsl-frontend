@@ -13,11 +13,13 @@ import { CenterStatusBadge, PendingVerificationNotice, useMyCenters } from "@/co
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
 import { EcouteHomeLink } from "@/components/ecoute/ecoute-home-link";
 import { ToolsPanel } from "@/components/dashboard/tools-panel";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export default function CentreRechercheOverviewPage() {
   const { user } = useSession();
   const { data: centers, isLoading, isError, refetch } = useMyCenters();
-  const { data: pending } = useEndorsementRequests("PENDING");
+  const pendingQuery = useEndorsementRequests("PENDING");
+  const { data: pending } = pendingQuery;
   const firstName = user?.fullName?.split(" ")[0] ?? "";
 
   return (
@@ -30,6 +32,8 @@ export default function CentreRechercheOverviewPage() {
           Les candidats au programme Mémoire-Projet d&apos;Entreprise demandent à votre centre d&apos;accueillir leur travail.
         </p>
       </Reveal>
+
+      {pendingQuery.isError && !pending && <LoadError error={pendingQuery.error} onRetry={() => void pendingQuery.refetch()} />}
 
       <Card data-testid="pending-requests">
         <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">

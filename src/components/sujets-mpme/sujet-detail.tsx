@@ -24,6 +24,7 @@ import {
   type SujetMpmeDetail,
 } from "./api";
 import { HorsLigneNote, NiveauBadge, PiecesInput, Section, StatutBadge } from "./shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const CAHIER_LABELS: [keyof Cahier, string][] = [
   ["verrou", "Verrou technologique"],
@@ -276,7 +277,7 @@ function CapaciteForm({ sujet, onDone }: { sujet: SujetMpmeDetail; onDone: (mess
 
 function BinomeSection({ sujet }: { sujet: SujetMpmeDetail }) {
   const enabled = sujet.actionsMpme.inviter;
-  const { data: chercheurs, isLoading } = useChercheurs(sujet.code, enabled);
+  const { data: chercheurs, isLoading, isError, error, refetch } = useChercheurs(sujet.code, enabled);
   const [target, setTarget] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -339,6 +340,8 @@ function BinomeSection({ sujet }: { sujet: SujetMpmeDetail }) {
         <p className="text-sm text-muted-foreground">La mise en relation n&apos;est plus possible sur ce sujet.</p>
       ) : isLoading ? (
         <Skeleton className="h-24 w-full" />
+      ) : isError && !chercheurs ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : !chercheurs || chercheurs.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aucun étudiant-chercheur ne suit encore ce sujet.</p>
       ) : (

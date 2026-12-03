@@ -14,6 +14,7 @@ import { HelpText, Input, Label } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { HOLDER_BASE, PageHeading } from "@/components/technologies/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Accord de confidentialite du Guichet international : lecture de la version en vigueur, puis
@@ -23,7 +24,7 @@ export function NdaPage() {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const { user } = useSession();
-  const { data: status, isLoading } = useNdaStatus();
+  const { data: status, isLoading, isError, error, refetch } = useNdaStatus();
   const [signatureName, setSignatureName] = useState<string | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [signing, setSigning] = useState(false);
@@ -56,7 +57,9 @@ export function NdaPage() {
         description="Les informations techniques que vous nous confiez sont protégées par un accord de confidentialité, signé avant tout échange détaillé."
       />
 
-      {isLoading || !status ? (
+      {isError && !status ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading || !status ? (
         <Skeleton className="h-96 w-full" />
       ) : (
         <>

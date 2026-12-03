@@ -20,6 +20,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { appendMotifToNotes, motifError, MOTIF_MAX_LENGTH } from "@/lib/admin-motif";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Administration Elle Fournit (note GCL-SITE-2026-11-EF, chapitre 6, annexe C.5) : demandes « Je deviens partenaire » et
@@ -517,13 +518,14 @@ function RequestCard({
 }
 
 function Canaux() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "elle-fournit", "canaux"],
     queryFn: async () =>
       (await apiClient.get<CanalStat[]>("/admin/elle-fournit/canaux")).data ??
       [],
   });
   if (isLoading) return <Skeleton className="h-40" />;
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   return (
     <div className="space-y-3">
       <p className="max-w-3xl text-sm text-muted-foreground">

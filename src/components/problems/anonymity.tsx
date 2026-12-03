@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HelpText } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Verrou publie sans le nom de l'entreprise (fiche B7 « Déposer un verrou en toute confidentialité »,
@@ -60,7 +61,7 @@ export function AnonymitySettings({ problemId, isAnonymous }: { problemId: strin
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [saving, setSaving] = useState(false);
-  const { data: log } = useQuery({
+  const { data: log, isError, error, refetch } = useQuery({
     queryKey: ["problematique", problemId, "acces-identite", "journal"],
     queryFn: async () => (await apiClient.get<IdentityAccessLogItem[]>(`/problematiques/${problemId}/acces-identite/journal`)).data ?? [],
     enabled: isAnonymous,
@@ -107,7 +108,11 @@ export function AnonymitySettings({ problemId, isAnonymous }: { problemId: strin
         {isAnonymous && (
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Accès à l&apos;identité de l&apos;entreprise</p>
-            {(log ?? []).length === 0 ? (
+            {isError && !log ? (
+              <LoadError error={error} onRetry={() => void refetch()} />
+            ) : !log ? (
+              <p className="mt-1 text-sm text-muted-foreground" role="status">Chargement…</p>
+            ) : log.length === 0 ? (
               <p className="mt-1 text-sm text-muted-foreground">Aucun accès enregistré.</p>
             ) : (
               <ul className="mt-2 space-y-1 text-sm text-foreground">

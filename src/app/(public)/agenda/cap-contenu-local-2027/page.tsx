@@ -9,6 +9,7 @@ import {
 } from "@/lib/agenda-programme";
 import { CtaLink, CtaRow, PageHero, Prose, Section } from "@/components/public/ui";
 import { EventFacts } from "@/components/public/event-page";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * Page de Cap Contenu Local 2027 (note GCL-SITE-2026-11-TRA, section 6.0) : adresse stable.
@@ -29,13 +30,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Événement « Cap Contenu Local » publié et à venir dans l'administration : son existence ouvre les inscriptions. */
-async function openRegistrationEventId(): Promise<string | null> {
-  const { events } = await loadEvents({ periode: "a-venir" });
-  return events.find((e) => e.type === CAP_CONTENU_LOCAL_EVENT_TYPE)?.id ?? null;
+async function openRegistrationEventId(): Promise<{ eventId: string | null; indisponible?: boolean }> {
+  const { events, indisponible } = await loadEvents({ periode: "a-venir" });
+  return { eventId: events.find((e) => e.type === CAP_CONTENU_LOCAL_EVENT_TYPE)?.id ?? null, indisponible };
 }
 
 export default async function CapContenuLocalPage() {
-  const eventId = await openRegistrationEventId();
+  const { eventId, indisponible } = await openRegistrationEventId();
   const avec = capContenuLocalAvec();
   return (
     <>
@@ -56,7 +57,9 @@ export default async function CapContenuLocalPage() {
       </PageHero>
 
       <Section id="inscription" title="Inscription">
-        {eventId ? (
+        {indisponible ? (
+          <ServiceUnavailable>L&apos;état des inscriptions est momentanément indisponible.</ServiceUnavailable>
+        ) : eventId ? (
           <>
             <Prose>
               <p>Les inscriptions sont ouvertes. La participation est gratuite.</p>

@@ -102,7 +102,8 @@ function SignatoryLine({ s }: { s: { fullName: string; quality: string; organisa
 export default async function ManifestePage() {
   const data = await loadSignatories();
   const founder = data?.founder ?? FOUNDER;
-  const count = data?.count ?? 1;
+  // API injoignable : aucun compteur de remplacement.
+  const compteur = data ? `${data.count} ${data.count > 1 ? "signatures validées" : "signature validée"}` : "Nombre de signatures momentanément indisponible";
 
   return (
     <>
@@ -122,7 +123,7 @@ export default async function ManifestePage() {
         </div>
         <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground" data-testid="manifeste-compteur">
           <Users aria-hidden className="h-4 w-4 text-primary" />
-          {count} {count > 1 ? "signatures validées" : "signature validée"}
+          {compteur}
         </p>
       </PageHero>
 
@@ -284,7 +285,7 @@ export default async function ManifestePage() {
       <Section id="signataires" title="Les signataires" muted>
         <p className="flex items-center gap-2 text-lg font-semibold text-foreground">
           <BadgeCheck aria-hidden className="h-5 w-5 text-primary" />
-          {count} {count > 1 ? "signatures validées" : "signature validée"}
+          {compteur}
         </p>
         <p className="mt-2 max-w-[65ch] text-sm text-muted-foreground">
           Chaque signature est confirmée par courriel puis validée par l&apos;Incubateur avant publication. Seuls le nom, la qualité,

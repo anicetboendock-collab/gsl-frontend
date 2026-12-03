@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { INVITATION_LABELS, useInvitationsRecues, type InvitationBinome } from "./api";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Côté étudiant-chercheur (doc 2 §6) : invitations des MPME et des start-up à former un binôme, acceptées ou refusées
@@ -16,7 +17,7 @@ import { INVITATION_LABELS, useInvitationsRecues, type InvitationBinome } from "
  * Composant à monter dans la page « Sujets » des espaces étudiant et chercheur (Lot 2a).
  */
 export function InvitationsBinomeRecues({ messagesBase }: { messagesBase: string }) {
-  const { data, isLoading } = useInvitationsRecues();
+  const { data, isLoading, isError, error, refetch } = useInvitationsRecues();
   const [busy, setBusy] = useState<string | null>(null);
   const qc = useQueryClient();
   const { push } = useToast();
@@ -39,6 +40,7 @@ export function InvitationsBinomeRecues({ messagesBase }: { messagesBase: string
     }
   }
 
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isLoading || !data || data.length === 0) return null;
   return (
     <section className="rounded-2xl border border-border bg-surface p-4 sm:p-6" data-testid="invitations-binome">

@@ -9,10 +9,11 @@ import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { useProfilCapacite, useReferentiels } from "./api";
 import { Section } from "./shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Déclaration « Services et compétences » (facultative) : sert au routage des sujets vers l'entreprise. */
 export function ProfilCapaciteForm() {
-  const { data: profil, isLoading } = useProfilCapacite();
+  const { data: profil, isLoading, isError, error, refetch } = useProfilCapacite();
   const { data: ref } = useReferentiels();
   const [form, setForm] = useState({ domaines: [] as string[], guichets: [] as string[], provinces: [] as string[], services: "", equipements: "", effectif: "", references: "" });
   const [busy, setBusy] = useState(false);
@@ -49,6 +50,7 @@ export function ProfilCapaciteForm() {
     }
   }
 
+  if (isError && !profil) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isLoading || !profil) return <Skeleton className="h-96 w-full" />;
   const source = profil.routage.source;
 

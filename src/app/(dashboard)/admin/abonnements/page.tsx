@@ -8,6 +8,7 @@ import { AdminHeading, CsvButton, formatDateTime, query, StatusBadge } from "@/c
 import { Card, CardContent } from "@/components/ui/card";
 import { Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Subscription {
   id: string;
@@ -29,7 +30,7 @@ const LIST_LABELS: Record<string, string> = {
 export default function AdminAbonnementsPage() {
   const [list, setList] = useState("");
   const [status, setStatus] = useState("CONFIRMED");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "abonnements", list, status],
     queryFn: async () => (await apiClient.get<Subscription[]>(`/admin/abonnements${query({ list, status })}`)).data ?? [],
   });
@@ -70,7 +71,8 @@ export default function AdminAbonnementsPage() {
         </CardContent>
       </Card>
       {isLoading && <Skeleton className="h-24" />}
-      {!isLoading && (data ?? []).length === 0 && (
+      {isError && !data && <LoadError error={error} onRetry={() => void refetch()} />}
+      {!isLoading && !(isError && !data) && (data ?? []).length === 0 && (
         <EmptyState title="Aucun abonnement" description="Aucun abonnement ne correspond aux filtres." />
       )}
       {(data ?? []).length > 0 && (

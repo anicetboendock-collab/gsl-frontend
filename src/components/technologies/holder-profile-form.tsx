@@ -10,6 +10,7 @@ import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-f
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { PageHeading } from "@/components/technologies/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 type ProfileForm = {
   fullName: string;
@@ -39,7 +40,7 @@ function toForm(profile: HolderProfile): ProfileForm {
 export function HolderProfileForm() {
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data: profile, isLoading } = useHolderProfile();
+  const { data: profile, isLoading, isError, error, refetch } = useHolderProfile();
   const [form, setForm] = useState<ProfileForm | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -81,7 +82,9 @@ export function HolderProfileForm() {
   return (
     <div className="mx-auto min-w-0 max-w-3xl space-y-6">
       <PageHeading title="Mon profil" description="Votre profil et celui de votre organisation." />
-      {isLoading || !form ? (
+      {isError && !profile ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading || !form ? (
         <Skeleton className="h-96 w-full" />
       ) : (
         <form onSubmit={save} className="space-y-6" noValidate>

@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { errorMessage, useThresholds } from "@/components/arbitrage/queries";
 import { formatDate, formatScore, type ThresholdSet } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const NUMERIC: { key: keyof ThresholdSet; label: string; help?: string; step?: string }[] = [
   { key: "classAMin", label: "Classe A à partir de" },
@@ -60,7 +61,7 @@ function validate(f: Form, scope?: string[]): string | null {
 }
 
 export default function AdminSeuilsPage() {
-  const { data, isLoading } = useThresholds();
+  const { data, isLoading, isError, error: loadFailure, refetch } = useThresholds();
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [form, setForm] = useState<Form>({});
@@ -105,6 +106,7 @@ export default function AdminSeuilsPage() {
   }
 
   if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (isError && !data) return <LoadError error={loadFailure} onRetry={() => void refetch()} />;
 
   return (
     <div className="space-y-8">

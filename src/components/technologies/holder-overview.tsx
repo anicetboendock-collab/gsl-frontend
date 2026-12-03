@@ -9,13 +9,14 @@ import { SECTOR_LABELS } from "@/lib/technologies";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/misc";
 import { HOLDER_BASE, TechnologyStatusBadge } from "@/components/technologies/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Vue d'ensemble de l'espace detenteur : les quatre premieres actions du message de bienvenue
  * (Partie C) sous forme d'etapes, avec leur etat reel.
  */
 export function HolderOverview() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["detenteur", "vue-ensemble"],
     queryFn: async () => (await apiClient.get<HolderOverviewData>("/detenteur/vue-ensemble")).data ?? null,
   });
@@ -46,7 +47,9 @@ export function HolderOverview() {
         <p className="mt-1 text-sm text-muted-foreground">Guichet international : transfert de technologie.</p>
       </div>
 
-      {isLoading || !data ? (
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : isLoading || !data ? (
         <div className="grid gap-4 md:grid-cols-2">
           <Skeleton className="h-40 w-full" />
           <Skeleton className="h-40 w-full" />

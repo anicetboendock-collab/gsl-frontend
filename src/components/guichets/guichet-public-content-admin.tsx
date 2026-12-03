@@ -12,6 +12,7 @@ import { Input, Select, Textarea } from "@/components/ui/form-fields";
 import { MultiStepModal } from "@/components/ui/multi-step-modal";
 import { Skeleton } from "@/components/ui/misc";
 import { Field, FormError } from "@/components/admin-programme/kit";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface PublicContent {
   englishName: string;
@@ -54,7 +55,7 @@ function fromApi(data: Partial<PublicContent> | null | undefined): PublicContent
 export function GuichetPublicContentAdmin({ guichetId, queryKey }: { guichetId: string; queryKey: readonly unknown[] }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey,
     queryFn: async () => (await apiClient.get<PublicContent & { id: string }>(`/guichets/${guichetId}`)).data ?? null,
   });
@@ -103,6 +104,8 @@ export function GuichetPublicContentAdmin({ guichetId, queryKey }: { guichetId: 
       <CardContent className="space-y-4">
         {isLoading ? (
           <Skeleton className="h-32 w-full" />
+        ) : isError && !data ? (
+          <LoadError error={error} onRetry={() => void refetch()} />
         ) : (
           <dl className="grid gap-x-4 gap-y-3 text-sm sm:grid-cols-[14rem_minmax(0,1fr)]">
             <dt className="text-muted-foreground">Appel à candidatures</dt>

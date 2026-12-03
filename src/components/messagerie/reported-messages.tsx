@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Label, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface ReportSummary {
   id: string;
@@ -39,7 +40,7 @@ interface ReportDetail extends ReportSummary {
  */
 export function ReportedMessagesPage() {
   const [openId, setOpenId] = useState<string | null>(null);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["messagerie", "signalements"],
     queryFn: async () => (await apiClient.get<ReportSummary[]>("/messagerie/signalements")).data ?? [],
   });
@@ -55,6 +56,8 @@ export function ReportedMessagesPage() {
       </div>
       {isLoading ? (
         <Skeleton className="h-32 w-full" />
+      ) : isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : !data || data.length === 0 ? (
         <EmptyState title="Aucun message signalé" description="Les signalements des participants apparaîtront ici." />
       ) : (
@@ -96,7 +99,7 @@ function ReportDetailPanel({ id }: { id: string }) {
   const { push } = useToast();
   const queryClient = useQueryClient();
   const [note, setNote] = useState("");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["messagerie", "signalements", id],
     queryFn: async () => (await apiClient.get<ReportDetail>(`/messagerie/signalements/${id}`)).data ?? null,
   });
@@ -108,6 +111,7 @@ function ReportDetailPanel({ id }: { id: string }) {
     },
     onError: (e) => push({ title: "Enregistrement impossible", description: errorMessage(e), variant: "error" }),
   });
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isLoading || !data) {
     return (
       <div className="flex justify-center py-6">

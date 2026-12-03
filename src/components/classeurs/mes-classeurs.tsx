@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * « Mes classeurs numérotés » (specification GCL-CLS-2026-01-DEV) : chaque téléchargement depuis le compte reçoit son propre
@@ -81,6 +82,7 @@ export function MesClasseurs() {
             </li>
           ))}
         </ul>
+        {exemplaires.isError && !exemplaires.data && <LoadError error={exemplaires.error} onRetry={() => void exemplaires.refetch()} />}
         {exemplaires.data && exemplaires.data.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[36rem] text-left text-sm">

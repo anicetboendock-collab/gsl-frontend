@@ -26,6 +26,7 @@ import { ElleFournitHomeBanner } from '@/components/elle-fournit/home-banner'
 import { ReserveHomeBanner } from '@/components/guichet-brevets/reserve-home-banner'
 import { Watermark } from '@/components/public/visuels'
 import { HomeALaUne } from '@/components/public/home-a-la-une'
+import { ServiceUnavailable } from '@/components/verification/service-unavailable'
 
 /** Fiche B1 « Accueil » du dossier développeur v7.5. */
 export const metadata: Metadata = {
@@ -60,11 +61,11 @@ const STEPS = [
   }
 ]
 
-async function loadArticles (): Promise<ArticleSummary[]> {
+async function loadArticles (): Promise<ArticleSummary[] | null> {
   try {
     return (await serverApi<ArticleSummary[]>('/actualites')).slice(0, 3)
   } catch {
-    return []
+    return null
   }
 }
 
@@ -245,7 +246,9 @@ export default async function HomePage () {
       </Section>
 
       <Section title='Actualités' layout='stack' className='px-4'>
-        {articles.length === 0 ? (
+        {!articles ? (
+          <ServiceUnavailable>Les actualités sont momentanément indisponibles.</ServiceUnavailable>
+        ) : articles.length === 0 ? (
           <Prose>
             <p>Les premières actualités du Programme seront publiées ici.</p>
           </Prose>

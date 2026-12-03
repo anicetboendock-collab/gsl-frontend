@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
+
+const SPEC_URL = "/api/docs/openapi.json";
 
 /**
  * API-01 : rend la specification OpenAPI (/api/docs/openapi.json) via
@@ -15,11 +19,20 @@ import { useEffect, useRef } from "react";
  */
 export default function ApiDocsPage() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let disposed = false;
 
     async function mount() {
+      setState("loading");
+      // Lecture prealable : sans specification lisible, Swagger UI n'afficherait qu'une erreur technique en anglais.
+      const res = await fetch(SPEC_URL, { headers: { accept: "application/json" } });
+      if (!res.ok) throw new Error(`${SPEC_URL} : ${res.status}`);
+      const spec = (await res.json()) as { openapi?: string; swagger?: string } | null;
+      if (!spec?.openapi && !spec?.swagger) throw new Error(`${SPEC_URL} : specification absente`);
+
       const [{ default: SwaggerUIBundle }, { default: SwaggerUIStandalonePreset }] = await Promise.all([
         import("swagger-ui-dist/swagger-ui-bundle.js"),
         import("swagger-ui-dist/swagger-ui-standalone-preset.js"),
@@ -28,21 +41,24 @@ export default function ApiDocsPage() {
       if (disposed || !containerRef.current) return;
 
       SwaggerUIBundle({
-        url: "/api/docs/openapi.json",
+        url: SPEC_URL,
         domNode: containerRef.current,
         deepLinking: true,
         presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
         plugins: [SwaggerUIBundle.plugins.DownloadUrl],
         layout: "StandaloneLayout",
       });
+      setState("ready");
     }
 
-    void mount();
+    mount().catch(() => {
+      if (!disposed) setState("error");
+    });
 
     return () => {
       disposed = true;
     };
-  }, []);
+  }, [attempt]);
 
   return (
     <>
@@ -64,6 +80,19 @@ export default function ApiDocsPage() {
             .
           </p>
         </header>
+        {state === "loading" && (
+          <p role="status" className="px-6 py-8 text-sm text-slate-600">
+            Chargement de la documentation…
+          </p>
+        )}
+        {state === "error" && (
+          <div className="m-6 max-w-3xl space-y-4 rounded-lg bg-background p-4">
+            <ServiceUnavailable>La documentation de l&apos;API est momentanément indisponible.</ServiceUnavailable>
+            <Button type="button" onClick={() => setAttempt((n) => n + 1)}>
+              Réessayer
+            </Button>
+          </div>
+        )}
         <div ref={containerRef} id="swagger-ui" />
       </div>
     </>

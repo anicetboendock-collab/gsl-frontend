@@ -18,6 +18,7 @@ import { PublishedProblemCard, usePublishedProblems } from "@/components/problem
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
 import { EcouteHomeLink } from "@/components/ecoute/ecoute-home-link";
 import { ToolsPanel } from "@/components/dashboard/tools-panel";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Application {
   id: string;
@@ -54,7 +55,8 @@ export default function CandidateOverviewPage() {
   const counts = computeApplicationStats(applications);
   const stats = { ...counts, submitted: counts.inReview };
 
-  const { data: published, isLoading: problemsLoading } = usePublishedProblems();
+  const publishedQuery = usePublishedProblems();
+  const { data: published, isLoading: problemsLoading } = publishedQuery;
   // « Vos guichets » : ceux de vos candidatures ; sans candidature, les plus recentes de tous les guichets.
   const ownGuichets = new Set((applications ?? []).map((a) => a.guichetId));
   const scoped = (published ?? []).filter((p) => ownGuichets.size === 0 || ownGuichets.has(p.guichet.id));
@@ -215,6 +217,8 @@ export default function CandidateOverviewPage() {
                 <Skeleton className="h-48 w-full" />
                 <Skeleton className="h-48 w-full" />
               </div>
+            ) : publishedQuery.isError && !published ? (
+              <LoadError error={publishedQuery.error} onRetry={() => void publishedQuery.refetch()} />
             ) : recentProblems.length === 0 ? (
               <EmptyState
                 title="Aucune problématique publiée pour le moment"

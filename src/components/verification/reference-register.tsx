@@ -6,13 +6,14 @@ import { apiClient } from "@/lib/api-client";
 import { verificationHref, type ReferenceVerification } from "@/lib/reference-documents";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Registre des documents de référence (Note technique GCL-NT-2026-01, Manifeste GCL-MAN-2026-01...), enregistrés par
  * `load_reference_documents` : numéro, version, statut et empreinte figés, vérifiables sur /verification.
  */
 export function ReferenceRegister() {
-  const { data } = useQuery({
+  const { data, isError, error, refetch } = useQuery({
     queryKey: ["admin", "documents-references"],
     queryFn: async () => (await apiClient.get<ReferenceVerification[]>("/admin/documents-references")).data ?? [],
   });
@@ -26,7 +27,11 @@ export function ReferenceRegister() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        {!data || data.length === 0 ? (
+        {isError && !data ? (
+          <LoadError error={error} onRetry={() => void refetch()} />
+        ) : !data ? (
+          <p className="text-sm text-muted-foreground" role="status">Chargement…</p>
+        ) : data.length === 0 ? (
           <p className="text-sm text-muted-foreground">Aucun document enregistré (commande load_reference_documents).</p>
         ) : (
           <ul className="divide-y divide-border">

@@ -18,6 +18,7 @@ import { DecisionView } from "@/components/arbitrage/decision-view";
 import { errorMessage, useDecision, useIndexActivation, useIndexPreview, useLsoDecisions } from "@/components/arbitrage/queries";
 import { ATTESTATION_STATUS_LABELS, LSO_STAGE_LABELS, formatDateFr, type IndexActionEntry } from "@/lib/arbitrage";
 import { useSession } from "@/hooks/use-session";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Index public LSO, Coordination Generale (specification GCL-LSO-2026-01-DEV, section 4 ; precision du 12 novembre 2026) :
@@ -198,6 +199,8 @@ export default function AdminIndexLsoPage() {
           <CardContent>
             {preview.isLoading ? (
               <Skeleton className="h-40 w-full" />
+            ) : preview.isError && !preview.data ? (
+              <LoadError error={preview.error} onRetry={() => void preview.refetch()} />
             ) : preview.data?.items.length ? (
               <AttestationTable items={preview.data.items} preview />
             ) : (
@@ -216,6 +219,9 @@ export default function AdminIndexLsoPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {[decided, published].some((q) => q.isError && !q.data) && (
+            <LoadError error={decided.error ?? published.error} onRetry={() => [decided, published].forEach((q) => void q.refetch())} />
+          )}
           <ul className="divide-y divide-border text-sm">
             {[...(decided.data ?? []), ...(published.data ?? [])].map((d) => (
               <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3">

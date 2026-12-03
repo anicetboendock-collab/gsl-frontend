@@ -26,13 +26,14 @@ export function formatEventTime(event: Pick<PublicEvent, "startDate" | "endDate"
   return sameDay ? `${start} – ${end}` : start;
 }
 
-export async function loadEvents(params: { periode?: string; public?: string; ville?: string }): Promise<PublicEventList> {
+/** `indisponible` : l'API n'a pas répondu ; la liste vide ne veut alors pas dire « aucun événement ». */
+export async function loadEvents(params: { periode?: string; public?: string; ville?: string }): Promise<PublicEventList & { indisponible?: boolean }> {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
   try {
     return await serverApi<PublicEventList>(`/evenements${query.size ? `?${query.toString()}` : ""}`);
   } catch {
-    return { events: [], cities: [] };
+    return { events: [], cities: [], indisponible: true };
   }
 }
 

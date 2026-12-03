@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface WorkshopDetail extends EcouteWorkshop {
   participants: { id: string; fullName: string | null; email: string | null; space: string | null; attended: boolean | null; registeredAt: string }[];
@@ -29,6 +30,7 @@ export default function EcouteWorkshopDetailPage() {
     },
     onError: (error) => push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" }),
   });
+  if (query.isError && !query.data) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (!query.data) return <Spinner />;
   const w = query.data;
   const mark = (registrationId: string, attended: boolean) =>

@@ -58,14 +58,15 @@ function readFilters(params: SearchParams, prefix: "a" | "b", rubrique: Rubrique
   };
 }
 
-async function loadPublications(rubrique: Rubrique, filters: BlockFilters): Promise<Publication[]> {
+/** `null` : l'API n'a pas répondu (à ne pas confondre avec « aucune publication »). */
+async function loadPublications(rubrique: Rubrique, filters: BlockFilters): Promise<Publication[] | null> {
   const query = new URLSearchParams({ rubrique });
   if (filters.type) query.set("type", filters.type);
   if (filters.statut !== "TOUS") query.set("statut", filters.statut);
   try {
     return await serverApi<Publication[]>(`/appels-d-offres?${query.toString()}`);
   } catch {
-    return [];
+    return null;
   }
 }
 

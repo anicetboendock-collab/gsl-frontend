@@ -13,6 +13,7 @@ import { Input, Select, Label } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { ROLE_LABELS, ROLE_OPTIONS as SHARED_ROLE_OPTIONS, USER_STATUS_LABELS } from "@/lib/status-labels";
 import type { SessionRole } from "@/hooks/use-session";
+import { LoadError } from "@/components/admin-programme/kit";
 
 type RoleValue = SessionRole["role"];
 
@@ -61,7 +62,7 @@ function AdminUtilisateurs() {
   const [newGuichetId, setNewGuichetId] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const { data: users, isLoading } = useQuery({
+  const { data: users, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "users", roleFilter, statusFilter, search],
     queryFn: async () => {
       const params = new URLSearchParams();
@@ -173,6 +174,8 @@ function AdminUtilisateurs() {
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
         </div>
+      ) : isError && !users ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : list.length === 0 ? (
         <EmptyState title="Aucun utilisateur trouvé" description="Ajustez les filtres pour élargir la recherche." />
       ) : (

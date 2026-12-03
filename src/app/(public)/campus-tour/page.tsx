@@ -6,6 +6,7 @@ import { BulletList, CtaLink, CtaRow, Faq, H3, PageHero, Prose, Section } from "
 import { EventList } from "@/components/public/event-list";
 import { InfographicSection } from "@/components/public/infographic";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /** Fiche B9 « Campus Tour » du dossier développeur v7.5 (inchangée). */
 export const metadata: Metadata = pageMetadata({
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function CampusTourPage() {
   // Calendrier des etapes : evenements « Campus Tour » publies et dates de l'agenda (aucune date en dur).
-  const { events } = await loadEvents({ periode: "a-venir" });
+  const { events, indisponible } = await loadEvents({ periode: "a-venir" });
   const steps = events.filter((event) => event.type === "CAMPUS_TOUR");
 
   return (
@@ -191,7 +192,11 @@ export default async function CampusTourPage() {
         </Prose>
         <div className="mt-6">
           <H3 className="sr-only">Calendrier des étapes</H3>
-          <EventList events={steps} emptyText="Les prochaines dates seront annoncées ici." />
+          {indisponible ? (
+            <ServiceUnavailable>Le calendrier des étapes est momentanément indisponible.</ServiceUnavailable>
+          ) : (
+            <EventList events={steps} emptyText="Les prochaines dates seront annoncées ici." />
+          )}
         </div>
         <CtaRow className="mt-8">
           <CtaLink href="/agenda?public=ETUDIANTS" variant="outline">

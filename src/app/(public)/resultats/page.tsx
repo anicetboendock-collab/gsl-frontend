@@ -6,6 +6,7 @@ import { formatDateFr, type ResultatIndicateur, type Resultats } from "@/lib/fic
 import { CtaLink, CtaRow, H3, Note, PageHero, Prose, Section } from "@/components/public/ui";
 import { Badge } from "@/components/ui/badge";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * « Résultats du Programme » (analyse du 9 novembre 2026, §8) : indicateurs calculés à partir des données de la
@@ -106,7 +107,7 @@ export default async function ResultatsPage() {
             </div>
           </dl>
         ) : (
-          <p className="text-base text-foreground/90">Données en cours de constitution. Les indicateurs seront publiés dès que le calcul sera disponible.</p>
+          <ServiceUnavailable>Les indicateurs sont momentanément indisponibles.</ServiceUnavailable>
         )}
       </Section>
 

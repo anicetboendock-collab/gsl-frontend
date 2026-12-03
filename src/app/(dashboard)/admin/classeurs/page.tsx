@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface VersionModele {
   id: string;
@@ -241,7 +242,7 @@ function Registre() {
   const params = new URLSearchParams();
   if (recherche.q) params.set("q", recherche.q);
   if (recherche.statut) params.set("statut", recherche.statut);
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "classeurs", "exemplaires", recherche],
     queryFn: async () => (await apiClient.get<AdminListe>(`/admin/classeurs/exemplaires?${params.toString()}`)).data!,
   });
@@ -277,6 +278,8 @@ function Registre() {
         </form>
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
+        ) : isError && !data ? (
+          <LoadError error={error} onRetry={() => void refetch()} />
         ) : !data || data.items.length === 0 ? (
           <EmptyState title="Aucun exemplaire" description="Aucun exemplaire ne correspond à la recherche." />
         ) : (

@@ -27,6 +27,22 @@ export class ApiClientError extends Error {
   }
 }
 
+/**
+ * Reseau coupe, DNS, serveur injoignable. Reste un `TypeError` (comme `fetch`) : la reprise du calcul TCO et de
+ * l'envoi des pieces KYU le reconnait ainsi ; seul le message devient lisible en francais.
+ */
+export class NetworkError extends TypeError {
+  constructor() {
+    super("Connexion impossible. Vérifiez votre réseau puis réessayez.");
+    this.name = "NetworkError";
+  }
+}
+
+/** Seul un `TypeError` est une panne reseau : une annulation (`AbortError`) est relancee telle quelle. */
+function asNetworkError(error: unknown): unknown {
+  return error instanceof TypeError ? new NetworkError() : error;
+}
+
 interface ApiEnvelope<T> {
   data?: T;
   message?: string;
@@ -52,8 +68,37 @@ function notifyIfMfaRequired(status: number, code: string) {
   window.dispatchEvent(new CustomEvent("gcl:mfa-required"));
 }
 
+/** Message de repli quand la reponse d'erreur n'a pas l'enveloppe de l'API (page HTML d'un serveur intermediaire...). */
+function fallbackMessage(status: number): string {
+  if (status === 502 || status === 503 || status === 504) return "Le service est momentanément indisponible. Réessayez dans quelques instants.";
+  if (status === 413) return "Contenu trop volumineux.";
+  if (status === 429) return "Trop de requêtes. Patientez quelques instants puis réessayez.";
+  return "Une erreur est survenue.";
+}
+
+async function send(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (error) {
+    throw asNetworkError(error);
+  }
+}
+
+const contentType = (res: Response) => res.headers.get("content-type") ?? "";
+
+/** Corps JSON, ou `undefined` si la reponse n'en est pas ; `unreadable` : annonce en JSON mais illisible. */
+async function readJson(res: Response): Promise<{ body?: ApiEnvelope<unknown>; unreadable?: boolean }> {
+  if (!contentType(res).includes("application/json")) return {};
+  try {
+    return { body: await res.json() };
+  } catch (error) {
+    if (error instanceof SyntaxError) return { unreadable: true };
+    throw asNetworkError(error);
+  }
+}
+
 async function raise(res: Response, body?: ApiEnvelope<unknown>): Promise<never> {
-  const err = body?.error ?? { code: "UNKNOWN", message: "Une erreur est survenue." };
+  const err = body?.error ?? { code: "UNKNOWN", message: fallbackMessage(res.status) };
   redirectIfKyuPending(res.status, err.code);
   notifyIfMfaRequired(res.status, err.code);
   throw new ApiClientError(res.status, err.code, err.message, err.issues, err.details);
@@ -65,16 +110,19 @@ async function raise(res: Response, body?: ApiEnvelope<unknown>): Promise<never>
  * JavaScript cote client ne manipule jamais directement le JWT.
  */
 async function request<T>(path: string, init?: RequestInit): Promise<ApiEnvelope<T>> {
-  const res = await fetch(`/api/v1${path}`, {
+  const res = await send(`/api/v1${path}`, {
     ...init,
     credentials: "include",
     headers: { ...baseHeaders(init), ...(init?.headers as Record<string, string> | undefined) },
   });
 
-  const isJson = res.headers.get("content-type")?.includes("application/json");
-  const body = isJson ? await res.json() : undefined;
+  const { body, unreadable } = await readJson(res);
 
   if (!res.ok) return raise(res, body);
+  // Succes annonce mais corps illisible ou page HTML : ne pas le faire passer pour une reponse vide.
+  if (unreadable || contentType(res).includes("text/html")) {
+    throw new ApiClientError(res.status, "INVALID_RESPONSE", "Réponse inattendue du serveur. Réessayez dans quelques instants.");
+  }
   return body as ApiEnvelope<T>;
 }
 
@@ -83,18 +131,19 @@ async function request<T>(path: string, init?: RequestInit): Promise<ApiEnvelope
  * le fichier est lu en memoire puis affiche par `URL.createObjectURL` (SEC-07).
  */
 async function getBlob(path: string, init?: RequestInit): Promise<{ blob: Blob; headers: Headers }> {
-  const res = await fetch(`/api/v1${path}`, {
+  const res = await send(`/api/v1${path}`, {
     ...init,
     method: "GET",
     credentials: "include",
     cache: "no-store",
     headers: { ...baseHeaders(), ...(init?.headers as Record<string, string> | undefined) },
   });
-  if (!res.ok) {
-    const isJson = res.headers.get("content-type")?.includes("application/json");
-    return raise(res, isJson ? await res.json() : undefined);
+  if (!res.ok) return raise(res, (await readJson(res)).body);
+  try {
+    return { blob: await res.blob(), headers: res.headers };
+  } catch (error) {
+    throw asNetworkError(error);
   }
-  return { blob: await res.blob(), headers: res.headers };
 }
 
 const json = (data?: unknown) => (data !== undefined ? JSON.stringify(data) : undefined);

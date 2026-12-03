@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const VIDE = {
   reference: "",
@@ -170,13 +171,15 @@ export default function RegistreDocumentairePage() {
       <Card>
         <CardHeader>
           <CardTitle>
-            {registre.data?.length ?? 0} fiches · {attendus} fichiers attendus du Secrétariat Général
+            {registre.data ? `${registre.data.length} fiches · ${attendus} fichiers attendus du Secrétariat Général` : "Registre des fiches"}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <Input aria-label="Filtrer" placeholder="Filtrer par référence ou titre" value={filtre} onChange={(e) => setFiltre(e.target.value)} />
           {registre.isLoading ? (
             <Skeleton className="h-48 w-full" />
+          ) : registre.isError && !registre.data ? (
+            <LoadError error={registre.error} onRetry={() => void registre.refetch()} />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-sm" data-testid="gd-registre">

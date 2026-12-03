@@ -39,6 +39,7 @@ import {
   EventList,
   MilestoneList,
 } from "@/components/technologies/coresearch-shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const ADMIN_BASE = "/admin/technologies/binomes";
 
@@ -67,7 +68,7 @@ function useRun(invalidate: unknown[][]) {
 
 export function AdminBinomeList() {
   const [status, setStatus] = useState("");
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["admin", "binomes", status],
     queryFn: async () => (await apiClient.get<BinomeListItem[]>(`/admin/co-research/binomes${status ? `?status=${status}` : ""}`)).data ?? [],
   });
@@ -98,6 +99,8 @@ export function AdminBinomeList() {
 
       {isLoading ? (
         <Skeleton className="h-40 w-full" />
+      ) : isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : (data ?? []).length === 0 ? (
         <EmptyState title="Aucun binôme" description="Constituez un binôme à partir d'une technologie appariée." />
       ) : (
@@ -299,10 +302,11 @@ function CreateBinomeCard() {
 }
 
 function ConfigCard() {
-  const { data } = useQuery({
+  const { data, isError, error, refetch } = useQuery({
     queryKey: ["admin", "binomes", "parametres"],
     queryFn: async () => (await apiClient.get<GrantBounds>("/admin/co-research/parametres")).data ?? null,
   });
+  if (isError && !data) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (!data) return <Skeleton className="h-48 w-full" />;
   return <ConfigForm key={data.updatedAt ?? "init"} bounds={data} />;
 }

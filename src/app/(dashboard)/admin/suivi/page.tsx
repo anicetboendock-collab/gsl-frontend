@@ -36,6 +36,7 @@ import {
 import { Input, Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const EMPTY_FILTER = {
   status: "",
@@ -196,6 +197,8 @@ export default function AdminSuiviPage() {
         />
       </div>
 
+      {kpis.isError && !k && <LoadError error={kpis.error} onRetry={() => void kpis.refetch()} />}
+
       <Card>
         <CardHeader>
           <CardTitle>Montants des bourses</CardTitle>
@@ -205,7 +208,9 @@ export default function AdminSuiviPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {!k ? (
+          {kpis.isError && !k ? (
+            <p className="text-sm text-muted-foreground">Montants indisponibles.</p>
+          ) : !k ? (
             <Skeleton className="h-16 w-full" />
           ) : k.amounts.length === 0 ? (
             <p className="text-sm text-muted-foreground">
@@ -336,6 +341,8 @@ export default function AdminSuiviPage() {
 
       {list.isLoading ? (
         <Skeleton className="h-48 w-full" />
+      ) : list.isError && !list.data ? (
+        <LoadError error={list.error} onRetry={() => void list.refetch()} />
       ) : (list.data ?? []).length === 0 ? (
         <EmptyState
           title="Aucun dossier"
@@ -459,6 +466,8 @@ export default function AdminSuiviPage() {
         <CardContent>
           {eligible.isLoading ? (
             <Skeleton className="h-16 w-full" />
+          ) : eligible.isError && !eligible.data ? (
+            <LoadError error={eligible.error} onRetry={() => void eligible.refetch()} />
           ) : (eligible.data ?? []).length === 0 ? (
             <p className="text-sm text-muted-foreground">
               Toutes les candidatures retenues ont leur dossier de suivi.

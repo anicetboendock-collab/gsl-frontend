@@ -22,6 +22,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
 import { EcouteHomeLink } from "@/components/ecoute/ecoute-home-link";
 import { ToolsPanel } from "@/components/dashboard/tools-panel";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Problem {
   id: string;
@@ -50,7 +51,8 @@ function usePublishedProblems() {
 export default function ProfesseurOverviewPage() {
   const { user } = useSession();
   const { data: problems, isLoading, isError, refetch } = usePublishedProblems();
-  const { data: pendingRequests } = useEndorsementRequests("PENDING");
+  const pendingQuery = useEndorsementRequests("PENDING");
+  const { data: pendingRequests } = pendingQuery;
 
   const displayName = user?.fullName?.split(" ")[0] || "";
 
@@ -71,6 +73,8 @@ export default function ProfesseurOverviewPage() {
           </p>
         </div>
       </Reveal>
+
+      {pendingQuery.isError && !pendingRequests && <LoadError error={pendingQuery.error} onRetry={() => void pendingQuery.refetch()} />}
 
       <Reveal delay={0.03}>
         <Card data-testid="pending-supervision">

@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Spinner } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export default function EcouteRequestsPage() {
   const [status, setStatus] = useState("");
@@ -51,6 +52,8 @@ export default function EcouteRequestsPage() {
       </div>
       {query.isLoading ? (
         <Spinner />
+      ) : query.isError && !query.data ? (
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
       ) : !query.data?.length ? (
         <EmptyState title="Aucune demande" />
       ) : (

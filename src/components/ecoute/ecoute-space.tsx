@@ -22,6 +22,7 @@ import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-f
 import { Spinner } from "@/components/ui/misc";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Rubrique « Écoute et soutien » des tableaux de bord Étudiants et chercheurs, Encadreurs et Laboratoires
@@ -33,6 +34,20 @@ export function EcouteSpaceView() {
     queryKey: ["ecoute-space"],
     queryFn: async () => (await apiClient.get<EcouteSpace>("/ecoute/espace")).data,
   });
+  if (query.isError && !query.data) {
+    return (
+      <div className="space-y-4">
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
+        <p className="text-sm text-foreground">
+          Vous pouvez joindre directement la cellule d&apos;écoute au{" "}
+          <a href={CELLULE_ECOUTE.telHref} className="font-semibold text-primary underline">
+            {CELLULE_ECOUTE.phone}
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
   if (query.isLoading || !query.data) {
     return (
       <div className="flex justify-center py-16">

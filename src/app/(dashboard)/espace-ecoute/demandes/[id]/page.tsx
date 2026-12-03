@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export default function EcouteRequestDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -49,6 +50,7 @@ export default function EcouteRequestDetailPage() {
     onError: (error) => push({ title: "Enregistrement impossible", description: errorMessage(error), variant: "error" }),
   });
 
+  if (query.isError && !query.data) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (!query.data) return <Spinner />;
   const r = query.data;
   const base = `/ecoute/equipe/demandes/${id}`;

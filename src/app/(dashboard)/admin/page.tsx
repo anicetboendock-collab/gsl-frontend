@@ -22,6 +22,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import type { FollowUpKpis } from "@/lib/followup";
 import { BreakdownChart, IndicatorCard, ReportState, StatusBar } from "@/components/reporting";
 import { formatNumber, formatUsd } from "@/lib/reporting";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface KpiResponse {
   pipeline: {
@@ -37,7 +38,7 @@ interface KpiResponse {
 }
 
 export default function AdminDashboardPage() {
-  const { data: kpi, isLoading, isError } = useQuery({
+  const kpiQuery = useQuery({
     queryKey: ["admin", "kpi"],
     queryFn: async () => {
       const res = await apiClient.get<KpiResponse>("/reporting/kpi");
@@ -45,7 +46,7 @@ export default function AdminDashboardPage() {
     },
   });
 
-  const { data: candidaturesEnAttente, isLoading: loadingCandidatures } = useQuery({
+  const candidaturesQuery = useQuery({
     queryKey: ["admin", "candidatures", "review", "count"],
     queryFn: async () => {
       const res = await apiClient.get<{ id: string }[]>("/candidatures?scope=review");
@@ -53,7 +54,7 @@ export default function AdminDashboardPage() {
     },
   });
 
-  const { data: problematiquesEnAttente, isLoading: loadingProblematiques } = useQuery({
+  const problematiquesQuery = useQuery({
     queryKey: ["admin", "problematiques", "review", "count"],
     queryFn: async () => {
       const res = await apiClient.get<{ id: string }[]>("/problematiques?scope=review");
@@ -62,10 +63,16 @@ export default function AdminDashboardPage() {
   });
 
   // Suivi des boursiers : livrables a evaluer, tranches a verser, retards.
-  const { data: suivi, isLoading: loadingSuivi } = useQuery({
+  const suiviQuery = useQuery({
     queryKey: ["admin", "suivis", "kpis"],
     queryFn: async () => (await apiClient.get<FollowUpKpis>("/admin/suivis/indicateurs")).data ?? null,
   });
+
+  const { data: kpi, isLoading, isError } = kpiQuery;
+  const { data: candidaturesEnAttente, isLoading: loadingCandidatures } = candidaturesQuery;
+  const { data: problematiquesEnAttente, isLoading: loadingProblematiques } = problematiquesQuery;
+  const { data: suivi, isLoading: loadingSuivi } = suiviQuery;
+  const failed = [kpiQuery, candidaturesQuery, problematiquesQuery, suiviQuery].filter((q) => q.isError && q.data === undefined);
 
   const breakdown = (kpi?.byGuichet ?? []).map((row) => ({
     key: row.guichet.id,
@@ -92,6 +99,8 @@ export default function AdminDashboardPage() {
           Vue d&apos;ensemble du programme Génération Contenu Local.
         </p>
       </div>
+
+      {failed.length > 0 && <LoadError error={failed[0]!.error} onRetry={() => failed.forEach((q) => void q.refetch())} />}
 
       <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
@@ -191,7 +200,7 @@ export default function AdminDashboardPage() {
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-2xl font-bold text-foreground">{loadingSuivi ? "…" : formatNumber(suivi?.running ?? 0)}</p>
+                  <p className="text-2xl font-bold text-foreground">{loadingSuivi ? "…" : suivi ? formatNumber(suivi.running) : "–"}</p>
                   <p className="text-xs text-muted-foreground">Boursier(s) en cours : suivi des livrables</p>
                   {suivi && (
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -213,7 +222,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-2xl font-bold text-foreground">
-                    {loadingCandidatures ? "…" : formatNumber(candidaturesEnAttente ?? 0)}
+                    {loadingCandidatures ? "…" : candidaturesEnAttente === undefined ? "–" : formatNumber(candidaturesEnAttente)}
                   </p>
                   <p className="text-xs text-muted-foreground">Candidature(s) à réviser</p>
                 </div>
@@ -230,7 +239,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-2xl font-bold text-foreground">
-                    {loadingProblematiques ? "…" : formatNumber(problematiquesEnAttente ?? 0)}
+                    {loadingProblematiques ? "…" : problematiquesEnAttente === undefined ? "–" : formatNumber(problematiquesEnAttente)}
                   </p>
                   <p className="text-xs text-muted-foreground">Problématique(s) à réviser</p>
                 </div>

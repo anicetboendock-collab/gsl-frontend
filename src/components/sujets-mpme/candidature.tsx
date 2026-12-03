@@ -21,6 +21,7 @@ import {
   type Piece,
 } from "./api";
 import { HorsLigneNote, PiecesInput, Section } from "./shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const EMPTY = {
   capitauxCongolais: false,
@@ -36,13 +37,18 @@ const EMPTY = {
 
 /** « Candidater » après l'ouverture (doc 2 §5.3) : la candidature rejoint le circuit habituel du guichet. */
 export function CandidatureMpme({ code }: { code: string }) {
-  const { data: sujet, isLoading } = useSujetMpme(code);
-  const { data: candidature, isLoading: loadingCandidature } = useMaCandidature(code);
+  const sujetQuery = useSujetMpme(code);
+  const candidatureQuery = useMaCandidature(code);
+  const { data: sujet, isLoading } = sujetQuery;
+  const { data: candidature, isLoading: loadingCandidature } = candidatureQuery;
   const back = `${MPME_SUJETS_BASE}/${encodeURIComponent(code)}`;
   // Message de depot garde ici : apres le depot, la vue de la candidature remplace le formulaire.
   const [confirmation, setConfirmation] = useState<string | null>(null);
 
   if (isLoading || loadingCandidature) return <Skeleton className="h-96 w-full" />;
+  // Sans réponse sur la candidature existante, on ne propose pas le formulaire comme s'il n'y en avait aucune.
+  const failed = [sujetQuery, candidatureQuery].find((q) => q.isError && q.data === undefined);
+  if (failed) return <LoadError error={failed.error} onRetry={() => [sujetQuery, candidatureQuery].forEach((q) => void q.refetch())} />;
   if (!sujet) return <EmptyState title="Sujet introuvable" />;
   return (
     <div className="space-y-6">

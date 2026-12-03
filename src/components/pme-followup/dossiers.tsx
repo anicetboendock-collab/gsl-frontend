@@ -14,6 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { ClassBadge, FileLink, FilePicker, ModalSection, SubmitRow, useAction } from "@/components/pme-followup/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Décision de l'Incubateur : réservée à `pme-followup:decide`, jamais à qui a préparé, soumis ou alimenté le dossier. */
 function DecisionForm({ dossier, onChanged }: { dossier: AttestationDossier; onChanged: () => void }) {
@@ -210,6 +211,8 @@ export function DossiersPage() {
       </div>
       {list.isLoading ? (
         <Skeleton className="h-48" />
+      ) : list.isError && !list.data ? (
+        <LoadError error={list.error} onRetry={() => void list.refetch()} />
       ) : list.data?.length ? (
         <Card>
           <CardContent className="space-y-3 p-3 sm:p-4" data-testid="dossier-list">

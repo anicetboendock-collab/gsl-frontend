@@ -24,6 +24,7 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { CahierView, StatutBadge, VerificationBadge } from "@/components/sujets/display";
 import { ErrorNote, Fieldset, SujetsGate } from "@/components/sujets/common";
 import { ReponsesLibellees } from "@/components/sujets/reponses";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Espace du valideur : validation groupée (doc 2 §4.2), « Mes validations et mes sujets » (§4.4), détail d'une
@@ -99,6 +100,8 @@ export function ValidationGroupee({ base }: { base: EspaceSujets }) {
           </ul>
         ) : list.isLoading ? (
           <Skeleton className="h-64 w-full" />
+        ) : list.isError && !list.data ? (
+          <LoadError error={list.error} onRetry={() => void list.refetch()} />
         ) : items.length === 0 ? (
           <EmptyState title="Aucun sujet à valider" />
         ) : (

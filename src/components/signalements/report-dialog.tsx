@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { HelpText, Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Submitted extends RupTracking {
   organLabel: string;
@@ -199,6 +200,7 @@ function ReportDialog({ onClose }: { onClose: () => void }) {
                 {r.response && <p className="mt-1">Réponse : {r.response}</p>}
               </div>
             ))}
+            {mine.isError && !mine.data && <LoadError error={mine.error} onRetry={() => void mine.refetch()} />}
             {!tracked && mine.data?.length === 0 && <p className="text-muted-foreground">Aucun signalement nominatif ou sous pseudonyme.</p>}
           </div>
         )}

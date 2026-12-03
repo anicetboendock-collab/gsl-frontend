@@ -8,9 +8,10 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { PageHeader } from "@/components/arbitrage/badges";
 import { useGrids } from "@/components/arbitrage/queries";
 import { formatDate, formatScore } from "@/lib/arbitrage";
+import { LoadError } from "@/components/admin-programme/kit";
 
 export default function AdminGrillesPage() {
-  const { data, isLoading } = useGrids();
+  const { data, isLoading, isError, error, refetch } = useGrids();
   return (
     <div className="space-y-8">
       <PageHeader
@@ -21,6 +22,8 @@ export default function AdminGrillesPage() {
         <CardContent className="pt-5">
           {isLoading ? (
             <Skeleton className="h-40 w-full" />
+          ) : isError && !data ? (
+            <LoadError error={error} onRetry={() => void refetch()} />
           ) : (data ?? []).length === 0 ? (
             <EmptyState title="Aucune grille publiée" description="Chargez le référentiel : manage.py load_arbitrage_referentials." />
           ) : (

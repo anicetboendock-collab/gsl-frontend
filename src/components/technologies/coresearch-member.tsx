@@ -13,13 +13,14 @@ import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { PageHeading } from "@/components/technologies/shared";
 import { BinomeReadOnly, BinomeStatusBadge, BinomeStepper } from "@/components/technologies/coresearch-shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * « Mon binôme Co-Research » : page commune au détenteur (`/detenteur/binome`) et au membre congolais
  * (`/etudiant/binome`, `/chercheur/binome`). Lecture seule : le Guichet international pilote le parcours.
  */
 export function MyBinomePage({ audience }: { audience: "holder" | "candidate" }) {
-  const { data: list, isLoading } = useQuery({
+  const { data: list, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["co-research", "binomes"],
     queryFn: async () => (await apiClient.get<BinomeListItem[]>("/co-research/binomes")).data ?? [],
   });
@@ -39,6 +40,8 @@ export function MyBinomePage({ audience }: { audience: "holder" | "candidate" })
       />
       {isLoading ? (
         <Skeleton className="h-48 w-full" />
+      ) : isError && !list ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
       ) : rows.length === 0 ? (
         <EmptyState
           title="Aucun binôme pour le moment"
@@ -63,10 +66,11 @@ export function MyBinomePage({ audience }: { audience: "holder" | "candidate" })
 }
 
 function BinomeDetail({ id }: { id: string }) {
-  const { data: binome, isLoading } = useQuery({
+  const { data: binome, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["co-research", "binome", id],
     queryFn: async () => (await apiClient.get<Binome>(`/co-research/binomes/${id}`)).data ?? null,
   });
+  if (isError && !binome) return <LoadError error={error} onRetry={() => void refetch()} />;
   if (isLoading || !binome) return <Skeleton className="h-64 w-full" />;
   return (
     <div className="min-w-0 space-y-6">

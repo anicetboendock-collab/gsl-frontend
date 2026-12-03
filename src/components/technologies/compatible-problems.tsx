@@ -11,6 +11,7 @@ import { Skeleton, Spinner, EmptyState } from "@/components/ui/misc";
 import { ProblemCatalog, ProblemDetailSections, ProblemHeader, type ProblemDetailData } from "@/components/problems/problem-views";
 import { MatchCard } from "@/components/technologies/match-report";
 import { HOLDER_BASE, PageHeading } from "@/components/technologies/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * « Verrous compatibles » : verrous rapproches de ses technologies par le Guichet (rapports publies),
@@ -18,7 +19,7 @@ import { HOLDER_BASE, PageHeading } from "@/components/technologies/shared";
  * l'anonymat apparait comme « Entreprise confidentielle ».
  */
 export function CompatibleProblemsPage() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["detenteur", "verrous-compatibles"],
     queryFn: async () => (await apiClient.get<CompatibleProblem[]>("/detenteur/verrous-compatibles")).data ?? [],
   });
@@ -36,6 +37,8 @@ export function CompatibleProblemsPage() {
         </h2>
         {isLoading ? (
           <Skeleton className="h-40 w-full" />
+        ) : isError && !data ? (
+          <LoadError error={error} onRetry={() => void refetch()} />
         ) : (data ?? []).length === 0 ? (
           <EmptyState
             title="Aucun verrou rapproché pour le moment"

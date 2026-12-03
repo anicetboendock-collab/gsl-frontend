@@ -12,6 +12,7 @@ import { Input, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const STATUS_LABELS: Record<string, string> = { PLANNED: "Programmé", CANCELLED: "Annulé", DONE: "Tenu" };
 const EMPTY = { kind: "WORKSHOP", title: "", description: "", startsAt: "", durationMinutes: 90, location: "", capacity: 15 };
@@ -98,7 +99,9 @@ export default function EcouteWorkshopsPage() {
           </div>
         </form>
       </Modal>
-      {!query.data ? (
+      {query.isError && !query.data ? (
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
+      ) : !query.data ? (
         <Spinner />
       ) : (
         <Card>

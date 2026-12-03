@@ -11,6 +11,7 @@ import { Label, Select } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { formatDate } from "@/lib/sujets";
 import { NATURE_APPUI_LABELS, type FiltresSuivi, type OffreAppui } from "./api";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /**
  * Offres d'appui reçues sur les sujets (encadreur, porteur, co-porteur, accueil des essais, contribution de partenaire),
@@ -113,12 +114,14 @@ export function AppuisPanel({ filtres }: { filtres: FiltresSuivi }) {
 
 /** Offres en cours sur un sujet, dans le détail d'une ligne du tableau. */
 export function AppuisSujet({ code }: { code: string }) {
-  const { data, isLoading } = useOffres({ sujet: code });
+  const { data, isLoading, isError, error, refetch } = useOffres({ sujet: code });
   if (isLoading) return <Skeleton className="h-16" />;
   return (
     <div className="space-y-2">
       <h3 className="text-xs font-medium text-muted-foreground">Offres d&apos;appui en cours</h3>
-      {!data || data.items.length === 0 ? (
+      {isError && !data ? (
+        <LoadError error={error} onRetry={() => void refetch()} />
+      ) : !data || data.items.length === 0 ? (
         <p className="text-sm text-muted-foreground">Aucune offre d&apos;encadrement, de portage, d&apos;accueil ou de contribution.</p>
       ) : (
         <ul className="divide-y divide-border rounded-lg border border-border bg-surface">

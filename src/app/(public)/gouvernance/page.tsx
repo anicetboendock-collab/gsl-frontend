@@ -7,6 +7,7 @@ import { EQUIPE_CONTACT, type EquipePage } from "@/lib/equipe";
 import { BulletList, CtaLink, CtaRow, DataTable, PageHero, Prose, Section } from "@/components/public/ui";
 import { EquipeContact, EquipeGroupes } from "@/components/public/equipe-fiches";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * Fiche B13 « Gouvernance et éthique » du dossier développeur v7.5 : contenu entierement
@@ -77,7 +78,9 @@ export default async function GouvernancePage() {
       </Section>
 
       <Section id="rencontrer-notre-equipe" title="Rencontrer notre équipe" muted>
-        {equipe && equipe.equipe.length > 0 ? (
+        {!equipe ? (
+          <ServiceUnavailable>La présentation de l&apos;équipe est momentanément indisponible.</ServiceUnavailable>
+        ) : equipe.equipe.length > 0 ? (
           <EquipeGroupes groupes={equipe.equipe} testId="equipe-equipe" />
         ) : (
           <Prose>

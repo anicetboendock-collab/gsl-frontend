@@ -7,6 +7,7 @@ import { formatDate, useTechnology, type TechnologyMatch } from "@/lib/technolog
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, Spinner } from "@/components/ui/misc";
 import { HOLDER_BASE } from "@/components/technologies/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** Un verrou rapproche, avec la justification du Guichet. */
 export function MatchCard({ match, href }: { match: TechnologyMatch; href?: string }) {
@@ -51,7 +52,7 @@ export function MatchCard({ match, href }: { match: TechnologyMatch; href?: stri
 /** « Rapport d'appariement avec les verrous » (Mes documents officiels du detenteur, Partie C). */
 export function MatchReportPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: technology, isLoading } = useTechnology(id);
+  const { data: technology, isLoading, isError, error, refetch } = useTechnology(id);
 
   const back = (
     <Link
@@ -67,6 +68,14 @@ export function MatchReportPage() {
     return (
       <div className="flex justify-center py-16">
         <Spinner />
+      </div>
+    );
+  }
+  if (isError && !technology) {
+    return (
+      <div className="space-y-6">
+        {back}
+        <LoadError error={error} onRetry={() => void refetch()} />
       </div>
     );
   }

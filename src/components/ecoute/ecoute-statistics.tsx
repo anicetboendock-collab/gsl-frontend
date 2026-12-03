@@ -5,6 +5,7 @@ import { apiClient } from "@/lib/api-client";
 import { ECOUTE_CHANNEL_LABELS, ECOUTE_SPACE_LABELS, ECOUTE_STATUS_LABELS, ECOUTE_THEME_LABELS } from "@/lib/ecoute";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/misc";
+import { LoadError } from "@/components/admin-programme/kit";
 
 interface Count {
   value: string;
@@ -29,6 +30,7 @@ const show = (value: number | null, masked: number | null) => (value === null ? 
 /** Statistiques anonymes de l'écoute : seules données partageables avec le coordonnateur (cases < 5 masquées pour lui). */
 export function EcouteStatistics() {
   const query = useQuery({ queryKey: ["ecoute-stats"], queryFn: async () => (await apiClient.get<Stats>("/ecoute/statistiques")).data });
+  if (query.isError && !query.data) return <LoadError error={query.error} onRetry={() => void query.refetch()} />;
   if (!query.data) return <Spinner />;
   const s = query.data;
   const block = (title: string, rows: Count[], labels: Record<string, string>) => (

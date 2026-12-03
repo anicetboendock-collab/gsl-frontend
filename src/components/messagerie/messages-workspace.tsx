@@ -23,6 +23,7 @@ import { HelpText, Label, Select, Textarea } from "@/components/ui/form-fields";
 import { EmptyState, Skeleton, Spinner } from "@/components/ui/misc";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const MAX_BODY = 4000;
 
@@ -43,7 +44,8 @@ export function MessagesWorkspace({
   intro?: string;
   emptyDescription?: string;
 }) {
-  const { data: conversations, isLoading } = useConversations();
+  const list = useConversations();
+  const { data: conversations, isLoading } = list;
   const hasThread = !!conversationId;
 
   return (
@@ -65,7 +67,13 @@ export function MessagesWorkspace({
           aria-label="Conversations"
           className={cn("min-w-0 rounded-2xl border border-border bg-surface lg:flex lg:flex-col lg:overflow-hidden", hasThread && "hidden lg:flex")}
         >
-          <ConversationList basePath={basePath} conversations={conversations} loading={isLoading} activeId={conversationId} emptyDescription={emptyDescription} />
+          {list.isError && !conversations ? (
+            <div className="p-4">
+              <LoadError error={list.error} onRetry={() => void list.refetch()} />
+            </div>
+          ) : (
+            <ConversationList basePath={basePath} conversations={conversations} loading={isLoading} activeId={conversationId} emptyDescription={emptyDescription} />
+          )}
         </section>
         <section
           aria-label="Conversation"

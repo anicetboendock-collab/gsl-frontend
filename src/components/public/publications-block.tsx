@@ -11,6 +11,7 @@ import {
   type Publication,
   type Rubrique,
 } from "@/lib/appels-offres";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * Bloc de publications d'une sous-rubrique de la page « Appels d'offres » : « Offres en cours » (A) ou « Appels en
@@ -40,7 +41,8 @@ export function PublicationsBlock({
 }: {
   rubrique: Rubrique;
   anchor: string;
-  items: Publication[];
+  /** `null` : publications illisibles (API injoignable). */
+  items: Publication[] | null;
   filters: BlockFilters;
   /** Filtres de l'autre bloc, conservés lors d'un nouveau filtrage. */
   otherParams: Record<string, string>;
@@ -104,7 +106,9 @@ export function PublicationsBlock({
         </button>
       </form>
 
-      {items.length === 0 ? (
+      {!items ? (
+        <ServiceUnavailable className="mt-6">Les publications sont momentanément indisponibles.</ServiceUnavailable>
+      ) : items.length === 0 ? (
         <p className="mt-6 rounded-lg border border-dashed border-border p-6 text-base text-foreground/90" data-testid="publications-vide">
           {defaultView ? emptyMessage : "Aucune publication ne correspond à ces critères."}
         </p>

@@ -11,13 +11,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState, Skeleton } from "@/components/ui/misc";
 import { useToast } from "@/components/ui/toast";
 import { HOLDER_BASE, NdaRequired, PageHeading, TechnologyStatusBadge } from "@/components/technologies/shared";
+import { LoadError } from "@/components/admin-programme/kit";
 
 /** « Ma technologie » : fiches du detenteur ; « Présenter ma technologie » ouvre un brouillon de la fiche. */
 export function TechnologyListPage() {
   const router = useRouter();
   const { push } = useToast();
   const nda = useNdaStatus();
-  const { data: technologies, isLoading } = useMyTechnologies();
+  const list = useMyTechnologies();
+  const { data: technologies, isLoading } = list;
+  const failed = [nda, list].find((q) => q.isError && !q.data);
   const [creating, setCreating] = useState(false);
 
   async function create() {
@@ -46,7 +49,9 @@ export function TechnologyListPage() {
         aside={nda.data?.accepted ? newButton : undefined}
       />
 
-      {nda.isLoading || isLoading ? (
+      {failed ? (
+        <LoadError error={failed.error} onRetry={() => [nda, list].forEach((q) => void q.refetch())} />
+      ) : nda.isLoading || isLoading ? (
         <Skeleton className="h-32 w-full" />
       ) : !nda.data?.accepted ? (
         <NdaRequired />

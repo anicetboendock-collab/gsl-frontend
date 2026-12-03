@@ -29,6 +29,7 @@ import {
 } from "@/components/public/ui";
 import { CandidatureForm } from "@/components/carrieres/candidature-form";
 import { SideIllustration } from "@/components/public/visuels";
+import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
 /**
  * Page « Carrières et engagement » (note GCL-SITE-2026-11-CAR du 18 novembre 2026) : texte de la section 1 repris à
@@ -58,13 +59,14 @@ function Email({ address }: { address: string }) {
   );
 }
 
-async function loadOffres(): Promise<Publication[]> {
+/** `null` : l'API n'a pas répondu (à ne pas confondre avec « aucune offre »). */
+async function loadOffres(): Promise<Publication[] | null> {
   try {
     return await serverApi<Publication[]>(
       "/appels-d-offres?rubrique=CARRIERES&statut=EN_COURS",
     );
   } catch {
-    return [];
+    return null;
   }
 }
 
@@ -87,7 +89,10 @@ function Fact({
   );
 }
 
-function OffresEnCours({ offres }: { offres: Publication[] }) {
+function OffresEnCours({ offres }: { offres: Publication[] | null }) {
+  if (!offres) {
+    return <ServiceUnavailable>Les offres en cours sont momentanément indisponibles.</ServiceUnavailable>;
+  }
   if (offres.length === 0) {
     return (
       <p
@@ -162,7 +167,7 @@ export default async function CarrieresPage({
     ? params.offre[0]
     : params.offre;
   const offres = await loadOffres();
-  const ouvertes: OffreOuverte[] = offres.map((p) => ({
+  const ouvertes: OffreOuverte[] = (offres ?? []).map((p) => ({
     id: p.id,
     reference: p.reference,
     objet: p.objet,

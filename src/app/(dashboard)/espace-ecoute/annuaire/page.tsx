@@ -13,6 +13,7 @@ import { Input, Label, Select } from "@/components/ui/form-fields";
 import { Spinner } from "@/components/ui/misc";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const EMPTY = { province: "Kinshasa", city: "", name: "", kind: "HEALTH", phone: "", email: "", address: "" };
 
@@ -116,7 +117,9 @@ export default function EcouteDirectoryPage() {
           ))}
         </Select>
       </div>
-      {!query.data ? (
+      {query.isError && !query.data ? (
+        <LoadError error={query.error} onRetry={() => void query.refetch()} />
+      ) : !query.data ? (
         <Spinner />
       ) : (
         <Card>

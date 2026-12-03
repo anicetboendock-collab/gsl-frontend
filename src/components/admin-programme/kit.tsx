@@ -11,6 +11,23 @@ import { validateReason } from "@/lib/admin-programme";
 
 /** Briques communes des pages d'administration « gestion du programme » (états de liste, champs, décisions). */
 
+/** Échec de lecture : on le dit, avec « Réessayer » ; jamais une liste vide ni des zéros à la place. */
+export function LoadError({ error, onRetry }: { error?: unknown; onRetry?: () => void }) {
+  return (
+    <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm" data-testid="chargement-impossible">
+      <p className="flex items-center gap-2 font-medium text-danger">
+        <AlertTriangle className="h-4 w-4" aria-hidden /> Impossible de charger les données.
+      </p>
+      <p className="text-muted-foreground">{errorMessage(error)}</p>
+      {onRetry && (
+        <Button type="button" size="sm" variant="outline" onClick={onRetry}>
+          Réessayer
+        </Button>
+      )}
+    </div>
+  );
+}
+
 /** Chargement, erreur (avec « Réessayer ») et état vide d'une liste. */
 export function QueryState({
   isLoading,
@@ -42,21 +59,7 @@ export function QueryState({
       </div>
     );
   }
-  if (error) {
-    return (
-      <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm">
-        <p className="flex items-center gap-2 font-medium text-danger">
-          <AlertTriangle className="h-4 w-4" aria-hidden /> Impossible de charger les données.
-        </p>
-        <p className="text-muted-foreground">{errorMessage(error)}</p>
-        {onRetry && (
-          <Button size="sm" variant="outline" onClick={onRetry}>
-            Réessayer
-          </Button>
-        )}
-      </div>
-    );
-  }
+  if (error) return <LoadError error={error} onRetry={onRetry} />;
   if (isEmpty) return <EmptyState title={emptyTitle} description={emptyDescription} action={emptyAction} />;
   return <>{children}</>;
 }

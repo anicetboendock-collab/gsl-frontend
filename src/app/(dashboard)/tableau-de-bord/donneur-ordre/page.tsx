@@ -45,6 +45,7 @@ import {
 
 import { WelcomePanel } from "@/components/dashboard/welcome-panel";
 import { ToolsPanel } from "@/components/dashboard/tools-panel";
+import { LoadError } from "@/components/admin-programme/kit";
 
 const BASE = "/tableau-de-bord/donneur-ordre";
 
@@ -54,7 +55,7 @@ function scoreOf(e: Evaluation | undefined) {
 
 /** Problematiques soumises par le donneur d'ordre : publiees et en cours d'examen. */
 function ProblemsSummaryCard() {
-  const { data, isLoading } = useOwnProblems();
+  const { data, isLoading, isError, error: loadFailure, refetch } = useOwnProblems();
   const problems = data ?? [];
   const published = problems.filter((p) => p.status === "PUBLISHED").length;
   const underReview = problems.filter((p) => p.status === "SUBMITTED" || p.status === "UNDER_REVIEW").length;
@@ -72,6 +73,8 @@ function ProblemsSummaryCard() {
       <CardContent className="space-y-4">
         {isLoading ? (
           <Skeleton className="h-12 w-full" />
+        ) : isError && !data ? (
+          <LoadError error={loadFailure} onRetry={() => void refetch()} />
         ) : (
           <dl className="grid grid-cols-2 gap-4 text-sm">
             <div>
