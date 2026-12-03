@@ -5,6 +5,7 @@ import { FORMS } from "@/lib/public-links";
 import { PartnersContact } from "@/components/public/contact-blocks";
 import { BulletList, Callout, CtaLink, CtaRow, DataTable, FigureTable, H3, Note, PageHero, Prose, Section, Steps } from "@/components/public/ui";
 import { InfographicSection } from "@/components/public/infographic";
+import { RegistreNote } from "@/components/public/service-notices";
 import { SideIllustration } from "@/components/public/visuels";
 
 /**
@@ -255,7 +256,8 @@ export default function InvestisseursPage() {
             </>,
           ]}
         />
-        <Note className="mt-6">
+        <RegistreNote className="mt-6" />
+        <Note className="mt-4">
           Ces documents complètent, sans les remplacer, les diligences propres de chaque bailleur (lutte contre le blanchiment,
           normes environnementales et sociales, analyse financière). Leur valeur auprès des institutions internationales se
           renforcera avec la revue indépendante des méthodes du Programme et l&apos;audit de ses données.

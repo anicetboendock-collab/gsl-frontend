@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { FORMS } from "@/lib/public-links";
 import { BulletList, CtaLink, CtaRow, Prose, PageHero, Section } from "@/components/public/ui";
 import { PartnersContact } from "@/components/public/contact-blocks";
+import { PaiementNote } from "@/components/public/service-notices";
 import { SideIllustration } from "@/components/public/visuels";
 
 /**
@@ -200,6 +201,7 @@ export default function TransparencePage() {
             Devenir partenaire
           </CtaLink>
         </CtaRow>
+        <PaiementNote className="mt-4" />
       </Section>
 
       <Section title="Contacts">

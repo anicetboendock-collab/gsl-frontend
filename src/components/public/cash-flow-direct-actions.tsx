@@ -5,6 +5,7 @@ import { useSession } from "@/hooks/use-session";
 import { CtaLink, CtaRow } from "@/components/public/ui";
 import { contactHref, inscriptionHref } from "@/lib/public-links";
 import { CFD_CLOSED_MESSAGE } from "@/lib/cash-flow-direct";
+import { REGISTRE_OUVERT } from "@/components/public/service-notices";
 
 /**
  * Boutons de la section « 10. Accéder au service » (fiche B17, dossier v7.5).
@@ -13,7 +14,8 @@ import { CFD_CLOSED_MESSAGE } from "@/lib/cash-flow-direct";
  *   partenaire n'est pas en place (`CREDIT_PARTNER_READY`). Ensuite, il est réservé aux MPME connectées : la
  *   vérification de l'Attestation GCL et du statut « vérifiée » au Registre est faite dans l'espace MPME.
  * - « Obtenir l'Attestation GCL » et « Déclarer au Registre de la propriété réelle » ouvrent l'espace MPME pour
- *   une MPME connectée, sinon l'inscription des MPME.
+ *   une MPME connectée, sinon l'inscription des MPME. Le second reste désactivé tant que le Registre est fermé
+ *   (`REGISTRE_OUVERT`).
  * - « Donneurs d'ordre : adhérer à la convention » ouvre le formulaire de contact, objet « Donneur d'ordre —
  *   convention Cash-Flow Direct » ; « Investir dans Cash-Flow Direct » la section de la page Investisseurs (B8).
  */
@@ -53,9 +55,19 @@ export function CashFlowDirectActions() {
       <CtaLink href={pmeHref} variant="outline">
         Obtenir l&apos;Attestation GCL
       </CtaLink>
-      <CtaLink href={pmeHref} variant="outline">
-        Déclarer au Registre de la propriété réelle
-      </CtaLink>
+      {REGISTRE_OUVERT ? (
+        <CtaLink href={pmeHref} variant="outline">
+          Déclarer au Registre de la propriété réelle
+        </CtaLink>
+      ) : (
+        <span
+          role="button"
+          aria-disabled="true"
+          className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-md border border-dashed border-foreground/30 px-5 py-2.5 text-center text-[0.9375rem] font-semibold text-muted-foreground"
+        >
+          Déclarer au Registre de la propriété réelle (pas encore ouvert)
+        </span>
+      )}
       <CtaLink href={`${contactHref("convention-cash-flow-direct")}#ecrivez-nous`} variant="outline">
         Donneurs d&apos;ordre : adhérer à la convention
       </CtaLink>

@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 import { CELLULE_ECOUTE, ECOUTE_PAGE_PATH } from "@/lib/ecoute";
+import { elleFournitWindow } from "@/lib/agenda-programme";
 
 /**
  * « À la une » de la page d'accueil (demande du client du 19 novembre 2026 : Elle Fournit et la santé mentale
  * doivent être mis en avant). Textes repris de la note GCL-SITE-2026-11-EF (annexe A, blocs 1, 2 et 5) et de la
  * page /ecoute (note GCL-SITE-2026-11-SM). Lien WhatsApp simple, sans suivi (note EF, chapitre 10.2).
  */
-export function HomeALaUne() {
+export function HomeALaUne({ now = new Date() }: { now?: Date }) {
+  // Hors de la période de candidature (date contrôlée par le serveur), le dépôt n'est pas proposé.
+  const periode = elleFournitWindow(now);
   return (
     
 
@@ -51,7 +54,7 @@ export function HomeALaUne() {
         <div className="border-b border-border px-6 py-5 sm:px-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="inline-flex items-center rounded-md bg-flame/10 px-3 py-1.5 text-xs font-bold text-flame">
-              Appel à candidatures
+              {periode === "ouvert" ? "Appel à candidatures" : periode === "clos" ? "Candidatures closes" : "Candidatures à venir"}
             </span>
 
             <span className="text-xs text-muted-foreground">
@@ -118,13 +121,15 @@ export function HomeALaUne() {
           {/* Actions */}
           <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
 
-            <Link
-              href="/elle-fournit/candidature"
-              className="focus-ring inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
-            >
-              Déposer ma candidature
-              <ArrowRight aria-hidden className="h-4 w-4" />
-            </Link>
+            {periode === "ouvert" && (
+              <Link
+                href="/elle-fournit/candidature"
+                className="focus-ring inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
+              >
+                Déposer ma candidature
+                <ArrowRight aria-hidden className="h-4 w-4" />
+              </Link>
+            )}
 
             <Link
               href="/elle-fournit"

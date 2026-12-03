@@ -387,7 +387,10 @@ export default function ElleFournitPage() {
             est disponible en Word et en PDF pour préparer vos réponses avant de les saisir en ligne.
           </li>
           <li>Joignez les pièces demandées.</li>
-          <li>Validez votre candidature. Vous recevez un accusé de réception par SMS et par courriel.</li>
+          <li>
+            Validez votre candidature. Un numéro de dossier vous est attribué : notez-le. L&apos;accusé de réception par SMS et
+            par courriel n&apos;est pas encore actif.
+          </li>
         </ol>
         <Prose className="mt-6">
           <p>

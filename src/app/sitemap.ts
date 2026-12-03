@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { PUBLIC_ROUTES, languageAlternates } from "@/lib/seo";
 import { ECOUTE_PAGE_PATH } from "@/lib/ecoute";
 import { AGENDA_PAGES } from "@/lib/agenda-programme";
+import { ACTUALITES_LISTE_PATH } from "@/lib/actualites";
 import { EF_PUBLIC_ROUTES } from "@/lib/elle-fournit-public";
 import { codedDocuments, resourceCodeHref } from "@/lib/resource-codes";
 
@@ -57,6 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const routes = [
     ...PUBLIC_ROUTES,
+    // Liste des actualités (cahier des charges §4.1).
+    ACTUALITES_LISTE_PATH,
     // Note GCL-SITE-2026-11-SM : page « Santé mentale et bien-être » (/ecoute).
     ECOUTE_PAGE_PATH,
     ...GUICHET_SLUGS.map((slug) => `/guichets/${slug}`),
@@ -77,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const languages = languageAlternates(path);
     return {
       url: absolute(path),
-      changeFrequency: path === "/appels-d-offres" || path === "/carrieres" || path === "/agenda" || path === "/verrous" ? "weekly" : "monthly",
+      changeFrequency: path === "/appels-d-offres" || path === "/carrieres" || path === "/agenda" || path === "/verrous" || path === ACTUALITES_LISTE_PATH ? "weekly" : "monthly",
       priority: path === "/" ? 1 : 0.7,
       ...(languages
         ? { alternates: { languages: Object.fromEntries(Object.entries(languages).map(([lang, to]) => [lang, absolute(to)])) } }

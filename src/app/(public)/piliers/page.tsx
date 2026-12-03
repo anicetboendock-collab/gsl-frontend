@@ -45,7 +45,7 @@ const PILLARS: { title: string; text: string; links: { label: string; href: stri
   },
   {
     title: "Cash-Flow Direct : affacturage",
-    text: "Une MPME qui a livré un grand donneur d'ordre obtient une avance de trésorerie sur sa facture acceptée, sans attendre l'échéance de paiement.",
+    text: "Une MPME qui a livré un grand donneur d'ordre obtient une avance de trésorerie sur sa facture acceptée, sans attendre l'échéance de paiement. Service disponible à partir du 31 décembre 2027.",
     links: [{ label: "Cash-Flow Direct", href: "/cash-flow-direct" }],
   },
   {

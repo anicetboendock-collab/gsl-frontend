@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CourrielNote } from "@/components/public/service-notices";
 import { BadgeCheck, Users } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { serverApi } from "@/lib/server-api";
@@ -277,6 +278,7 @@ export default async function ManifestePage() {
             comme entrepreneur, comme institution, comme citoyen.
           </p>
         </Prose>
+        <CourrielNote objet="manifeste" className="mt-6" />
         <div className="mt-8 max-w-3xl">
           <ManifestoSignForm />
         </div>

@@ -7,6 +7,7 @@ import { BulletList, CtaLink, CtaRow, DataTable, Faq, PageHero, Prose, PullQuote
 import { DeposerVerrouLink } from "@/components/public/deposer-verrou-link";
 import { Infographic } from "@/components/public/infographic";
 import { PartnersContact } from "@/components/public/contact-blocks";
+import { CourrielNote } from "@/components/public/service-notices";
 import { SideIllustration } from "@/components/public/visuels";
 
 /** Fiche B7 « Entreprises donneuses d'ordre » du dossier développeur v7.5 (infographie B22, contact partenaires). */
@@ -274,6 +275,7 @@ export default function EntreprisesPage() {
           </CtaLink>
           <CtaLink href={FORMS.demandePresentation}>Demander une présentation</CtaLink>
         </CtaRow>
+        <CourrielNote objet="pack" className="mt-4" />
       </Section>
 
       <Section title="Ce que nous ne faisons pas" muted>

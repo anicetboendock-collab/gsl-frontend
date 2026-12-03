@@ -7,6 +7,7 @@ import { FORMS } from "@/lib/public-links";
 import { CtaLink, CtaRow, PageHero, Section } from "@/components/public/ui";
 import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 import { cn } from "@/lib/cn";
+import { CourrielNote } from "@/components/public/service-notices";
 
 /**
  * Liste de toutes les actualités publiées, filtrable par catégorie (cahier des charges §4.1). Adresse distincte de
@@ -95,6 +96,7 @@ export default async function ActualitesPage({ searchParams }: { searchParams: P
             Agenda des événements
           </CtaLink>
         </CtaRow>
+        <CourrielNote objet="lettre" className="mt-4" />
       </Section>
     </>
   );

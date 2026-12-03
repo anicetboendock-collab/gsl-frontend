@@ -6,6 +6,7 @@ import { formatFileSize } from "@/lib/file-format";
 import { PUBLIC_FILES, VALIDATED_DOCS, type ValidatedDoc } from "@/lib/public-downloads";
 import { TCO_INDICATIVE_NOTICE } from "@/lib/dashboard";
 import { BulletList, Callout, CtaLink, CtaRow, DataTable, H3, Note, PageHero, Prose, Section } from "@/components/public/ui";
+import { RegistreNote } from "@/components/public/service-notices";
 import { SideIllustration } from "@/components/public/visuels";
 
 /**
@@ -183,6 +184,7 @@ export default function MethodeContenuLocalPage() {
               marché précis, sous engagement de confidentialité, et la MPME en est informée.
             </p>
           </Prose>
+          <RegistreNote />
           <Callout tone="primary">
             <p>Le Registre est un outil privé du Programme : ce n&apos;est ni un registre officiel ni un service de l&apos;État.</p>
           </Callout>

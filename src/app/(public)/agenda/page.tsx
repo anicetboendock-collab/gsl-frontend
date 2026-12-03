@@ -9,6 +9,7 @@ import type { EventAudience } from "@/lib/server-api";
 import { CtaLink, CtaRow, H3, PageHero, Prose, Section } from "@/components/public/ui";
 import { EventList } from "@/components/public/event-list";
 import { SponsoringContact } from "@/components/public/contact-blocks";
+import { CourrielNote } from "@/components/public/service-notices";
 import { SideIllustration } from "@/components/public/visuels";
 import { ServiceUnavailable } from "@/components/verification/service-unavailable";
 
@@ -178,6 +179,7 @@ export default async function AgendaPage({ searchParams }: Props) {
             Toutes les actualités
           </CtaLink>
         </CtaRow>
+        <CourrielNote objet="lettre" className="mt-4" />
       </Section>
 
       <Section title="Nos rendez-vous" muted illustration={<SideIllustration name="carte-rdc-villes" />}>

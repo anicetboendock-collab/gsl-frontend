@@ -7,6 +7,10 @@ import {
   type ArticleSummary,
   type GuichetSummary
 } from '@/lib/server-api'
+import type { Resultats } from '@/lib/fiches'
+import { ACTUALITES_LISTE_PATH } from '@/lib/actualites'
+import { CourrielNote } from '@/components/public/service-notices'
+import { HomeIndicateurs } from '@/components/public/home-indicateurs'
 import { pageMetadata } from '@/lib/seo'
 import { FORMS } from '@/lib/public-links'
 import {
@@ -78,10 +82,20 @@ async function loadGuichets (): Promise<GuichetSummary[]> {
   }
 }
 
+// Indicateurs mesurés sur la plateforme (mêmes données que la page /resultats) ; `null` : l'API n'a pas répondu.
+async function loadResultats (): Promise<Resultats | null> {
+  try {
+    return await serverApi<Resultats>('/fiches/resultats')
+  } catch {
+    return null
+  }
+}
+
 export default async function HomePage () {
-  const [articles, guichets] = await Promise.all([
+  const [articles, guichets, resultats] = await Promise.all([
     loadArticles(),
-    loadGuichets()
+    loadGuichets(),
+    loadResultats()
   ])
 
   return (
@@ -229,6 +243,11 @@ export default async function HomePage () {
         </Note>
       </Section>
 
+      {/* Cahier des charges §4.1 : indicateurs clés du Programme sur la page d'accueil. */}
+      <Section title='Les indicateurs du Programme' muted layout='stack' className='px-4'>
+        <HomeIndicateurs resultats={resultats} />
+      </Section>
+
       <Section
         title='Gratuit pour les étudiants, les chercheurs et les MPME'
         tone='malachite'
@@ -286,10 +305,14 @@ export default async function HomePage () {
           </ul>
         )}
         <CtaRow className='mt-10'>
+          <CtaLink href={ACTUALITES_LISTE_PATH} arrow>
+            Toutes les actualités
+          </CtaLink>
           <CtaLink href={FORMS.newsletterActualites} variant='outline'>
             Recevoir les actualités par courriel
           </CtaLink>
         </CtaRow>
+        <CourrielNote objet='lettre' className='mt-4' />
       </Section>
     </>
   )

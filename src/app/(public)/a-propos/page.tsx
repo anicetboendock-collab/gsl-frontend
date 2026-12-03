@@ -20,6 +20,7 @@ import {
 import { InfographicSection } from "@/components/public/infographic";
 import { ReferenceDownload, SignManifestoLink } from "@/components/public/reference-downloads";
 import { MANIFESTE, NOTE_TECHNIQUE } from "@/lib/reference-documents";
+import { CourrielNote, RegistreNote } from "@/components/public/service-notices";
 import { SideIllustration, Watermark } from "@/components/public/visuels";
 
 /**
@@ -455,6 +456,7 @@ export default function AProposPage() {
           </p>
         </Prose>
         <BulletList className="mt-4" items={MPME_TRACK} />
+        <RegistreNote className="mt-4" />
         <Prose className="mt-6">
           <p>
             Les start-up forment une catégorie de bénéficiaires à part entière, aux côtés des MPME : jeunes entreprises
@@ -462,8 +464,8 @@ export default function AProposPage() {
             NMVF ou du Guichet international. Elles suivent le Parcours MPME avec un accompagnement adapté au démarrage :
             structuration juridique et propriété réelle dès la création, premier client par la commande ferme, protection
             de la propriété intellectuelle, préparation aux dispositifs publics de financement et, dès la première facture
-            validée, accès à Cash-Flow Direct. Nous ne délivrons pas de label de start-up, qui relève des institutions
-            publiques.
+            validée, accès à Cash-Flow Direct (à partir du 31 décembre 2027). Nous ne délivrons pas de label de start-up,
+            qui relève des institutions publiques.
           </p>
         </Prose>
         <H3 className="mt-10 text-xl">2. Le Parcours MPE (Mémoire-Projet d&apos;Entreprise) : la Triade d&apos;Innovation</H3>
@@ -787,6 +789,7 @@ export default function AProposPage() {
           <ReferenceDownload doc={MANIFESTE} />
           <ReferenceDownload doc={NOTE_TECHNIQUE} />
           <SignManifestoLink />
+          <CourrielNote objet="manifeste" />
         </div>
       </Section>
 

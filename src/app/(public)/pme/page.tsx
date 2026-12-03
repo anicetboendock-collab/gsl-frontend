@@ -6,6 +6,7 @@ import { DOWNLOADS, TCO_PME, inscriptionHref } from "@/lib/public-links";
 import { BulletList, CtaLink, CtaRow, DataTable, Faq, H3, Note, PageHero, Prose, Section, STEP_LIST, StepNumber } from "@/components/public/ui";
 import { InfographicSection } from "@/components/public/infographic";
 import { VousNetesPasSeul } from "@/components/public/ecoute-blocks";
+import { RegistreNote } from "@/components/public/service-notices";
 import { SideIllustration } from "@/components/public/visuels";
 
 /** Fiche B6 « Parcours MPME » du dossier développeur v7.5. */
@@ -198,6 +199,7 @@ export default function PmePage() {
       </Section>
 
       <Section title="À quoi servent vos documents GCL ?" muted>
+        <RegistreNote className="mb-4" />
         <Prose>
           <p>Chaque document remplace une méfiance par une preuve, et cette preuve vous rapporte quelque chose.</p>
         </Prose>
