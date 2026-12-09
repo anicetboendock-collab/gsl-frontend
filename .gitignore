@@ -75,3 +75,8 @@ instruictions.md
 # Réglages locaux Claude Code (propres à chaque poste, ne pas partager)
 .claude/settings.local.json
 .claude/*.local.*
+
+# Documentation et guide du mode hors-ligne (exclus de cette branche)
+docs/CHANGELOG_MODE_OFFLINE.md
+docs/GUIDE_TEST_PROFILS.md
+docs/GUIDE_BRANCHE_PUSH_SANS_OFFLINE.md

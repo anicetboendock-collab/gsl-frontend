@@ -68,7 +68,7 @@ export default function EntrepriseOverviewPage() {
         </Link>
       </div>
 
-      <RevealGroup className="grid gap-5 sm:grid-cols-3">
+      <RevealGroup className="grid auto-rows-fr gap-5 sm:grid-cols-3">
         <RevealItem>
           <StatCard icon={ClipboardList} label="Problématiques" value={isLoading || isError ? undefined : total} />
         </RevealItem>
@@ -155,14 +155,14 @@ function StatCard({
   value?: number;
 }) {
   return (
-    <Card>
-      <CardContent className="flex items-center gap-4 p-5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
+    <Card className="dash-card-accent h-full">
+      <CardContent className="flex h-full items-center gap-4 p-5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <p className="text-2xl font-bold text-foreground">{value ?? "–"}</p>
-          <p className="text-xs text-muted-foreground">{label}</p>
+          <p className="font-display text-2xl font-bold tabular-nums text-foreground">{value ?? "–"}</p>
+          <p className="text-xs font-medium text-muted-foreground">{label}</p>
         </div>
       </CardContent>
     </Card>

@@ -46,7 +46,7 @@ export function NotificationRow({
     <li
       className={cn(
         "flex items-start gap-2 border-b border-border/60 px-4 py-3 text-sm last:border-b-0",
-        !item.isRead && "bg-primary-50/50",
+        !item.isRead && "bg-[var(--dash-soft)]/55",
       )}
     >
       <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
@@ -65,7 +65,7 @@ export function NotificationRow({
           type="button"
           onClick={() => onMarkRead(item.id)}
           disabled={pending}
-          className="focus-ring shrink-0 rounded p-1 text-primary hover:bg-primary-50 disabled:opacity-50"
+          className="focus-ring shrink-0 rounded p-1 text-primary hover:bg-[var(--dash-soft)] disabled:opacity-50"
           aria-label={`Marquer comme lue : ${item.title}`}
           title="Marquer comme lu"
         >

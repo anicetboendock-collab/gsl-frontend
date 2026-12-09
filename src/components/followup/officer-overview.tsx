@@ -43,23 +43,23 @@ export function StatTile({
   tone?: "primary" | "danger" | "accent" | "warning" | "success";
 }) {
   const toneCls = {
-    primary: "bg-primary-50 text-primary-700",
-    danger: "bg-danger/10 text-danger",
-    accent: "bg-accent-100 text-accent-foreground",
-    warning: "bg-warning/10 text-warning",
-    success: "bg-success/10 text-success",
+    primary: "border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]",
+    danger: "border border-danger/25 bg-danger/10 text-danger",
+    accent: "border border-accent-200 bg-accent-100 text-accent-foreground",
+    warning: "border border-warning/25 bg-warning/10 text-warning",
+    success: "border border-success/25 bg-success/10 text-success",
   }[tone];
   return (
-    <Card>
-      <CardContent className="flex items-center gap-4 p-5">
+    <Card className="dash-card-accent h-full">
+      <CardContent className="flex h-full items-center gap-4 p-5">
         <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneCls}`}>
           <Icon className="h-5 w-5" aria-hidden />
         </div>
         <div className="min-w-0">
-          <p className="text-2xl font-bold tabular-nums text-foreground">
+          <p className="font-display text-2xl font-bold tabular-nums text-foreground">
             {value === undefined ? "–" : typeof value === "number" ? value.toLocaleString("fr-FR") : value}
           </p>
-          <p className="text-xs text-muted-foreground">{label}</p>
+          <p className="text-xs font-medium text-muted-foreground">{label}</p>
           {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
         </div>
       </CardContent>
@@ -118,7 +118,7 @@ export function OfficerOverview() {
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile icon={GraduationCap} label="Projets suivis" value={k?.projectsTotal} hint={k ? `${k.runningProjects} en cours` : undefined} />
         <StatTile
           icon={AlertTriangle}

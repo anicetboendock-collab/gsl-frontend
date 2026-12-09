@@ -155,8 +155,8 @@ export default function ElleFournitMarchePage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
-            <div className="flex items-center justify-between rounded-lg bg-[#0C1B33] p-3 text-white">
-              <span className="font-semibold">Badge « Elle Fournit »</span>
+            <div className="flex items-center justify-between rounded-2xl border border-[#f3a6c2] bg-gradient-to-r from-[#fde4ee] to-[#f3e8fd] p-3.5 text-[#a61e55]">
+              <span className="font-display font-bold">✿ Badge « Elle Fournit »</span>
               <Badge tone="success">Activé</Badge>
             </div>
             <label className="flex cursor-pointer items-center justify-between rounded-lg border border-border p-3">

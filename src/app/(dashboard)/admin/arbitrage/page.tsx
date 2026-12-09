@@ -28,10 +28,10 @@ export default function AdminArbitragePage() {
     <div className="space-y-8">
       <PageHeader title="Moteur d'arbitrage" description="Paramétrage de la Coordination Générale : référentiels versionnés, collecte citoyenne et index public." />
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid auto-rows-fr gap-5 md:grid-cols-2 xl:grid-cols-4">
         {LINKS.map((l) => (
-          <Link key={l.href} href={l.href}>
-            <Card className="h-full transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
+          <Link key={l.href} href={l.href} className="block h-full">
+            <Card className="dash-card-accent h-full transition-all hover:-translate-y-0.5 hover:border-[var(--dash-soft-border)] hover:shadow-md">
               <CardContent className="flex items-start gap-4 p-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
                   <l.icon className="h-5 w-5" />

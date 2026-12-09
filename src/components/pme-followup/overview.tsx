@@ -63,7 +63,7 @@ export function PmeOverview() {
         <h2 id="pme-kpis" className="sr-only">
           Indicateurs clés
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {k ? (
             <>
               <StatTile icon={Building2} label="MPME suivies" value={k.pmeTotal} />
@@ -78,8 +78,8 @@ export function PmeOverview() {
                 hint={k.classProgressionSample ? `sur ${k.classProgressionSample} MPME diagnostiquées au moins deux fois` : "Aucune MPME diagnostiquée deux fois"}
                 tone="primary"
               />
-              <Card className="sm:col-span-2">
-                <CardContent className="flex items-start gap-4 p-5">
+              <Card className="dash-card-accent h-full sm:col-span-2">
+                <CardContent className="flex h-full items-center gap-4 p-5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning">
                     <Wallet className="h-5 w-5" aria-hidden />
                   </div>

@@ -51,7 +51,7 @@ export default function InstitutionOverviewPage() {
             <h2 id="mes-verrous" className="font-display text-lg font-semibold text-foreground">
               Le suivi de vos verrous
             </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <IndicatorCard label="Verrous déposés" value={data.own.total} />
               <IndicatorCard label="Propositions reçues" value={data.own.proposals} />
               <IndicatorCard label="Projets de recherche en cours" value={data.own.researchProjects} />
@@ -69,7 +69,7 @@ export default function InstitutionOverviewPage() {
               <CardTitle>Indicateurs nationaux du Programme</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <IndicatorCard label="Projets de recherche" value={data.national.researchProjects.total} />
                 <IndicatorCard label="MPME accompagnées" value={data.national.smes.accompanied} />
                 <IndicatorCard label="Emplois (entreprises créées)" value={data.national.enterprises.jobs} />
@@ -77,7 +77,7 @@ export default function InstitutionOverviewPage() {
               </div>
               <Link
                 href="/institution/indicateurs"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-700 hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--dash-soft-fg)] hover:underline"
               >
                 Voir le détail par guichet, province et université
                 <ArrowRight className="h-4 w-4" aria-hidden />

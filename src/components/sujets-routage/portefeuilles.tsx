@@ -18,10 +18,14 @@ export function Portefeuilles({ enabled = true }: { enabled?: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   if (isModuleClosed(error)) return <EmptyState title={MODULE_CLOSED} />;
   return (
-    <Card>
-      <CardHeader>
+    <Card className="dash-card-accent">
+      <CardHeader className="space-y-2">
         <CardTitle>Portefeuilles par responsable de suivi</CardTitle>
         <CardDescription>Tous les sujets, publiés ou non, sous le responsable de leur guichet, avec leur état.</CardDescription>
+        <div className="dash-filter-pill inline-flex w-fit flex-wrap items-center gap-2 rounded-lg px-3 py-1.5 text-xs">
+          <span className="font-semibold uppercase tracking-wide opacity-80">Filtré automatiquement par :</span>
+          <span className="font-semibold">tous les sujets, par responsable</span>
+        </div>
       </CardHeader>
       <CardContent>
         {isLoading ? (
@@ -59,27 +63,27 @@ export function Portefeuilles({ enabled = true }: { enabled?: boolean }) {
                     </span>
                   </button>
                   {expanded && (
-                    <div className="mt-3 overflow-x-auto">
+                    <div className="mt-3 overflow-x-auto rounded-lg border border-border">
                       <table className="w-full min-w-[36rem] text-left text-sm">
-                        <thead className="text-xs text-muted-foreground">
+                        <thead className="dash-table-head text-xs uppercase tracking-wider">
                           <tr>
-                            <th className="py-1 pr-3 font-medium">Code</th>
-                            <th className="py-1 pr-3 font-medium">Sujet</th>
-                            <th className="py-1 pr-3 font-medium">Guichet</th>
-                            <th className="py-1 font-medium">État</th>
+                            <th className="px-3 py-2.5 font-semibold">Code</th>
+                            <th className="px-3 py-2.5 font-semibold">Sujet</th>
+                            <th className="px-3 py-2.5 font-semibold">Guichet</th>
+                            <th className="px-3 py-2.5 font-semibold">État</th>
                           </tr>
                         </thead>
                         <tbody>
                           {g.sujets.map((s) => (
-                            <tr key={s.sujetId} className="border-t border-border">
-                              <td className="py-1.5 pr-3 font-mono text-xs">{s.code}</td>
-                              <td className="py-1.5 pr-3">
-                                <Link href={`/sujets/${encodeURIComponent(s.code)}`} className="focus-ring rounded hover:underline">
+                            <tr key={s.sujetId} className="border-t border-border transition-colors hover:bg-[var(--dash-soft)]/35">
+                              <td className="px-3 py-2 font-mono text-xs font-semibold text-[var(--dash-soft-fg)]">{s.code}</td>
+                              <td className="px-3 py-2">
+                                <Link href={`/sujets/${encodeURIComponent(s.code)}`} className="focus-ring rounded font-medium hover:underline">
                                   {s.titre}
                                 </Link>
                               </td>
-                              <td className="py-1.5 pr-3 text-xs">{s.guichetCode}</td>
-                              <td className="py-1.5 text-xs">{s.phaseLabel}</td>
+                              <td className="px-3 py-2 text-xs">{s.guichetCode}</td>
+                              <td className="px-3 py-2 text-xs">{s.phaseLabel}</td>
                             </tr>
                           ))}
                         </tbody>

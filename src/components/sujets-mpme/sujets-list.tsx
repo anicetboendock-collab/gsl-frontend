@@ -96,8 +96,11 @@ export function SujetsMpmeList() {
         <AnnexError query={referentiels} message="Les listes des filtres (guichets, provinces) n'ont pas pu être chargées." />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground" aria-live="polite">
-            {data ? `${data.total} sujet${data.total > 1 ? "s" : ""} ${data.elargi ? "dans tout le catalogue" : "pour votre entreprise"}` : " "}
+          <p className="dash-filter-pill inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium" aria-live="polite">
+            <span className="uppercase tracking-wide opacity-80">Filtré automatiquement par :</span>
+            <span className="font-semibold">
+              {data ? `${data.total} sujet${data.total > 1 ? "s" : ""} ${data.elargi ? "dans tout le catalogue" : "services et compétences"}` : "services et compétences"}
+            </span>
           </p>
           <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
             <input
@@ -125,7 +128,7 @@ export function SujetsMpmeList() {
             description="Modifiez les filtres, complétez vos services et compétences, ou élargissez à tout le catalogue."
           />
         ) : (
-          <ul className="grid gap-4 md:grid-cols-2" data-testid="sujets-mpme-liste">
+          <ul className="grid auto-rows-fr gap-4 md:grid-cols-2" data-testid="sujets-mpme-liste">
             {data.items.map((s) => (
               <li key={s.id}>
                 <SujetCard sujet={s} />
@@ -156,64 +159,69 @@ function SujetCard({ sujet }: { sujet: SujetMpme }) {
   const a = sujet.actionsMpme;
   const href = `${MPME_SUJETS_BASE}/${encodeURIComponent(sujet.code)}`;
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-4 sm:p-5" data-testid={`sujet-${sujet.code}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-xs text-muted-foreground">{sujet.code}</span>
-        <StatutBadge statut={sujet.statutMpme} label={sujet.statutMpmeLabel} />
-        <NiveauBadge niveau={sujet.niveau} accueil={sujet.entrepriseAccueil} />
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" data-testid={`sujet-${sujet.code}`}>
+      <div className="dash-table-head flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+        <span className="font-mono font-bold tracking-wide">{sujet.code}</span>
+        <span className="font-medium text-white/90">{sujet.guichet?.code ?? sujet.guichetCode}</span>
       </div>
-      <h3 className="mt-2 line-clamp-3 font-display text-base font-semibold leading-snug text-foreground">
-        <Link href={href} className="focus-ring rounded hover:text-primary-700">
-          {sujet.titre}
-        </Link>
-      </h3>
-      <dl className="mt-3 grid gap-1 text-sm text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4 shrink-0" aria-hidden />
-          <dt className="sr-only">Guichet</dt>
-          <dd className="truncate">{sujet.guichet?.name ?? sujet.guichetCode}</dd>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <StatutBadge statut={sujet.statutMpme} label={sujet.statutMpmeLabel} />
+          <NiveauBadge niveau={sujet.niveau} accueil={sujet.entrepriseAccueil} />
         </div>
-        <div className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 shrink-0" aria-hidden />
-          <dt className="sr-only">Province</dt>
-          <dd>{sujet.province ?? "Toutes provinces"}</dd>
+        <h3 className="mt-2.5 line-clamp-3 font-display text-base font-semibold leading-snug text-foreground">
+          <Link href={href} className="focus-ring rounded hover:text-[var(--dash-soft-fg)]">
+            {sujet.titre}
+          </Link>
+        </h3>
+        <dl className="mt-3 grid gap-1 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <Building2 className="h-4 w-4 shrink-0" aria-hidden />
+            <dt className="sr-only">Guichet</dt>
+            <dd className="truncate">{sujet.guichet?.name ?? sujet.guichetCode}</dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+            <dt className="sr-only">Province</dt>
+            <dd>{sujet.province ?? "Toutes provinces"}</dd>
+          </div>
+          <div className="flex items-center gap-2">
+            <Users className="h-4 w-4 shrink-0" aria-hidden />
+            <dt className="sr-only">Entreprises capables</dt>
+            <dd>
+              {sujet.entreprisesCapables} entreprise{sujet.entreprisesCapables > 1 ? "s" : ""} capable{sujet.entreprisesCapables > 1 ? "s" : ""} déclarée
+              {sujet.entreprisesCapables > 1 ? "s" : ""} ; apport {formatUsd(sujet.apportUsd)}
+            </dd>
+          </div>
+        </dl>
+        <div className="mt-auto flex flex-wrap gap-2 pt-4">
+          {sujet.horsLigne ? (
+            <p className="text-xs text-muted-foreground">Guichet DSEC : procédure hors ligne, aucune action en ligne.</p>
+          ) : (
+            <>
+              {a.realiser && (
+                <Link href={`${href}#capacite`} className="focus-ring inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-[var(--dash-primary-hover)]">
+                  Nous pouvons réaliser ce sujet
+                </Link>
+              )}
+              {a.accueillir && (
+                <Link href={`${href}#capacite`} className="focus-ring inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-[var(--dash-primary-hover)]">
+                  Proposer d&apos;accueillir le projet
+                </Link>
+              )}
+              {a.candidater && (
+                <Link href={`${href}/candidater`} className="focus-ring inline-flex h-9 items-center rounded-lg bg-accent px-3 text-sm font-medium text-accent-foreground hover:bg-accent-300">
+                  Candidater
+                </Link>
+              )}
+              {sujet.maCapacite?.statut === "ACTIVE" && <span className="inline-flex h-9 items-center text-sm font-medium text-success">Capacité déclarée</span>}
+              {sujet.maCandidature && <span className="inline-flex h-9 items-center text-sm font-medium text-success">Candidature déposée</span>}
+            </>
+          )}
+          <Link href={href} className="focus-ring ml-auto inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[var(--dash-soft-fg)] hover:bg-[var(--dash-soft)]">
+            Voir la fiche <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
-        <div className="flex items-center gap-2">
-          <Users className="h-4 w-4 shrink-0" aria-hidden />
-          <dt className="sr-only">Entreprises capables</dt>
-          <dd>
-            {sujet.entreprisesCapables} entreprise{sujet.entreprisesCapables > 1 ? "s" : ""} capable{sujet.entreprisesCapables > 1 ? "s" : ""} déclarée
-            {sujet.entreprisesCapables > 1 ? "s" : ""} ; apport {formatUsd(sujet.apportUsd)}
-          </dd>
-        </div>
-      </dl>
-      <div className="mt-auto flex flex-wrap gap-2 pt-4">
-        {sujet.horsLigne ? (
-          <p className="text-xs text-muted-foreground">Guichet DSEC : procédure hors ligne, aucune action en ligne.</p>
-        ) : (
-          <>
-            {a.realiser && (
-              <Link href={`${href}#capacite`} className="focus-ring inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary-700">
-                Nous pouvons réaliser ce sujet
-              </Link>
-            )}
-            {a.accueillir && (
-              <Link href={`${href}#capacite`} className="focus-ring inline-flex h-9 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary-700">
-                Proposer d&apos;accueillir le projet
-              </Link>
-            )}
-            {a.candidater && (
-              <Link href={`${href}/candidater`} className="focus-ring inline-flex h-9 items-center rounded-lg bg-accent px-3 text-sm font-medium text-accent-foreground hover:bg-accent-300">
-                Candidater
-              </Link>
-            )}
-            {sujet.maCapacite?.statut === "ACTIVE" && <span className="inline-flex h-9 items-center text-sm font-medium text-success">Capacité déclarée</span>}
-            {sujet.maCandidature && <span className="inline-flex h-9 items-center text-sm font-medium text-success">Candidature déposée</span>}
-          </>
-        )}
-        <Link href={href} className="focus-ring ml-auto inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-primary-700 hover:bg-primary-50">
-          Voir la fiche <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
       </div>
     </article>
   );

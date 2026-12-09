@@ -129,21 +129,40 @@ function SujetCardView({ sujet, espace, onChanged }: { sujet: SujetCard; espace:
   const base = espace === "chercheur" ? "/chercheur" : "/etudiant";
   return (
     <li>
-      <Card className={cn("h-full", !sujet.eligible && "border-dashed bg-surface-muted/50")} aria-disabled={!sujet.eligible || undefined}>
-        <CardContent className="flex h-full flex-col gap-3 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="default" className="font-mono">
-              {sujet.code}
-            </Badge>
-            <Badge tone={phaseTone(sujet.phase)}>{sujet.phaseLabel}</Badge>
-            {sujet.institutionRequise && <Badge tone="accent">Validation institutionnelle requise</Badge>}
+      <Card
+        className={cn(
+          "flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
+          !sujet.eligible && "border-dashed bg-surface-muted/50",
+        )}
+        aria-disabled={!sujet.eligible || undefined}
+      >
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs",
+            sujet.eligible ? "dash-table-head" : "bg-surface-muted text-muted-foreground",
+          )}
+        >
+          <span className="font-mono font-bold tracking-wide">{sujet.code}</span>
+          <div className="flex items-center gap-2">
             {sujet.score !== null && sujet.eligible && (
-              <span className="ml-auto text-xs font-semibold text-primary-700" title="Score de correspondance sur 100">
+              <span
+                className="rounded-full bg-white/15 px-2 py-0.5 font-semibold tabular-nums text-white"
+                title="Score de correspondance sur 100"
+              >
                 {sujet.score}
                 <span aria-hidden>/100</span>
                 <span className="sr-only"> sur 100</span>
               </span>
             )}
+            <span className={cn("font-medium", sujet.eligible ? "text-white/90" : "text-muted-foreground")}>
+              {sujet.phaseLabel}
+            </span>
+          </div>
+        </div>
+        <CardContent className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={phaseTone(sujet.phase)}>{sujet.phaseLabel}</Badge>
+            {sujet.institutionRequise && <Badge tone="accent">Validation institutionnelle requise</Badge>}
           </div>
           <h3 className={cn("font-display text-base font-semibold leading-snug", !sujet.eligible ? "text-muted-foreground" : "text-foreground")}>
             <Link href={`/sujets/${encodeURIComponent(sujet.code)}`} className="focus-ring rounded hover:underline">
@@ -307,10 +326,15 @@ export function SujetsDashboard({ espace, title, intro }: { espace: Espace; titl
 
   return (
     <div className="min-w-0 space-y-6">
-      <header className="space-y-2">
+      <header className="space-y-3">
         <h1 className="font-display text-2xl font-bold text-foreground">{title}</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">{intro}</p>
-        {data && <p className="max-w-3xl text-xs text-muted-foreground">{elargir ? "Tout le catalogue publié est affiché." : data.regle}</p>}
+        {data && (
+          <div className="dash-filter-pill inline-flex max-w-full flex-wrap items-center gap-2 rounded-lg px-3.5 py-2 text-xs">
+            <span className="font-semibold uppercase tracking-wide opacity-80">Filtré automatiquement par :</span>
+            <span className="font-semibold">{elargir ? "Tout le catalogue publié est affiché." : data.regle}</span>
+          </div>
+        )}
       </header>
 
       {isModuleClosed(error) ? (
@@ -386,7 +410,7 @@ export function SujetsDashboard({ espace, title, intro }: { espace: Espace; titl
               <p className="text-sm text-muted-foreground" aria-live="polite">
                 {data.total} sujet{data.total > 1 ? "s" : ""}
               </p>
-              <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid auto-rows-fr gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {data.items.map((s) => (
                   <SujetCardView key={s.sujetId} sujet={s} espace={espace} onChanged={refresh} />
                 ))}
@@ -413,7 +437,7 @@ export function SujetsDashboard({ espace, title, intro }: { espace: Espace; titl
                 Sujets de votre formation ouverts à un autre niveau
               </h2>
               <p className="text-sm text-muted-foreground">Ces sujets correspondent à votre formation, mais pas à votre niveau d&apos;études actuel.</p>
-              <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid auto-rows-fr gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {data.autresNiveaux.map((s) => (
                   <SujetCardView key={s.sujetId} sujet={s} espace={espace} onChanged={refresh} />
                 ))}

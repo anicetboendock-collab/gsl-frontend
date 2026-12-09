@@ -54,6 +54,10 @@ export default function SujetsSuiviPage() {
           </Link>
         </div>
       </div>
+      <div className="dash-filter-pill inline-flex w-fit flex-wrap items-center gap-2 rounded-lg px-3.5 py-2 text-xs">
+        <span className="font-semibold uppercase tracking-wide opacity-80">Filtré automatiquement par :</span>
+        <span className="font-semibold">tous les sujets, par responsable de suivi et validation</span>
+      </div>
       <div role="tablist" aria-label="Vues du suivi" className="flex gap-1 overflow-x-auto rounded-lg border border-border bg-surface p-1">
         {ONGLETS.map((o) => (
           <button
@@ -63,8 +67,8 @@ export default function SujetsSuiviPage() {
             id={`onglet-${o.id}`}
             aria-selected={onglet === o.id}
             aria-controls={`panneau-${o.id}`}
-            className={`focus-ring min-h-10 shrink-0 rounded-md px-3 text-sm font-medium ${
-              onglet === o.id ? "bg-primary-50 text-primary-700" : "text-muted-foreground hover:text-foreground"
+            className={`focus-ring min-h-10 shrink-0 rounded-md px-3 text-sm font-medium transition-colors ${
+              onglet === o.id ? "bg-[var(--dash-active-bg)] text-[var(--dash-active-fg)] font-semibold" : "text-muted-foreground hover:text-foreground"
             }`}
             onClick={() => setOnglet(o.id)}
           >

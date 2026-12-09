@@ -6,9 +6,9 @@ type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "accen
 type Size = "sm" | "md" | "lg" | "icon";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  primary: "bg-primary text-primary-foreground hover:bg-primary-700",
+  primary: "bg-primary text-primary-foreground hover:bg-[var(--dash-primary-hover)]",
   secondary: "bg-surface-muted text-foreground hover:bg-muted",
-  outline: "border border-border bg-transparent hover:bg-surface-muted",
+  outline: "border border-border bg-surface text-foreground hover:bg-surface-muted",
   ghost: "bg-transparent hover:bg-surface-muted",
   danger: "bg-danger text-danger-foreground hover:bg-danger/90",
   accent: "bg-accent text-accent-foreground hover:bg-accent-300",

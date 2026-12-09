@@ -11,8 +11,8 @@ import { RESERVE_PATH, reserveBannerVisible } from "@/lib/guichet-brevets";
 export function ReserveHomeBanner({ now = new Date() }: { now?: Date }) {
   if (!reserveBannerVisible(now)) return null;
   return (
-    <aside aria-label="Réserve des ingénieurs" className="border-b border-border bg-primary/[0.06]" data-testid="reserve-home-banner">
-      <div className="container flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 py-2.5 text-center text-sm text-foreground">
+    <aside aria-label="Réserve des ingénieurs" className="banner-ticker border-b border-border bg-primary/[0.06]" data-testid="reserve-home-banner">
+      <div className="banner-ticker-track container flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 py-2.5 text-center text-sm text-foreground">
         <span>
           <strong className="font-semibold">Nouveau</strong> : Réserve des ingénieurs,
         </span>

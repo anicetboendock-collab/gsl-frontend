@@ -34,10 +34,11 @@ export default function ElleFournitEspaceLayout({ children }: { children: ReactN
   return (
     <DashboardShell roleLabel="Espace Participante · Elle Fournit 2027" navItems={NAV_ITEMS}>
       <div className="space-y-6">
-        <p role="note" className="rounded-lg bg-warning/10 p-3 text-sm text-foreground">
+        <p role="note" className="rounded-3xl border border-[#e0d0f7] bg-[#f6efff] px-5 py-3.5 text-sm text-[#3d1b32]">
+          <span aria-hidden className="mr-1.5 text-[#8a3fb8]">✿</span>
           Écrans de démonstration : les données affichées sont des exemples et vos saisies ne sont ni enregistrées ni transmises.
           La candidature réelle se dépose avec le{" "}
-          <Link href={ELLE_FOURNIT_FORM_PATH} className="font-semibold text-primary underline">
+          <Link href={ELLE_FOURNIT_FORM_PATH} className="font-semibold text-[#d6336c] underline underline-offset-4 hover:text-[#a61e55]">
             formulaire Elle Fournit 2027
           </Link>
           .
@@ -47,18 +48,18 @@ export default function ElleFournitEspaceLayout({ children }: { children: ReactN
         {/* Chapitre 10 : Cellule d'ecoute permanente, gratuite et confidentielle (aucun tracking). */}
         <aside
           aria-label="Cellule d'écoute et soutien en santé mentale"
-          className="rounded-xl border border-[#F0C000]/50 bg-[#0C1B33] p-4 text-white shadow-sm"
+          className="relative overflow-hidden rounded-3xl border border-[#f3a6c2] bg-gradient-to-br from-[#fde4ee] via-[#fff4f8] to-[#f3e8fd] p-5 text-[#3d1b32] shadow-[0_6px_20px_rgba(214,51,108,0.10)]"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F0C000]/15 text-[#F0C000]">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#d6336c] text-white shadow-[0_4px_12px_rgba(214,51,108,0.28)]">
                 <HeartHandshake className="h-5 w-5" aria-hidden />
               </span>
               <div className="text-sm">
-                <p className="font-semibold text-[#F0C000]">
+                <p className="font-display text-base font-bold text-[#a61e55]">
                   Besoin de parler ? · Cellule d&apos;écoute : 0999 900 057
                 </p>
-                <p className="mt-0.5 text-xs text-slate-200">
+                <p className="mt-1 text-xs leading-relaxed text-[#7a4a64]">
                   Gratuit et confidentiel, 24 h/24 sur WhatsApp : psychologues, assistants sociaux et conseillers spirituels.
                   Aucune information n&apos;est transmise à l&apos;équipe Elle Fournit, aux acheteurs ou aux partenaires.
                 </p>
@@ -68,7 +69,7 @@ export default function ElleFournitEspaceLayout({ children }: { children: ReactN
               href="https://wa.me/243999900057"
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#F0C000] px-4 py-2 text-xs font-bold text-[#0C1B33] transition hover:bg-[#ffd43b]"
+              className="focus-ring inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#d6336c] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(214,51,108,0.28)] transition hover:bg-[#a61e55]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden />
               Contacter sur WhatsApp

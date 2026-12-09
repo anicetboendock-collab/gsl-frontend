@@ -48,19 +48,25 @@ export function SujetMeta({ sujet }: { sujet: SujetSummary }) {
 
 export function SujetCard({ sujet, href, children }: { sujet: SujetSummary; href: string; children?: React.ReactNode }) {
   return (
-    <li className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-surface p-5">
-      <SujetMeta sujet={sujet} />
-      <h3 className="font-display text-base font-semibold leading-snug text-foreground">
-        <Link href={href} className="focus-ring rounded hover:underline">
-          {sujet.titre}
-        </Link>
-      </h3>
-      <div className="flex flex-wrap items-center gap-2">
-        <StatutBadge sujet={sujet} />
-        {sujet.institutionRequise && <Badge tone="warning">Validation institutionnelle requise</Badge>}
-        {sujet.horsLigne && <Badge tone="muted">Procédure hors ligne</Badge>}
+    <li className="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <div className="dash-table-head flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-xs">
+        <span className="font-mono font-bold tracking-wide">{sujet.code}</span>
+        {sujet.guichet && <span className="font-medium text-white/90">{sujet.guichet.code}</span>}
       </div>
-      {children}
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <SujetMeta sujet={sujet} />
+        <h3 className="font-display text-base font-semibold leading-snug text-foreground">
+          <Link href={href} className="focus-ring rounded hover:underline">
+            {sujet.titre}
+          </Link>
+        </h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <StatutBadge sujet={sujet} />
+          {sujet.institutionRequise && <Badge tone="warning">Validation institutionnelle requise</Badge>}
+          {sujet.horsLigne && <Badge tone="muted">Procédure hors ligne</Badge>}
+        </div>
+        {children}
+      </div>
     </li>
   );
 }

@@ -11,10 +11,10 @@ export function ElleFournitHomeBanner({ now = new Date() }: { now?: Date }) {
   return (
     <aside
       aria-label="Elle Fournit 2027"
-      className="border-b border-border bg-accent-50 dark:bg-accent-950/40"
+      className="banner-ticker border-b border-border bg-accent-50 dark:bg-accent-950/40"
       data-testid="ef-home-banner"
     >
-      <div className="container flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2.5 text-center text-sm text-foreground">
+      <div className="banner-ticker-track container flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2.5 text-center text-sm text-foreground">
         <p>
           <strong className="font-semibold">Elle Fournit 2027</strong> :
           candidatures ouvertes jusqu&apos;au{" "}

@@ -29,7 +29,7 @@ export function useSynthese(filtres: FiltresSuivi) {
 
 function Stat({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
   return (
-    <div className="min-w-0 rounded-lg border border-border bg-surface p-4">
+    <div className="dash-card-accent flex h-full min-w-0 flex-col justify-center rounded-lg border border-border bg-surface p-4">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>
       <p className="mt-1 font-display text-2xl font-bold tabular-nums text-foreground">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
@@ -40,12 +40,12 @@ function Stat({ label, value, hint }: { label: string; value: string | number; h
 /** Tableau responsive : défilement horizontal sur petit écran, en-têtes figés à gauche. */
 function Table({ head, rows, testId }: { head: string[]; rows: (string | number)[][]; testId?: string }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto rounded-lg border border-border">
       <table className="w-full min-w-[32rem] text-sm" data-testid={testId}>
-        <thead>
-          <tr className="border-b border-border text-left text-xs text-muted-foreground">
+        <thead className="dash-table-head">
+          <tr className="text-left text-xs uppercase tracking-wider">
             {head.map((h, i) => (
-              <th key={h} className={`px-3 py-2 font-medium ${i > 0 ? "text-right" : ""}`}>
+              <th key={h} className={`px-3 py-2.5 font-semibold ${i > 0 ? "text-right" : ""}`}>
                 {h}
               </th>
             ))}
@@ -53,9 +53,9 @@ function Table({ head, rows, testId }: { head: string[]; rows: (string | number)
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className="border-b border-border last:border-0">
+            <tr key={i} className="border-t border-border transition-colors hover:bg-[var(--dash-soft)]/30">
               {r.map((c, j) => (
-                <td key={j} className={`px-3 py-2 ${j > 0 ? "text-right tabular-nums" : "font-medium text-foreground"}`}>
+                <td key={j} className={`px-3 py-2.5 ${j > 0 ? "text-right tabular-nums" : "font-medium text-foreground"}`}>
                   {c}
                 </td>
               ))}
@@ -84,7 +84,7 @@ export function SynthesePanel({ filtres }: { filtres: FiltresSuivi }) {
             head={["Statut", "Nombre de cahiers", "Part"]}
             rows={[...data.parStatut.map((s) => [s.libelle, s.nombre, pct(s.part)]), ["Total", data.total, pct(data.total ? 1 : 0)]]}
           />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Stat label="Part validée par le Programme" value={pct(data.partValideeProgramme)} hint="Plafond 20 % des sujets validés" />
             <Stat label="Lettres d'intérêt obtenues" value={data.lettresInteret} />
             <Stat label="Sujets portés par une MPME, une start-up ou un binôme" value={data.sujetsPortesEntreprise} />
@@ -127,9 +127,9 @@ export function PortefeuillesPanel({ filtres, onSelect }: { filtres: FiltresSuiv
   if (isLoading) return <Skeleton className="h-48" />;
   if (!data) return <LoadError error={error} onRetry={() => void refetch()} />;
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="suivi-portefeuilles">
+    <div className="grid auto-rows-fr gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="suivi-portefeuilles">
       {data.portefeuilles.map((p) => (
-        <Card key={p.responsableId ?? "aucun"}>
+        <Card key={p.responsableId ?? "aucun"} className="h-full">
           <CardContent className="space-y-3 p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
@@ -151,7 +151,7 @@ export function PortefeuillesPanel({ filtres, onSelect }: { filtres: FiltresSuiv
             </ul>
             <p className="text-xs text-muted-foreground">Apport si tous les sujets sont validés : {usd(p.apportTotalUsd)}</p>
             {p.responsableId && (
-              <button type="button" className="focus-ring text-sm font-medium text-primary-700 underline" onClick={() => onSelect(p.responsableId!)}>
+              <button type="button" className="focus-ring text-sm font-medium text-[var(--dash-soft-fg)] underline" onClick={() => onSelect(p.responsableId!)}>
                 Voir ses sujets dans le tableau
               </button>
             )}
@@ -193,7 +193,7 @@ export function IndicateursPanel({ filtres }: { filtres: FiltresSuivi }) {
           La part des sujets validés par le Programme atteint {pct(data.programme.partSurFinances)} des sujets financés (plafond 20 %).
         </p>
       )}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Sujets" value={data.total} />
         <Stat label="Taux de réponse des invitations" value={pct(inv.tauxReponse)} hint={`${inv.repondues} réponse(s) sur ${inv.envoyees} envoi(s)`} />
         <Stat

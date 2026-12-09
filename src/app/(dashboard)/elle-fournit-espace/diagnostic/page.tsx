@@ -138,33 +138,33 @@ export default function ElleFournitDiagnosticPage() {
       </div>
 
       {/* Résultat global */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0C1B33] text-white">
+      <div className="grid auto-rows-fr gap-4 md:grid-cols-3">
+        <Card className="h-full rounded-3xl border-[#f3a6c2] bg-gradient-to-br from-[#fde4ee] via-[#fff4f8] to-[#f3e8fd] text-[#3d1b32] shadow-[0_6px_20px_rgba(214,51,108,0.10)]">
           <CardContent className="p-5">
-            <p className="text-xs uppercase tracking-wider text-[#F0C000]">Score global (sur 100)</p>
-            <p className="mt-1 font-display text-4xl font-extrabold text-white">{summary.globalScore.toFixed(1)}</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#a61e55]">✿ Score global (sur 100)</p>
+            <p className="mt-1 font-display text-4xl font-extrabold tabular-nums text-[#d6336c]">{summary.globalScore.toFixed(1)}</p>
             <div className="mt-3">
               <Badge tone={summary.tone}>{summary.profile}</Badge>
             </div>
-            <p className="mt-2 text-xs text-slate-300">
+            <p className="mt-2 text-xs text-[#7a4a64]">
               Seuils : Prête à fournir ≥ 70 · En consolidation 50–69 · À accompagner 30–49 · Démarrage &lt; 30
             </p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="rounded-3xl border-[#f3c4d7] bg-white/95 shadow-[0_6px_20px_rgba(214,51,108,0.08)]">
           <CardContent className="p-5">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">Priorités d&apos;action (notes 0 ou 1)</p>
-            <p className="mt-1 font-display text-3xl font-bold text-foreground">{summary.priorities.length}</p>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#7a4a64]">Priorités d&apos;action (notes 0 ou 1)</p>
+            <p className="mt-1 font-display text-3xl font-bold tabular-nums text-[#a61e55]">{summary.priorities.length}</p>
+            <p className="mt-2 text-xs text-[#7a4a64]">
               Chaque critère noté 0 ou 1 génère automatiquement une action recommandée (Clinique, Académie, Mentorat, Financement).
             </p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="rounded-3xl border-[#e0d0f7] bg-[#f6efff] shadow-[0_6px_20px_rgba(138,63,184,0.08)]">
           <CardContent className="p-5">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">Condition bloquante</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#7a4a64]">Condition bloquante</p>
             <div className="mt-2 flex items-center gap-2">
               {summary.blockingOk ? (
                 <>
@@ -238,8 +238,8 @@ export default function ElleFournitDiagnosticPage() {
                           onClick={() => setScores((prev) => ({ ...prev, [c.id]: n }))}
                           className={
                             val === n
-                              ? "h-8 w-8 rounded-md bg-[#0C1B33] text-xs font-bold text-[#F0C000]"
-                              : "h-8 w-8 rounded-md border border-border bg-surface text-xs font-medium text-muted-foreground hover:bg-surface-muted"
+                              ? "h-8 w-8 rounded-full bg-[#d6336c] text-xs font-bold text-white shadow-[0_3px_10px_rgba(214,51,108,0.28)]"
+                              : "h-8 w-8 rounded-full border border-[#f3c4d7] bg-white text-xs font-medium text-[#7a4a64] hover:bg-[#fde4ee]"
                           }
                         >
                           {n}

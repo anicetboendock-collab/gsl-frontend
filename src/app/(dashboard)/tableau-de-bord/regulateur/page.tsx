@@ -32,7 +32,7 @@ export default function RegulateurDashboardPage() {
 
       {error && !data && <LoadError error={error} onRetry={() => void refetch()} />}
 
-      <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
           <StatCard icon={Building2} label="Entités évaluées" value={isLoading ? undefined : data?.entities} />
         </RevealItem>
@@ -52,7 +52,7 @@ export default function RegulateurDashboardPage() {
       </RevealGroup>
 
       {ind && (
-        <RevealGroup className="grid gap-5 sm:grid-cols-3">
+        <RevealGroup className="grid auto-rows-fr gap-5 sm:grid-cols-3">
           <RevealItem>
             <StatCard
               icon={Timer}

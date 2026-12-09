@@ -80,7 +80,7 @@ export default function PartenaireDashboardPage() {
       {failed && <LoadError error={error} onRetry={() => void refetch()} />}
 
       {!failed && (
-        <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <RevealItem>
             <IndicatorCard
               icon={Inbox}

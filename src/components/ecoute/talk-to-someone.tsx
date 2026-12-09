@@ -41,7 +41,7 @@ export function TalkToSomeonePanel({ open, onClose }: { open: boolean; onClose: 
       id={TALK_PANEL_ID}
       aria-label="Cellule d'écoute"
       hidden={!open}
-      className={cn("border-b border-border bg-primary-50/60 px-4 py-4 text-sm lg:px-8", !open && "hidden")}
+      className={cn("border-b border-border bg-[var(--dash-soft)]/70 px-4 py-4 text-sm lg:px-8", !open && "hidden")}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 space-y-2">

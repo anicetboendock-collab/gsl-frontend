@@ -56,6 +56,24 @@
   /* Focus */
   --ring: 214 100% 36.1%;
 
+  /* Dashboard Role Theme Defaults (GCL Blue) */
+  --dash-primary-hover: #003F92;
+  --dash-soft: #eef4fc;
+  --dash-soft-border: #adc9f0;
+  --dash-soft-fg: #003f92;
+  --dash-canvas: #f4f7fc;
+  --dash-sidebar: #fbfdff;
+  --dash-header-from: #00357b;
+  --dash-header-to: #0050b8;
+  --dash-header-fg: #ffffff;
+  --dash-header-accent: #f0c000;
+  --dash-active-bg: #e8f1fd;
+  --dash-active-fg: #003f92;
+  --dash-active-bar: #0050b8;
+  --dash-card-accent: #0050b8;
+  --dash-table-head-bg: #0b2954;
+  --dash-table-head-fg: #ffffff;
+
   /* Voile derrière les modales */
   --overlay: 0 0% 0%;
 
@@ -201,6 +219,214 @@
 
   background-color: hsl(var(--ink));
   color: hsl(var(--foreground));
+}
+
+/* 03b. DASHBOARD ROLE THEMES (GCL-SPEC-DASH-2026-01 & Elle Fournit) */
+
+.dash-theme-blue {
+  --primary: 214 100% 36.1%;
+  --primary-foreground: 0 0% 100%;
+  --heading: 214 100% 30%;
+  --kicker: 214 100% 36.1%;
+  --cta: 214 100% 36.1%;
+  --cta-hover: 214 100% 28.6%;
+  --ring: 214 100% 36.1%;
+  --surface: 0 0% 100%;
+  --surface-muted: 215 45% 95%;
+  --border: 215 32% 87%;
+
+  --dash-primary-hover: #003f92;
+  --dash-soft: #eaf2fd;
+  --dash-soft-border: #b6d0f4;
+  --dash-soft-fg: #003b8a;
+  --dash-canvas: #f3f7fc;
+  --dash-sidebar: #fbfdff;
+  --dash-header-from: #003378;
+  --dash-header-to: #0050b8;
+  --dash-header-fg: #ffffff;
+  --dash-header-accent: #f0c000;
+  --dash-active-bg: #e5effd;
+  --dash-active-fg: #003b8a;
+  --dash-active-bar: #0050b8;
+  --dash-card-accent: #0050b8;
+  --dash-table-head-bg: #0c2b59;
+  --dash-table-head-fg: #ffffff;
+}
+
+.dash-theme-emerald {
+  --primary: 152 66% 27%;
+  --primary-foreground: 0 0% 100%;
+  --heading: 152 68% 23%;
+  --kicker: 152 66% 27%;
+  --cta: 152 66% 27%;
+  --cta-hover: 152 70% 21%;
+  --ring: 152 66% 27%;
+  --surface: 0 0% 100%;
+  --surface-muted: 148 34% 94%;
+  --border: 148 26% 85%;
+
+  --dash-primary-hover: #105033;
+  --dash-soft: #e6f4ec;
+  --dash-soft-border: #a7d6bc;
+  --dash-soft-fg: #0e4a2f;
+  --dash-canvas: #f1f7f4;
+  --dash-sidebar: #fafdfb;
+  --dash-header-from: #0d4029;
+  --dash-header-to: #196844;
+  --dash-header-fg: #ffffff;
+  --dash-header-accent: #f0c000;
+  --dash-active-bg: #e1f2e8;
+  --dash-active-fg: #0e4a2f;
+  --dash-active-bar: #196844;
+  --dash-card-accent: #196844;
+  --dash-table-head-bg: #0d3a25;
+  --dash-table-head-fg: #ffffff;
+}
+
+.dash-theme-gold {
+  --primary: 40 82% 33%;
+  --primary-foreground: 0 0% 100%;
+  --heading: 38 78% 25%;
+  --kicker: 38 82% 31%;
+  --cta: 40 82% 33%;
+  --cta-hover: 40 85% 26%;
+  --ring: 40 82% 35%;
+  --surface: 44 60% 99%;
+  --surface-muted: 43 45% 93%;
+  --border: 41 34% 84%;
+
+  --dash-primary-hover: #745109;
+  --dash-soft: #fbf1d4;
+  --dash-soft-border: #e4c56e;
+  --dash-soft-fg: #664506;
+  --dash-canvas: #faf6eb;
+  --dash-sidebar: #fefcf6;
+  --dash-header-from: #483206;
+  --dash-header-to: #87600f;
+  --dash-header-fg: #ffffff;
+  --dash-header-accent: #f0c000;
+  --dash-active-bg: #faefd0;
+  --dash-active-fg: #664506;
+  --dash-active-bar: #996c12;
+  --dash-card-accent: #996c12;
+  --dash-table-head-bg: #241906;
+  --dash-table-head-fg: #fff7df;
+}
+
+.dash-theme-vigilance {
+  --primary: 17 66% 36%;
+  --primary-foreground: 0 0% 100%;
+  --heading: 17 68% 28%;
+  --kicker: 17 66% 36%;
+  --cta: 17 66% 36%;
+  --cta-hover: 17 70% 29%;
+  --ring: 17 66% 36%;
+  --surface: 24 40% 99%;
+  --surface-muted: 20 35% 94%;
+  --border: 20 28% 85%;
+
+  --dash-primary-hover: #782b12;
+  --dash-soft: #faece5;
+  --dash-soft-border: #e7bba8;
+  --dash-soft-fg: #6d240d;
+  --dash-canvas: #fbf6f3;
+  --dash-sidebar: #fefbfa;
+  --dash-header-from: #491a0d;
+  --dash-header-to: #8a3419;
+  --dash-header-fg: #ffffff;
+  --dash-header-accent: #f0c000;
+  --dash-active-bg: #f8e6de;
+  --dash-active-fg: #6d240d;
+  --dash-active-bar: #9a3b1c;
+  --dash-card-accent: #9a3b1c;
+  --dash-table-head-bg: #3b150a;
+  --dash-table-head-fg: #ffffff;
+}
+
+.dash-theme-elle-fournit {
+  --background: 338 100% 98%;
+  --foreground: 320 39% 17%;
+  --surface: 0 0% 100%;
+  --surface-muted: 336 86% 94%;
+  --card: 0 0% 100%;
+  --card-foreground: 320 39% 17%;
+  --border: 336 66% 86%;
+  --input: 336 66% 86%;
+  --muted: 336 72% 94%;
+  --muted-foreground: 327 25% 38%;
+
+  --primary: 339 67% 52%;
+  --primary-foreground: 0 0% 100%;
+  --heading: 336 69% 38%;
+  --kicker: 339 67% 52%;
+  --cta: 339 67% 52%;
+  --cta-hover: 336 69% 38%;
+  --ring: 336 69% 38%;
+  --radius: 1rem;
+
+  --dash-primary-hover: #a61e55;
+  --dash-soft: #fde4ee;
+  --dash-soft-border: #f3a6c2;
+  --dash-soft-fg: #a61e55;
+  --dash-canvas: #fff4f8;
+  --dash-sidebar: #fff9fb;
+  --dash-header-from: #8f1847;
+  --dash-header-to: #d6336c;
+  --dash-header-fg: #ffffff;
+  --dash-header-accent: #f0c000;
+  --dash-active-bg: #fde4ee;
+  --dash-active-fg: #a61e55;
+  --dash-active-bar: #d6336c;
+  --dash-card-accent: #d6336c;
+  --dash-table-head-bg: #fde4ee;
+  --dash-table-head-fg: #a61e55;
+}
+
+.dark :is(.dash-theme-blue, .dash-theme-emerald, .dash-theme-gold, .dash-theme-vigilance, .dash-theme-elle-fournit) {
+  --surface: 0 0% 11%;
+  --surface-muted: 0 0% 15%;
+  --border: 0 0% 23%;
+  --dash-canvas: hsl(var(--background));
+  --dash-sidebar: hsl(var(--surface));
+  --dash-soft: hsl(var(--surface-muted));
+  --dash-soft-border: hsl(var(--border));
+  --dash-soft-fg: hsl(var(--foreground));
+  --dash-active-bg: hsl(var(--surface-muted));
+  --dash-active-fg: hsl(var(--primary));
+}
+
+.dash-header-band {
+  background: linear-gradient(125deg, var(--dash-header-from) 0%, var(--dash-header-to) 100%);
+  color: var(--dash-header-fg);
+}
+
+.dash-header-actions > button,
+.dash-header-actions > div > button {
+  border-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.dash-header-actions > button:hover,
+.dash-header-actions > div > button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.dash-filter-pill {
+  background-color: var(--dash-soft);
+  border: 1px solid var(--dash-soft-border);
+  color: var(--dash-soft-fg);
+}
+
+.dash-card-accent {
+  border-top: 3px solid var(--dash-card-accent);
+}
+
+.dash-table-head {
+  background-color: var(--dash-table-head-bg);
+  color: var(--dash-table-head-fg);
 }
 
 /* 04. GLOBAL BASE */
@@ -543,6 +769,43 @@ summary:focus-visible {
   animation-play-state: paused;
 }
 
+@keyframes gcl-banner-ticker {
+  0% {
+    transform: translateX(100vw);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 886.98px) {
+  .banner-ticker {
+    overflow: hidden;
+  }
+
+  .banner-ticker > .banner-ticker-track {
+    width: max-content;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 1rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    white-space: nowrap;
+    will-change: transform;
+    animation: gcl-banner-ticker 18s linear infinite;
+  }
+
+  .banner-ticker > .banner-ticker-track > * {
+    flex-shrink: 0;
+  }
+
+  .banner-ticker:hover > .banner-ticker-track,
+  .banner-ticker:focus-within > .banner-ticker-track {
+    animation-play-state: paused;
+  }
+}
+
 /* 14. DRAWING ANIMATIONS */
 
 @keyframes gcl-grow-x {
@@ -854,6 +1117,17 @@ summary:focus-visible {
 
   .marquee-dup {
     display: none;
+  }
+
+  .banner-ticker > .banner-ticker-track {
+    animation: none;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
   }
 
   .hs *,

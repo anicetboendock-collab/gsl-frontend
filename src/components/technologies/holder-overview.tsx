@@ -57,7 +57,7 @@ export function HolderOverview() {
         </div>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-3" data-testid="holder-indicators">
+          <div className="grid auto-rows-fr gap-4 sm:grid-cols-3" data-testid="holder-indicators">
             <IndicatorCard icon={FileText} label="Fiches technologie" value={data.technologies} />
             <IndicatorCard icon={Send} label="Fiches soumises" value={data.submitted} tone="accent" />
             <IndicatorCard icon={Lightbulb} label="Verrous compatibles" value={data.matchedProblems} tone="success" />

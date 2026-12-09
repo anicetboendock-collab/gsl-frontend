@@ -100,7 +100,7 @@ export default function CandidateOverviewPage() {
         </div>
       )}
 
-      <RevealGroup className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
           <StatCard icon={FileText} label="Total" value={stats.total} loading={isLoading} />
         </RevealItem>
@@ -255,14 +255,14 @@ function StatCard({
 }) {
   const toneClasses =
     tone === "success"
-      ? "bg-success/10 text-success"
+      ? "border border-success/25 bg-success/10 text-success"
       : tone === "danger"
-        ? "bg-danger/10 text-danger"
-        : "bg-primary-50 text-primary-700";
+        ? "border border-danger/25 bg-danger/10 text-danger"
+        : "border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]";
 
   return (
-    <Card>
-      <CardContent className="flex items-center gap-4 p-5">
+    <Card className="dash-card-accent h-full">
+      <CardContent className="flex h-full items-center gap-4 p-5">
         <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneClasses}`}>
           <Icon className="h-5 w-5" />
         </div>
@@ -273,7 +273,7 @@ function StatCard({
               <Spinner className="h-4 w-4" />
             </div>
           ) : (
-            <p className="font-display text-2xl font-bold text-foreground">{value}</p>
+            <p className="font-display text-2xl font-bold tabular-nums text-foreground">{value}</p>
           )}
         </div>
       </CardContent>

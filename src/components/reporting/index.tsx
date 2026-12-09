@@ -55,21 +55,25 @@ export function IndicatorCard({
   testId?: string;
 }) {
   const toneClass =
-    tone === "success" ? "bg-success/10 text-success" : tone === "accent" ? "bg-accent-100 text-accent-foreground" : "bg-primary-50 text-primary-700";
+    tone === "success"
+      ? "border border-success/25 bg-success/10 text-success"
+      : tone === "accent"
+        ? "border border-accent-200 bg-accent-100 text-accent-foreground"
+        : "border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]";
   const shown = value == null ? "–" : format(value);
   return (
-    <Card data-testid={testId}>
-      <CardContent className="flex flex-wrap items-center gap-4 p-5">
+    <Card className="dash-card-accent h-full" data-testid={testId}>
+      <CardContent className="flex h-full flex-wrap items-center gap-4 p-5">
         {Icon && (
           <div className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", toneClass)} aria-hidden>
             <Icon className="h-5 w-5" />
           </div>
         )}
         <div className="min-w-min flex-1">
-          <p className={cn("whitespace-nowrap font-bold text-foreground", shown.length > 9 ? "text-lg" : "text-2xl")} aria-busy={value === undefined}>
+          <p className={cn("whitespace-nowrap font-display font-bold tabular-nums text-foreground", shown.length > 9 ? "text-lg" : "text-2xl")} aria-busy={value === undefined}>
             {shown}
           </p>
-          <p className="text-xs text-muted-foreground">{label}</p>
+          <p className="text-xs font-medium text-muted-foreground">{label}</p>
           {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
         </div>
       </CardContent>
@@ -111,13 +115,13 @@ export function BreakdownChart({
               </span>
             </div>
             <div className="mt-1 h-2.5 w-full rounded-full bg-surface-muted" aria-hidden>
-              <div className="h-2.5 rounded-full bg-primary-700" style={{ width: `${barWidth(row.value, max)}%` }} />
+              <div className="h-2.5 rounded-full bg-primary transition-[width] duration-300" style={{ width: `${barWidth(row.value, max)}%` }} />
             </div>
           </li>
         ))}
       </ul>
       <details className="mt-4 text-xs text-muted-foreground">
-        <summary className="cursor-pointer font-medium text-primary-700">Afficher sous forme de tableau</summary>
+        <summary className="cursor-pointer font-medium text-[var(--dash-soft-fg)]">Afficher sous forme de tableau</summary>
         <table className="mt-2 w-full text-left">
           <caption className="sr-only">{title}</caption>
           <thead>
@@ -146,7 +150,7 @@ export function BreakdownChart({
 
 // Chaque segment combine une teinte et une trame : l'information ne repose pas sur la seule couleur.
 const SEGMENT_STYLES = [
-  { className: "bg-primary-700", pattern: "none" },
+  { className: "bg-primary", pattern: "none" },
   { className: "bg-accent-600", pattern: "repeating-linear-gradient(45deg, rgba(0,0,0,.35) 0 3px, transparent 3px 6px)" },
   { className: "bg-success", pattern: "repeating-linear-gradient(90deg, rgba(255,255,255,.5) 0 3px, transparent 3px 6px)" },
   { className: "bg-danger", pattern: "repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 2px, transparent 2px 5px)" },

@@ -164,7 +164,7 @@ export default function DonneurOrdreOverviewPage() {
         </div>
       )}
 
-      <RevealGroup className="grid gap-5 sm:grid-cols-3">
+      <RevealGroup className="grid auto-rows-fr gap-5 sm:grid-cols-3">
         <RevealItem>
           <StatCard
             icon={ClipboardCheck}

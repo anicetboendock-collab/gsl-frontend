@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MailCheck } from "lucide-react";
@@ -10,7 +9,6 @@ import { requestPasswordResetSchema } from "@/modules/auth/schemas";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input, Label, FieldError } from "@/components/ui/form-fields";
-import { Modal } from "@/components/ui/modal";
 import { apiClient } from "@/lib/api-client";
 import { solveAltcha } from "@/lib/altcha";
 import { RESET_ANTIBOT_MESSAGE, passwordResetFailure } from "@/lib/password-reset";
@@ -19,7 +17,6 @@ import { COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notic
 type FormValues = z.infer<typeof requestPasswordResetSchema>;
 
 export default function ForgotPasswordPage() {
-  const router = useRouter();
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -53,61 +50,58 @@ export default function ForgotPasswordPage() {
     }
   }
 
-  return (
-    <Modal
-      open={true}
-      onClose={() => router.push("/connexion")}
-      title={sent ? (COURRIEL_BRANCHE ? "Email envoyé" : "Demande transmise") : "Mot de passe oublié"}
-      description={
-        sent
-          ? undefined
-          : COURRIEL_BRANCHE
-            ? "Indiquez votre adresse email, nous vous enverrons un lien de réinitialisation."
-            : "L'envoi de courriels n'est pas encore actif : le lien de réinitialisation ne vous parviendra pas."
-      }
-      size="sm"
-      locked={submitting}
-    >
-      {sent ? (
-        <div className="text-center">
-          <MailCheck className="mx-auto h-12 w-12 text-primary" />
+  if (sent) {
+    return (
+      <div className="text-center">
+        <MailCheck className="mx-auto h-12 w-12 text-primary" />
+        <h1 className="mt-4 font-display text-2xl font-bold text-foreground">
+          {COURRIEL_BRANCHE ? "Email envoyé" : "Demande enregistrée"}
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
           {COURRIEL_BRANCHE ? (
-            <p className="mt-4 text-sm text-muted-foreground">
-              Si un compte existe avec cette adresse, un lien de réinitialisation valable 15 minutes vient
-              d&apos;être envoyé.
-            </p>
+            "Si un compte existe avec cette adresse, un lien de réinitialisation valable 15 minutes vient d'être envoyé."
           ) : (
-            <p className="mt-4 text-sm text-muted-foreground">
-              L&apos;envoi de courriels n&apos;est pas encore actif : aucun lien de réinitialisation ne vous parviendra. Pour
+            <>
+              L&apos;envoi de courriels n&apos;est pas encore actif : le lien de réinitialisation ne peut pas vous parvenir. Pour
               retrouver l&apos;accès à votre compte, <LienContact>contactez l&apos;équipe du Programme</LienContact>.
-            </p>
+            </>
           )}
-          <Link href="/connexion">
-            <Button className="mt-6 w-full justify-center">Retour à la connexion</Button>
-          </Link>
+        </p>
+        <Link href="/connexion">
+          <Button className="mt-8 w-full justify-center">Retour à la connexion</Button>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <h1 className="font-display text-2xl font-bold text-foreground">Mot de passe oublié</h1>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {COURRIEL_BRANCHE
+          ? "Indiquez votre adresse email, nous vous enverrons un lien de réinitialisation."
+          : "Indiquez votre adresse email. L'envoi automatique de courriels n'est pas encore actif : contactez l'équipe du Programme si vous êtes bloqué."}
+      </p>
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
+        <div>
+          <Label htmlFor="email">Adresse email</Label>
+          <Input id="email" type="email" autoComplete="email" {...register("email")} />
+          <FieldError message={errors.email?.message} />
         </div>
-      ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
-          <div>
-            <Label htmlFor="email">Adresse email</Label>
-            <Input id="email" type="email" autoComplete="email" {...register("email")} />
-            <FieldError message={errors.email?.message} />
-          </div>
-          {failure && (
-            <p role="alert" className="text-sm text-danger" data-testid="reset-failure">
-              {failure}
-            </p>
-          )}
-          {!COURRIEL_BRANCHE && (
-            <p className="text-sm text-muted-foreground">
-              Pour retrouver l&apos;accès à votre compte, <LienContact>contactez l&apos;équipe du Programme</LienContact>.
-            </p>
-          )}
-          <Button type="submit" className="w-full justify-center" size="lg" loading={submitting}>
-            {COURRIEL_BRANCHE ? "Envoyer le lien" : "Envoyer la demande"}
-          </Button>
-        </form>
-      )}
-    </Modal>
+        {failure && (
+          <p role="alert" className="text-sm text-danger" data-testid="reset-failure">
+            {failure}
+          </p>
+        )}
+        {!COURRIEL_BRANCHE && (
+          <p className="text-sm text-muted-foreground">
+            Pour retrouver l&apos;accès à votre compte, <LienContact>contactez l&apos;équipe du Programme</LienContact>.
+          </p>
+        )}
+        <Button type="submit" className="w-full justify-center" size="lg" loading={submitting}>
+          {COURRIEL_BRANCHE ? "Envoyer le lien" : "Envoyer la demande"}
+        </Button>
+      </form>
+    </div>
   );
 }

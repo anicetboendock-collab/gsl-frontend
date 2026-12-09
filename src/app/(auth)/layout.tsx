@@ -20,7 +20,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <Link href="/" className="focus-ring mb-12 flex w-fit rounded-md">
           <GclLogo height={72} priority adaptive />
         </Link>
-        <main id={MAIN_ID} tabIndex={-1} className="mx-auto w-full max-w-sm outline-none">
+        {/* Neutralise `main { min-height: 100% }` de globals.css qui ferait déborder la colonne flex centrée vers le haut. */}
+        <main id={MAIN_ID} tabIndex={-1} className="mx-auto w-full max-w-sm [min-height:auto] outline-none">
           {children}
         </main>
       </div>
