@@ -41,6 +41,17 @@ describe("mode hors ligne : formes des réponses", () => {
     expect((await call("/dcl/inconnue", "FIDELE")).res.status).toBe(404);
   });
 
+  it("Documents du Programme : forme réelle (code unique, disponibilité), aucun fichier en démonstration", async () => {
+    const docs: { code: string; available: boolean; href: string | null }[] = (await call("/documents-du-programme", "INVESTOR")).body.data;
+    expect(docs.length).toBeGreaterThan(0);
+    expect(new Set(docs.map((d) => d.code)).size).toBe(docs.length);
+    for (const doc of docs) {
+      expect(doc.code).toBeTruthy();
+      expect(doc.available).toBe(false);
+      expect(doc.href).toBeNull();
+    }
+  });
+
   it("le changement de profil garde le compte choisi, pas seulement son rôle", async () => {
     const { res } = await call("/auth/switch-profile", "ADMIN", { method: "POST", body: JSON.stringify({ id: "mock-student-2" }) });
     expect(res.cookies.get("gcl_mock_profile")?.value).toBe("mock-student-2");

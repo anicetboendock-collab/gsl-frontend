@@ -588,6 +588,16 @@ export function handleMockApiRequest(
     });
   }
 
+  // Documents du Programme : forme réelle de l'API (`code`, `available`, `href`…) ; aucun fichier en démonstration.
+  if (norm === "/documents-du-programme" && method === "GET") {
+    return NextResponse.json({
+      data: [
+        { code: "GCL-COT-2026-01", title: "Cadre d'Orientation Technique GCL 2026", description: "Document d'exemple : le fichier n'est pas disponible en démonstration.", version: "2.0", available: false, href: null, fileName: null, sizeBytes: null, updatedAt: null },
+        { code: "GCL-IVP-2026-03", title: "Guide de l'Indice de Valeur Partagée (IVP)", description: "Document d'exemple : le fichier n'est pas disponible en démonstration.", version: "1.2", available: false, href: null, fileName: null, sizeBytes: null, updatedAt: null },
+      ],
+    });
+  }
+
   // Documents
   if (norm.startsWith("/documents") || norm.startsWith("/gestion-documentaire")) {
     return NextResponse.json({
