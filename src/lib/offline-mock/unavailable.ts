@@ -13,7 +13,7 @@ const WITHOUT_DATA: RegExp[] = [
   /^\/detenteur\/vue-ensemble$/,
   /^\/tableau-de-bord\/institution\/indicateurs$/,
   /^\/(suivi-memoire|suivi-pme)\/indicateurs$/,
-  /^\/suivi-jurys\/apercu$/,
+  /^\/suivi-jurys\/(apercu|suivi-evaluation|sessions\/[^/]+)$/,
   /^\/kyu\/(supervision\/file|tableau-de-bord)$/,
   /^\/ecoute\/statistiques$/,
   /^\/doleances\/statistiques$/,

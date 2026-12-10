@@ -12,13 +12,15 @@ describe("mode hors ligne : lectures sans données", () => {
       "/suivi-pme/indicateurs",
       "/kyu/tableau-de-bord",
       "/parrain/tableau-de-bord",
+      "/suivi-jurys/suivi-evaluation",
+      "/suivi-jurys/sessions/abc",
     ]) {
       expect(hasNoOfflineData(path), path).toBe(true);
     }
   });
 
   it("compare le chemin entier", () => {
-    for (const path of ["/admin/equipe/1", "/admin/utilisateurs", "/equipe", "/arbitrage/grilles", "/x/kyu/tableau-de-bord"]) {
+    for (const path of ["/admin/equipe/1", "/admin/utilisateurs", "/equipe", "/arbitrage/grilles", "/x/kyu/tableau-de-bord", "/suivi-jurys/sessions"]) {
       expect(hasNoOfflineData(path), path).toBe(false);
     }
   });
