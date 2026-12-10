@@ -52,6 +52,15 @@ describe("mode hors ligne : formes des réponses", () => {
     }
   });
 
+  it("Accord de confidentialité du détenteur : version en vigueur, acceptation et historique", async () => {
+    const data = (await call("/detenteur/accord-confidentialite", "TECHNOLOGY_HOLDER")).body.data;
+    expect(data.current.title).toBeTruthy();
+    expect(data.current.version).toBeTypeOf("number");
+    expect(data.accepted).toBe(true);
+    expect(data.acceptance.signatureName).toBeTruthy();
+    expect(Array.isArray(data.history)).toBe(true);
+  });
+
   it("Comité Elle Fournit : la liste a toutes les parties que l'écran parcourt", async () => {
     const data = (await call("/comite/elle-fournit/2027/candidatures", "JURY_OFFICER")).body.data;
     expect(Array.isArray(data.counts.byCategorySite)).toBe(true);

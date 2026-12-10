@@ -539,7 +539,31 @@ export function handleDashboardMockRequest(
     });
   }
   if (norm === "/detenteur/accord-confidentialite") {
-    return NextResponse.json({ data: { accepted: true, acceptedAt: "2026-09-10T10:00:00Z", version: "2026.1" } });
+    // Forme réelle de l'API (NdaStatus) : version en vigueur, acceptation et historique.
+    const acceptance = {
+      id: "nda-acc-1",
+      ndaVersionId: "nda-v1",
+      version: 1,
+      signatureName: activeProfile.fullName,
+      organization: activeProfile.fullName,
+      acceptedAt: "2026-09-10T10:00:00Z",
+    };
+    return NextResponse.json({
+      data: {
+        current: {
+          id: "nda-v1",
+          version: 1,
+          title: "Accord de confidentialité — Guichet international",
+          body: "Texte d'exemple (mode démonstration) : les informations techniques échangées restent confidentielles et ne sont utilisées que pour l'étude de la mise en relation.",
+          note: null,
+          isCurrent: true,
+          createdAt: "2026-08-01T09:00:00Z",
+        },
+        accepted: true,
+        acceptance,
+        history: [acceptance],
+      },
+    });
   }
   if (norm.startsWith("/detenteur") || norm.startsWith("/reserve-ingenieurs")) {
     return NextResponse.json({ data: [] });
