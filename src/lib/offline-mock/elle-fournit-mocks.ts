@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { STATUS_LABELS } from "@/lib/elle-fournit";
 import type { MockProfileEntry } from "./profiles";
 
 const EF_SECTORS = [
@@ -145,6 +146,20 @@ export function handleElleFournitMockRequest(
   if (norm.startsWith("/comite/elle-fournit/2027/candidatures")) {
     return NextResponse.json({
       data: {
+        campaign: "2027",
+        title: "Bootcamp Elle Fournit 2027",
+        window: {
+          phase: "OPEN",
+          isOpen: true,
+          forced: false,
+          opensAt: "2026-11-20T00:00:00+01:00",
+          closesAt: "2027-02-05T23:59:59+01:00",
+          opensLabel: "20 novembre 2026",
+          closesLabel: "5 février 2027 à 23 h 59 (heure de Kinshasa)",
+          resultsLabel: "février 2027",
+        },
+        canSeeSensitive: false,
+        statuses: Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label })),
         counts: {
           submitted: 38,
           drafts: 14,
@@ -152,6 +167,13 @@ export function handleElleFournitMockRequest(
           categoryB: 18,
           kolwezi: 22,
           kinshasa: 16,
+          lesDeux: 4,
+          byStatus: { SUBMITTED: 20, DIAGNOSED: 8, ELIGIBLE: 6, SELECTED: 4 },
+          byCategorySite: [
+            { category: "A", kolwezi: 12, kinshasa: 6, lesDeux: 2, total: 20 },
+            { category: "B", kolwezi: 10, kinshasa: 10, lesDeux: 2, total: 18 },
+          ],
+          inclusion: { riveraine: 9, cooperativeMiniere: 5, zoneRurale: 11 },
         },
         items: [
           {

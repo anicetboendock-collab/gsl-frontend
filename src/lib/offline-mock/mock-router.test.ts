@@ -52,6 +52,16 @@ describe("mode hors ligne : formes des réponses", () => {
     }
   });
 
+  it("Comité Elle Fournit : la liste a toutes les parties que l'écran parcourt", async () => {
+    const data = (await call("/comite/elle-fournit/2027/candidatures", "JURY_OFFICER")).body.data;
+    expect(Array.isArray(data.counts.byCategorySite)).toBe(true);
+    expect(typeof data.counts.byStatus).toBe("object");
+    expect(typeof data.counts.inclusion).toBe("object");
+    expect(data.statuses.length).toBeGreaterThan(0);
+    expect(data.window.phase).toBeTruthy();
+    expect(Array.isArray(data.items)).toBe(true);
+  });
+
   it("le changement de profil garde le compte choisi, pas seulement son rôle", async () => {
     const { res } = await call("/auth/switch-profile", "ADMIN", { method: "POST", body: JSON.stringify({ id: "mock-student-2" }) });
     expect(res.cookies.get("gcl_mock_profile")?.value).toBe("mock-student-2");
