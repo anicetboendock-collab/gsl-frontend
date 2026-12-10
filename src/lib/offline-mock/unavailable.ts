@@ -18,6 +18,7 @@ const WITHOUT_DATA: RegExp[] = [
   /^\/ecoute\/statistiques$/,
   /^\/doleances\/statistiques$/,
   /^\/(particulier|parrain)\/tableau-de-bord$/,
+  /^\/parrain\/(college|declarations|engagement)$/,
 ];
 
 export function hasNoOfflineData(path: string): boolean {

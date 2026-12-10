@@ -13,6 +13,9 @@ describe("mode hors ligne : lectures sans données", () => {
       "/kyu/tableau-de-bord",
       "/parrain/tableau-de-bord",
       "/suivi-jurys/suivi-evaluation",
+      "/parrain/college",
+      "/parrain/declarations",
+      "/parrain/engagement",
       "/suivi-jurys/sessions/abc",
     ]) {
       expect(hasNoOfflineData(path), path).toBe(true);
@@ -20,7 +23,7 @@ describe("mode hors ligne : lectures sans données", () => {
   });
 
   it("compare le chemin entier", () => {
-    for (const path of ["/admin/equipe/1", "/admin/utilisateurs", "/equipe", "/arbitrage/grilles", "/x/kyu/tableau-de-bord", "/suivi-jurys/sessions"]) {
+    for (const path of ["/admin/equipe/1", "/admin/utilisateurs", "/equipe", "/arbitrage/grilles", "/x/kyu/tableau-de-bord", "/suivi-jurys/sessions", "/parrain/frais"]) {
       expect(hasNoOfflineData(path), path).toBe(false);
     }
   });
