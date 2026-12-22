@@ -84,31 +84,31 @@ export default function ElleFournitAcademiePage() {
 
       {/* Ma mentore */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-primary/20">
+        <Card className="rounded-3xl border-[#f3c4d7] bg-white/95 shadow-[0_6px_20px_rgba(214,51,108,0.08)]">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <UserCheck className="h-5 w-5 text-primary" aria-hidden />
+            <CardTitle className="flex items-center gap-2 text-base text-[#a61e55]">
+              <UserCheck className="h-5 w-5 text-[#d6336c]" aria-hidden />
               Ma mentore désignée
             </CardTitle>
-            <CardDescription>Femme cadre des achats ou des opérations d&apos;une entreprise signataire.</CardDescription>
+            <CardDescription className="text-[#7a4a64]">Femme cadre des achats ou des opérations d&apos;une entreprise signataire.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
-            <div className="rounded-xl bg-[#0C1B33] p-4 text-white">
-              <p className="font-display text-base font-bold text-[#F0C000]">Mme Béatrice Ilunga</p>
-              <p className="text-xs text-slate-200">Directrice Adjointe des Approvisionnements · Secteur Minier (Lualaba)</p>
-              <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-300">
+            <div className="rounded-3xl border border-[#f3a6c2] bg-gradient-to-br from-[#fde4ee] to-[#f3e8fd] p-4 text-[#3d1b32]">
+              <p className="font-display text-base font-bold text-[#a61e55]">✿ Mme Béatrice Ilunga</p>
+              <p className="text-xs text-[#7a4a64]">Directrice Adjointe des Approvisionnements · Secteur Minier (Lualaba)</p>
+              <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#3d1b32]/85">
                 <span className="inline-flex items-center gap-1">
-                  <Mail className="h-3.5 w-3.5 text-[#5BA4F5]" aria-hidden />
+                  <Mail className="h-3.5 w-3.5 text-[#d6336c]" aria-hidden />
                   mentorat@ellefournit.demo.cd
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <CalendarDays className="h-3.5 w-3.5 text-[#F0C000]" aria-hidden />
+                  <CalendarDays className="h-3.5 w-3.5 text-[#8a3fb8]" aria-hidden />
                   Prochaine rencontre : 12 déc. 2026 à 14 h 00
                 </span>
               </div>
             </div>
-            <div className="flex items-start gap-2.5 rounded-lg border border-border bg-surface-muted/40 p-3 text-xs text-muted-foreground">
-              <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+            <div className="flex items-start gap-2.5 rounded-2xl border border-[#e0d0f7] bg-[#f6efff] p-3 text-xs text-[#7a4a64]">
+              <HeartHandshake className="mt-0.5 h-4 w-4 shrink-0 text-[#8a3fb8]" aria-hidden />
               <span>
                 Rappel (chapitre 10) : votre mentore peut vous orienter vers la Cellule d&apos;écoute du Programme (0999 900 057, WhatsApp 24 h/24) si besoin, en toute confidentialité.
               </span>

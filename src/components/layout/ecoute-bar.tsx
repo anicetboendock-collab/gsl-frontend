@@ -9,8 +9,8 @@ import { CELLULE_ECOUTE, ECOUTE_PAGE_PATH } from "@/lib/ecoute";
  */
 export function EcouteBar() {
   return (
-    <div className="bg-primary text-primary-foreground print:hidden" data-testid="ecoute-bar">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-[0.8125rem] leading-snug sm:px-6 lg:px-8">
+    <div className="banner-ticker bg-primary text-primary-foreground print:hidden" data-testid="ecoute-bar">
+      <div className="banner-ticker-track mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-[0.8125rem] leading-snug sm:px-6 lg:px-8">
         <HeartHandshake aria-hidden className="h-4 w-4 shrink-0 text-accent" />
         <span>
           <strong className="font-semibold">Besoin de parler ?</strong> Cellule d&apos;écoute gratuite et confidentielle,

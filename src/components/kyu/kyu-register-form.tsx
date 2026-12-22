@@ -102,11 +102,21 @@ export function KyuNotice() {
   );
 }
 
-/** Ecran de fin de l'inscription etudiante (le titre est porte par la modale). */
-export function KyuRegisterDone({ email }: { email: string }) {
+/** Ecran de fin de l'inscription etudiante (le titre est porte par la modale, ou passe en prop hors modale). */
+export function KyuRegisterDone({
+  email,
+  title,
+  headingLevel = "h2",
+}: {
+  email: string;
+  title?: string;
+  headingLevel?: "h1" | "h2";
+}) {
+  const Heading = headingLevel;
   return (
     <div className="text-center">
       <MailCheck className="mx-auto h-12 w-12 text-success" />
+      {title && <Heading className="mt-4 font-display text-2xl font-bold text-foreground">{title}</Heading>}
       {COURRIEL_BRANCHE ? (
         <p className="mt-4 text-sm text-muted-foreground">
           Un lien de confirmation a été envoyé à <span className="font-medium text-foreground">{email}</span>. Il est valable 24 heures.
@@ -132,11 +142,8 @@ export function KyuRegisterDone({ email }: { email: string }) {
   );
 }
 
-/**
- * Inscription etudiante (KYU, etape 1) decoupee en etapes de modale. Le formulaire vit dans ce hook : la saisie est
- * conservee d'une etape a l'autre, et meme si le profil choisi change en cours de route.
- */
-export function useKyuRegistration() {
+/** Logique partagee entre l'inscription etudiante en ligne (`KyuRegisterForm`) et sa version en modale (`useKyuRegistration`). */
+function useKyuFormState(onDone?: (email: string) => void) {
   const { push } = useToast();
   const [submitting, setSubmitting] = useState(false);
   const [doneEmail, setDoneEmail] = useState<string | null>(null);
@@ -177,6 +184,7 @@ export function useKyuRegistration() {
       if (!(await checkEmail(values.email))) return;
       await apiClient.post("/kyu/inscription", { ...kyuRegisterBody(values), altcha: await solveAltcha() });
       setDoneEmail(values.email);
+      onDone?.(values.email);
     } catch (error) {
       if (error instanceof ApiClientError && error.code === "DISPOSABLE_EMAIL") {
         setError("email", { message: "Les adresses e-mail jetables ne sont pas acceptées. Utilisez une adresse personnelle durable." });
@@ -196,6 +204,102 @@ export function useKyuRegistration() {
     }
   }
 
+  const contactFields = (
+    <>
+      <div>
+        <Label htmlFor="email">Adresse e-mail</Label>
+        <Input id="email" type="email" autoComplete="email" {...register("email", { onBlur: (e) => void checkEmail(e.target.value) })} />
+        <FieldError message={errors.email?.message} />
+      </div>
+
+      <div>
+        <Label htmlFor="phone">Téléphone mobile</Label>
+        <Input id="phone" type="tel" autoComplete="tel" inputMode="tel" {...register("phone")} />
+        <FieldError message={errors.phone?.message} />
+        <HelpText>
+          {SMS_BRANCHE
+            ? "Format international, +243 par défaut. Un code de vérification vous sera envoyé par SMS."
+            : "Format international, +243 par défaut. L'envoi de SMS n'est pas encore actif."}
+        </HelpText>
+      </div>
+    </>
+  );
+
+  function securityFields(showStepReturnHint: boolean) {
+    return (
+      <>
+        {/* Refus du serveur portant sur l'etape precedente : il doit rester visible ici. */}
+        {showStepReturnHint && (errors.email || errors.phone) && (
+          <div role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-foreground">
+            <p>{errors.email?.message ?? errors.phone?.message}</p>
+            <p className="mt-1 text-muted-foreground">Revenez à l&apos;étape « Coordonnées » avec « Précédent » pour corriger.</p>
+          </div>
+        )}
+
+        <div>
+          <Label htmlFor="password">Mot de passe</Label>
+          <Input id="password" type="password" autoComplete="new-password" {...register("password")} />
+          <FieldError message={errors.password?.message} />
+          <HelpText>12 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial ; les mots de passe compromis sont refusés.</HelpText>
+        </div>
+
+        <div>
+          <label className="flex items-start gap-2 text-sm text-foreground" htmlFor="acceptDataPolicy">
+            <input id="acceptDataPolicy" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-primary" {...register("acceptDataPolicy")} />
+            <span>
+              J&apos;accepte la{" "}
+              <Link href="/confidentialite" target="_blank" className="font-medium text-primary hover:underline">
+                politique de traitement des données
+              </Link>{" "}
+              : mes données d&apos;identité, mes pièces et ma vidéo sont traitées pour vérifier mon identité et mon statut d&apos;étudiant.
+            </span>
+          </label>
+          <FieldError message={errors.acceptDataPolicy?.message} />
+        </div>
+
+        <TermsConsent error={errors.acceptTerms?.message} {...register("acceptTerms")} />
+        <PoliciesConsent error={errors.acceptPolicies?.message} {...register("acceptPolicies")} />
+      </>
+    );
+  }
+
+  return { trigger, getValues, checkEmail, handleSubmit, send, submitting, doneEmail, contactFields, securityFields };
+}
+
+/** Formulaire d'inscription etudiante (KYU, etape 1) rendu directement dans la page `/inscription`. */
+export function KyuRegisterForm({ onDone }: { onDone?: (email: string) => void } = {}) {
+  const { handleSubmit, send, submitting, doneEmail, contactFields, securityFields } = useKyuFormState(onDone);
+
+  if (doneEmail) {
+    return (
+      <KyuRegisterDone
+        email={doneEmail}
+        title={COURRIEL_BRANCHE ? "Vérifiez votre boîte mail" : "Inscription enregistrée"}
+      />
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit(send)} className="space-y-5" noValidate data-testid="kyu-register-form">
+      <KyuNotice />
+      {contactFields}
+      {securityFields(false)}
+      <Button type="submit" className="w-full justify-center" size="lg" loading={submitting}>
+        Créer mon compte
+      </Button>
+    </form>
+  );
+}
+
+/**
+ * Inscription etudiante (KYU, etape 1) decoupee en etapes de modale. Le formulaire vit dans ce hook : la saisie est
+ * conservee d'une etape a l'autre, et meme si le profil choisi change en cours de route.
+ */
+export function useKyuRegistration() {
+  const { push } = useToast();
+  const { trigger, getValues, checkEmail, handleSubmit, send, submitting, doneEmail, contactFields, securityFields } =
+    useKyuFormState();
+
   const steps: ModalStep[] = [
     {
       id: "kyu-coordonnees",
@@ -204,22 +308,7 @@ export function useKyuRegistration() {
         (await trigger(KYU_STEP_FIELDS.coordonnees, { shouldFocus: true })) && (await checkEmail(getValues("email"))),
       content: (
         <div className="space-y-5" data-testid="kyu-register-form">
-          <div>
-            <Label htmlFor="email">Adresse e-mail</Label>
-            <Input id="email" type="email" autoComplete="email" {...register("email", { onBlur: (e) => void checkEmail(e.target.value) })} />
-            <FieldError message={errors.email?.message} />
-          </div>
-
-          <div>
-            <Label htmlFor="phone">Téléphone mobile</Label>
-            <Input id="phone" type="tel" autoComplete="tel" inputMode="tel" {...register("phone")} />
-            <FieldError message={errors.phone?.message} />
-            <HelpText>
-              {SMS_BRANCHE
-                ? "Format international, +243 par défaut. Un code de vérification vous sera envoyé par SMS."
-                : "Format international, +243 par défaut. L'envoi de SMS n'est pas encore actif."}
-            </HelpText>
-          </div>
+          {contactFields}
         </div>
       ),
     },
@@ -227,41 +316,7 @@ export function useKyuRegistration() {
       id: "kyu-securite",
       label: "Mot de passe et accords",
       validate: () => trigger(KYU_STEP_FIELDS.securite, { shouldFocus: true }),
-      content: (
-        <div className="space-y-5">
-          {/* Refus du serveur portant sur l'etape precedente : il doit rester visible ici. */}
-          {(errors.email || errors.phone) && (
-            <div role="alert" className="rounded-xl bg-warning/10 p-3 text-sm text-foreground">
-              <p>{errors.email?.message ?? errors.phone?.message}</p>
-              <p className="mt-1 text-muted-foreground">Revenez à l&apos;étape « Coordonnées » avec « Précédent » pour corriger.</p>
-            </div>
-          )}
-
-          <div>
-            <Label htmlFor="password">Mot de passe</Label>
-            <Input id="password" type="password" autoComplete="new-password" {...register("password")} />
-            <FieldError message={errors.password?.message} />
-            <HelpText>12 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial ; les mots de passe compromis sont refusés.</HelpText>
-          </div>
-
-          <div>
-            <label className="flex items-start gap-2 text-sm text-foreground" htmlFor="acceptDataPolicy">
-              <input id="acceptDataPolicy" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-primary" {...register("acceptDataPolicy")} />
-              <span>
-                J&apos;accepte la{" "}
-                <Link href="/confidentialite" target="_blank" className="font-medium text-primary hover:underline">
-                  politique de traitement des données
-                </Link>{" "}
-                : mes données d&apos;identité, mes pièces et ma vidéo sont traitées pour vérifier mon identité et mon statut d&apos;étudiant.
-              </span>
-            </label>
-            <FieldError message={errors.acceptDataPolicy?.message} />
-          </div>
-
-          <TermsConsent error={errors.acceptTerms?.message} {...register("acceptTerms")} />
-          <PoliciesConsent error={errors.acceptPolicies?.message} {...register("acceptPolicies")} />
-        </div>
-      ),
+      content: <div className="space-y-5">{securityFields(true)}</div>,
     },
   ];
 

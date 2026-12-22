@@ -38,7 +38,7 @@ export default function SuiviMemoireIndicatorsPage() {
         <h1 className="font-display text-2xl font-bold text-foreground">Indicateurs du Mémoire-projet</h1>
         <p className="mt-1 text-sm text-muted-foreground">Données agrégées, sans information personnelle.</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile icon={GraduationCap} label="Projets suivis" value={k.projectsTotal} hint={`${k.eligibleApplications} candidature(s) en attente`} />
         <StatTile
           icon={CheckCircle2}

@@ -75,7 +75,7 @@ export function ClassBadge({
   if (size === "lg") {
     const colors: Record<string, string> = {
       success: "bg-success/10 text-success border-success/30",
-      primary: "bg-primary-50 text-primary-700 border-primary-200",
+      primary: "bg-[var(--dash-soft)] text-[var(--dash-soft-fg)] border-[var(--dash-soft-border)]",
       warning: "bg-warning/10 text-warning border-warning/30",
       danger: "bg-danger/10 text-danger border-danger/30",
       default: "bg-surface-muted text-foreground border-border",
@@ -109,16 +109,16 @@ export function StatCard({
   hint?: ReactNode;
 }) {
   return (
-    <Card className="h-full">
+    <Card className="dash-card-accent h-full">
       <CardContent className="flex h-full items-center gap-4 p-5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]">
           <Icon className="h-5 w-5" />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-2xl font-bold text-foreground">
+          <p className="truncate font-display text-2xl font-bold tabular-nums text-foreground">
             {value ?? "–"}
           </p>
-          <p className="text-xs text-muted-foreground">{label}</p>
+          <p className="text-xs font-medium text-muted-foreground">{label}</p>
           {hint && (
             <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>
           )}

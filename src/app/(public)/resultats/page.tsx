@@ -113,7 +113,7 @@ export default async function ResultatsPage() {
 
       {data && (
         <Section title="Indicateurs" muted layout="stack">
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid auto-rows-fr gap-6 lg:grid-cols-2">
             {data.indicateurs.map((indicator) => (
               <IndicatorCard key={indicator.cle} indicator={indicator} />
             ))}

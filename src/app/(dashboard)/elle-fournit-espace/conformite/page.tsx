@@ -54,11 +54,11 @@ export default function ElleFournitConformitePage() {
         </p>
       </div>
 
-      <Card className="bg-[#0C1B33] text-white">
+      <Card className="rounded-3xl border-[#f3a6c2] bg-gradient-to-br from-[#fde4ee] via-[#fff4f8] to-[#f3e8fd] text-[#3d1b32] shadow-[0_6px_20px_rgba(214,51,108,0.10)]">
         <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-wider text-[#F0C000]">Progression conformité</p>
-            <p className="mt-1 font-display text-2xl font-bold">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#a61e55]">✿ Progression conformité</p>
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-[#d6336c]">
               {obtainedCount} / {docs.length} pièces obtenues
             </p>
           </div>

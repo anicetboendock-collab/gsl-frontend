@@ -15,19 +15,19 @@ export default function ElleFournitCandidatureFormPage() {
         </div>
         <Link
           href={ELLE_FOURNIT_FORM_PATH}
-          className="focus-ring inline-flex h-9 items-center gap-2 rounded-lg bg-[#0C1B33] px-4 text-sm font-semibold text-white hover:bg-[#132647]"
+          className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-full bg-[#d6336c] px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(214,51,108,0.28)] transition hover:bg-[#a61e55]"
         >
-          <ExternalLink className="h-4 w-4 text-[#F0C000]" aria-hidden />
+          <ExternalLink className="h-4 w-4" aria-hidden />
           Formulaire de candidature 8 étapes
         </Link>
       </div>
 
       {/* Note de confidentialité du formulaire GCL-EF-FORM-2026-01 */}
-      <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm">
-        <Lock className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+      <div className="flex items-start gap-3 rounded-3xl border border-[#f3a6c2] bg-[#fde4ee] p-5 text-sm text-[#3d1b32]">
+        <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[#a61e55]" aria-hidden />
         <div>
-          <p className="font-semibold text-foreground">Confidentialité stricte (GCL-EF-FORM-2026-01)</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="font-display font-bold text-[#a61e55]">Confidentialité stricte (GCL-EF-FORM-2026-01)</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-[#7a4a64]">
             Les informations de ce formulaire sont réservées à l&apos;équipe de vérification d&apos;Elle Fournit. Elles ne sont communiquées à aucun acheteur ni partenaire.
           </p>
         </div>

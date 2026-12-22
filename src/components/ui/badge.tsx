@@ -5,7 +5,7 @@ type Tone = "default" | "primary" | "accent" | "success" | "warning" | "danger" 
 
 const TONE_CLASSES: Record<Tone, string> = {
   default: "bg-surface-muted text-foreground border-border",
-  primary: "bg-primary-50 text-primary-700 border-primary-200",
+  primary: "bg-[var(--dash-soft)] text-[var(--dash-soft-fg)] border-[var(--dash-soft-border)]",
   accent: "bg-accent-100 text-accent-foreground border-accent-200",
   success: "bg-success/10 text-success border-success/30",
   warning: "bg-warning/10 text-warning border-warning/30",

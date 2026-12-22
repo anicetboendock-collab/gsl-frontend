@@ -8,7 +8,6 @@ import { z } from "zod";
 import { passwordSchema } from "@/modules/auth/schemas";
 import { Button } from "@/components/ui/button";
 import { Input, Label, FieldError, HelpText } from "@/components/ui/form-fields";
-import { Modal } from "@/components/ui/modal";
 import { apiClient, ApiClientError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { COURRIEL_BRANCHE, LienContact } from "@/components/public/service-notices";
@@ -46,15 +45,10 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <Modal
-      open={true}
-      onClose={() => router.push("/connexion")}
-      title="Nouveau mot de passe"
-      description="Choisissez un nouveau mot de passe pour votre compte."
-      size="sm"
-      locked={submitting}
-    >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+    <div>
+      <h1 className="font-display text-2xl font-bold text-foreground">Nouveau mot de passe</h1>
+      <p className="mt-2 text-sm text-muted-foreground">Choisissez un nouveau mot de passe pour votre compte.</p>
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5" noValidate>
         <div>
           <Label htmlFor="newPassword">Nouveau mot de passe</Label>
           <Input id="newPassword" type="password" autoComplete="new-password" {...register("newPassword")} />
@@ -71,6 +65,6 @@ export default function ResetPasswordPage() {
           </p>
         )}
       </form>
-    </Modal>
+    </div>
   );
 }

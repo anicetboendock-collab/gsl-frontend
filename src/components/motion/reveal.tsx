@@ -84,7 +84,7 @@ export function RevealItem({ children, className }: { children: ReactNode; class
   return (
     // min-w-0 : un element de grille ou de flex peut retrecir sous la largeur de son contenu
     // (texte tronque), sinon il elargit la page sur mobile.
-    <motion.div variants={variants} className={cn("min-w-0", className)}>
+    <motion.div variants={variants} className={cn("h-full min-w-0", className)}>
       {children}
     </motion.div>
   );

@@ -70,9 +70,9 @@ export function SujetsTabs() {
 /** Encadré de doc 2 §9.2 (tableau de bord des MPME et des start-up), à l'identique. */
 export function EncartMpme() {
   return (
-    <section className="rounded-2xl bg-primary-50 p-5 sm:p-6" data-testid="encart-sujets-mpme">
+    <section className="dash-card-accent rounded-2xl border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] p-5 sm:p-6" data-testid="encart-sujets-mpme">
       <div className="flex items-start gap-3">
-        <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-primary-700 sm:flex">
+        <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--dash-soft-border)] bg-surface text-[var(--dash-soft-fg)] sm:flex">
           <Factory className="h-5 w-5" aria-hidden />
         </div>
         <div className="min-w-0">
@@ -86,13 +86,13 @@ export function EncartMpme() {
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href={`${MPME_SUJETS_BASE}#liste`}
-              className="focus-ring inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary-700"
+              className="focus-ring inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-[var(--dash-primary-hover)]"
             >
               Voir les sujets
             </Link>
             <Link
               href={`${MPME_SUJETS_BASE}?statut=A_VALIDER#liste`}
-              className="focus-ring inline-flex h-10 items-center rounded-lg border border-primary-200 bg-surface px-4 text-sm font-medium text-primary-700 hover:bg-primary-50"
+              className="focus-ring inline-flex h-10 items-center rounded-lg border border-[var(--dash-soft-border)] bg-surface px-4 text-sm font-medium text-[var(--dash-soft-fg)] hover:bg-[var(--dash-soft)]"
             >
               Nous pouvons réaliser ce sujet
             </Link>

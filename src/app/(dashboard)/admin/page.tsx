@@ -102,7 +102,7 @@ export default function AdminDashboardPage() {
 
       {failed.length > 0 && <LoadError error={failed[0]!.error} onRetry={() => failed.forEach((q) => void q.refetch())} />}
 
-      <RevealGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <RevealGroup className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <RevealItem>
           <IndicatorCard
             icon={Inbox}
@@ -194,13 +194,13 @@ export default function AdminDashboardPage() {
           </Card>
 
           <Link href="/admin/suivi" data-testid="admin-home-suivi">
-            <Card className="transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
+            <Card className="transition-all hover:-translate-y-0.5 hover:border-[var(--dash-soft-border)] hover:shadow-md">
               <CardContent className="flex items-center gap-4 p-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-success/25 bg-success/10 text-success">
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-2xl font-bold text-foreground">{loadingSuivi ? "…" : suivi ? formatNumber(suivi.running) : "–"}</p>
+                  <p className="font-display text-2xl font-bold tabular-nums text-foreground">{loadingSuivi ? "…" : suivi ? formatNumber(suivi.running) : "–"}</p>
                   <p className="text-xs text-muted-foreground">Boursier(s) en cours : suivi des livrables</p>
                   {suivi && (
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -215,13 +215,13 @@ export default function AdminDashboardPage() {
           </Link>
 
           <Link href="/admin/candidatures">
-            <Card className="transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
+            <Card className="transition-all hover:-translate-y-0.5 hover:border-[var(--dash-soft-border)] hover:shadow-md">
               <CardContent className="flex items-center gap-4 p-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-2xl font-bold text-foreground">
+                  <p className="font-display text-2xl font-bold tabular-nums text-foreground">
                     {loadingCandidatures ? "…" : candidaturesEnAttente === undefined ? "–" : formatNumber(candidaturesEnAttente)}
                   </p>
                   <p className="text-xs text-muted-foreground">Candidature(s) à réviser</p>
@@ -232,13 +232,13 @@ export default function AdminDashboardPage() {
           </Link>
 
           <Link href="/admin/problematiques">
-            <Card className="transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md">
+            <Card className="transition-all hover:-translate-y-0.5 hover:border-[var(--dash-soft-border)] hover:shadow-md">
               <CardContent className="flex items-center gap-4 p-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-100 text-accent-foreground">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-200 bg-accent-100 text-accent-foreground">
                   <Lightbulb className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-2xl font-bold text-foreground">
+                  <p className="font-display text-2xl font-bold tabular-nums text-foreground">
                     {loadingProblematiques ? "…" : problematiquesEnAttente === undefined ? "–" : formatNumber(problematiquesEnAttente)}
                   </p>
                   <p className="text-xs text-muted-foreground">Problématique(s) à réviser</p>

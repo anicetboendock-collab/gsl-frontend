@@ -185,15 +185,15 @@ export default function ElleFournitTcoPage() {
       </div>
 
       {/* Résumé TCO & Indice Genre */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0C1B33] text-white">
+      <div className="grid auto-rows-fr gap-4 md:grid-cols-3">
+        <Card className="h-full rounded-3xl border-[#f3a6c2] bg-gradient-to-br from-[#fde4ee] via-[#fff4f8] to-[#f3e8fd] text-[#3d1b32] shadow-[0_6px_20px_rgba(214,51,108,0.10)]">
           <CardContent className="p-5">
-            <p className="text-xs uppercase tracking-wider text-[#F0C000]">Écart de TCO annuel (B − A)</p>
-            <p className="mt-1 flex items-center gap-2 font-display text-3xl font-extrabold">
-              <TrendingDown className="h-6 w-6 text-emerald-400" aria-hidden />
+            <p className="text-xs font-bold uppercase tracking-wider text-[#a61e55]">✿ Écart de TCO annuel (B − A)</p>
+            <p className="mt-1 flex items-center gap-2 font-display text-3xl font-extrabold tabular-nums text-[#d6336c]">
+              <TrendingDown className="h-6 w-6 text-emerald-600" aria-hidden />
               {res.diffAnnual.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} USD
             </p>
-            <p className="mt-1 text-xs text-slate-300">
+            <p className="mt-1 text-xs text-[#7a4a64]">
               Soit {res.diffPct.toFixed(2)} % · Économie sur {years} ans : {(res.diffAnnual * years).toLocaleString("fr-FR", { maximumFractionDigits: 0 })} USD
             </p>
           </CardContent>
@@ -279,12 +279,12 @@ export default function ElleFournitTcoPage() {
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead className="border-b border-border text-xs uppercase text-muted-foreground">
+            <thead className="bg-[#fde4ee] text-xs uppercase text-[#a61e55]">
               <tr>
-                <th className="py-2 pr-3">Poste de coût annuel (USD)</th>
-                <th className="py-2 pr-3 text-right">Option A — Actuel</th>
-                <th className="py-2 pr-3 text-right">Option B — Elle Fournit</th>
-                <th className="py-2 text-right">Écart (B − A)</th>
+                <th className="rounded-tl-xl px-3 py-2.5">Poste de coût annuel (USD)</th>
+                <th className="px-3 py-2.5 text-right">Option A — Actuel</th>
+                <th className="px-3 py-2.5 text-right">Option B — Elle Fournit</th>
+                <th className="rounded-tr-xl px-3 py-2.5 text-right">Écart (B − A)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -324,11 +324,11 @@ export default function ElleFournitTcoPage() {
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead className="border-b border-border text-xs uppercase text-muted-foreground">
+            <thead className="bg-[#fde4ee] text-xs uppercase text-[#a61e55]">
               <tr>
-                <th className="py-2 pr-3">Composante</th>
-                <th className="py-2 pr-3">Cible validée (18 nov. 2026)</th>
-                <th className="py-2 text-right">Points max</th>
+                <th className="rounded-tl-xl px-3 py-2.5">Composante</th>
+                <th className="px-3 py-2.5">Cible validée (18 nov. 2026)</th>
+                <th className="rounded-tr-xl px-3 py-2.5 text-right">Points max</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

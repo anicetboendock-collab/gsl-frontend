@@ -35,7 +35,7 @@ function PresentationBlock({ p, titleId }: { p: PresentationMessage; titleId?: s
         ))}
       </div>
       <p className="mt-4 text-sm font-semibold text-foreground">{p.itemsIntro}</p>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-foreground marker:text-primary-700">
+      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-foreground marker:text-[var(--dash-soft-fg)]">
         {p.items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -88,12 +88,19 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
   if (current === "full" || current === "about") {
     const showWelcome = current === "full" && w;
     return (
-      <Card className="bg-primary-50/40" data-testid={current === "full" ? "welcome-first" : "welcome-about"}>
-        <CardContent className="p-5 sm:p-6">
+      <Card
+        className="dash-card-accent relative overflow-hidden border-[var(--dash-soft-border)] bg-[var(--dash-soft)]/50"
+        data-testid={current === "full" ? "welcome-first" : "welcome-about"}
+      >
+        <div
+          aria-hidden
+          className="motif-lattice pointer-events-none absolute right-0 top-0 h-44 w-44 text-[var(--dash-card-accent)]/[0.06] [mask-image:radial-gradient(circle_at_top_right,#000_0%,transparent_72%)]"
+        />
+        <CardContent className="relative p-5 sm:p-6">
           <section aria-labelledby={titleId}>
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]">
                   <Sparkles className="h-5 w-5" aria-hidden />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -128,7 +135,7 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
                   ))}
                 </div>
                 <p className="mt-4 text-sm font-semibold text-foreground">{w.stepsIntro}</p>
-                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-foreground marker:font-semibold marker:text-primary-700">
+                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-foreground marker:font-semibold marker:text-[var(--dash-soft-fg)]">
                   {w.steps.map((step) => (
                     <li key={step}>{step}</li>
                   ))}
@@ -159,7 +166,7 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
         <button
           type="button"
           onClick={() => setMode("full")}
-          className="focus-ring inline-flex items-center gap-1.5 rounded text-xs font-medium text-primary-700 hover:underline"
+          className="focus-ring inline-flex items-center gap-1.5 rounded text-xs font-medium text-[var(--dash-soft-fg)] hover:underline"
           data-testid="welcome-replay"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden />
@@ -170,7 +177,7 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
         <button
           type="button"
           onClick={() => setMode("about")}
-          className="focus-ring inline-flex items-center gap-1.5 rounded text-xs font-medium text-primary-700 hover:underline"
+          className="focus-ring inline-flex items-center gap-1.5 rounded text-xs font-medium text-[var(--dash-soft-fg)] hover:underline"
           data-testid="welcome-about-link"
         >
           <Info className="h-3.5 w-3.5" aria-hidden />
@@ -184,7 +191,7 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
     // Partenaires et institutions : aucun message des connexions suivantes n'est prevu par le dossier.
     if (!presentation) return null;
     return (
-      <Card data-testid="welcome-short">
+      <Card className="border-l-4 border-l-[var(--dash-card-accent)]" data-testid="welcome-short">
         <CardContent className="p-4 sm:px-5">
           <p className="text-sm font-medium text-foreground">{presentation.heading}</p>
           {links}
@@ -194,7 +201,7 @@ export function WelcomePanel({ space }: { space: DashboardSpace }) {
   }
 
   return (
-    <Card data-testid="welcome-short">
+    <Card className="border-l-4 border-l-[var(--dash-card-accent)]" data-testid="welcome-short">
       <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-sm leading-relaxed text-foreground" data-testid="welcome-short-text">

@@ -90,10 +90,10 @@ export default function InvestisseurOverviewPage() {
           description="Revenez bientôt : les entreprises publient régulièrement de nouvelles problématiques."
         />
       ) : (
-        <RevealGroup className="grid gap-4 sm:grid-cols-2">
+        <RevealGroup className="grid auto-rows-fr gap-4 sm:grid-cols-2">
           {recent.map((problem) => (
             <RevealItem key={problem.id}>
-              <Link href={`/investisseur/opportunites/${problem.id}`}>
+              <Link href={`/investisseur/opportunites/${problem.id}`} className="block h-full">
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg hover:shadow-primary/5">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-3">

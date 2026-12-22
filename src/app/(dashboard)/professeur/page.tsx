@@ -115,7 +115,7 @@ export default function ProfesseurOverviewPage() {
         <Card>
           <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] text-[var(--dash-soft-fg)]">
                 <ClipboardCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -169,10 +169,10 @@ export default function ProfesseurOverviewPage() {
           description="Revenez bientôt : les entreprises publient régulièrement de nouvelles problématiques."
         />
       ) : (
-        <RevealGroup className="grid gap-4 sm:grid-cols-2">
+        <RevealGroup className="grid auto-rows-fr gap-4 sm:grid-cols-2">
           {recent.map((problem) => (
             <RevealItem key={problem.id}>
-              <Link href={`/professeur/problematiques/${problem.id}`} className="focus-ring block rounded-xl">
+              <Link href={`/professeur/problematiques/${problem.id}`} className="focus-ring block h-full rounded-xl">
                 <Card className="h-full transition-all hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-lg hover:shadow-primary/5">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-3">

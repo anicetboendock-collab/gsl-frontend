@@ -48,6 +48,12 @@ export function SujetsAValider({ base, mode = "donneur-ordre" }: { base: EspaceS
       <div className="space-y-6">
         <header className="space-y-3">
           <h1 className="font-display text-2xl font-bold">{mode === "institution" ? "Validations institutionnelles" : "Sujets à valider"}</h1>
+          <div className="dash-filter-pill inline-flex max-w-full flex-wrap items-center gap-2 rounded-lg px-3.5 py-2 text-xs">
+            <span className="font-semibold uppercase tracking-wide opacity-80">Filtré automatiquement par :</span>
+            <span className="font-semibold">
+              {mode === "institution" ? "validation institutionnelle requise" : "secteur + niveau d'investissement"}
+            </span>
+          </div>
           {mode === "institution" ? (
             <p className="max-w-3xl text-sm text-muted-foreground">
               Sujets qui ne peuvent être ouverts sans l&apos;aval d&apos;une institution (motif réglementaire, sanitaire, de sécurité ou
@@ -55,11 +61,11 @@ export function SujetsAValider({ base, mode = "donneur-ordre" }: { base: EspaceS
               elle s&apos;ajoute à la validation d&apos;une entreprise.
             </p>
           ) : (
-            <div className="rounded-lg bg-primary-50 p-4 sm:p-5">
-              <h2 className="font-display text-lg font-semibold text-primary-700">{ACCUEIL_DONNEUR_ORDRE.titre}</h2>
+            <div className="dash-card-accent rounded-lg border border-[var(--dash-soft-border)] bg-[var(--dash-soft)] p-4 sm:p-5">
+              <h2 className="font-display text-lg font-semibold text-[var(--dash-soft-fg)]">{ACCUEIL_DONNEUR_ORDRE.titre}</h2>
               <p className="mt-2 max-w-3xl text-sm text-foreground/90">{ACCUEIL_DONNEUR_ORDRE.texte}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href={`${base}/proposer`} className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-700">
+                <Link href={`${base}/proposer`} className="focus-ring inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-[var(--dash-primary-hover)]">
                   <Lightbulb aria-hidden className="h-4 w-4" />
                   Proposer mon propre sujet
                 </Link>
@@ -145,7 +151,7 @@ export function SujetsAValider({ base, mode = "donneur-ordre" }: { base: EspaceS
         ) : list.data.items.length === 0 ? (
           <EmptyState title="Aucun sujet" description="Aucun sujet ne correspond à ces critères. Essayez d'élargir à tout le catalogue." />
         ) : (
-          <ul className="grid gap-4 lg:grid-cols-2">
+          <ul className="grid auto-rows-fr gap-4 lg:grid-cols-2">
             {list.data.items.map((s) => (
               <SujetCard key={s.code} sujet={s} href={`${formBase}/${encodeURIComponent(s.code)}${typeParam}`}>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">

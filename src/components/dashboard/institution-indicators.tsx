@@ -93,7 +93,7 @@ export function NationalIndicators({ data }: { data: InstitutionDashboardData["n
       <p className="text-xs text-muted-foreground">
         {PRIVACY_NOTE} Mise à jour : {formatDate(data.generatedAt)}.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <IndicatorCard label="Projets de recherche" value={data.researchProjects.total} />
         <IndicatorCard label="MPME accompagnées" value={data.smes.accompanied} />
         <IndicatorCard label="Emplois (entreprises créées)" value={data.enterprises.jobs} />
